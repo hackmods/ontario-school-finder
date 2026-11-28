@@ -236,7 +236,7 @@
     </div>
     {% endif %}
     <div class="toolbar">
-      <span class="small muted">{{ _("EQAO: share of students at or above the provincial standard, {year}. A code such as N/R means no figure was published.", year=table.year) }} <a href="{{ u('/methodology/') }}#codes">{{ _("What the codes mean") }}</a></span>
+      <span class="small muted">{{ _("EQAO: share of students at or above the provincial standard, {year}. A code such as N/R means no figure was published.", year=table.year) }} <a href="{{ u('/methodology/') }}#codes">{{ _("What the codes mean") }}</a> · <a href="{{ u('/guides/comparing-schools-without-rankings/') }}">{{ _("Guide: comparing schools without rankings") }}</a></span>
       <a class="btn btn-sm" href="{{ table.csv }}?v={{ data_v }}" download data-board-csv>{{ icon("download") }}{{ _("Download as CSV") }}</a>
     </div>
     {% for lv in table.levels %}

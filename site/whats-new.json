@@ -1,8 +1,10 @@
 {
-  "_about": "Hand-kept list for /whats-new/. Newest first is not required (the page sorts by date). kind: data | pages | fix. Text is plain English; French goes in site/i18n/fr/whats-new.json keyed by the English text.",
+  "_about": "Hand-kept list for /whats-new/. The page sorts by date, newest first. kind: data | pages | fix. Text is plain English; French goes in a fragment under site/i18n/fr/ keyed by the English text (the build lists any that are missing).",
   "entries": [
     {"date": "2026-11-28", "kind": "pages", "title": "City and town pages", "text": "Every city, town and village with a school has its own page: schools by system and level, programs, boards, postal areas and nearby places."},
     {"date": "2026-11-28", "kind": "pages", "title": "Student experience is shorter and easier to read", "text": "One line per question with marks for the school, the board and Ontario. The exact wording, each year and every answer open with a tap."},
+    {"date": "2026-11-28", "kind": "pages", "title": "Guides for families", "text": "Three short guides: how to read EQAO results, comparing schools without rankings, and the grade French Immersion starts in at each board."},
+    {"date": "2026-11-28", "kind": "pages", "title": "Private school directory", "text": "The Ministry’s list of private schools as a plain directory, kept apart from publicly funded schools: no results are published for them, so none are shown."},
     {"date": "2026-11-28", "kind": "pages", "title": "Board tools and a page for school boards", "text": "Board pages have a sortable table of every school with a CSV download and, where the board’s plan gives capacities, how full its buildings are. School pages list schools like this one. A new page explains the site to board staff."},
     {"date": "2026-11-27", "kind": "pages", "title": "French version", "text": "Every page is also available in French. It is a machine translation that has not been reviewed yet, and says so."},
     {"date": "2026-11-27", "kind": "data", "title": "Building capacity for 1,853 schools", "text": "Capacity and enrolment forecasts transcribed by hand from the long-term plans of 26 boards, each row checked by a second reader."},

@@ -55,6 +55,7 @@
     <p class="doc-actions">
       {% if city %}<a class="btn btn-sm" href="{{ u('/city/' ~ city.slug ~ '/') }}">{{ _("Schools in {city}", city=city.name) }}</a>{% endif %}
       {% if has_fsa %}<a class="btn btn-sm" href="{{ u('/fsa/' ~ s.fsa ~ '/') }}">{{ _("Schools in postal area {fsa}", fsa=s.fsa) }}</a>{% endif %}
+      {% if not city and not has_fsa %}<a class="btn btn-sm" href="{{ u('/cities/') }}">{{ _("Schools by city or town") }}</a><a class="btn btn-sm" href="{{ u('/search/') }}">{{ _("Search") }}</a>{% endif %}
     </p>
     {% if others %}
     <h3 style="margin-top:20px">{{ _("Other private schools in {city}", city=s.city) }} <span class="muted small" style="font-weight:500">({{ n_others }})</span></h3>

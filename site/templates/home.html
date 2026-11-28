@@ -96,7 +96,7 @@
         <ul class="isnt">
           <li class="yes">{{ icon("check") }}<span>{{ _("Every figure shows its school year and links to its source.") }}</span></li>
           <li class="yes">{{ icon("check") }}<span>{{ _("Withheld or missing results are labelled — never shown as 0.") }}</span></li>
-          <li class="yes">{{ icon("check") }}<span>{{ _h('No “top 10” lists and no single score. <a href="{url}">Read the method</a>.', url=u("/methodology/")) }}</span></li>
+          <li class="yes">{{ icon("check") }}<span>{{ _h('No “top 10” lists and no single score. <a href="{url}">Read the method</a>.', url=u("/methodology/")) }} <a href="{{ u('/guides/reading-eqao-results/') }}">{{ _("How to read EQAO results") }}</a></span></li>
         </ul>
       </div>
     </div>
@@ -117,6 +117,15 @@
       <h3>{{ icon("compare", "card-ic") }}{{ _("Compare up to 6 schools") }}</h3>
       <p class="muted" style="margin:0">{{ _("Every measure, the same years, side by side — EQAO trends, class sizes, enrolment and more.") }}</p>
     </a>
+  </div>
+  <div class="wrap">
+    <ul class="chips more-ways" aria-label="{{ _('More ways in') }}">
+      <li><a class="chip-link" href="{{ u('/cities/') }}">{{ _("Schools by city or town") }}</a></li>
+      <li><a class="chip-link" href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a></li>
+      <li><a class="chip-link" href="{{ u('/guides/') }}">{{ _("Guides for families") }}</a></li>
+      <li><a class="chip-link" href="{{ u('/private-schools/') }}">{{ _("Private school directory") }}</a></li>
+      <li><a class="chip-link" href="{{ u('/for-school-boards/') }}">{{ _("For school boards") }}</a></li>
+    </ul>
   </div>
 </section>
 

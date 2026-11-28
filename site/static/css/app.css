@@ -1078,3 +1078,5 @@ a.guide-card p { margin: 0; color: var(--ink-2); }
 .facts-stack dt { color: var(--ink-3); font-size: .8rem; font-weight: 600; }
 .facts-stack dd { margin: 2px 0 0; }
 .doc > * { min-width: 0; } /* a wide table inside a text page scrolls in its own box instead of widening the page */
+.more-ways { margin: 16px 0 0; justify-content: center; }
+.guide-link { margin: -4px 0 12px; }

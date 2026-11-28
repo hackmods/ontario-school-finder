@@ -177,3 +177,33 @@ test.describe("private schools: a directory, kept apart", () => {
     }
   });
 });
+
+test.describe("the new pages can be found", () => {
+  test("home, About, Corrections, Data, Compare and school pages link to them; How it works names the private school source", async ({ page }) => {
+    await page.goto("/");
+    for (const href of ["/cities/", "/guides/", "/private-schools/", "/for-school-boards/"]) await expect(page.locator(`main .more-ways a[href="${href}"]`)).toBeVisible();
+    await expect(page.locator('main a[href="/guides/reading-eqao-results/"]')).toBeVisible();
+    await page.goto("/about/");
+    await expect(page.locator('main a[href="/for-school-boards/"]')).toBeVisible();
+    await page.goto("/corrections/");
+    await expect(page.locator('main a[href="/for-school-boards/"]')).toBeVisible();
+    await page.goto("/data/");
+    await expect(page.locator("main")).toContainText("its own CSV download");
+    await page.goto("/compare/");
+    await expect(page.locator('main a[href="/guides/comparing-schools-without-rankings/"]')).toBeVisible();
+    await page.goto("/school/000078/");
+    await expect(page.locator('#results a[href="/guides/reading-eqao-results/"]')).toBeVisible();
+    await expect(page.locator('#programs a[href="/guides/french-immersion-by-board/"]')).toBeVisible();
+    await page.goto("/methodology/");
+    await expect(page.locator("#private")).toBeVisible();
+    await expect(page.locator(".doc-main")).toContainText("Private school contact information");
+    await page.goto("/whats-new/");
+    await expect(page.locator(".news")).toContainText("Private school directory");
+  });
+
+  test("a private school with no address still points somewhere useful", async ({ page }) => {
+    await page.goto("/private-school/883027/");
+    await expect(page.locator("main")).toContainText("No map");
+    await expect(page.locator('#nearby a[href="/cities/"]')).toBeVisible();
+  });
+});
