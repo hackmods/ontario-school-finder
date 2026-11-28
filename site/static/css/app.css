@@ -866,6 +866,58 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .sq-earlier b { font-weight: 600; color: var(--ink-2); }
 .sq-dist { list-style: none; margin: 0 0 6px; padding: 0; font-size: .86rem; }
 .sq-dist li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted var(--line); padding: 2px 0; }
+/* Student experience: one line per question. Narrow card = label + own figure, track below; wide card = five columns. */
+.sq-card { container-type: inline-size; }
+.sq-key { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0 0 12px; padding: 0; font-size: .86rem; color: var(--ink-2); }
+.sq-key li { display: flex; align-items: center; gap: 7px; }
+.sq-key .sq-key-hint { flex-basis: 100%; }
+.sq-m { display: block; box-sizing: border-box; flex: none; }
+.sq-m-own { width: 13px; height: 13px; border-radius: 50%; background: var(--c-school); box-shadow: 0 0 0 2px var(--surface); }
+.sq-m-board { width: 10px; height: 10px; border: 2px solid var(--ink); background: var(--surface); transform: rotate(45deg); }
+.sq-m-prov { width: 3px; height: 16px; border-radius: 1px; background: var(--ink-3); }
+.sq-track { position: relative; height: 18px; min-width: 0; }
+.sq-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--surface-3); }
+.sq-track .sq-m { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.sq-track .sq-m-board { transform: translate(-50%, -50%) rotate(45deg); }
+.sq-small-n { margin: 0 0 6px; color: var(--ink-2); }
+.sq-list { list-style: none; margin: 0; padding: 0; }
+.sq-list > li { border-top: 1px solid var(--line); }
+.sq-head { display: none; }
+.sq-q > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 8px 0; min-height: 44px; cursor: pointer; list-style: none; }
+.sq-q > summary::-webkit-details-marker { display: none; }
+.sq-q > summary:hover .sq-label { text-decoration: underline; text-underline-offset: 3px; }
+.sq-label { font-weight: 500; line-height: 1.3; }
+.sq-label::before { content: "+"; display: inline-block; width: 1em; color: var(--ink-3); font-weight: 700; }
+.sq-q[open] .sq-label::before { content: "–"; }
+.sq-n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sq-own { font-weight: 700; }
+.sq-ref { display: none; color: var(--ink-2); }
+.sq-q > summary .sq-track { grid-column: 1 / -1; grid-row: 2; margin-left: 1em; }
+.sq-q > summary .sq-own { grid-column: 2; grid-row: 1; }
+.sq-more { padding: 2px 0 12px 1em; }
+.sq-more p { margin: 0 0 4px; }
+.sq-wording { font-weight: 600; }
+.sq-years { width: 100%; margin: 6px 0 8px; }
+.sq-years th[scope=col] { text-transform: none; letter-spacing: 0; font-size: .76rem; font-weight: 600; color: var(--ink-3); vertical-align: bottom; line-height: 1.2; }
+.sq-years th[scope=col].n { text-align: right; }
+.sq-years th[scope=row] { white-space: nowrap; }
+.sq-years th, .sq-years td { padding-right: 0; padding-left: 8px; }
+.sq-years th:first-child { padding-left: 0; }
+.sq-years td .muted { display: block; font-size: .76rem; }
+.sq-dist-title { margin-top: 8px; }
+.sq-method { max-width: 78ch; }
+.sq-method ul { margin: 0 0 8px; padding-left: 18px; }
+@container (min-width: 440px) {
+  .sq-head, .sq-q > summary { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(90px, 1fr) repeat(3, 3.6em); gap: 0 12px; align-items: center; }
+  .sq-list-2 .sq-q > summary, .sq-head:has(> :nth-child(4):last-child) { grid-template-columns: minmax(0, 1.2fr) minmax(90px, 1fr) repeat(2, 4.4em); }
+  .sq-head { padding: 0 0 4px; font-size: .72rem; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; line-height: 1.2; }
+  .sq-head > span { text-align: right; }
+  .sq-head .sq-scale { display: flex; justify-content: space-between; font-weight: 500; }
+  .sq-q > summary .sq-track, .sq-q > summary .sq-own { grid-column: auto; grid-row: auto; margin-left: 0; }
+  .sq-years td .muted { display: inline; font-size: inherit; }
+  .sq-ref { display: block; }
+}
+@media print { .sq-q > .sq-more { display: none; } }
 .questions { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 .questions li { padding-left: 4px; }
 .prog-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }

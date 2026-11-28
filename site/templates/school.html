@@ -2,6 +2,7 @@
 {%- from "_icons.html" import icon, sysbadge -%}
 {%- from "_sources.html" import source_groups -%}
 {%- from "_records.html" import records, not_collected -%}
+{%- from "_sq.html" import sq_section, sq_method with context -%}
 {% block head %}
 <script type="application/ld+json">{{ jsonld|safe }}</script>
 {% endblock %}
@@ -267,37 +268,9 @@
 <section class="block" id="experience">
   <div class="wrap">
     <h2>{{ _("Student experience") }} <span class="badge">{{ fv.sq[0].year }}</span></h2>
-    <p class="block-intro">{{ _h('What students said in EQAO’s questionnaire, answered when they wrote the assessment. These are students’ own views of themselves and their learning, not a measure of the school’s quality. The <strong>whole board</strong> and <strong>Ontario</strong> columns are EQAO’s figures for every student who answered there, not medians of schools. Earlier years appear under a school’s figure only when EQAO asked the same question with the same answers; each year is a different group of students.') }}</p>
-    <div class="cards">
-    {% for b in fv.sq %}
-      <div class="card sq-card">
-        <h3>{{ _(b.grade) }}{% if b.respondents %} <span class="badge">{{ _("{n} students answered", n=b.respondents) }}</span>{% endif %}</h3>
-        {% if b.withheld %}
-        <p class="muted" style="margin:0"><span class="badge">{{ _("Withheld to protect privacy") }}</span> {{ _("EQAO doesn’t report this school’s answers because too few students took part.") }} <a class="ref" href="#src-{{ b.source_id }}">{{ _("source") }}</a></p>
-        {% else %}
-        <div class="table-wrap"><table class="sq-table ctx-table">
-          <caption class="visually-hidden">{{ _("{grade}, {year}: share of students who agreed", grade=_(b.grade), year=b.year) }}</caption>
-          <thead><tr><th scope="col">{{ _("Students who said") }}</th><th scope="col" class="n">{{ _("This school") }}</th><th scope="col" class="n">{{ _("Whole board") }}</th><th scope="col" class="n">{{ _("Ontario") }}</th></tr></thead>
-          <tbody>
-          {% for it in b.rows %}
-            <tr role="row"><th scope="row" role="rowheader">{{ _("“{question}”", question=_(it.question)) }}<div class="small muted">{{ _("{label}: {answers}", label=_(it.label), answers=it.agree|map("lower")|join(" " ~ _("or") ~ " ")) }}</div></th>
-              <td class="n" role="cell" data-label="{{ _('This school') }}">{% if it.agree_pct is not none %}<b>{{ it.agree_pct }}{{ pc }}</b>{% if it.n %}<div class="small muted">{{ _("of {n}", n=(it.n)|num) }}</div>{% endif %}{% else %}<span class="code" title="{{ _(code_text(it.code)) }}">{{ it.code }}</span>{% endif %}{% if it.history %}<div class="small muted sq-earlier"><span>{{ _("Earlier:") }}</span>{% for h in it.history %}<span>{{ h.year }} <b>{% if h.agree_pct is not none %}{{ h.agree_pct }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(h.code)) }}">{{ h.code }}</span>{% endif %}</b></span>{% endfor %}</div>{% endif %}</td>
-              <td class="n" role="cell" data-label="{{ _('Whole board') }}">{{ pct(it.board_pct) }}</td><td class="n" role="cell" data-label="{{ _('Ontario') }}">{{ pct(it.province_pct) }}</td></tr>
-          {% endfor %}
-          </tbody>
-        </table></div>
-        <details class="data-table"><summary>{{ _("Every answer") }}</summary>
-          {% for it in b.rows if it.dist %}
-          <p class="small" style="margin:8px 0 2px"><b>{{ _("“{question}”", question=_(it.question)) }}</b></p>
-          <ul class="sq-dist">{% for d in it.dist %}<li><span>{{ _(d.label) }}</span><span class="tnum">{{ d.pct }}{{ pc }}{% if d.pct is not string %} <span class="muted">({{ d.n }})</span>{% endif %}</span></li>{% endfor %}</ul>
-          {% endfor %}
-        </details>
-        <p class="small muted" style="margin:8px 0 0">{{ _("Share of {base} ({n} students), including those who skipped the question.", base=_(b.rows[0].base), n=(b.rows[0].n or "—")) }} {% if b.five_point %}{{ _("Students chose from five answers; “agreed” adds “somewhat” and “strongly agree”, counted by this site from EQAO’s numbers.") }}{% else %}{{ _("Students chose “yes”, “not sure” or “no”; the figure is EQAO’s own percentage.") }}{% endif %} <a class="ref" href="#src-{{ b.source_id }}">{{ _("source") }}</a></p>
-        {% endif %}
-      </div>
-    {% endfor %}
-    </div>
-    <p class="small muted" style="margin:12px 0 0">{{ _("Grades 3 and 6 use a three-answer scale and Grade 9 and the OSSLT a five-answer scale, so don’t compare figures across grades. Not every question is asked in every grade.") }}</p>
+    <p class="block-intro">{{ _("What students said about themselves in EQAO’s questionnaire: their own views, not a measure of the school’s quality.") }}</p>
+    {{ sq_section(fv.sq, "school") }}
+    {{ sq_method(fv.sq, "school", _h('Students answered the questionnaire when they wrote the assessment. The <strong>whole board</strong> and <strong>Ontario</strong> figures are EQAO’s figures for every student who answered there, not medians of schools. Earlier years are shown only when EQAO asked the same question with the same answers; each year is a different group of students.')) }}
   </div>
 </section>
 {% endif %}

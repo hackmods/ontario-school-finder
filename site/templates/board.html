@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon, sysbadge -%}
 {%- from "_sources.html" import source_groups -%}
+{%- from "_sq.html" import sq_section, sq_method with context -%}
 {% block main %}
 <div class="page-head">
   <div class="wrap">
@@ -140,31 +141,9 @@
 <section class="block" id="experience">
   <div class="wrap">
     <h2>{{ _("Student experience across the board") }} <span class="badge">{{ board_sq[0].year }}</span></h2>
-    <p class="block-intro">{{ _("What students across {board} said in EQAO’s questionnaire, answered when they wrote the assessment: students’ own views of themselves and their learning, not a measure of the board’s quality. These are EQAO’s figures for every student in the board who answered, beside Ontario’s. Earlier years appear only when EQAO asked the same question with the same answers; each year is a different group of students. Each school’s page has its own figures.", board=b.name) }}</p>
-    <div class="cards">
-    {% for blk in board_sq %}
-      <div class="card sq-card">
-        <h3>{{ _(blk.grade) }}{% if blk.respondents %} <span class="badge">{{ _("{n} students answered", n=(blk.respondents)|num) }}</span>{% endif %}</h3>
-        {% if blk.withheld %}
-        <p class="muted" style="margin:0"><span class="badge">{{ _("Withheld") }}</span> {{ _("EQAO doesn’t report the board’s answers for this grade.") }} <a class="ref" href="#src-{{ blk.source_id }}">{{ _("source") }}</a></p>
-        {% else %}
-        <div class="table-wrap"><table class="sq-table ctx-table">
-          <caption class="visually-hidden">{{ _("{grade}, {year}: share of students who agreed", grade=_(blk.grade), year=blk.year) }}</caption>
-          <thead><tr><th scope="col">{{ _("Students who said") }}</th><th scope="col" class="n">{{ _("Whole board") }}</th><th scope="col" class="n">{{ _("Ontario") }}</th></tr></thead>
-          <tbody>
-          {% for it in blk.rows %}
-            <tr role="row"><th scope="row" role="rowheader">{{ _("“{question}”", question=_(it.question)) }}<div class="small muted">{{ _(it.label) }}: {% for a in it.agree %}{{ _(a)|lower }}{{ _(" or ") if not loop.last }}{% endfor %}</div></th>
-              <td class="n" role="cell" data-label="{{ _('Whole board') }}">{% if it.agree_pct is not none %}<b>{{ it.agree_pct }}{{ pc }}</b>{% if it.n %}<div class="small muted">{{ _("of {n}", n=(it.n)|num) }}</div>{% endif %}{% else %}<span class="code" title="{{ code_text(it.code) }}">{{ it.code }}</span>{% endif %}{% if it.history %}<div class="small muted sq-earlier"><span>{{ _("Earlier:") }}</span>{% for h in it.history %}<span>{{ h.year }} <b>{% if h.agree_pct is not none %}{{ h.agree_pct }}{{ pc }}{% else %}<span class="code" title="{{ code_text(h.code) }}">{{ h.code }}</span>{% endif %}</b></span>{% endfor %}</div>{% endif %}</td>
-              <td class="n" role="cell" data-label="{{ _('Ontario') }}">{{ pct(it.province_pct) }}</td></tr>
-          {% endfor %}
-          </tbody>
-        </table></div>
-        <p class="small muted" style="margin:8px 0 0">{% if blk.five_point %}{{ _("Students chose from five answers; “agreed” adds “somewhat” and “strongly agree”, counted by this site from EQAO’s numbers.") }}{% else %}{{ _("Students chose “yes”, “not sure” or “no”; the figure is EQAO’s own percentage.") }}{% endif %} <a class="ref" href="#src-{{ blk.source_id }}">{{ _("source") }}</a></p>
-        {% endif %}
-      </div>
-    {% endfor %}
-    </div>
-    <p class="small muted" style="margin:12px 0 0">{{ _("Grades 3 and 6 use a three-answer scale and Grade 9 and the OSSLT a five-answer scale, so don’t compare figures across grades.") }}</p>
+    <p class="block-intro">{{ _("What students across {board} said about themselves in EQAO’s questionnaire: their own views, not a measure of the board’s quality. Each school’s page has its own figures.", board=b.name) }}</p>
+    {{ sq_section(board_sq, "board") }}
+    {{ sq_method(board_sq, "board", _("Students answered the questionnaire when they wrote the assessment. These are EQAO’s figures for every student in the board who answered, beside Ontario’s. Earlier years are shown only when EQAO asked the same question with the same answers; each year is a different group of students.")) }}
   </div>
 </section>
 {% endif %}

@@ -1,0 +1,79 @@
+{# Student experience (EQAO questionnaire): one line per question, a 0-100 track with marks, details behind a tap.
+   mode "school": this school beside the whole board and Ontario. mode "board": the whole board beside Ontario.
+   Every figure is real text; the track is decoration (aria-hidden). #}
+{% macro sq_value(v, code, title) -%}
+{% if v is not none %}{{ v }}{{ pc }}{% elif code %}<span class="code" title="{{ title }}">{{ code }}</span>{% else %}—{% endif %}
+{%- endmacro %}
+
+{% macro sq_section(blocks, mode) %}
+{% set own = _("This school") if mode == "school" else _("Whole board") %}
+<ul class="sq-key">
+  <li><i class="sq-m sq-m-own" aria-hidden="true"></i>{{ own }}</li>
+  {% if mode == "school" %}<li><i class="sq-m sq-m-board" aria-hidden="true"></i>{{ _("Whole board") }}</li>{% endif %}
+  <li><i class="sq-m sq-m-prov" aria-hidden="true"></i>{{ _("Ontario") }}</li>
+  <li class="sq-key-hint muted">{{ _("Share of students who agreed. Tap a line for the exact question, earlier years and every answer.") }}</li>
+</ul>
+<div class="cards">
+{% for b in blocks %}
+  <div class="card sq-card">
+    <h3>{{ _(b.grade) }}{% if b.respondents %} <span class="badge">{{ _("{n} students answered", n=(b.respondents)|num) }}</span>{% endif %}</h3>
+    {% if b.withheld %}
+    <p class="muted" style="margin:0">{% if mode == "school" %}<span class="badge">{{ _("Withheld to protect privacy") }}</span> {{ _("EQAO doesn’t report this school’s answers because too few students took part.") }}{% else %}<span class="badge">{{ _("Withheld") }}</span> {{ _("EQAO doesn’t report the board’s answers for this grade.") }}{% endif %} <a class="ref" href="#src-{{ b.source_id }}">{{ _("source") }}</a></p>
+    {% else %}
+    {% if mode == "school" and b.respondents and b.respondents < 30 %}
+    <p class="small sq-small-n">{{ _("A small group: one student is about {p} points, so small gaps mean little.", p=(100 / b.respondents)|round|int) }}</p>
+    {% endif %}
+    <div class="sq-head" aria-hidden="true"><span></span><span class="sq-scale"><span>0</span><span>50</span><span>100</span></span><span>{{ own }}</span>{% if mode == "school" %}<span>{{ _("Board") }}</span>{% endif %}<span>{{ _("Ontario") }}</span></div>
+    <ul class="sq-list{% if mode == 'board' %} sq-list-2{% endif %}">
+    {% for it in b.rows %}
+      <li><details class="sq-q">
+        <summary>
+          <span class="sq-label">{{ _(it.label) }}</span>
+          <span class="sq-track" aria-hidden="true">
+            {%- if it.province_pct is not none %}<i class="sq-m sq-m-prov" style="left:{{ it.province_pct }}%"></i>{% endif %}
+            {%- if mode == "school" and it.board_pct is not none %}<i class="sq-m sq-m-board" style="left:{{ it.board_pct }}%"></i>{% endif %}
+            {%- if it.agree_pct is not none %}<i class="sq-m sq-m-own" style="left:{{ it.agree_pct }}%"></i>{% endif -%}
+          </span>
+          <span class="sq-n sq-own"><span class="visually-hidden">{{ own }} </span>{{ sq_value(it.agree_pct, it.code, _(code_text(it.code))) }}</span>
+          {% if mode == "school" %}<span class="sq-n sq-ref"><span class="visually-hidden">{{ _("Whole board") }} </span>{{ sq_value(it.board_pct, none, "") }}</span>{% endif %}
+          <span class="sq-n sq-ref"><span class="visually-hidden">{{ _("Ontario") }} </span>{{ sq_value(it.province_pct, none, "") }}</span>
+        </summary>
+        <div class="sq-more">
+          <p class="sq-wording">{{ _("“{question}”", question=_(it.question)) }}</p>
+          <p class="small muted">{{ _("Counted as agreeing:") }} {% for a in it.agree %}{{ _("“{question}”", question=_(a)) }}{{ _(" or ") if not loop.last }}{% endfor %}</p>
+          <div class="table-wrap"><table class="mini sq-years">
+            <caption class="visually-hidden">{{ _("{grade}, {year}: share of students who agreed", grade=_(b.grade), year=b.year) }}</caption>
+            <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ own }}</th>{% if mode == "school" %}<th scope="col" class="n">{{ _("Whole board") }}</th>{% endif %}<th scope="col" class="n">{{ _("Ontario") }}</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">{{ b.year }}</th><td class="n"><b>{{ sq_value(it.agree_pct, it.code, _(code_text(it.code))) }}</b>{% if it.n and it.agree_pct is not none %} <span class="muted">{{ _("of {n}", n=(it.n)|num) }}</span>{% endif %}</td>{% if mode == "school" %}<td class="n">{{ sq_value(it.board_pct, none, "") }}</td>{% endif %}<td class="n">{{ sq_value(it.province_pct, none, "") }}</td></tr>
+              {% for h in it.history or [] %}
+              <tr><th scope="row">{{ h.year }}</th><td class="n">{{ sq_value(h.agree_pct, h.code, _(code_text(h.code))) }}{% if h.n and h.agree_pct is not none %} <span class="muted">{{ _("of {n}", n=(h.n)|num) }}</span>{% endif %}</td>{% if mode == "school" %}<td class="n">{{ sq_value(h.board_pct, none, "") }}</td>{% endif %}<td class="n">{{ sq_value(h.province_pct, none, "") }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table></div>
+          {% if it.dist %}
+          <p class="small sq-dist-title"><b>{{ _("Every answer") }}</b> <span class="muted">{{ b.year }}</span></p>
+          <ul class="sq-dist">{% for d in it.dist %}<li><span>{{ _(d.label) }}</span><span class="tnum">{{ d.pct }}{{ pc }}{% if d.pct is not string %} <span class="muted">({{ d.n }})</span>{% endif %}</span></li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+      </details></li>
+    {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endmacro %}
+
+{# The method, once, at the foot of the section. #}
+{% macro sq_method(blocks, mode, intro) %}
+<details class="data-table sq-method"><summary>{{ _("How to read this") }}</summary>
+  <p class="small">{{ intro }}</p>
+  <ul class="small">
+  {% for b in blocks if not b.withheld and b.rows %}
+    <li><b>{{ _(b.grade) }}:</b> {% if mode == "school" %}{{ _("Share of {base} ({n} students), including those who skipped the question.", base=_(b.rows[0].base), n=(b.rows[0].n or "—")) }} {% endif %}{% if b.five_point %}{{ _("Students chose from five answers; “agreed” adds “somewhat” and “strongly agree”, counted by this site from EQAO’s numbers.") }}{% else %}{{ _("Students chose “yes”, “not sure” or “no”; the figure is EQAO’s own percentage.") }}{% endif %} <a class="ref" href="#src-{{ b.source_id }}">{{ _("source") }}</a></li>
+  {% endfor %}
+  </ul>
+  <p class="small">{{ _("Grades 3 and 6 use a three-answer scale and Grade 9 and the OSSLT a five-answer scale, so don’t compare figures across grades. Not every question is asked in every grade.") }}</p>
+</details>
+{% endmacro %}

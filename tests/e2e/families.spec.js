@@ -41,9 +41,19 @@ test.describe("school page for families", () => {
     await expect(page.locator("#overview .note").first()).toContainText("No nearest-school area is drawn");
     // student experience: exact question wording, school vs whole board vs Ontario
     const exp = page.locator("#experience");
-    await expect(exp).toContainText("“I like to read”");
-    await expect(exp.locator("thead").first()).toContainText("Whole board");
     await expect(exp).toContainText("not a measure of the school’s quality");
+    // one line per question: a short label, the school's figure, and marks for school, board and Ontario
+    const row = exp.locator("details.sq-q").first();
+    await expect(row.locator("summary .sq-label")).toHaveText("Like to read");
+    await expect(row.locator("summary .sq-own")).toContainText("%");
+    await expect(row.locator("summary .sq-track .sq-m")).toHaveCount(3);
+    // the exact wording, each year and every answer sit behind a tap, as real text
+    await expect(row.locator(".sq-wording")).toBeHidden();
+    await row.locator("summary").click();
+    await expect(row.locator(".sq-wording")).toHaveText("“I like to read”");
+    await expect(row.locator("thead")).toContainText("Whole board");
+    await expect(row.locator(".sq-dist")).toContainText("Yes, I agree");
+    await row.locator("summary").click();
     // historical-only nutrition listing, labelled as such
     await expect(page.locator("#programs")).toContainText("Current availability unverified");
     // the board's published capacity and projections for this school, with its enrolment, labelled as forecasts
@@ -253,5 +263,32 @@ test.describe("school page layout", () => {
     await expect(space).toContainText("on-the-ground capacity of 322");
     await expect(page.locator("#board-info")).not.toContainText("on-the-ground capacity of 322");
     await expect(page.locator("#board-info a[href='#enrolment']")).toBeVisible();
+  });
+});
+
+test.describe("student experience stays compact", () => {
+  // Two grades, 13 questions. The old layout was 1,518 px tall at 1280 px and 4,012 px on a phone.
+  for (const [width, max] of [[1280, 900], [390, 1500]]) {
+    test(`at ${width}px the section is at most ${max}px tall and nothing spills sideways`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/school/000078/");
+      const exp = page.locator("#experience");
+      await expect(exp.locator("details.sq-q")).toHaveCount(13);
+      expect((await exp.boundingBox()).height).toBeLessThanOrEqual(max);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+      // board and Ontario figures show beside the school's on a wide card, and inside the row on a phone
+      await expect(exp.locator("summary .sq-ref").first())[width > 800 ? "toBeVisible" : "toBeHidden"]();
+      await exp.locator("details.sq-q summary").first().click();
+      await expect(exp.locator("details.sq-q .sq-years").first()).toContainText("Ontario");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    });
+  }
+
+  test("a board page uses the same lines, board beside Ontario", async ({ page }) => {
+    await page.goto("/board/B66133/");
+    const row = page.locator("#experience details.sq-q").first();
+    await expect(row.locator("summary .sq-track .sq-m")).toHaveCount(2);
+    await row.locator("summary").click();
+    await expect(row.locator("thead")).toContainText("Whole board");
   });
 });
