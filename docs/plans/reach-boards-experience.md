@@ -38,8 +38,7 @@ New layout:
 - One line per question: a short label ("Like to read"), then a 0-100 track with three marks (this school filled,
   whole board and Ontario as outlined ticks), then the school's figure in bold. Board and Ontario figures sit in
   two narrow columns on wide screens and inside the row's expander on phones.
-- Earlier years become one short line, oldest to newest ("51 · N/R · 74 · 82"), shown only on wide screens; on
-  phones they move into the expander.
+- Earlier years sit inside the row's expander as a small table (year, this school, whole board, Ontario).
 - Tapping a row opens the exact question wording, which answers count as agreeing, each earlier year with its
   code, and every answer with counts. This replaces the separate "Every answer" block.
 - Students who answered: once, in the card header.
@@ -55,7 +54,7 @@ Target: at most 1,400 px on a 390 px phone and 800 px at 1280 px for the same sc
 measures it. No figure, code or source link is removed; some move behind a tap. Accessibility: the track is
 decoration, the numbers stay as text in a real table, expanders are `details`.
 
-Open choice: marks on a track (recommended, compact and honest about small gaps) or plain bars.
+Decided 2026-11-28: marks on a track (owner). Built on `feat/student-experience-compact`.
 
 ### B. Search foundations
 
@@ -109,8 +108,31 @@ A print stylesheet so a school page prints as a one or two page summary with sou
 
 - School closures, boundary reviews and new schools: is there open data (Ministry capital announcements, board
   accommodation reviews)? Report what can be sourced.
-- Private schools: the Ministry publishes a list. Owner decides whether they belong on a public-school site.
+- Private schools: moved to piece J below (owner: add them if worth it).
 - More official boundaries: depends on the permission emails.
+
+### J. Private schools, as a directory only (after C)
+
+What exists (checked 2026-11-28):
+
+- The Ministry's "Private school contact information" list: Open Government Licence, updated 2026-11-02. Name,
+  address, grades, and whether the school may grant secondary diploma credits.
+- Results: almost none. Private schools don't have to write the Grade 3, 6 or 9 EQAO assessments. EQAO's 2025-26
+  open files hold about 6 non-public schools for Grade 3 and about 12 for the Grade 10 literacy test, out of well
+  over a thousand private schools. Not enough to show or compare.
+- Private school enrolment and inspection datasets are on the catalogue but with no licence stated and last
+  touched in 2021-22. Leave them out unless the Ministry confirms the licence.
+
+So private schools can be listed, not measured. Worth doing because parents ask "what else is near me" and the
+names are searched, as long as the two kinds are never mixed:
+
+- A plain page per private school: name, address, map, grades, whether it can grant diploma credits, website,
+  and a short note that the Ministry does not publish results for private schools and inspects only those that
+  grant diploma credits.
+- Listed in their own labelled group on city and postal-area pages and as a separate map layer that is off by
+  default. Found by search with a "Private" badge.
+- Never in Compare, never beside public school figures, no medians. `/about/` wording updated.
+- Check the school website links the same way as the public ones before showing them.
 
 ## Only the owner can do
 
@@ -118,11 +140,11 @@ A print stylesheet so a school page prints as a one or two page summary with sou
 2. Email the 7 boards about boundaries (`docs/attendance-boundaries.md`); the new board page gives them a link.
 3. Ask for links: boards, school councils, libraries, newcomer agencies, local news, parent groups.
 4. Find a French reader to review the translation.
-5. Decide: private schools yes or no; track marks or bars in A.
+5. Decided 2026-11-28: track marks in A; city pages yes; private schools yes, as a directory only (piece J).
 
 ## Status
 
-- [ ] A Student experience
+- [ ] A Student experience (in review: branch `feat/student-experience-compact`)
 - [ ] B Search foundations
 - [ ] C City pages
 - [ ] D Guides
@@ -131,3 +153,4 @@ A print stylesheet so a school page prints as a one or two page summary with sou
 - [ ] G Schools like this one
 - [ ] H Print
 - [ ] I Research report
+- [ ] J Private school directory
