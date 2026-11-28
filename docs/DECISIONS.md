@@ -128,3 +128,33 @@ The owner asked for French "as best as you can, because it's better than nothing
 - Not done, with reasons in HANDOFF.md: school capacity (no open data), achievement-plan figures (linked
   instead), child-care inspections (dataset still under review), a French interface (needs a reviewed
   translation), DSBN's out-of-area rule (needs DSBN).
+
+## Reach, board tools and the private school directory (2026-11-28)
+
+Plan and status: [plans/reach-boards-experience.md](plans/reach-boards-experience.md). Research behind it:
+[research-2026-11-28.md](research-2026-11-28.md).
+
+- **Student experience** is one line per question with marks on a 0-100 track (owner chose tracks over bars).
+  Wording, each year and every answer sit behind a tap; nothing was removed.
+- **City and town pages** group schools by the city in their mailing address, because that is the name families
+  search by (Scarborough, Wallaceburg). Spellings that differ only in punctuation are one place. A page lists
+  schools whose *address* is there and says an address is not an attendance boundary.
+- **Schools like this one** (`site/similar.py`): same level and language, closest on enrolment and the Ministry's
+  student-population measures. Results are never an input, the list is A to Z, no score is shown, and a school
+  with too little published or no close match gets no list. It is a starting point for a fair comparison.
+- **Board tables** open A to Z and can be sorted by any column; missing figures always sort last. They are a tool
+  for board staff, not a ranking, and the page says so. "Space in the board's buildings" states how many
+  schools it covers and that capacity is the board plan's figure, not open seats.
+- **Guides**: only what rests on sources that were read. EQAO's wording is paraphrased. Three guides that need
+  Ministry pages (which refuse automated reading) wait for a person to confirm each statement.
+- **Private schools are a directory, kept apart** (owner: add them if worth it). The Ministry publishes a list
+  (name, address, level, diploma credits) but no results, enrolment or class sizes, and private schools don't
+  have to write the Grade 3, 6 and 9 assessments. So: a plain page each, their own labelled section on city and
+  postal-area pages, their own index. They are not in the search index, Compare, medians or any figure, and every
+  page says the Ministry doesn't fund, license, accredit or oversee them. Principal names, emails and fax numbers
+  in the list are not shown. Websites are shown only if a check finds them working. Addresses are placed on the
+  map only when the geocoder's answer falls inside the school's own postal area; otherwise there is no map point.
+- **Closures, building condition, approved capital projects**: no provincial open data, so nothing is shown and
+  nothing is implied. Capacity stays what each board's own plan says.
+- **IndexNow**: `scripts/publish.sh` waits for the live site to show the new build, then tells IndexNow engines
+  about new pages. The key is public by design.

@@ -945,19 +945,19 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
   .city-top .map-shell { height: 100%; min-height: 380px; }
   .city-top .map { height: 100%; min-height: 380px; }
 }
-.glance { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.glance h2 { font-size: 1.1rem; margin: 0; }
-.glance table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.glance th, .glance td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
-.glance th:first-child { text-align: left; padding-left: 0; font-weight: 500; }
-.glance thead th { font-size: .74rem; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; }
-.glance tfoot th, .glance tfoot td { border-bottom: 0; font-weight: 700; }
-.glance td a { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; padding: 0 6px; margin: -7px -6px -7px 0; border-radius: 6px; font-weight: 650; }
-.glance .badge { white-space: normal; text-align: left; }
-.glance tbody th { padding-top: 10px; padding-bottom: 10px; }
-.glance td a:hover { background: var(--brand-tint); }
-.glance .chips { gap: 6px; }
-.glance-note { margin: 0; color: var(--ink-2); }
+.city-glance { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.city-glance h2 { font-size: 1.1rem; margin: 0; }
+.city-glance table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.city-glance th, .glance td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.city-glance th:first-child { text-align: left; padding-left: 0; font-weight: 500; }
+.city-glance thead th { font-size: .74rem; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; }
+.city-glance tfoot th, .glance tfoot td { border-bottom: 0; font-weight: 700; }
+.city-glance td a { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; padding: 0 6px; margin: -7px -6px -7px 0; border-radius: 6px; font-weight: 650; }
+.city-glance .badge { white-space: normal; text-align: left; }
+.city-glance tbody th { padding-top: 10px; padding-bottom: 10px; }
+.city-glance td a:hover { background: var(--brand-tint); }
+.city-glance .chips { gap: 6px; }
+.city-glance-note { margin: 0; color: var(--ink-2); }
 .chip-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 550; background: var(--surface); }
 .chip-link:hover { border-color: var(--brand); color: var(--brand); }
 .chip-link span { color: var(--ink-3); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -993,3 +993,90 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 }
 .page-fsa #schools .cards > .card:only-child > .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); column-gap: 28px; }
 .page-fsa #schools .cards > .card:only-child > .list > li:last-child { border-bottom: 1px solid var(--line); }
+
+/* ---- Board table, what's new, citation box ------------------------------------------------------------- */
+.board-table-wrap { max-height: 78vh; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface); }
+.board-table { font-size: .88rem; }
+.board-table thead th { position: sticky; top: 0; z-index: 2; padding: 0; vertical-align: bottom; white-space: normal; text-transform: none; letter-spacing: 0; }
+.board-table thead th:not([data-sort]) { padding: 8px 10px; font-size: .78rem; }
+.board-table thead button { all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; min-height: 48px; padding: 6px 10px; cursor: pointer; font-size: .78rem; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
+.board-table thead th.n button { align-items: flex-end; text-align: right; }
+.board-table thead button small { display: block; font-weight: 500; color: var(--ink-3); font-size: .72rem; }
+.board-table thead button:hover { background: var(--surface-2); color: var(--ink); }
+.board-table thead button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.board-table thead th[aria-sort] button { color: var(--brand); }
+.board-table thead th[aria-sort="ascending"] button::after { content: "▲"; font-size: .6rem; }
+.board-table thead th[aria-sort="descending"] button::after { content: "▼"; font-size: .6rem; }
+.board-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); font-weight: 600; min-width: 190px; max-width: 280px; }
+.board-table thead th:first-child { left: 0; z-index: 3; }
+.board-table tbody tr:hover th, .board-table tbody tr:hover td { background: var(--surface-2); }
+.board-table td { white-space: nowrap; }
+.roll { margin: 12px 0; max-width: 78ch; }
+.roll h3 { margin: 0 0 6px; }
+.news { list-style: none; margin: 0; padding: 0; max-width: 72ch; }
+.news-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.news-item:first-child { padding-top: 0; }
+.news-item h2 { font-size: 1.15rem; margin: 4px 0 6px; }
+.news-item p { margin: 0; }
+.news-when { color: var(--ink-3); font-size: .86rem; display: flex; gap: 8px; align-items: center; }
+.cite-box { padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-1); background: var(--surface); font-size: .92rem; overflow-wrap: anywhere; }
+
+/* ---- Printing a school page: a short summary for a school council or a meeting ------------------------- */
+.print-only { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  .print-only { display: block; }
+  .page-school { font-size: 9pt; line-height: 1.35; }
+  .page-school .wrap { max-width: none; padding: 0; }
+  .page-school .page-head { padding: 0 0 6pt; background: none; border: 0; }
+  .page-school h1 { font-size: 18pt; margin: 2pt 0; }
+  .page-school h2 { font-size: 11.5pt; margin: 0 0 4pt; }
+  .page-school h3 { font-size: 9.5pt; margin: 0 0 2pt; }
+  html:has(.page-school) { font-size: 11px; }
+  .page-school .block { padding: 7pt 0 0; border: 0; }
+  .page-school h2 { break-after: avoid; }
+  .page-school .crumbs, .page-school .skip, .page-school .btn, .page-school .block-intro, .page-school .note, .page-school .legend,
+  .page-school .legend-inline, .page-school details, .page-school .map, .page-school .head-actions, .page-school [data-website-note],
+  .page-school .sq-key-hint, .page-school .sq-small-n, .page-school .chev, .page-school .ref,
+  .page-school #attendance, .page-school #board-info, .page-school #nearby, .page-school #questions, .page-school #similar,
+  .page-school #supports, .page-school #sources, .page-school #grades, .page-school .chart-card svg + *, .page-school #results-paper { display: none !important; }
+  .page-school .card { padding: 6pt 8pt; border: 1px solid #bbb; border-radius: 4pt; margin: 0 0 6pt; break-inside: avoid; }
+  .page-school .cards { columns: 2; column-gap: 10pt; }
+  .page-school .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4pt 10pt; }
+  .page-school .kpi { padding: 4pt 6pt; border: 1px solid #bbb; border-radius: 4pt; }
+  .page-school .kpi .v { font-size: 13pt; }
+  .page-school .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2pt 10pt; }
+  .page-school .charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt; }
+  .page-school .chart-card { padding: 4pt; border: 1px solid #bbb; border-radius: 4pt; break-inside: avoid; }
+  .page-school .chart-card svg { max-height: 95pt; width: 100%; }
+  .page-school table { font-size: 8.5pt; }
+  .page-school th, .page-school td { padding: 2pt 4pt; }
+  .page-school .ctx-table tbody th div { display: none; }
+  /* student experience: label and the three figures; the track is decoration */
+  .page-school .sq-head, .page-school .sq-q > summary { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 3.4em); gap: 0 8pt; min-height: 0; padding: 1.5pt 0; }
+  .page-school .sq-list-2 .sq-q > summary { grid-template-columns: minmax(0, 1fr) repeat(2, 3.4em); }
+  .page-school .sq-track, .page-school .sq-scale, .page-school .sq-head > span:first-child + span { display: none; }
+  .page-school details.sq-q { display: block !important; }
+  .page-school .sq-q > summary .sq-own, .page-school .sq-q > summary .sq-track { grid-column: auto; grid-row: auto; }
+  .page-school .sq-ref { display: block; }
+  .page-school .sq-label::before { content: none; }
+  .page-school .sq-key { display: none; }
+  .page-school .print-foot { margin-top: 8pt; padding-top: 5pt; border-top: 1px solid #999; font-size: 8pt; color: #333; }
+  .page-school a { color: inherit; text-decoration: none; }
+}
+/* phones: the board table's fixed first column leaves room for the figures */
+@media (max-width: 600px) { .board-table tbody th { min-width: 140px; max-width: 170px; } }
+
+/* ---- Guides, private school pages ---------------------------------------------------------------------- */
+a.guide-card { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
+a.guide-card h2 { font-size: 1.15rem; margin: 0; }
+a.guide-card p { margin: 0; color: var(--ink-2); }
+.guide-go { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 4px; color: var(--brand); font-weight: 650; }
+.guide-go .chev { width: 16px; height: 16px; }
+.guide-sources { padding-left: 18px; }
+.facts-stack { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; }
+.facts-stack dt { color: var(--ink-3); font-size: .8rem; font-weight: 600; }
+.facts-stack dd { margin: 2px 0 0; }
+.doc > * { min-width: 0; } /* a wide table inside a text page scrolls in its own box instead of widening the page */
+.more-ways { margin: 16px 0 0; justify-content: center; }
+.guide-link { margin: -4px 0 12px; }

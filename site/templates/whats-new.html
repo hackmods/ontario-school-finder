@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("What’s new") }}</li></ol>
+  <h1>{{ _("What’s new") }}</h1>
+  <p class="lede" style="margin:0">{{ _h("New data, new pages and fixes, newest first. Data last updated <strong>{when}</strong>.", when=meta.data_updated_human) }}</p>
+</div></div>
+<div class="wrap doc"><div class="doc-main">
+  <ol class="news">
+  {% for e in entries %}
+    <li class="news-item">
+      <p class="news-when"><time datetime="{{ e.date }}">{{ e.when }}</time> <span class="badge">{{ _({"data": "Data", "pages": "Pages", "fix": "Fix"}[e.kind]) }}</span></p>
+      <h2>{{ _(e.title) }}</h2>
+      <p>{{ _(e.text) }}</p>
+    </li>
+  {% endfor %}
+  </ol>
+</div>
+<aside class="doc-aside" aria-label="{{ _('At a glance') }}">
+  <div class="card glance-card">
+    <p class="eyebrow">{{ _("At a glance") }}</p>
+    <dl class="glance">
+      <div><dt>{{ _("Data last updated") }}</dt><dd>{{ meta.data_updated_human }}</dd></div>
+      <div><dt>{{ _("EQAO results") }}</dt><dd>{{ _("{a} to {b}", a=meta.eqao_years[0], b=meta.eqao_years[-1]) }}</dd></div>
+    </dl>
+    <p class="small muted">{{ _("Each source’s own date is on How it works, and on every page that uses it.") }}</p>
+    <div class="doc-actions">
+      <a class="btn btn-sm" href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a>
+      <a class="btn btn-sm btn-ghost" href="{{ u('/corrections/') }}">{{ icon("flag") }}{{ _("Report a correction") }}</a>
+    </div>
+  </div>
+</aside>
+</div>
+{% endblock %}

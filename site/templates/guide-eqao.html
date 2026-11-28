@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{%- import "_guide.html" as g with context -%}
+{% block main %}
+{{ g.head(title, _("What the numbers measure, what they don’t, and how to read them on a school’s page.")) }}
+<div class="wrap doc"><div class="prose doc-main">
+
+<h2 id="what">{{ _("What EQAO tests") }}</h2>
+<p>{{ _("EQAO is the provincial agency that tests Ontario students at four points:") }}</p>
+<ul>
+  <li>{{ _h("<strong>Grade 3</strong> and <strong>Grade 6</strong>: reading, writing and mathematics.") }}</li>
+  <li>{{ _h("<strong>Grade 9</strong>: mathematics.") }}</li>
+  <li>{{ _h("<strong>Grade 10</strong>: the Ontario Secondary School Literacy Test (OSSLT). Passing it, or the literacy course that replaces it, is needed to graduate.") }}</li>
+</ul>
+<p>{{ _("The assessments are written online. They measure reading, writing and math against the Ontario curriculum. They do not measure the arts, science, how safe or welcoming a school is, or how much its students have grown since they arrived.") }}</p>
+
+<h2 id="standard">{{ _("What “met the provincial standard” means") }}</h2>
+<p>{{ _("Each Grade 3, 6 and 9 result is reported on four levels. Level 3 is the provincial standard and Level 4 is above it. Levels 1 and 2 are below it, with Level 2 close. The figure on each school’s page is the share of students at Level 3 or 4.") }}</p>
+<p>{{ _("The standard is a target for being ready for the next grades. EQAO says it is not a pass or a fail, and these results are not on the report card. The OSSLT is different: each student is either successful or not yet successful.") }}</p>
+
+<h2 id="who">{{ _("Who is counted") }}</h2>
+<p>{{ _("Since {year}, EQAO reports results for students who fully took part in the assessment. Students who were exempt or absent are not in the percentage. Each school’s page shows how many students took part where EQAO publishes it.", year=eras.current_from) }}</p>
+
+<h2 id="eras">{{ _("Why the charts start in {year}", year=eras.current_from) }}</h2>
+<p>{{ _("In {year} EQAO moved every assessment online, with a new design and, in mathematics, new standards for the current curriculum. EQAO started new trend lines that year and gives earlier results only as reference points. So this site draws trends from {year} onward and lists the earlier paper-based years separately, never joined to them.", year=eras.current_from) }}</p>
+
+<h2 id="small">{{ _("Why small schools swing") }}</h2>
+<p>{{ _("Each year a different group of children writes the test. In a class of 20, one student is 5 percentage points. A school can move 15 points because three children had a good or a bad day, or because this year’s Grade 3 class is simply a different group from last year’s. Look at several years together before reading anything into a change.") }}</p>
+<p>{{ _h("When fewer than 10 students took part, EQAO withholds the result so no child can be identified. This site shows the code <span class=\"code\">N/R</span> and never fills the gap with a guess.") }}</p>
+
+<h2 id="context">{{ _("Reading a result in context") }}</h2>
+<ul>
+  <li>{{ _h("<strong>Beside the board and Ontario.</strong> Every result here sits next to the median school in the same board and in Ontario for the same year.") }}</li>
+  <li>{{ _h("<strong>Beside who attends.</strong> “About the students” shows what the Ministry publishes about a school’s families. Results follow family circumstances closely, so a school serving more children in lower-income households is not a worse school for scoring lower.") }}</li>
+  <li>{{ _h("<strong>Within one language.</strong> English-language and French-language assessments are different tests on different curricula. EQAO says not to compare them, and this site compares each school only with schools of its own language.") }}</li>
+  <li>{{ _h("<strong>Beside what students say.</strong> EQAO also asks students whether they like reading and math and feel confident. That is on each school’s page under Student experience.") }}</li>
+</ul>
+
+<h2 id="not">{{ _("What a result can’t tell you") }}</h2>
+<p>{{ _("Whether your child will be happy there, how good the teaching is in any one classroom, or how a school supports a child who is ahead or behind. A result is a starting point for questions. Each school’s page ends with questions worth asking the school.") }}</p>
+
+{{ g.sources([
+  (_("EQAO: the assessments"), "https://www.eqao.com/the-assessments/"),
+  (_("EQAO: information for parents"), "https://www.eqao.com/parents/"),
+  (_("EQAO: results, and when a result is withheld"), "https://www.eqao.com/results/"),
+  (_("EQAO: the Ontario Secondary School Literacy Test"), "https://www.eqao.com/the-assessments/osslt/"),
+  (_("EQAO: 2022 provincial results, on the new online assessments"), "https://www.eqao.com/about-eqao/news-release/2022-highlighted-provincial-results/"),
+  (_("EQAO: 2026 provincial results"), "https://www.eqao.com/about-eqao/news-release/assessment-results-2026/"),
+]) }}
+</div>
+{{ g.aside(guides, [("/methodology/#eqao", _("How this site handles EQAO results")), ("/methodology/#codes", _("Codes for missing or withheld values")), ("/compare/", _("Compare schools"))]) }}
+</div>
+{% endblock %}

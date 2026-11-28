@@ -144,13 +144,19 @@ names are searched, as long as the two kinds are never mixed:
 
 ## Status
 
-- [ ] A Student experience (in review: branch `feat/student-experience-compact`)
-- [ ] B Search foundations
-- [ ] C City pages
-- [ ] D Guides
-- [ ] E For school boards, What's new, cite
-- [ ] F Board tools
-- [ ] G Schools like this one
-- [ ] H Print
-- [ ] I Research report
-- [ ] J Private school directory
+- [x] A Student experience (#32, live 2026-11-28)
+- [x] B Search foundations (#33, live 2026-11-28)
+- [x] C City pages (#33, live 2026-11-28)
+- [x] D Guides: three built (reading EQAO results, comparing without rankings, French Immersion entry by board).
+      Three held until a person confirms the Ministry's wording: kindergarten registration, boundaries and
+      out-of-area requests, who can attend Catholic and French-language schools. See
+      [../research-2026-11-28.md](../research-2026-11-28.md).
+- [x] E For school boards, What's new, how to cite
+- [x] F Board tools: sortable tables, CSV per board, space in the board's buildings
+- [x] G Schools like this one (4,530 of 4,945 schools have a list)
+- [x] H Print: a school page prints as 3 pages (it was 31). One or two would mean dropping more.
+- [x] I Research report: [../research-2026-11-28.md](../research-2026-11-28.md). Nothing to build: no provincial
+      open data for closures, capacity, building condition or approved projects.
+- [x] J Private school directory: pages, own section on city and postal-area pages, index.
+      Not done: private schools in site search and as a map layer (both would put them beside public schools
+      in shared lists; needs a design decision first).

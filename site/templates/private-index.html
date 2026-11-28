@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Private schools") }}</li></ol>
+  <h1>{{ _("Private schools in Ontario") }}</h1>
+  <p class="lede" style="margin:0">{{ _("A plain directory of the {n} private schools in the Ministry of Education’s list, so you can see what else is near you. It is separate from the rest of this site on purpose.", n=total|num) }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <div class="note" style="max-width:86ch">{{ icon("info") }}<div>
+    <p>{{ _h('<strong>What you will and won’t find here.</strong> Name, place, level, whether the school offers credits toward the Ontario Secondary School Diploma ({n} do), and its website. No test results, enrolment, class sizes or student background: the Ministry publishes none of these for private schools, and private schools don’t have to write the Grade 3, 6 and 9 EQAO assessments.', n=n_ossd|num) }}</p>
+    <p>{{ _h('The Ministry does not fund, license, accredit or oversee the operation of private schools, and inspects only private high schools that offer, or have applied to offer, diploma credits. <a href="{url}" rel="noopener">What the Ministry says about private schools</a>.', url="https://www.ontario.ca/page/private-schools") }}</p>
+  </div></div>
+</div></section>
+<section class="block" data-filter><div class="wrap">
+  <div class="list-filter" style="margin-top:0">
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="prf">{{ _("Find a private school or a place") }}</label>
+      <input id="prf" type="search" placeholder="{{ _('Find a private school or a place') }}" autocomplete="off" data-filter-input>
+    </div></div>
+    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No private school in the list matches that.') }}"></span>
+  </div>
+  <div data-filter-hide>
+    <h2 style="font-size:1.1rem;margin-top:16px">{{ _("By city or town") }}</h2>
+    <div class="cols cols-tight cols-many">{% for g in groups %}<a href="{% if g.has_page %}{{ u('/city/' ~ g.slug ~ '/') }}#private{% else %}#p-{{ g.slug }}{% endif %}">{{ g.city }} <span>{{ g.rows|length }}</span></a>{% endfor %}</div>
+    <h2 style="font-size:1.1rem;margin-top:28px">{{ _("Places with no publicly funded school") }}</h2>
+    <p class="small muted">{{ _("These places have no city page on this site, so their private schools are listed here.") }}</p>
+    {% for g in groups if not g.has_page %}
+    <div class="city-group" id="p-{{ g.slug }}">
+      <h3>{{ g.city }} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h3>
+      <ul class="tiles">{% for p in g.rows %}
+        <li><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+      {% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+  <div data-filter-reveal hidden>
+  {% for g in groups %}
+  <div class="city-group" data-filter-group>
+    <h2 style="font-size:1.1rem">{% if g.has_page %}<a href="{{ u('/city/' ~ g.slug ~ '/') }}#private">{{ g.city }}</a>{% else %}{{ g.city }}{% endif %} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h2>
+    <ul class="tiles">{% for p in g.rows %}
+      <li data-filter-item="{{ p.name }} {{ g.city }}"><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+    {% endfor %}</ul>
+  </div>
+  {% endfor %}
+  {% if nowhere %}
+  <div class="city-group" data-filter-group>
+    <h2 style="font-size:1.1rem">{{ _("No address in the list") }} <span class="muted small" style="font-weight:500">({{ nowhere|length }})</span></h2>
+    <ul class="tiles">{% for p in nowhere %}
+      <li data-filter-item="{{ p.name }}"><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+    {% endfor %}</ul>
+  </div>
+  {% endif %}
+  </div>
+  <p class="small muted" style="margin-top:20px">{{ src.publisher }} · <a href="{{ src.landing }}" rel="noopener">{{ src.title }}</a> · <a href="{{ src.licence_url }}" rel="noopener">{{ src.licence }}</a> · {{ _("retrieved {date}", date=src.retrieved) }}</p>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}

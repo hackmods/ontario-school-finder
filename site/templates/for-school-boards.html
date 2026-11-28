@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("For school boards") }}</li></ol>
+  <h1>{{ _("For school boards") }}</h1>
+  <p class="lede" style="margin:0">{{ _("For board staff, principals, trustees and school councils: what this site shows about your schools, where it comes from, and how to correct it or send us something better.") }}</p>
+</div></div>
+<div class="wrap doc"><div class="prose doc-main">
+
+<h2 id="what">{{ _("What the site shows") }}</h2>
+<p>{{ _("Ontario School Finder is a free, independent site for families. It puts the public information about each publicly funded school in one place, beside its board and Ontario, with the source and school year on every number. It does not rank schools and never will.") }}</p>
+<p>{{ _h('Your board has a page with its schools, official board results, class sizes and a <a href="{boards}">sortable table you can download</a>. Each school has its own page. Nothing here is collected from students or families.', boards=u('/boards/')) }}</p>
+
+<h2 id="sources">{{ _("Where each figure comes from") }}</h2>
+<ul>
+  <li>{{ _h("<strong>School details</strong> (name, address, grades, phone, website): the Ministry’s monthly school list, which boards report through OnSIS.") }}</li>
+  <li>{{ _h("<strong>EQAO results and the student questionnaire</strong>: EQAO’s open data and the Ministry’s school information file.") }}</li>
+  <li>{{ _h("<strong>Enrolment, class sizes, student population, programs</strong>: Ministry open data, by school year.") }}</li>
+  <li>{{ _h("<strong>Registration, French Immersion entry, transfers, supports, plans and building capacity</strong>: read by hand from your board’s own public pages and long-term plan, with the page linked and the date we read it.") }}</li>
+  <li>{{ _h("<strong>Attendance boundaries</strong>: only the files boards publish themselves; everything else on the maps is labelled as this site’s approximation.") }}</li>
+</ul>
+<p>{{ _h('Every source, its licence and the date we retrieved it is listed on <a href="{url}">How it works</a>. Changes to the site are listed on <a href="{news}">What’s new</a>.', url=u('/methodology/') ~ '#sources', news=u('/whats-new/')) }}</p>
+
+<h2 id="correct">{{ _("If something is wrong") }}</h2>
+<p>{{ _("If a school’s name, address, grades, phone or website is wrong here, it is almost always wrong in the Ministry’s list too. Correcting it in OnSIS fixes it at the source, and it appears here after the Ministry’s next monthly list.") }}</p>
+<p>{{ _h('If this site differs from the source, or a link or a summary of your board’s page is out of date, that is ours to fix, quickly: <a href="{url}">report a correction</a>.', url=u('/corrections/')) }}{% if contact_email %} {{ _h('Or email <a href="mailto:{email}?subject=School%20board%20correction">{email}</a>.', email=contact_email) }}{% endif %}</p>
+
+<h2 id="boundaries">{{ _("Attendance boundaries") }}</h2>
+<p>{{ _("Families ask one question more than any other: which school serves my address? Where a board publishes its attendance areas as a map file, the site shows them, names the board as the source and shows the date of the file. Official areas from {n} boards are shown today, each pending that board’s permission.", n=n_boundary_boards) }}</p>
+<ul>
+  <li>{{ _h("<strong>To share your boundary file</strong>: send a link or a file (any common GIS format), the school year it applies to, and how you would like it credited.") }}</li>
+  <li>{{ _h("<strong>To refuse or withdraw permission</strong>: tell us and your board’s areas come down the same day.") }}</li>
+  <li>{{ _h("<strong>If you only have an address lookup</strong>: send its address and every school page in your board will link to it.") }}</li>
+</ul>
+
+<h2 id="send">{{ _("Send registration and program information directly") }}</h2>
+<p>{{ _("Some board websites refuse automated reading, and this site never works around that. For those boards the registration, French Immersion, transfer and planning sections are empty and say so. If yours is one of them, or your pages have changed, you can send the links yourself:") }}</p>
+<ul>
+  <li>{{ _("kindergarten and new-student registration, and when it opens;") }}</li>
+  <li>{{ _("French Immersion and Extended French: entry grades and which schools offer them;") }}</li>
+  <li>{{ _("out-of-area or cross-boundary requests;") }}</li>
+  <li>{{ _("special education plan, equity and Indigenous education contacts;") }}</li>
+  <li>{{ _("long-term accommodation plan, with building capacities if it has them (capacity is shown for {n} schools so far).", n=n_capacity|num) }}</li>
+</ul>
+<p>{{ _("Each item is shown with a link to your page and the date it was read. The site summarises; it does not copy your text.") }}</p>
+
+<h2 id="similar">{{ _("Schools like this one") }}</h2>
+<p>{{ _h('Most school pages list up to five schools of the same level and language with a similar size and student background, anywhere in Ontario. Results are not used to choose them and no score is shown. It is meant as a fairer starting point than comparing a school with its neighbours. <a href="{url}">How they are chosen</a>.', url=u('/methodology/') ~ '#similar') }}</p>
+
+<h2 id="cite">{{ _("Linking to and citing a page") }}</h2>
+<p>{{ _("You are welcome to link to any page. School, board and city addresses are permanent: a school’s page uses its Ministry school number. To cite a figure, name the original source shown beside it; to cite a page, this is enough:") }}</p>
+<p class="cite-box">{{ _("Ontario School Finder, “{title}”, {url}, viewed {date}.", title=_("Schools in Oakville, Ontario"), url=site_url ~ u('/city/oakville/'), date=today) }}</p>
+<p>{{ _h('The cleaned data behind the site can be <a href="{url}">downloaded</a>, with a source id on every row. Screenshots and printed pages for school council or board meetings are fine; school pages print as a short summary.', url=u('/data/')) }}</p>
+
+<h2 id="remove">{{ _("Taking something down") }}</h2>
+<p>{{ _("Everything shown is already public. Even so, if a board asks for its boundary file, or a summary of one of its pages, to come down, it comes down. Results and other Ministry and EQAO open data stay, shown as published, including the codes for withheld values.") }}</p>
+</div>
+
+<aside class="doc-aside" aria-label="{{ _('At a glance') }}">
+  <div class="card glance-card">
+    <p class="eyebrow">{{ _("At a glance") }}</p>
+    <dl class="glance">
+      <div><dt>{{ _("Who runs it") }}</dt><dd>{{ _("One person, independently. No ads, no tracking, nothing for sale.") }}</dd></div>
+      <div><dt>{{ _("Data last updated") }}</dt><dd>{{ meta.data_updated_human }}</dd></div>
+      <div><dt>{{ _("Rankings") }}</dt><dd>{{ _("None") }}</dd></div>
+    </dl>
+    <div class="doc-actions">
+      {% if contact_email %}<a class="btn btn-sm btn-primary" href="mailto:{{ contact_email }}?subject=School%20board">{{ icon("mail") }}{{ _("Email us") }}</a>{% endif %}
+      <a class="btn btn-sm" href="{{ u('/corrections/') }}">{{ icon("flag") }}{{ _("Report a correction") }}</a>
+      <a class="btn btn-sm btn-ghost" href="{{ u('/boards/') }}">{{ _("Find your board") }}</a>
+    </div>
+  </div>
+</aside>
+</div>
+{% endblock %}

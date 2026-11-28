@@ -24,6 +24,7 @@
 <nav class="subnav is-static" aria-label="{{ _('On this page') }}"><div class="wrap">
   <a href="#schools">{{ _("Schools") }}</a>
   {% if progs %}<a href="#programs">{{ _("Programs") }}</a>{% endif %}
+  {% if private %}<a href="#private">{{ _("Private schools") }}</a>{% endif %}
   <a href="#boards">{{ _("School boards") }}</a>
   {% if fsas %}<a href="#postal-areas">{{ _("Postal areas") }}</a>{% endif %}
   {% if c.near_places %}<a href="#nearby-places">{{ _("Nearby places") }}</a>{% endif %}
@@ -32,7 +33,7 @@
 <section class="block">
   <div class="wrap">
     <div class="city-top">
-      <div class="card glance" id="glance">
+      <div class="card city-glance" id="glance">
         <h2>{{ _("At a glance") }}</h2>
         <table>
           <caption class="visually-hidden">{{ _("Schools in {city} by system and level", city=c.name) }}</caption>
@@ -47,7 +48,7 @@
           {% if glance|length > 1 %}<tfoot><tr><th scope="row">{{ _("Total") }}</th><td>{{ n_el }}</td><td>{{ n_sec }}</td></tr></tfoot>{% endif %}
         </table>
         {% if progs %}<ul class="chips">{% for p in progs %}<li><a class="chip-link" href="#{{ p.key }}">{{ p.title }} <span>{{ p.entries|length }}</span></a></li>{% endfor %}</ul>{% endif %}
-        <p class="small glance-note">{{ _h("Schools whose <strong>address</strong> is in {city}. An address is not an attendance boundary: your home school depends on your street and the board you choose. Each school’s page links to its board’s address lookup.", city=c.name) }}</p>
+        <p class="small city-glance-note">{{ _h("Schools whose <strong>address</strong> is in {city}. An address is not an attendance boundary: your home school depends on your street and the board you choose. Each school’s page links to its board’s address lookup.", city=c.name) }}</p>
       </div>
       <div>
         <div class="map-shell">
@@ -85,13 +86,25 @@
 <section class="block" id="programs">
   <div class="wrap">
     <h2>{{ _("Programs in {city}", city=c.name) }}</h2>
-    <p class="block-intro">{{ _("Schools in {city} listed as offering each program. Each school’s page shows where the label comes from; ask the board about entry grades and whether your address qualifies.", city=c.name) }}</p>
+    <p class="block-intro">{{ _("Schools in {city} listed as offering each program. Each school’s page shows where the label comes from; ask the board about entry grades and whether your address qualifies.", city=c.name) }} <a href="{{ u('/guides/french-immersion-by-board/') }}">{{ _("French Immersion entry grades by school board") }}</a>.</p>
     {% for p in progs %}
     <div class="city-group" id="{{ p.key }}">
       <h3>{{ p.title }} <span class="muted small" style="font-weight:500">({{ p.entries|length }})</span></h3>
       <ul class="tiles">{% for s in p.entries %}<li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}</span></span>{{ icon("chev", "chev") }}</a></li>{% endfor %}</ul>
     </div>
     {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if private %}
+<section class="block" id="private">
+  <div class="wrap">
+    <h2>{{ _("Private schools") }} <span class="badge">{{ private|length }}</span></h2>
+    <p class="block-intro">{{ _h('Listed for reference from the Ministry’s private school list. Private schools are not publicly funded, the Ministry publishes no results for them, and they are not part of any figure or comparison on this site. <a href="{url}">About this list</a>.', url=u('/private-schools/')) }}</p>
+    <ul class="tiles">{% for p in private %}
+      <li><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+    {% endfor %}</ul>
   </div>
 </section>
 {% endif %}

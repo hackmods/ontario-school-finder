@@ -17,6 +17,8 @@ import hashlib
 import json
 import os
 import re
+import csv
+import io
 import shutil
 import statistics
 import sys
@@ -32,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
 import cities  # noqa: E402
+import similar  # noqa: E402
 import family  # noqa: E402
 import i18n  # noqa: E402
 from i18n import _  # noqa: E402
@@ -259,6 +262,8 @@ class Site:
         self.boards = {p.stem: load(p) for p in (DATA / "boards").glob("*.json")}
         self.fsas = {p.stem: load(p) for p in (DATA / "fsa").glob("*.json")}
         self.cities = cities.build(self.schools)
+        self.peers = similar.build(self.schools)
+        self.load_private()
         print(f"loaded {len(self.schools)} schools, {len(self.boards)} boards, {len(self.fsas)} FSAs, {len(self.cities)} cities and towns in {time.time() - t0:.1f}s")
         self.assets = Assets(STATIC)
         self.env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
@@ -293,6 +298,12 @@ class Site:
         self.official_by_board = self._official()
         # hand-checked board records (registration, programs, transfers, supports, planning), inherited by schools
         self.info = family.BoardInfo(HERE / "board-info")
+        # each school's building capacity where its board's plan gives one (hand-transcribed records)
+        self.capacity = {}
+        for bsid, rec in self.info.schools.items():
+            r = next((r for r in rec.get("records", []) if (r.get("facts") or {}).get("capacity_otg")), None)
+            if r:
+                self.capacity[bsid] = {"otg": r["facts"]["capacity_otg"], "title": r.get("title"), "url": r.get("url"), "date": r.get("source_date")}
         self.env.globals.update(program_help=family.PROGRAM_HELP, coverage=family.COVERAGE, grade_label=family.GRADE_LABEL,
                                 board_info_coverage=self.info.coverage())
 
@@ -501,7 +512,7 @@ class Site:
                     latest_eqao=latest_eqao, eqao_span=_("{first} to {last}", first=min(e["year"] for e in s["eqao"]), last=latest_eqao) if latest_eqao else "",
                     context_rows=context_rows, childcare_date=human_date(s["childcare"]["snapshot"]), cs_view=cs_view, grade_view=grade_view,
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"),
-                    crumbs=[(s["board_name"], f"/board/{s['board_number']}/"), (s["name"], None)],
+                    crumbs=[(s["board_name"], f"/board/{s['board_number']}/"), (s["name"], None)], peers=self.peer_view(s),
                     jsonld=json.dumps({k: v for k, v in jsonld.items() if v}, ensure_ascii=False).replace("</", "<\\/"))
 
     def family_view(self, s: dict, *, results: list) -> dict:
@@ -745,7 +756,7 @@ class Site:
                     "board": b["number"], "system": b["system"]}
         places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
         board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
-        self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places,
+        self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools),
                     crumbs=[(_("School boards"), "/boards/"), (b["name"], None)],
                     description=_("{name}: {n} schools, official board results, EQAO medians across its schools and a map, with sources.", name=b["name"], n=len(schools)),
                     safe_view=safe_view, spend_view=spend_view, fsl_enrol=ctx.get("fsl_enrolment"),
@@ -805,12 +816,184 @@ class Site:
         place = f" ({f['place']})" if f["place"] else ""
         fsa_places = Counter(cities.slug(self.schools[x]["city"]) for x in f["in"] if x in self.schools)
         self.render(f"fsa/{f['fsa']}/index.html", "fsa.html", title=_("Schools in postal area {fsa}", fsa=f["fsa"]) + place, page_kind="fsa", map=True,
-                    crumbs=[(_("Postal areas"), "/areas/"), (f["fsa"], None)],
+                    crumbs=[(_("Postal areas"), "/areas/"), (f["fsa"], None)], private=self.private_rows(self.private_by_fsa.get(f["fsa"], [])),
                     fsa_places=[{"slug": k, "name": self.cities[k]["name"], "count": len(self.cities[k]["ids"])} for k, n in fsa_places.most_common() if k in self.cities],
                     description=_("Public schools in and near Ontario postal area {fsa}{place}, grouped by board and level, with 2021 Census context and licensed child care.", fsa=f["fsa"], place=place),
                     f=f, groups=glist, census_kpis=kpis, census_rows=census_rows, near_km=1.5,
                     childcare_date=human_date(next(iter(self.schools.values()))["childcare"]["snapshot"]),
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"))
+
+    # ------------------------------------------------------------------
+    def peer_view(self, s: dict) -> dict | None:
+        """Schools like this one (site/similar.py): similar size and student background, listed A to Z."""
+        ids = [i for i in self.peers.get(s["bsid"], []) if i in self.schools]
+        if len(ids) < 3:
+            return None
+        rows = []
+        for q in sorted((self.schools[i] for i in ids), key=lambda q: plain(q["name"])):
+            e = next((x["value"] for x in reversed(q.get("enrolment") or []) if x.get("value") and not x.get("suppressed")), None)
+            rows.append({"bsid": q["bsid"], "name": q["name"], "city": q["city"], "board_name": q["board_name"], "enrol": e})
+        return {"schools": rows, "compare": "/compare/?ids=" + ",".join([s["bsid"]] + [r["bsid"] for r in rows])}
+
+    def board_table(self, b: dict, schools: list[dict]) -> dict:
+        """One row per school for the board page's sortable tables and its CSV: the latest published figure of each
+        kind, with its school year. Nothing is ranked; the page opens sorted A to Z."""
+        year = self.meta["latest_eqao_year"]
+        cols = {"elementary": ["g3-reading", "g3-writing", "g3-math", "g6-reading", "g6-writing", "g6-math"], "secondary": ["g9-math", "osslt"]}
+        out = {"elementary": [], "secondary": []}
+        cap_n = cap_enrol = cap_otg = 0
+        for s in schools:
+            e = next((x for x in reversed(s.get("enrolment") or []) if x.get("value") and not x.get("suppressed")), None)
+            eq = {x["assessment"]: x for x in s["eqao"] if x["year"] == year and x.get("era") != "paper"}
+            cs = next((c for c in reversed(s.get("class_size") or []) if c.get("primary_avg") is not None), None)
+            cap = self.capacity.get(s["bsid"])
+            full = round(100 * e["value"] / cap["otg"]) if cap and e else None
+            if full is not None:
+                cap_n += 1
+                cap_enrol += e["value"]
+                cap_otg += cap["otg"]
+            row = {"bsid": s["bsid"], "name": s["name"], "city": s["city"], "grades": s["grades"], "level": s["level"],
+                   "enrol": e["value"] if e else None, "enrol_year": e["year"] if e else None,
+                   "eqao": {a: (eq[a]["pct_at_or_above_standard"] if a in eq and eq[a]["pct_at_or_above_standard"] is not None else None) for a in cols[s["level"]]},
+                   "eqao_code": {a: (eq[a].get("code") if a in eq else None) for a in cols[s["level"]]},
+                   "class_avg": cs["primary_avg"] if cs else None, "class_year": cs["year"] if cs else None,
+                   "capacity": cap["otg"] if cap else None, "full": full}
+            out[s["level"]].append(row)
+        labels = {a: (self.meta["assessments"][a]["grade"], self.meta["assessments"][a]["subject"]) for lv in cols.values() for a in lv}
+        enrol_years = Counter(r["enrol_year"] for lv in out.values() for r in lv if r["enrol_year"])
+        class_years = Counter(r["class_year"] for r in out["elementary"] if r["class_year"])
+        roll = None
+        if cap_n:
+            roll = {"schools": cap_n, "of": len(schools), "enrol": cap_enrol, "capacity": cap_otg, "pct": round(100 * cap_enrol / cap_otg),
+                    "over": sum(1 for lv in out.values() for r in lv if r["full"] is not None and r["full"] > 100),
+                    "under": sum(1 for lv in out.values() for r in lv if r["full"] is not None and r["full"] < 60)}
+        return {"levels": [{"key": k, "cols": cols[k], "rows": out[k]} for k in ("elementary", "secondary") if out[k]], "labels": labels, "year": year,
+                "enrol_year": enrol_years.most_common(1)[0][0] if enrol_years else None,
+                "class_year": class_years.most_common(1)[0][0] if class_years else None,
+                "has_capacity": bool(cap_n), "roll": roll, "csv": f"/data/downloads/boards/{b['number']}.csv"}
+
+    def board_csvs(self) -> int:
+        """The same rows as each board page's tables, as a CSV per board (English headers, raw numbers)."""
+        out = DIST / "data" / "downloads" / "boards"
+        out.mkdir(parents=True, exist_ok=True)
+        ids = ["g3-reading", "g3-writing", "g3-math", "g6-reading", "g6-writing", "g6-math", "g9-math", "osslt"]
+        n = 0
+        for b in self.boards.values():
+            schools = sorted((self.schools[x] for x in b["schools"] if x in self.schools), key=lambda s: plain(s["name"]))
+            t = self.board_table(b, schools)
+            buf = io.StringIO()
+            w = csv.writer(buf, lineterminator="\n")
+            w.writerow(["school_number", "school", "board", "level", "grades", "city", "enrolment", "enrolment_year"] +
+                       [f"eqao_{a.replace('-', '_')}_pct_{t['year'].replace('-', '_')}" for a in ids] +
+                       ["primary_class_size_avg", "class_size_year", "capacity_otg_board_plan", "percent_full", "page"])
+            for lv in t["levels"]:
+                for r in lv["rows"]:
+                    w.writerow([r["bsid"], r["name"], b["name"], r["level"], r["grades"] or "", r["city"] or "", r["enrol"] if r["enrol"] is not None else "", r["enrol_year"] or ""] +
+                               [r["eqao"].get(a) if r["eqao"].get(a) is not None else (r["eqao_code"].get(a) or "") for a in ids] +
+                               [r["class_avg"] if r["class_avg"] is not None else "", r["class_year"] or "", r["capacity"] or "", r["full"] if r["full"] is not None else "",
+                                f"{SITE_URL}/school/{r['bsid']}/"])
+            (out / f"{b['number']}.csv").write_text("\ufeff" + buf.getvalue(), encoding="utf-8", newline="")
+            n += 1
+        return n
+
+    # ------------------------------------------------------------------
+    # Private schools: a directory only (pipeline/private.py). Never in search, Compare, medians or any figure.
+    def load_private(self) -> None:
+        self.private, self.private_source = {}, None
+        p = HERE / "private-schools.json"
+        if p.exists():
+            j = json.loads(p.read_text(encoding="utf-8"))
+            self.private = {s["number"]: s for s in j["schools"]}
+            self.private_source = j["source"]
+        links = HERE / "private-links.json"  # website check (scripts/check-school-links.mjs --private): hide links that no longer work
+        if links.exists():
+            j = json.loads(links.read_text(encoding="utf-8"))
+            for num, status in j.get("schools", {}).items():
+                s = self.private.get(num)
+                if s and s.get("website") and status in ("dead", "parked", "elsewhere"):
+                    s["website"], s["website_hidden"] = None, j.get("checked")
+        self.private_by_city, self.private_by_fsa = defaultdict(list), defaultdict(list)
+        for s in sorted(self.private.values(), key=lambda s: plain(s["name"])):
+            if s.get("city"):
+                self.private_by_city[cities.slug(s["city"])].append(s)
+            if s.get("fsa"):
+                self.private_by_fsa[s["fsa"]].append(s)
+
+    PRIVATE_LEVEL = {"elementary": "Elementary", "secondary": "Secondary", "both": "Elementary and secondary"}
+
+    def private_rows(self, items: list[dict]) -> list[dict]:
+        return [{"number": s["number"], "name": s["name"], "city": s.get("city"), "level": self.PRIVATE_LEVEL[s["level"]],
+                 "ossd": s.get("ossd")} for s in items]
+
+    def private_page(self, s: dict) -> None:
+        slug = cities.slug(s.get("city"))
+        city = self.cities.get(slug)
+        addr = ", ".join(x for x in [s.get("address"), s.get("suite") and _("Suite {n}", n=s["suite"]), s.get("city"), "ON", s.get("postal_code")] if x) if s.get("address") else None
+        ld = {"@context": "https://schema.org", "@type": "School", "name": s["name"], "url": f"{SITE_URL}{i18n.CURRENT.url('/private-school/' + s['number'] + '/')}",
+              "telephone": s.get("phone")}
+        if s.get("address"):
+            ld["address"] = {"@type": "PostalAddress", "streetAddress": s["address"], "addressLocality": s.get("city"), "addressRegion": "ON",
+                             "postalCode": s.get("postal_code"), "addressCountry": "CA"}
+        if s.get("lat") is not None:
+            ld["geo"] = {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lon"]}
+        pts = [{"id": s["number"], "n": s["name"], "sys": "other", "x": s["lon"], "y": s["lat"], "in": True, "href": f"/private-school/{s['number']}/"}] if s.get("lat") is not None else []
+        where = _(" in {city}", city=s["city"]) if s.get("city") else ""
+        self.render(f"private-school/{s['number']}/index.html", "private.html", page_kind="private", map=bool(pts),
+                    title=_("{name} (private school)", name=s["name"]),
+                    description=clip(_("{name}, a private school{where}: address, grades level and whether it offers Ontario diploma credits. The Ministry publishes no results for private schools.", name=s["name"], where=where), 160),
+                    crumbs=[(_("Private schools"), "/private-schools/"), (s["name"], None)], ld=[{k: v for k, v in ld.items() if v}],
+                    s=s, addr=addr, level=self.PRIVATE_LEVEL[s["level"]], city=city, has_fsa=s.get("fsa") in self.fsas, src=self.private_source,
+                    others=self.private_rows([x for x in self.private_by_city.get(slug, []) if x is not s][:12]) if slug else [],
+                    n_others=max(0, len(self.private_by_city.get(slug, [])) - 1) if slug else 0,
+                    map_json=json.dumps({"fsa": s["name"], "boundary": None, "schools": pts}, separators=(",", ":")).replace("</", "<\\/"))
+
+    def private_index(self) -> None:
+        groups = []
+        for slug, items in sorted(self.private_by_city.items(), key=lambda kv: plain(kv[1][0]["city"])):
+            groups.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or items[0]["city"], "has_page": slug in self.cities, "rows": self.private_rows(items)})
+        nowhere = [s for s in self.private.values() if not s.get("city")]
+        self.render("private-schools/index.html", "private-index.html", title=_("Private schools in Ontario"), page_kind="private-index",
+                    crumbs=[(_("Private schools"), None)], groups=groups, total=len(self.private), src=self.private_source,
+                    nowhere=self.private_rows(sorted(nowhere, key=lambda s: plain(s["name"]))),
+                    n_ossd=sum(1 for s in self.private.values() if s.get("ossd") == "offers"),
+                    description=_("A directory of Ontario private schools from the Ministry’s list: name, place, level and whether they offer diploma credits. No results are published for private schools, so none are shown."))
+
+    # ------------------------------------------------------------------
+    def guides(self) -> None:
+        """Plain-language guides. Each rests on sources this site already reads (EQAO's own pages, the boards' own pages)."""
+        fi = []
+        missing = []
+        by_number = {b["number"]: b for b in self.boards.values()}  # self.boards is keyed by file name (lower case)
+        for num, b in sorted(self.info.boards.items(), key=lambda kv: plain(kv[1]["name"])):
+            board = by_number.get(num)
+            if not board or board.get("language") != "English":
+                continue
+            recs = [self.info.localize(r) for r in b["records"] if r.get("program") == "french-immersion" and "elementary" in r.get("applies", ["elementary", "secondary"])]
+            grades = family.entry_grades(recs)
+            if not grades:
+                missing.append({"number": num, "name": board["name"]})
+                continue
+            first = next((r for r in recs if (r.get("facts") or {}).get("entry_grades")), recs[0])
+            fi.append({"number": num, "name": board["name"], "grades": family.grade_words(grades), "url": first.get("url"), "title": first.get("title"),
+                       "verified": first.get("verified") or b.get("checked")})
+        collected = set(self.info.boards)
+        not_collected = [{"number": b["number"], "name": b["name"]} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"]))
+                         if b["number"] not in collected and b.get("language") == "English" and len(b["schools"]) > 3]
+        pages = [
+            ("reading-eqao-results", "guide-eqao.html", _("How to read EQAO results"), _("What the Grade 3, 6, 9 and 10 assessments measure, what “provincial standard” means, why small schools swing, and why 2021-22 started a new trend line.")),
+            ("comparing-schools-without-rankings", "guide-rankings.html", _("Comparing schools without rankings"), _("Why this site doesn’t rank schools, what EQAO says about rankings, and four fairer ways to compare.")),
+            ("french-immersion-by-board", "guide-fi.html", _("French Immersion entry grades by school board"), _("The grade French Immersion starts in at each Ontario English-language board, with a link to the board’s own page and the date it was read.")),
+        ]
+        listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
+        self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
+                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, and French Immersion entry grades by board."))
+        for slug, tpl, title, desc in pages:
+            self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
+                        guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
+                        eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
+                        ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
+                             "dateModified": (self.meta.get("data_updated") or "")[:10], "author": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
+                             "mainEntityOfPage": SITE_URL + i18n.CURRENT.url(f"/guides/{slug}/")}])
 
     # ------------------------------------------------------------------
     def city_page(self, c: dict) -> None:
@@ -862,7 +1045,7 @@ class Site:
         self.render(f"city/{c['slug']}/index.html", "city.html", page_kind="city", map=True,
                     title=_("Schools in {city}, Ontario", city=name), description=clip(desc, 160),
                     crumbs=[(_("Cities and towns"), "/cities/"), (name, None)],
-                    c=c, n=n, n_el=n_el, n_sec=n - n_el, glance=glance, groups=glist, progs=plist, boards=blist, small=len(own) < cities.SMALL,
+                    c=c, n=n, n_el=n_el, n_sec=n - n_el, glance=glance, private=self.private_rows(self.private_by_city.get(c["slug"], [])), groups=glist, progs=plist, boards=blist, small=len(own) < cities.SMALL,
                     fsas=[{"fsa": f, "place": self.fsas[f].get("place")} for f in c["fsas"] if f in self.fsas],
                     sources=[self.sources[i] for i in src_ids],
                     map_json=json.dumps({"fsa": name, "boundary": None, "schools": pts}, separators=(",", ":")).replace("</", "<\\/"))
@@ -940,11 +1123,23 @@ class Site:
                          "creator": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
                          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "name": str(d["title"]), "contentUrl": SITE_URL + d["href"]} for d in downloads]}],
                     description=_("Download Ontario school data as CSV and JSON with a source id on every row."))
+        news = json.loads((HERE / "whats-new.json").read_text(encoding="utf-8"))
+        self.render("whats-new/index.html", "whats-new.html", title=_("What’s new"), page_kind="whats-new", crumbs=[(_("What’s new"), None)],
+                    entries=[{**e, "when": human_date(e["date"])} for e in sorted(news["entries"], key=lambda e: e["date"], reverse=True)],
+                    description=_("Dated notes on what changed on Ontario School Finder: new data, new pages and fixes."))
+        self.render("for-school-boards/index.html", "for-school-boards.html", title=_("For school boards"), page_kind="for-boards", crumbs=[(_("For school boards"), None)],
+                    contact_email=CONTACT_EMAIL, corrections_url=CORRECTIONS_URL, n_boundary_boards=len({x["board"] for x in self.meta.get("official_boundaries", [])}),
+                    n_capacity=len(self.capacity), today=human_date(date.today().isoformat()),
+                    description=_("For school board staff, principals and trustees: where each figure comes from, how to correct it, how to send boundary files or registration information, and how to cite a page."))
+        self.private_index()
+        self.guides()
         self.render("404.html", "404.html", title=_("Page not found"), page_kind="404", path="/404.html")
 
     # ------------------------------------------------------------------
     def extras(self) -> None:
-        urls = ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/"]
+        urls = ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
+                "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/"]
+        urls += [f"/private-school/{n}/" for n in sorted(self.private)]
         urls += [f"/city/{c}/" for c in sorted(self.cities)]
         urls += [f"/board/{b['number']}/" for b in self.boards.values()]
         urls += [f"/fsa/{f}/" for f in self.fsas]
@@ -1079,12 +1274,15 @@ def main() -> int:
             site.fsa_page(f)
         for c in site.cities.values():
             site.city_page(c)
+        for s in site.private.values():
+            site.private_page(s)
         site.index_pages()
     missing = sorted(i18n.CURRENT.missing)
     (HERE / "i18n" / "missing-fr.txt").write_text("".join(m + "\n" for m in missing), encoding="utf-8")
     site.set_lang("en")
     copy_static_and_data()
     site.index_with_board_lists()
+    site.board_csvs()
     split_board_areas()
     if not version_scripts(DIST / "static" / "js", site.assets.js_v):
         raise SystemExit("version_scripts found no imports to version: check _IMPORT_RE against site/static/js")
@@ -1093,7 +1291,7 @@ def main() -> int:
     (DIST / "data" / "context-medians.json").write_text(site.ctx_json, encoding="utf-8")
     gz = precompress()
     counts = {"school": len(list((DIST / "school").glob("*/index.html"))), "board": len(list((DIST / "board").glob("*/index.html"))),
-              "fsa": len(list((DIST / "fsa").glob("*/index.html"))), "city": len(list((DIST / "city").glob("*/index.html")))}
+              "fsa": len(list((DIST / "fsa").glob("*/index.html"))), "city": len(list((DIST / "city").glob("*/index.html"))), "private": len(list((DIST / "private-school").glob("*/index.html")))}
     (DIST / "build.json").write_text(json.dumps({"built": datetime.now().isoformat(timespec="seconds"), "pages": site.pages, **counts}), encoding="utf-8")
     print(f"generated {site.pages} pages ({counts}) and {gz} gzip files in {time.time() - t0:.1f}s -> {DIST}")
     return 0

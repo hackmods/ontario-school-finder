@@ -49,6 +49,18 @@
   </div>
 </section>
 
+{% if private %}
+<section class="block" id="private">
+  <div class="wrap">
+    <h2>{{ _("Private schools") }} <span class="badge">{{ private|length }}</span></h2>
+    <p class="block-intro">{{ _h('Listed for reference from the Ministry’s private school list. Private schools are not publicly funded, the Ministry publishes no results for them, and they are not part of any figure or comparison on this site. <a href="{url}">About this list</a>.', url=u('/private-schools/')) }}</p>
+    <ul class="tiles">{% for p in private %}
+      <li><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+    {% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+
 {% if f.census %}
 <section class="block" id="area">
   <div class="wrap">

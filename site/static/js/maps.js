@@ -110,14 +110,14 @@ export function pointsFC(rows) {
       type: "Feature",
       geometry: { type: "Point", coordinates: [r.x, r.y] },
       properties: { id: r.id, n: r.n, sys: r.sys, l: r.l || "", g: r.g || "", c: r.c || "", bn: r.bn || "", in: r.in ?? true, main: !!r.main,
-        lang: r.lang || "", fi: r.fi || 0, fb: r.fb || 0, ef: r.ef || 0, sh: r.sh || 0 },
+        lang: r.lang || "", fi: r.fi || 0, fb: r.fb || 0, ef: r.ef || 0, sh: r.sh || 0, href: r.href || "" },
     })),
   };
 }
 
 export function popupHTML(p) {
   const sub = [levelName(p.l), gradesText(p.g), t(SYSTEMS[p.sys] || "")].filter(Boolean).join(" · ");
-  return `<div class="pop"><div class="t">${esc(p.n)}</div><div class="s">${esc(sub)}${p.c ? ` · ${esc(p.c)}` : ""}</div>${badgesHTML(p)}<a href="${u(`/school/${encodeURIComponent(p.id)}/`)}">${t("View school →")}</a></div>`;
+  return `<div class="pop"><div class="t">${esc(p.n)}</div><div class="s">${esc(sub)}${p.c ? ` · ${esc(p.c)}` : ""}</div>${badgesHTML(p)}<a href="${u(p.href || `/school/${encodeURIComponent(p.id)}/`)}">${t("View school →")}</a></div>`;
 }
 
 /**
