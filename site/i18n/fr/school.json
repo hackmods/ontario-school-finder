@@ -231,5 +231,11 @@
   "English-language schools": "écoles de langue anglaise",
   "French-language schools": "écoles de langue française",
   "Space in the building": "Espace dans le bâtiment",
-  "This school’s capacity from the board’s plan is shown with its <a href=\"#enrolment\">enrolment</a>.": "La capacité de cette école selon le plan du conseil figure avec son <a href=\"#enrolment\">effectif</a>."
+  "This school’s capacity from the board’s plan is shown with its <a href=\"#enrolment\">enrolment</a>.": "La capacité de cette école selon le plan du conseil figure avec son <a href=\"#enrolment\">effectif</a>.",
+  "What students said about themselves in EQAO’s questionnaire: their own views, not a measure of the school’s quality.": "Ce que les élèves ont dit d’eux-mêmes dans le questionnaire de l’OQRE : leurs propres points de vue, et non une mesure de la qualité de l’école.",
+  "Students answered the questionnaire when they wrote the assessment. The <strong>whole board</strong> and <strong>Ontario</strong> figures are EQAO’s figures for every student who answered there, not medians of schools. Earlier years are shown only when EQAO asked the same question with the same answers; each year is a different group of students.": "Les élèves ont répondu au questionnaire au moment de l’évaluation. Les chiffres de <strong>l’ensemble du conseil</strong> et de <strong>l’Ontario</strong> sont ceux de l’OQRE pour tous les élèves qui y ont répondu, et non des médianes d’écoles. Les années précédentes ne sont indiquées que lorsque l’OQRE a posé la même question avec les mêmes réponses ; chaque année correspond à un groupe d’élèves différent.",
+  "Share of students who agreed. Tap a line for the exact question, earlier years and every answer.": "Proportion des élèves qui étaient d’accord. Touchez une ligne pour voir la question exacte, les années précédentes et toutes les réponses.",
+  "A small group: one student is about {p} points, so small gaps mean little.": "Un petit groupe : un seul élève représente environ {p} points, donc les petits écarts ne veulent pas dire grand-chose.",
+  "Counted as agreeing:": "Réponses comptées comme un accord :",
+  "How to read this": "Comment lire ces chiffres"
 }
