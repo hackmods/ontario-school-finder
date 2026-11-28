@@ -35,6 +35,9 @@
 <link rel="stylesheet" href="{{ asset(maplibre_dir ~ '/maplibre-gl.css') }}">
 {%- endif %}
 <script src="{{ asset('js/theme.js') }}"></script>
+{%- for x in ld %}
+<script type="application/ld+json">{{ x|safe }}</script>
+{%- endfor %}
 {%- block head %}{% endblock %}
 </head>
 <body class="page-{{ page_kind }}">
@@ -65,7 +68,7 @@
       {%- endif %}
       <a href="{{ u('/map/') }}"{% if page_kind == "map" %} aria-current="page"{% endif %}>{{ _("Map") }}</a>
       <a href="{{ u('/boards/') }}"{% if page_kind in ("boards", "board") %} aria-current="page"{% endif %}>{{ _("Boards") }}</a>
-      <a href="{{ u('/areas/') }}"{% if page_kind in ("areas", "fsa") %} aria-current="page"{% endif %}>{{ _("Areas") }}</a>
+      <a href="{{ u('/areas/') }}"{% if page_kind in ("areas", "fsa", "cities", "city") %} aria-current="page"{% endif %}>{{ _("Areas") }}</a>
       <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }}<span class="badge-count" data-compare-count hidden>0</span></a>
       <a href="{{ u('/methodology/') }}"{% if page_kind == "methodology" %} aria-current="page"{% endif %}>{{ _("How it works") }}</a>
     </nav>
@@ -82,6 +85,7 @@
       <a href="{{ u('/search/') }}">{{ _("Search") }}</a>
       <a href="{{ u('/map/') }}">{{ _("Map") }}</a>
       <a href="{{ u('/boards/') }}">{{ _("School boards") }}</a>
+      <a href="{{ u('/cities/') }}">{{ _("Cities and towns") }}</a>
       <a href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a>
       <a href="{{ u('/compare/') }}">{{ _("Compare") }} <span class="badge-count" data-compare-count hidden>0</span></a>
       <a href="{{ u('/methodology/') }}">{{ _("How it works") }}</a>
@@ -116,7 +120,7 @@
       </div>
       <div>
         <h2>{{ _("Explore") }}</h2>
-        <ul><li><a href="{{ u('/search/') }}">{{ _("Search") }}</a></li><li><a href="{{ u('/map/') }}">{{ _("Map") }}</a></li><li><a href="{{ u('/boards/') }}">{{ _("School boards") }}</a></li><li><a href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a></li><li><a href="{{ u('/compare/') }}">{{ _("Compare") }}</a></li></ul>
+        <ul><li><a href="{{ u('/search/') }}">{{ _("Search") }}</a></li><li><a href="{{ u('/map/') }}">{{ _("Map") }}</a></li><li><a href="{{ u('/boards/') }}">{{ _("School boards") }}</a></li><li><a href="{{ u('/cities/') }}">{{ _("Cities and towns") }}</a></li><li><a href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a></li><li><a href="{{ u('/compare/') }}">{{ _("Compare") }}</a></li></ul>
       </div>
       <div>
         <h2>{{ _("Trust") }}</h2>

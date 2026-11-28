@@ -31,6 +31,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
+import cities  # noqa: E402
 import family  # noqa: E402
 import i18n  # noqa: E402
 from i18n import _  # noqa: E402
@@ -78,6 +79,9 @@ CORRECTIONS_URL = os.environ.get("CORRECTIONS_URL", "").strip() or f"{REPO_URL}/
 # An optional tip jar: a plain link (no widget, no third-party script), so the privacy promise holds
 _support = os.environ.get("SUPPORT_URL", "").strip()
 SUPPORT_URL = "" if _support.lower() == "off" else (_support or "https://buymeacoffee.com/ryanmorris")
+# IndexNow (Bing and others): a public key that proves the site sent a change ping. "off" disables the key file.
+_indexnow = os.environ.get("INDEXNOW_KEY", "5e0cb0c1d7aa87b1fa3d9d307cb74fc3").strip()
+INDEXNOW_KEY = "" if _indexnow.lower() == "off" else _indexnow
 OPERATOR = os.environ.get("OPERATOR", "").strip() or "Ontario School Finder is built and run by Ryan Morris, independently, for Ontario families."
 
 ASSESSMENT_ORDER = ["g3-reading", "g3-writing", "g3-math", "g6-reading", "g6-writing", "g6-math", "g9-math", "g9-math-academic", "g9-math-applied", "osslt"]
@@ -254,7 +258,8 @@ class Site:
                 s["website_note"] = {**bad, "checked": links["checked"]}
         self.boards = {p.stem: load(p) for p in (DATA / "boards").glob("*.json")}
         self.fsas = {p.stem: load(p) for p in (DATA / "fsa").glob("*.json")}
-        print(f"loaded {len(self.schools)} schools, {len(self.boards)} boards, {len(self.fsas)} FSAs in {time.time() - t0:.1f}s")
+        self.cities = cities.build(self.schools)
+        print(f"loaded {len(self.schools)} schools, {len(self.boards)} boards, {len(self.fsas)} FSAs, {len(self.cities)} cities and towns in {time.time() - t0:.1f}s")
         self.assets = Assets(STATIC)
         self.env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
                                trim_blocks=True, lstrip_blocks=True)
@@ -263,7 +268,7 @@ class Site:
         self.env.globals.update(
             asset=self.assets, meta=self.meta, site_url=SITE_URL, pct=pct, contact_email=CONTACT_EMAIL, source_series=source_series, repo_url=REPO_URL, support_url=SUPPORT_URL,
             code_text=lambda c: i18n.CURRENT(codes.get(c, {}).get("explain", "")) if c else "",
-            locators=loc["boards"], locators_checked=loc["checked"], maplibre_dir=maplibre_dir(),
+            locators=loc["boards"], locators_checked=loc["checked"], maplibre_dir=maplibre_dir(), city_slug=cities.slug,
         )
         self.env.filters["month_year"] = month_year
         self.env.filters["listing"] = listing
@@ -336,6 +341,15 @@ class Site:
             rel = f"{lang}/{rel}"
         ctx["path"] = i18n.CURRENT.url(en_path)
         ctx["alternates"] = {lg: (en_path if lg == "en" else f"/{lg}{en_path}") for lg in i18n.LANGS}
+        ld = list(ctx.pop("ld", None) or [])
+        crumbs = ctx.pop("crumbs", None)
+        if crumbs:
+            # the visible breadcrumb, as data for search engines
+            trail = [(_("Home"), "/")] + list(crumbs)
+            ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": str(name), "item": SITE_URL + i18n.CURRENT.url(href or en_path)}
+                for i, (name, href) in enumerate(trail, 1)]})
+        ctx["ld"] = [json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") for x in ld]
         ctx.setdefault("description", _("Find Ontario public schools by name, city or postal code. EQAO results in context, with a source for every number."))
         html = self.env.get_template(template).render(**ctx)
         if "<pre" not in html:
@@ -487,6 +501,7 @@ class Site:
                     latest_eqao=latest_eqao, eqao_span=_("{first} to {last}", first=min(e["year"] for e in s["eqao"]), last=latest_eqao) if latest_eqao else "",
                     context_rows=context_rows, childcare_date=human_date(s["childcare"]["snapshot"]), cs_view=cs_view, grade_view=grade_view,
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"),
+                    crumbs=[(s["board_name"], f"/board/{s['board_number']}/"), (s["name"], None)],
                     jsonld=json.dumps({k: v for k, v in jsonld.items() if v}, ensure_ascii=False).replace("</", "<\\/"))
 
     def family_view(self, s: dict, *, results: list) -> dict:
@@ -728,7 +743,10 @@ class Site:
                                               "pct": round(100 * spend["parts"].get(k, 0) / spend["per_student"])} for k, l, w in parts if spend["parts"].get(k, 0) > 0]}
         map_data = {"schools": [{"id": s["bsid"], "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "l": "E" if s["level"] == "elementary" else "S", "g": s["grades"], **self.pt_flags(s)} for s in schools],
                     "board": b["number"], "system": b["system"]}
-        self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True,
+        places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
+        board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
+        self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places,
+                    crumbs=[(_("School boards"), "/boards/"), (b["name"], None)],
                     description=_("{name}: {n} schools, official board results, EQAO medians across its schools and a map, with sources.", name=b["name"], n=len(schools)),
                     safe_view=safe_view, spend_view=spend_view, fsl_enrol=ctx.get("fsl_enrolment"),
                     b=b, schools=rows, school_groups=school_groups, cs_board=cs_board, indicators=indicators, indicator_releases=releases, headline=headline, medians=medians, medians_paper=medians_paper, board_info=self.board_records(b["number"]), board_sq=self.sq_view(b),
@@ -785,27 +803,101 @@ class Site:
                 pts.append({"id": bsid, "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "in": inside, "g": s["grades"], "l": "E" if s["level"] == "elementary" else "S", **self.pt_flags(s)})
         map_data = {"fsa": f["fsa"], "boundary": f["boundary"], "schools": pts}
         place = f" ({f['place']})" if f["place"] else ""
+        fsa_places = Counter(cities.slug(self.schools[x]["city"]) for x in f["in"] if x in self.schools)
         self.render(f"fsa/{f['fsa']}/index.html", "fsa.html", title=_("Schools in postal area {fsa}", fsa=f["fsa"]) + place, page_kind="fsa", map=True,
+                    crumbs=[(_("Postal areas"), "/areas/"), (f["fsa"], None)],
+                    fsa_places=[{"slug": k, "name": self.cities[k]["name"], "count": len(self.cities[k]["ids"])} for k, n in fsa_places.most_common() if k in self.cities],
                     description=_("Public schools in and near Ontario postal area {fsa}{place}, grouped by board and level, with 2021 Census context and licensed child care.", fsa=f["fsa"], place=place),
                     f=f, groups=glist, census_kpis=kpis, census_rows=census_rows, near_km=1.5,
                     childcare_date=human_date(next(iter(self.schools.values()))["childcare"]["snapshot"]),
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"))
 
     # ------------------------------------------------------------------
+    def city_page(self, c: dict) -> None:
+        """Every school whose address is in this city or town, grouped the way families choose: by system and level."""
+        own = [self.schools[i] for i in c["ids"]]
+        rows = [(s, True) for s in own]
+        if len(own) < cities.SMALL:
+            # a small place: also the closest schools outside it, so the page answers "what else is near"
+            near = {}
+            for s in own:
+                for n in s.get("nearby") or []:
+                    if n["bsid"] in self.schools and n["bsid"] not in c["ids"] and n["km"] < near.get(n["bsid"], 1e9):
+                        near[n["bsid"]] = n["km"]
+            rows += [(self.schools[i], False) for i, km in sorted(near.items(), key=lambda kv: kv[1])[:8]]
+        groups = defaultdict(list)
+        progs = defaultdict(list)
+        for s, inside in rows:
+            badges = family.program_badges(s, self.info.board_listed(s))
+            e = {"bsid": s["bsid"], "name": s["name"], "board_name": s["board_name"], "grades": s["grades"], "inside": inside, "badges": badges,
+                 "place": None if inside else self.cities.get(cities.slug(s["city"]), {}).get("name", s["city"])}
+            groups[(s["system"], s["level"])].append(e)
+            if inside:
+                for b in badges:
+                    if b["key"] in ("french-immersion", "extended-french", "shsm"):
+                        progs[b["key"]].append(e)
+        glist = []
+        for system in SYSTEM_ORDER:
+            for level in ("elementary", "secondary"):
+                items = sorted(groups.get((system, level), []), key=lambda x: (not x["inside"], x["name"]))
+                if items:
+                    glist.append({"system": system, "system_label": self.meta["systems"][system], "level": level, "entries": items,
+                                  "count": sum(1 for x in items if x["inside"])})
+        prog_titles = {"french-immersion": _("French Immersion"), "extended-french": _("Extended French"), "shsm": _("Specialist High Skills Major (SHSM)")}
+        plist = [{"key": k, "title": prog_titles[k], "entries": sorted(progs[k], key=lambda x: x["name"])} for k in prog_titles if progs.get(k)]
+        boards = Counter((s["board_number"], s["board_name"]) for s in own)
+        blist = [{"number": num, "name": name, "count": k} for (num, name), k in sorted(boards.items(), key=lambda kv: (-kv[1], kv[0][1]))]
+        n_el = sum(1 for s in own if s["level"] == "elementary")
+        n = len(own)
+        # the place at a glance: how many schools each system has here, by level (each number jumps to its list)
+        by_sys = Counter((s["system"], s["level"]) for s in own)
+        glance = [{"system": k, "label": self.meta["systems"][k], "el": by_sys.get((k, "elementary"), 0), "sec": by_sys.get((k, "secondary"), 0)}
+                  for k in SYSTEM_ORDER if by_sys.get((k, "elementary")) or by_sys.get((k, "secondary"))]
+        pts = [{"id": s["bsid"], "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "in": inside, "g": s["grades"],
+                "l": "E" if s["level"] == "elementary" else "S", **self.pt_flags(s)} for s, inside in rows if s.get("lat") is not None]
+        src_ids = sorted({s["contact_source"] for s in own if s.get("contact_source") in self.sources})
+        name = c["name"]
+        desc = (_("1 publicly funded school in {city}, Ontario, and the closest schools nearby: grades, board, programs and EQAO results in context.", city=name) if n == 1 else
+                _("All {n} publicly funded schools in {city}, Ontario: elementary and secondary, public and Catholic, English and French, with French Immersion, boards and postal areas.", n=n, city=name))
+        self.render(f"city/{c['slug']}/index.html", "city.html", page_kind="city", map=True,
+                    title=_("Schools in {city}, Ontario", city=name), description=clip(desc, 160),
+                    crumbs=[(_("Cities and towns"), "/cities/"), (name, None)],
+                    c=c, n=n, n_el=n_el, n_sec=n - n_el, glance=glance, groups=glist, progs=plist, boards=blist, small=len(own) < cities.SMALL,
+                    fsas=[{"fsa": f, "place": self.fsas[f].get("place")} for f in c["fsas"] if f in self.fsas],
+                    sources=[self.sources[i] for i in src_ids],
+                    map_json=json.dumps({"fsa": name, "boundary": None, "schools": pts}, separators=(",", ":")).replace("</", "<\\/"))
+
+    def cities_index(self) -> None:
+        letters = defaultdict(list)
+        for c in self.cities.values():
+            letters[c["slug"][0].upper()].append({"slug": c["slug"], "name": c["name"], "count": len(c["ids"])})
+        biggest = sorted(self.cities.values(), key=lambda c: (-len(c["ids"]), c["name"]))[:24]
+        self.render("cities/index.html", "cities.html", title=_("Cities and towns"), page_kind="cities",
+                    description=_("Every Ontario city and town with a publicly funded school: pick a place to see its schools by level, system and program."),
+                    crumbs=[(_("Cities and towns"), None)],
+                    groups=[{"letter": k, "entries": sorted(v, key=lambda x: x["slug"])} for k, v in sorted(letters.items())],
+                    biggest=[{"slug": c["slug"], "name": c["name"], "count": len(c["ids"])} for c in biggest], total=len(self.cities))
+
+    # ------------------------------------------------------------------
     def index_pages(self) -> None:
         self.render("index.html", "home.html", title=_("Ontario School Finder — find a school, see the facts in context"), home=True, page_kind="home",
-                    og_title="Ontario School Finder", hero=self.hero)
+                    og_title="Ontario School Finder", hero=self.hero,
+                    ld=[{"@context": "https://schema.org", "@type": "WebSite", "name": "Ontario School Finder", "url": SITE_URL + i18n.CURRENT.url("/"),
+                         "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
+                         "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": SITE_URL + i18n.CURRENT.url("/search/") + "?q={search_term_string}"},
+                                             "query-input": "required name=search_term_string"}}])
+        self.cities_index()
         groups = []
         for system in SYSTEM_ORDER:
             bs = [b for b in self.boards_index if b["sys"] == system]
             if bs:
                 groups.append({"system": system, "label": self.meta["systems"][system], "boards": [{"number": b["n"], "name": b["name"], "count": b["count"]} for b in bs]})
-        self.render("boards/index.html", "boards.html", title=_("School boards"), page_kind="boards", groups=groups,
+        self.render("boards/index.html", "boards.html", title=_("School boards"), page_kind="boards", groups=groups, crumbs=[(_("School boards"), None)],
                     description=_("All Ontario school boards and school authorities, grouped by English/French and public/Catholic."))
         areas = defaultdict(list)
         for a in self.fsa_index:
             areas[a["f"][0]].append({"fsa": a["f"], "place": a["p"], "count": a["count"]})
-        self.render("areas/index.html", "areas.html", title=_("Postal areas"), page_kind="areas",
+        self.render("areas/index.html", "areas.html", title=_("Postal areas"), page_kind="areas", crumbs=[(_("Postal areas"), None)],
                     groups=[{"letter": k, "label": _(REGION_LABEL.get(k, "")), "entries": v} for k, v in sorted(areas.items())],
                     description=_("Every Ontario forward sortation area (first three characters of a postal code) with its schools."))
         self.render("search/index.html", "search.html", title=_("Search"), page_kind="search")
@@ -840,13 +932,20 @@ class Site:
         ]:
             p = DATA / "downloads" / name
             downloads.append({"href": f"/data/downloads/{name}", "title": title, "desc": desc, "size": _("{n} MB", n=f"{p.stat().st_size / 1e6:.1f}") if p.stat().st_size > 1e5 else _("{n} KB", n=p.stat().st_size // 1024)})
-        self.render("data/index.html", "data.html", title=_("Download the data"), page_kind="data", downloads=downloads,
+        self.render("data/index.html", "data.html", title=_("Download the data"), page_kind="data", downloads=downloads, crumbs=[(_("Data"), None)],
+                    ld=[{"@context": "https://schema.org", "@type": "Dataset", "name": str(_("Ontario School Finder data downloads")),
+                         "description": str(_("Download Ontario school data as CSV and JSON with a source id on every row.")),
+                         "url": SITE_URL + i18n.CURRENT.url("/data/"), "isAccessibleForFree": True, "dateModified": (self.meta.get("data_updated") or "")[:10],
+                         "spatialCoverage": {"@type": "Place", "name": "Ontario, Canada"},
+                         "creator": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
+                         "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "name": str(d["title"]), "contentUrl": SITE_URL + d["href"]} for d in downloads]}],
                     description=_("Download Ontario school data as CSV and JSON with a source id on every row."))
         self.render("404.html", "404.html", title=_("Page not found"), page_kind="404", path="/404.html")
 
     # ------------------------------------------------------------------
     def extras(self) -> None:
-        urls = ["/", "/search/", "/map/", "/boards/", "/areas/", "/compare/", "/methodology/", "/about/", "/data/"]
+        urls = ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/"]
+        urls += [f"/city/{c}/" for c in sorted(self.cities)]
         urls += [f"/board/{b['number']}/" for b in self.boards.values()]
         urls += [f"/fsa/{f}/" for f in self.fsas]
         urls += [f"/school/{s}/" for s in self.schools]
@@ -860,6 +959,9 @@ class Site:
         sm.append("</urlset>")
         (DIST / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
         (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+        if INDEXNOW_KEY:
+            # IndexNow asks for the key as a text file at the site root; scripts/indexnow.mjs reads it back before pinging
+            (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
         shutil.copy2(STATIC / "favicon.ico", DIST / "favicon.ico")  # browsers and crawlers still ask for /favicon.ico
         manifest = {
             "name": "Ontario School Finder", "short_name": "School Finder", "start_url": "/?source=app", "scope": "/",
@@ -975,6 +1077,8 @@ def main() -> int:
             site.board_page(b)
         for f in site.fsas.values():
             site.fsa_page(f)
+        for c in site.cities.values():
+            site.city_page(c)
         site.index_pages()
     missing = sorted(i18n.CURRENT.missing)
     (HERE / "i18n" / "missing-fr.txt").write_text("".join(m + "\n" for m in missing), encoding="utf-8")
@@ -989,7 +1093,7 @@ def main() -> int:
     (DIST / "data" / "context-medians.json").write_text(site.ctx_json, encoding="utf-8")
     gz = precompress()
     counts = {"school": len(list((DIST / "school").glob("*/index.html"))), "board": len(list((DIST / "board").glob("*/index.html"))),
-              "fsa": len(list((DIST / "fsa").glob("*/index.html")))}
+              "fsa": len(list((DIST / "fsa").glob("*/index.html"))), "city": len(list((DIST / "city").glob("*/index.html")))}
     (DIST / "build.json").write_text(json.dumps({"built": datetime.now().isoformat(timespec="seconds"), "pages": site.pages, **counts}), encoding="utf-8")
     print(f"generated {site.pages} pages ({counts}) and {gz} gzip files in {time.time() - t0:.1f}s -> {DIST}")
     return 0

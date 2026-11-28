@@ -34,6 +34,7 @@
 <section class="block" id="schools">
   <div class="wrap">
     <h2>{{ _("Schools in and near {fsa}", fsa=f.fsa) }}</h2>
+    {% if fsa_places %}<p class="small" data-fsa-places>{{ _("By city or town:") }} {% for p in fsa_places %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ _("Schools in {city}", city=p.name) }}</a>{{ " · " if not loop.last }}{% endfor %}</p>{% endif %}
     {% if not groups %}<div class="note">{{ icon("info") }}<div><p>{{ _("No school is inside this postal area. The closest schools to its centre are listed below.") }}</p></div></div>{% endif %}
     <div class="cards" style="margin-top:12px">
       {% for g in groups %}
