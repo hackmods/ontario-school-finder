@@ -6,14 +6,26 @@
   <h1>{{ _("Schools by city or town") }}</h1>
   <p class="lede" style="margin:0">{{ _("{n} Ontario cities, towns and villages have a publicly funded school. Pick yours to see every school there by level, system and program.", n=total|num) }}</p>
 </div></div>
-<section class="block"><div class="wrap">
-  <h2>{{ _("Largest places") }}</h2>
-  <div class="cols cols-tight">{% for p in biggest %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>
-  <nav class="az" aria-label="{{ _('Jump to a letter') }}" style="margin-top:28px">{% for g in groups %}<a href="#letter-{{ g.letter }}">{{ g.letter }}</a>{% endfor %}</nav>
+<section class="block" data-filter><div class="wrap">
+  <div class="list-filter" style="margin-top:0">
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="pf">{{ _("Find a city or town") }}</label>
+      <input id="pf" type="search" placeholder="{{ _('Find a city or town') }}" autocomplete="off" data-filter-input>
+    </div></div>
+    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No place in the list matches that name.') }}"></span>
+  </div>
+  <div data-filter-hide>
+    <h2 style="margin-top:20px">{{ _("Largest places") }}</h2>
+    <ul class="chips">{% for p in biggest %}<li><a class="chip-link" href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a></li>{% endfor %}</ul>
+    <nav class="az" aria-label="{{ _('Jump to a letter') }}" style="margin-top:24px">{% for g in groups %}<a href="#letter-{{ g.letter }}">{{ g.letter }}</a>{% endfor %}</nav>
+  </div>
   {% for g in groups %}
-  <h2 id="letter-{{ g.letter }}" style="margin-top:28px">{{ g.letter }} <span class="muted small" style="font-weight:500">{{ _("1 place") if g.entries|length == 1 else _("{n} places", n=g.entries|length) }}</span></h2>
-  <div class="cols cols-tight">{% for p in g.entries %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>
+  <div data-filter-group>
+    <h2 id="letter-{{ g.letter }}" style="margin-top:24px">{{ g.letter }} <span class="muted small" style="font-weight:500">{{ _("1 place") if g.entries|length == 1 else _("{n} places", n=g.entries|length) }}</span></h2>
+    <div class="cols cols-tight cols-many">{% for p in g.entries %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}" data-filter-item="{{ p.name }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>
+  </div>
   {% endfor %}
-  <p class="small muted" style="margin-top:20px">{{ _h("Places are the city or town in each school’s address in the Ministry’s school list. Looking for a postal code instead? See <a href=\"{url}\">postal areas</a>.", url=u('/areas/')) }}</p>
+  <p class="small muted" style="margin-top:20px">{{ _h("Places are the city or town in each school’s address in the Ministry’s school list. The number is how many schools have an address there. Looking for a postal code instead? See <a href=\"{url}\">postal areas</a>.", url=u('/areas/')) }}</p>
 </div></section>
 {% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}

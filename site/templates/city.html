@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon, sysbadge -%}
 {%- from "_sources.html" import source_groups -%}
+{% macro tile(s, where=true) -%}
+<li data-filter-item="{{ s.name }}"><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}{% if where and not s.inside %} · <em>{{ _("nearby, in {place}", place=s.place) }}</em>{% endif %}</span>{% if s.badges %}<span class="prog-badges">{% for b in s.badges %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span>{{ icon("chev", "chev") }}</a></li>
+{%- endmacro %}
 {% block main %}
 <div class="page-head">
   <div class="wrap">
@@ -28,33 +31,53 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="map-shell">
-      <div class="map map-tall" data-map="fsa" aria-label="{{ _('Map of schools in {city}', city=c.name) }}"></div>
-      <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript. The school lists below work without it.") }}</div></div>
+    <div class="city-top">
+      <div class="card glance" id="glance">
+        <h2>{{ _("At a glance") }}</h2>
+        <table>
+          <caption class="visually-hidden">{{ _("Schools in {city} by system and level", city=c.name) }}</caption>
+          <thead><tr><th scope="col"><span class="visually-hidden">{{ _("System") }}</span></th><th scope="col">{{ _("Elementary") }}</th><th scope="col">{{ _("Secondary") }}</th></tr></thead>
+          <tbody>
+          {% for r in glance %}
+            <tr><th scope="row">{{ sysbadge(r.system, r.label) }}</th>
+              <td>{% if r.el %}<a href="#g-{{ r.system }}-elementary">{{ r.el }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
+              <td>{% if r.sec %}<a href="#g-{{ r.system }}-secondary">{{ r.sec }}</a>{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+          {% endfor %}
+          </tbody>
+          {% if glance|length > 1 %}<tfoot><tr><th scope="row">{{ _("Total") }}</th><td>{{ n_el }}</td><td>{{ n_sec }}</td></tr></tfoot>{% endif %}
+        </table>
+        {% if progs %}<ul class="chips">{% for p in progs %}<li><a class="chip-link" href="#{{ p.key }}">{{ p.title }} <span>{{ p.entries|length }}</span></a></li>{% endfor %}</ul>{% endif %}
+        <p class="small glance-note">{{ _h("Schools whose <strong>address</strong> is in {city}. An address is not an attendance boundary: your home school depends on your street and the board you choose. Each school’s page links to its board’s address lookup.", city=c.name) }}</p>
+      </div>
+      <div>
+        <div class="map-shell">
+          <div class="map" data-map="fsa" aria-label="{{ _('Map of schools in {city}', city=c.name) }}"></div>
+          <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript. The school lists below work without it.") }}</div></div>
+        </div>
+      </div>
     </div>
-    <div class="legend" style="margin-top:12px"><ul class="legend-inline" style="gap:8px 20px">
-      <li><span class="pin sys-english-public"></span>{{ _("English public") }}</li><li><span class="pin sys-english-catholic"></span>{{ _("English Catholic") }}</li>
-      <li><span class="pin sys-french-public"></span>{{ _("French public") }}</li><li><span class="pin sys-french-catholic"></span>{{ _("French Catholic") }}</li>
-    </ul></div>
-    <div class="note" style="margin-top:12px">{{ icon("info") }}<div><p>{{ _h("These are schools whose <strong>address</strong> is in {city}. An address is not an attendance boundary: your home school depends on your street and on which board you choose. Each school’s page links to its board’s address lookup.", city=c.name) }}</p></div></div>
     <script type="application/json" id="map-data">{{ map_json|safe }}</script>
   </div>
 </section>
 
-<section class="block" id="schools">
+<section class="block" id="schools" data-filter>
   <div class="wrap">
     <h2>{{ _("All schools in {city}", city=c.name) }}</h2>
-    <p class="block-intro">{{ _("Grouped by system and level. In Ontario every address is served by four publicly funded systems: English public, English Catholic, French public and French Catholic.") }}</p>
-    <div class="cards" style="margin-top:12px">
-      {% for g in groups %}
-      <div class="card" style="padding:16px 16px 6px">
-        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">{{ sysbadge(g.system, g.system_label) }} {{ _(g.level|capitalize) }} <span class="muted small" style="font-weight:500">({{ g.count }})</span></h3>
-        <ul class="list">{% for s in g.entries %}
-          <li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}{% if not s.inside %} · <em>{{ _("nearby, in {place}", place=s.place) }}</em>{% endif %}</span>{% if s.badges %}<span class="prog-badges">{% for b in s.badges %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span>{{ icon("chev", "chev") }}</a></li>
-        {% endfor %}</ul>
-      </div>
-      {% endfor %}
+    {% if n > 12 %}
+    <div class="list-filter">
+      <div class="search search-sm"><div class="search-box">
+        <label class="visually-hidden" for="cf">{{ _("Filter by school name") }}</label>
+        <input id="cf" type="search" placeholder="{{ _('Filter by school name') }}" autocomplete="off" data-filter-input>
+      </div></div>
+      <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No school here matches that name.') }}"></span>
     </div>
+    {% endif %}
+    {% for g in groups %}
+    <div class="city-group" id="g-{{ g.system }}-{{ g.level }}" data-filter-group>
+      <h3>{{ sysbadge(g.system, g.system_label) }} {{ _(g.level|capitalize) }} <span class="muted small" style="font-weight:500">({{ g.count }})</span></h3>
+      <ul class="tiles">{% for s in g.entries %}{{ tile(s) }}{% endfor %}</ul>
+    </div>
+    {% endfor %}
   </div>
 </section>
 
@@ -63,53 +86,47 @@
   <div class="wrap">
     <h2>{{ _("Programs in {city}", city=c.name) }}</h2>
     <p class="block-intro">{{ _("Schools in {city} listed as offering each program. Each school’s page shows where the label comes from; ask the board about entry grades and whether your address qualifies.", city=c.name) }}</p>
-    <div class="cards" style="margin-top:12px">
-      {% for p in progs %}
-      <div class="card" style="padding:16px 16px 6px" id="{{ p.key }}">
-        <h3>{{ p.title }} <span class="muted small" style="font-weight:500">({{ p.entries|length }})</span></h3>
-        <ul class="list">{% for s in p.entries %}
-          <li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}</span></span>{{ icon("chev", "chev") }}</a></li>
-        {% endfor %}</ul>
+    {% for p in progs %}
+    <div class="city-group" id="{{ p.key }}">
+      <h3>{{ p.title }} <span class="muted small" style="font-weight:500">({{ p.entries|length }})</span></h3>
+      <ul class="tiles">{% for s in p.entries %}<li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}</span></span>{{ icon("chev", "chev") }}</a></li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="block" id="around">
+  <div class="wrap">
+    <h2>{{ _("Around {city}", city=c.name) }}</h2>
+    <div class="around" style="margin-top:12px">
+      <div class="card" id="boards">
+        <h3>{{ _("School boards") }}</h3>
+        <ul class="mini-links">{% for b in boards %}<li><a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }} <span>{{ _("1 school") if b.count == 1 else _("{n} schools", n=b.count) }}</span></a></li>{% endfor %}</ul>
       </div>
-      {% endfor %}
+      {% if fsas %}
+      <div class="card" id="postal-areas">
+        <h3>{{ _("Postal areas") }}</h3>
+        <p class="small muted" style="margin:0 0 10px">{{ _("The first three characters of a postal code. Each has its schools and 2021 Census context.") }}</p>
+        <ul class="chips">{% for a in fsas %}<li><a class="chip-link" href="{{ u('/fsa/' ~ a.fsa ~ '/') }}"{% if a.place %} title="{{ a.place }}"{% endif %}>{{ a.fsa }}</a></li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% if c.near_places or c.same_municipality %}
+      <div class="card" id="nearby-places">
+        <h3>{{ _("Nearby places") }}</h3>
+        {% if c.near_places %}
+        <ul class="mini-links">{% for p in c.near_places[:6] %}<li><a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ _("{km} km", km=p.km) }}</span></a></li>{% endfor %}</ul>
+        <p class="small muted" style="margin:6px 0 0">{{ _("Straight-line distance between the middle of each place’s schools.") }}</p>
+        {% endif %}
+        {% if c.same_municipality %}
+        <h4>{{ _("Also in {municipality}", municipality=c.municipality) }}</h4>
+        <ul class="chips">{% for p in c.same_municipality %}<li><a class="chip-link" href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a></li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+      {% endif %}
     </div>
   </div>
 </section>
-{% endif %}
-
-<section class="block" id="boards">
-  <div class="wrap">
-    <h2>{{ _("School boards with schools in {city}", city=c.name) }}</h2>
-    <div class="cols cols-tight">{% for b in boards %}<a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }} <span>{{ b.count }}</span></a>{% endfor %}</div>
-  </div>
-</section>
-
-{% if fsas %}
-<section class="block" id="postal-areas">
-  <div class="wrap">
-    <h2>{{ _("Postal areas in {city}", city=c.name) }}</h2>
-    <p class="block-intro">{{ _("The first three characters of a postal code. Each area’s page lists the schools in and near it with 2021 Census context.") }}</p>
-    <div class="cols cols-tight">{% for a in fsas %}<a href="{{ u('/fsa/' ~ a.fsa ~ '/') }}">{{ a.fsa }}{% if a.place %} · {{ a.place }}{% endif %}</a>{% endfor %}</div>
-  </div>
-</section>
-{% endif %}
-
-{% if c.near_places or c.same_municipality %}
-<section class="block" id="nearby-places">
-  <div class="wrap">
-    <h2>{{ _("Nearby places") }}</h2>
-    {% if c.same_municipality %}
-    <h3>{{ _("Also in {municipality}", municipality=c.municipality) }}</h3>
-    <div class="cols cols-tight">{% for p in c.same_municipality %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>
-    {% endif %}
-    {% if c.near_places %}
-    <h3{% if c.same_municipality %} style="margin-top:20px"{% endif %}>{{ _("Closest cities and towns") }}</h3>
-    <div class="cols cols-tight">{% for p in c.near_places %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ _("{km} km", km=p.km) }}</span></a>{% endfor %}</div>
-    <p class="small muted">{{ _("Straight-line distance between the middle of each place’s schools.") }}</p>
-    {% endif %}
-  </div>
-</section>
-{% endif %}
 
 <section class="block" id="sources">
   <div class="wrap">
@@ -118,4 +135,4 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ asset('js/area.js') }}"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/area.js') }}"></script>{% if n > 12 %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endif %}{% endblock %}

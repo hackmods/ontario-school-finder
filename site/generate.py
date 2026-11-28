@@ -849,6 +849,10 @@ class Site:
         blist = [{"number": num, "name": name, "count": k} for (num, name), k in sorted(boards.items(), key=lambda kv: (-kv[1], kv[0][1]))]
         n_el = sum(1 for s in own if s["level"] == "elementary")
         n = len(own)
+        # the place at a glance: how many schools each system has here, by level (each number jumps to its list)
+        by_sys = Counter((s["system"], s["level"]) for s in own)
+        glance = [{"system": k, "label": self.meta["systems"][k], "el": by_sys.get((k, "elementary"), 0), "sec": by_sys.get((k, "secondary"), 0)}
+                  for k in SYSTEM_ORDER if by_sys.get((k, "elementary")) or by_sys.get((k, "secondary"))]
         pts = [{"id": s["bsid"], "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "in": inside, "g": s["grades"],
                 "l": "E" if s["level"] == "elementary" else "S", **self.pt_flags(s)} for s, inside in rows if s.get("lat") is not None]
         src_ids = sorted({s["contact_source"] for s in own if s.get("contact_source") in self.sources})
@@ -858,7 +862,7 @@ class Site:
         self.render(f"city/{c['slug']}/index.html", "city.html", page_kind="city", map=True,
                     title=_("Schools in {city}, Ontario", city=name), description=clip(desc, 160),
                     crumbs=[(_("Cities and towns"), "/cities/"), (name, None)],
-                    c=c, n=n, n_el=n_el, n_sec=n - n_el, groups=glist, progs=plist, boards=blist, small=len(own) < cities.SMALL,
+                    c=c, n=n, n_el=n_el, n_sec=n - n_el, glance=glance, groups=glist, progs=plist, boards=blist, small=len(own) < cities.SMALL,
                     fsas=[{"fsa": f, "place": self.fsas[f].get("place")} for f in c["fsas"] if f in self.fsas],
                     sources=[self.sources[i] for i in src_ids],
                     map_json=json.dumps({"fsa": name, "boundary": None, "schools": pts}, separators=(",", ":")).replace("</", "<\\/"))
