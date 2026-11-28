@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Cities and towns") }}</li></ol>
+  <h1>{{ _("Schools by city or town") }}</h1>
+  <p class="lede" style="margin:0">{{ _("{n} Ontario cities, towns and villages have a publicly funded school. Pick yours to see every school there by level, system and program.", n=total|num) }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <h2>{{ _("Largest places") }}</h2>
+  <div class="cols cols-tight">{% for p in biggest %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>
+  <nav class="az" aria-label="{{ _('Jump to a letter') }}" style="margin-top:28px">{% for g in groups %}<a href="#letter-{{ g.letter }}">{{ g.letter }}</a>{% endfor %}</nav>
+  {% for g in groups %}
+  <h2 id="letter-{{ g.letter }}" style="margin-top:28px">{{ g.letter }} <span class="muted small" style="font-weight:500">{{ _("1 place") if g.entries|length == 1 else _("{n} places", n=g.entries|length) }}</span></h2>
+  <div class="cols cols-tight">{% for p in g.entries %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>
+  {% endfor %}
+  <p class="small muted" style="margin-top:20px">{{ _h("Places are the city or town in each school’s address in the Ministry’s school list. Looking for a postal code instead? See <a href=\"{url}\">postal areas</a>.", url=u('/areas/')) }}</p>
+</div></section>
+{% endblock %}

@@ -15,6 +15,7 @@
     </form>
     <div class="suggest" id="aq-list" role="listbox" hidden></div>
   </div>
+  <p style="margin:0 0 4px"><a href="{{ u('/cities/') }}">{{ _("Looking for a city or town? Browse schools by place") }}</a></p>
   {% for g in groups %}
   <h2 id="region-{{ g.letter }}" style="margin-top:28px">{{ g.letter }} · {{ _(g.label) }} <span class="muted small" style="font-weight:500">{{ _("{n} areas", n=g.entries|length) }}</span></h2>
   <div class="cols cols-tight">{% for a in g.entries %}<a href="{{ u('/fsa/' ~ a.fsa ~ '/') }}">{{ a.fsa }}{% if a.place %} · {{ a.place }}{% endif %} <span>{{ a.count }}</span></a>{% endfor %}</div>

@@ -21,7 +21,18 @@ for k in pages:
     status = "ok" if pages[k] == meta[k] == data[k] else "MISMATCH"
     ok &= status == "ok"
     print(f"{k:8s} pages {pages[k]:5d}  data files {data[k]:5d}  pipeline {meta[k]:5d}  {status}")
-for must in ["index.html", "search/index.html", "map/index.html", "compare/index.html", "about/index.html", "methodology/index.html", "data/index.html", "404.html", "sitemap.xml"]:
+# city and town pages: one per place in the school list (site/cities.py), in both languages, all in the sitemap
+sys.path.insert(0, str(root / "site"))
+import cities  # noqa: E402
+
+places = cities.build({p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (root / "site" / "data" / "schools").glob("*.json")})
+sitemap = (dist / "sitemap.xml").read_text(encoding="utf-8") if (dist / "sitemap.xml").exists() else ""
+for label, n in [("cities", len(list((dist / "city").glob("*/index.html")))), ("cities fr", len(list((dist / "fr" / "city").glob("*/index.html")))),
+                 ("in sitemap", sitemap.count("<loc>https://ontarioschoolfinder.ca/city/") if "ontarioschoolfinder.ca" in sitemap else len(places))]:
+    status = "ok" if n == len(places) else "MISMATCH"
+    ok &= status == "ok"
+    print(f"{label:10s} pages {n:5d}  places {len(places):5d}  {status}")
+for must in ["index.html", "cities/index.html", "search/index.html", "map/index.html", "compare/index.html", "about/index.html", "methodology/index.html", "data/index.html", "404.html", "sitemap.xml"]:
     if not (dist / must).exists():
         print(f"missing {must}")
         ok = False

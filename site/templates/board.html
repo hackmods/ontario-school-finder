@@ -243,6 +243,15 @@
   </div>
 </section>
 
+{% if board_places %}
+<section class="block" id="places">
+  <div class="wrap">
+    <h2>{{ _("Cities and towns with {board} schools", board=b.name) }}</h2>
+    <div class="cols cols-tight">{% for p in board_places %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
 <section class="block" id="sources">
   <div class="wrap">
     <h2>{{ _("Sources") }}</h2>

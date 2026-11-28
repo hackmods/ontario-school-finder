@@ -39,6 +39,7 @@
     {% if s.website_note %}<p class="small muted" style="margin:8px 0 0" data-website-note>{{ _("The school website link in the Ministry’s list doesn’t work any more: {detail} (checked {checked}).", detail=_(s.website_note.detail), checked=s.website_note.checked) }}{% if s.board_website %} {{ _h('Find the school on <a href="{url}" rel="noopener">{board}’s website</a>.', url=s.board_website, board=s.board_name) }}{% endif %}</p>{% endif %}
     <dl class="facts">
       <div><dt>{{ _("Board") }}</dt><dd><a href="{{ u('/board/' ~ s.board_number ~ '/') }}">{{ s.board_name }}</a></dd></div>
+      {% if s.city and city_slug(s.city) %}<div><dt>{{ _("City or town") }}</dt><dd><a href="{{ u('/city/' ~ city_slug(s.city) ~ '/') }}">{{ _("Schools in {city}", city=s.city) }}</a></dd></div>{% endif %}
       <div><dt>{{ _("Postal area") }}</dt><dd><a href="{{ u('/fsa/' ~ s.fsa ~ '/') }}">{{ s.fsa }}</a>{% if s.postal_code %} · {{ s.postal_code }}{% endif %}</dd></div>
       {% if s.phone %}<div><dt>{{ _("Phone") }}</dt><dd><a href="tel:{{ s.phone|replace('-', '') }}">{{ s.phone }}</a></dd></div>{% endif %}
       {% if s.email %}<div><dt>{{ _("Email") }}</dt><dd><a href="mailto:{{ s.email }}">{{ s.email }}</a></dd></div>{% endif %}
