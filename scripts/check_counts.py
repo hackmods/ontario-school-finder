@@ -32,6 +32,13 @@ for label, n in [("cities", len(list((dist / "city").glob("*/index.html")))), ("
     status = "ok" if n == len(places) else "MISMATCH"
     ok &= status == "ok"
     print(f"{label:10s} pages {n:5d}  places {len(places):5d}  {status}")
+# share pictures: every card a page points to must have been drawn (node scripts/share-cards.mjs)
+og = dist / "static" / "og"
+cards = json.loads((og / "manifest.json").read_text(encoding="utf-8"))["cards"] if (og / "manifest.json").exists() else {}
+drawn = sum(1 for f in cards if (og / f"{f}.png").exists())
+status = "ok" if cards and drawn == len(cards) else "MISMATCH (run: node scripts/share-cards.mjs)"
+ok &= status == "ok"
+print(f"{'share pics':10s} drawn {drawn:5d}  needed {len(cards):5d}  {status}")
 # private school directory: one page per school in site/private-schools.json, in both languages
 priv = json.loads((root / "site" / "private-schools.json").read_text(encoding="utf-8"))["schools"] if (root / "site" / "private-schools.json").exists() else []
 for label, n in [("private", len(list((dist / "private-school").glob("*/index.html")))), ("private fr", len(list((dist / "fr" / "private-school").glob("*/index.html"))))]:

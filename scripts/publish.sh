@@ -13,6 +13,7 @@ if [ -x .venv/Scripts/python.exe ]; then PY=.venv/Scripts/python.exe; else PY=.v
 SITE="${SITE_URL:-https://ontarioschoolfinder.ca}"
 if [ -z "${CONTACT_EMAIL:-}" ]; then echo "Note: CONTACT_EMAIL is not set, so the site will show no contact address."; fi
 PYTHONIOENCODING=utf-8 "$PY" site/generate.py
+node scripts/share-cards.mjs
 "$PY" scripts/check_counts.py
 BEFORE="$(mktemp)"
 curl -fsS -m 60 "$SITE/sitemap.xml" -o "$BEFORE" || : > "$BEFORE"
