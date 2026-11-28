@@ -1,6 +1,7 @@
 // Check every school website link from the Ministry's list and sort the results, so broken or hijacked links can
 // be reviewed by a person before the site stops showing them.
 //   node scripts/check-school-links.mjs <output.json>       (after the pipeline has built site/data)
+//   node scripts/check-school-links.mjs <output.json> --private   (the private school directory's websites)
 // Categories: ok, dead (no such domain, 404/410), parked (a domain-for-sale page), elsewhere (lands on another
 // site whose title doesn't look like a school or board: review by hand), unchecked (a bot filter, a time-out or a
 // certificate this PC can't verify: never treated as broken). Nothing here changes the site; see
@@ -13,8 +14,18 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2];
 if (!out) { console.error("usage: node scripts/check-school-links.mjs <output.json>"); process.exit(1); }
-const idx = JSON.parse(fs.readFileSync(path.join(ROOT, "site/data/schools-index.json"), "utf8"));
+// --private: check the private school directory's websites instead (site/private-schools.json)
+const PRIVATE = process.argv.includes("--private");
+const idx = PRIVATE ? [] : JSON.parse(fs.readFileSync(path.join(ROOT, "site/data/schools-index.json"), "utf8"));
 const byUrl = new Map();
+if (PRIVATE) {
+  for (const s of JSON.parse(fs.readFileSync(path.join(ROOT, "site/private-schools.json"), "utf8")).schools) {
+    if (!s.website) continue;
+    if (!byUrl.has(s.website)) byUrl.set(s.website, { url: s.website, schools: [], board_website: "", names: [] });
+    byUrl.get(s.website).schools.push(s.number);
+    byUrl.get(s.website).names.push(s.name);
+  }
+}
 for (const r of idx) {
   const s = JSON.parse(fs.readFileSync(path.join(ROOT, "site/data/schools", `${r.id}.json`), "utf8"));
   if (!s.website) continue;

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/private-schools/') }}">{{ _("Private schools") }}</a></li><li aria-current="page">{{ s.name }}</li></ol>
+    <div class="head-meta"><span class="badge badge-warn">{{ _("Private school") }}</span><span class="badge">{{ _(level) }}</span>{% if s.special %}<span class="badge">{{ _(s.special) }}</span>{% endif %}</div>
+    <h1>{{ s.name }}</h1>
+    {% if addr %}<p class="muted" style="margin:0">{{ addr }}</p>{% endif %}
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="note">{{ icon("info") }}<div><p>{{ _h('<strong>This is a directory listing, not a profile.</strong> Private schools are not publicly funded. The Ministry of Education does not fund, license, accredit or oversee how they operate, and publishes no test results, enrolment or class sizes for them, so this site shows none and never compares them with publicly funded schools. <a href="{url}" rel="noopener">What the Ministry says about private schools</a>.', url="https://www.ontario.ca/page/private-schools") }}</p></div></div>
+    <div class="city-top" style="margin-top:16px">
+      <div class="card">
+        <h2 style="font-size:1.1rem;margin:0 0 8px">{{ _("From the Ministry’s list") }}</h2>
+        <dl class="facts facts-stack">
+          <div><dt>{{ _("Level") }}</dt><dd>{{ _(level) }}</dd></div>
+          <div><dt>{{ _("Ontario diploma credits") }}</dt><dd>
+            {%- if s.ossd == "offers" %}{{ _("Offers credits toward the Ontario Secondary School Diploma. The Ministry inspects private high schools that do.") }}
+            {%- elif s.ossd == "applied" %}{{ _("Has applied to offer credits toward the Ontario Secondary School Diploma.") }}
+            {%- elif s.level == "elementary" %}{{ _("Does not apply: elementary only. The Ministry does not inspect private elementary schools.") }}
+            {%- else %}{{ _("Not listed as offering credits toward the Ontario Secondary School Diploma. The Ministry does not inspect private schools that don’t.") }}{% endif %}</dd></div>
+          <div><dt>{{ _("How it teaches") }}</dt><dd>{{ _(s.program_type) if s.program_type else "—" }}</dd></div>
+          {% if s.association %}<div><dt>{{ _("Association") }}</dt><dd>{{ s.association }}</dd></div>{% endif %}
+          {% if s.phone %}<div><dt>{{ _("Phone") }}</dt><dd><a href="tel:{{ s.phone|replace('-', '') }}">{{ s.phone }}</a></dd></div>{% endif %}
+          {% if s.website %}<div><dt>{{ _("Website") }}</dt><dd><a href="{{ s.website }}" rel="nofollow noopener">{{ s.website|replace("https://", "")|replace("http://", "")|trim("/") }}</a> <span class="muted small">{{ _("as listed by the Ministry") }}</span></dd></div>
+          {% elif s.website_hidden %}<div><dt>{{ _("Website") }}</dt><dd class="muted">{{ _("The website in the Ministry’s list no longer works or now leads somewhere else (checked {date}).", date=s.website_hidden) }}</dd></div>{% endif %}
+          <div><dt>{{ _("School number") }}</dt><dd>{{ s.number }}</dd></div>
+        </dl>
+        <p class="small muted" style="margin:10px 0 0">{{ _("Do your own research before choosing a private school: visit, ask who its teachers are, and ask to see a recent inspection report if it grants diploma credits.") }}</p>
+      </div>
+      <div>
+        {% if s.lat is not none %}
+        <div class="map-shell">
+          <div class="map" data-map="fsa" aria-label="{{ _('Map showing {name}', name=s.name) }}"></div>
+          <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript.") }}</div></div>
+        </div>
+        <p class="small muted" style="margin:6px 0 0">{{ _("Placed from the street address; it may be off by a building or two.") }}</p>
+        <script type="application/json" id="map-data">{{ map_json|safe }}</script>
+        {% else %}
+        <div class="card"><p class="muted" style="margin:0">{{ _("No map: this school’s address has not been placed on the map. Some schools have no site (online only), and an address is only shown when its position is certain.") }}</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="nearby">
+  <div class="wrap">
+    <h2>{{ _("Publicly funded schools nearby") }}</h2>
+    <p class="block-intro">{{ _("Every address in Ontario is also served by publicly funded schools, with results, enrolment and class sizes published for each.") }}</p>
+    <p class="doc-actions">
+      {% if city %}<a class="btn btn-sm" href="{{ u('/city/' ~ city.slug ~ '/') }}">{{ _("Schools in {city}", city=city.name) }}</a>{% endif %}
+      {% if has_fsa %}<a class="btn btn-sm" href="{{ u('/fsa/' ~ s.fsa ~ '/') }}">{{ _("Schools in postal area {fsa}", fsa=s.fsa) }}</a>{% endif %}
+    </p>
+    {% if others %}
+    <h3 style="margin-top:20px">{{ _("Other private schools in {city}", city=s.city) }} <span class="muted small" style="font-weight:500">({{ n_others }})</span></h3>
+    <ul class="tiles">{% for p in others %}
+      <li><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+    {% endfor %}</ul>
+    {% if n_others > others|length and city %}<p class="small" style="margin-top:10px"><a href="{{ u('/city/' ~ city.slug ~ '/') }}#private">{{ _("All {n} private schools in {city}", n=n_others + 1, city=city.name) }}</a></p>{% endif %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="block" id="sources">
+  <div class="wrap">
+    <h2>{{ _("Source") }}</h2>
+    <p>{{ src.publisher }} · <a href="{{ src.landing }}" rel="noopener">{{ src.title }}</a> · <a href="{{ src.licence_url }}" rel="noopener">{{ src.licence }}</a> · {{ _("retrieved {date}", date=src.retrieved) }}</p>
+    <p class="small muted">{{ _h('Schools report these details to the Ministry themselves. If something is wrong, the school corrects it with the Ministry; if this page differs from the Ministry’s list, <a href="{url}">tell us</a>.', url=u('/corrections/')) }}</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}{% if s.lat is not none %}<script type="module" src="{{ asset('js/area.js') }}"></script>{% endif %}{% endblock %}

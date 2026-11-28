@@ -14,6 +14,30 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Added 2026-11-28 (plan: [plans/reach-boards-experience.md](plans/reach-boards-experience.md))
+
+Student experience redesign, city and town pages, structured data, IndexNow, board tables with CSV, schools like
+this one, print summary, three guides, For school boards, What's new and a private school directory. Decisions are
+in [DECISIONS.md](DECISIONS.md#reach-board-tools-and-the-private-school-directory-2026-11-28).
+
+Maintenance these add:
+
+- **What's new** is a hand-kept file, `site/whats-new.json`. Add an entry when data or pages change; French for a
+  new entry goes in a fragment under `site/i18n/fr/` keyed by the English text.
+- **Private schools**: `python -m pipeline.private` rebuilds `site/private-schools.json` (committed) from the
+  Ministry's monthly list. Update `PRIVATE_RESOURCE` in `pipeline/private.py` for a new month. Addresses are
+  placed with the Natural Resources Canada geolocator, cached in `pipeline/cache/geocode.json`; the service
+  sometimes answers HTTP 500 for a while, and those addresses are simply asked again on the next run, so run it
+  twice if the printed count of service errors is not zero. Then check the websites:
+  `node scripts/check-school-links.mjs <out.json> --private` and rebuild `site/private-links.json` from the
+  result (`scripts/private-links.mjs <out.json>`).
+- **Guides held back**: kindergarten registration, boundaries, and who can attend Catholic and French-language
+  schools need a person to read the Ministry pages listed in [research-2026-11-28.md](research-2026-11-28.md)
+  (ontario.ca refuses automated reading; never work around that).
+- **Deploys**: `scripts/publish.sh` now fails loudly if the live site never shows the new build, and pings
+  IndexNow afterwards (`INDEXNOW=off` to skip, `INDEXNOW=all` after a data refresh).
+- **The built site** is about 15,800 pages with the private school pages.
+
 ## Open items for the owner
 
 1. **Ask the 7 boards for permission to show their boundaries.** They are live, labelled as shown

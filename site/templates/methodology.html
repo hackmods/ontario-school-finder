@@ -107,7 +107,13 @@
 </ol>
 <p>{{ _("Distances (“nearest other school”) are straight-line distances between published school coordinates. Schools with no coordinates in any source year were placed by matching their address with the Natural Resources Canada Geolocation Service; those pages say so.") }}</p>
 
+<h2 id="similar">{{ _("Schools like this one") }}</h2>
+<p>{{ _("Most school pages list up to five schools like this one. They are schools of the same level (elementary or secondary) and the same language of instruction, anywhere in Ontario, that are closest to the school on what the Ministry publishes about who attends: enrolment, children in lower-income households, parents without a degree or diploma, students receiving special education, newcomers to Canada, and first language.") }}</p>
+<p>{{ _("Each measure is put on a common scale (how far a school is from the average of its group), enrolment on a ratio scale so 200 against 300 students counts like 400 against 600. The gap between two schools is the average squared difference over the measures both publish. A school needs enrolment and at least three other measures, a match must share at least four, and only close matches are kept, so some schools show fewer than five or none.") }}</p>
+<p>{{ _("Results are never used to pick them, the list is shown A to Z, and no score is published. It is a starting point for a fair comparison between schools that serve similar families, not a judgment of any of them. Alternative, hospital and adult programs are left out.") }}</p>
+
 <h2 id="updates">{{ _("Updates") }}</h2>
+<p><a href="{{ u('/whats-new/') }}">{{ _("What’s new: a dated list of changes") }}</a></p>
 <p>{{ _h("Data last updated <strong>{date}</strong>. The pipeline re-downloads every source, checks every column it reads, and stops with a clear message if a file’s layout changes — it never guesses. A full report of record counts, mismatches and suppressed values is published with the <a href=\"{url}\">downloads</a>.", date=meta.data_updated_human, url=u("/data/")) }}</p>
 </div>
 

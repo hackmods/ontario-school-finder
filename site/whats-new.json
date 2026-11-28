@@ -1,0 +1,15 @@
+{
+  "_about": "Hand-kept list for /whats-new/. Newest first is not required (the page sorts by date). kind: data | pages | fix. Text is plain English; French goes in site/i18n/fr/whats-new.json keyed by the English text.",
+  "entries": [
+    {"date": "2026-11-28", "kind": "pages", "title": "City and town pages", "text": "Every city, town and village with a school has its own page: schools by system and level, programs, boards, postal areas and nearby places."},
+    {"date": "2026-11-28", "kind": "pages", "title": "Student experience is shorter and easier to read", "text": "One line per question with marks for the school, the board and Ontario. The exact wording, each year and every answer open with a tap."},
+    {"date": "2026-11-28", "kind": "pages", "title": "Board tools and a page for school boards", "text": "Board pages have a sortable table of every school with a CSV download and, where the board’s plan gives capacities, how full its buildings are. School pages list schools like this one. A new page explains the site to board staff."},
+    {"date": "2026-11-27", "kind": "pages", "title": "French version", "text": "Every page is also available in French. It is a machine translation that has not been reviewed yet, and says so."},
+    {"date": "2026-11-27", "kind": "data", "title": "Building capacity for 1,853 schools", "text": "Capacity and enrolment forecasts transcribed by hand from the long-term plans of 26 boards, each row checked by a second reader."},
+    {"date": "2026-11-27", "kind": "fix", "title": "Broken school website links hidden", "text": "773 school website links in the Ministry’s list no longer work or lead somewhere unrelated. They are hidden, with the reason shown."},
+    {"date": "2026-11-26", "kind": "data", "title": "Board information for 64 of 72 boards", "text": "Registration, French Immersion entry points, transfers, supports and plans, collected by hand from each board’s own pages and dated."},
+    {"date": "2026-11-26", "kind": "data", "title": "EQAO student questionnaire", "text": "What students said about reading, writing, math and their learning, for each school, its board and Ontario, with earlier years where the question was the same."},
+    {"date": "2026-11-26", "kind": "data", "title": "Official attendance boundaries for seven boards", "text": "Shown pending each board’s permission, clearly labelled, alongside the nearest-school areas this site draws."},
+    {"date": "2026-11-25", "kind": "pages", "title": "Ontario School Finder opens", "text": "Every publicly funded school in Ontario with its EQAO results in context, enrolment, class sizes, student population and a source for every number."}
+  ]
+}

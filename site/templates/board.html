@@ -28,6 +28,7 @@
     {% if medians %}<a href="#results">{{ _("EQAO results") }}</a>{% endif %}
     {% if cs_board %}<a href="#class-sizes">{{ _("Class sizes") }}</a>{% endif %}
     <a href="#schools">{{ _("All {n} schools", n=b.schools|length) }}</a>
+    <a href="#table">{{ _("Table") }}</a>
     <a href="#sources">{{ _("Sources") }}</a>
   </div>
 </nav>
@@ -222,6 +223,55 @@
   </div>
 </section>
 
+<section class="block" id="table">
+  <div class="wrap">
+    <h2>{{ _("Schools in a table") }}</h2>
+    <p class="block-intro">{{ _("The latest published figure of each kind for every school in {board}. Select a column heading to sort by it. The table opens A to Z: it is not a ranking, and small schools’ results swing a lot from year to year.", board=b.name) }}</p>
+    {% if table.roll %}
+    <div class="card roll" id="space">
+      <h3>{{ _("Space in the board’s buildings") }}</h3>
+      <p>{{ _h("For the <strong>{n} of {of}</strong> schools where the board’s own plan gives a building capacity: <strong>{enrol}</strong> students in space built for <strong>{capacity}</strong>, or <strong>{pct}</strong> full.", n=table.roll.schools|num, of=table.roll.of|num, enrol=table.roll.enrol|num, capacity=table.roll.capacity|num, pct=table.roll.pct ~ pc) }}
+      {% if table.roll.over or table.roll.under %}{{ _("{over} are over their capacity and {under} are under 60%.", over=table.roll.over|num, under=table.roll.under|num) }}{% endif %}</p>
+      <p class="small muted" style="margin:0">{{ _("Capacity is the building’s space as the board’s long-term plan counts it, usually without portables, and the plan may be older than the enrolment year. It is not the number of open seats in a grade or program. Each school’s page links to the plan it came from.") }}</p>
+    </div>
+    {% endif %}
+    <div class="toolbar">
+      <span class="small muted">{{ _("EQAO: share of students at or above the provincial standard, {year}. A code such as N/R means no figure was published.", year=table.year) }} <a href="{{ u('/methodology/') }}#codes">{{ _("What the codes mean") }}</a></span>
+      <a class="btn btn-sm" href="{{ table.csv }}?v={{ data_v }}" download data-board-csv>{{ icon("download") }}{{ _("Download as CSV") }}</a>
+    </div>
+    {% for lv in table.levels %}
+    <h3 style="margin-top:20px">{{ _(lv.key|capitalize) }} <span class="muted small" style="font-weight:500">({{ lv.rows|length }})</span></h3>
+    <div class="table-wrap board-table-wrap"><table class="board-table" data-sortable>
+      <caption class="visually-hidden">{{ _("{level} schools in {board}", level=_(lv.key|capitalize), board=b.name) }}</caption>
+      <thead><tr>
+        <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School") }}</button></th>
+        <th scope="col" data-sort="text"><button type="button">{{ _("City or town") }}</button></th>
+        <th scope="col">{{ _("Grades") }}</th>
+        <th scope="col" class="n" data-sort="num"><button type="button">{{ _("Students") }}{% if table.enrol_year %}<small>{{ table.enrol_year }}</small>{% endif %}</button></th>
+        {% for a in lv.cols %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _(table.labels[a][0]) }}<small>{{ _(table.labels[a][1]) }}</small></button></th>{% endfor %}
+        {% if lv.key == "elementary" %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _("Primary class size") }}{% if table.class_year %}<small>{{ table.class_year }}</small>{% endif %}</button></th>{% endif %}
+        {% if table.has_capacity %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _("Capacity") }}<small>{{ _("board plan") }}</small></button></th>
+        <th scope="col" class="n" data-sort="num"><button type="button">{{ _("Full") }}</button></th>{% endif %}
+      </tr></thead>
+      <tbody>
+      {% for r in lv.rows %}
+        <tr><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/school/' ~ r.bsid ~ '/') }}">{{ r.name }}</a></th>
+          <td data-v="{{ r.city or '' }}">{{ r.city or "—" }}</td>
+          <td>{{ r.grades|grades or "—" }}</td>
+          <td class="n" data-v="{{ r.enrol if r.enrol is not none else '' }}">{% if r.enrol is not none %}{{ r.enrol|num }}{% if r.enrol_year != table.enrol_year %} <span class="muted small">{{ r.enrol_year }}</span>{% endif %}{% else %}—{% endif %}</td>
+          {% for a in lv.cols %}<td class="n" data-v="{{ r.eqao[a] if r.eqao[a] is not none else '' }}">{% if r.eqao[a] is not none %}{{ r.eqao[a] }}{{ pc }}{% elif r.eqao_code[a] %}<span class="code" title="{{ _(code_text(r.eqao_code[a])) }}">{{ r.eqao_code[a] }}</span>{% else %}—{% endif %}</td>{% endfor %}
+          {% if lv.key == "elementary" %}<td class="n" data-v="{{ r.class_avg if r.class_avg is not none else '' }}">{% if r.class_avg is not none %}{{ r.class_avg|num(1) }}{% if r.class_year != table.class_year %} <span class="muted small">{{ r.class_year }}</span>{% endif %}{% else %}—{% endif %}</td>{% endif %}
+          {% if table.has_capacity %}<td class="n" data-v="{{ r.capacity or '' }}">{{ r.capacity|num if r.capacity else "—" }}</td>
+          <td class="n" data-v="{{ r.full if r.full is not none else '' }}">{% if r.full is not none %}{{ r.full }}{{ pc }}{% else %}—{% endif %}</td>{% endif %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% endfor %}
+    <p class="small muted" style="margin-top:12px">{{ _h('Board staff: see <a href="{url}">For school boards</a> for where each figure comes from and how to correct one.', url=u('/for-school-boards/')) }}</p>
+  </div>
+</section>
+
 {% if board_places %}
 <section class="block" id="places">
   <div class="wrap">
@@ -238,4 +288,4 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ asset('js/board.js') }}"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/sort.js') }}"></script><script type="module" src="{{ asset('js/board.js') }}"></script>{% endblock %}

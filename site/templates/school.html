@@ -60,6 +60,7 @@
     {% if s.enrolment %}<a href="#enrolment">{{ _("Enrolment") }}</a>{% endif %}
     {% if cs_view or s.level == "elementary" %}<a href="#class-sizes">{{ _("Class sizes") }}</a>{% endif %}
     <a href="#students">{{ _("Students") }}</a>
+    {% if peers %}<a href="#similar">{{ _("Similar schools") }}</a>{% endif %}
     <a href="#supports">{{ _("Supports") }}</a>
     <a href="#board-info">{{ _("Plans and involvement") }}</a>
     <a href="#nearby">{{ _("Child care") }}</a>
@@ -371,6 +372,19 @@
   </div>
 </section>
 
+{% if peers %}
+<section class="block" id="similar">
+  <div class="wrap">
+    <h2>{{ _("Schools like this one") }}</h2>
+    <p class="block-intro">{{ _h('Schools of the same level and language, anywhere in Ontario, with a similar number of students and a similar student background. Listed A to Z: this is not a ranking, and results play no part in choosing them. <a href="{url}">How they are chosen</a>.', url=u('/methodology/') ~ '#similar') }}</p>
+    <ul class="tiles">{% for p in peers.schools %}
+      <li><a class="row-link" href="{{ u('/school/' ~ p.bsid ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ p.city }} · {{ p.board_name }}{% if p.enrol %} · {{ _("{n} students", n=p.enrol|num) }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+    {% endfor %}</ul>
+    <p style="margin:14px 0 0"><a class="btn btn-sm" href="{{ u(peers.compare) }}" data-compare-similar>{{ _("Compare with these schools") }}</a></p>
+  </div>
+</section>
+{% endif %}
+
 <section class="block" id="supports">
   <div class="wrap">
     <h2>{{ _("Learning supports") }}</h2>
@@ -452,6 +466,8 @@
     {% if s.phone or s.email %}<p class="small" style="margin:8px 0 0">{{ _("School:") }} {% if s.phone %}<a href="tel:{{ s.phone|replace('-', '') }}">{{ s.phone }}</a>{% endif %}{% if s.phone and s.email %} · {% endif %}{% if s.email %}<a href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}</p>{% endif %}</div>
   </div>
 </section>
+
+<div class="wrap print-only"><p class="print-foot">{{ _("Printed from {url}. Data last updated {when}. This is a summary: the page lists the source and school year of every figure, the method, and what is left out here.", url=site_url ~ path, when=meta.data_updated_human) }} {{ _("Not affiliated with EQAO, the Ministry of Education or any school board.") }}</p></div>
 
 <section class="block" id="sources">
   <div class="wrap">

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{%- import "_guide.html" as g with context -%}
+{% block main %}
+{{ g.head(title, _("This site has no rankings, no scores out of 10 and no “best schools” list. Here is why, and what to do instead.")) }}
+<div class="wrap doc"><div class="prose doc-main">
+
+<h2 id="why">{{ _("Why there is no ranking here") }}</h2>
+<p>{{ _("A ranking turns a few test results into one number and puts schools in order. It looks precise. Most of what it shows is who attends each school, and chance.") }}</p>
+<ul>
+  <li>{{ _h("<strong>It mostly ranks families.</strong> Test results follow household income and parents’ education closely. A list ordered by results is close to a list ordered by neighbourhood.") }}</li>
+  <li>{{ _h("<strong>Small numbers jump.</strong> With 20 children in a grade, one child is 5 points. Schools trade dozens of places from one year to the next with nothing in the school having changed.") }}</li>
+  <li>{{ _h("<strong>It hides what is missing.</strong> When too few students write, the result is withheld. Rankings drop those schools or fill the gap.") }}</li>
+  <li>{{ _h("<strong>It measures two subjects.</strong> Reading, writing and math matter. So do the things no provincial test measures.") }}</li>
+</ul>
+
+<h2 id="eqao">{{ _("What EQAO says") }}</h2>
+<p>{{ _("EQAO, which runs the tests, says it does not rank schools and is against its results being used to rank them, because a ranking invites comparisons that are too simple. It asks that results be read together with other information about a school.") }}</p>
+
+<h2 id="instead">{{ _("Four fairer ways to compare") }}</h2>
+<ol>
+  <li>{{ _h("<strong>A school with itself, over several years.</strong> Each school’s page charts every result since {year}. A steady direction over four or five years means more than any one year.", year=eras.current_from) }}</li>
+  <li>{{ _h("<strong>A school beside its board and Ontario.</strong> Every figure sits next to the median school in the same board and the province, for the same year.") }}</li>
+  <li>{{ _h('<strong>A school beside schools like it.</strong> {n} school pages list schools of similar size that serve similar families, chosen without looking at results. Open them together in <a href="{url}">Compare</a>.', n=n_peers|num, url=u('/compare/')) }}</li>
+  <li>{{ _h("<strong>A visit and a conversation.</strong> Each school’s page ends with questions to ask. How a school answers them tells you things no table can.") }}</li>
+</ol>
+
+<h2 id="tables">{{ _("What about the tables on this site?") }}</h2>
+<p>{{ _("Board pages have a table of every school that you can sort by any column, and Compare puts up to six schools side by side. They are tools for looking, not verdicts: tables open A to Z, withheld results stay withheld, and the school year is on every figure.") }}</p>
+
+{{ g.sources([
+  (_("EQAO: frequently asked questions, on ranking schools"), "https://www.eqao.com/frequently-asked-questions/general/"),
+  (_("EQAO: results, and when a result is withheld"), "https://www.eqao.com/results/"),
+]) }}
+</div>
+{{ g.aside(guides, [("/compare/", _("Compare schools")), ("/methodology/#similar", _("How “schools like this one” are chosen")), ("/methodology/#principles", _("This site’s principles"))]) }}
+</div>
+{% endblock %}

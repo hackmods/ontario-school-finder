@@ -1,0 +1,25 @@
+{# Shared frame for a guide: heading, a readable column, and an aside with the other guides. #}
+{% macro head(title, lede) %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/guides/') }}">{{ _("Guides") }}</a></li><li aria-current="page">{{ title }}</li></ol>
+  <h1>{{ title }}</h1>
+  <p class="lede" style="margin:0">{{ lede }}</p>
+</div></div>
+{% endmacro %}
+
+{% macro aside(guides, links) %}
+<aside class="doc-aside" aria-label="{{ _('More') }}">
+  <div class="card glance-card">
+    <p class="eyebrow">{{ _("On this site") }}</p>
+    <ul class="mini-links">{% for href, label in links %}<li><a href="{{ u(href) }}">{{ label }}</a></li>{% endfor %}</ul>
+    <p class="eyebrow" style="margin-top:18px">{{ _("Other guides") }}</p>
+    <ul class="mini-links">{% for g in guides %}<li><a href="{{ u('/guides/' ~ g.slug ~ '/') }}">{{ g.title }}</a></li>{% endfor %}</ul>
+  </div>
+</aside>
+{% endmacro %}
+
+{% macro sources(items) %}
+<h2 id="sources">{{ _("Sources") }}</h2>
+<ul class="guide-sources">{% for label, url in items %}<li><a href="{{ url }}" rel="noopener">{{ label }}</a></li>{% endfor %}</ul>
+<p class="small muted">{{ _h('Read on November 28, 2026. If a source has changed, or something here is wrong, <a href="{url}">tell us</a>.', url=u('/corrections/')) }}</p>
+{% endmacro %}

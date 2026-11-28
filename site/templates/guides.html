@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Guides") }}</li></ol>
+  <h1>{{ _("Guides for families") }}</h1>
+  <p class="lede" style="margin:0">{{ _("Short answers to the questions the numbers raise, each with its sources.") }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <div class="around">
+    {% for g in guides %}
+    <a class="card guide-card" href="{{ u('/guides/' ~ g.slug ~ '/') }}"><h2>{{ g.title }}</h2><p>{{ g.desc }}</p><span class="guide-go">{{ _("Read the guide") }} {{ icon("chev", "chev") }}</span></a>
+    {% endfor %}
+  </div>
+  <p class="small muted" style="margin-top:20px;max-width:78ch">{{ _("More guides are planned (registering for kindergarten, how boundaries work, who can attend Catholic and French-language schools). They wait until every statement in them has been checked against the Ministry’s own pages by a person.") }}</p>
+</div></section>
+{% endblock %}

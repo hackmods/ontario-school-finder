@@ -32,7 +32,13 @@ for label, n in [("cities", len(list((dist / "city").glob("*/index.html")))), ("
     status = "ok" if n == len(places) else "MISMATCH"
     ok &= status == "ok"
     print(f"{label:10s} pages {n:5d}  places {len(places):5d}  {status}")
-for must in ["index.html", "cities/index.html", "search/index.html", "map/index.html", "compare/index.html", "about/index.html", "methodology/index.html", "data/index.html", "404.html", "sitemap.xml"]:
+# private school directory: one page per school in site/private-schools.json, in both languages
+priv = json.loads((root / "site" / "private-schools.json").read_text(encoding="utf-8"))["schools"] if (root / "site" / "private-schools.json").exists() else []
+for label, n in [("private", len(list((dist / "private-school").glob("*/index.html")))), ("private fr", len(list((dist / "fr" / "private-school").glob("*/index.html"))))]:
+    status = "ok" if n == len(priv) else "MISMATCH"
+    ok &= status == "ok"
+    print(f"{label:10s} pages {n:5d}  listed {len(priv):5d}  {status}")
+for must in ["index.html", "cities/index.html", "private-schools/index.html", "guides/index.html", "for-school-boards/index.html", "whats-new/index.html", "search/index.html", "map/index.html", "compare/index.html", "about/index.html", "methodology/index.html", "data/index.html", "404.html", "sitemap.xml"]:
     if not (dist / must).exists():
         print(f"missing {must}")
         ok = False
