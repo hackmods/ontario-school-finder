@@ -28,6 +28,7 @@ step "2/5 Pipeline tests"
 
 step "3/5 Generate the site"
 "$PY" site/generate.py
+node scripts/share-cards.mjs
 "$PY" scripts/check_counts.py
 
 step "4/5 Serve site/dist on :$PORT and run Playwright"

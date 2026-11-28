@@ -158,3 +158,8 @@ Plan and status: [plans/reach-boards-experience.md](plans/reach-boards-experienc
   nothing is implied. Capacity stays what each board's own plan says.
 - **IndexNow**: `scripts/publish.sh` waits for the live site to show the new build, then tells IndexNow engines
   about new pages. The key is public by design.
+- **Share pictures** (owner asked, 2026-11-28): a school, board or city link shows its own name in the preview.
+  The card carries a name and where it is (town, board, grades), never a result: a number in a preview reads as
+  a score and goes stale. Schools use one picture for both languages (the text is the same); boards and cities
+  have one per language. Private school pages, guides and the rest keep the site-wide picture. There is no
+  server to draw on demand, so the cards are files, kept small (32 colours, about 15 KB each).

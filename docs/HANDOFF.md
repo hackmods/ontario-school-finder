@@ -34,6 +34,14 @@ Maintenance these add:
 - **Guides held back**: kindergarten registration, boundaries, and who can attend Catholic and French-language
   schools need a person to read the Ministry pages listed in [research-2026-11-28.md](research-2026-11-28.md)
   (ontario.ca refuses automated reading; never work around that).
+- **Share pictures**: every school, board and city page has its own preview picture (about 6,500 files, 93 MB).
+  `site/generate.py` decides the text and writes `site/dist/static/og/manifest.json`; `node scripts/share-cards.mjs`
+  draws the cards with the test browser, shrinks them to 32-colour PNGs with `scripts/shrink_cards.py` (needs
+  Pillow: `pip install -r requirements.txt`) and keeps them in `pipeline/cache/og/`, so only cards whose text
+  changed are drawn again (a full redraw takes about two minutes). `check.sh` and `scripts/publish.sh` run it, and
+  `scripts/check_counts.py` fails if a card is missing. The design is the HTML in `share-cards.mjs`; changing it
+  redraws everything. The pictures do not compress, so they add their full size to the upload: watch the size of
+  `site.tar.xz` (the server refused 316 MB).
 - **Deploys**: `scripts/publish.sh` now fails loudly if the live site never shows the new build, and pings
   IndexNow afterwards (`INDEXNOW=off` to skip, `INDEXNOW=all` after a data refresh).
 - **The built site** is about 15,800 pages with the private school pages.

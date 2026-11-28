@@ -286,6 +286,7 @@ class Site:
         self.env.globals.update(_=lambda s, **kw: i18n.CURRENT(s, **kw), _h=lambda s, **kw: i18n.CURRENT.html(s, **kw),
                                 u=lambda p: i18n.CURRENT.url(p), lang="en")
         self.pages = 0
+        self.cards = {}
         svg, w, h = hero_svg(self.index)
         # bounds and colours go to the page too, so home.js can light up search matches on the same picture
         self.hero = {"svg": svg, "w": w, "h": h, "bounds": HERO_BOUNDS, "colors": HERO_COLORS,
@@ -352,6 +353,13 @@ class Site:
             rel = f"{lang}/{rel}"
         ctx["path"] = i18n.CURRENT.url(en_path)
         ctx["alternates"] = {lg: (en_path if lg == "en" else f"/{lg}{en_path}") for lg in i18n.LANGS}
+        card = ctx.pop("card", None)
+        if card:
+            # a share picture of its own: name and place only, never a result (see scripts/share-cards.mjs)
+            spec = {"t": str(card["t"]), "s": str(card.get("s") or ""), "m": str(card.get("m") or ""), "c": CARD_COLORS.get(card.get("sys"), CARD_COLORS["other"])}
+            self.cards[card["file"]] = spec
+            ctx["og_image"] = f"/static/og/{card['file']}.png?v={short_hash(json.dumps(spec, sort_keys=True).encode())}"
+            ctx["og_alt"] = spec["t"]
         ld = list(ctx.pop("ld", None) or [])
         crumbs = ctx.pop("crumbs", None)
         if crumbs:
@@ -513,6 +521,8 @@ class Site:
                     context_rows=context_rows, childcare_date=human_date(s["childcare"]["snapshot"]), cs_view=cs_view, grade_view=grade_view,
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"),
                     crumbs=[(s["board_name"], f"/board/{s['board_number']}/"), (s["name"], None)], peers=self.peer_view(s),
+                    # one picture for both languages: a school's name, town, board and grades read the same
+                    card={"file": f"s/{s['bsid']}", "t": s["name"], "s": " · ".join(x for x in [s["city"], s["board_name"]] if x), "m": (s["grades"] or "").replace("-", "–"), "sys": s["system"]},
                     jsonld=json.dumps({k: v for k, v in jsonld.items() if v}, ensure_ascii=False).replace("</", "<\\/"))
 
     def family_view(self, s: dict, *, results: list) -> dict:
@@ -757,6 +767,8 @@ class Site:
         places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
         board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
         self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools),
+                    card={"file": f"b/{b['number']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": b["name"],
+                          "s": _("1 school") if len(schools) == 1 else _("{n} schools", n=i18n.num(len(schools))), "m": _(b.get("system_label") or ""), "sys": b.get("system")},
                     crumbs=[(_("School boards"), "/boards/"), (b["name"], None)],
                     description=_("{name}: {n} schools, official board results, EQAO medians across its schools and a map, with sources.", name=b["name"], n=len(schools)),
                     safe_view=safe_view, spend_view=spend_view, fsl_enrol=ctx.get("fsl_enrolment"),
@@ -1044,6 +1056,8 @@ class Site:
                 _("All {n} publicly funded schools in {city}, Ontario: elementary and secondary, public and Catholic, English and French, with French Immersion, boards and postal areas.", n=n, city=name))
         self.render(f"city/{c['slug']}/index.html", "city.html", page_kind="city", map=True,
                     title=_("Schools in {city}, Ontario", city=name), description=clip(desc, 160),
+                    card={"file": f"c/{c['slug']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": _("Schools in {city}", city=name),
+                          "s": (_("1 school") if n == 1 else _("{n} schools", n=i18n.num(n))) + " · Ontario", "m": "", "sys": "brand"},
                     crumbs=[(_("Cities and towns"), "/cities/"), (name, None)],
                     c=c, n=n, n_el=n_el, n_sec=n - n_el, glance=glance, private=self.private_rows(self.private_by_city.get(c["slug"], [])), groups=glist, progs=plist, boards=blist, small=len(own) < cities.SMALL,
                     fsas=[{"fsa": f, "place": self.fsas[f].get("place")} for f in c["fsas"] if f in self.fsas],
@@ -1171,6 +1185,9 @@ class Site:
         (DIST / "healthz").write_text("ok\n", encoding="utf-8")
 
 
+# share pictures: the accent colour of each system (the light-theme colours in app.css)
+CARD_COLORS = {"english-public": "#0b6e8a", "english-catholic": "#7a3d9b", "french-public": "#b04a17", "french-catholic": "#2f6f2a", "other": "#5b6068", "brand": "#0b5d4f"}
+
 HERO_BOUNDS = (-83.3, -74.3, 41.9, 46.4)  # min lon, max lon, min lat, max lat: southern Ontario
 HERO_COLORS = {"english-public": "#1f8fb0", "english-catholic": "#9a5cc0", "french-public": "#d0682f", "french-catholic": "#4c9a44", "other": "#8a8f98"}
 
@@ -1281,6 +1298,8 @@ def main() -> int:
     (HERE / "i18n" / "missing-fr.txt").write_text("".join(m + "\n" for m in missing), encoding="utf-8")
     site.set_lang("en")
     copy_static_and_data()
+    (DIST / "static" / "og").mkdir(parents=True, exist_ok=True)
+    (DIST / "static" / "og" / "manifest.json").write_text(json.dumps({"cards": site.cards}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     site.index_with_board_lists()
     site.board_csvs()
     split_board_areas()
