@@ -51,12 +51,20 @@ async function main() {
   const host = new URL(SITE).host;
   for (let i = 0; i < urls.length; i += 10000) {
     const batch = urls.slice(i, i + 10000);
-    const r = await fetch("https://api.indexnow.org/indexnow", {
-      method: "POST",
-      headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ host, key, keyLocation: `${SITE}/${key}.txt`, urlList: batch }),
-    });
-    console.log(`sent ${batch.length}: HTTP ${r.status}`);
+    // Right after a deploy the old and new containers both answer for a minute or two, so IndexNow's own check
+    // of the key file can hit the old one and refuse with 403 (seen 2026-11-28). Wait and try again.
+    let r;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      r = await fetch("https://api.indexnow.org/indexnow", {
+        method: "POST",
+        headers: { "content-type": "application/json; charset=utf-8" },
+        body: JSON.stringify({ host, key, keyLocation: `${SITE}/${key}.txt`, urlList: batch }),
+      });
+      console.log(`sent ${batch.length}: HTTP ${r.status}`);
+      if (r.status !== 403 || attempt === 4) break;
+      console.log("refused (key file not seen yet): trying again in 60 seconds");
+      await new Promise((done) => setTimeout(done, 60000));
+    }
     if (r.status >= 400) return 1;
   }
   return 0;
