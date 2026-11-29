@@ -152,8 +152,7 @@ Plan and status: [plans/reach-boards-experience.md](plans/reach-boards-experienc
   have to write the Grade 3, 6 and 9 assessments. So: a plain page each, their own labelled section on city and
   postal-area pages, their own index. They are not in the search index, Compare, medians or any figure, and every
   page says the Ministry doesn't fund, license, accredit or oversee them. Principal names, emails and fax numbers
-  in the list are not shown. Websites are shown only if a check finds them working. Addresses are placed on the
-  map only when the geocoder's answer falls inside the school's own postal area; otherwise there is no map point.
+  in the list are not shown. Websites are shown only if a check finds them working. Addresses are placed on the map only when the geocoder answers for the street address itself (not the middle of the street or a named place nearby) and that answer falls inside the school's own postal area; otherwise there is no map point. The first live version (2026-11-28) accepted 210 approximate answers; they were removed the next day.
 - **Closures, building condition, approved capital projects**: no provincial open data, so nothing is shown and
   nothing is implied. Capacity stays what each board's own plan says.
 - **IndexNow**: `scripts/publish.sh` waits for the live site to show the new build, then tells IndexNow engines

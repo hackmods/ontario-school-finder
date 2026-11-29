@@ -85,3 +85,15 @@ def test_private_list_tidy_up():
     assert private.ossd("Offers credits toward the Ontario Secondary School Diploma (OSSD)") == "offers"
     assert private.ossd("Applied to offer credits toward the Ontario secondary School Diploma (OSSD)") == "applied"
     assert private.ossd(None) is None
+
+
+def test_only_an_address_level_answer_places_a_school():
+    from pipeline.build import address_level
+
+    assert address_level({"lat": 43.77, "lon": -79.33, "precision": "INTERPOLATED_POSITION"})
+    assert address_level({"lat": 43.77, "lon": -79.33, "precision": "CIVIC_ADDRESS"})
+    # a place of the same name somewhere else: not a location for the school
+    assert not address_level({"lat": 43.93, "lon": -79.52, "precision": "LOCATION"})
+    assert not address_level({"lat": 43.78, "lon": -79.35, "precision": "INTERPOLATED_CENTROID"})
+    assert not address_level({"lat": 43.77, "lon": -79.33, "precision": ""})
+    assert not address_level(None)

@@ -10,7 +10,7 @@
   "licence_url": "https://www.ontario.ca/page/open-government-licence-ontario",
   "retrieved": "2026-11-28"
  },
- "built": "2026-11-28",
+ "built": "2026-11-29",
  "schools": [
   {
    "number": "882408",
@@ -128,9 +128,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.153611,
-   "lon": -79.864167,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "889470",
@@ -568,9 +568,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.360708,
-   "lon": -76.336056,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667407",
@@ -648,9 +648,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.892499,
-   "lon": -76.005227,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665734",
@@ -748,9 +748,9 @@
    "program_type": "Online/Site Based",
    "special": "First Nation",
    "association": "Independent and Private School Forum",
-   "lat": 46.588282,
-   "lon": -84.20845,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "877395",
@@ -988,8 +988,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.190278,
-   "lon": -79.701944,
+   "lat": 44.45913,
+   "lon": -79.580745,
    "geocode": "address"
   },
   {
@@ -1348,9 +1348,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.706141,
-   "lon": -79.564202,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878472",
@@ -1428,8 +1428,8 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.706141,
-   "lon": -79.564202,
+   "lat": 43.71341,
+   "lon": -79.567494,
    "geocode": "address"
   },
   {
@@ -1728,9 +1728,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Federation of Independent Schools",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.701601,
+   "lon": -79.425753,
+   "geocode": "address"
   },
   {
    "number": "881724",
@@ -2108,9 +2108,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.565,
-   "lon": -80.921111,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882631",
@@ -2148,9 +2148,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.59072,
-   "lon": -80.87737,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665285",
@@ -2728,9 +2728,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": 44.29738,
-   "lon": -81.578439,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669486",
@@ -2808,9 +2808,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.07,
-   "lon": -81.581111,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667474",
@@ -2948,9 +2948,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.917507,
+   "lon": -79.46899,
+   "geocode": "address"
   },
   {
    "number": "884457",
@@ -3308,9 +3308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": 43.776389,
-   "lon": -79.380278,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883576",
@@ -3528,9 +3528,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.680655,
+   "lon": -79.285848,
+   "geocode": "address"
   },
   {
    "number": "886319",
@@ -3608,9 +3608,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.074419,
-   "lon": -80.688354,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668367",
@@ -3888,9 +3888,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 50.442966,
-   "lon": -90.682136,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "663582",
@@ -4008,9 +4008,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 42.5946,
-   "lon": -82.38426,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668131",
@@ -4128,9 +4128,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.892225,
-   "lon": -76.298675,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668860",
@@ -4268,9 +4268,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.569691,
-   "lon": -79.566402,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669675",
@@ -4488,9 +4488,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.468984,
-   "lon": -76.673504,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882190",
@@ -4708,9 +4708,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.89319,
-   "lon": -79.376785,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887203",
@@ -4988,9 +4988,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.913967,
-   "lon": -80.652684,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883107",
@@ -5008,9 +5008,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.73429,
-   "lon": -80.95198,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883102",
@@ -5048,9 +5048,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.742778,
-   "lon": -81.250833,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "889040",
@@ -5148,9 +5148,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.951423,
-   "lon": -79.951176,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668916",
@@ -5208,9 +5208,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.561128,
-   "lon": -79.58109,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880268",
@@ -5248,9 +5248,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 43.004977,
-   "lon": -79.663742,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886378",
@@ -5328,9 +5328,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.773905,
-   "lon": -80.985515,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878260",
@@ -5348,9 +5348,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.892499,
-   "lon": -76.005227,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "881783",
@@ -5448,9 +5448,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.851814,
-   "lon": -78.925525,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669498",
@@ -5808,9 +5808,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.693926,
-   "lon": -79.850541,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667745",
@@ -6008,9 +6008,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.90267,
-   "lon": -79.425251,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669784",
@@ -6428,9 +6428,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.686894,
+   "lon": -79.758853,
+   "geocode": "address"
   },
   {
    "number": "666541",
@@ -6588,9 +6588,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.007308,
-   "lon": -77.141823,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882985",
@@ -6648,9 +6648,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.30944,
-   "lon": -74.63295,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669257",
@@ -6668,9 +6668,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.91198,
-   "lon": -80.87017,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882412",
@@ -6768,9 +6768,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.76419,
+   "lon": -79.402613,
+   "geocode": "address"
   },
   {
    "number": "877883",
@@ -6928,9 +6928,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 53.587719,
-   "lon": -88.507906,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667990",
@@ -7048,9 +7048,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.478061,
+   "lon": -79.659653,
+   "geocode": "address"
   },
   {
    "number": "886567",
@@ -7148,9 +7148,9 @@
    "program_type": "Online Only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.447843,
+   "lon": -80.484526,
+   "geocode": "address"
   },
   {
    "number": "665348",
@@ -7428,9 +7428,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.258581,
+   "lon": -79.906163,
+   "geocode": "address"
   },
   {
    "number": "669701",
@@ -7448,9 +7448,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.981136,
+   "lon": -78.910817,
+   "geocode": "address"
   },
   {
    "number": "881198",
@@ -7528,9 +7528,9 @@
    "program_type": "Online Only",
    "special": null,
    "association": null,
-   "lat": 43.02477,
-   "lon": -79.361,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665782",
@@ -7588,9 +7588,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.792336,
-   "lon": -80.73699,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669233",
@@ -7608,9 +7608,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.944488,
-   "lon": -79.379197,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665837",
@@ -7668,9 +7668,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 42.896327,
-   "lon": -80.120764,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886395",
@@ -7868,9 +7868,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 44.000118,
+   "lon": -79.460199,
+   "geocode": "address"
   },
   {
    "number": "889741",
@@ -7968,9 +7968,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "League of Canadian Reformed School Societies",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 42.906829,
+   "lon": -81.295107,
+   "geocode": "address"
   },
   {
    "number": "665114",
@@ -8248,9 +8248,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.612065,
-   "lon": -82.044037,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882866",
@@ -8288,9 +8288,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.682614,
+   "lon": -79.420446,
+   "geocode": "address"
   },
   {
    "number": "882250",
@@ -8368,8 +8368,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.706141,
-   "lon": -79.564202,
+   "lat": 43.693638,
+   "lon": -79.558339,
    "geocode": "address"
   },
   {
@@ -8448,9 +8448,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.20707,
-   "lon": -80.69829,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669614",
@@ -8568,9 +8568,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 49.744395,
-   "lon": -91.325053,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669502",
@@ -8608,9 +8608,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 51.262984,
-   "lon": -80.595809,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667561",
@@ -8648,9 +8648,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 48.39917,
-   "lon": -89.244371,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669640",
@@ -8808,9 +8808,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Mennonite school community",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.630824,
+   "lon": -80.96112,
+   "geocode": "address"
   },
   {
    "number": "669753",
@@ -8968,9 +8968,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 42.9,
-   "lon": -79.616667,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880448",
@@ -9068,8 +9068,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.477488,
-   "lon": -80.538863,
+   "lat": 43.512444,
+   "lon": -80.580401,
    "geocode": "address"
   },
   {
@@ -9208,9 +9208,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.802236,
+   "lon": -79.342537,
+   "geocode": "address"
   },
   {
    "number": "883964",
@@ -9648,9 +9648,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.769951,
+   "lon": -79.279865,
+   "geocode": "address"
   },
   {
    "number": "665537",
@@ -9768,9 +9768,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Independent and Private School Forum",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.95325,
+   "lon": -79.456701,
+   "geocode": "address"
   },
   {
    "number": "667763",
@@ -9968,8 +9968,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.097435,
-   "lon": -80.414401,
+   "lat": 44.187402,
+   "lon": -81.626146,
    "geocode": "address"
   },
   {
@@ -9988,9 +9988,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Montessori Quality Assurance in Canada (MQA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.896841,
+   "lon": -78.909294,
+   "geocode": "address"
   },
   {
    "number": "888990",
@@ -10008,8 +10008,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.897299,
-   "lon": -81.566491,
+   "lat": 43.880244,
+   "lon": -81.52417,
    "geocode": "address"
   },
   {
@@ -10128,9 +10128,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Independent and Private School Forum",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.33079,
+   "lon": -79.84123,
+   "geocode": "address"
   },
   {
    "number": "876046",
@@ -10168,9 +10168,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.59072,
-   "lon": -80.87737,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668794",
@@ -10268,9 +10268,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.584135,
-   "lon": -79.746575,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669757",
@@ -10328,9 +10328,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.675754,
-   "lon": -76.400858,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669317",
@@ -10348,9 +10348,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.888333,
-   "lon": -81.308889,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669091",
@@ -10368,9 +10368,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.827092,
+   "lon": -79.328147,
+   "geocode": "address"
   },
   {
    "number": "882430",
@@ -10408,9 +10408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.172553,
-   "lon": -80.915681,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665760",
@@ -10488,9 +10488,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.773905,
-   "lon": -80.985515,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "877700",
@@ -10508,9 +10508,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Federation of Independent Schools",
-   "lat": 43.911389,
-   "lon": -78.6875,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "888320",
@@ -10528,9 +10528,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.60048,
-   "lon": -80.63348,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "663048",
@@ -10548,9 +10548,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 52.290555,
-   "lon": -81.62,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882037",
@@ -10728,9 +10728,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 46.588282,
-   "lon": -84.20845,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669362",
@@ -10748,9 +10748,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.846293,
+   "lon": -79.382759,
+   "geocode": "address"
   },
   {
    "number": "669368",
@@ -10988,9 +10988,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.738829,
+   "lon": -79.426333,
+   "geocode": "address"
   },
   {
    "number": "875066",
@@ -11008,9 +11008,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.74195,
-   "lon": -80.5785,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668436",
@@ -11048,9 +11048,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.895205,
-   "lon": -80.97069,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669460",
@@ -11108,9 +11108,9 @@
    "program_type": "Online/Site Based",
    "special": "Summer",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.59995,
+   "lon": -79.743213,
+   "geocode": "address"
   },
   {
    "number": "884668",
@@ -11288,9 +11288,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.781722,
-   "lon": -80.982712,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665206",
@@ -11348,9 +11348,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.92486,
-   "lon": -80.6016,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884243",
@@ -11388,9 +11388,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.670962,
+   "lon": -79.295756,
+   "geocode": "address"
   },
   {
    "number": "669243",
@@ -11588,9 +11588,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.691196,
-   "lon": -79.826832,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666793",
@@ -11728,8 +11728,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.131685,
-   "lon": -80.281269,
+   "lat": 43.112231,
+   "lon": -80.390597,
    "geocode": "address"
   },
   {
@@ -11908,9 +11908,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.857738,
+   "lon": -79.339491,
+   "geocode": "address"
   },
   {
    "number": "669511",
@@ -11968,9 +11968,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 43.64689,
-   "lon": -79.91013,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886024",
@@ -12028,9 +12028,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.404349,
+   "lon": -79.794102,
+   "geocode": "address"
   },
   {
    "number": "885541",
@@ -12128,9 +12128,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.15371,
-   "lon": -81.017302,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884866",
@@ -12168,9 +12168,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.904335,
-   "lon": -81.180464,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "664099",
@@ -12248,9 +12248,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.139024,
+   "lon": -80.25572,
+   "geocode": "address"
   },
   {
    "number": "883439",
@@ -12388,9 +12388,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Federation of Independent Schools",
-   "lat": 45.401886,
-   "lon": -75.717807,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880078",
@@ -12428,9 +12428,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Christian Charities (CCCC)",
-   "lat": 43.16267,
-   "lon": -79.36391,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880272",
@@ -12588,9 +12588,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Independent and Private School Forum",
-   "lat": 43.881143,
-   "lon": -80.072781,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880698",
@@ -12748,9 +12748,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.0268,
-   "lon": -81.46653,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669688",
@@ -12768,9 +12768,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.03934,
-   "lon": -81.11849,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666081",
@@ -12788,9 +12788,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "League of Canadian Reformed School Societies",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.756088,
+   "lon": -79.611292,
+   "geocode": "address"
   },
   {
    "number": "884793",
@@ -12828,8 +12828,8 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.755833,
-   "lon": -79.386111,
+   "lat": 43.760671,
+   "lon": -79.358466,
    "geocode": "address"
   },
   {
@@ -12888,9 +12888,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": "Conference of Independent Schools of Ontario",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.908307,
+   "lon": -79.423496,
+   "geocode": "address"
   },
   {
    "number": "666661",
@@ -12908,9 +12908,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.680139,
+   "lon": -79.443949,
+   "geocode": "address"
   },
   {
    "number": "875996",
@@ -12948,9 +12948,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Federation of Independent Schools",
-   "lat": 44.458889,
-   "lon": -80.2075,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668801",
@@ -13048,8 +13048,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.824397,
-   "lon": -79.429589,
+   "lat": 43.810541,
+   "lon": -79.420853,
    "geocode": "address"
   },
   {
@@ -13248,9 +13248,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.710748,
-   "lon": -79.750875,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667661",
@@ -13588,9 +13588,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 48.39917,
-   "lon": -89.244371,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "663695",
@@ -13768,9 +13768,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.021614,
-   "lon": -74.74982,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880343",
@@ -14008,9 +14008,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 45.468635,
-   "lon": -75.530205,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669265",
@@ -14108,9 +14108,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.548906,
-   "lon": -79.650146,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669996",
@@ -14268,9 +14268,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "League of Canadian Reformed School Societies",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.005612,
+   "lon": -79.663001,
+   "geocode": "address"
   },
   {
    "number": "663573",
@@ -14288,9 +14288,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 52.934965,
-   "lon": -89.285512,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885185",
@@ -14308,9 +14308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.671523,
+   "lon": -79.764403,
+   "geocode": "address"
   },
   {
    "number": "886564",
@@ -14368,9 +14368,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.16267,
-   "lon": -79.36391,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884902",
@@ -14388,9 +14388,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.850705,
-   "lon": -79.470045,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884480",
@@ -14428,8 +14428,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.831093,
-   "lon": -79.454487,
+   "lat": 43.845143,
+   "lon": -79.4581,
    "geocode": "address"
   },
   {
@@ -14628,9 +14628,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.405323,
-   "lon": -78.959854,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "876810",
@@ -14748,9 +14748,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Conference of Independent Schools of Ontario",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.623992,
+   "lon": -79.480592,
+   "geocode": "address"
   },
   {
    "number": "663930",
@@ -14888,9 +14888,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 45.814386,
-   "lon": -82.159037,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666491",
@@ -14908,9 +14908,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": 43.85606,
-   "lon": -79.305125,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883040",
@@ -15008,9 +15008,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.670557,
+   "lon": -79.322272,
+   "geocode": "address"
   },
   {
    "number": "888468",
@@ -15148,9 +15148,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 46.33648,
-   "lon": -79.379767,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885537",
@@ -15168,9 +15168,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.413135,
+   "lon": -79.734966,
+   "geocode": "address"
   },
   {
    "number": "877581",
@@ -15248,9 +15248,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 44.067414,
-   "lon": -79.510221,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "889823",
@@ -15288,9 +15288,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Christian Charities (CCCC)",
-   "lat": 42.782532,
-   "lon": -81.214462,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665398",
@@ -15348,9 +15348,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.034648,
-   "lon": -80.883533,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884720",
@@ -15388,9 +15388,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 53.031667,
-   "lon": -89.816111,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885657",
@@ -15548,8 +15548,8 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.706141,
-   "lon": -79.564202,
+   "lat": 43.693638,
+   "lon": -79.558339,
    "geocode": "address"
   },
   {
@@ -15688,8 +15688,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.90279,
-   "lon": -80.50233,
+   "lat": 42.90186,
+   "lon": -80.505453,
    "geocode": "address"
   },
   {
@@ -15708,9 +15708,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Montessori Quality Assurance in Canada (MQA)",
-   "lat": 43.443817,
-   "lon": -79.749967,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883389",
@@ -15748,9 +15748,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": "Conference of Independent Schools of Ontario",
-   "lat": 44.39121,
-   "lon": -78.287501,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878359",
@@ -15888,9 +15888,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.229658,
-   "lon": -80.896903,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666076",
@@ -15908,9 +15908,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.96149,
-   "lon": -81.51431,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "664766",
@@ -16108,9 +16108,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.852512,
-   "lon": -79.362889,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "889197",
@@ -16128,9 +16128,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.737667,
-   "lon": -79.607153,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885331",
@@ -16328,9 +16328,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.636389,
-   "lon": -79.979444,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883704",
@@ -16488,9 +16488,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.74957,
-   "lon": -80.77479,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883156",
@@ -16748,9 +16748,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": "Independent and Private School Forum",
-   "lat": 43.209167,
-   "lon": -80.011944,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666858",
@@ -16768,9 +16768,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.866332,
-   "lon": -80.47053,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "888117",
@@ -17428,9 +17428,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.654273,
-   "lon": -79.38825,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668939",
@@ -17528,9 +17528,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.266944,
-   "lon": -81.544444,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887730",
@@ -17568,9 +17568,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.888333,
-   "lon": -81.308889,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884710",
@@ -17648,9 +17648,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.533138,
-   "lon": -79.677231,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883140",
@@ -17868,9 +17868,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.75455,
-   "lon": -80.67151,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "888338",
@@ -17888,9 +17888,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "League of Canadian Reformed School Societies",
-   "lat": 43.70298,
-   "lon": -80.37984,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666556",
@@ -18028,9 +18028,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Mennonite school community",
-   "lat": 43.73027,
-   "lon": -80.50235,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884618",
@@ -18068,9 +18068,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.340335,
-   "lon": -80.908647,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "876160",
@@ -18088,9 +18088,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.643692,
-   "lon": -79.421347,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668870",
@@ -18148,9 +18148,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 48.39917,
-   "lon": -89.244371,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667120",
@@ -18548,9 +18548,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.823681,
-   "lon": -79.432641,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882521",
@@ -18708,9 +18708,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 49.737285,
-   "lon": -93.057464,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "663375",
@@ -18748,9 +18748,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 49.11156,
-   "lon": -93.93007,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887964",
@@ -18908,9 +18908,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.91198,
-   "lon": -80.87017,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883198",
@@ -18988,9 +18988,9 @@
    "program_type": "Online/Site Based",
    "special": "First Nation",
    "association": "Independent and Private School Forum",
-   "lat": 46.271867,
-   "lon": -82.942849,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667051",
@@ -19148,9 +19148,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Montessori Quality Assurance in Canada (MQA)",
-   "lat": 43.852222,
-   "lon": -79.051111,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667489",
@@ -19268,9 +19268,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Federation of Independent Schools",
-   "lat": 43.840833,
-   "lon": -79.623333,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669398",
@@ -19388,9 +19388,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.773905,
-   "lon": -80.985515,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882392",
@@ -19628,9 +19628,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 46.330908,
-   "lon": -79.520808,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887269",
@@ -19668,9 +19668,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 52.22106,
-   "lon": -87.88681,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "663883",
@@ -19688,9 +19688,9 @@
    "program_type": "Online/Site Based",
    "special": "First Nation",
    "association": null,
-   "lat": 48.68541,
-   "lon": -85.64255,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883239",
@@ -19908,9 +19908,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 44.056641,
+   "lon": -79.43588,
+   "geocode": "address"
   },
   {
    "number": "883695",
@@ -19948,8 +19948,8 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.7875,
-   "lon": -79.429444,
+   "lat": 43.765791,
+   "lon": -79.400429,
    "geocode": "address"
   },
   {
@@ -19988,9 +19988,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.64855,
-   "lon": -79.57762,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669864",
@@ -20128,9 +20128,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": "EDVance",
-   "lat": 43.64689,
-   "lon": -79.91013,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669570",
@@ -20248,9 +20248,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 52.948611,
-   "lon": -91.346667,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878669",
@@ -20288,8 +20288,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 46.384629,
-   "lon": -83.933588,
+   "lat": 46.351798,
+   "lon": -83.921746,
    "geocode": "address"
   },
   {
@@ -20308,9 +20308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 48.76708,
-   "lon": -92.61658,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886625",
@@ -20408,9 +20408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 47.667656,
-   "lon": -79.76522,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887641",
@@ -20568,8 +20568,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Mennonite school community",
-   "lat": 43.73429,
-   "lon": -80.95198,
+   "lat": 43.657533,
+   "lon": -81.029023,
    "geocode": "address"
   },
   {
@@ -20588,9 +20588,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": 43.64562,
-   "lon": -79.658015,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880027",
@@ -20688,9 +20688,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.327621,
-   "lon": -75.903437,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882700",
@@ -20988,9 +20988,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.187483,
-   "lon": -82.439736,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882733",
@@ -21108,8 +21108,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Federation of Independent Schools",
-   "lat": 43.64855,
-   "lon": -79.57762,
+   "lat": 43.649863,
+   "lon": -79.544459,
    "geocode": "address"
   },
   {
@@ -21248,9 +21248,9 @@
    "program_type": "Online Only",
    "special": null,
    "association": null,
-   "lat": 43.584135,
-   "lon": -79.746575,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668514",
@@ -21648,9 +21648,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.487544,
-   "lon": -79.841968,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668957",
@@ -21728,9 +21728,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 43.942524,
-   "lon": -80.120701,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884416",
@@ -21748,9 +21748,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.925785,
-   "lon": -80.081972,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880005",
@@ -21808,9 +21808,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.999412,
-   "lon": -79.807218,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882692",
@@ -22048,8 +22048,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.304848,
-   "lon": -78.319325,
+   "lat": 44.357806,
+   "lon": -78.315949,
    "geocode": "address"
   },
   {
@@ -22148,9 +22148,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "League of Canadian Reformed School Societies",
-   "lat": 44.574587,
-   "lon": -80.928032,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667315",
@@ -22228,9 +22228,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.958471,
-   "lon": -80.792456,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668890",
@@ -22288,9 +22288,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.350052,
-   "lon": -80.032717,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885187",
@@ -22308,9 +22308,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 45.629818,
-   "lon": -79.937216,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884747",
@@ -22368,9 +22368,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.60048,
-   "lon": -80.63348,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878880",
@@ -22528,9 +22528,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.127297,
-   "lon": -80.593584,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "875732",
@@ -22588,9 +22588,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 50.053671,
-   "lon": -92.000403,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885315",
@@ -22608,9 +22608,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.156851,
+   "lon": -79.147324,
+   "geocode": "address"
   },
   {
    "number": "669450",
@@ -22668,9 +22668,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.885355,
-   "lon": -76.251288,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883640",
@@ -22828,9 +22828,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 48.402244,
-   "lon": -89.615764,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887324",
@@ -22908,9 +22908,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 48.681505,
-   "lon": -94.163189,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884123",
@@ -22948,9 +22948,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.304445,
-   "lon": -80.620833,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878820",
@@ -23068,9 +23068,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.651721,
-   "lon": -79.805307,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "875406",
@@ -23108,9 +23108,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 46.292216,
-   "lon": -83.767171,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884983",
@@ -23128,9 +23128,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.9181,
-   "lon": -81.55073,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883927",
@@ -23288,9 +23288,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.303982,
+   "lon": -79.979097,
+   "geocode": "address"
   },
   {
    "number": "877999",
@@ -23308,9 +23308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "League of Canadian Reformed School Societies",
-   "lat": 42.952222,
-   "lon": -81.436667,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669229",
@@ -23508,9 +23508,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 44.221585,
+   "lon": -76.520826,
+   "geocode": "address"
   },
   {
    "number": "882507",
@@ -23768,9 +23768,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 42.988536,
+   "lon": -80.591503,
+   "geocode": "address"
   },
   {
    "number": "667185",
@@ -24028,9 +24028,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.714844,
-   "lon": -76.850652,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666726",
@@ -24108,9 +24108,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 46.357258,
-   "lon": -81.942621,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668582",
@@ -24128,9 +24128,9 @@
    "program_type": "Online/Site Based",
    "special": "Summer",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.777209,
+   "lon": -79.419865,
+   "geocode": "address"
   },
   {
    "number": "667188",
@@ -24208,9 +24208,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.030316,
-   "lon": -82.787337,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "877085",
@@ -24308,9 +24308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.543524,
-   "lon": -79.686725,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884950",
@@ -24408,9 +24408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Waldorf Early Childhood Association of North America",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 44.320649,
+   "lon": -78.319622,
+   "geocode": "address"
   },
   {
    "number": "886530",
@@ -24488,9 +24488,9 @@
    "program_type": "Online Only",
    "special": null,
    "association": null,
-   "lat": 44.049507,
-   "lon": -79.461223,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880714",
@@ -24568,9 +24568,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.253738,
+   "lon": -79.067307,
+   "geocode": "address"
   },
   {
    "number": "669115",
@@ -24668,9 +24668,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.562057,
-   "lon": -79.693389,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887694",
@@ -24748,9 +24748,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.911389,
-   "lon": -78.6875,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882815",
@@ -24828,9 +24828,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.888333,
-   "lon": -81.308889,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886146",
@@ -24968,9 +24968,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.981667,
-   "lon": -80.736667,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884138",
@@ -24988,9 +24988,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.020866,
-   "lon": -80.552042,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883917",
@@ -25188,9 +25188,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.91198,
-   "lon": -80.87017,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "663743",
@@ -25208,9 +25208,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 48.621072,
-   "lon": -93.407039,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880718",
@@ -25268,9 +25268,9 @@
    "program_type": "Online/Site Based",
    "special": "Summer",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.858014,
+   "lon": -79.078922,
+   "geocode": "address"
   },
   {
    "number": "666978",
@@ -25328,9 +25328,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Independent and Private School Forum",
-   "lat": 43.537618,
-   "lon": -79.727157,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668543",
@@ -25388,9 +25388,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.774197,
-   "lon": -81.181685,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669169",
@@ -25628,9 +25628,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.152305,
+   "lon": -80.225665,
+   "geocode": "address"
   },
   {
    "number": "883145",
@@ -25688,9 +25688,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 43.090629,
-   "lon": -79.58672,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886178",
@@ -25868,9 +25868,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.994011,
-   "lon": -80.757048,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887781",
@@ -25888,9 +25888,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.516023,
+   "lon": -80.620059,
+   "geocode": "address"
   },
   {
    "number": "668485",
@@ -26188,9 +26188,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Conference of Independent Schools of Ontario",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.985607,
+   "lon": -79.443972,
+   "geocode": "address"
   },
   {
    "number": "888849",
@@ -26248,9 +26248,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.168446,
+   "lon": -79.270943,
+   "geocode": "address"
   },
   {
    "number": "882120",
@@ -26268,9 +26268,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 46.290278,
-   "lon": -84.034722,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883829",
@@ -26368,9 +26368,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 44.712914,
+   "lon": -75.515782,
+   "geocode": "address"
   },
   {
    "number": "665688",
@@ -26408,9 +26408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 42.76391,
-   "lon": -81.166586,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886351",
@@ -26428,9 +26428,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 42.76391,
-   "lon": -81.166586,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878561",
@@ -26508,9 +26508,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.448241,
+   "lon": -80.490753,
+   "geocode": "address"
   },
   {
    "number": "668603",
@@ -26628,9 +26628,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 44.56973,
+   "lon": -80.938525,
+   "geocode": "address"
   },
   {
    "number": "884189",
@@ -26728,9 +26728,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.953565,
+   "lon": -79.328011,
+   "geocode": "address"
   },
   {
    "number": "884266",
@@ -26748,9 +26748,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.239141,
+   "lon": -79.977735,
+   "geocode": "address"
   },
   {
    "number": "889695",
@@ -26908,9 +26908,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 46.517938,
+   "lon": -80.953736,
+   "geocode": "address"
   },
   {
    "number": "665668",
@@ -26928,9 +26928,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.519698,
+   "lon": -79.873251,
+   "geocode": "address"
   },
   {
    "number": "665192",
@@ -26968,9 +26968,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "IB Schools of Ontario",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.699048,
+   "lon": -79.382279,
+   "geocode": "address"
   },
   {
    "number": "668381",
@@ -26988,9 +26988,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.852609,
-   "lon": -79.388667,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666117",
@@ -27048,9 +27048,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Mennonite school community",
-   "lat": 43.73429,
-   "lon": -80.95198,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666886",
@@ -27308,9 +27308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.512583,
-   "lon": -79.947394,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669947",
@@ -27368,9 +27368,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": "Independent and Private School Forum",
-   "lat": 43.82188,
-   "lon": -79.282622,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "888008",
@@ -27548,9 +27548,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.3117,
-   "lon": -77.50707,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665756",
@@ -27728,9 +27728,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Mennonite school community",
-   "lat": 43.772222,
-   "lon": -80.92,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667258",
@@ -27868,9 +27868,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "IB Schools of Ontario",
-   "lat": 43.988209,
-   "lon": -80.201335,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885922",
@@ -27948,9 +27948,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.91198,
-   "lon": -80.87017,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665096",
@@ -27968,9 +27968,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.140708,
-   "lon": -80.720519,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886478",
@@ -28108,9 +28108,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.153611,
-   "lon": -79.864167,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "881961",
@@ -28188,9 +28188,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Independent and Private School Forum",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.692092,
+   "lon": -79.395313,
+   "geocode": "address"
   },
   {
    "number": "881756",
@@ -28328,9 +28328,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 42.989814,
+   "lon": -81.318359,
+   "geocode": "address"
   },
   {
    "number": "886203",
@@ -28348,9 +28348,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": "EDVance",
-   "lat": 48.365964,
-   "lon": -89.443787,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666181",
@@ -28408,9 +28408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.856158,
-   "lon": -80.707675,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886068",
@@ -28488,9 +28488,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Alliance of Christian Schools (OACS)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.724377,
+   "lon": -79.553574,
+   "geocode": "address"
   },
   {
    "number": "889458",
@@ -29048,9 +29048,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.833238,
-   "lon": -79.428316,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "881941",
@@ -29088,9 +29088,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.593316,
-   "lon": -79.635353,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665800",
@@ -29628,9 +29628,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.883015,
-   "lon": -79.308298,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "877549",
@@ -29808,9 +29808,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.929023,
-   "lon": -81.241982,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884816",
@@ -30088,9 +30088,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.867778,
-   "lon": -79.320278,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "877433",
@@ -30388,9 +30388,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.629915,
-   "lon": -79.638956,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884310",
@@ -30588,9 +30588,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.793501,
-   "lon": -79.240492,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665337",
@@ -30808,9 +30808,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.233445,
+   "lon": -79.1266,
+   "geocode": "address"
   },
   {
    "number": "883303",
@@ -30828,9 +30828,9 @@
    "program_type": "Online Only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.565296,
+   "lon": -81.701771,
+   "geocode": "address"
   },
   {
    "number": "665681",
@@ -31008,9 +31008,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.663935,
+   "lon": -79.706799,
+   "geocode": "address"
   },
   {
    "number": "666080",
@@ -31048,9 +31048,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 42.5946,
-   "lon": -82.38426,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669750",
@@ -31228,9 +31228,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.90267,
-   "lon": -79.425251,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668665",
@@ -31308,9 +31308,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.861643,
+   "lon": -79.386715,
+   "geocode": "address"
   },
   {
    "number": "876976",
@@ -31508,9 +31508,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.747697,
+   "lon": -79.349148,
+   "geocode": "address"
   },
   {
    "number": "667931",
@@ -31568,9 +31568,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.656417,
+   "lon": -79.404225,
+   "geocode": "address"
   },
   {
    "number": "665007",
@@ -31628,9 +31628,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.193015,
+   "lon": -79.217623,
+   "geocode": "address"
   },
   {
    "number": "667764",
@@ -31668,9 +31668,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.916051,
+   "lon": -78.954064,
+   "geocode": "address"
   },
   {
    "number": "876968",
@@ -31788,9 +31788,9 @@
    "program_type": "Site based only",
    "special": "First Nation",
    "association": null,
-   "lat": 45.811393,
-   "lon": -81.712299,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884182",
@@ -31808,8 +31808,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.103055,
-   "lon": -78.9475,
+   "lat": 44.110861,
+   "lon": -78.958561,
    "geocode": "address"
   },
   {
@@ -31848,9 +31848,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.007308,
-   "lon": -77.141823,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666300",
@@ -32068,9 +32068,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.888333,
-   "lon": -81.308889,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887471",
@@ -32268,9 +32268,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.895246,
-   "lon": -80.454038,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669312",
@@ -32328,9 +32328,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.098797,
-   "lon": -80.54401,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886173",
@@ -32368,9 +32368,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.130541,
+   "lon": -80.753693,
+   "geocode": "address"
   },
   {
    "number": "665878",
@@ -32448,9 +32448,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.788113,
-   "lon": -79.751465,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883487",
@@ -32468,9 +32468,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.70192,
-   "lon": -79.78657,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887625",
@@ -32488,9 +32488,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.856823,
-   "lon": -80.514899,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885145",
@@ -32688,9 +32688,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.833238,
-   "lon": -79.428316,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "888280",
@@ -32748,9 +32748,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.90267,
-   "lon": -79.425251,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884778",
@@ -32768,8 +32768,8 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.7428,
-   "lon": -79.20462,
+   "lat": 43.776429,
+   "lon": -79.231745,
    "geocode": "address"
   },
   {
