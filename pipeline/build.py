@@ -113,6 +113,15 @@ def geocode(address: str, city: str | None, postal: str | None) -> dict | None:
     return hit
 
 
+def address_level(hit: dict | None) -> bool:
+    """True when the geolocator placed the street address itself.
+
+    When it can't find a street it answers with a place of the same name instead (qualifier LOCATION), which can
+    be a different town: "211 Consumers Road, North York" came back as a hamlet 20 km away (2026-11-28, found
+    while placing private schools). Only an address-level answer may place a school."""
+    return bool(hit and re.search(r"POSITION|ADDRESS", hit.get("precision") or ""))
+
+
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
@@ -334,7 +343,7 @@ def _build(clean: bool = False) -> dict:
             city = parse.clean_text(r["City"]) or (parse.clean_text(c["City"]) if c else None)
             if street:
                 hit = geocode(street, city, postal)
-                if hit:
+                if address_level(hit):  # a same-named place elsewhere is not a location for this school
                     lat, lon, geocoded, precision, coord_source = hit["lat"], hit["lon"], True, hit["precision"], "geocoder"
                     coord_fallback["geocoded"] += 1
         if lat is None or not (41.5 < float(lat) < 57.5 and -95.5 < float(lon) < -74.0):
@@ -403,7 +412,7 @@ def _build(clean: bool = False) -> dict:
         if off_m < 1000 or not s["address"]:
             continue
         hit = geocode(s["address"], s["city"], s["postal_code"].replace(" ", "") if s["postal_code"] else None)
-        if not hit or not re.search(r"POSITION|ADDRESS", hit.get("precision") or ""):
+        if not address_level(hit):
             continue
         cand = geo.points_gdf([{"bsid": s["bsid"], "lat": hit["lat"], "lon": hit["lon"]}])
         if geo.fsa_containing(cand, fsa_gdf).get(s["bsid"]) != s["fsa"]:

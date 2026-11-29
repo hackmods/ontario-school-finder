@@ -199,6 +199,7 @@ def save_cache() -> None:
         config.GEOCODE_CACHE.write_text(json.dumps(_cache, indent=1, sort_keys=True), encoding="utf-8")
 
 
+ADDRESS_LEVEL = re.compile(r"POSITION|ADDRESS")  # the same rule as pipeline.build.address_level
 PAD = 0.02  # about 2 km: postal areas are outlines of delivery routes, and a school can sit just over the line
 
 
@@ -230,10 +231,16 @@ def place(schools: list[dict], limit: int | None = None) -> Counter:
                 continue
             if not hit:
                 continue
+            # Only an answer for the street address itself counts. The service also answers with the middle of
+            # the street (INTERPOLATED_CENTROID) or a named place or intersection (LOCATION); inside the right
+            # postal area those look plausible but can be a kilometre or two off, and the page says the point is
+            # "placed from the street address".
+            if not ADDRESS_LEVEL.search(hit.get("precision") or ""):
+                continue
             if box:
                 ok = box[0] - PAD <= hit["lat"] <= box[1] + PAD and box[2] - PAD <= hit["lon"] <= box[3] + PAD
-            else:  # no outline to check against: accept only an address-level answer inside Ontario
-                ok = hit.get("precision") != "LOCATION" and ONTARIO[0] <= hit["lat"] <= ONTARIO[1] and ONTARIO[2] <= hit["lon"] <= ONTARIO[3]
+            else:  # no outline to check against: inside Ontario is all that can be asked
+                ok = ONTARIO[0] <= hit["lat"] <= ONTARIO[1] and ONTARIO[2] <= hit["lon"] <= ONTARIO[3]
             if ok:
                 s["lat"], s["lon"], s["geocode"] = hit["lat"], hit["lon"], "address"
                 tally["placed" if n == 0 else "placed on a second try"] += 1
