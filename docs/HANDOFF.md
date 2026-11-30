@@ -46,6 +46,23 @@ Maintenance these add:
   IndexNow afterwards (`INDEXNOW=off` to skip, `INDEXNOW=all` after a data refresh).
 - **The built site** is about 15,800 pages with the private school pages.
 
+## Google Search Console (2026-11-29)
+
+- `/sitemap.xml` is a **sitemap index** pointing at 12 sitemaps in `/sitemaps/`: one per kind of page
+  (`pages`, `schools`, `boards`, `areas`, `cities`, `private-schools`) and language (`-en`, `-fr`). In Search
+  Console → Pages, the filter at the top ("All submitted pages" → a sitemap) shows how each kind of page is doing,
+  so you can see whether, say, the French pages or the private school pages are the ones left out. Submit
+  `https://ontarioschoolfinder.ca/sitemap.xml` once; Google reads the 12 from it.
+- `robots.txt` keeps `/compare/?…`, `/corrections/?…` and `/search/?…` (and the `/fr/` ones) out of the crawl, and
+  the school page links to them carry `rel="nofollow"`. Every school page linked to its own pre-filled correction
+  form and a Compare with its nearby schools: about 19,000 addresses that only repeated `/corrections/` and
+  `/compare/`. Google listed them under *Alternate page with proper canonical tag* and spent the new site's crawl
+  on them. Those rows now move to *Blocked by robots.txt*, which is fine and expected.
+- Expected rows that need nothing: *Page with redirect* (http://, www and the behind7proxies address all redirect
+  to the https apex, and `/school/123` redirects to `/school/123/`). *Discovered/Crawled - currently not indexed*
+  is Google pacing a days-old domain with ~31,500 pages and few links in. It shrinks as Google trusts the site,
+  and links from boards, parent councils and local news help most.
+
 ## Open items for the owner
 
 1. **Ask the 7 boards for permission to show their boundaries.** They are live, labelled as shown

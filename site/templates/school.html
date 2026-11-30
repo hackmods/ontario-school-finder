@@ -381,7 +381,7 @@
     <ul class="tiles">{% for p in peers.schools %}
       <li><a class="row-link" href="{{ u('/school/' ~ p.bsid ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ p.city }} · {{ p.board_name }}{% if p.enrol %} · {{ _("{n} students", n=p.enrol|num) }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
     {% endfor %}</ul>
-    <p style="margin:14px 0 0"><a class="btn btn-sm" href="{{ u(peers.compare) }}" data-compare-similar>{{ _("Compare with these schools") }}</a></p>
+    <p style="margin:14px 0 0"><a class="btn btn-sm" href="{{ u(peers.compare) }}" rel="nofollow" data-compare-similar>{{ _("Compare with these schools") }}</a></p>
   </div>
 </section>
 {% endif %}
@@ -483,7 +483,7 @@
       <a class="chip" href="{{ s.links.find_your_school }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Ontario School Information Finder") }}</a>
       {% if locators.get(s.board_number) %}<a class="chip" href="{{ locators[s.board_number].url }}" rel="noopener">{{ icon("pin", "card-ic") }}{{ _("Which school serves an address") }}</a>{% endif %}
       {% if s.board_website %}<a class="chip" href="{{ s.board_website }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("{board} website", board=s.board_name) }}</a>{% endif %}
-      <a class="chip" href="{{ u('/corrections/?school=' ~ s.bsid) }}">{{ icon("flag", "card-ic") }}{{ _("Report a correction") }}</a>
+      <a class="chip" href="{{ u('/corrections/?school=' ~ s.bsid) }}" rel="nofollow">{{ icon("flag", "card-ic") }}{{ _("Report a correction") }}</a>
     </div>
   </div>
 </section>
