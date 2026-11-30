@@ -26,7 +26,8 @@ sys.path.insert(0, str(root / "site"))
 import cities  # noqa: E402
 
 places = cities.build({p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (root / "site" / "data" / "schools").glob("*.json")})
-sitemap = (dist / "sitemap.xml").read_text(encoding="utf-8") if (dist / "sitemap.xml").exists() else ""
+# /sitemap.xml is an index of one sitemap per kind of page and language (sitemaps/<kind>-<lang>.xml)
+sitemap = "".join(p.read_text(encoding="utf-8") for p in sorted((dist / "sitemaps").glob("*.xml"))) if (dist / "sitemaps").exists() else ""
 for label, n in [("cities", len(list((dist / "city").glob("*/index.html")))), ("cities fr", len(list((dist / "fr" / "city").glob("*/index.html")))),
                  ("in sitemap", sitemap.count("<loc>https://ontarioschoolfinder.ca/city/") if "ontarioschoolfinder.ca" in sitemap else len(places))]:
     status = "ok" if n == len(places) else "MISMATCH"

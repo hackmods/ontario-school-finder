@@ -16,7 +16,7 @@ PYTHONIOENCODING=utf-8 "$PY" site/generate.py
 node scripts/share-cards.mjs
 "$PY" scripts/check_counts.py
 BEFORE="$(mktemp)"
-curl -fsS -m 60 "$SITE/sitemap.xml" -o "$BEFORE" || : > "$BEFORE"
+node scripts/indexnow.mjs --snapshot "$BEFORE" || : > "$BEFORE"  # every live page, so IndexNow sends only new ones
 ./deploy.sh "${APP:-ontario-schools}"
 want="$(cat site/dist/build.json)"
 echo "Waiting for the live site to show this build..."

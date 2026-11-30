@@ -164,9 +164,8 @@ test.describe("private schools: a directory, kept apart", () => {
     await expect(page.locator("[data-filter-item]:visible a")).toHaveAttribute("href", "/private-school/882408/");
     const index = await (await page.request.get("/data/schools-index.json")).json();
     expect(index.some((r) => r.id === "882408")).toBe(false);
-    const sm = await (await page.request.get("/sitemap.xml")).text();
-    expect(sm).toContain("/private-school/882408/</loc>");
-    expect(sm).toContain("/guides/reading-eqao-results/</loc>");
+    expect(await (await page.request.get("/sitemaps/private-schools-en.xml")).text()).toContain("/private-school/882408/</loc>");
+    expect(await (await page.request.get("/sitemaps/pages-en.xml")).text()).toContain("/guides/reading-eqao-results/</loc>");
   });
 
   test("phone: private, guide and board-facing pages don't spill sideways", async ({ page }) => {

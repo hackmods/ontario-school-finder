@@ -1151,23 +1151,45 @@ class Site:
 
     # ------------------------------------------------------------------
     def extras(self) -> None:
-        urls = ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
-                "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/"]
-        urls += [f"/private-school/{n}/" for n in sorted(self.private)]
-        urls += [f"/city/{c}/" for c in sorted(self.cities)]
-        urls += [f"/board/{b['number']}/" for b in self.boards.values()]
-        urls += [f"/fsa/{f}/" for f in self.fsas]
-        urls += [f"/school/{s}/" for s in self.schools]
+        sections = {
+            "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
+                      "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/"],
+            "schools": [f"/school/{s}/" for s in self.schools],
+            "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
+            "areas": [f"/fsa/{f}/" for f in self.fsas],
+            "cities": [f"/city/{c}/" for c in sorted(self.cities)],
+            "private-schools": [f"/private-school/{n}/" for n in sorted(self.private)],
+        }
         lastmod = (self.meta.get("data_updated") or "")[:10]
-        # both languages, each page naming its counterpart (hreflang) so search engines pair them
-        sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-        for path in urls:
-            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{lg}" href="{SITE_URL}{path if lg == "en" else "/" + lg + path}"/>' for lg in i18n.LANGS)
+        at = lambda lg, path: f"{SITE_URL}{path if lg == 'en' else '/' + lg + path}"  # noqa: E731
+        # One sitemap per kind of page and language, listed in a sitemap index, so Search Console's Page indexing
+        # report can be filtered by sitemap: it shows which kinds of page (and which language) Google leaves out.
+        # Each page still names its counterpart with the same hreflang codes as the page head (en-CA, fr-CA,
+        # x-default = English), so search engines pair them.
+        out = DIST / "sitemaps"
+        if out.exists():
+            shutil.rmtree(out)
+        out.mkdir()
+        index = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for name, paths in sections.items():
             for lg in i18n.LANGS:
-                sm.append(f"<url><loc>{SITE_URL}{path if lg == 'en' else '/' + lg + path}</loc><lastmod>{lastmod}</lastmod>{alts}</url>")
-        sm.append("</urlset>")
-        (DIST / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
-        (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+                sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+                for path in paths:
+                    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{a}-CA" href="{at(a, path)}"/>' for a in i18n.LANGS)
+                    alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{at("en", path)}"/>'
+                    sm.append(f"<url><loc>{at(lg, path)}</loc><lastmod>{lastmod}</lastmod>{alts}</url>")
+                sm.append("</urlset>")
+                (out / f"{name}-{lg}.xml").write_text("\n".join(sm), encoding="utf-8", newline="\n")
+                index.append(f"<sitemap><loc>{SITE_URL}/sitemaps/{name}-{lg}.xml</loc><lastmod>{lastmod}</lastmod></sitemap>")
+        index.append("</sitemapindex>")
+        (DIST / "sitemap.xml").write_text("\n".join(index), encoding="utf-8", newline="\n")
+        # Every school page links to a pre-filled correction form and to Compare with its nearby schools: ~19,000
+        # query-string addresses (both languages) that only repeat /corrections/ and /compare/ (their canonical).
+        # Google crawled them as "Alternate page with proper canonical tag" and spent a new site's crawl on them
+        # instead of the real pages, so they are kept out of the crawl. The pages themselves stay open.
+        keep_out = [f"{p}{tool}/?" for p in ("", "/fr") for tool in ("/compare", "/corrections", "/search")]
+        robots = ["User-agent: *", "Allow: /", *(f"Disallow: {d}" for d in keep_out), f"Sitemap: {SITE_URL}/sitemap.xml", ""]
+        (DIST / "robots.txt").write_text("\n".join(robots), encoding="utf-8", newline="\n")  # LF on Windows too
         if INDEXNOW_KEY:
             # IndexNow asks for the key as a text file at the site root; scripts/indexnow.mjs reads it back before pinging
             (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")

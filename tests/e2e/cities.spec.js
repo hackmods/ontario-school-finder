@@ -78,10 +78,10 @@ test.describe("city and town pages", () => {
     await expect(page.locator('[data-fsa-places] a[href="/city/wallaceburg/"]')).toBeVisible();
     await page.goto("/board/B66036/");
     await expect(page.locator('#places a[href="/city/wallaceburg/"]')).toBeVisible();
-    const sm = await (await page.request.get("/sitemap.xml")).text();
-    expect(sm).toContain("/city/wallaceburg/</loc>");
-    expect(sm).toContain("/fr/city/wallaceburg/</loc>");
-    expect(sm).toContain("/cities/</loc>");
+    const sm = async (name) => (await page.request.get(`/sitemaps/${name}.xml`)).text();
+    expect(await sm("cities-en")).toContain("/city/wallaceburg/</loc>");
+    expect(await sm("cities-fr")).toContain("/fr/city/wallaceburg/</loc>");
+    expect(await sm("pages-en")).toContain("/cities/</loc>");
   });
 });
 

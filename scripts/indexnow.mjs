@@ -1,13 +1,16 @@
 // Tell search engines that take IndexNow (Bing, Yandex, Seznam, Naver) which pages are new or changed.
 //
+//   node scripts/indexnow.mjs --snapshot <file> save every page in the live sitemap to <file> (before a deploy)
 //   node scripts/indexnow.mjs --before <file>   pages in the live sitemap that are not in <file>
-//                                               (<file> = the sitemap saved before the deploy: new pages only)
+//                                               (<file> = the snapshot saved before the deploy: new pages only)
 //   node scripts/indexnow.mjs --all             every page in the live sitemap (after a data refresh)
+//
+// /sitemap.xml is a sitemap index (one sitemap per kind of page and language); the pages are read from each.
 //   add --dry-run to print what would be sent and send nothing
 //
 // The key is public by design: the site serves it at /<key>.txt (site/generate.py writes it), and this script
 // checks that file is live before sending anything. scripts/publish.sh runs this after a deploy is confirmed.
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,14 +20,40 @@ const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
 const all = args.includes("--all");
 const before = args.includes("--before") ? args[args.indexOf("--before") + 1] : null;
-if (!all && !before) {
-  console.error("usage: node scripts/indexnow.mjs --before <saved sitemap> | --all  [--dry-run]");
+const snapshot = args.includes("--snapshot") ? args[args.indexOf("--snapshot") + 1] : null;
+if (!all && !before && !snapshot) {
+  console.error("usage: node scripts/indexnow.mjs --snapshot <file> | --before <file> | --all  [--dry-run]");
   process.exit(2);
 }
 
 const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
+// every page in the live sitemap: follows a sitemap index into its sitemaps (a plain urlset is read as it is)
+async function livePages() {
+  const get = (url) =>
+    fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+      return r.text();
+    });
+  const top = await get(`${SITE}/sitemap.xml`);
+  if (!top.includes("<sitemapindex")) return locs(top);
+  const pages = [];
+  for (const sm of locs(top)) pages.push(...locs(await get(sm)));
+  return pages;
+}
+
 async function main() {
+  if (snapshot) {
+    let pages = [];
+    try {
+      pages = await livePages();
+    } catch (e) {
+      console.error(`could not read the live sitemap (${e.message}): empty snapshot, so every page counts as new`);
+    }
+    writeFileSync(snapshot, pages.join("\n") + "\n");
+    console.log(`${pages.length} live pages saved to ${snapshot}`);
+    return 0;
+  }
   // the key file the build wrote: 32 hex characters, named after its own content
   const dist = join(root, "site", "dist");
   const key = readdirSync(dist).map((f) => /^([0-9a-f]{32})\.txt$/.exec(f)?.[1]).find((k) => k && readFileSync(join(dist, `${k}.txt`), "utf8").trim() === k);
@@ -37,10 +66,12 @@ async function main() {
     console.error(`${SITE}/${key}.txt is not live yet: nothing sent`);
     return 1;
   }
-  const now = locs(await fetch(`${SITE}/sitemap.xml`).then((r) => r.text()));
+  const now = await livePages();
   let urls = now;
   if (before) {
-    const old = new Set(locs(readFileSync(before, "utf8")));
+    // a snapshot is one address per line; an older saved sitemap file is read for its <loc>s
+    const saved = readFileSync(before, "utf8");
+    const old = new Set(saved.includes("<loc>") ? locs(saved) : saved.split(/\r?\n/).filter(Boolean));
     urls = now.filter((u) => !old.has(u));
   }
   console.log(`${now.length} pages in the live sitemap, ${urls.length} to send`);
