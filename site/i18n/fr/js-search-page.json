@@ -57,5 +57,7 @@
   "1 First Nation school also matches. First Nation schools are left out of search unless you ask for them.": "1 école des Premières Nations correspond aussi. Les écoles des Premières Nations sont exclues de la recherche à moins que vous les demandiez.",
   "{n} First Nation schools also match. First Nation schools are left out of search unless you ask for them.": "{n} écoles des Premières Nations correspondent aussi. Les écoles des Premières Nations sont exclues de la recherche à moins que vous les demandiez.",
   "First Nation schools are included.": "Les écoles des Premières Nations sont incluses.",
-  "Leave them out": "Les exclure"
+  "Leave them out": "Les exclure",
+  "No schools match with these filters. The First Nation schools that match are left out: use “Show them” above.": "Aucune école ne correspond avec ces filtres. Les écoles des Premières Nations qui correspondent sont laissées de côté : utilisez « Les afficher » ci-dessus.",
+  "No schools match with these filters. Try a wider choice in one of the rows above.": "Aucune école ne correspond avec ces filtres. Essayez un choix plus large dans l’une des rangées ci-dessus."
 }

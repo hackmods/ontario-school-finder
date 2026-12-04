@@ -110,7 +110,7 @@ function render(extraTop = "") {
     <div class="results-layout">
       <div class="map-shell results-map"><div class="map" data-map="results" aria-label="${esc(t("Map of these results"))}"></div><div class="map-fallback" data-map-fallback><div>${t("Map loads with JavaScript.")}</div></div></div>
       <div class="results-list">
-        <div class="card" style="padding:4px 16px"><ul class="list">${rows.slice(0, shown).map((r) => schoolRow(r, { distance: distances?.get(r.id) })).join("")}</ul></div>
+        ${rows.length ? `<div class="card" style="padding:4px 16px"><ul class="list">${rows.slice(0, shown).map((r) => schoolRow(r, { distance: distances?.get(r.id) })).join("")}</ul></div>` : `<div class="note"><div><p>${fnHidden ? t("No schools match with these filters. The First Nation schools that match are left out: use “Show them” above.") : t("No schools match with these filters. Try a wider choice in one of the rows above.")}</p></div></div>`}
         ${rows.length > shown ? `<p style="text-align:center;margin-top:16px"><button class="btn" type="button" data-more>${t("Show {n} more", { n: num(Math.min(30, rows.length - shown)) })}</button></p>` : ""}
       </div>
     </div>` : ""}`;

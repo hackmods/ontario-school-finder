@@ -58,7 +58,7 @@
       </ul>
       <div data-area-options hidden style="margin-top:12px;display:grid;gap:8px">
         <label for="area-system">{{ _("System for areas") }}</label>
-        <select id="area-system" data-area-system>{% for key, label in systems %}{% if key != "other" %}<option value="{{ key }}">{{ _(label) }}</option>{% endif %}{% endfor %}</select>
+        <select id="area-system" data-area-system>{#- no board or nearest-school areas for "other" or First Nation schools (docs/first-nation.md) #}{% for key, label in systems %}{% if key not in ("other", "first-nation") %}<option value="{{ key }}">{{ _(label) }}</option>{% endif %}{% endfor %}</select>
         <span data-area-level-wrap><label for="area-level">{{ _("Level") }}</label>
         <select id="area-level" data-area-level><option value="elementary">{{ _("Elementary") }}</option><option value="secondary">{{ _("Secondary") }}</option></select></span>
       </div>

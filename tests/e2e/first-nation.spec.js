@@ -106,6 +106,7 @@ test.describe("everywhere a school can be found", () => {
     await page.goto("/search/?q=Eenchokay");
     await expect(page.locator(`.results-list a[href="/school/${COMMUNITY}/"]`)).toHaveCount(0);
     await expect(page.locator("[data-results]")).toContainText("First Nation school also matches");
+    await expect(page.locator(".results-list .note")).toContainText("No schools match with these filters");
     await page.locator("[data-fn]").click();
     await expect(page.locator(`.results-list a[href="/school/${COMMUNITY}/"]`).first()).toBeVisible();
     await expect(page).toHaveURL(/fn=1/);
@@ -152,6 +153,8 @@ test.describe("everywhere a school can be found", () => {
     await page.goto("/map/");
     const box = page.locator('[data-system="first-nation"]');
     await expect(box).not.toBeChecked();
+    // no board or nearest-school areas exist for First Nation schools, so the area layers don't offer them
+    await expect(page.locator('[data-area-system] option[value="first-nation"]')).toHaveCount(0);
     await mapReady(page, '[data-map="explore"]');
     const has = () => page.evaluate(() => !!document.querySelector('[data-map="explore"]')._map.getSource("communities"));
     await expect.poll(has).toBe(false);

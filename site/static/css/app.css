@@ -235,6 +235,7 @@ html.menu-open { overflow: hidden; }
 html.menu-open body { overflow: hidden; }
 .menu-scrim { position: fixed; inset: 0; z-index: 39; background: rgb(0 0 0 / .32); border: 0; padding: 0; margin: 0; cursor: pointer; }
 .menu-scrim[hidden] { display: none; }
+html.menu-open .compare-tray { visibility: hidden; } /* it sits above the header layer and would float over the menu */
 .mobile-menu a[aria-current="page"] { color: var(--brand); }
 
 .mobile-menu a { display: flex; align-items: center; min-height: 48px; color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
@@ -660,7 +661,7 @@ label { font-weight: 600; font-size: .88rem; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print {
-  .site-header, .subnav, .site-footer, .map-shell, .compare-tray, .head-actions { display: none !important; }
+  .site-header, .subnav, .site-footer, .map-shell, .compare-tray, .head-actions, .menu-scrim { display: none !important; }
   body { background: #fff; }
   .card, .chart-card, .kpi { box-shadow: none; }
 }

@@ -371,13 +371,17 @@ test.describe("phones", () => {
   });
 
   test("menu drops over the page, scrolls on its own and closes every way", async ({ page }) => {
+    // a school in the compare list: its tray must not float over the open menu
+    await page.addInitScript(() => localStorage.setItem("osf-compare", JSON.stringify([{ id: "456110", name: "Prince Philip Public School" }])));
     await page.goto("/map/");
+    await expect(page.locator("[data-compare-tray]")).toBeVisible();
     const menu = page.locator("#mobile-menu");
     const toggle = page.locator("[data-menu-toggle]");
     await toggle.tap();
     await expect(menu).toBeVisible();
     await expect(page.locator("#mobile-menu a[aria-current='page']")).toHaveText("Map");
     expect(await page.evaluate(() => document.documentElement.classList.contains("menu-open"))).toBe(true);
+    await expect(page.locator("[data-compare-tray]")).toBeHidden();
     // a tap on the dimmed page closes it
     const below = await menu.evaluate((m) => m.getBoundingClientRect().bottom);
     expect(below).toBeLessThan(660);
