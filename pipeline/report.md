@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-04 04:16 UTC in 229 s.
+Generated 2026-12-04 04:33 UTC in 226 s.
 
 ## Output
 
@@ -16,7 +16,7 @@ Generated 2026-12-04 04:16 UTC in 229 s.
 - Schools: **75** (52 on the Ministry's private school list, 63 in O. Reg. 261/19 Table 1)
 - Map pins agreed by two readers: **3**; placed inside their community for distances: 59; placed by postal area until a pin is agreed: 13
 - Communities on the map: 53
-- Who runs them: education-authority 21, federal 6, first-nation 20, not confirmed 25, other 3
+- Who runs them: education-authority 21, federal 6, first-nation 21, not confirmed 24, other 3
 - Records last checked: 2026-12-03
 
 Marked "First Nation" by the Ministry but kept in the private directory:
