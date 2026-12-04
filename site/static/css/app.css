@@ -405,6 +405,8 @@ a.hero-art:hover .hero-go { text-decoration: underline; }
 .head-row { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; }
 .head-row h1 { margin-bottom: 8px; font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.6rem); overflow-wrap: anywhere; }
 .head-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+/* a long badge (a French level and grades line on a phone) wraps inside the line instead of widening the page */
+.head-meta .badge { max-width: 100%; white-space: normal; border-radius: 14px; }
 .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .facts { display: grid; gap: 10px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin: 18px 0 0; }
 .facts div { min-width: 0; }

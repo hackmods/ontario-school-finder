@@ -34,7 +34,13 @@ test.describe("First Nation school page", () => {
     const main = page.locator("main");
     await expect(page.locator(".head-meta .badge-sys")).toHaveText("First Nation");
     await expect(page.locator("[data-fn-funding]")).toContainText("funded mainly by the federal government");
-    await expect(main).not.toContainText(/private school|not publicly funded/i);
+    // everything but the source list, which rightly cites the Ministry's file by its title, "Private school contact information"
+    const prose = await page.evaluate(() => {
+      const m = document.querySelector("main").cloneNode(true);
+      m.querySelector("#sources")?.remove();
+      return m.textContent;
+    });
+    expect(prose).not.toMatch(/private school|not publicly funded/i);
     await expect(page.locator("#results")).toContainText("Results belong to the community.");
     await expect(page.locator('#results a[href="/for-first-nations/#send-results"]')).toBeVisible();
     // nothing borrowed: no EQAO, enrolment, class sizes or similar schools sections, and no zero standing in for a gap
@@ -83,7 +89,12 @@ test.describe("First Nation school page", () => {
     const errors = watch(page);
     await page.goto(`/fr/school/${COMMUNITY}/`);
     await expect(page.locator(".head-meta .badge-sys")).toHaveText("Première Nation");
-    await expect(page.locator("main")).not.toContainText(/école privée|financée par les fonds publics/i);
+    const prose = await page.evaluate(() => {
+      const m = document.querySelector("main").cloneNode(true);
+      m.querySelector("#sources")?.remove(); // cites the Ministry's private school file by its title
+      return m.textContent;
+    });
+    expect(prose).not.toMatch(/écoles? privées?|non financée par les fonds publics/i);
     await expect(page.locator("#results")).toContainText("communauté");
     expect(errors).toEqual([]);
   });
