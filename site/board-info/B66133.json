@@ -345,6 +345,37 @@
         "953121": "White Oaks Secondary School (Oakville)",
         "967740": "Craig Kielburger Secondary School (Milton)"
       }
+    },
+    {
+      "program": "ap",
+      "title": "Advanced Placement (AP)",
+      "url": "https://www.hdsb.ca/academics-resources/secondary-programs-pathways-tools/advanced-placement-ap/",
+      "verified": "2026-12-03",
+      "schools": {
+        "890332": "Acton District School (Acton)",
+        "890987": "Aldershot School (Burlington)",
+        "893675": "Dr. Frank J. Hayden Secondary School (Burlington)",
+        "901439": "Garth Webb Secondary School (Oakville)",
+        "913260": "Elsie MacGill Secondary School (Milton)",
+        "913715": "Abbey Park High School (Oakville)",
+        "918300": "Iroquois Ridge High School (Oakville)",
+        "926736": "Milton District High School (Milton)",
+        "928160": "Nelson High School (Burlington)",
+        "932060": "Oakville Trafalgar High School (Oakville)",
+        "947539": "T.A. Blakelock High School (Oakville)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate (IB) Program",
+      "url": "https://www.hdsb.ca/academics-resources/secondary-programs-pathways-tools/international-baccalaureate-ib-program/",
+      "verified": "2026-12-03",
+      "schools": {
+        "897353": "Burlington Central School (Burlington)",
+        "912433": "Georgetown District High School (Georgetown)",
+        "953121": "White Oaks Secondary School (Oakville)",
+        "967740": "Craig Kielburger Secondary School (Milton)"
+      }
     }
   ],
   "decisions": [

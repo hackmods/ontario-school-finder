@@ -287,5 +287,33 @@
       "summary": "Start with the teacher, then the principal, then the superintendent of education, who asks for proof the first two steps were tried. The assistance office takes situations that need higher-level follow-up after the school or service could not resolve them. It aims to acknowledge within 2 business days and to send an update with a date if a full answer takes longer than 5. Phone 1-888-583-5383, option 7; bureauassistance@csviamonde.ca.",
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "ap",
+      "title": "Programmes accrédités",
+      "url": "https://programmesdexcellence.csviamonde.ca/programmes-accredites",
+      "verified": "2026-12-03",
+      "schools": {
+        "896889": "École secondaire Norval-Morrisseau (Richmond Hill)",
+        "901037": "École secondaire Ronald-Marion (Pickering)",
+        "907308": "École secondaire Georges-P.-Vanier (Hamilton)",
+        "907588": "École secondaire Étienne-Brûlé (Toronto)",
+        "922089": "École secondaire David-Saint-Jacques (Kitchener)",
+        "961008": "École secondaire de Lamothe-Cadillac (Windsor)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "Programmes accrédités",
+      "url": "https://programmesdexcellence.csviamonde.ca/programmes-accredites",
+      "verified": "2026-12-03",
+      "schools": {
+        "907642": "École secondaire Jeunes sans frontières (Brampton)",
+        "914723": "École secondaire Gaétan-Gervais (Oakville)",
+        "918997": "Collège français (Toronto)",
+        "952803": "École secondaire Toronto Ouest (Toronto)"
+      }
+    }
   ]
 }

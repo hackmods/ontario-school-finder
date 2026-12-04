@@ -384,6 +384,38 @@
         "949230": "Hodan Nalayeh Secondary School (Thornhill)",
         "954292": "Woodbridge College (Woodbridge)"
       }
+    },
+    {
+      "program": "ap",
+      "title": "Secondary School Programs at a Glance (2027-2028 school year)",
+      "url": "https://www2.yrdsb.ca/schools-programs/secondary-school/school-programs-and-opportunities/secondary-school-programs",
+      "verified": "2026-12-03",
+      "schools": {
+        "921661": "Langstaff SS (Richmond Hill)",
+        "924849": "Markville SS (Markham)",
+        "924911": "Markham District HS (Markham)",
+        "933346": "Bur Oak SS (Markham)",
+        "938106": "Richmond Hill HS (Richmond Hill)",
+        "947792": "Thornhill SS (Thornhill)",
+        "947814": "Thornlea SS (Thornhill)",
+        "949230": "Hodan Nalayeh SS (Thornhill)",
+        "954292": "Woodbridge College (Woodbridge)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate (IB) Programme",
+      "url": "https://www2.yrdsb.ca/schools-programs/school-programs-nav/school-programs/international-baccalaureate-ib-programme",
+      "verified": "2026-12-03",
+      "schools": {
+        "893978": "Bayview Secondary School (Richmond Hill)",
+        "904040": "Alexander Mackenzie High School (Richmond Hill)",
+        "905020": "Dr. G.W. Williams Secondary School (Aurora)",
+        "908819": "Emily Carr Secondary School (Woodbridge)",
+        "921661": "Langstaff Secondary School (Richmond Hill)",
+        "926817": "Milliken Mills High School (Unionville)",
+        "951714": "Maple High School (Maple)"
+      }
     }
   ],
   "decisions": [

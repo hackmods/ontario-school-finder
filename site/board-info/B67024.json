@@ -355,6 +355,17 @@
         "848914": "Cardinal Carter Catholic Middle School (with French Immersion) (Leamington)",
         "864170": "St. Thomas of Villanova Catholic Secondary School (Lasalle)"
       }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate",
+      "url": "https://www.wecdsb.on.ca/programs/international_baccalaureate",
+      "verified": "2026-12-03",
+      "schools": {
+        "688363": "Assumption College Catholic High School (Windsor)",
+        "697168": "Christ the King French Immersion Catholic Elementary School (Windsor)",
+        "801101": "Assumption College Catholic Middle School (Windsor)"
+      }
     }
   ]
 }

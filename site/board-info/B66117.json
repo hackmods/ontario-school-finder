@@ -378,6 +378,15 @@
         "061228": "École Arbour Vista PS (Guelph)",
         "090247": "Centennial Hylands ES (Shelburne)"
       }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate",
+      "url": "https://www.ugdsb.ca/page/international-baccalaureate/",
+      "verified": "2026-12-03",
+      "schools": {
+        "914770": "Guelph Collegiate Vocational Institute (Guelph)"
+      }
     }
   ],
   "decisions": [

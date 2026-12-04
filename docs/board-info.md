@@ -27,9 +27,11 @@ guess. Coverage and the boards that couldn't be collected are listed in [HANDOFF
   record for one school goes under `schools.<bsid>`; an approved decision naming schools goes in `decisions`.
 - **Match schools by hand**, by name and city checked against the grade range, and say how in `match`
   (decisions) or the `school_programs._about` note. Don't use fuzzy matching on its own.
-- **Programs a board lists itself** (`school_programs`) are shown next to the Ministry's FSL list. When they
-  disagree (DSBN lists Bridgeview as an Immersion school; the Ministry's preliminary list doesn't), the page
-  shows both and says "Sources differ".
+- **Programs a board lists itself** (`school_programs`: `french-immersion`, `extended-french`, `ap`, `ib`) are
+  shown next to the official list (the Ministry's FSL list, the College Board's AP Course Ledger, the IB Schools
+  of Ontario list). When they disagree (DSBN lists Bridgeview as an Immersion school; the Ministry's preliminary
+  list doesn't), the page shows both and says "Sources differ". For AP, a school listed only for AP Prep or AP
+  exam self-study is left out. Which boards publish AP and IB lists: [program-sources.md](program-sources.md).
 
 ## Fields
 

@@ -390,6 +390,16 @@
         "906719": "East Northumberland S.S. (Brighton)",
         "062995": "Brighton P.S. (Brighton)"
       }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate",
+      "url": "https://www.kprschools.ca/learning-and-programs/secondary-programs/international-baccalaureate/",
+      "verified": "2026-12-03",
+      "schools": {
+        "919195": "Kenner Collegiate Vocational Institute (Peterborough)",
+        "967836": "Cobourg Collegiate Institute (Cobourg)"
+      }
     }
   ],
   "schools": {

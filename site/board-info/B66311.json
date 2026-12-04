@@ -311,5 +311,33 @@
       ],
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "ib",
+      "title": "Baccalauréat International® (IB)",
+      "url": "https://cepeo.on.ca/programmes/palier-secondaire/baccalaureat-international-secondaire/",
+      "verified": "2026-12-03",
+      "schools": {
+        "890139": "École secondaire publique Pierre-de-Blois (Barrhaven)",
+        "907421": "École secondaire publique Omer-Deslauriers (Ottawa, secteur Nepean)",
+        "907464": "École secondaire publique L'Héritage (Cornwall)",
+        "907472": "École secondaire publique Mille-Îles (Kingston)",
+        "912662": "École secondaire publique Gisèle-Lalonde (Ottawa, secteur Orléans)",
+        "949540": "École secondaire publique Le Sommet (Hawkesbury)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "Baccalauréat International - primaire",
+      "url": "https://cepeo.on.ca/programmes/palier-elementaire/baccalaureat-international/",
+      "verified": "2026-12-03",
+      "schools": {
+        "156108": "École élémentaire publique L'Odyssée (Ottawa, secteur Orléans)",
+        "327445": "École élémentaire publique Michaëlle-Jean (Ottawa, secteur Nepean)",
+        "383392": "École élémentaire publique Rose des Vents (Cornwall)",
+        "412597": "École élémentaire publique Charlotte-Lemieux (Nepean)"
+      }
+    }
   ]
 }

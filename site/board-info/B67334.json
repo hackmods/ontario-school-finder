@@ -288,5 +288,26 @@
       ],
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "ib",
+      "title": "IB Programme primaire",
+      "url": "https://www.ecolecatholique.ca/programmes/ib-programme-primaire",
+      "verified": "2026-12-03",
+      "schools": {
+        "866248": "École élémentaire catholique Au Cœur d'Ottawa (Ottawa)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "IB Programme du diplôme",
+      "url": "https://www.ecolecatholique.ca/programmes/ib-programme-du-diplome",
+      "verified": "2026-12-03",
+      "schools": {
+        "694827": "Collège catholique Franco-Ouest (Ottawa)",
+        "846435": "Collège catholique Mer Bleue (Ottawa)"
+      }
+    }
   ]
 }

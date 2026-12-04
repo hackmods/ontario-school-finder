@@ -379,6 +379,33 @@
         "849901": "Father Bressani CHS (Woodbridge)",
         "874888": "Our Lady Queen of the World CA (Richmond Hill)"
       }
+    },
+    {
+      "program": "ap",
+      "title": "Advanced Placement (AP)",
+      "url": "https://www.ycdsb.ca/programs-services/secondary/specialty-programs/ap/",
+      "verified": "2026-12-03",
+      "schools": {
+        "691356": "St. Brother André CHS (Markham)",
+        "748528": "Our Lady of the Lake CA (Keswick)",
+        "756709": "Sacred Heart CHS (Newmarket)",
+        "801259": "St. Joan of Arc CHS (Maple)",
+        "811780": "St. Maximilian Kolbe CHS (Aurora)",
+        "849901": "Father Bressani CHS (Woodbridge)",
+        "852546": "St. Theresa of Lisieux CHS (Richmond Hill)",
+        "874888": "Our Lady Queen of the World CA (Richmond Hill)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate Program (IB)",
+      "url": "https://www.ycdsb.ca/programs-services/secondary/specialty-programs/ib/",
+      "verified": "2026-12-03",
+      "schools": {
+        "706809": "Father Michael McGivney CA (Markham)",
+        "728632": "Cardinal Carter CHS (Aurora)",
+        "849626": "St. Robert CHS (Thornhill)"
+      }
     }
   ],
   "decisions": [
