@@ -32,6 +32,7 @@
 
 <h2 id="remove">{{ _("Taking a school down") }}</h2>
 <p>{{ _("If a First Nation or its education authority asks for one of its schools, or any part of a school’s page, to come down, it comes down the same day. No reason is needed.") }}</p>
+<p>{% if contact_email %}{{ _h('To ask, email <a href="mailto:{email}?subject=First%20Nation%20school">{email}</a> (it stays private), or use the <a href="{url}">correction form</a>.', email=contact_email, url=u('/corrections/')) }}{% else %}{{ _h('To ask, use the <a href="{url}">correction form</a>.', url=u('/corrections/')) }}{% endif %}</p>
 
 <h2 id="add">{{ _("Adding a school") }}</h2>
 <p>{{ _("Some First Nation schools are on no public list, so they are not on the site. A school is added only when its First Nation or education authority says yes, and with the details it chooses to share. Families who notice a missing school are welcome to tell us; we then ask the community before anything is listed.") }}</p>
@@ -44,6 +45,7 @@
   <li>{{ _("taken down the same day if you ask.") }}</li>
 </ul>
 <p>{{ _("Families also find it useful to know about language and culture programs, land-based learning, high-school pathways and who to contact for registration. Send whatever you would like shown.") }}</p>
+<p>{% if contact_email %}{{ _h('To send, email <a href="mailto:{email}?subject=First%20Nation%20school">{email}</a> (it stays private), or use the <a href="{url}">correction form</a>.', email=contact_email, url=u('/corrections/')) }}{% else %}{{ _h('To send, use the <a href="{url}">correction form</a>.', url=u('/corrections/')) }}{% endif %}</p>
 
 <h2 id="cite">{{ _("Linking to a page") }}</h2>
 <p>{{ _("You are welcome to link to any page. A school’s address on this site is permanent: it uses the Ministry school number, or a number of its own for a school the Ministry doesn’t list. To cite a page, this is enough:") }}</p>

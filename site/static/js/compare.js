@@ -469,6 +469,11 @@ function area(schools) {
   const rows = [{ label: t("Postal area"), cells: schools.map((s) => `<a href="${u(`/fsa/${s.fsa}/`)}">${esc(s.fsa)}</a>`), raw: schools.map((s) => s.fsa) }].concat(
     fields.map((f) => ({ label: esc(t(f.label)), year: "2021", cells: schools.map((s) => (isFN(s) ? `<span class="muted">${t("Not shown for First Nation schools")}</span>` : fmt(f, state.fsas[s.fsa]?.census?.[f.key]))), raw: schools.map((s) => (isFN(s) ? "" : state.fsas[s.fsa]?.census?.[f.key])) })),
   );
+  // only First Nation schools: one note instead of a table of identical "not shown" rows
+  if (schools.every(isFN)) {
+    return `<section class="cmp-section" id="cmp-area"><h2>${t("The surrounding area")}</h2>
+      <div class="note"><div><p>${t("Census figures about a First Nation community are not shown on this site: information about a community is the community’s to share.")}</p></div></div>${table("Area", schools, rows.slice(0, 1))}</section>`;
+  }
   return `<section class="cmp-section" id="cmp-area"><h2>${t("The surrounding area")} <span class="badge">${t("2021 Census")}</span></h2>
     <p class="block-intro">${t("Statistics Canada figures for each school’s postal area (everyone who lives there, not only school families).")}</p>${table("Area", schools, rows)}</section>`;
 }

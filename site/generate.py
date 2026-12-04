@@ -579,13 +579,15 @@ class Site:
             "area_kind": "community" if s.get("community_area") else "postal",
         }
         offered = family.grades_offered(s.get("grades"))
-        addr = ", ".join(x for x in [s["address"], s["city"], "ON", s["postal_code"]] if x)
+        # a school that publishes no street, town or postal code gets no address line (not a lone "ON")
+        addr = ", ".join(x for x in [s["address"], s["city"], "ON", s["postal_code"]] if x) if (s["address"] or s["city"] or s["postal_code"]) else None
         op = v["op"]
         jsonld = {
             "@context": "https://schema.org", "@type": {"elementary": "ElementarySchool", "secondary": "HighSchool"}.get(s["level"], "School"),
             "name": s["name"], "url": f"{SITE_URL}/school/{s['bsid']}/", "telephone": s["phone"], "alternateName": s.get("aliases") or None,
-            "address": {"@type": "PostalAddress", "streetAddress": s["address"], "addressLocality": s["city"], "addressRegion": "ON",
-                        "postalCode": s["postal_code"], "addressCountry": "CA"},
+            # only the parts the school publishes (three publish no street, town or postal code: no nulls)
+            "address": {k: val for k, val in {"@type": "PostalAddress", "streetAddress": s["address"], "addressLocality": s["city"],
+                                              "addressRegion": "ON", "postalCode": s["postal_code"], "addressCountry": "CA"}.items() if val},
             "geo": {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lon"]} if v["pinned"] else None,
             "parentOrganization": {"@type": "Organization", "name": op["name"], **({"url": op["url"]} if op.get("url") else {})} if op else None,
             "sameAs": s["website"] or None,

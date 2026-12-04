@@ -121,6 +121,21 @@ test.describe("everywhere a school can be found", () => {
     expect(errors).toEqual([]);
   });
 
+  test("Compare of First Nation schools only: one note about census figures, not a table of gaps", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto(`/compare/?ids=${COMMUNITY},${TOWN}`);
+    await expect(page.locator("#cmp-area .note")).toContainText("the community’s to share");
+    await expect(page.locator("#cmp-area")).not.toContainText("Not shown for First Nation schools");
+    expect(errors).toEqual([]);
+  });
+
+  test("a school that publishes no address shows none (no lone province)", async ({ page }) => {
+    await page.goto("/school/F00016/"); // Morris Thomas Memorial Christian School, Lac Seul: no street, town or postal code published
+    await expect(page.locator(".page-head h1 + p")).toHaveCount(0);
+    const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent).join(""));
+    expect(ld).not.toContain("null");
+  });
+
   test("the Map page shows First Nation communities and the system can be switched off", async ({ page }) => {
     await page.goto("/map/");
     const box = page.locator('[data-system="first-nation"]');
@@ -158,6 +173,17 @@ test.describe("their own pages", () => {
     await page.goto("/for-first-nations/");
     for (const id of ["what", "why", "sources", "correct", "remove", "add", "send-results", "cite"]) await expect(page.locator(`#${id}`)).toBeVisible();
     await expect(page.locator("#remove + p")).toContainText("same day");
+    await expect(page.locator('#remove + p + p a[href="/corrections/"]')).toBeVisible(); // and says how to ask
+    // the correction form knows a First Nation school has no board, and sends authorities to their page
+    await page.goto("/corrections/?school=F00002"); // operator not confirmed yet
+    const box = page.locator("[data-correction-school]");
+    await expect(box).toContainText("First Nation school");
+    await expect(box).not.toContainText("null");
+    await expect(box.locator('a[href="/for-first-nations/#correct"]')).toBeVisible();
+    await expect(page.locator('main a[href="/for-first-nations/"]')).toBeVisible();
+    // the private directory says where First Nation schools went
+    await page.goto("/private-schools/");
+    await expect(page.locator('.note a[href="/first-nation-schools/"]')).toBeVisible();
     await page.goto("/");
     await expect(page.locator('footer a[href="/for-first-nations/"]')).toBeVisible();
     await expect(page.locator('main .more-ways a[href="/first-nation-schools/"]')).toBeVisible();

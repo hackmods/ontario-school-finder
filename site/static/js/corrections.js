@@ -8,7 +8,11 @@ if (id && box) {
     const r = rows.find((x) => x.id === id);
     if (!r) return;
     box.hidden = false;
-    box.innerHTML = `<p class="eyebrow" style="margin:0">${t("Reporting about")}</p><h2 style="margin:.2em 0">${esc(r.n)}</h2><p class="muted" style="margin:0">${esc(levelName(r.l))} · ${esc(r.bn)} · ${t("school number {id}", { id: esc(r.id) })}</p>`;
+    // a First Nation school has no board: name who runs it (or say what it is), and point to where its corrections go
+    const fn = r.sys === "first-nation";
+    const who = fn ? r.bn || t("First Nation school") : r.bn;
+    box.innerHTML = `<p class="eyebrow" style="margin:0">${t("Reporting about")}</p><h2 style="margin:.2em 0">${esc(r.n)}</h2><p class="muted" style="margin:0">${esc(levelName(r.l))} · ${esc(who)} · ${t("school number {id}", { id: esc(r.id) })}</p>`
+      + (fn ? `<p style="margin:10px 0 0">${t("A First Nation school: its page is corrected by us, not by a school board.")} <a href="${u("/for-first-nations/")}#correct">${t("For First Nations and education authorities")}</a></p>` : "");
     const mail = document.querySelector("[data-correction-mail]");
     if (mail) mail.href = `${mail.href.split("?")[0]}?subject=${encodeURIComponent(`Correction: ${r.n} (${r.id})`)}`;
     // GitHub issue forms take the title and any field by its id ("page" in data-correction.yml)
