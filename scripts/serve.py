@@ -29,10 +29,26 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args) -> None:  # quiet: tests make thousands of requests
         pass
 
+    moved: dict[str, str] = {}
+
+    def send_head(self):
+        # the same 301s nginx sends for pages that moved (redirects.map, read by deploy/nginx.conf)
+        path = self.path.split("?", 1)[0].split("#", 1)[0]
+        if path in self.moved:
+            self.send_response(301)
+            self.send_header("Location", self.moved[path])
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+        return super().send_head()
+
 
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8078
     root = sys.argv[2] if len(sys.argv) > 2 else str(Path(__file__).resolve().parent.parent / "site" / "dist")
+    rmap = Path(root) / "redirects.map"
+    if rmap.exists():  # lines like "/private-school/663492/ /school/663492/;"
+        Handler.moved = dict(line.rstrip(";").split()[:2] for line in rmap.read_text(encoding="utf-8").splitlines() if line.strip())
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=root))
     print(f"serving {root} on http://127.0.0.1:{port}", flush=True)
     server.serve_forever()

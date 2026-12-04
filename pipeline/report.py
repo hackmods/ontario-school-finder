@@ -27,6 +27,7 @@ class Report:
         self.eqao_sq: dict = {}
         self.eqao_sq_history: dict = {}
         self.proximity: Counter = Counter()
+        self.first_nation: dict = {}
         self.elapsed = 0
 
     def count(self, source_id: str, n: int, what: str) -> None:
@@ -47,6 +48,28 @@ class Report:
         sy = Counter(s["system"] for s in schools)
         L += [f"- By level: " + ", ".join(f"{k} {v}" for k, v in sorted(lv.items())),
               f"- By system: " + ", ".join(f"{k} {v}" for k, v in sorted(sy.items())), ""]
+
+        fn = self.first_nation
+        if fn:
+            L += ["## First Nation schools (a fifth system; never in a provincial figure)", "",
+                  f"- Schools: **{fn['schools']}** ({fn['with_ministry_number']} on the Ministry's private school list, {fn['in_regulation']} in O. Reg. 261/19 Table 1)",
+                  f"- Map pins agreed by two readers: **{fn['pins']}**; placed inside their community for distances: {len(fn['community_point'])}; placed by postal area until a pin is agreed: {len(fn['postal_point'])}",
+                  f"- Communities on the map: {fn['communities']}",
+                  "- Who runs them: " + ", ".join(f"{k} {v}" for k, v in sorted(fn["by_operator_kind"].items())),
+                  f"- Records last checked: {fn['records_verified']}", ""]
+            if fn["stays_private"]:
+                L += ["Marked \"First Nation\" by the Ministry but kept in the private directory:", ""]
+                L += [f"- {x['ministry_number']} {x.get('name', '')}: {x['reason']}" for x in fn["stays_private"]] + [""]
+            if fn["regulation_unmatched"]:
+                L += ["Regulation items not matched to a school:", ""]
+                L += [f"- item {x['item']}: {x['reason']}" for x in fn["regulation_unmatched"]] + [""]
+            if fn["ministry_differences"]:
+                L += ["Where a record differs from the Ministry's list (check whether the Ministry changed it):", "",
+                      "| id | school | field | Ministry | record |", "|---|---|---|---|---|"]
+                L += [f"| {x['id']} | {x['name']} | {x['field']} | {x['ministry']} | {x['record']} |" for x in fn["ministry_differences"]] + [""]
+            if fn["pin_outside_postal_area"]:
+                L += ["Agreed pins outside the postal area of the school's postal code:", ""]
+                L += [f"- {x['bsid']} {x['name']}: postal code {x['postal_fsa']}, point in {x['polygon_fsa']}" for x in fn["pin_outside_postal_area"]] + [""]
 
         L += ["## Records per source", "", "| source_id | records | what | retrieved | URL |", "|---|---:|---|---|---|"]
         for sid, n, what in self.counts:

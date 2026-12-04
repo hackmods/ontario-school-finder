@@ -1,6 +1,7 @@
 {
   "_about": "Hand-kept list for /whats-new/. The page sorts by date, newest first. kind: data | pages | fix. Text is plain English; French goes in a fragment under site/i18n/fr/ keyed by the English text (the build lists any that are missing).",
   "entries": [
+    {"date": "2026-12-03", "kind": "pages", "title": "First Nation schools, as a school system of their own", "text": "First Nation schools now have full school pages like every other school, in search, maps and city lists: who runs each one, its community, grades, nearby schools and child care, with sources. They are no longer listed as private schools. No results are shown: they belong to each community. First Nations and education authorities can correct, remove, add a school or share results: see “For First Nations” at the bottom of every page."},
     {"date": "2026-11-28", "kind": "pages", "title": "A picture of its own when you share a page", "text": "Sharing a school, board or city page now shows that school’s, board’s or place’s name in the preview, not the same picture for every page."},
     {"date": "2026-11-28", "kind": "pages", "title": "City and town pages", "text": "Every city, town and village with a school has its own page: schools by system and level, programs, boards, postal areas and nearby places."},
     {"date": "2026-11-28", "kind": "pages", "title": "Student experience is shorter and easier to read", "text": "One line per question with marks for the school, the board and Ontario. The exact wording, each year and every answer open with a tap."},

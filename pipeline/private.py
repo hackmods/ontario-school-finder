@@ -13,8 +13,13 @@ the main pipeline uses (one request a second, cached in pipeline/cache/geocode.j
 looks up new addresses). A school whose address can't be placed is still listed, without a map point.
 
 The output is committed, like site/school-links.json, so the site builds without re-running this.
-Refresh it when the Ministry publishes a new list: update PRIVATE_RESOURCE below, run this, review the
-printed counts, and re-run the website check (scripts/check-school-links.mjs <out> --private)."""
+Refresh it when the Ministry publishes a new list: update PRIVATE_RESOURCE in pipeline/sources.py, run this, review
+the printed counts, and re-run the website check (scripts/check-school-links.mjs <out> --private).
+
+First Nation schools on the list (the Ministry marks them "First Nation") are not private schools: they are run by
+a First Nation or its education authority and funded mainly by the federal government. Each one that has a record
+in site/first-nation/schools.json is left out here and has a page as a First Nation school instead (the main
+pipeline checks that every one is accounted for)."""
 from __future__ import annotations
 
 import json
@@ -28,15 +33,9 @@ from pathlib import Path
 import openpyxl
 
 from . import config, fetch
-from .sources import DATA_ON, OGL_ON
+from .sources import OGL_ON, PRIVATE_RESOURCE
 
-PRIVATE_RESOURCE = dict(
-    id="private-contact-2026-11", label="November 2026",
-    url="https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx",
-    landing=DATA_ON + "private-school-contact-information",
-    title="Private school contact information",
-    publisher="Ontario Ministry of Education",
-)
+FIRST_NATION_RECORDS = config.ROOT / "site" / "first-nation" / "schools.json"
 OUT = config.ROOT / "site" / "private-schools.json" if hasattr(config, "ROOT") else Path(__file__).resolve().parents[1] / "site" / "private-schools.json"
 
 COLUMNS = ["School Name", "School Number", "OSSD Credits Offered", "Suite", "PO Box", "Street Address", "City", "Province", "Postal Code",
@@ -250,9 +249,21 @@ def place(schools: list[dict], limit: int | None = None) -> Counter:
     return tally
 
 
+def first_nation_numbers() -> set[str]:
+    """Ministry numbers of the schools listed as First Nation schools (see site/first-nation/schools.json)."""
+    if not FIRST_NATION_RECORDS.exists():
+        return set()
+    recs = json.loads(FIRST_NATION_RECORDS.read_text(encoding="utf-8"))
+    return {s["ministry_number"] for s in recs.get("schools", []) if s.get("ministry_number")}
+
+
 def main(argv: list[str]) -> int:
     limit = int(argv[argv.index("--limit") + 1]) if "--limit" in argv else None
     schools, source = load()
+    fn = first_nation_numbers()
+    moved = [s for s in schools if s["number"] in fn]
+    schools = [s for s in schools if s["number"] not in fn]
+    print(f"{len(moved)} First Nation schools left out (they have First Nation school pages)")
     print(f"{len(schools)} private schools in the list; levels {dict(Counter(s['level'] for s in schools))}; "
           f"offer or applied for diploma credits {sum(1 for s in schools if s['ossd'])}; with a website {sum(1 for s in schools if s['website'])}")
     tally = place(schools, limit)

@@ -24,7 +24,7 @@
     <div class="legend" style="margin-top:12px"><ul class="legend-inline" style="gap:8px 20px">
       <li><span class="sw sw-fsa" style="display:inline-block;width:22px;height:14px;border-radius:3px"></span>{{ _("Postal code area (first 3 characters)") }}</li>
       <li><span class="pin sys-english-public"></span>{{ _("English public") }}</li><li><span class="pin sys-english-catholic"></span>{{ _("English Catholic") }}</li>
-      <li><span class="pin sys-french-public"></span>{{ _("French public") }}</li><li><span class="pin sys-french-catholic"></span>{{ _("French Catholic") }}</li>
+      <li><span class="pin sys-french-public"></span>{{ _("French public") }}</li><li><span class="pin sys-french-catholic"></span>{{ _("French Catholic") }}</li><li><span class="pin sys-first-nation"></span>{{ _("First Nation") }}</li>
     </ul></div>
     <div class="note" style="margin-top:12px">{{ icon("info") }}<div><p>{{ _h("Postal areas are Canada Post delivery areas mapped by Statistics Canada. They are <strong>not school attendance boundaries</strong>: a school in {fsa} may not serve every home in it, and a home here may be served by a school outside it.", fsa=f.fsa) }}</p></div></div>
     <script type="application/json" id="map-data">{{ map_json|safe }}</script>
@@ -39,7 +39,7 @@
     <div class="cards" style="margin-top:12px">
       {% for g in groups %}
       <div class="card" style="padding:16px 16px 6px">
-        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">{{ sysbadge(g.system, g.system_label) }} {{ _(g.level|capitalize) }} <span class="muted small" style="font-weight:500">({{ g.entries|length }})</span></h3>
+        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">{{ sysbadge(g.system, g.system_label) }} {{ level_label(g.level) }} <span class="muted small" style="font-weight:500">({{ g.entries|length }})</span></h3>
         <ul class="list">{% for s in g.entries %}
           <li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}{% if not s.inside %} · <em>{{ _("just outside {fsa}", fsa=f.fsa) }}</em>{% endif %}</span>{% if s.badges %}<span class="prog-badges">{% for b in s.badges %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span>{{ icon("chev", "chev") }}</a></li>
         {% endfor %}</ul>

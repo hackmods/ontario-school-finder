@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("For First Nations and education authorities") }}</li></ol>
+  <h1>{{ _("For First Nations and education authorities") }}</h1>
+  <p class="lede" style="margin:0">{{ _("For First Nations, education authorities, principals and school staff: what this site shows about First Nation schools, where it comes from, and how to correct it, remove it, add a school or share results.") }}</p>
+</div></div>
+<div class="wrap doc"><div class="prose doc-main">
+
+<h2 id="what">{{ _("What the site shows") }}</h2>
+<p>{{ _("Ontario School Finder is a free, independent site for families. It does not rank schools and never will. Since December 2026, First Nation schools are listed as a school system of their own, beside the four publicly funded systems, with the same kind of page, the same place in search, maps and city lists, and the same care with sources.") }}</p>
+<p>{{ _h('Each of the {n} First Nation schools has a page with who runs it, its community, the grades it offers, whether it grants Ontario diploma credits, a map, nearby schools and licensed child care, questions families can ask, and a source for every fact. They are listed together on <a href="{url}">First Nation schools</a>.', n=n|num, url=u('/first-nation-schools/')) }}</p>
+
+<h2 id="why">{{ _("What it doesn’t show, and why") }}</h2>
+<p>{{ _("No test results, enrolment, class sizes, attendance or student background for First Nation schools. Ontario publishes none of these for them, and this site never estimates them, borrows them from another source or fills the gap with census figures about a community.") }}</p>
+<p>{{ _h('Information about a First Nation’s students belongs to that First Nation. This follows the First Nations principles of <a href="{url}" rel="noopener">OCAP®</a>: ownership, control, access and possession. OCAP® is a registered trademark of the First Nations Information Governance Centre (FNIGC).', url="https://fnigc.ca/ocap-training/") }}</p>
+<p>{{ _("First Nation schools are never placed in a provincial median, a list of similar schools, a nearest-school area or a board’s area, and never ranked.") }}</p>
+
+<h2 id="sources">{{ _("Where each fact comes from") }}</h2>
+<ul>
+  <li>{{ _h("<strong>The schools on the site</strong>: the Ministry of Education’s school list (schools it marks as First Nation schools) and Table 1 of Ontario Regulation 261/19, the Reciprocal Education Approach.") }}</li>
+  <li>{{ _h("<strong>Who runs each school, its grades, address and website</strong>: read by hand from the school’s, the First Nation’s or the education authority’s own pages, Government of Canada and Ontario pages and news reports, and checked by a second reader. Directories and job boards are used only as leads, never as a source.") }}</li>
+  <li>{{ _h("<strong>Community boundaries</strong>: Natural Resources Canada’s reserve boundaries (Open Government Licence – Canada).") }}</li>
+  <li>{{ _h("<strong>Map pins</strong>: added only when two separate sources put the school building within 150 metres of each other. Until then the page shows the community boundary, or the postal area for a school in a town, and no pin. {n_pins} of {n} schools have a pin so far.", n_pins=n_pins|num, n=n|num) }}</li>
+</ul>
+<p>{{ _h('Every source, its licence and the date we retrieved it is listed on <a href="{url}">How it works</a>.', url=u('/methodology/') ~ '#first-nation') }}</p>
+
+<h2 id="correct">{{ _("If something is wrong") }}</h2>
+<p>{{ _("A wrong name, grade range, address, phone number, website, operator or map location is ours to fix, quickly. So is a school name you would like written differently, or a community name in your own language. Tell us where the school building is and it gets a pin.") }}</p>
+<p>{{ _h('<a href="{url}">Report a correction</a>.', url=u('/corrections/')) }}{% if contact_email %} {{ _h('Or email <a href="mailto:{email}?subject=First%20Nation%20school">{email}</a>.', email=contact_email) }}{% endif %}</p>
+
+<h2 id="remove">{{ _("Taking a school down") }}</h2>
+<p>{{ _("If a First Nation or its education authority asks for one of its schools, or any part of a school’s page, to come down, it comes down the same day. No reason is needed.") }}</p>
+
+<h2 id="add">{{ _("Adding a school") }}</h2>
+<p>{{ _("Some First Nation schools are on no public list, so they are not on the site. A school is added only when its First Nation or education authority says yes, and with the details it chooses to share. Families who notice a missing school are welcome to tell us; we then ask the community before anything is listed.") }}</p>
+
+<h2 id="send-results">{{ _("Sharing results or reports") }}</h2>
+<p>{{ _("If your school or education authority publishes results, an annual report or a school success plan and would like families to find it here, send a link or a file. It is:") }}</p>
+<ul>
+  <li>{{ _("shown exactly as you publish it, labelled as shared by you, with the date;") }}</li>
+  <li>{{ _("never compared with other schools, never placed in a median or a ranking, and never used by this site to work anything out;") }}</li>
+  <li>{{ _("taken down the same day if you ask.") }}</li>
+</ul>
+<p>{{ _("Families also find it useful to know about language and culture programs, land-based learning, high-school pathways and who to contact for registration. Send whatever you would like shown.") }}</p>
+
+<h2 id="cite">{{ _("Linking to a page") }}</h2>
+<p>{{ _("You are welcome to link to any page. A school’s address on this site is permanent: it uses the Ministry school number, or a number of its own for a school the Ministry doesn’t list. To cite a page, this is enough:") }}</p>
+<p class="cite-box">{{ _("Ontario School Finder, “{title}”, {url}, viewed {date}.", title=_("First Nation schools in Ontario"), url=site_url ~ u('/first-nation-schools/'), date=today) }}</p>
+</div>
+
+<aside class="doc-aside" aria-label="{{ _('At a glance') }}">
+  <div class="card glance-card">
+    <p class="eyebrow">{{ _("At a glance") }}</p>
+    <dl class="glance">
+      <div><dt>{{ _("Who runs this site") }}</dt><dd>{{ _("One person, independently. No ads, no tracking, nothing for sale.") }}</dd></div>
+      <div><dt>{{ _("First Nation schools") }}</dt><dd>{{ n|num }}</dd></div>
+      <div><dt>{{ _("Results shown") }}</dt><dd>{{ _("Only what a community shares") }}</dd></div>
+      <div><dt>{{ _("Rankings") }}</dt><dd>{{ _("None") }}</dd></div>
+    </dl>
+    <div class="doc-actions">
+      {% if contact_email %}<a class="btn btn-sm btn-primary" href="mailto:{{ contact_email }}?subject=First%20Nation%20school">{{ icon("mail") }}{{ _("Email us") }}</a>{% endif %}
+      <a class="btn btn-sm" href="{{ u('/corrections/') }}">{{ icon("flag") }}{{ _("Report a correction") }}</a>
+      <a class="btn btn-sm btn-ghost" href="{{ u('/first-nation-schools/') }}">{{ _("First Nation schools") }}</a>
+    </div>
+  </div>
+</aside>
+</div>
+{% endblock %}

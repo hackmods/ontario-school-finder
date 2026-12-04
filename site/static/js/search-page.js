@@ -1,5 +1,5 @@
 // /search/ page: full results with filters, "near me", and address search (NRCan Geolocation Service).
-import { qs, qsa, esc, loadIndex, loadBoards, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG } from "./lib.js";
+import { qs, qsa, esc, loadIndex, loadBoards, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG, levelMatches } from "./lib.js";
 import { searchAll, looksLikeAddress } from "./search.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
@@ -41,7 +41,7 @@ const gradeState = (r) => {
 
 function applyFilters(rows) {
   return rows.filter(
-    (r) => (filters.level === "all" || r.l === filters.level) && (filters.lang === "all" || r.lang === filters.lang) && (filters.sys === "all" || r.sys === filters.sys) && (filters.prog === "all" || PROGRAMS[filters.prog](r))
+    (r) => levelMatches(filters.level, r.l) && (filters.lang === "all" || r.lang === filters.lang) && (filters.sys === "all" || r.sys === filters.sys) && (filters.prog === "all" || PROGRAMS[filters.prog](r))
       && (gradeState(r) === "yes" || (showUnknownGrades && gradeState(r) === "unknown")),
   );
 }

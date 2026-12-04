@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{#- A First Nation school: the same address, layout and section names as every school page. Ontario publishes no
+    results, enrolment, class sizes or student figures for these schools and nothing is borrowed or estimated:
+    sections with nothing to show are left out, never shown blank. See pipeline/first_nation.py. -#}
+{%- from "_icons.html" import icon, sysbadge -%}
+{%- from "_sources.html" import source_groups -%}
+{% block head %}
+<script type="application/ld+json">{{ jsonld|safe }}</script>
+{% endblock %}
+{% block main %}
+{%- set op = v.op %}
+{%- set who = op.name if op else _("the school") %}
+{%- set from_where = _("from the school") if v.pinned else (_("from the community") if s.point_kind == "community" else _("from the postal area")) %}
+<div class="page-head">
+  <div class="wrap">
+    <ol class="crumbs">
+      <li><a href="{{ u('/') }}">{{ _("Home") }}</a></li>
+      <li><a href="{{ u('/first-nation-schools/') }}">{{ _("First Nation schools") }}</a></li>
+      <li aria-current="page">{{ s.name }}</li>
+    </ol>
+    <div class="head-row">
+      <div style="min-width:0">
+        <div class="head-meta">
+          {{ sysbadge(s.system, system_label) }}
+          <span class="badge">{{ level_label(s.level) }} · {{ s.grades|grades or _("grades not listed") }}</span>
+          {% if v.label %}<span class="badge">{{ v.label }}</span>{% endif %}
+        </div>
+        <h1>{{ s.name }}</h1>
+        {% if address_line %}<p class="muted" style="margin:0">{{ address_line }}</p>{% endif %}
+      </div>
+      <div class="head-actions">
+        <button class="btn" type="button" data-compare-toggle="{{ s.bsid }}" data-compare-name="{{ s.name }}" aria-pressed="false">{{ icon("plus") }}<span>{{ _("Compare") }}</span></button>
+        {% if s.website %}<a class="btn btn-primary" href="{{ s.website }}" rel="noopener">{{ icon("globe") }}{{ _("School website") }}</a>{% endif %}
+      </div>
+    </div>
+    <p class="fn-funding" data-fn-funding>{% if op %}{{ v.kind }}: {% if op.url %}<a href="{{ op.url }}" rel="noopener">{{ op.name }}</a>{% else %}{{ op.name }}{% endif %}. {% endif %}{{ _("A First Nation school: it is run by a First Nation, an education authority or the federal government, and funded mainly by the federal government, not by Ontario’s Ministry of Education.") }}</p>
+    <dl class="facts">
+      <div><dt>{{ _("Who runs it") }}</dt><dd>{% if op %}{% if op.url %}<a href="{{ op.url }}" rel="noopener">{{ op.name }}</a>{% else %}{{ op.name }}{% endif %}{% else %}<span class="muted">{{ _("Not confirmed yet") }}</span>{% endif %}</dd></div>
+      {% if v.community %}<div><dt>{{ _("Community") }}</dt><dd>{{ v.community }}</dd></div>{% endif %}
+      {% if s.city and city_slug(s.city) %}<div><dt>{{ _("City or town") }}</dt><dd><a href="{{ u('/city/' ~ city_slug(s.city) ~ '/') }}">{{ _("Schools in {city}", city=s.city) }}</a></dd></div>{% endif %}
+      <div><dt>{{ _("Postal area") }}</dt><dd><a href="{{ u('/fsa/' ~ s.fsa ~ '/') }}">{{ s.fsa }}</a>{% if s.postal_code %} · {{ s.postal_code }}{% endif %}</dd></div>
+      {% if s.phone %}<div><dt>{{ _("Phone") }}</dt><dd><a href="tel:{{ s.phone|replace('-', '')|replace(' ', '') }}">{{ s.phone }}</a></dd></div>{% endif %}
+      {% if v.ministry_number %}<div><dt>{{ _("Ministry school number") }}</dt><dd class="tnum">{{ v.ministry_number }}</dd></div>{% endif %}
+      {% if v.reg %}<div><dt>{{ _("Reciprocal Education Approach") }}</dt><dd>{{ _("Listed (O. Reg. 261/19, item {items})", items=v.reg|map(attribute="item")|join(", ")) }}</dd></div>{% endif %}
+    </dl>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="{{ _('On this page') }}">
+  <div class="wrap">
+    <a href="#attendance">{{ _("Getting in") }}</a>
+    <a href="#overview">{{ _("Map") }}</a>
+    <a href="#programs">{{ _("Programs") }}</a>
+    <a href="#results">{{ _("Results") }}</a>
+    <a href="#supports">{{ _("Supports") }}</a>
+    <a href="#nearby">{{ _("Child care") }}</a>
+    <a href="#questions">{{ _("Questions to ask") }}</a>
+    <a href="#sources">{{ _("Sources") }}</a>
+  </div>
+</nav>
+
+<section class="block" id="attendance">
+  <div class="wrap">
+    <h2>{{ _("Attendance and registration") }}</h2>
+    <p class="block-intro">{{ _("Who can attend and how to register are decided by {who}. Always confirm with the school: nothing here guarantees a place.", who=who) }}</p>
+    <div class="cards">
+      <div class="card">
+        <h3>{{ icon("check", "card-ic") }}{{ _("Does it offer my child’s grade?") }}</h3>
+        {% if offered %}
+        <ul class="grade-strip" aria-label="{{ _('Grades offered: {grades}', grades=grade_span) }}">
+          {% for g in ["JK", "K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"] %}<li class="{{ 'on' if g in offered else 'off' }}" title="{{ _('{grade}: offered', grade=_(grade_label[g])) if g in offered else _('{grade}: not offered', grade=_(grade_label[g])) }}"><span aria-hidden="true">{{ ("SK" if g == "K" else g)|grades }}</span><span class="visually-hidden">{{ _('{grade} offered', grade=_(grade_label[g])) if g in offered else _('{grade} not offered', grade=_(grade_label[g])) }}</span></li>{% endfor %}
+        </ul>
+        <p style="margin:10px 0 0"><strong>{{ grade_span }}</strong>.</p>
+        <p class="small muted" style="margin:8px 0 0">{{ _("From the school’s own pages or the Ministry’s list, checked {date}. Grades can change from year to year.", date=v.verified) }}</p>
+        {% else %}
+        <p class="muted" style="margin:0"><span class="badge">{{ _("Not confirmed yet") }}</span> {{ _("We haven’t confirmed which grades this school offers. Ask the school.") }}</p>
+        {% endif %}
+      </div>
+      <div class="card">
+        <h3>{{ icon("pin", "card-ic") }}{{ _("Who can attend") }}</h3>
+        <p class="small" style="margin:0 0 8px">{{ _("Ask the school or {who} who can attend, how to register and whether there is room.", who=who) }}{% if s.phone %} {{ _("School:") }} <a href="tel:{{ s.phone|replace('-', '')|replace(' ', '') }}">{{ s.phone }}</a>{% endif %}</p>
+        {% if v.reg %}
+        <p class="small" style="margin:0 0 8px">{{ _h('<strong>Ontario’s Reciprocal Education Approach lists this school</strong> (<a href="{reg}" rel="noopener">O. Reg. 261/19</a>, Table 1). It lets a student of an Ontario school board attend a listed First Nation school, and a First Nation student attend a board’s school, with the fees settled between the board and the First Nation or education authority rather than by the family.', reg=s.links.regulation) }}</p>
+        <p class="small muted" style="margin:0">{{ _("The school and the board still decide admission. Ask them how it applies to your family.") }}{% if s.links.reciprocal_education %} <a href="{{ s.links.reciprocal_education }}" rel="noopener">{{ _("About the Reciprocal Education Approach") }}</a>{% endif %}</p>
+        {% endif %}
+      </div>
+      {% if v.sites %}
+      <div class="card">
+        <h3>{{ icon("map", "card-ic") }}{{ _("Where students learn") }}</h3>
+        <p class="small" style="margin:0 0 8px">{{ _("This school teaches students in these communities:") }}</p>
+        <ul class="chips" style="margin:0">{% for x in v.sites %}<li class="chip-static">{{ x }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="overview">
+  <div class="wrap">
+    <h2>{{ _("Overview") }}</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="k">{{ _("Grades") }}</div><div class="v">{{ (s.grades|grades) if s.grades else "—" }}</div><div class="d">{{ level_label(s.level) }}</div></div>
+      <div class="kpi"><div class="k">{{ _("Child care, same postal code") }}</div><div class="v">{{ s.childcare.same_postal|length or _("None") }}</div><div class="d">{{ _("Licensed, {date}", date=childcare_date) }}</div></div>
+      <div class="kpi"><div class="k">{{ _("Nearest other school") }}</div><div class="v">{% if s.nearby %}{{ s.nearby[0].km }} <small>{{ _("km") }}</small>{% else %}—{% endif %}</div><div class="d">{{ _("Straight line, {from_where}", from_where=from_where) }}</div></div>
+    </div>
+    <div class="map-shell" style="margin-top:16px">
+      <div class="map" data-map="school" aria-label="{{ _('Map of {name} and nearby schools', name=s.name) }}"></div>
+      <div class="map-fallback" data-map-fallback><div>{{ icon("map", "card-ic") }}{{ _h('Map loads with JavaScript. <a href="{url}" rel="noopener">View this area on OpenStreetMap</a>.', url="https://www.openstreetmap.org/#map=" ~ (16 if v.pinned else 12) ~ "/" ~ s.lat ~ "/" ~ s.lon) }}</div></div>
+    </div>
+    <div class="legend" style="margin-top:12px">
+      <ul class="legend-inline" style="gap:8px 20px">
+        {% if v.pinned %}<li><span class="pin" style="--sys:var(--c-school)"></span>{{ _("This school") }}</li>{% endif %}
+        {% if s.point_kind == "community" or (v.pinned and s.community_area) %}<li><span class="sw sw-community" style="display:inline-block;width:22px;height:14px;border-radius:3px"></span>{{ _("First Nation community boundary") }}</li>{% endif %}
+        {% if s.point_kind == "postal" %}<li><span class="sw sw-fsa" style="display:inline-block;width:22px;height:14px;border-radius:3px"></span>{{ _("Postal area {fsa}", fsa=s.postal_area.fsa) }}</li>{% endif %}
+        <li><span class="pin" style="--sys:var(--c-prov)"></span>{{ _("Other schools nearby") }}</li>
+      </ul>
+    </div>
+    <div class="note" style="margin-top:12px">{{ icon("info") }}<div><p>
+      {%- if v.pinned %}{{ _("The pin is where two separate sources put the school building, within 150 metres of each other.") }}
+      {%- elif s.point_kind == "community" %}{{ _("The outline is the community’s reserve boundary from Natural Resources Canada. The school has no pin yet: a pin is added only when two separate sources agree on where the building is. Distances on this page are measured from a point inside the community.") }}
+      {%- else %}{{ _("The outline is postal area {fsa}, where the school’s postal code is. The school has no pin yet: a pin is added only when two separate sources agree on where the building is. Distances on this page are measured from a point inside the postal area.", fsa=s.postal_area.fsa) }}{% endif %}
+      {{ _h('Know where the school is? <a href="{url}">Tell us</a>.', url=u('/for-first-nations/') ~ '#correct') }}</p></div></div>
+    <script type="application/json" id="map-data">{{ map_json|safe }}</script>
+  </div>
+</section>
+
+<section class="block" id="programs">
+  <div class="wrap">
+    <h2>{{ _("Programs") }}</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>{{ icon("school", "card-ic") }}{{ _("Ontario diploma credits") }}</h3>
+        {% if v.ossd == "offers" %}<p style="margin:0">{{ _("The Ministry of Education’s list says this school offers credits toward the Ontario Secondary School Diploma.") }}</p>
+        {% elif v.ossd %}<p style="margin:0">{{ _("The Ministry of Education’s list says this school does not offer credits toward the Ontario Secondary School Diploma.") }}</p>
+        {% elif s.level == "elementary" %}<p class="muted" style="margin:0">{{ _("An elementary school: the diploma starts in Grade 9.") }}</p>
+        {% else %}<p class="muted" style="margin:0">{{ _("Not on the Ministry’s list. Ask the school how students earn credits toward the Ontario Secondary School Diploma.") }}</p>{% endif %}
+        {% if v.program_type %}<p class="small" style="margin:8px 0 0">{{ _("How it teaches: {how}.", how=v.program_type) }}</p>{% endif %}
+      </div>
+      <div class="card">
+        <h3>{{ icon("info", "card-ic") }}{{ _("Language, culture and other programs") }}</h3>
+        <p class="muted small" style="margin:0">{{ _("Not collected yet. Ask the school about language and culture programs, land-based learning and other programs it runs.") }}{% if s.website %} {{ _h('The <a href="{url}" rel="noopener">school website</a> may list them.', url=s.website) }}{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="results">
+  <div class="wrap">
+    <h2>{{ _("Results") }}</h2>
+    <div class="note">{{ icon("info") }}<div>
+      <p><strong>{{ _("Results belong to the community.") }}</strong> {{ _("Ontario publishes no test results, enrolment, class sizes or student figures for First Nation schools, and this site doesn’t estimate them or take them from anywhere else. Information about a First Nation’s students is the First Nation’s to share.") }}</p>
+      <p style="margin-top:8px">{{ _h('This follows the First Nations principles of <a href="{url}" rel="noopener">OCAP®</a>: ownership, control, access and possession. OCAP® is a registered trademark of the First Nations Information Governance Centre (FNIGC).', url="https://fnigc.ca/ocap-training/") }}</p>
+    </div></div>
+    {% if v.reports %}
+    <h3 style="margin-top:18px">{{ _("Reports published by {who}", who=who) }}</h3>
+    <ul class="list">{% for r in v.reports %}<li><a class="row-link" href="{{ r.url }}" rel="noopener"><span class="main"><span class="t">{{ r.title }}</span>{% if r.year %}<span class="s" style="display:block">{{ r.year }}</span>{% endif %}</span>{{ icon("ext", "chev") }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    <p class="small" style="margin:14px 0 0">{{ _h('With this school or its education authority? You can <a href="{url}">send results or reports to show here</a>, exactly as you publish them, credited to you and never ranked.', url=u('/for-first-nations/') ~ '#send-results') }}</p>
+  </div>
+</section>
+
+<section class="block" id="supports">
+  <div class="wrap">
+    <h2>{{ _("Learning supports") }}</h2>
+    <p class="block-intro">{{ _("How support for a child who needs extra help is arranged is up to the school and {who}. Ask them first.", who=who) }}</p>
+    <div class="cards">
+      <div class="card">
+        <h3>{{ icon("child", "card-ic") }}{{ _("Who to ask") }}</h3>
+        <ul class="small" style="margin:0;padding-left:18px">
+          <li>{{ _("The school") }}{% if s.phone %}: <a href="tel:{{ s.phone|replace('-', '')|replace(' ', '') }}">{{ s.phone }}</a>{% endif %}{% if s.website %} · <a href="{{ s.website }}" rel="noopener">{{ _("website") }}</a>{% endif %}</li>
+          {% if op %}<li>{% if op.url %}<a href="{{ op.url }}" rel="noopener">{{ op.name }}</a>{% else %}{{ op.name }}{% endif %}</li>{% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="nearby">
+  <div class="wrap cards">
+    <div class="card">
+      <h2 style="font-size:1.2rem">{{ icon("child", "card-ic") }}{{ _("Licensed child care") }}</h2>
+      {% if s.childcare.same_postal %}
+      <p class="small muted">{{ _h('Licensed by the Ministry <strong>with the same postal code</strong> as the school ({date}):', date=childcare_date) }}</p>
+      <ul class="list">{% for c in s.childcare.same_postal %}
+        <li><div class="row-link" style="cursor:default"><div class="main"><div class="t">{{ c.name }}</div><div class="s">{{ _(c.type) }}{% if c.options %} · {{ c.options|listing }}{% endif %}{% if c.language %} · {{ c.language|listing }}{% endif %}{% if c.address %} · {{ c.address }}{% endif %}</div></div></div></li>
+      {% endfor %}</ul>
+      <p class="small muted">{{ _("A licence shows the program is approved, not that it has space, what it costs, or that it serves every family at the school. Register with the provider.") }}</p>
+      {% else %}
+      <p class="muted">{{ _("No licensed child care in the Ministry’s list has the same postal code as the school. Child care run by the community may not be in that list: ask the school.") }}</p>
+      {% endif %}
+      <p class="small"><a href="{{ u('/fsa/' ~ s.fsa ~ '/#childcare') }}">{{ _("1 licensed child care site in postal area {fsa}", fsa=s.fsa) if s.childcare.in_fsa_count == 1 else _("{n} licensed child care sites in postal area {fsa}", n=s.childcare.in_fsa_count, fsa=s.fsa) }}</a> <span class="muted">{{ _("(the postal area, not necessarily close by)") }}</span> · <a class="ref" href="#src-{{ s.childcare.source_id }}">{{ _("source") }}</a></p>
+      {% if s.earlyon_in_fsa %}<p class="small" style="margin:0"><a href="{{ u('/fsa/' ~ s.fsa ~ '/#earlyon') }}">{{ _("1 EarlyON Child and Family Centre in {fsa}", fsa=s.fsa) if s.earlyon_in_fsa == 1 else _("{n} EarlyON Child and Family Centres in {fsa}", n=s.earlyon_in_fsa, fsa=s.fsa) }}</a> <span class="muted">· {{ _("free drop-in programs for children up to age 6") }}</span></p>{% endif %}
+    </div>
+    <div class="card">
+      <h2 style="font-size:1.2rem">{{ icon("pin", "card-ic") }}{{ _("Other schools nearby") }}</h2>
+      <ul class="list">{% for n in s.nearby %}
+        <li><a class="row-link" href="{{ u('/school/' ~ n.bsid ~ '/') }}"><span class="pin sys-{{ n.system }}"></span><span class="main"><span class="t">{{ n.name }}</span><span class="s" style="display:block">{{ n.board_name or _("First Nation school") }}{% if n.language %} · {{ _(n.language) }}{% endif %}</span>{% set nb = nearby_badges.get(n.bsid) %}{% if nb %}<span class="prog-badges">{% for b in nb %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span><span class="side">{{ n.km }} {{ _("km") }}</span></a></li>
+      {% endfor %}</ul>
+      <p class="small muted" style="margin:6px 0 0">{{ _("Straight-line distances {from_where}, to schools of a level this school teaches.", from_where=from_where) }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="questions">
+  <div class="wrap">
+    <h2>{{ _("Questions to ask") }}</h2>
+    <p class="block-intro">{{ _("For a visit, a phone call or an email to the school. Built from what this page shows; the school has the answers that apply to your child.") }}</p>
+    <div class="card"><ol class="questions">{% for q in questions %}<li>{{ q }}</li>{% endfor %}</ol>
+    {% if s.phone %}<p class="small" style="margin:8px 0 0">{{ _("School:") }} <a href="tel:{{ s.phone|replace('-', '')|replace(' ', '') }}">{{ s.phone }}</a></p>{% endif %}</div>
+  </div>
+</section>
+
+<div class="wrap print-only"><p class="print-foot">{{ _("Printed from {url}. Data last updated {when}. This is a summary: the page lists the source and school year of every figure, the method, and what is left out here.", url=site_url ~ path, when=meta.data_updated_human) }}</p></div>
+
+<section class="block" id="sources">
+  <div class="wrap">
+    <h2>{{ _("Sources") }}</h2>
+    <p class="block-intro">{{ _("Where each fact on this page comes from. The date shown for each public file is when we downloaded it.") }}</p>
+    {% if v.record_sources %}
+    <h3>{{ _("This school’s details") }}</h3>
+    <p class="small muted" style="margin:0 0 8px">{{ _("Read by hand from the school’s, the First Nation’s or the education authority’s own pages and other public pages, and checked by a second reader. Directories and job boards are never used as a source.") }}</p>
+    <ul class="src-list">{% for x in v.record_sources %}<li><a class="t" href="{{ x.url }}" rel="noopener">{{ x.host }}</a><span class="m">{% if x.verified %}{{ _("checked {date}", date=x.verified) }}{% endif %}</span></li>{% endfor %}</ul>
+    {% endif %}
+    {% if v.pinned and v.pin %}
+    <h3 style="margin-top:18px">{{ _("Map pin") }}</h3>
+    <ul class="src-list">{% for r in v.pin.readers %}<li><a class="t" href="{{ r.source }}" rel="noopener">{{ r.by }}</a><span class="m">{{ r.note }}</span></li>{% endfor %}</ul>
+    {% endif %}
+    <h3 style="margin-top:18px">{{ _("Public files") }}</h3>
+    {{ source_groups(s.sources) }}
+    {% if v.reg %}<p class="small muted" style="margin:14px 0 0">{{ _("O. Reg. 261/19, Table 1, as read on e-Laws: © King’s Printer for Ontario, 2019. This reproduction is not an official version.") }}</p>{% endif %}
+    <h3 style="margin-top:24px">{{ _("Check it yourself") }}</h3>
+    <div class="chips">
+      {% if s.website %}<a class="chip" href="{{ s.website }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("School website") }}</a>{% endif %}
+      {% if op and op.url %}<a class="chip" href="{{ op.url }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("{who} website", who=op.name) }}</a>{% endif %}
+      {% if v.reg %}<a class="chip" href="{{ s.links.regulation }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("O. Reg. 261/19 on e-Laws") }}</a>{% endif %}
+      <a class="chip" href="{{ u('/for-first-nations/') }}">{{ icon("info", "card-ic") }}{{ _("For First Nations and education authorities") }}</a>
+      <a class="chip" href="{{ u('/corrections/?school=' ~ s.bsid) }}" rel="nofollow">{{ icon("flag", "card-ic") }}{{ _("Report a correction") }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/school.js') }}"></script>{% endblock %}

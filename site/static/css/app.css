@@ -46,6 +46,7 @@
   --c-ec: #7a3d9b;   /* English Catholic */
   --c-fp: #b04a17;   /* French public */
   --c-fc: #2f6f2a;   /* French Catholic */
+  --c-fn: #a3264b;   /* First Nation */
   --c-ot: #5b6068;
   --shadow-1: 0 1px 2px rgba(20, 24, 28, .06), 0 1px 1px rgba(20, 24, 28, .04);
   --shadow-2: 0 8px 24px -8px rgba(20, 24, 28, .14), 0 2px 6px rgba(20, 24, 28, .06);
@@ -90,6 +91,7 @@
     --c-ec: #c193e0;
     --c-fp: #f08a5a;
     --c-fc: #7fc477;
+    --c-fn: #ec8aa4;
     --c-ot: #a1a7af;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
     --shadow-2: 0 10px 30px -10px rgba(0, 0, 0, .6);
@@ -125,6 +127,7 @@
   --c-ec: #c193e0;
   --c-fp: #f08a5a;
   --c-fc: #7fc477;
+  --c-fn: #ec8aa4;
   --c-ot: #a1a7af;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
   --shadow-2: 0 10px 30px -10px rgba(0, 0, 0, .6);
@@ -269,6 +272,7 @@ a > .badge-count { margin-left: 8px; } /* the header nav and the phone menu (fle
 .sys-english-catholic { --sys: var(--c-ec); }
 .sys-french-public { --sys: var(--c-fp); }
 .sys-french-catholic { --sys: var(--c-fc); }
+.sys-first-nation { --sys: var(--c-fn); }
 .sys-other { --sys: var(--c-ot); }
 .badge-sys { color: var(--sys); border-color: color-mix(in srgb, var(--sys) 35%, transparent); background: color-mix(in srgb, var(--sys) 9%, var(--surface)); }
 
@@ -516,6 +520,9 @@ details.data-table.card:not([open]) { padding-block: 4px; }
 .pop .t { font-weight: 700; line-height: 1.3; margin-right: 18px; }
 .pop .s { color: var(--ink-3); font-size: .82rem; margin: 2px 0 8px; }
 .pop a { font-weight: 600; }
+.pop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+/* First Nation school pages: who runs it and how it is funded, under the name */
+.fn-funding { margin: 10px 0 0; max-width: 80ch; color: var(--ink-2); }
 /* the name on hover (desktop): small, and never in the way of the click under it */
 .pop-hover { pointer-events: none; }
 .pop-hover .maplibregl-popup-content { padding: 6px 10px; font-size: .85rem; font-weight: 600; line-height: 1.3; }
@@ -543,6 +550,7 @@ details.data-table.card:not([open]) { padding-block: 4px; }
 .legend .sw { width: 26px; height: 18px; border-radius: 4px; margin-top: 2px; }
 .legend .sw-fsa { border: 2px solid #1f6feb; background: color-mix(in srgb, #1f6feb 8%, transparent); }
 .legend .sw-board { border: 2px solid #b0640a; background: color-mix(in srgb, #b0640a 10%, transparent); }
+.legend .sw-community, .sw-community { border: 2px solid var(--c-fn); background: color-mix(in srgb, var(--c-fn) 14%, transparent); }
 .legend .sw-near { border: 1.5px dashed #6b4fbb; background: color-mix(in srgb, #6b4fbb 9%, transparent); }
 .legend .sw-official { border: 2px solid var(--line-2); background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 3px, transparent 3px, transparent 6px); }
 .legend .sw-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--sys); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--sys); margin: 2px 6px 0; }

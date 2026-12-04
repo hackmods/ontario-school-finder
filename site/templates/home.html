@@ -1,13 +1,15 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon -%}
 {% block main %}
-{%- set nschools = meta.counts.schools|num %}
+{#- totals kept apart: the publicly funded schools, and the First Nation schools (a system of their own) -#}
+{%- set nschools = meta.counts.provincial|num %}
+{%- set nfn = meta.counts.first_nation|num %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">{{ _("Free public service for Ontario families") }}</p>
       <h1>{{ _("Find a school.") }} <em>{{ _("See the facts in context.") }}</em></h1>
-      <p class="lede">{{ _("Search all {n} publicly funded schools in Ontario by name, city or postal code. Every result shows its school year, its board and province for comparison, and a link to the original source.", n=nschools) }}</p>
+      <p class="lede">{{ _("Search all {n} publicly funded schools and {m} First Nation schools in Ontario by name, city or postal code. Every result shows its school year, its board and province for comparison, and a link to the original source.", n=nschools, m=nfn) }}</p>
       <div class="search" data-search data-search-home>
         <form class="search-box" action="{{ u('/search/') }}" role="search">
           {{ icon("search", "lead") }}
@@ -32,14 +34,15 @@
     {# the picture answers the search box: matches light up as you type, and it opens them on a real map #}
     <a class="hero-art" href="{{ u('/map/') }}" data-hero-map data-bounds="{{ hero.bounds|join(',') }}" data-w="{{ hero.w }}" data-h="{{ hero.h }}" data-colors='{{ hero.colors|tojson }}'>
       <span class="hero-map"><span class="hero-zoom" data-hero-zoom>
-        <img src="{{ hero.src }}" width="{{ hero.w }}" height="{{ hero.h }}" alt="{{ _('Dot map: each dot is a publicly funded school in southern Ontario, coloured by system') }}" decoding="async">
+        <img src="{{ hero.src }}" width="{{ hero.w }}" height="{{ hero.h }}" alt="{{ _('Dot map: each dot is a school in southern Ontario, coloured by system') }}" decoding="async">
         <svg class="hero-hits" viewBox="0 0 {{ hero.w }} {{ hero.h }}" aria-hidden="true" data-hero-hits></svg>
       </span></span>
       <ul class="legend-inline" style="margin:12px 0 4px">
         <li><span class="pin sys-english-public"></span>{{ _("English public") }}</li><li><span class="pin sys-english-catholic"></span>{{ _("English Catholic") }}</li>
         <li><span class="pin sys-french-public"></span>{{ _("French public") }}</li><li><span class="pin sys-french-catholic"></span>{{ _("French Catholic") }}</li>
+        <li><span class="pin sys-first-nation"></span>{{ _("First Nation") }}</li>
       </ul>
-      <span class="hero-cap small"><span class="muted" data-hero-cap>{{ _("Each dot is a publicly funded school · southern Ontario") }}</span><span class="hero-go" data-hero-go>{{ _("Open the map →") }}</span></span>
+      <span class="hero-cap small"><span class="muted" data-hero-cap>{{ _("Each dot is a school · southern Ontario") }}</span><span class="hero-go" data-hero-go>{{ _("Open the map →") }}</span></span>
     </a>
   </div>
 </section>
@@ -61,7 +64,8 @@
 <section class="section-tight">
   <div class="wrap">
     <div class="stat-strip">
-      <div><b>{{ nschools }}</b><span>{{ _("schools") }}</span></div>
+      <div><b>{{ nschools }}</b><span>{{ _("publicly funded schools") }}</span></div>
+      <div><b>{{ nfn }}</b><span>{{ _("First Nation schools") }}</span></div>
       <div><b>{{ meta.counts.boards }}</b><span>{{ _("boards & authorities") }}</span></div>
       <div><b>{{ meta.counts.fsas }}</b><span>{{ _("postal areas") }}</span></div>
       <div><b>{{ _("{n} years", n=meta.eqao_years|length) }}</b><span>{{ _("of EQAO results") }}</span></div>
@@ -123,6 +127,7 @@
       <li><a class="chip-link" href="{{ u('/cities/') }}">{{ _("Schools by city or town") }}</a></li>
       <li><a class="chip-link" href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a></li>
       <li><a class="chip-link" href="{{ u('/guides/') }}">{{ _("Guides for families") }}</a></li>
+      <li><a class="chip-link" href="{{ u('/first-nation-schools/') }}">{{ _("First Nation schools") }}</a></li>
       <li><a class="chip-link" href="{{ u('/private-schools/') }}">{{ _("Private school directory") }}</a></li>
       <li><a class="chip-link" href="{{ u('/for-school-boards/') }}">{{ _("For school boards") }}</a></li>
     </ul>

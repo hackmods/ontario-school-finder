@@ -17,6 +17,10 @@ data = {
     "fsas": len(list((root / "site" / "data" / "fsa").glob("*.json"))),
 }
 ok = True
+# First Nation schools are a system of their own: the two totals must add up to every school page
+if meta.get("provincial", meta["schools"]) + meta.get("first_nation", 0) != meta["schools"]:
+    ok = False
+    print(f"MISMATCH provincial {meta.get('provincial')} + First Nation {meta.get('first_nation')} != schools {meta['schools']}")
 for k in pages:
     status = "ok" if pages[k] == meta[k] == data[k] else "MISMATCH"
     ok &= status == "ok"
@@ -46,7 +50,7 @@ for label, n in [("private", len(list((dist / "private-school").glob("*/index.ht
     status = "ok" if n == len(priv) else "MISMATCH"
     ok &= status == "ok"
     print(f"{label:10s} pages {n:5d}  listed {len(priv):5d}  {status}")
-for must in ["index.html", "cities/index.html", "private-schools/index.html", "guides/index.html", "for-school-boards/index.html", "whats-new/index.html", "search/index.html", "map/index.html", "compare/index.html", "about/index.html", "methodology/index.html", "data/index.html", "404.html", "sitemap.xml"]:
+for must in ["index.html", "cities/index.html", "private-schools/index.html", "first-nation-schools/index.html", "for-first-nations/index.html", "redirects.map", "guides/index.html", "for-school-boards/index.html", "whats-new/index.html", "search/index.html", "map/index.html", "compare/index.html", "about/index.html", "methodology/index.html", "data/index.html", "404.html", "sitemap.xml"]:
     if not (dist / must).exists():
         print(f"missing {must}")
         ok = False
