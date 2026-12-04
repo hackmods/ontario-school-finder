@@ -4,10 +4,10 @@ import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, s
 
 const container = qs('[data-map="explore"]');
 const state = { level: "all", prog: "all", systems: new Set(qsa("[data-system]").map((x) => x.dataset.system)), area: "none" };
-// the same program flags as search: fi = Ministry French Immersion list, fb = the board's own Immersion list
+// the same program flags as search: fi/ef = Ministry FSL list, fb/eb = the board's own Immersion / Extended French list
 const PROG_FILTERS = {
   fi: ["any", [">", ["get", "fi"], 0], [">", ["get", "fb"], 0]],
-  ef: [">", ["get", "ef"], 0],
+  ef: ["any", [">", ["get", "ef"], 0], [">", ["get", "eb"], 0]],
   sh: [">", ["get", "sh"], 0],
 };
 const cache = new Map();

@@ -110,7 +110,7 @@ export function pointsFC(rows) {
       type: "Feature",
       geometry: { type: "Point", coordinates: [r.x, r.y] },
       properties: { id: r.id, n: r.n, sys: r.sys, l: r.l || "", g: r.g || "", c: r.c || "", bn: r.bn || "", in: r.in ?? true, main: !!r.main,
-        lang: r.lang || "", fi: r.fi || 0, fb: r.fb || 0, ef: r.ef || 0, sh: r.sh || 0, href: r.href || "" },
+        lang: r.lang || "", fi: r.fi || 0, fb: r.fb || 0, ef: r.ef || 0, eb: r.eb || 0, sh: r.sh || 0, href: r.href || "" },
     })),
   };
 }

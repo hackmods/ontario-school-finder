@@ -172,6 +172,9 @@ test.describe("map for families", () => {
     await expect(note).toBeVisible();
     // the board's own Immersion list (fb) counts as well as the Ministry's (fi), as in search
     expect(await filter()).toContain('["get","fb"]');
+    // and so does the board's own Extended French list (eb)
+    await page.getByRole("button", { name: "Extended French" }).click();
+    expect(await filter()).toContain('["get","eb"]');
     await page.getByRole("button", { name: "SHSM" }).click();
     expect(await filter()).toContain('["get","sh"]');
     expect(await filter()).not.toContain('["get","fi"]');

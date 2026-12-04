@@ -96,6 +96,17 @@ def opened_label(date_open: str | None) -> str | None:
     return date_open[:4]
 
 
+def _merged_badge(key: str, bl: dict, official: str | None, official_list: str, label: str | None = None) -> dict | None:
+    """A program badge shown when the official list (official: its short source label) or the board's own list
+    has the school, saying which. official_missing: only the board lists it, so the page says the sources differ
+    and names the list that left it out (official_list)."""
+    src = [x for x in (official, _("board's list") if key in bl else None) if x]
+    if not src:
+        return None
+    return {"key": key, "label": label or _(PROGRAM_LABELS[key]), "source": src[0] if len(src) == 1 else _("{a} and {b}", a=src[0], b=src[1]),
+            "official_missing": key in bl and not official, "official_list": official_list}
+
+
 def program_badges(s: dict, board_listed: dict | None = None) -> list[dict]:
     """Badges for a school's programs, each with where it came from. board_listed: {program: entry} from board-info."""
     out = []
@@ -103,16 +114,12 @@ def program_badges(s: dict, board_listed: dict | None = None) -> list[dict]:
         out.append({"key": "french-language", "label": _(PROGRAM_LABELS["french-language"]), "source": _("Ministry school list")})
     f = (s.get("programs") or {}).get("fsl") or {}
     bl = board_listed or {}
-    if f.get("immersion") or "french-immersion" in bl:
-        src = []
-        if f.get("immersion"):
-            src.append(_("Ministry FSL list {year}", year=f.get("year")))
-        if "french-immersion" in bl:
-            src.append(_("board's list"))
-        out.append({"key": "french-immersion", "label": _(PROGRAM_LABELS["french-immersion"]), "source": src[0] if len(src) == 1 else _("{a} and {b}", a=src[0], b=src[1]) if len(src) == 2 else "",
-                    "ministry_missing": "french-immersion" in bl and not f.get("immersion")})
-    if f.get("extended"):
-        out.append({"key": "extended-french", "label": _(PROGRAM_LABELS["extended-french"]), "source": _("Ministry FSL list {year}", year=f.get("year"))})
+    fsl_src = lambda flag: _("Ministry FSL list {year}", year=f.get("year")) if f.get(flag) else None
+    fsl_list = _("the Ministry’s preliminary {year} French as a second language list", year=f.get("year") or "2024-25")
+    for key, flag in (("french-immersion", "immersion"), ("extended-french", "extended")):
+        b = _merged_badge(key, bl, fsl_src(flag), fsl_list)
+        if b:
+            out.append(b)
     sh = (s.get("programs") or {}).get("shsm")
     if sh:
         n = len(sh["sectors"])

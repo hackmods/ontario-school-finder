@@ -59,7 +59,18 @@ def test_board_list_counts_when_the_ministry_list_misses_a_school():
     # DSBN lists Bridgeview as a French Immersion school; the Ministry's preliminary list doesn't
     b = family.program_badges(school(programs={"fsl": {"immersion": False, "extended": False, "core": True, "year": "2024-25"}, "shsm": None}),
                               {"french-immersion": {"url": "https://example.invalid"}})
-    assert b[0]["key"] == "french-immersion" and b[0]["ministry_missing"] is True and b[0]["source"] == "board's list"
+    assert b[0]["key"] == "french-immersion" and b[0]["official_missing"] is True and b[0]["source"] == "board's list"
+
+
+def test_board_extended_french_list_counts_too():
+    # a board's own Extended French list used to be read but never shown
+    only_board = family.program_badges(school(programs={"fsl": {"immersion": False, "extended": False, "core": True, "year": "2024-25"}, "shsm": None}),
+                                       {"extended-french": {"url": "https://example.invalid"}})
+    assert [b["key"] for b in only_board] == ["extended-french"]
+    assert only_board[0]["official_missing"] is True and "2024-25" in only_board[0]["official_list"]
+    both = family.program_badges(school(programs={"fsl": {"immersion": False, "extended": True, "core": True, "year": "2024-25"}, "shsm": None}),
+                                 {"extended-french": {"url": "https://example.invalid"}})
+    assert both[0]["official_missing"] is False and both[0]["source"] == "Ministry FSL list 2024-25 and board's list"
 
 
 def test_program_labels_match_the_browser_copy():

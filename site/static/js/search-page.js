@@ -18,8 +18,8 @@ let lastGeocode = 0;
 
 const filters = { level: "all", lang: "all", sys: "all", prog: "all", grade: params.get("grade") || "all" };
 // program filters use flags from the search index: fi = French Immersion (Ministry list), fb = French Immersion
-// (the board's own list), ef = Extended French, sh = SHSM sectors
-const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef, sh: (r) => r.sh };
+// (the board's own list), ef/eb = Extended French (Ministry / board list), sh = SHSM sectors
+const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh };
 let base = [];
 let distances = null;
 let heading = "";

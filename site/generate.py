@@ -585,24 +585,33 @@ class Site:
         """Program flags for a map point, the same short keys as the search index (popups show badges from them)."""
         f = (s.get("programs") or {}).get("fsl") or {}
         sh = (s.get("programs") or {}).get("shsm")
+        listed = self.info.board_listed(s)
         out = {"lang": (s.get("language") or "")[:1], "fi": 1 if f.get("immersion") else 0, "ef": 1 if f.get("extended") else 0,
-               "sh": len(sh["sectors"]) if sh else 0, "fb": 1 if "french-immersion" in self.info.board_listed(s) else 0}
+               "sh": len(sh["sectors"]) if sh else 0, **self.board_flags(listed)}
         return {k: v for k, v in out.items() if v}
+
+    # Search-index and map-point flags for programs a school's board lists it under (from site/board-info),
+    # next to the official lists' flags: fb = French Immersion, eb = Extended French.
+    BOARD_FLAGS = {"french-immersion": "fb", "extended-french": "eb"}
+
+    def board_flags(self, listed: dict) -> dict:
+        return {flag: 1 for prog, flag in self.BOARD_FLAGS.items() if prog in listed}
 
     def board_records(self, board: str) -> dict:
         return self.info.for_board(board)
 
     def index_with_board_lists(self) -> int:
-        """Add board-listed programs to the search index the browser loads (/data/schools-index.json):
-        fb = the school's board lists it as a French Immersion school (shown even when the Ministry's
-        preliminary FSL list doesn't flag it, so search, maps and the school page agree)."""
+        """Add board-listed programs to the search index the browser loads (/data/schools-index.json), the
+        BOARD_FLAGS keys (fb = the board lists it as a French Immersion school, shown even when the Ministry's
+        preliminary FSL list doesn't flag it), so search, maps and the school page agree."""
         p = DIST / "data" / "schools-index.json"
         idx = load(p)
         n = 0
         for r in idx:
             s = self.schools.get(r["id"])
-            if s and "french-immersion" in self.info.board_listed(s):
-                r["fb"] = 1
+            flags = self.board_flags(self.info.board_listed(s)) if s else {}
+            if flags:
+                r.update(flags)
                 n += 1
         p.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         # Compare reads each school's JSON: give it the same practical facts the school page shows

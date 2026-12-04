@@ -92,12 +92,12 @@ export const PROGRAM_LABELS = {
   shsm: "Specialist High Skills Major",
 };
 
-/** Program badges for a search-index row or map point: fi/fb = French Immersion (Ministry list / board's list). */
+/** Program badges for a search-index row or map point: fi/fb = French Immersion, ef/eb = Extended French (Ministry list / board's list). */
 export function programBadges(r) {
   const out = [];
   if (r.lang === "F") out.push({ key: "french-language", label: t(PROGRAM_LABELS["french-language"]) });
   if (r.fi || r.fb) out.push({ key: "french-immersion", label: t(PROGRAM_LABELS["french-immersion"]) });
-  if (r.ef) out.push({ key: "extended-french", label: t(PROGRAM_LABELS["extended-french"]) });
+  if (r.ef || r.eb) out.push({ key: "extended-french", label: t(PROGRAM_LABELS["extended-french"]) });
   if (r.sh) out.push({ key: "shsm", label: +r.sh === 1 ? t("SHSM · 1 sector") : t("SHSM · {n} sectors", { n: r.sh }) });
   return out;
 }
