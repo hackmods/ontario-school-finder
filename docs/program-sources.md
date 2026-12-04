@@ -7,7 +7,8 @@ A board's own published list of its AP or IB schools is a second source, kept in
 a school, its page says the sources differ.
 
 Read on 2026-12-03 for the 42 boards with at least one AP or IB school on the provincial lists (35 with a board
-records file; brief: [board-info-briefs/research.md](board-info-briefs/research.md), section "Board program lists").
+records file; brief: [board-info-briefs/program-lists.md](board-info-briefs/program-lists.md), merged with
+`scripts/merge-program-lists.mjs`).
 Each list was matched to school numbers by name and city, checked against grades; the AP lists of Halton DSB,
 Niagara Catholic and York Catholic were then checked school by school against the board's page by a second reader. Rules applied:
 

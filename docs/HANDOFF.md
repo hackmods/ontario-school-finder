@@ -22,21 +22,25 @@ Which boards publish their own lists: [program-sources.md](program-sources.md).
 
 Maintenance:
 
-- **AP Course Ledger: re-read each November, and again in February.** It has no public download. Open
-  https://apcourseaudit.inflexion.org/ledger/ in a browser, choose Country = Canada and State/Province = ON, read
-  every result page and every school's course list (the current and the previous school year columns), and write
-  `pipeline/programs/ap-ledger-<school year>.json` in the same shape as the current file. Then set
-  `AP_RESOURCE` in `pipeline/sources.py`, `AP_YEAR` in `site/family.py` and `AP_YEAR` in `site/static/js/lib.js`
-  to the new year (a test checks they agree). The Ledger fills in through the year (on 2026-12-03, 71 of 156
-  schools had last year's courses not yet renewed), so the February read is the fuller one. If the site starts
-  refusing automated reading or asks for a sign-in, stop: never work around it.
+- **AP Course Ledger: re-read each November, and again in February.** It has no public download, so it is read
+  in a browser like a person would: step by step in
+  [board-info-briefs/ap-ledger.md](board-info-briefs/ap-ledger.md) (works for a person or an agent in the built-in
+  browser pane). `node scripts/ap-ledger-snapshot.mjs` turns that reading into
+  `pipeline/programs/ap-ledger-<school year>.json` (it reproduces the 2026-27 file exactly). Then set the year in
+  `AP_RESOURCE` (`pipeline/sources.py`), `AP_YEAR` in `site/family.py` and in `site/static/js/lib.js` (a test
+  checks they agree). The Ledger fills in through the year (on 2026-12-03, 71 of 156 schools had last year's
+  courses not yet renewed), so the February read is the fuller one. If the site starts refusing automated reading
+  or asks for a sign-in, stop: never work around it.
 - **IB Schools of Ontario** is fetched on every rebuild. If its table's columns change, the build stops with
   `SchemaChanged` rather than guessing.
 - **Unmatched rows**: `pipeline/report.md` "## Programs" lists any AP or IB row that matched no school or two.
-  Fix each in `pipeline/programs/overrides.json` (`"<ap|ib>|<name>|<city>": "<school number>"`, `"private:<number>"`
-  or `null` to set it aside), with the reason under the same key in its `_why` object.
+  `python scripts/program_match_dry_run.py ap` shows the same before a rebuild (`-v` lists every match). Fix each
+  in `pipeline/programs/overrides.json` (`"<ap|ib>|<name>|<city>": "<school number>"`, `"private:<number>"` or
+  `null` to set it aside), with the reason under the same key in its `_why` object.
 - **Boards' own AP/IB lists** live in `site/board-info/<board>.json` `school_programs` and are rechecked with the
-  November board-info pass.
+  November board-info pass: brief [board-info-briefs/program-lists.md](board-info-briefs/program-lists.md), merged
+  with `node scripts/merge-program-lists.mjs`, table for [program-sources.md](program-sources.md) from
+  `node scripts/program-sources-rows.mjs`.
 
 ## Added 2026-11-28 (plan: [plans/reach-boards-experience.md](plans/reach-boards-experience.md))
 
