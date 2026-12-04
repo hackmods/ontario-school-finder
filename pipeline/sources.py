@@ -460,7 +460,7 @@ REFERENCES = [
     ("Ontario: Find an elementary or secondary school (School Information Finder)", "https://www.ontario.ca/page/find-your-school"),
     ("OpenStreetMap copyright and licence", "https://www.openstreetmap.org/copyright"),
     ("OpenFreeMap (map tiles)", "https://openfreemap.org/"),
-    ("Natural Resources Canada Geolocation Service (address search)", "https://natural-resources.canada.ca/maps-tools-and-publications/maps/geolocation-service"),
+    ("Natural Resources Canada Geolocation Service (address search)", "https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/geolocation-service"),
 ]
 
 

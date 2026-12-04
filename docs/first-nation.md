@@ -130,7 +130,7 @@ names, and NRCan gives the outlines.
 6. **Pins**: see below.
 7. **Operators.**
    - From the operator's own site, with `kind` one of `first-nation`, `education-authority`, `federal`, `other`.
-   - 25 are `null` (not confirmed): the page says "Not confirmed yet".
+   - 24 are `null` (not confirmed; 25 on 2026-12-03 before the link check below): the page says "Not confirmed yet".
 
 Result on 2026-12-03:
 - 75 schools in 53 communities on the map.
@@ -236,6 +236,32 @@ Top level: `stays_private` (`{ministry_number, name, reason, url, verified}`), `
   - It also saves `evidence/fn-school-390.png`, `fn-school-1280.png` and `fn-list-1280.png`, which `check.sh`
     requires.
 - `node scripts/i18n-coverage.mjs` must report 0 without French.
+- `SLOW=1 npx playwright test tests/e2e/links.slow.spec.js -g "First Nation"` opens every link in the records
+  (websites, operators, sources, pin readers). It fails only on a page that's gone (404, 410, no answer). Pages
+  that block scripts (403, 202, 429, or answer browsers only) are listed as notes to check by hand. Run it after
+  every research pass and before launching new records.
+
+### Link check, 2026-12-03 (after launch prep, before the first deploy)
+
+12 of 125 links didn't answer a script. In a browser:
+- **Gone**: a news story cited for "who runs" the five Six Nations federal schools; the Six Nations council's page
+  on Kawenni:io/Gaweni:yo (its old website is gone); the KiHS Weagamow page, the only source for North Caribou Lake
+  First Nation High School; `fortalbany.ca` (no site at all), the only source for Peetabeck Academy; a second copy
+  of the Wunnumin Lake news story.
+- **Moved**: NRCan's Geolocation Service page (pin readers, methodology, school pages).
+- **Fine in a browser**: Batchewana, Bimose and Kiizhik (block scripts), TBnewsWatch (blocks automated readers),
+  `www.7generations.org` (the address without `www.` drops the connection, so the operator link now uses `www.`).
+
+Replacements, each read in a browser:
+- ISC's 2023 committee appearance page: seven federal schools remain, five at Six Nations and one at Mohawks of
+  the Bay of Quinte. It now backs the five Six Nations federal schools and Quinte Mohawk School.
+- ISC's 2025 Question Period note: Kawenni:io/Gaweni:yo is an elementary and secondary immersion school on the
+  reserve. ISC calls it band-operated, but the operator stays `null` because operators come from the operator's own
+  site.
+- Lac des Mille Lacs First Nation's own 2019 communique: it opened its school in the former Hyde Park School in
+  Thunder Bay. I.R. Churchill now shows the First Nation as its operator.
+
+North Caribou Lake and Peetabeck now rest on the Ministry's list alone.
 
 ## Refreshing
 
@@ -294,7 +320,7 @@ the checks and deploy.
 
 - The owner sends the launch notices after deploying ([first-nation-outreach.md](first-nation-outreach.md)).
 - Ahgwahbuush: ask Poplar Hill Education Authority, through the teacher, whether to list it.
-- 72 schools without a pin, 25 operators not confirmed, 47 grade ranges not confirmed: each gets better as
+- 72 schools without a pin, 24 operators not confirmed, 47 grade ranges not confirmed: each gets better as
   communities reply.
 - Later: education authority pages; showing results an authority sends; language and culture programs; where
   students go for high school; Indigenous education information on provincial board pages.
@@ -308,6 +334,12 @@ the checks and deploy.
   `/document/…` address 404s.
 - **Two OpenStreetMap finds aren't two readers.** Research agents tend to report several OSM features, or OSM plus
   Nominatim, as agreement. They are one source.
+- **Research agents cite pages they never read.** A `what` that says "seen in search" or "returned 404" means the
+  page wasn't read, so it isn't a source. Five such links reached the records and were only caught by the link
+  check. Run the link check before trusting a research pass.
+- **Community websites move or vanish** (sixnations.ca relaunched; fortalbany.ca lapsed). Prefer government pages
+  (ISC, Ontario) for who runs a school when the community's own page is gone, but set `operator` only from the
+  operator's own site.
 - **Research agents fill gaps from 211 and job boards** even when told not to cite them. The value ends up in the
   record while the source list stays clean. Read `notes` for lead words before trusting grades, level or operator.
 - **Free text drifts into fields.** `community` collected "serves about 24 First Nations" and "located in Thunder
