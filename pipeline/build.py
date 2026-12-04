@@ -741,6 +741,11 @@ def _build(clean: bool = False) -> dict:
         geo.write_geojson(geo_dir / f"official-{lvl}.geojson", feats)
     rep.boundaries = official["report"]
 
+    # First Nation schools are built here, before the manifest is read: first_nation.build downloads the private
+    # school list and the reserves file, and on a clean run their retrieval dates must reach the sources table
+    log("First Nation schools")
+    fn = first_nation.build(fsa_gdf, geo_dir, log=log)
+
     # ---------------- links + sources per school ----------------
     manifest = {res["id"]: fetch.manifest_entry(res["id"]) for res in sources.all_resources()}
     src_table = build_sources_table(manifest)
@@ -764,8 +769,6 @@ def _build(clean: bool = False) -> dict:
         s["sources"] = [src_table[i] for i in sorted(used) if i in src_ids]
 
     # ---------------- First Nation schools (a fifth system; never in a provincial figure) ----------------
-    log("First Nation schools")
-    fn = first_nation.build(fsa_gdf, geo_dir, log=log)
     fn_schools = fn["schools"]
     first_nation.childcare(fn_schools, childcare["rows"], childcare["snapshot"], eo_by_fsa, cc_by_fsa)
     nearby_all = first_nation.nearby(schools, fn_schools, all_proj, nearby, config.NEARBY_COUNT)

@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-04 03:58 UTC in 287 s.
+Generated 2026-12-04 04:16 UTC in 229 s.
 
 ## Output
 
@@ -113,8 +113,8 @@ Where a record differs from the Ministry's list (check whether the Ministry chan
 | childcare-2026-09 | 6355 | active licensed sites (snapshot 2026-09-30) | 2026-12-04 | https://data.ontario.ca/dataset/7efd8b4b-cc63-4337-a551-c940a346605b/resource/2b81313c-9ada-4680-abba-4470ec386a2e/download/child_care_facilities_open_data_sep_2026.xlsx |
 | fsa-boundary-2021 | 520 | Ontario FSA polygons | 2026-12-04 | https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Forward_Sortation_Area_(FSA)_Boundaries_2021/FeatureServer/0 |
 | census-2021-fsa | 520 | FSAs with census figures (of 520) | 2026-12-04 | https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/dataflow/STC_CP/DF_FSA/1.0 |
-| private-contact-2026-11 | 52 | First Nation schools on the Ministry's private school list |  | https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx |
-| nrcan-reserves-on | 53 | reserves with a First Nation school on this site |  | https://proxyinternet.nrcan-rncan.gc.ca/arcgis/rest/services/CLSS-SATC/CLSS_Administrative_Boundaries/MapServer/0 |
+| private-contact-2026-11 | 52 | First Nation schools on the Ministry's private school list | 2026-12-04 | https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx |
+| nrcan-reserves-on | 53 | reserves with a First Nation school on this site | 2026-12-04 | https://proxyinternet.nrcan-rncan.gc.ca/arcgis/rest/services/CLSS-SATC/CLSS_Administrative_Boundaries/MapServer/0 |
 | reg-261-19-table-1 | 63 | First Nation schools in Table 1 | 2026-12-03 | https://www.ontario.ca/laws/regulation/190261 |
 | boards | 84 | boards with at least one school |  |  |
 | fsas | 522 | postal areas (FSAs) with a page |  |  |
