@@ -119,8 +119,8 @@ test.describe("guides", () => {
     await expect(reding.locator("a").nth(1)).toHaveAttribute("href", "/school/689726/");
     await expect(pub.filter({ hasText: "Christ the King Separate School" })).toContainText("Primary Years");
     const priv = page.locator("#private ~ .table-wrap").first().locator("tbody tr");
-    await expect(priv.filter({ hasText: "MacLachlan College" })).toContainText("Primary Years, Middle Years");
-    await expect(priv.filter({ hasText: "MacLachlan College" }).locator("a")).toHaveAttribute("href", "/private-school/665698/");
+    // two rows mention MacLachlan College (the college and its lower school): take the one linked to 665698
+    await expect(priv.filter({ has: page.locator('a[href="/private-school/665698/"]') })).toContainText("Primary Years, Middle Years");
     await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", "https://apcourseaudit.inflexion.org/ledger/");
     await expect(page.locator(".guide-sources a").nth(1)).toHaveAttribute("href", "https://www.ibschoolsofontario.ca/schools/");
     // sorting by AP courses puts the most first
