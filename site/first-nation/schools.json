@@ -268,7 +268,7 @@
       "by": "Natural Resources Canada geolocator",
       "lat": 46.529795,
       "lon": -84.276096,
-      "source": "https://natural-resources.canada.ca/maps-tools-and-publications/maps/geolocation-service",
+      "source": "https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/geolocation-service",
       "note": "exact address match: 15 Jean Avenue, City Of Sault Ste. Marie, Ontario"
      }
     ],
@@ -530,7 +530,7 @@
       "by": "Natural Resources Canada geolocator",
       "lat": 44.822526,
       "lon": -80.171863,
-      "source": "https://natural-resources.canada.ca/maps-tools-and-publications/maps/geolocation-service",
+      "source": "https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/geolocation-service",
       "note": "exact address match: 119 Mkade Kegwin Miikan, Christian Island 30, Ontario"
      }
     ],
@@ -738,12 +738,12 @@
      "verified": "2026-12-03"
     },
     {
-     "url": "https://ca.news.yahoo.com/teachers-six-nations-ask-canadians-195551272.html",
-     "what": "who runs the school",
+     "url": "https://www.sac-isc.gc.ca/eng/1681824736433/1681824782695",
+     "what": "Indigenous Services Canada, 2023: seven federal schools remain, five at Six Nations of the Grand River and one at Mohawks of the Bay of Quinte",
      "verified": "2026-12-03"
     }
    ],
-   "notes": "Grades not on school page (a directory lead says JK-8). Operator shown as 'Tyendinaga & Six Nations Federal Schools' on site; classified federal (Indigenous Services Canada) from the site's name, not verified on a government page. Regulation spells 'Elementary School'. Level: elementary, from its name on the school page and in O. Reg. 261/19 item 18 (\"Emily C. General Elementary School\")."
+   "notes": "Grades not on school page (a directory lead says JK-8). Operator shown as 'Tyendinaga & Six Nations Federal Schools' on site; federal (Indigenous Services Canada): the federal schools' site lists it, and ISC says five federal schools remain at Six Nations. Regulation spells 'Elementary School'. Level: elementary, from its name on the school page and in O. Reg. 261/19 item 18 (\"Emily C. General Elementary School\")."
   },
   {
    "id": "663048",
@@ -927,12 +927,12 @@
      "verified": "2026-12-03"
     },
     {
-     "url": "https://ca.news.yahoo.com/teachers-six-nations-ask-canadians-195551272.html",
-     "what": "who runs the school",
+     "url": "https://www.sac-isc.gc.ca/eng/1681824736433/1681824782695",
+     "what": "Indigenous Services Canada, 2023: seven federal schools remain, five at Six Nations of the Grand River and one at Mohawks of the Bay of Quinte",
      "verified": "2026-12-03"
     }
    ],
-   "notes": "Site does not use the word Odadrihonyanita that the regulation includes; name kept as school writes it. Federal classification from the site's 'Federal Schools' name, not confirmed on a government page."
+   "notes": "Site does not use the word Odadrihonyanita that the regulation includes; name kept as school writes it. Federal: the federal schools' site lists it, and ISC says five federal schools remain at Six Nations."
   },
   {
    "id": "663030",
@@ -944,7 +944,11 @@
    ],
    "community": "Lac des Mille Lacs First Nation",
    "reserve_ids": [],
-   "operator": null,
+   "operator": {
+    "name": "Lac des Mille Lacs First Nation",
+    "url": "https://lacdesmillelacsfirstnation.ca/",
+    "kind": "first-nation"
+   },
    "level": "elementary",
    "grades": null,
    "label": null,
@@ -966,9 +970,14 @@
      "url": "https://lacdesmillelacsfirstnation.ca/pages/view/education-programming",
      "what": "First Nation education page; confirms admin contact only",
      "verified": "2026-12-03"
+    },
+    {
+     "url": "https://lacdesmillelacsfirstnation.ca/news/view/communique---ldmlfn-to-open-urban-indigenous-educational-centre",
+     "what": "Chief and Council, January 2019: the First Nation opens its own school in the former Hyde Park School, Thunder Bay, with JK and SK from fall 2019",
+     "verified": "2026-12-03"
     }
    ],
-   "notes": "regulation name; news page could not be read | Ministry website is a malformed Facebook link; set to null. First Nation's education page does not mention the school. Current grade range not found (planned to grow to Grade 8). The First Nation also runs Seventh Fire Junior High and Seventh Fire Secondary at 1100 Memorial Ave, Thunder Bay (Treaty 3 directory) which may need records. Off reserve, in Thunder Bay. Name taken from news article; school's own spelling unverified."
+   "notes": "regulation name; news page blocks automated readers (Cloudflare); search shows the same facts | Ministry website is a malformed Facebook link; set to null. First Nation's education page does not mention the school. Current grade range not found (planned to grow to Grade 8). The First Nation also runs Seventh Fire Junior High and Seventh Fire Secondary at 1100 Memorial Ave, Thunder Bay (Treaty 3 directory) which may need records. Off reserve, in Thunder Bay. Name taken from news article; school's own spelling unverified."
   },
   {
    "id": "F00010",
@@ -1005,8 +1014,8 @@
      "verified": "2026-12-03"
     },
     {
-     "url": "https://ca.news.yahoo.com/teachers-six-nations-ask-canadians-195551272.html",
-     "what": "who runs the school",
+     "url": "https://www.sac-isc.gc.ca/eng/1681824736433/1681824782695",
+     "what": "Indigenous Services Canada, 2023: seven federal schools remain, five at Six Nations of the Grand River and one at Mohawks of the Bay of Quinte",
      "verified": "2026-12-03"
     }
    ],
@@ -1053,7 +1062,7 @@
       "by": "Natural Resources Canada geolocator",
       "lat": 43.067035,
       "lon": -80.119142,
-      "source": "https://natural-resources.canada.ca/maps-tools-and-publications/maps/geolocation-service",
+      "source": "https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/geolocation-service",
       "note": "exact address match: 1613 Chiefswood Road, Six Nations 40, Ontario"
      }
     ],
@@ -1068,8 +1077,8 @@
      "verified": "2026-12-03"
     },
     {
-     "url": "https://ca.news.yahoo.com/teachers-six-nations-ask-canadians-195551272.html",
-     "what": "who runs the school",
+     "url": "https://www.sac-isc.gc.ca/eng/1681824736433/1681824782695",
+     "what": "Indigenous Services Canada, 2023: seven federal schools remain, five at Six Nations of the Grand River and one at Mohawks of the Bay of Quinte",
      "verified": "2026-12-03"
     }
    ],
@@ -1138,11 +1147,6 @@
      "url": "https://llbms.wordpress.com/",
      "what": "school site: JK (K4) to Grade 10",
      "verified": "2026-12-03"
-    },
-    {
-     "url": "https://academica.ca/indigenous/wunnumin-lake-first-nation-celebrates-opening-of-new-school/",
-     "what": "new school replaces Lydia Lois Beardy Memorial School",
-     "verified": "2026-12-03"
     }
    ],
    "notes": "regulation item 44 (Lydia Lois Beardy Memorial) is this school under its new name | Ministry website llbms.firstnationschools.ca does not resolve (DNS failure) and is probably the old Lydia Lois Beardy school's; set to null. Grade range K4-10 comes from a news summary (via search); not confirmed on a school or band page. Ministry says level 'both' with OSSD, but grades end at 10, so 'secondary' level is doubtful: kept 'both' per Ministry, needs review. 211 listing (lead only) gives 198 Martin Road; not used. Operator not confirmed. Wunnumin has two reserves (06333, 06334); 06333 is a guess. CBC pages returned 403. | grades JK-10 removed 2026-12-03: a news summary only; confirm with the school before showing"
@@ -1178,12 +1182,12 @@
      "verified": "2026-12-03"
     },
     {
-     "url": "https://www.sixnations.ca/2025/05/30/kawenniio-gaweniyo-school/",
-     "what": "Six Nations council page about the school, referenced from search results (not fully read)",
+     "url": "https://search.open.canada.ca/qpnotes/record/isc-sac%2CISC-2025-QP-00753",
+     "what": "Indigenous Services Canada Question Period note, 2025: an elementary and secondary Cayuga and Mohawk immersion school on the reserve",
      "verified": "2026-12-03"
     }
    ],
-   "notes": "operator not confirmed; own site: elementary and secondary (Ministry lists the high school) | Website calls it an elementary and secondary school; Ministry record is the high school only, so level 'both' reflects the school site, and the Ministry record may cover only the secondary program. Operator: search results describe a parent-founded private school run by a board of directors, with Six Nations council funding a new building (2025); not a primary-source confirmation, so operator null and first_nation_run null (community-run but not band-run). The sixnations.ca accreditation article URL returned 404. General email info@kgschool.ca."
+   "notes": "operator not confirmed; own site: elementary and secondary (Ministry lists the high school) | Website calls it an elementary and secondary school; Ministry record is the high school only, so level 'both' reflects the school site, and the Ministry record may cover only the secondary program. Operator: search results describe a parent-founded private school run by a board of directors, with Six Nations council funding a new building (2025); not a primary-source confirmation, so operator null and first_nation_run null (community-run but not band-run). The council's articles about the school went with its old website (404). ISC's 2025 Question Period note calls it band-operated; the operator stays null until the school or council says who runs it. General email info@kgschool.ca."
   },
   {
    "id": "663930",
@@ -2031,14 +2035,8 @@
    "sites": [],
    "pin": null,
    "reports": [],
-   "sources": [
-    {
-     "url": "https://kihs.knet.ca/communities-weagamow",
-     "what": "KiHS community page (URL returned 404 on direct fetch; seen in search)",
-     "verified": "2026-12-03"
-    }
-   ],
-   "notes": "Ministry name, tidied from capitals | No official school or authority website found; grades and operator rest on a job-board posting and 211 (leads only), so unconfirmed on a primary source. Address and phone are Ministry values, not independently confirmed. 211 lists mailing PO Box 155, phone 807-469-1254 for the education department. A federal page describes a new K-12 school project; unclear if this is the same building. Website null."
+   "sources": [],
+   "notes": "Ministry name, tidied from capitals | No official school or authority website found; grades and operator rest on a job-board posting and 211 (leads only), so unconfirmed on a primary source. Address and phone are Ministry values, not independently confirmed. 211 lists mailing PO Box 155, phone 807-469-1254 for the education department. A federal page describes a new K-12 school project; unclear if this is the same building. Website null. | The KiHS community page once cited here is gone (404, checked 2026-12-03)."
   },
   {
    "id": "F00017",
@@ -2149,8 +2147,8 @@
      "verified": "2026-12-03"
     },
     {
-     "url": "https://ca.news.yahoo.com/teachers-six-nations-ask-canadians-195551272.html",
-     "what": "who runs the school",
+     "url": "https://www.sac-isc.gc.ca/eng/1681824736433/1681824782695",
+     "what": "Indigenous Services Canada, 2023: seven federal schools remain, five at Six Nations of the Grand River and one at Mohawks of the Bay of Quinte",
      "verified": "2026-12-03"
     }
    ],
@@ -2180,14 +2178,8 @@
    "sites": [],
    "pin": null,
    "reports": [],
-   "sources": [
-    {
-     "url": "https://fortalbany.ca/peetabeck-education",
-     "what": "authority page seen in search; direct fetch of this URL returned 404 at check time",
-     "verified": "2026-12-03"
-    }
-   ],
-   "notes": "Direct fetch of fortalbany.ca/peetabeck-education returned 404, so website needs re-check; grades JK-12 from 211 only. Authority phone listed elsewhere as 705-278-3390. Name 'Peetabeck Academy' per Ministry and authority; regulation uses 'Mundo Peetabeck Academy'."
+   "sources": [],
+   "notes": "fortalbany.ca no longer has a site (domain not connected, checked 2026-12-03); grades JK-12 from 211 only. Authority phone listed elsewhere as 705-278-3390. Name 'Peetabeck Academy' per Ministry and authority; regulation uses 'Mundo Peetabeck Academy'."
   },
   {
    "id": "663700",
@@ -2309,6 +2301,11 @@
      "url": "https://thecanadianencyclopedia.ca/en/article/tyendinaga-mohawk-territory",
      "what": "who runs the school",
      "verified": "2026-12-03"
+    },
+    {
+     "url": "https://www.sac-isc.gc.ca/eng/1681824736433/1681824782695",
+     "what": "Indigenous Services Canada, 2023: seven federal schools remain, five at Six Nations of the Grand River and one at Mohawks of the Bay of Quinte",
+     "verified": "2026-12-03"
     }
    ],
    "notes": "mbq-tmt.org returned 403 to automated fetch; mbq-tmt.org/ohahase also 403. Grades K-8 rests on a search snippet, not a page I read; confirm. Address/phone/postal not confirmed: Canpages directory lists 1624 York Road, 613-966-6984 (directory, 404 on fetch); school is on York Road with the band offices. Operator: described as federally run in secondary sources and ISC funded the play-area project; not verified from an official page. Ohahase Education Centre (1825 York Road) is a separate grades 9-12 centre. Tyendinaga Public School in Shannonville is a HPEDSB school, not this one."
@@ -2414,7 +2411,7 @@
    "reserve_ids": [],
    "operator": {
     "name": "Seven Generations Education Institute",
-    "url": "https://7generations.org/",
+    "url": "https://www.7generations.org/",
     "kind": "education-authority"
    },
    "level": "secondary",
@@ -2440,7 +2437,7 @@
      "verified": "2026-12-03"
     }
    ],
-   "notes": "7generations.org reset the connection on direct fetch, so website is unverified as loading. SGEI is a First Nation-governed education institute (Treaty 3); first_nation_run set true from that, not stated on pages read. Address: 1452 vs 1459 Idylwild Dr across sources; Ministry's 1452 kept. Off reserve assumed (Fort Frances); Couchiching reserve is adjacent, not confirmed. Treaty 3 directory lists a Kenora address and phone for this name; may be a separate campus. | community text moved here 2026-12-03 (not a community name): Fort Frances (Rainy River First Nations area)"
+   "notes": "7generations.org without www. resets the connection; https://www.7generations.org/ loads (checked 2026-12-03). SGEI is a First Nation-governed education institute (Treaty 3); first_nation_run set true from that, not stated on pages read. Address: 1452 vs 1459 Idylwild Dr across sources; Ministry's 1452 kept. Off reserve assumed (Fort Frances); Couchiching reserve is adjacent, not confirmed. Treaty 3 directory lists a Kenora address and phone for this name; may be a separate campus. | community text moved here 2026-12-03 (not a community name): Fort Frances (Rainy River First Nations area)"
   },
   {
    "id": "884686",
