@@ -41,12 +41,18 @@ PROGRAM_LABELS = {
     "french-immersion": "French Immersion",
     "extended-french": "Extended French",
     "shsm": "Specialist High Skills Major",
+    "ap": "Advanced Placement (AP)",
+    "ib": "International Baccalaureate (IB)",
 }
+# IB programmes, in the order a student meets them (codes as the IB Schools of Ontario list writes them)
+IB_NAMES = {"PYP": "Primary Years", "MYP": "Middle Years", "DP": "Diploma", "CP": "Career-related"}
 PROGRAM_HELP = {
     "french-language": "A school of a French-language board: students learn in French all day. This is French-language education, not French as a second language.",
     "french-immersion": "French as a second language in an English-language school: most subjects taught in French, at least half of the day.",
     "extended-french": "French as a second language in an English-language school: some subjects taught in French, at least a quarter of the day.",
     "shsm": "A bundle of high-school courses, certifications and work experience in one career sector, recorded on the diploma.",
+    "ap": "University-level high-school courses designed by the College Board, with exams in May; good results can earn university credit or placement. Listed when at least one of the school's AP courses is authorized for this school year.",
+    "ib": "International Baccalaureate programmes: Primary Years (to about Grade 6), Middle Years (about Grades 6 to 10), the Diploma (Grades 11 and 12) and Career-related.",
 }
 
 # How a missing value is described (never collapse these into "No" or an unexplained dash).
@@ -97,6 +103,17 @@ def opened_label(date_open: str | None) -> str | None:
     return date_open[:4]
 
 
+def _merged_badge(key: str, bl: dict, official: str | None, official_list: str, label: str | None = None) -> dict | None:
+    """A program badge shown when the official list (official: its short source label) or the board's own list
+    has the school, saying which. official_missing: only the board lists it, so the page says the sources differ
+    and names the list that left it out (official_list)."""
+    src = [x for x in (official, _("board's list") if key in bl else None) if x]
+    if not src:
+        return None
+    return {"key": key, "label": label or _(PROGRAM_LABELS[key]), "source": src[0] if len(src) == 1 else _("{a} and {b}", a=src[0], b=src[1]),
+            "official_missing": key in bl and not official, "official_list": official_list}
+
+
 def program_badges(s: dict, board_listed: dict | None = None) -> list[dict]:
     """Badges for a school's programs, each with where it came from. board_listed: {program: entry} from board-info."""
     out = []
@@ -104,21 +121,32 @@ def program_badges(s: dict, board_listed: dict | None = None) -> list[dict]:
         out.append({"key": "french-language", "label": _(PROGRAM_LABELS["french-language"]), "source": _("Ministry school list")})
     f = (s.get("programs") or {}).get("fsl") or {}
     bl = board_listed or {}
-    if f.get("immersion") or "french-immersion" in bl:
-        src = []
-        if f.get("immersion"):
-            src.append(_("Ministry FSL list {year}", year=f.get("year")))
-        if "french-immersion" in bl:
-            src.append(_("board's list"))
-        out.append({"key": "french-immersion", "label": _(PROGRAM_LABELS["french-immersion"]), "source": src[0] if len(src) == 1 else _("{a} and {b}", a=src[0], b=src[1]) if len(src) == 2 else "",
-                    "ministry_missing": "french-immersion" in bl and not f.get("immersion")})
-    if f.get("extended"):
-        out.append({"key": "extended-french", "label": _(PROGRAM_LABELS["extended-french"]), "source": _("Ministry FSL list {year}", year=f.get("year"))})
+    fsl_src = lambda flag: _("Ministry FSL list {year}", year=f.get("year")) if f.get(flag) else None
+    fsl_list = _("the Ministry’s preliminary {year} French as a second language list", year=f.get("year") or "2024-25")
+    for key, flag in (("french-immersion", "immersion"), ("extended-french", "extended")):
+        b = _merged_badge(key, bl, fsl_src(flag), fsl_list)
+        if b:
+            out.append(b)
     sh = (s.get("programs") or {}).get("shsm")
     if sh:
         n = len(sh["sectors"])
         out.append({"key": "shsm", "label": _("SHSM · 1 sector") if n == 1 else _("SHSM · {n} sectors", n=n), "source": _("Ministry SHSM list {year}", year=sh.get("year"))})
+    ap = (s.get("programs") or {}).get("ap")
+    n = len(ap["courses"]) if ap else 0
+    b = _merged_badge("ap", bl, _("AP Course Ledger {year}", year=ap["year"]) if ap else None,
+                      _("the College Board’s AP Course Ledger for {year}", year=AP_YEAR),
+                      label=(_("AP · 1 course") if n == 1 else _("AP · {n} courses", n=n)) if ap else _("AP"))
+    if b:
+        out.append(b)
+    ib = (s.get("programs") or {}).get("ib")
+    b = _merged_badge("ib", bl, _("IB Schools of Ontario list") if ib else None, _("the IB Schools of Ontario member list"),
+                      label=_("IB · {programmes}", programmes=", ".join(_(IB_NAMES[p]) for p in ib["programmes"])) if ib else _("IB"))
+    if b:
+        out.append(b)
     return out
+
+
+AP_YEAR = "2026-27"  # the AP Course Ledger snapshot's school year (pipeline/sources.py AP_RESOURCE)
 
 
 class BoardInfo:

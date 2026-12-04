@@ -91,7 +91,7 @@
 <section class="block" id="programs">
   <div class="wrap">
     <h2>{{ _("Programs in {city}", city=c.name) }}</h2>
-    <p class="block-intro">{{ _("Schools in {city} listed as offering each program. Each school’s page shows where the label comes from; ask the board about entry grades and whether your address qualifies.", city=c.name) }} <a href="{{ u('/guides/french-immersion-by-board/') }}">{{ _("French Immersion entry grades by school board") }}</a>.</p>
+    <p class="block-intro">{{ _("Schools in {city} listed as offering each program. Each school’s page shows where the label comes from; ask the board about entry grades and whether your address qualifies.", city=c.name) }} <a href="{{ u('/guides/french-immersion-by-board/') }}">{{ _("French Immersion entry grades by school board") }}</a>.{% if progs|selectattr("key", "in", ["ap", "ib"])|list %} <a href="{{ u('/guides/ap-ib-schools/') }}">{{ _("Advanced Placement and IB schools") }}</a>.{% endif %}</p>
     {% for p in progs %}
     <div class="city-group" id="{{ p.key }}">
       <h3>{{ p.title }} <span class="muted small" style="font-weight:500">({{ p.entries|length }})</span></h3>

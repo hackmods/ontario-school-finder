@@ -353,6 +353,15 @@
       "schools": {
         "915424": "Hammarskjold High School (Thunder Bay)"
       }
+    },
+    {
+      "program": "ib",
+      "title": "IB Overview",
+      "url": "https://www.lakeheadschools.ca/learning-programs/ib-programme/ib-overview/",
+      "verified": "2026-12-03",
+      "schools": {
+        "950848": "Superior CVI (Thunder Bay)"
+      }
     }
   ]
 }

@@ -209,9 +209,34 @@ def test_student_experience_keeps_withheld_and_levels_apart(schools):
 
 def test_sources_record_licence_status_period_and_retrieval_separately(sources):
     for sid, x in sources.items():
-        assert x["licence_status"] in ("open", "no-licence-stated", "pending-permission", "link-only", "unavailable"), sid
+        assert x["licence_status"] in ("open", "no-licence-stated", "pending-permission", "link-only", "facts-only", "unavailable"), sid
         assert "year" in x and "retrieved" in x and "release" in x
     assert sources["nutrition-2017-12"]["historical"] is True
     assert sources["sif-2024-25"]["release"] == "preliminary"
     assert sources["efis-fs-2024-25"]["licence_status"] == "no-licence-stated"
     assert all(x["licence_status"] == "pending-permission" for k, x in sources.items() if k.startswith("bdy-"))
+    # AP and IB lists: only which schools offer the program is copied (no licence stated)
+    assert sources["ap-ledger-2026-27"]["licence_status"] == "facts-only"
+    assert sources["ibso-schools"]["licence_status"] == "facts-only"
+
+
+def test_ap_and_ib_reach_school_records_the_index_and_the_csv(schools):
+    ap = [s for s in schools if s["programs"].get("ap")]
+    ib = [s for s in schools if s["programs"].get("ib")]
+    # 2026-27 Ledger: about 100 publicly funded schools; IB Schools of Ontario: about 65 (both lists also name private schools)
+    assert 60 <= len(ap) <= 200 and 40 <= len(ib) <= 150
+    for s in ap:
+        a = s["programs"]["ap"]
+        assert a["courses"] and a["source_id"] == f"ap-ledger-{a['year']}" and s["level"] == "secondary"
+        assert a["capstone"] == ({"Seminar", "Research"} <= set(a["courses"]))
+        assert not set(a["last_year_only"]) & set(a["courses"])
+    for s in ib:
+        assert s["programs"]["ib"]["programmes"] and set(s["programs"]["ib"]["programmes"]) <= {"PYP", "MYP", "DP", "CP"}
+    idx = {r["id"]: r for r in load(DATA / "schools-index.json")}
+    assert all(idx[s["bsid"]]["ap"] == len(s["programs"]["ap"]["courses"]) for s in ap)
+    assert all(idx[s["bsid"]]["ib"] == ",".join(s["programs"]["ib"]["programmes"]) for s in ib)
+    with open(DATA / "downloads" / "schools.csv", encoding="utf-8") as fh:
+        head = fh.readline()
+    assert all(c in head for c in ("ap_courses", "ap_list_year", "ib_programmes"))
+    report = (ROOT / "pipeline" / "report.md").read_text(encoding="utf-8")
+    assert "## Programs (Advanced Placement, International Baccalaureate)" in report

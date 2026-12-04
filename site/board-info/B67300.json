@@ -362,5 +362,16 @@
       ],
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "ib",
+      "title": "Baccalauréat International",
+      "url": "https://www.cscprovidence.ca/apps/pages/Baccalaureat-International",
+      "verified": "2026-12-03",
+      "schools": {
+        "728772": "L'Essor (Tecumseh)"
+      }
+    }
   ]
 }

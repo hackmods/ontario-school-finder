@@ -429,6 +429,33 @@
         "801283": "St. Joan of Arc (Oakville)",
         "821241": "St. Marguerite d'Youville (Oakville)"
       }
+    },
+    {
+      "program": "ap",
+      "title": "Advanced Placement (AP)",
+      "url": "https://www.hcdsb.org/learning-resources/advanced-placement-ap/",
+      "verified": "2026-12-03",
+      "schools": {
+        "688231": "Assumption Catholic Secondary School (Burlington)",
+        "689726": "Bishop P.F. Reding Catholic Secondary School (Milton)",
+        "696392": "St. Francis Xavier Catholic Secondary School (Milton)",
+        "697125": "Christ the King Catholic Secondary School (Georgetown)",
+        "704300": "Holy Trinity Catholic Secondary School (Oakville)",
+        "738271": "Notre Dame Catholic Secondary School (Burlington)",
+        "761182": "Corpus Christi Catholic Secondary School (Burlington)",
+        "772099": "St. Kateri Tekakwitha Catholic Secondary School (Milton)",
+        "798010": "St. Ignatius of Loyola Catholic Secondary School (Oakville)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate (IB)",
+      "url": "https://www.hcdsb.org/learning-resources/international-bacclaureate-ib/",
+      "verified": "2026-12-03",
+      "schools": {
+        "772099": "St. Kateri Tekakwitha Catholic Secondary School (Milton)",
+        "854212": "St. Thomas Aquinas Catholic Secondary School (Oakville)"
+      }
     }
   ],
   "schools": {

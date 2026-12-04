@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 
 if [ -x .venv/Scripts/python.exe ]; then PY=.venv/Scripts/python.exe; elif [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=${PY:-python3}; fi
-PORT=8078
+PORT=${PORT:-8078}  # PORT=8079 ./check.sh when another checkout already serves 8078
 START=$(date +%s)
 step() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
 
@@ -45,7 +45,7 @@ fi
 # only the screenshots the tests make: evidence/brand-*.png come from the branding work and the README shows one
 EVIDENCE="home-390 search-results-390 school-page-390 school-page-1280 fsa-page-390 compare-1280 map-legend-390 methodology-1280 fn-school-390 fn-school-1280 fn-list-1280"
 for f in $EVIDENCE; do rm -f "evidence/$f.png"; done
-npx playwright test
+BASE_URL="http://127.0.0.1:$PORT" npx playwright test
 for f in $EVIDENCE; do
   test -s "evidence/$f.png" || { echo "missing evidence/$f.png"; exit 1; }
 done

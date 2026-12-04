@@ -297,5 +297,16 @@
       "summary": "Talk first to the teacher, then the principal. If the matter is still open, the Student and Family Assistance Office takes requests by online form; it says it acknowledges within 2 business days and aims to answer within 5 business days.",
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "ib",
+      "title": "Programmes spécialisés",
+      "url": "https://grandnord.ca/ecoles/programmes-specialises/",
+      "verified": "2026-12-03",
+      "schools": {
+        "907448": "École secondaire Hanmer (Hanmer)"
+      }
+    }
   ]
 }

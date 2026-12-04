@@ -274,6 +274,18 @@
       "verified": "2026-11-26"
     }
   ],
+  "school_programs": [
+    {
+      "program": "ib",
+      "title": "International Baccalaureate",
+      "url": "https://www.wellingtoncdsb.ca/programs_and_services/international_baccalaureate_at_wellington_catholic",
+      "verified": "2026-12-03",
+      "schools": {
+        "689661": "Bishop Macdonell Catholic High School (Guelph)",
+        "756059": "Sacred Heart Catholic School (Guelph)"
+      }
+    }
+  ],
   "decisions": [
     {
       "id": "wellcdsb-central-west-2026",

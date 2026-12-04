@@ -659,6 +659,90 @@ def load_shsm(res: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# 22. Advanced Placement: College Board AP Course Ledger (committed snapshot)
+# ---------------------------------------------------------------------------
+AP_ROW_KEYS = {"ai", "name", "address", "city", "postal", "delivery", "courses"}
+AP_DELIVERY = {"in person", "in person and online", "online"}
+CAPSTONE = {"Seminar", "Research"}  # AP Capstone is the pair; a school with both can award the Capstone diploma
+
+
+def load_ap_ledger(res: dict) -> dict:
+    """Ledger rows [{ai, name, address, city, postal, delivery, courses, capstone}] for schools with at least one
+    authorized AP course in the snapshot's school year. The snapshot is read in a browser (no public download),
+    so it is committed and its own read date is the retrieval date."""
+    path = config.ROOT / res["local"]
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    src = snap.get("source") or {}
+    if src.get("school_year") != res["year"]:
+        raise SchemaChanged(f"{res['id']}: snapshot is for {src.get('school_year')!r}, expected {res['year']!r}. Update AP_RESOURCE in pipeline/sources.py.")
+    fetch.record_snapshot(res["id"], url=res["url"], path=path, retrieved=src["retrieved"], note=src.get("note", ""))
+    rows, stats = [], Counter()
+    for r in snap["rows"]:
+        missing = AP_ROW_KEYS - set(r)
+        if missing:
+            raise SchemaChanged(f"{res['id']}: row {r.get('ai')!r} is missing {sorted(missing)}.")
+        if r["delivery"] not in AP_DELIVERY:
+            raise SchemaChanged(f"{res['id']}: row {r['ai']} has delivery {r['delivery']!r}, expected one of {sorted(AP_DELIVERY)}.")
+        stats["ledger_rows"] += 1
+        courses = sorted(set(r["courses"]))
+        if not courses:
+            stats["no_course_this_year"] += 1
+            continue
+        # authorized last school year but not (yet) this one: the Ledger fills in through the autumn, so a school
+        # can show fewer courses in November than it will teach
+        rows.append({**{k: r[k] for k in AP_ROW_KEYS}, "courses": courses, "capstone": CAPSTONE <= set(courses),
+                     "last_year_only": sorted(set(r.get("last_year_only") or []) - set(courses)),
+                     "postal": parse.norm_postal(r["postal"]), "level": "secondary"})
+        stats["courses"] += len(courses)
+    stats["schools"] = len(rows)
+    return {"rows": rows, "stats": dict(stats)}
+
+
+# ---------------------------------------------------------------------------
+# 23. International Baccalaureate: IB Schools of Ontario member table
+# ---------------------------------------------------------------------------
+IBSO_COLS = ["School Name", "DP", "MYP", "PYP", "CP", "Address", "Phone"]
+IB_PROGRAMMES = ("PYP", "MYP", "DP", "CP")  # in the order a student meets them
+
+
+def load_ibso(res: dict) -> dict:
+    """Member rows [{name, address, city, postal, programmes}] from the association's one HTML table."""
+    import html as _html
+    path = fetch.download(res["id"], res["url"], expect="txt", filename=f"{res['id']}.html")
+    page = path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"<table[^>]*tablepress[^>]*>(.*?)</table>", page, re.S)
+    if not m:
+        raise SchemaChanged(f"{res['id']}: the member table is gone from {res['url']}.")
+    cell = lambda c: re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
+    table = [[cell(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)] for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(1), re.S)]
+    header = table[0]
+    require_columns(res["id"], header, IBSO_COLS)
+    idx = {h: i for i, h in enumerate(header)}
+    rows, stats = [], Counter()
+    for r in table[1:]:
+        flags = {}
+        for p in IB_PROGRAMMES:
+            v = r[idx[p]]
+            if v not in ("0", "1", ""):
+                raise SchemaChanged(f"{res['id']}: '{p}' should be 0 or 1, found {v!r} for {r[idx['School Name']]!r}.")
+            flags[p] = v == "1"
+        addr = r[idx["Address"]]
+        # "374 Jerseyville Rd. W., Ancaster, ON L9G 3K8" -> street, city, postal
+        pc = re.search(r"([A-Z]\d[A-Z])\s*(\d[A-Z]\d)\s*$", addr.upper())
+        parts = [x.strip() for x in re.sub(r",?\s*(ON|Ontario)\b.*$", "", addr).split(",") if x.strip()]
+        rows.append({"name": r[idx["School Name"]], "address": parts[0] if parts else addr, "city": parts[-1] if len(parts) > 1 else None,
+                     "postal": parse.norm_postal("".join(pc.groups())) if pc else None,
+                     "programmes": [p for p in IB_PROGRAMMES if flags[p]],
+                     # which school of a shared building a row is for: Diploma / Career-related are Grades 11-12
+                     "level": "secondary" if flags["DP"] or flags["CP"] else "elementary" if flags["PYP"] and not flags["MYP"] else None})
+        stats["members"] += 1
+        for p in IB_PROGRAMMES:
+            stats[p] += flags[p]
+    stats["schools"] = len(rows)
+    return {"rows": rows, "stats": dict(stats)}
+
+
+# ---------------------------------------------------------------------------
 # 3. EQAO open data (achievement results, one ZIP per assessment and year)
 # ---------------------------------------------------------------------------
 EQAO_OD_ID = ["OrgType", "Language", "BoardMident", "SchoolMident", "SchoolName", "Suppressed"]

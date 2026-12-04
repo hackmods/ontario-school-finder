@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{%- import "_guide.html" as g with context -%}
+{% block main %}
+{{ g.head(title, _("Which Ontario schools have Advanced Placement (AP) courses authorized by the College Board, or an International Baccalaureate (IB) programme. A tag says a school offers the program, not how its students did.")) }}
+<div class="wrap doc"><div class="prose doc-main" style="max-width:none">
+
+<h2 id="what">{{ _("What to know first") }}</h2>
+<ul style="max-width:72ch">
+  <li>{{ _("Advanced Placement (AP) courses are university-level courses designed by the College Board, usually taken in Grades 11 and 12, with an exam in May. A good exam result can earn university credit or placement.") }}</li>
+  <li>{{ _("The International Baccalaureate (IB) has four programmes: Primary Years (to about Grade 6), Middle Years (about Grades 6 to 10), the Diploma (Grades 11 and 12) and Career-related. Most IB schools here run the Diploma, often with a pre-IB stream in Grades 9 and 10.") }}</li>
+  <li>{{ _("A tag is not a results measure. The College Board and the IB don’t publish exam results by Ontario school, and boards report them in different ways, so this site shows which schools offer the program and nothing about how students did.") }}</li>
+  <li>{{ _("In publicly funded schools, AP and IB are often programs of choice: students from across the board may apply. The board sets who can enter, the deadlines and whether a bus is provided. Ask the board or the school.") }}</li>
+  <li>{{ _("The AP list counts the courses the College Board has authorized for {year}. Schools renew courses through the school year, so a school listed with fewer courses than last year may still be adding them. Each school’s page lists its courses.", year=ap_year) }}</li>
+</ul>
+
+<h2 id="counts">{{ _("How many schools") }}</h2>
+<div class="table-wrap" style="max-width:560px"><table>
+  <caption class="visually-hidden">{{ _("Schools with AP or IB, by school system") }}</caption>
+  <thead><tr><th scope="col">{{ _("School system") }}</th><th scope="col" class="n">{{ _("AP") }}</th><th scope="col" class="n">{{ _("IB") }}</th></tr></thead>
+  <tbody>
+  {% for c in apib_counts %}<tr><th scope="row">{{ _(c.label) }}</th><td class="n">{{ c.ap }}</td><td class="n">{{ c.ib }}</td></tr>{% endfor %}
+  <tr><th scope="row">{{ _("Private schools") }}</th><td class="n">{{ apib_private|selectattr("ap")|list|length }}</td><td class="n">{{ apib_private|selectattr("ib")|list|length }}</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="table">{{ _("Publicly funded schools by board") }}</h2>
+<p class="small muted" style="max-width:72ch">{{ _("{n} schools, from the College Board’s AP Course Ledger, the IB Schools of Ontario member list and boards’ own lists. Select a heading to sort.", n=apib|length) }}</p>
+<div class="table-wrap board-table-wrap" style="max-height:none"><table class="board-table" data-sortable>
+  <caption class="visually-hidden">{{ _("Publicly funded schools with AP or IB, by school board") }}</caption>
+  <thead><tr>
+    <th scope="col" data-sort="text"><button type="button">{{ _("School") }}</button></th>
+    <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School board") }}</button></th>
+    <th scope="col" data-sort="text"><button type="button">{{ _("City or town") }}</button></th>
+    <th scope="col" data-sort="num"><button type="button">{{ _("AP courses ({year})", year=ap_year) }}</button></th>
+    <th scope="col" data-sort="text"><button type="button">{{ _("IB programmes") }}</button></th>
+  </tr></thead>
+  <tbody>
+  {% for r in apib %}
+    <tr><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/school/' ~ r.bsid ~ '/') }}">{{ r.name }}</a></th>
+      <td data-v="{{ r.board_name }}" style="white-space:normal;min-width:110px"><a href="{{ u('/board/' ~ r.board_number ~ '/') }}">{{ r.board_name }}</a></td>
+      <td data-v="{{ r.city or '' }}">{{ r.city or "—" }}</td>
+      <td data-v="{{ r.ap if r.ap else (0.5 if r.ap_board else 0) }}" style="white-space:normal">{% if r.ap %}{{ r.ap }}{% if r.capstone %} · {{ _("Capstone") }}{% endif %}{% if r.ap_board %}<span class="small muted" style="display:block">{{ _("also on the board’s list") }}</span>{% endif %}{% elif r.ap_board %}{{ _("On the board’s list") }}{% else %}—{% endif %}</td>
+      <td data-v="{{ r.ib|join(',') or ('~' if r.ib_board else '') }}" style="white-space:normal">{% if r.ib %}{{ ib_names(r.ib) }}{% if r.ib_board %}<span class="small muted" style="display:block">{{ _("also on the board’s list") }}</span>{% endif %}{% elif r.ib_board %}{{ _("On the board’s list") }}{% else %}—{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+{% if apib_private %}
+<h2 id="private">{{ _("Private schools") }}</h2>
+<p class="small muted" style="max-width:72ch">{{ _("{n} private schools, from the same two lists. Private schools set their own admission rules and fees; ask the school.", n=apib_private|length) }}</p>
+<div class="table-wrap board-table-wrap" style="max-height:none"><table class="board-table" data-sortable>
+  <caption class="visually-hidden">{{ _("Private schools with AP or IB") }}</caption>
+  <thead><tr>
+    <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School") }}</button></th>
+    <th scope="col" data-sort="text"><button type="button">{{ _("City or town") }}</button></th>
+    <th scope="col" data-sort="num"><button type="button">{{ _("AP courses ({year})", year=ap_year) }}</button></th>
+    <th scope="col" data-sort="text"><button type="button">{{ _("IB programmes") }}</button></th>
+  </tr></thead>
+  <tbody>
+  {% for r in apib_private %}
+    <tr><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/private-school/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
+      <td data-v="{{ r.city or '' }}">{{ r.city or "—" }}</td>
+      <td data-v="{{ r.ap }}">{% if r.ap %}{{ r.ap }}{% if r.capstone %} · {{ _("Capstone") }}{% endif %}{% else %}—{% endif %}</td>
+      <td data-v="{{ r.ib|join(',') }}" style="white-space:normal">{{ ib_names(r.ib) if r.ib else "—" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+
+<h2 id="boards">{{ _("Boards’ own lists") }}</h2>
+{% if apib_lists %}
+<p style="max-width:72ch">{{ _("These boards publish their own list of AP or IB schools. Where a board’s list and a provincial list disagree, the school’s page says so and names both.") }}</p>
+<div class="table-wrap board-table-wrap" style="max-height:none"><table class="board-table">
+  <caption class="visually-hidden">{{ _("Boards’ own AP and IB lists") }}</caption>
+  <thead><tr><th scope="col">{{ _("School board") }}</th><th scope="col">{{ _("Program") }}</th><th scope="col">{{ _("The board’s page") }}</th><th scope="col" class="n">{{ _("Schools") }}</th><th scope="col">{{ _("Read on") }}</th></tr></thead>
+  <tbody>
+  {% for r in apib_lists %}
+    <tr><th scope="row"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th><td>{{ _("AP") if r.program == "ap" else _("IB") }}</td>
+      <td style="white-space:normal"><a href="{{ r.url }}" rel="noopener">{{ r.title }}</a></td><td class="n">{{ r.n }}</td><td>{{ r.verified }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+<p style="max-width:72ch">{{ _h('Other boards don’t publish a list of their AP or IB schools, or their websites refuse automated reading, which this site never works around. A board can <a href="{url}">send its list</a>.', url=u('/for-school-boards/') ~ '#send') }}</p>
+
+<h2 id="school">{{ _("Finding AP and IB schools") }}</h2>
+<p style="max-width:72ch">{{ _h('Schools with AP or IB carry a badge in <a href="{search}">search</a>, on <a href="{cities}">city and town pages</a> and on the <a href="{map}">map</a>, which can show only AP or only IB schools. Each school’s page lists its AP courses or IB programmes and says where they come from.', search=u('/search/'), cities=u('/cities/'), map=u('/map/')) }}</p>
+
+<h2 id="sources">{{ _("Sources") }}</h2>
+<ul class="guide-sources">
+  {% if ap_source %}<li>{{ _h('<a href="{url}" rel="noopener">AP Course Ledger</a>, College Board: authorized AP courses for {year}, read on {date}.', url=ap_source.url, year=ap_source.year, date=ap_source.retrieved) }}</li>{% endif %}
+  {% if ib_source %}<li>{{ _h('<a href="{url}" rel="noopener">IB Schools of Ontario</a> member list, read on {date}.', url=ib_source.url, date=ib_source.retrieved) }}</li>{% endif %}
+</ul>
+<p class="small muted" style="max-width:72ch">{{ _h('Neither list carries a reuse licence, so only which schools offer which program is copied. How schools are matched to the lists: <a href="{url}">How it works</a>. If a school is missing or wrong, <a href="{fix}">tell us</a>.', url=u('/methodology/') ~ '#programs', fix=u('/corrections/')) }}</p>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/sort.js') }}"></script>{% endblock %}

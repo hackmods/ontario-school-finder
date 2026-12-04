@@ -1,5 +1,5 @@
 // /compare/?ids=a,b,c — up to six schools side by side: every published measure, same school years.
-import { qs, qsa, esc, SYSTEMS, km, fmtKm, dataUrl, t as tr, u, num as locNum, gradesOffered, gradesText } from "./lib.js";
+import { qs, qsa, esc, SYSTEMS, km, fmtKm, dataUrl, t as tr, u, num as locNum, gradesOffered, gradesText, IB_NAMES, AP_YEAR } from "./lib.js";
 import { getCompare, setCompare, MAX_COMPARE } from "./compare-store.js";
 import { lineChart, shortYear } from "./linechart.js";
 
@@ -83,11 +83,18 @@ function table(section, schools, rows, { caption, extraHead = "", extra = null }
     .join("")}</tbody></table></div>`;
 }
 
-// program badge labels arrive from the data ("French Immersion", "SHSM · 3 sectors")
+// program badge labels arrive from the data in English ("French Immersion", "SHSM · 3 sectors", "AP · 7 courses",
+// "IB · Middle Years, Diploma") and are put back together in the page's language
 const badgeLabel = (b) => {
-  const m = b.key === "shsm" && /^SHSM · (\d+) sectors?$/.exec(b.label);
-  return m ? (+m[1] === 1 ? t("SHSM · 1 sector") : t("SHSM · {n} sectors", { n: m[1] })) : t(b.label);
+  const sh = b.key === "shsm" && /^SHSM · (\d+) sectors?$/.exec(b.label);
+  if (sh) return +sh[1] === 1 ? t("SHSM · 1 sector") : t("SHSM · {n} sectors", { n: sh[1] });
+  const ap = b.key === "ap" && /^AP · (\d+) courses?$/.exec(b.label);
+  if (ap) return +ap[1] === 1 ? t("AP · 1 course") : t("AP · {n} courses", { n: ap[1] });
+  const ib = b.key === "ib" && /^IB · (.+)$/.exec(b.label);
+  if (ib) return t("IB · {programmes}", { programmes: ib[1].split(", ").map((x) => t(x)).join(", ") });
+  return t(b.label);
 };
+const hasBadge = (s, key) => (s.family?.badges || []).some((b) => b.key === key);
 const badgeList = (bs) => (bs?.length ? bs.map((b) => `<span class="badge badge-prog prog-${esc(b.key)}">${esc(badgeLabel(b))}</span>`).join(" ") : `<span class="muted">${t("None listed")}</span>`);
 
 // "Grade 1 to Grade 8", rebuilt from the Ministry's range ("1-8") the way site/family.py words it
@@ -113,7 +120,7 @@ function practical(schools) {
   const link = (x, fallback) => (x ? `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>` : `<span class="muted">${fallback}</span>`);
   const rows = [
     { label: t("Grades offered"), sub: t("Ministry school list"), cells: schools.map((s) => esc(gradeSpan(s))), raw: schools.map((s) => s.grades) },
-    { label: t("Programs"), sub: t("French Immersion, Extended French, SHSM; French-language schools teach in French all day"), cells: schools.map((s) => badgeList(fam(s).badges)), raw: schools.map((s) => (fam(s).badges || []).map((b) => b.label).join("; ")) },
+    { label: t("Programs"), sub: t("French Immersion, Extended French, SHSM, AP, IB; French-language schools teach in French all day"), cells: schools.map((s) => badgeList(fam(s).badges)), raw: schools.map((s) => (fam(s).badges || []).map((b) => b.label).join("; ")) },
     { label: t("School type"), cells: schools.map((s) => esc(t(isFN(s) ? "First Nation school" : s.special || "Regular school"))), raw: schools.map((s) => (isFN(s) ? "First Nation school" : s.special || "Regular school")) },
     {
       label: t("French Immersion: how to get in"), sub: t("from the board's own page"),
@@ -221,6 +228,26 @@ function overview(schools) {
       label: t("Specialist High Skills Majors"), sub: t("career-sector programs, 2025-26"),
       cells: schools.map((s) => (s.programs?.shsm ? `${s.programs.shsm.sectors.length}<div class="small muted">${esc(s.programs.shsm.sectors.map((p) => t(p.sector)).join(", "))}</div>` : s.level === "secondary" ? t("None listed") : "—")),
       raw: schools.map((s) => (s.programs?.shsm ? s.programs.shsm.sectors.map((p) => p.sector).join("; ") : "")),
+    },
+    {
+      label: t("Advanced Placement (AP) courses"), sub: t("authorized by the College Board for {year}", { year: AP_YEAR }),
+      cells: schools.map((s) => {
+        const ap = s.programs?.ap;
+        if (ap) return `${ap.courses.length}<div class="small muted">${esc(ap.courses.join(", "))}</div>`;
+        if (hasBadge(s, "ap")) return t("On the board’s list");
+        return s.level === "secondary" ? t("None listed") : "—";
+      }),
+      raw: schools.map((s) => (s.programs?.ap ? s.programs.ap.courses.join("; ") : hasBadge(s, "ap") ? "on the board's list" : "")),
+    },
+    {
+      label: t("International Baccalaureate (IB)"), sub: t("IB Schools of Ontario member list"),
+      cells: schools.map((s) => {
+        const ib = s.programs?.ib;
+        if (ib) return esc(ib.programmes.map((p) => t(IB_NAMES[p] || p)).join(", "));
+        if (hasBadge(s, "ib")) return t("On the board’s list");
+        return s.level === "secondary" ? t("None listed") : "—";
+      }),
+      raw: schools.map((s) => (s.programs?.ib ? s.programs.ib.programmes.map((p) => IB_NAMES[p] || p).join("; ") : hasBadge(s, "ib") ? "on the board's list" : "")),
     },
   ];
   if (schools.length > 1) {

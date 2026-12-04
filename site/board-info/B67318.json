@@ -267,5 +267,30 @@
       "summary": "Start with the classroom teacher, then the principal, then the superintendent of education. If that does not settle it, the assistance office can take the file; it sends you back to the school and superintendent first if you have not tried them. Phone 1-833-626-9640 or use the online form. Human rights concerns follow a separate form, and the page gives no response times.",
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "ap",
+      "title": "Nos écoles secondaires catholiques",
+      "url": "https://cscmonavenir.ca/secondaire/",
+      "verified": "2026-12-03",
+      "schools": {
+        "706477": "École secondaire catholique Saint-Charles-Garnier (Whitby)",
+        "782017": "École secondaire catholique Saint-Jean-de-Brébeuf (Welland)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "Baccalauréat International",
+      "url": "https://cscmonavenir.ca/baccalaureat-international/",
+      "verified": "2026-12-03",
+      "schools": {
+        "691950": "École secondaire catholique Saint-Frère-André (Toronto)",
+        "705357": "École secondaire catholique Renaissance (Aurora)",
+        "733458": "École secondaire catholique Monseigneur-de-Charbonnel (North York)",
+        "790001": "École secondaire catholique Sainte-Famille (Mississauga)",
+        "865368": "École secondaire catholique Sainte-Trinité (Oakville)"
+      }
+    }
   ]
 }

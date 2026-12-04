@@ -14,6 +14,34 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## AP and IB tags (2026-12-03)
+
+Schools carry Advanced Placement (AP) and International Baccalaureate (IB) badges, cards, map and search filters,
+Compare rows and a guide (`/guides/ap-ib-schools/`). Why and how: [DECISIONS.md](DECISIONS.md#ap-and-ib-tags-2026-12-03).
+Which boards publish their own lists: [program-sources.md](program-sources.md).
+
+Maintenance:
+
+- **AP Course Ledger: re-read each November, and again in February.** It has no public download, so it is read
+  in a browser like a person would: step by step in
+  [board-info-briefs/ap-ledger.md](board-info-briefs/ap-ledger.md) (works for a person or an agent in the built-in
+  browser pane). `node scripts/ap-ledger-snapshot.mjs` turns that reading into
+  `pipeline/programs/ap-ledger-<school year>.json` (it reproduces the 2026-27 file exactly). Then set the year in
+  `AP_RESOURCE` (`pipeline/sources.py`), `AP_YEAR` in `site/family.py` and in `site/static/js/lib.js` (a test
+  checks they agree). The Ledger fills in through the year (on 2026-12-03, 71 of 156 schools had last year's
+  courses not yet renewed), so the February read is the fuller one. If the site starts refusing automated reading
+  or asks for a sign-in, stop: never work around it.
+- **IB Schools of Ontario** is fetched on every rebuild. If its table's columns change, the build stops with
+  `SchemaChanged` rather than guessing.
+- **Unmatched rows**: `pipeline/report.md` "## Programs" lists any AP or IB row that matched no school or two.
+  `python scripts/program_match_dry_run.py ap` shows the same before a rebuild (`-v` lists every match). Fix each
+  in `pipeline/programs/overrides.json` (`"<ap|ib>|<name>|<city>": "<school number>"`, `"private:<number>"` or
+  `null` to set it aside), with the reason under the same key in its `_why` object.
+- **Boards' own AP/IB lists** live in `site/board-info/<board>.json` `school_programs` and are rechecked with the
+  November board-info pass: brief [board-info-briefs/program-lists.md](board-info-briefs/program-lists.md), merged
+  with `node scripts/merge-program-lists.mjs`, table for [program-sources.md](program-sources.md) from
+  `node scripts/program-sources-rows.mjs`.
+
 ## Added 2026-11-28 (plan: [plans/reach-boards-experience.md](plans/reach-boards-experience.md))
 
 Student experience redesign, city and town pages, structured data, IndexNow, board tables with CSV, schools like

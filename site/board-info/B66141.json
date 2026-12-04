@@ -383,6 +383,16 @@
         "941328": "Sherwood Secondary School (Hamilton)",
         "951820": "Westdale Secondary School (Hamilton)"
       }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate",
+      "url": "https://www.hwdsb.on.ca/international-baccalaureate",
+      "verified": "2026-12-03",
+      "schools": {
+        "891894": "Ancaster High School (Ancaster)",
+        "951820": "Westdale Secondary School (Hamilton)"
+      }
     }
   ],
   "schools": {

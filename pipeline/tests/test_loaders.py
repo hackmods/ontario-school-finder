@@ -175,6 +175,69 @@ def test_shsm_loader_needs_the_program_age_column(raw_dir):
         loaders.load_shsm({"id": "shsm-test", "url": "https://example.invalid"})
 
 
+def _ap_snapshot(tmp_path, monkeypatch, rows, year="2026-27"):
+    import json as _json
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    (tmp_path / "ap.json").write_text(_json.dumps({"source": {"school_year": year, "retrieved": "2026-12-03", "note": "test"}, "rows": rows}), encoding="utf-8")
+    return {"id": "ap-test", "year": "2026-27", "local": "ap.json", "url": "https://example.invalid"}
+
+
+AP_ROW = {"ai": "826327", "name": "Bishop Reding", "address": "1120 Main St E", "city": "Milton", "postal": "L9T 6H7", "delivery": "in person"}
+
+
+def test_ap_loader_reads_courses_and_infers_capstone_only_from_both_seminar_and_research(raw_dir, tmp_path, monkeypatch):
+    res = _ap_snapshot(tmp_path, monkeypatch, [
+        {**AP_ROW, "courses": ["Seminar", "Research", "Statistics"], "last_year_only": ["Biology", "Statistics"]},
+        {**AP_ROW, "ai": "1", "name": "Seminar only", "courses": ["Seminar"]},
+        {**AP_ROW, "ai": "2", "name": "Nothing this year", "courses": []},
+    ])
+    out = loaders.load_ap_ledger(res)
+    first, second = out["rows"]
+    assert first["capstone"] is True and second["capstone"] is False
+    assert first["last_year_only"] == ["Biology"]  # a course still authorized this year is not "last year only"
+    assert first["postal"] == "L9T6H7" and first["level"] == "secondary"
+    assert out["stats"] == {"ledger_rows": 3, "courses": 4, "no_course_this_year": 1, "schools": 2}
+    # the snapshot's own read date is the retrieval date, not the build's
+    assert fetch.manifest_entry("ap-test")["retrieved"] == "2026-12-03"
+
+
+def test_ap_loader_refuses_a_snapshot_for_another_school_year_or_with_missing_fields(raw_dir, tmp_path, monkeypatch):
+    with pytest.raises(SchemaChanged):
+        loaders.load_ap_ledger(_ap_snapshot(tmp_path, monkeypatch, [{**AP_ROW, "courses": ["Biology"]}], year="2025-26"))
+    with pytest.raises(SchemaChanged):
+        loaders.load_ap_ledger(_ap_snapshot(tmp_path, monkeypatch, [{k: v for k, v in AP_ROW.items() if k != "city"} | {"courses": ["Biology"]}]))
+    with pytest.raises(SchemaChanged):
+        loaders.load_ap_ledger(_ap_snapshot(tmp_path, monkeypatch, [{**AP_ROW, "delivery": "by mail", "courses": ["Biology"]}]))
+
+
+IBSO_PAGE = """<html><body><table id="tablepress-1" class="tablepress tablepress-id-1"><thead>
+<tr class="row-1"><th class="column-1">School Name</th><th>DP</th><th>MYP</th><th>PYP</th><th>CP</th><th>Address</th><th>Phone</th></tr></thead><tbody>
+<tr><td>Ancaster High School</td><td>1</td><td>0</td><td>0</td><td>0</td><td>374 Jerseyville Rd. W., Ancaster, ON L9G 3K8</td><td>905</td></tr>
+<tr><td>Glenwood</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1601 Norfolk St, Windsor, Ontario N9E 1H6</td><td>519</td></tr>
+<tr><td>Lynn-Rose &amp; Co</td><td>0</td><td>1</td><td>1</td><td>0</td><td>7215 Millcreek Dr., Mississauga, ON L5N 3R3</td><td>905</td></tr>
+</tbody></table></body></html>"""
+
+
+def test_ibso_loader_reads_programmes_address_and_the_level_a_row_is_for(raw_dir):
+    (raw_dir / "ibso-test.html").write_text(IBSO_PAGE, encoding="utf-8")
+    out = loaders.load_ibso({"id": "ibso-test", "url": "https://example.invalid"})
+    a, g, l = out["rows"]
+    assert a == {"name": "Ancaster High School", "address": "374 Jerseyville Rd. W.", "city": "Ancaster", "postal": "L9G3K8",
+                 "programmes": ["DP"], "level": "secondary"}
+    assert g["programmes"] == ["PYP"] and g["level"] == "elementary" and g["city"] == "Windsor"
+    assert l["name"] == "Lynn-Rose & Co" and l["programmes"] == ["PYP", "MYP"] and l["level"] is None
+    assert out["stats"]["members"] == 3 and out["stats"]["PYP"] == 2
+
+
+def test_ibso_loader_fails_when_a_column_is_renamed_or_a_flag_is_not_0_or_1(raw_dir):
+    (raw_dir / "ibso-test.html").write_text(IBSO_PAGE.replace(">MYP<", ">Middle Years<"), encoding="utf-8")
+    with pytest.raises(SchemaChanged):
+        loaders.load_ibso({"id": "ibso-test", "url": "https://example.invalid"})
+    (raw_dir / "ibso-test.html").write_text(IBSO_PAGE.replace("<td>1</td><td>0</td><td>0</td><td>0</td>", "<td>yes</td><td>0</td><td>0</td><td>0</td>"), encoding="utf-8")
+    with pytest.raises(SchemaChanged):
+        loaders.load_ibso({"id": "ibso-test", "url": "https://example.invalid"})
+
+
 def _eqao_zip(raw_dir, name, member, header, rows):
     import io as _io
     import zipfile as _zf
