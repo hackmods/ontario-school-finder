@@ -53,5 +53,11 @@
   "No schools match “{q}”. Try fewer words, a city, the first 3 characters of a postal code, or <a href=\"{url}\">search it as an address</a>.": "Aucune école ne correspond à « {q} ». Essayez moins de mots, une ville, les trois premiers caractères d’un code postal, ou <a href=\"{url}\">cherchez-le comme une adresse</a>.",
   "Search “{q}” as a street address instead →": "Rechercher plutôt « {q} » comme adresse →",
   "Schools nearest to you": "Écoles les plus proches de vous",
-  "Your location stays in this tab only. Distances are straight lines; the closest school is not always your designated school.": "Votre position reste dans cet onglet seulement. Les distances sont en ligne droite ; l’école la plus proche n’est pas toujours votre école désignée."
+  "Your location stays in this tab only. Distances are straight lines; the closest school is not always your designated school.": "Votre position reste dans cet onglet seulement. Les distances sont en ligne droite ; l’école la plus proche n’est pas toujours votre école désignée.",
+  "1 First Nation school also matches. First Nation schools are left out of search unless you ask for them.": "1 école des Premières Nations correspond aussi. Les écoles des Premières Nations sont exclues de la recherche à moins que vous les demandiez.",
+  "{n} First Nation schools also match. First Nation schools are left out of search unless you ask for them.": "{n} écoles des Premières Nations correspondent aussi. Les écoles des Premières Nations sont exclues de la recherche à moins que vous les demandiez.",
+  "First Nation schools are included.": "Les écoles des Premières Nations sont incluses.",
+  "Leave them out": "Les exclure",
+  "No schools match with these filters. The First Nation schools that match are left out: use “Show them” above.": "Aucune école ne correspond avec ces filtres. Les écoles des Premières Nations qui correspondent sont laissées de côté : utilisez « Les afficher » ci-dessus.",
+  "No schools match with these filters. Try a wider choice in one of the rows above.": "Aucune école ne correspond avec ces filtres. Essayez un choix plus large dans l’une des rangées ci-dessus."
 }

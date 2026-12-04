@@ -1,6 +1,6 @@
 // /search/ page: full results with filters, "near me", and address search (NRCan Geolocation Service).
 import { qs, qsa, esc, loadIndex, loadBoards, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG, levelMatches } from "./lib.js";
-import { searchAll, looksLikeAddress } from "./search.js";
+import { searchAll, looksLikeAddress, inDefaultSearch } from "./search.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
 import { lazyMap, addSchoolLayer, pointsFC, boundsOf } from "./maps.js";
@@ -30,6 +30,9 @@ let mapRef = null;
 let sortBy = ""; // "" = the default for the kind of search: nearest first for a location, best match for text, A to Z for a postal area
 let textSearch = true; // a postal-area search lists schools A to Z already, so it has no "best match" order
 let showUnknownGrades = false;
+// First Nation schools are left out unless asked for (?fn=1, the note under the filters, or the First Nation chip)
+let includeFN = params.get("fn") === "1";
+const fnShown = (r) => includeFN || filters.sys === "first-nation" || inDefaultSearch(r);
 if (!GRADE_ORDER.includes(filters.grade)) filters.grade = "all";
 
 // A school "offers" a grade when the Ministry's grade range includes it. A missing range is unknown, not
@@ -40,9 +43,9 @@ const gradeState = (r) => {
   return g == null ? "unknown" : g.includes(filters.grade) ? "yes" : "no";
 };
 
-function applyFilters(rows) {
+function applyFilters(rows, { withFN = false } = {}) {
   return rows.filter(
-    (r) => levelMatches(filters.level, r.l) && (filters.lang === "all" || r.lang === filters.lang) && (filters.sys === "all" || r.sys === filters.sys) && (filters.prog === "all" || PROGRAMS[filters.prog](r))
+    (r) => (withFN || fnShown(r)) && levelMatches(filters.level, r.l) && (filters.lang === "all" || r.lang === filters.lang) && (filters.sys === "all" || r.sys === filters.sys) && (filters.prog === "all" || PROGRAMS[filters.prog](r))
       && (gradeState(r) === "yes" || (showUnknownGrades && gradeState(r) === "unknown")),
   );
 }
@@ -86,6 +89,10 @@ function unknownBtn(n) {
 function render(extraTop = "") {
   const rows = sorted(applyFilters(base));
   const unknown = filters.grade === "all" ? 0 : base.filter((r) => gradeState(r) === "unknown").length;
+  // how many First Nation schools the other filters would show, for the note that offers them
+  const fnHidden = includeFN || filters.sys !== "all" ? 0 : applyFilters(base, { withFN: true }).length - rows.length;
+  const fnNote = fnHidden ? `<p class="small muted" style="margin:0">${fnHidden === 1 ? t("1 First Nation school also matches. First Nation schools are left out of search unless you ask for them.") : t("{n} First Nation schools also match. First Nation schools are left out of search unless you ask for them.", { n: num(fnHidden) })} <button class="linkish" type="button" data-fn>${fnHidden === 1 ? t("Show it") : t("Show them")}</button></p>`
+    : includeFN && filters.sys === "all" && base.some((r) => !inDefaultSearch(r)) ? `<p class="small muted" style="margin:0">${t("First Nation schools are included.")} <button class="linkish" type="button" data-fn>${t("Leave them out")}</button></p>` : "";
   const gradeNote = filters.grade === "all" ? "" : `<p class="small muted" style="margin:0">${t("Showing schools whose Ministry grade range includes {grade}. Check with the school: grades can change, and a program may start in a later grade.", { grade: esc(t(gradeName(filters.grade)).toLowerCase()) })}${unknown ? ` ${unknownNote(unknown)} <button class="linkish" type="button" data-unknown>${unknownBtn(unknown)}</button>` : ""}</p>`;
   const sysOpts = [["all", t("All systems")], ...Object.entries(SYSTEMS).filter(([k]) => base.some((r) => r.sys === k)).map(([k, v]) => [k, t(v)])];
   const progOpts = [["all", t("All programs")], ["fi", t("French Immersion")], ["ef", t("Extended French")], ["sh", t("Specialist High Skills Major")], ["ap", t("Advanced Placement (AP)")], ["ib", t("International Baccalaureate (IB)")]].filter(([k]) => k === "all" || base.some((r) => PROGRAMS[k](r)));
@@ -98,11 +105,12 @@ function render(extraTop = "") {
       ${progOpts.length > 1 ? chipGroup("prog", t("Programs"), progOpts) : ""}
       <div class="sel-row">${gradeSelect()}${sortSelect()}</div>
       ${gradeNote}
+      ${fnNote}
     </div>
     <div class="results-layout">
       <div class="map-shell results-map"><div class="map" data-map="results" aria-label="${esc(t("Map of these results"))}"></div><div class="map-fallback" data-map-fallback><div>${t("Map loads with JavaScript.")}</div></div></div>
       <div class="results-list">
-        <div class="card" style="padding:4px 16px"><ul class="list">${rows.slice(0, shown).map((r) => schoolRow(r, { distance: distances?.get(r.id) })).join("")}</ul></div>
+        ${rows.length ? `<div class="card" style="padding:4px 16px"><ul class="list">${rows.slice(0, shown).map((r) => schoolRow(r, { distance: distances?.get(r.id) })).join("")}</ul></div>` : `<div class="note"><div><p>${fnHidden ? t("No schools match with these filters. The First Nation schools that match are left out: use “Show them” above.") : t("No schools match with these filters. Try a wider choice in one of the rows above.")}</p></div></div>`}
         ${rows.length > shown ? `<p style="text-align:center;margin-top:16px"><button class="btn" type="button" data-more>${t("Show {n} more", { n: num(Math.min(30, rows.length - shown)) })}</button></p>` : ""}
       </div>
     </div>` : ""}`;
@@ -132,6 +140,17 @@ function render(extraTop = "") {
     sortBy = e.target.value;
     render(extraTop);
     qs("[data-sort]", root)?.focus();
+  });
+  qs("[data-fn]", root)?.addEventListener("click", () => {
+    includeFN = !includeFN;
+    // keep the choice in the address so the results can be shared or bookmarked
+    const p = new URLSearchParams(location.search);
+    if (includeFN) p.set("fn", "1");
+    else p.delete("fn");
+    history.replaceState(null, "", `${location.pathname}${p.toString() ? `?${p}` : ""}`);
+    shown = 30;
+    render(extraTop);
+    qs("[data-fn]", root)?.focus();
   });
   qs("[data-unknown]", root)?.addEventListener("click", () => {
     showUnknownGrades = !showUnknownGrades;

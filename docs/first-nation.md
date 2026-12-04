@@ -27,6 +27,7 @@ owner asked that First Nation schools be on par with public schools, "so they do
 | 2A | Full peers | A fifth system, not a section of the private directory, not a footnote. |
 | 3C | Results | Never take EQAO or any other results. Link to reports a First Nation or authority publishes itself. Offer a way to send results (`/for-first-nations/#send-results`). |
 | 4B | Location | A map pin only where two independent readers agree. Until then, show the community boundary. |
+| 2A, revised 2026-12-04 | Off by default in search | The owner asked that First Nation schools be left out of search results by default, like private schools. Search, the header suggestions, "near me" and the Map leave them out until a visitor asks (a "Show them" note with the count, `?fn=1`, the First Nation chip, or the Map's First Nation box). School pages, city and board lists, Compare and `/first-nation-schools/` are unchanged. |
 | 5C | Launch | No review round before launch. A page for First Nations and education authorities (`/for-first-nations/`) invites corrections. |
 
 The owner also ruled out: pulling, inferring or estimating results; census figures about a community; ranking
@@ -37,7 +38,7 @@ numbers.
 ## Rules
 
 - **Never "private", never second class.** The school page (`site/templates/school-fn.html`) says who runs it and how
-  it's funded in plain words. It is in every list a provincial school is in.
+  it's funded in plain words. It is in every list a provincial school is in, except that search and the Map leave First Nation schools out until a visitor asks for them (decision 2A, revised 2026-12-04).
 - **Results belong to the community.** Never shown, never estimated, never borrowed from somewhere else: EQAO
   results, enrolment, class sizes, student or census figures, medians. First Nation schools are never in a provincial
   median, a "schools like this one" list, a nearest-school area or a board area. Missing figures carry the coverage

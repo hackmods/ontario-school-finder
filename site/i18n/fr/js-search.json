@@ -18,5 +18,8 @@
   "Address search by Natural Resources Canada": "Recherche d’adresse par Ressources naturelles Canada",
   "See all {n} results": "Voir les {n} résultats",
   "Filter by level, language and board": "Filtrer par niveau, langue et conseil",
-  "No matches for “{q}”. Try a shorter name, a city, or the first 3 characters of a postal code.": "Aucun résultat pour « {q} ». Essayez un nom plus court, une ville ou les trois premiers caractères d’un code postal."
+  "No matches for “{q}”. Try a shorter name, a city, or the first 3 characters of a postal code.": "Aucun résultat pour « {q} ». Essayez un nom plus court, une ville ou les trois premiers caractères d’un code postal.",
+  "1 First Nation school matches": "1 école des Premières Nations correspond",
+  "{n} First Nation schools match": "{n} écoles des Premières Nations correspondent",
+  "Left out of search unless you ask for them": "Exclues de la recherche à moins que vous les demandiez"
 }

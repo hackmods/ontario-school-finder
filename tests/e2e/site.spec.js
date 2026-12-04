@@ -526,8 +526,9 @@ test.describe("evidence screenshots", () => {
     await page.screenshot({ path: path.join(EVIDENCE, "fsa-page-390.png"), fullPage: true });
     await page.goto("/map/");
     await waitForMap(page);
-    await page.locator(".map-panel").scrollIntoViewIfNeeded();
-    await page.locator(".map-panel").screenshot({ path: path.join(EVIDENCE, "map-legend-390.png") });
+    // phones: the panel splits around the map (filters above, legend below), so the legend is the picture
+    await page.locator(".map-page .legend").scrollIntoViewIfNeeded();
+    await page.locator(".map-page .legend").screenshot({ path: path.join(EVIDENCE, "map-legend-390.png") });
     await ctx.close();
   });
 

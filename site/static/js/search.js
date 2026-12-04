@@ -1,6 +1,10 @@
 // Search engine + accessible combobox. Auto-attaches to every [data-search] on the page.
 import { esc, norm, debounce, loadIndex, loadBoards, levelName, gradesText, SYSTEMS, icon, qsa, t, u, num } from "./lib.js";
 
+// First Nation schools are left out of search unless asked for, as private schools are (they have their own
+// lists: /first-nation-schools/ and /private-schools/). A suggestion row and the results page offer them.
+export const inDefaultSearch = (r) => r.sys !== "first-nation";
+
 const SOFT = new Set(["school", "schools", "ps", "public", "catholic", "elementary", "secondary", "high", "the", "of", "cs", "ss", "es", "css", "chs", "ces", "hs", "sch", "college", "academy", "ecole", "elementaire", "secondaire", "catholique", "publique", "intermediate", "middle", "senior", "junior", "and", "de", "du", "la", "le"]);
 const FSA_RE = /^[a-z]\d[a-z]$/;
 const POSTAL_RE = /^[a-z]\d[a-z]\d[a-z]\d$/;
@@ -152,7 +156,11 @@ class Combobox {
       return this.open();
     }
     if (this.input.value.trim() !== q) return;
-    const res = searchAll(rows, this.mode === "compare" ? null : boards, q, { limit: 7 });
+    // the compare picker finds every school; the site search leaves First Nation schools out until asked
+    const pool = this.mode === "compare" ? rows : rows.filter(inDefaultSearch);
+    const res = searchAll(pool, this.mode === "compare" ? null : boards, q, { limit: 7 });
+    const fnRes = this.mode === "compare" ? null : searchAll(rows.filter((r) => !inDefaultSearch(r)), null, q, { limit: 1 });
+    const fnTotal = !fnRes ? 0 : fnRes.kind === "text" ? fnRes.total || 0 : fnRes.schools.length;
     this.emit("osf:results", { q, kind: res.kind, fsa: res.fsa, schools: res.allSchools || res.schools });
     const items = [];
     let html = "";
@@ -177,6 +185,9 @@ class Combobox {
     }
     if (this.mode !== "compare" && (res.total || 0) > 7) {
       add(null, { href: u(`/search/?q=${encodeURIComponent(q)}`), icon: "search", t: t("See all {n} results", { n: num(res.total) }), s: t("Filter by level, language and board") });
+    }
+    if (fnTotal) {
+      add(null, { href: u(`/search/?q=${encodeURIComponent(q)}&fn=1`), icon: "search", t: fnTotal === 1 ? t("1 First Nation school matches") : t("{n} First Nation schools match", { n: num(fnTotal) }), s: t("Left out of search unless you ask for them") });
     }
     if (!items.length) html = `<div class="empty">${t("No matches for “{q}”. Try a shorter name, a city, or the first 3 characters of a postal code.", { q: esc(q) })}</div>`;
     this.items = items;

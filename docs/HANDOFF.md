@@ -223,6 +223,9 @@ Reviewed and not worth doing now (2026-11-26):
 
 ## Open engineering items
 
+- **Phones, second round** (found in the #46 sweep at 390px): a school page is about 25,000px tall and a
+  board page about 34,000px; they need a jump menu or collapsed sections. Compare's inputs are about 20px tall
+  (under the 44px tap size). Nothing in #46 was tried on a real iPhone (Chromium touch emulation only).
 - **Boundary layers are named by school year** (for example `Boundaries_Elementary_2026`,
   `2025_2026_...`, `YEAR='2025-2026'`). Each summer, look for each board's new layer, update its
   `url` / `where` in `pipeline/sources.BOUNDARY_LAYERS`, then rebuild (see the cache lesson below).
