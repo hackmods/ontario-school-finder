@@ -715,6 +715,19 @@ def _build(clean: bool = False) -> dict:
         geo.write_geojson(geo_dir / f"official-{lvl}.geojson", feats)
     rep.boundaries = official["report"]
 
+    # ---------------- First Nation schools (a fifth system; never in a provincial figure) ----------------
+    # Before the sources table: this step downloads the Ministry's private school list and NRCan's reserve outlines,
+    # and the table takes each source's retrieved date from the manifest those downloads write.
+    log("First Nation schools")
+    fn = first_nation.build(fsa_gdf, geo_dir, log=log)
+    fn_schools = fn["schools"]
+    first_nation.childcare(fn_schools, childcare["rows"], childcare["snapshot"], eo_by_fsa, cc_by_fsa)
+    nearby_all = first_nation.nearby(schools, fn_schools, all_proj, nearby, config.NEARBY_COUNT)
+    by_id_all = {**by_id, **{s["bsid"]: s for s in fn_schools}}
+    for s in schools:  # a provincial list gains a First Nation school only where one is closer than the last listed
+        if nearby_all.get(s["bsid"]) is not nearby.get(s["bsid"]):
+            s["nearby"] = [first_nation.nearby_entry(n, by_id_all) for n in nearby_all[s["bsid"]]]
+
     # ---------------- links + sources per school ----------------
     manifest = {res["id"]: fetch.manifest_entry(res["id"]) for res in sources.all_resources()}
     src_table = build_sources_table(manifest)
@@ -736,17 +749,6 @@ def _build(clean: bool = False) -> dict:
             used.add(sources.EARLYON_RESOURCE["id"])
         used.discard("geocoder")
         s["sources"] = [src_table[i] for i in sorted(used) if i in src_ids]
-
-    # ---------------- First Nation schools (a fifth system; never in a provincial figure) ----------------
-    log("First Nation schools")
-    fn = first_nation.build(fsa_gdf, geo_dir, log=log)
-    fn_schools = fn["schools"]
-    first_nation.childcare(fn_schools, childcare["rows"], childcare["snapshot"], eo_by_fsa, cc_by_fsa)
-    nearby_all = first_nation.nearby(schools, fn_schools, all_proj, nearby, config.NEARBY_COUNT)
-    by_id_all = {**by_id, **{s["bsid"]: s for s in fn_schools}}
-    for s in schools:  # a provincial list gains a First Nation school only where one is closer than the last listed
-        if nearby_all.get(s["bsid"]) is not nearby.get(s["bsid"]):
-            s["nearby"] = [first_nation.nearby_entry(n, by_id_all) for n in nearby_all[s["bsid"]]]
     first_nation.finish(fn_schools, src_table, nearby_all, by_id_all)
     rep.first_nation = fn["report"]
     rep.count(sources.PRIVATE_RESOURCE["id"], fn["report"]["with_ministry_number"], "First Nation schools on the Ministry's private school list")
