@@ -308,6 +308,18 @@
         "694827": "Collège catholique Franco-Ouest (Ottawa)",
         "846435": "Collège catholique Mer Bleue (Ottawa)"
       }
+    },
+    {
+      "program": "ib",
+      "title": "IB Programme d’éducation intermédiaire (PÉI)",
+      "url": "https://www.ecolecatholique.ca/programmes/ib-programme-deducation-intermediaire-pei",
+      "verified": "2026-12-03",
+      "schools": {
+        "694827": "Collège catholique Franco-Ouest (Ottawa)",
+        "750107": "Collège catholique Franco-Ouest, 7e et 8e année (Ottawa)",
+        "752899": "Collège catholique Mer Bleue, 7e et 8e année (Ottawa)",
+        "846435": "Collège catholique Mer Bleue (Ottawa)"
+      }
     }
   ]
 }

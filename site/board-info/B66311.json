@@ -319,12 +319,18 @@
       "url": "https://cepeo.on.ca/programmes/palier-secondaire/baccalaureat-international-secondaire/",
       "verified": "2026-12-03",
       "schools": {
+        "156035": "École secondaire publique Omer-Deslauriers, 7e et 8e année (Ottawa, secteur Nepean)",
+        "215970": "École secondaire publique Gisèle-Lalonde, 7e et 8e année (Ottawa, secteur Orléans)",
+        "302864": "École secondaire publique L'Héritage, 7e et 8e année (Cornwall)",
+        "313190": "École secondaire publique Le Sommet, 7e et 8e année (Hawkesbury)",
         "890139": "École secondaire publique Pierre-de-Blois (Barrhaven)",
         "907421": "École secondaire publique Omer-Deslauriers (Ottawa, secteur Nepean)",
         "907464": "École secondaire publique L'Héritage (Cornwall)",
         "907472": "École secondaire publique Mille-Îles (Kingston)",
         "912662": "École secondaire publique Gisèle-Lalonde (Ottawa, secteur Orléans)",
-        "949540": "École secondaire publique Le Sommet (Hawkesbury)"
+        "949540": "École secondaire publique Le Sommet (Hawkesbury)",
+        "069051": "École secondaire publique Pierre-de-Blois, 7e et 8e année (Barrhaven)",
+        "064491": "École secondaire publique Mille-Îles, 7e et 8e année (Kingston)"
       }
     },
     {

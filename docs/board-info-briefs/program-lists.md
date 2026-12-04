@@ -44,6 +44,8 @@ Rules:
   marks as an IB "candidate" for the Primary Years is left out.
 - Match each listed school to exactly one school in the input file by name **and** city, checked against level
   and grades. If a name could match two schools, or none, leave it out and put it in `unmatched_list_names`.
+  One exception: a Grade 7-12 school the Ministry lists as two records (Grades 7-8 and 9-12) gets both numbers
+  when the board's page says its IB Middle Years programme (PEI / PÉI) starts in Grade 7.
   No fuzzy guessing. A page that names a closed school is out of date: say so in `doubts` rather than mapping the
   name to another school.
 - Disagreement with the Ledger/IBSO comparison fields is fine and useful: do not "fix" either. Do report it.

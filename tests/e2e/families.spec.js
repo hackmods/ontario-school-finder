@@ -99,6 +99,14 @@ test.describe("school page for families", () => {
     await expect(page.locator(".head-meta")).not.toContainText("AP ·");
   });
 
+  test("IB: the Grades 7-8 record of a collège whose Middle Years starts in Grade 7 carries the tag too", async ({ page }) => {
+    await page.goto("/school/215970/"); // Gisèle-Lalonde, Grades 7-8 (CEPEO); its Grades 9-12 record is 912662
+    await expect(page.locator(".head-meta")).toContainText("IB");
+    await expect(page.locator("#ib")).toContainText("lists this school for the International Baccalaureate");
+    await expect(page.locator("#ib a").first()).toHaveAttribute("href", /^https:\/\/cepeo\.on\.ca\//);
+    await expect(page.locator("#ap")).toHaveCount(0);
+  });
+
   test("IB: an elementary Primary Years school gets the IB card and no AP card", async ({ page }) => {
     await page.goto("/school/697168/"); // Christ the King, Windsor (Windsor-Essex CDSB)
     await expect(page.locator(".head-meta")).toContainText("IB · Primary Years");

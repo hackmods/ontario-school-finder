@@ -189,6 +189,10 @@ results are not published the same way everywhere. Owner chose AP, IB, a guide p
 - **Boards' own lists are a second source**, shown the same way as French Immersion: both named, and "Sources
   differ" when only the board lists a school. A school listed only for "AP Prep" (Grades 9-10) or AP exam
   self-study is not an AP school.
+- **Grade 7-8 records get the IB Middle Years tag too (owner: for parity).** French-language collèges run
+  Grades 7 to 12, and the Ministry lists the Grades 7-8 part under its own number. When the board's page says the
+  Middle Years starts in Grade 7, both numbers are listed, so a family looking at the Grade 7-8 record sees what an
+  English elementary Middle Years school shows. The IB Schools of Ontario list alone isn't enough: it doesn't say which grades.
 - **No tags without a consolidated source.** Gifted, arts, elite athlete, STEM, Indigenous-focused, Montessori and
   Cambridge programs were considered: no province-wide list exists, so they are not tagged.
 

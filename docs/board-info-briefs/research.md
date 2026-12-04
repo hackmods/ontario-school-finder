@@ -92,6 +92,8 @@ Primary Years or Career-related); a "pre-IB" Grade 9-10 stream at a Diploma scho
 
 Match each listed school to exactly one school in your input file by name **and** city, checked against its grade
 range and level. If a name could match two schools, or none, leave it out and put it in `notes.unmatched_list_names`.
+One exception, for IB: a Grade 7-12 school the Ministry lists as two records (Grades 7-8 and 9-12) gets both numbers
+when the board's page says its Middle Years programme (PEI / PÉI) starts in Grade 7.
 No fuzzy guessing. It is fine, and useful, when the board's list and the Ministry's flags disagree; don't "fix" either.
 
 ### Decisions (optional, max 3)
