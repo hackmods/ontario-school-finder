@@ -118,6 +118,10 @@ Maintenance these add:
    no API), so links to the repo show the brand instead of a generic card.
 4. **Watch the new inbox**: corrections can now arrive as GitHub issues (the *Data correction* form,
    label `data`) as well as email, and security reports through GitHub's private vulnerability reporting.
+5. **First Nation schools: send the launch notices** after deploying, from your own address
+   ([first-nation-outreach.md](first-nation-outreach.md)), and ask Poplar Hill Education Authority, through the
+   teacher, whether to list Ahgwahbuush Memorial School. Take-down, correction and add steps:
+   [first-nation.md](first-nation.md).
 
 ## Done on 2026-11-26 (for reference)
 

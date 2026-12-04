@@ -37,7 +37,8 @@ def sources():
 def test_every_school_has_core_fields(schools):
     assert len(schools) > 4500
     for s in schools:
-        for k in ("bsid", "name", "board_number", "lat", "lon", "fsa"):
+        # First Nation schools belong to no school board (pipeline/first_nation.py)
+        for k in ("bsid", "name", "lat", "lon", "fsa") + (() if s["system"] == "first-nation" else ("board_number",)):
             assert s.get(k) not in (None, ""), f"{s.get('bsid')} missing {k}"
         assert 41.5 < s["lat"] < 57.5 and -95.5 < s["lon"] < -74.0, s["bsid"]
 
@@ -56,7 +57,7 @@ def test_coded_values_are_null_never_zero(schools):
                 assert e["value"] is None
             if e.get("code") == "<10":
                 assert e["suppressed"] is True
-        for c in s["context"]["items"]:
+        for c in (s["context"] or {}).get("items", []):
             if c.get("code"):
                 assert c["value"] is None
     assert seen > 100, "expected some suppressed EQAO values in a full province"
@@ -91,9 +92,9 @@ def test_every_number_points_to_a_known_source(schools, sources):
         walk_source_ids(s, used)
         for e in s["eqao"] + s["enrolment"]:
             assert e.get("source_id") in known, (s["bsid"], e)
-        assert s["context"]["source_id"] in known
+        assert s["context"] is None and s["system"] == "first-nation" or s["context"]["source_id"] in known
         assert s["childcare"]["source_id"] in known
-        assert s["coord_source"] in known | {"geocoder"}
+        assert s["coord_source"] in known | {"geocoder", "first-nation-pins"}  # pins: two readers, listed on the school's page
         assert {x["source_id"] for x in s["sources"]} <= known
     for p in (DATA / "boards").glob("*.json"):
         walk_source_ids(load(p), used)
@@ -105,7 +106,8 @@ def test_every_number_points_to_a_known_source(schools, sources):
 def test_every_board_with_regular_schools_has_an_area(schools):
     fc = load(DATA / "geo" / "boards.geojson")
     have = {f["properties"]["board"] for f in fc["features"] if f["geometry"]}
-    need = {s["board_number"] for s in schools if s["system"] != "other" and s["regular"]}
+    # First Nation schools belong to no school board, so they have no board area
+    need = {s["board_number"] for s in schools if s["system"] not in ("other", "first-nation") and s["regular"]}
     assert need <= have, need - have
     for f in fc["features"]:
         assert not shape(f["geometry"]).is_empty, f["properties"]
@@ -165,9 +167,10 @@ def test_class_size_status_is_explicit_and_prince_philip_is_unresolved(schools):
     by_id = {s["bsid"]: s for s in schools}
     for s in schools:
         st = s["class_size_status"]["status"]
-        assert st in ("reported", "match_unresolved", "not_listed", "not_applicable")
+        assert st in ("reported", "match_unresolved", "not_listed", "not_applicable", "held_by_community")
+        assert (st == "held_by_community") == (s["system"] == "first-nation"), s["bsid"]
         assert (st == "reported") == bool(s["class_size"]), s["bsid"]
-        if s["level"] != "elementary" and not s["class_size"]:
+        if s["level"] != "elementary" and not s["class_size"] and st != "held_by_community":
             assert st in ("not_applicable", "match_unresolved"), s["bsid"]
     # the review's example: two DSB Niagara schools named Prince Philip Public School
     pp = by_id["456110"]["class_size_status"]

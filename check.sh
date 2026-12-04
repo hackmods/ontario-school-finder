@@ -3,7 +3,7 @@
 #   1. pipeline end to end from a clean cache -> site/data + pipeline/report.md
 #   2. pytest -q pipeline/tests
 #   3. generate site/dist and confirm page counts match school, board and FSA counts
-#   4. serve site/dist on port 8078, run Playwright tests + screenshots, confirm all 8 exist
+#   4. serve site/dist on port 8078, run Playwright tests + screenshots, confirm all 11 exist
 #   5. confirm /methodology/ lists every used source with licence and retrieval date
 # Options: SKIP_PIPELINE=1 reuses site/data (for quick UI iterations). SLOW=1 also checks source links.
 set -euo pipefail
@@ -43,13 +43,13 @@ else
   for _ in $(seq 1 50); do curl -fsS "http://127.0.0.1:$PORT/build.json" >/dev/null 2>&1 && break; sleep 0.2; done
 fi
 # only the screenshots the tests make: evidence/brand-*.png come from the branding work and the README shows one
-EVIDENCE="home-390 search-results-390 school-page-390 school-page-1280 fsa-page-390 compare-1280 map-legend-390 methodology-1280"
+EVIDENCE="home-390 search-results-390 school-page-390 school-page-1280 fsa-page-390 compare-1280 map-legend-390 methodology-1280 fn-school-390 fn-school-1280 fn-list-1280"
 for f in $EVIDENCE; do rm -f "evidence/$f.png"; done
 BASE_URL="http://127.0.0.1:$PORT" npx playwright test
 for f in $EVIDENCE; do
   test -s "evidence/$f.png" || { echo "missing evidence/$f.png"; exit 1; }
 done
-echo "all 8 screenshots present"
+echo "all $(echo $EVIDENCE | wc -w) screenshots present"
 
 step "5/5 Methodology lists every source"
 "$PY" scripts/check_methodology.py

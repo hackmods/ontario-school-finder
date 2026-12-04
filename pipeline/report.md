@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-04 02:56 UTC in 292 s.
+Generated 2026-12-04 03:58 UTC in 287 s.
 
 ## Output
 
@@ -10,6 +10,34 @@ Generated 2026-12-04 02:56 UTC in 292 s.
 
 - By level: elementary 4035, secondary 910
 - By system: english-catholic 1363, english-public 3055, french-catholic 327, french-public 176, other 24
+
+## First Nation schools (a fifth system; never in a provincial figure)
+
+- Schools: **75** (52 on the Ministry's private school list, 63 in O. Reg. 261/19 Table 1)
+- Map pins agreed by two readers: **3**; placed inside their community for distances: 59; placed by postal area until a pin is agreed: 13
+- Communities on the map: 53
+- Who runs them: education-authority 21, federal 6, first-nation 20, not confirmed 25, other 3
+- Records last checked: 2026-12-03
+
+Marked "First Nation" by the Ministry but kept in the private directory:
+
+- 664521 Cat Lake Christian School: Listed by the Ministry with the First Nation condition, but no public source shows that a First Nation or its education authority runs it (the community's own lists name a different school). It stays in the private school directory until the community tells us otherwise.
+
+Where a record differs from the Ministry's list (check whether the Ministry changed it):
+
+| id | school | field | Ministry | record |
+|---|---|---|---|---|
+| 663921 | Dennis Franklin Cromarty High School | address | 315 North Edward St | 315 Edward Street North |
+| 663573 | John George Martin Memorial School | address | General Delivery | General Delivery, Box 108 |
+| 663905 | Kawenni:io/Gaweni:yo School | address | 3201 Second Line 6 | 3201 Second Line, RR6 (second floor, Iroquois Lacrosse Arena) |
+| 663654 | Kenjgewin Teg Secondary School | address | 374A Hwy 551 | 374A Highway 551 |
+| 888751 | Matawa Education & Care Centre | address | 200 Lille Street North ST | 200 Lillie Street North |
+| 669286 | Meno Biimadeswin Adult Education & Training Centre | address | 523 Algoma Street N | 523 Algoma Street North |
+| 663375 | Migizi Miigwanan Secondary School | address | 100 Marten Road Road, LL58FN | 100 Marten Road |
+| 884686 | Seventh Fire Secondary School | phone | 807-699-0233 | 807-699-0484 |
+| 663727 | Wahsa Distance Education Centre | address | 74 Front Street | 74 Front Street, PO Box 1118 |
+| 663662 | Wiikwemkoong High School | address | 34 Henry St | 34 Henry Street |
+| 663735 | Zhingwaako Zaaga'igan School | address | Lac La Croix First Nation | Box 640 |
 
 ## Records per source
 
@@ -85,6 +113,9 @@ Generated 2026-12-04 02:56 UTC in 292 s.
 | childcare-2026-09 | 6355 | active licensed sites (snapshot 2026-09-30) | 2026-12-04 | https://data.ontario.ca/dataset/7efd8b4b-cc63-4337-a551-c940a346605b/resource/2b81313c-9ada-4680-abba-4470ec386a2e/download/child_care_facilities_open_data_sep_2026.xlsx |
 | fsa-boundary-2021 | 520 | Ontario FSA polygons | 2026-12-04 | https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Forward_Sortation_Area_(FSA)_Boundaries_2021/FeatureServer/0 |
 | census-2021-fsa | 520 | FSAs with census figures (of 520) | 2026-12-04 | https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/dataflow/STC_CP/DF_FSA/1.0 |
+| private-contact-2026-11 | 52 | First Nation schools on the Ministry's private school list |  | https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx |
+| nrcan-reserves-on | 53 | reserves with a First Nation school on this site |  | https://proxyinternet.nrcan-rncan.gc.ca/arcgis/rest/services/CLSS-SATC/CLSS_Administrative_Boundaries/MapServer/0 |
+| reg-261-19-table-1 | 63 | First Nation schools in Table 1 | 2026-12-03 | https://www.ontario.ca/laws/regulation/190261 |
 | boards | 84 | boards with at least one school |  |  |
 | fsas | 522 | postal areas (FSAs) with a page |  |  |
 
@@ -579,7 +610,7 @@ Drawn only for regular schools families attend by neighbourhood. Not drawn: imme
 
 ## Licences of the files used
 
-Facts from a public list, no licence stated: only which schools offer the program is copied: 2 files; Published openly by the government, no licence stated: 1 files; Open licence: 68 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
+Facts from a public list, no licence stated: only which schools offer the program is copied: 2 files; Published openly by the government, no licence stated: 1 files; Open licence: 71 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
 
 ## Programs (French as a second language, SHSM)
 

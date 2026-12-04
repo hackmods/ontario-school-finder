@@ -13,9 +13,11 @@
         <div class="head-meta"><span class="badge badge-brand">{{ _("City or town") }}</span>{% if c.municipality and c.municipality != c.name %}<span class="badge">{{ c.municipality }}</span>{% endif %}</div>
         <h1>{{ _("Schools in {city}", city=c.name) }}</h1>
         <p class="muted" style="margin:0" data-city-summary>
-          {%- if n == 1 %}{{ _("1 publicly funded school has an address in {city}.", city=c.name) }}
+          {%- if n == 0 %}
+          {%- elif n == 1 %}{{ _("1 publicly funded school has an address in {city}.", city=c.name) }}
           {%- else %}{{ _("{n} publicly funded schools have an address in {city}: {el} elementary and {sec} secondary, from {b} school boards.", n=n|num, city=c.name, el=n_el|num, sec=n_sec|num, b=boards|length) if boards|length > 1 else _("{n} publicly funded schools have an address in {city}: {el} elementary and {sec} secondary, from 1 school board.", n=n|num, city=c.name, el=n_el|num, sec=n_sec|num) }}
           {%- endif %}
+          {%- if n_fn %} {{ _("1 First Nation school has an address in {city}.", city=c.name) if n_fn == 1 else _("{n} First Nation schools have an address in {city}.", n=n_fn|num, city=c.name) }}{% endif %}
           {%- if small %} {{ _("The closest schools outside {city} are listed too.", city=c.name) }}{% endif %}</p>
       </div>
     </div>
@@ -37,15 +39,18 @@
         <h2>{{ _("At a glance") }}</h2>
         <table>
           <caption class="visually-hidden">{{ _("Schools in {city} by system and level", city=c.name) }}</caption>
-          <thead><tr><th scope="col"><span class="visually-hidden">{{ _("System") }}</span></th><th scope="col">{{ _("Elementary") }}</th><th scope="col">{{ _("Secondary") }}</th></tr></thead>
+          {#- "Other": First Nation schools teaching both levels, or whose level isn't confirmed yet (only shown when there are some) -#}
+          {%- set any_both = glance|selectattr("both")|list|length > 0 %}
+          <thead><tr><th scope="col"><span class="visually-hidden">{{ _("System") }}</span></th><th scope="col">{{ _("Elementary") }}</th><th scope="col">{{ _("Secondary") }}</th>{% if any_both %}<th scope="col">{{ _("Both or not confirmed") }}</th>{% endif %}</tr></thead>
           <tbody>
           {% for r in glance %}
             <tr><th scope="row">{{ sysbadge(r.system, r.label) }}</th>
               <td>{% if r.el %}<a href="#g-{{ r.system }}-elementary">{{ r.el }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
-              <td>{% if r.sec %}<a href="#g-{{ r.system }}-secondary">{{ r.sec }}</a>{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+              <td>{% if r.sec %}<a href="#g-{{ r.system }}-secondary">{{ r.sec }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
+              {%- if any_both %}<td>{% if r.both %}<a href="#schools">{{ r.both }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>{% endif %}</tr>
           {% endfor %}
           </tbody>
-          {% if glance|length > 1 %}<tfoot><tr><th scope="row">{{ _("Total") }}</th><td>{{ n_el }}</td><td>{{ n_sec }}</td></tr></tfoot>{% endif %}
+          {% if glance|length > 1 %}<tfoot><tr><th scope="row">{{ _("Total") }}</th><td>{{ glance|sum(attribute="el") }}</td><td>{{ glance|sum(attribute="sec") }}</td>{% if any_both %}<td>{{ glance|sum(attribute="both") }}</td>{% endif %}</tr></tfoot>{% endif %}
         </table>
         {% if progs %}<ul class="chips">{% for p in progs %}<li><a class="chip-link" href="#{{ p.key }}">{{ p.title }} <span>{{ p.entries|length }}</span></a></li>{% endfor %}</ul>{% endif %}
         <p class="small city-glance-note">{{ _h("Schools whose <strong>address</strong> is in {city}. An address is not an attendance boundary: your home school depends on your street and the board you choose. Each school’s page links to its board’s address lookup.", city=c.name) }}</p>
@@ -75,7 +80,7 @@
     {% endif %}
     {% for g in groups %}
     <div class="city-group" id="g-{{ g.system }}-{{ g.level }}" data-filter-group>
-      <h3>{{ sysbadge(g.system, g.system_label) }} {{ _(g.level|capitalize) }} <span class="muted small" style="font-weight:500">({{ g.count }})</span></h3>
+      <h3>{{ sysbadge(g.system, g.system_label) }} {{ level_label(g.level) }} <span class="muted small" style="font-weight:500">({{ g.count }})</span></h3>
       <ul class="tiles">{% for s in g.entries %}{{ tile(s) }}{% endfor %}</ul>
     </div>
     {% endfor %}

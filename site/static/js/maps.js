@@ -10,10 +10,10 @@ export const ATTRIBUTION =
   `<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> ${t("Data from")} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>`;
 
 export const SYSTEM_COLORS = {
-  light: { "english-public": "#0b6e8a", "english-catholic": "#7a3d9b", "french-public": "#b04a17", "french-catholic": "#2f6f2a", other: "#5b6068" },
-  dark: { "english-public": "#4fb6d6", "english-catholic": "#c193e0", "french-public": "#f08a5a", "french-catholic": "#7fc477", other: "#a1a7af" },
+  light: { "english-public": "#0b6e8a", "english-catholic": "#7a3d9b", "french-public": "#b04a17", "french-catholic": "#2f6f2a", "first-nation": "#a3264b", other: "#5b6068" },
+  dark: { "english-public": "#4fb6d6", "english-catholic": "#c193e0", "french-public": "#f08a5a", "french-catholic": "#7fc477", "first-nation": "#ec8aa4", other: "#a1a7af" },
 };
-export const LAYER_COLORS = { fsa: "#1f6feb", board: "#b0640a", nearest: "#6b4fbb", official: "#c2410c", school: "#0b5d4f", schoolDark: "#56c9ad" };
+export const LAYER_COLORS = { fsa: "#1f6feb", board: "#b0640a", nearest: "#6b4fbb", official: "#c2410c", school: "#0b5d4f", schoolDark: "#56c9ad", community: "#a3264b", communityDark: "#ec8aa4" };
 
 let libPromise;
 export function loadMapLib() {
@@ -103,10 +103,12 @@ export function lazyMap(container, opts, onReady) {
   } else start();
 }
 
+// A First Nation school with no agreed pin (pk "c") has only a point inside its community or postal area, used for
+// distances: it is never drawn as a pin. Its community outline stands for it on the maps (addCommunities).
 export function pointsFC(rows) {
   return {
     type: "FeatureCollection",
-    features: rows.map((r) => ({
+    features: rows.filter((r) => r.pk !== "c").map((r) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [r.x, r.y] },
       properties: { id: r.id, n: r.n, sys: r.sys, l: r.l || "", g: r.g || "", c: r.c || "", bn: r.bn || "", in: r.in ?? true, main: !!r.main,
@@ -232,6 +234,27 @@ export function addArea(map, id, data, { color, dashed = false, fill = 0.08, wid
     { id: `${id}-line`, type: "line", source: id, paint: { "line-color": color, "line-width": width, ...(dashed ? { "line-dasharray": [2, 1.5] } : {}) } },
     before,
   );
+}
+
+/**
+ * First Nation communities (reserve boundaries, Natural Resources Canada) with the schools in each: a click lists
+ * them. fc: data/geo/first-nation-communities.geojson (properties n, nf = names; s = school ids); names: id -> name.
+ */
+export function addCommunities(map, gl, id, fc, names) {
+  const color = isDark() ? LAYER_COLORS.communityDark : LAYER_COLORS.community;
+  addArea(map, id, fc, { color, fill: 0.14, width: 1.6 });
+  if (bound(map, `${id}-fill`)) return;
+  const popup = new gl.Popup({ closeButton: true, maxWidth: "300px", offset: 6 });
+  map.on("click", `${id}-fill`, (e) => {
+    if (map.queryRenderedFeatures(e.point, { layers: ["schools"].filter((l) => map.getLayer(l)) }).length) return; // a pin's own popup wins
+    const p = e.features[0].properties;
+    const ids = typeof p.s === "string" ? JSON.parse(p.s) : p.s || [];
+    const name = document.documentElement.lang.startsWith("fr") && p.nf ? p.nf : p.n;
+    const items = ids.filter((x) => names[x]).map((x) => `<li><a href="${u(`/school/${encodeURIComponent(x)}/`)}">${esc(names[x])}</a></li>`).join("");
+    popup.setLngLat(e.lngLat).setHTML(`<div class="pop"><div class="t">${esc(name)}</div><div class="s">${t("First Nation community")}</div><ul class="pop-list">${items}</ul></div>`).addTo(map);
+  });
+  map.on("mouseenter", `${id}-fill`, () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", `${id}-fill`, () => (map.getCanvas().style.cursor = ""));
 }
 
 export function removeArea(map, id) {

@@ -64,6 +64,7 @@ COVERAGE = {
     "not_collected": "Not yet collected for this board",
     "match_unresolved": "Source match unresolved",
     "historical": "Historical only",
+    "held_by_community": "Held by the community",
 }
 
 

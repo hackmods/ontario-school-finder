@@ -11,7 +11,7 @@ meta = json.loads((root / "site" / "data" / "meta.json").read_text(encoding="utf
 sources = json.loads((root / "site" / "data" / "sources.json").read_text(encoding="utf-8"))
 page = (root / "site" / "dist" / "methodology" / "index.html").read_text(encoding="utf-8")
 table = page[page.index('id="sources"'):]
-rows = re.findall(r'<tr id="dataset-([a-z_]+)">(.*?)</tr>', table, flags=re.S)
+rows = re.findall(r'<tr id="dataset-([a-z0-9_]+)">(.*?)</tr>', table, flags=re.S)  # keys can hold digits (reg_261_19)
 by_key = {k: html.unescape(re.sub(r"<[^>]+>", " ", v)) for k, v in rows}
 
 ok = True

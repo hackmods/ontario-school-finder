@@ -1,6 +1,6 @@
 // /map/ — every school, with optional area layers. Each layer is labelled with exactly what it is.
 import { qs, qsa, loadIndex, dataUrl, num } from "./lib.js";
-import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, setSchoolFilter } from "./maps.js";
+import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, setSchoolFilter, addCommunities } from "./maps.js";
 
 const container = qs('[data-map="explore"]');
 const state = { level: "all", prog: "all", systems: new Set(qsa("[data-system]").map((x) => x.dataset.system)), area: "none" };
@@ -23,9 +23,22 @@ async function geo(name) {
 
 function schoolFilter() {
   const f = ["all", ["in", ["get", "sys"], ["literal", [...state.systems]]]];
-  if (state.level !== "all") f.push(["==", ["get", "l"], state.level]);
+  if (state.level !== "all") f.push(["in", ["get", "l"], ["literal", [state.level, "B", "U"]]]); // "B": teaches both levels; "U": level not confirmed
   if (PROG_FILTERS[state.prog]) f.push(PROG_FILTERS[state.prog]);
   return f;
+}
+
+// First Nation schools: most have no agreed pin yet, so their communities are drawn whenever the system is shown
+let names;
+async function drawCommunities() {
+  const map = mapRef;
+  if (!map) return;
+  if (!state.systems.has("first-nation")) return removeArea(map, "communities");
+  try {
+    addCommunities(map, glRef, "communities", await geo("first-nation-communities.geojson"), names || {});
+  } catch {
+    /* layer failed to load; schools still shown */
+  }
 }
 
 async function drawArea() {
@@ -57,6 +70,7 @@ if (container) {
     mapRef = map;
     glRef = gl;
     const rows = await loadIndex();
+    names = Object.fromEntries(rows.filter((r) => r.sys === "first-nation").map((r) => [r.id, r.n]));
     for (const k of state.systems) {
       const c = qs(`[data-system-count="${k}"]`);
       if (c) c.textContent = num(rows.filter((r) => r.sys === k).length);
@@ -64,6 +78,7 @@ if (container) {
     addSchoolLayer(map, gl, "schools", pointsFC(rows), { radius: 4.5, labels: 12 });
     map.setPaintProperty("schools", "circle-radius", ["interpolate", ["linear"], ["zoom"], 5, 2.2, 9, 4.5, 13, 7]);
     setSchoolFilter(map, "schools", schoolFilter());
+    drawCommunities();
     if (info?.restyle || state.area !== "none") drawArea();
   });
 }
@@ -89,6 +104,7 @@ for (const c of qsa("[data-system]")) {
     if (c.checked) state.systems.add(c.dataset.system);
     else state.systems.delete(c.dataset.system);
     if (mapRef) setSchoolFilter(mapRef, "schools", schoolFilter());
+    if (c.dataset.system === "first-nation") drawCommunities();
   });
 }
 for (const r of qsa('input[name="area"]')) {

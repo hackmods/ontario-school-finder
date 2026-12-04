@@ -9,6 +9,9 @@ from __future__ import annotations
 
 OGL_ON = ("Open Government Licence – Ontario", "https://www.ontario.ca/page/open-government-licence-ontario")
 STATCAN = ("Statistics Canada Open Licence", "https://www.statcan.gc.ca/en/reference/licence")
+OGL_CA = ("Open Government Licence – Canada", "https://open.canada.ca/en/open-government-licence-canada")
+KINGS_PRINTER = ("Reproduced under the King's Printer for Ontario's permission (© King's Printer for Ontario, 2019; not an official version)",
+                 "https://www.ontario.ca/page/copyright-information")
 
 # What a source's terms let us do. Public availability alone is not permission to republish.
 LICENCE_STATUS = {
@@ -264,8 +267,42 @@ DATASETS: dict[str, dict] = {
         "licence_status": "open",
         "cadence": "Yearly, each autumn",
     },
-    "ap_ledger": {
+    "private_list": {
+        "brief_no": 22,
+        "title": "Private school contact information",
+        "publisher": "Ontario Ministry of Education",
+        "landing": DATA_ON + "private-school-contact-information",
+        "ckan_id": "private-school-contact-information",
+        "licence": OGL_ON,
+        "used_for": "The private school directory, and First Nation schools that grant Ontario diploma credits (the Ministry marks them \"First Nation\"): school number, name, address, level, diploma credits and program type.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Monthly",
+    },
+    "reserves": {
         "brief_no": 23,
+        "title": "Aboriginal Lands of Canada Legislative Boundaries (reserves)",
+        "publisher": "Natural Resources Canada",
+        "landing": "https://open.canada.ca/data/en/dataset/522b07b9-78e2-4819-b736-ad9208eb1067",
+        "licence": OGL_CA,
+        "used_for": "The outline of each First Nation community with a school on this site, shown on school pages and the map, and the point inside it used for distances when a school has no agreed map pin.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "As reserves change (checked each build)",
+    },
+    "reg_261_19": {
+        "brief_no": 24,
+        "title": "Ontario Regulation 261/19 (Reciprocal Education Approach), Table 1",
+        "publisher": "Government of Ontario (e-Laws)",
+        "landing": "https://www.ontario.ca/laws/regulation/190261",
+        "licence": KINGS_PRINTER,
+        "used_for": "The First Nation schools a student can attend under the Reciprocal Education Approach, with the community each is listed for. Transcribed by hand (e-Laws refuses automated reading); not an official version.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "When the regulation is amended",
+    },
+    "ap_ledger": {
+        "brief_no": 25,
         "title": "AP Course Ledger (authorized Advanced Placement courses)",
         "publisher": "College Board",
         "landing": "https://apcourseaudit.inflexion.org/ledger/",
@@ -276,7 +313,7 @@ DATASETS: dict[str, dict] = {
         "cadence": "Through the school year as schools renew their courses; read here each November and again in February",
     },
     "ibso": {
-        "brief_no": 24,
+        "brief_no": 26,
         "title": "IB Schools of Ontario member schools",
         "publisher": "IB Schools of Ontario",
         "landing": "https://www.ibschoolsofontario.ca/schools/",
@@ -460,6 +497,9 @@ def all_resources() -> list[dict]:
         out.append({**r, "dataset": "attendance"})
     out.append({**FSA_RESOURCE, "dataset": "fsa_boundary"})
     out.append({**CENSUS_RESOURCE, "dataset": "census"})
+    out.append({**PRIVATE_RESOURCE, "dataset": "private_list"})
+    out.append({**RESERVES_RESOURCE, "dataset": "reserves"})
+    out.append({**REGULATION_RESOURCE, "dataset": "reg_261_19"})
     return out
 
 
@@ -580,6 +620,28 @@ IBSO_RESOURCE = dict(
 NUTRITION_RESOURCE = dict(
     id="nutrition-2017-12", year="December 2017",
     url="https://files.ontario.ca/opendata/dataset_snp_siteinfo_csv_20171206.csv",
+)
+
+# The Ministry's private school list (also read by pipeline/private.py for the private school directory).
+PRIVATE_RESOURCE = dict(
+    id="private-contact-2026-11", label="November 2026",
+    url="https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx",
+    landing=DATA_ON + "private-school-contact-information",
+    title="Private school contact information",
+    publisher="Ontario Ministry of Education",
+)
+# Natural Resources Canada's reserve outlines (ArcGIS REST; one query: the layer returns at most 500 features).
+RESERVES_RESOURCE = dict(
+    id="nrcan-reserves-on", label="Ontario reserves",
+    url="https://proxyinternet.nrcan-rncan.gc.ca/arcgis/rest/services/CLSS-SATC/CLSS_Administrative_Boundaries/MapServer/0",
+    where="jurisdiction='ON'", max_records=500, min_records=150,
+    note="Canada Lands Survey System administrative boundaries, Ontario reserves (adminAreaId, names, outlines)",
+)
+# Table 1 of O. Reg. 261/19, transcribed by hand to site/first-nation/reg-261-19.json (read date kept there).
+REGULATION_RESOURCE = dict(
+    id="reg-261-19-table-1", label="read December 3, 2026",
+    url="https://www.ontario.ca/laws/regulation/190261", retrieved="2026-12-03",
+    note="Hand transcription of Table 1 (e-Laws currency date November 27, 2026; last amendment O. Reg. 194/25). Not an official version.",
 )
 
 # Board columns of the EFIS financial-statement file, by name -> Ministry board number.

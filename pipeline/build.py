@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, config, eras, fetch, geo, loaders, parse, programs, report, sources
+from . import boundaries, config, eras, fetch, first_nation, geo, loaders, parse, programs, report, sources
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -56,6 +56,7 @@ SYSTEM_LABEL = {
     "french-public": "French public",
     "french-catholic": "French Catholic",
     "other": "Provincial or other",
+    "first-nation": "First Nation",
 }
 
 
@@ -762,6 +763,22 @@ def _build(clean: bool = False) -> dict:
         used.discard("geocoder")
         s["sources"] = [src_table[i] for i in sorted(used) if i in src_ids]
 
+    # ---------------- First Nation schools (a fifth system; never in a provincial figure) ----------------
+    log("First Nation schools")
+    fn = first_nation.build(fsa_gdf, geo_dir, log=log)
+    fn_schools = fn["schools"]
+    first_nation.childcare(fn_schools, childcare["rows"], childcare["snapshot"], eo_by_fsa, cc_by_fsa)
+    nearby_all = first_nation.nearby(schools, fn_schools, all_proj, nearby, config.NEARBY_COUNT)
+    by_id_all = {**by_id, **{s["bsid"]: s for s in fn_schools}}
+    for s in schools:  # a provincial list gains a First Nation school only where one is closer than the last listed
+        if nearby_all.get(s["bsid"]) is not nearby.get(s["bsid"]):
+            s["nearby"] = [first_nation.nearby_entry(n, by_id_all) for n in nearby_all[s["bsid"]]]
+    first_nation.finish(fn_schools, src_table, nearby_all, by_id_all)
+    rep.first_nation = fn["report"]
+    rep.count(sources.PRIVATE_RESOURCE["id"], fn["report"]["with_ministry_number"], "First Nation schools on the Ministry's private school list")
+    rep.count(sources.RESERVES_RESOURCE["id"], fn["report"]["communities"], "reserves with a First Nation school on this site")
+    rep.count(sources.REGULATION_RESOURCE["id"], fn["report"]["in_regulation"], "First Nation schools in Table 1")
+
     # ---------------- boards ----------------
     log("boards")
     boards: dict[str, dict] = {}
@@ -877,6 +894,7 @@ def _build(clean: bool = False) -> dict:
         used = [x for x in (fsas[f]["census_source"], fsas[f]["boundary_source"], sources.CHILDCARE_RESOURCE["id"], latest_res["id"],
                             sources.EARLYON_RESOURCE["id"] if fsas[f]["earlyon"]["count"] else None) if x]
         fsas[f]["sources"] = [src_table[i] for i in used if i in src_ids]
+    first_nation.add_to_fsas(fsas, fn_schools, layers["fsa_proj"], config.NEAR_FSA_METRES)
     rep.count("fsas", len(fsas), "postal areas (FSAs) with a page")
 
     # ---------------- write outputs ----------------
@@ -886,12 +904,12 @@ def _build(clean: bool = False) -> dict:
         sq_meta[res["id"]] = {"kind": res["kind"], "grade": res["grade"], "year": res["year"],
                               "questions": list(eqao_sq[res["id"]]["questions"].values()),
                               "history": sq_history[res["id"]]}
-    write_outputs(schools, boards, fsas, src_table, census, rep, [y for y, _ in eqao_years_all], prov_median, sq_meta)
+    write_outputs(schools + fn_schools, boards, fsas, src_table, census, rep, [y for y, _ in eqao_years_all], prov_median, sq_meta)
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
     rep.write(config.REPORT, schools=schools, boards=boards, fsas=fsas, sources_table=src_table)
-    log(f"done in {rep.elapsed}s: {len(schools)} schools, {len(boards)} boards, {len(fsas)} FSAs")
-    return {"schools": len(schools), "boards": len(boards), "fsas": len(fsas)}
+    log(f"done in {rep.elapsed}s: {len(schools)} schools and {len(fn_schools)} First Nation schools, {len(boards)} boards, {len(fsas)} FSAs")
+    return {"schools": len(schools), "first_nation": len(fn_schools), "boards": len(boards), "fsas": len(fsas)}
 
 
 GENERIC_SCHOOL_WORDS = {"school", "public", "ps", "catholic", "cs", "ces", "elementary", "separate", "ecole", "elementaire", "catholique",
@@ -1020,7 +1038,7 @@ def build_sources_table(manifest: dict) -> dict:
     for res in sources.all_resources():
         ds = sources.DATASETS[res["dataset"]]
         m = manifest.get(res["id"], {})
-        retrieved = (m.get("retrieved") or "")[:10] or None
+        retrieved = (m.get("retrieved") or res.get("retrieved") or "")[:10] or None
         # show the file we actually read (the mirror, when the official FSA file was blocked)
         url = (m.get("url") or res["url"]) if res["dataset"] == "fsa_boundary" else res["url"]
         table[res["id"]] = {
@@ -1031,7 +1049,7 @@ def build_sources_table(manifest: dict) -> dict:
             # "year" is the period the file describes (reference period); "retrieved" is only when we downloaded it
             "year": res.get("year"), "release": res.get("release"), "historical": bool(ds.get("historical")),
             "note": res.get("note", "") + (f" {m['note']}" if m.get("note") else ""),
-            "downloaded": bool(m),
+            "downloaded": bool(m) or bool(res.get("retrieved")),
         }
     return table
 
@@ -1056,7 +1074,7 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
     # compact search index: short keys keep it small
     idx = [{
         "id": s["bsid"], "n": s["name"], "c": s["city"], "f": s["fsa"], "b": s["board_number"], "bn": s["board_name"],
-        "l": "E" if s["level"] == "elementary" else "S", "g": s["grades"], "lang": (s["language"] or "")[:1],
+        "l": {"elementary": "E", "secondary": "S", "both": "B", "unconfirmed": "U"}[s["level"]], "g": s["grades"], "lang": (s["language"] or "")[:1],
         "sys": s["system"], "x": round(s["lon"], 5), "y": round(s["lat"], 5), "sp": s["special"] or None,
         # programs, for search filters: French Immersion / Extended French offered, number of SHSM sectors
         "fi": 1 if (s["programs"]["fsl"] or {}).get("immersion") else None,
@@ -1065,9 +1083,14 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         # authorized AP courses this school year; IB programmes offered ("MYP,DP")
         "ap": len(s["programs"]["ap"]["courses"]) if s["programs"]["ap"] else None,
         "ib": ",".join(s["programs"]["ib"]["programmes"]) if s["programs"]["ib"] else None,
+        # First Nation schools: other names to search by (Ministry and regulation names, community, sites), and
+        # "c" when the point is a place inside the community rather than an agreed pin (never drawn as a pin)
+        "a": " · ".join([*s.get("aliases", []), (s.get("first_nation") or {}).get("community") or "",
+                         *(s.get("first_nation") or {}).get("sites", [])]).strip(" ·") or None if s.get("first_nation") else None,
+        "pk": "c" if s.get("point_kind") in ("community", "postal") else None,
     } for s in sorted(schools, key=lambda s: s["name"])]
     for r in idx:  # program flags only where true: most schools have none, so don't ship thousands of nulls
-        for k in ("fi", "ef", "sh", "ap", "ib"):
+        for k in ("fi", "ef", "sh", "ap", "ib", "a", "pk"):
             if r[k] is None:
                 del r[k]
     dump(out / "schools-index.json", idx)
@@ -1095,7 +1118,10 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
     meta = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "data_updated": retrieved[-1] if retrieved else None,
-        "counts": {"schools": len(schools), "boards": len(boards), "fsas": len(fsas)},
+        "counts": {"schools": len(schools), "provincial": sum(1 for s in schools if s["system"] != first_nation.SYSTEM),
+                   "first_nation": sum(1 for s in schools if s["system"] == first_nation.SYSTEM), "boards": len(boards), "fsas": len(fsas)},
+        "first_nation": {k: v for k, v in (getattr(rep, "first_nation", None) or {}).items()
+                         if k in ("schools", "with_ministry_number", "in_regulation", "pins", "communities", "records_verified")},
         "eqao_years": list(reversed(eqao_years)),
         "latest_eqao_year": eqao_years[0],
         "latest_sif": sources.SIF_RESOURCES[0]["id"],
@@ -1135,6 +1161,8 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         w.writerow(cols + ["source_id"] + extra + ["programs_source_ids"])
         yn = {True: "yes", False: "no", None: ""}
         for s in schools:
+            if s["system"] == first_nation.SYSTEM:
+                continue
             f, sh, nu = s["programs"]["fsl"], s["programs"]["shsm"], s["programs"]["nutrition"]
             ap, ib = s["programs"]["ap"], s["programs"]["ib"]
             w.writerow([s.get(c) for c in cols] + [s["contact_source"]] + [
@@ -1144,6 +1172,19 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
                 f"historically listed ({nu['year']}): {', '.join(nu['meals'])}; current availability unverified" if nu else "",
                 s["class_size_status"]["status"], s["proximity_area"],
                 " ".join(p["source_id"] for p in s["programs"].values() if p)])
+    with open(d / "first-nation-schools.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["id", "name", "other_names", "community", "operator", "operator_kind", "ministry_number", "regulation_items", "level", "grades",
+                    "label", "address", "city", "postal_code", "phone", "website", "point", "lat", "lon", "reserve_ids", "verified", "sources"])
+        for s in schools:
+            if s["system"] != first_nation.SYSTEM:
+                continue
+            fnd, op = s["first_nation"], s["first_nation"]["operator"] or {}
+            w.writerow([s["bsid"], s["name"], "; ".join(s["aliases"]), fnd["community"], op.get("name"), op.get("kind"), fnd["ministry_number"],
+                        " ".join(r["item"] for r in fnd["regulation"]), s["level"], s["grades"], fnd["label"], s["address"], s["city"],
+                        s["postal_code"], s["phone"], s["website"], {"school": "pin agreed by two readers", "community": "inside the community", "postal": "postal area"}[s["point_kind"]],
+                        s["lat"], s["lon"], " ".join(r["id"] for r in (s["community_area"] or {}).get("reserves", [])), fnd["verified"],
+                        " ".join(x["url"] for x in s["record_sources"])])
     with open(d / "eqao.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         # era: "current" (2021-22 on, EQAO's new trend line) or "paper" (2016-17 to 2018-19, reference only).

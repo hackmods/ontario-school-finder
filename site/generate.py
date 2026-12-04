@@ -88,7 +88,18 @@ INDEXNOW_KEY = "" if _indexnow.lower() == "off" else _indexnow
 OPERATOR = os.environ.get("OPERATOR", "").strip() or "Ontario School Finder is built and run by Ryan Morris, independently, for Ontario families."
 
 ASSESSMENT_ORDER = ["g3-reading", "g3-writing", "g3-math", "g6-reading", "g6-writing", "g6-math", "g9-math", "g9-math-academic", "g9-math-applied", "osslt"]
-SYSTEM_ORDER = ["english-public", "english-catholic", "french-public", "french-catholic", "other"]
+SYSTEM_ORDER = ["english-public", "english-catholic", "french-public", "french-catholic", "first-nation", "other"]
+FIRST_NATION = "first-nation"
+LEVELS = ("elementary", "secondary", "both", "unconfirmed")  # First Nation schools: "both" levels, or a level no source confirms
+
+
+def level_code(level: str) -> str:
+    """Map and index level code: E, S, B for a school with both, U for a level not confirmed."""
+    return {"elementary": "E", "secondary": "S", "both": "B", "unconfirmed": "U"}[level]
+
+
+def level_label(level: str) -> str:
+    return {"elementary": _("Elementary"), "secondary": _("Secondary"), "both": _("Elementary and secondary"), "unconfirmed": _("Level not confirmed")}[level]
 REGION_LABEL = {"K": "Eastern Ontario", "L": "Central Ontario", "M": "Toronto", "N": "Southwestern Ontario", "P": "Northern Ontario"}
 SBPR_ROWS = ["g6_reading", "g6_reading_change", "osslt", "osslt_change", "credits_g10", "credits_g10_change", "credits_g11", "credits_g11_change",
              "grad_4yr", "grad_4yr_change", "grad_5yr", "grad_5yr_change"]
@@ -307,7 +318,7 @@ class Site:
             r = next((r for r in rec.get("records", []) if (r.get("facts") or {}).get("capacity_otg")), None)
             if r:
                 self.capacity[bsid] = {"otg": r["facts"]["capacity_otg"], "title": r.get("title"), "url": r.get("url"), "date": r.get("source_date")}
-        self.env.globals.update(program_help=family.PROGRAM_HELP, coverage=family.COVERAGE, grade_label=family.GRADE_LABEL,
+        self.env.globals.update(level_label=level_label, program_help=family.PROGRAM_HELP, coverage=family.COVERAGE, grade_label=family.GRADE_LABEL,
                                 board_info_coverage=self.info.coverage())
 
     # ------------------------------------------------------------------
@@ -323,7 +334,7 @@ class Site:
     def context_medians(self):
         board_vals, prov_vals = defaultdict(list), defaultdict(list)
         for s in self.schools.values():
-            for it in s["context"]["items"]:
+            for it in (s.get("context") or {}).get("items", []):
                 if it["value"] is not None:
                     board_vals[(s["board_number"], it["key"])].append(it["value"])
                     prov_vals[(s["language"], it["key"])].append(it["value"])
@@ -383,6 +394,8 @@ class Site:
 
     # ------------------------------------------------------------------
     def school_page(self, s: dict) -> None:
+        if s["system"] == FIRST_NATION:
+            return self.first_nation_page(s)
         years_all = self.meta["eqao_years"]
         by_a = defaultdict(list)
         for e in s["eqao"]:
@@ -526,6 +539,121 @@ class Site:
                     # one picture for both languages: a school's name, town, board and grades read the same
                     card={"file": f"s/{s['bsid']}", "t": s["name"], "s": " · ".join(x for x in [s["city"], s["board_name"]] if x), "m": (s["grades"] or "").replace("-", "–"), "sys": s["system"]},
                     jsonld=json.dumps({k: v for k, v in jsonld.items() if v}, ensure_ascii=False).replace("</", "<\\/"))
+
+    # ------------------------------------------------------------------
+    # First Nation schools: a fifth system with the same /school/<id>/ address and page layout as every school.
+    # Ontario publishes no results, enrolment or class sizes for them, and nothing is borrowed from elsewhere:
+    # results belong to the community (pipeline/first_nation.py).
+    FN_LABEL = {"adult": "Adult education", "online": "Online learning", "education-body": "Education body",
+                "preschool": "Early learning", "alternative": "Alternative program"}
+    FN_PROGRAM_TYPE = {"Site based only": "In person", "Online/Site Based": "In person and online", "Online Only": "Online only"}
+    FN_KIND = {"first-nation": "Run by the First Nation", "education-authority": "Run by an education authority",
+               "federal": "Run by the federal government", "other": "Run by a First Nation organization"}
+
+    def fn_view(self, s: dict) -> dict:
+        """What every First Nation school page and list shares: who runs it, community, label, sources."""
+        fnd = s["first_nation"]
+        op = fnd.get("operator") or None
+        hosts = []
+        for x in s.get("record_sources") or []:
+            host = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", x["url"]))
+            hosts.append({"url": x["url"], "host": host, "verified": human_date(x["verified"]) if x.get("verified") else None})
+        return {"op": op, "kind": _(self.FN_KIND[op["kind"]]) if op else None, "community": fnd.get("community"),
+                "label": _(self.FN_LABEL[fnd["label"]]) if fnd.get("label") else None,
+                "program_type": _(self.FN_PROGRAM_TYPE.get(fnd.get("program_type") or "", fnd.get("program_type") or "")) if fnd.get("program_type") else None,
+                "reg": fnd.get("regulation") or [], "ministry_number": fnd.get("ministry_number"), "ossd": fnd.get("ossd"),
+                "sites": fnd.get("sites") or [], "reports": fnd.get("reports") or [], "pinned": s.get("point_kind") == "school",
+                "pin": fnd.get("pin"), "reserves": (s.get("community_area") or {}).get("reserves") or [],
+                "verified": human_date(fnd.get("verified")), "record_sources": hosts}
+
+    def first_nation_page(self, s: dict) -> None:
+        v = self.fn_view(s)
+        neighbours = [self.schools[n["bsid"]] for n in s["nearby"] if n["bsid"] in self.schools]
+        nearby_badges = {n["bsid"]: family.program_badges(n, self.info.board_listed(n)) for n in neighbours}
+        community_pt = {} if v["pinned"] else {"pk": "c"}
+        map_data = {
+            "center": [s["lon"], s["lat"]],
+            "school": {"id": s["bsid"], "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], **community_pt},
+            "nearby": [{"id": n["bsid"], "n": n["name"], "sys": n["system"], "x": n["lon"], "y": n["lat"], "g": n["grades"], **self.pt_flags(n),
+                        **({"pk": "c"} if n.get("point_kind") in ("community", "postal") else {})} for n in neighbours],
+            # the community (reserve boundary), or the postal area for a school in a town with no agreed pin yet
+            "area": (s.get("community_area") or s.get("postal_area") or {}).get("geometry"),
+            "area_kind": "community" if s.get("community_area") else "postal",
+        }
+        offered = family.grades_offered(s.get("grades"))
+        # a school that publishes no street, town or postal code gets no address line (not a lone "ON")
+        addr = ", ".join(x for x in [s["address"], s["city"], "ON", s["postal_code"]] if x) if (s["address"] or s["city"] or s["postal_code"]) else None
+        op = v["op"]
+        jsonld = {
+            "@context": "https://schema.org", "@type": {"elementary": "ElementarySchool", "secondary": "HighSchool"}.get(s["level"], "School"),
+            "name": s["name"], "url": f"{SITE_URL}/school/{s['bsid']}/", "telephone": s["phone"], "alternateName": s.get("aliases") or None,
+            # only the parts the school publishes (three publish no street, town or postal code: no nulls)
+            "address": {k: val for k, val in {"@type": "PostalAddress", "streetAddress": s["address"], "addressLocality": s["city"],
+                                              "addressRegion": "ON", "postalCode": s["postal_code"], "addressCountry": "CA"}.items() if val},
+            "geo": {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lon"]} if v["pinned"] else None,
+            "parentOrganization": {"@type": "Organization", "name": op["name"], **({"url": op["url"]} if op.get("url") else {})} if op else None,
+            "sameAs": s["website"] or None,
+        }
+        where = s["city"] or v["community"] or "Ontario"
+        run = _("run by {who}", who=op["name"]) if op else _("First Nation school")
+        desc = clip(_("{name}, {where}: a First Nation school ({level}), {run}. Who runs it, grades, the community, nearby schools and child care, with sources.",
+                      name=s["name"], where=where, level=level_label(s["level"]).lower(), run=run), 160)
+        questions = self.fn_questions(s, v, offered)
+        self.render(f"school/{s['bsid']}/index.html", "school-fn.html",
+                    title=f"{s['name']} — {where}", description=desc, page_kind="school", map=True,
+                    s=s, v=v, system_label=self.meta["systems"][s["system"]], address_line=addr, offered=offered,
+                    grade_span=family.grade_span_label(s.get("grades")) if offered else None,
+                    nearby_badges=nearby_badges, childcare_date=human_date(s["childcare"]["snapshot"]), questions=questions,
+                    map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"),
+                    crumbs=[(_("First Nation schools"), "/first-nation-schools/"), (s["name"], None)],
+                    card={"file": f"s/{s['bsid']}", "t": s["name"], "s": " · ".join(x for x in [where, op["name"] if op else None] if x),
+                          "m": (s["grades"] or "").replace("-", "–"), "sys": s["system"]},
+                    jsonld=json.dumps({k: val for k, val in jsonld.items() if val}, ensure_ascii=False).replace("</", "<\\/"))
+
+    def fn_questions(self, s: dict, v: dict, offered: list | None) -> list[str]:
+        """Questions for a visit or call, written for First Nation schools; built only from what the page shows."""
+        q = [_("Who can attend, and how do families register?")]
+        if offered:
+            q.append(_("Which grades will the school offer next year, and is there room in the grade my child is entering?"))
+        else:
+            q.append(_("Which grades does the school offer?"))
+        if s["level"] in ("secondary", "both") or v["ossd"]:
+            q.append(_("How do students earn credits toward the Ontario Secondary School Diploma here, and where do they go to finish high school?"))
+        q.append(_("What language and culture programs does the school offer?"))
+        q.append(_("How does the school arrange support if my child needs extra help, and who do we speak to first?"))
+        q.append(_("Is transportation provided, and is there child care or early learning nearby?"))
+        if v["reg"]:
+            q.append(_("If we live in a provincial school board’s area, how does the Reciprocal Education Approach work for this school?"))
+        q.append(_("Does the school or its education authority publish an annual report we can read?"))
+        return q[:8]
+
+    def first_nation_pages(self) -> None:
+        """/first-nation-schools/ (every First Nation school, with a map of their communities) and
+        /for-first-nations/ (what the site shows, and how a community corrects, removes, adds or shares)."""
+        fn = sorted((s for s in self.schools.values() if s["system"] == FIRST_NATION), key=lambda s: plain(s["name"]))
+        rows = []
+        for s in fn:
+            v = self.fn_view(s)
+            rows.append({"bsid": s["bsid"], "name": s["name"], "community": v["community"], "city": s["city"], "level": s["level"], "grades": s["grades"],
+                         "operator": (v["op"] or {}).get("name"), "label": v["label"], "pinned": v["pinned"], "reg": bool(v["reg"])})
+        geo_path = DATA / "geo" / "first-nation-communities.geojson"
+        feats = load(geo_path)["features"] if geo_path.exists() else []
+        # the map draws the community outlines from data/geo (first-nation.js) and pins only where two readers agree
+        pts = [{"id": s["bsid"], "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "in": True, "g": s["grades"], "l": level_code(s["level"]),
+                **({"pk": "c"} if s.get("point_kind") != "school" else {})} for s in fn]
+        counts = self.meta["counts"]
+        fnm = self.meta.get("first_nation") or {}
+        self.render("first-nation-schools/index.html", "first-nation-schools.html", title=_("First Nation schools in Ontario"), page_kind="first-nation-index", map=True,
+                    crumbs=[(_("First Nation schools"), None)], rows=rows, n=len(rows), n_pins=sum(1 for r in rows if r["pinned"]),
+                    n_reg=sum(1 for r in rows if r["reg"]), n_communities=len(feats), provincial=counts.get("provincial"), fnm=fnm,
+                    card={"file": "first-nation" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": _("First Nation schools in Ontario"),
+                          "s": _("{n} schools", n=i18n.num(len(rows))), "m": "", "sys": FIRST_NATION},
+                    map_json=json.dumps({"schools": pts, "names": {s["bsid"]: s["name"] for s in fn}}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
+                    description=_("Every First Nation school on this site: who runs it, its community and grades, on the same footing as provincially funded schools. Results belong to each community."))
+        self.render("for-first-nations/index.html", "for-first-nations.html", title=_("For First Nations and education authorities"), page_kind="for-first-nations",
+                    crumbs=[(_("For First Nations and education authorities"), None)], contact_email=CONTACT_EMAIL, corrections_url=CORRECTIONS_URL,
+                    n=len(rows), n_pins=sum(1 for r in rows if r["pinned"]), today=human_date(date.today().isoformat()),
+                    description=_("For First Nations, education authorities and school staff: what this site shows about First Nation schools, where it comes from, and how to correct it, remove it, add a school or share results."))
 
     def family_view(self, s: dict, *, results: list) -> dict:
         """Everything a family needs to act on: grades, programs, the board's sourced records, student
@@ -775,7 +903,7 @@ class Site:
                      ("other", _("Other"), _("everything else"))]
             spend_view = {**spend, "parts": [{"key": k, "label": l, "what": w, "v": spend["parts"].get(k, 0),
                                               "pct": round(100 * spend["parts"].get(k, 0) / spend["per_student"])} for k, l, w in parts if spend["parts"].get(k, 0) > 0]}
-        map_data = {"schools": [{"id": s["bsid"], "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "l": "E" if s["level"] == "elementary" else "S", "g": s["grades"], **self.pt_flags(s)} for s in schools],
+        map_data = {"schools": [{"id": s["bsid"], "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "l": level_code(s["level"]), "g": s["grades"], **self.pt_flags(s)} for s in schools],
                     "board": b["number"], "system": b["system"]}
         places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
         board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
@@ -802,7 +930,7 @@ class Site:
                                                    "badges": family.program_badges(s, self.info.board_listed(s))})
         glist = []
         for system in SYSTEM_ORDER:
-            for level in ("elementary", "secondary"):
+            for level in LEVELS:
                 items = sorted(groups.get((system, level), []), key=lambda x: (not x["inside"], x["name"]))
                 if items:
                     glist.append({"system": system, "system_label": self.meta["systems"][system], "level": level, "entries": items})
@@ -836,7 +964,7 @@ class Site:
         for bsid, inside in ids:
             if bsid in self.schools:
                 s = self.schools[bsid]
-                pts.append({"id": bsid, "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "in": inside, "g": s["grades"], "l": "E" if s["level"] == "elementary" else "S", **self.pt_flags(s)})
+                pts.append({"id": bsid, "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "in": inside, "g": s["grades"], "l": level_code(s["level"]), **self.pt_flags(s), **({"pk": "c"} if s.get("point_kind") in ("community", "postal") else {})})
         map_data = {"fsa": f["fsa"], "boundary": f["boundary"], "schools": pts}
         place = f" ({f['place']})" if f["place"] else ""
         fsa_places = Counter(cities.slug(self.schools[x]["city"]) for x in f["in"] if x in self.schools)
@@ -1080,7 +1208,7 @@ class Site:
                         progs[b["key"]].append(e)
         glist = []
         for system in SYSTEM_ORDER:
-            for level in ("elementary", "secondary"):
+            for level in LEVELS:
                 items = sorted(groups.get((system, level), []), key=lambda x: (not x["inside"], x["name"]))
                 if items:
                     glist.append({"system": system, "system_label": self.meta["systems"][system], "level": level, "entries": items,
@@ -1088,26 +1216,35 @@ class Site:
         prog_titles = {"french-immersion": _("French Immersion"), "extended-french": _("Extended French"), "shsm": _("Specialist High Skills Major (SHSM)"),
                        "ap": _("Advanced Placement (AP)"), "ib": _("International Baccalaureate (IB)")}
         plist = [{"key": k, "title": prog_titles[k], "entries": sorted(progs[k], key=lambda x: x["name"])} for k in prog_titles if progs.get(k)]
-        boards = Counter((s["board_number"], s["board_name"]) for s in own)
+        boards = Counter((s["board_number"], s["board_name"]) for s in own if s["board_number"])
         blist = [{"number": num, "name": name, "count": k} for (num, name), k in sorted(boards.items(), key=lambda kv: (-kv[1], kv[0][1]))]
-        n_el = sum(1 for s in own if s["level"] == "elementary")
-        n = len(own)
+        # the summary keeps the publicly funded schools and the First Nation schools (a system of their own) apart
+        prov = [s for s in own if s["system"] != FIRST_NATION]
+        n_fn = len(own) - len(prov)
+        n_el = sum(1 for s in prov if s["level"] == "elementary")
+        n = len(prov)
         # the place at a glance: how many schools each system has here, by level (each number jumps to its list)
         by_sys = Counter((s["system"], s["level"]) for s in own)
-        glance = [{"system": k, "label": self.meta["systems"][k], "el": by_sys.get((k, "elementary"), 0), "sec": by_sys.get((k, "secondary"), 0)}
-                  for k in SYSTEM_ORDER if by_sys.get((k, "elementary")) or by_sys.get((k, "secondary"))]
+        glance = [{"system": k, "label": self.meta["systems"][k], "el": by_sys.get((k, "elementary"), 0), "sec": by_sys.get((k, "secondary"), 0),
+                   "both": by_sys.get((k, "both"), 0) + by_sys.get((k, "unconfirmed"), 0)}
+                  for k in SYSTEM_ORDER if any(by_sys.get((k, lv)) for lv in LEVELS)]
         pts = [{"id": s["bsid"], "n": s["name"], "sys": s["system"], "x": s["lon"], "y": s["lat"], "in": inside, "g": s["grades"],
-                "l": "E" if s["level"] == "elementary" else "S", **self.pt_flags(s)} for s, inside in rows if s.get("lat") is not None]
+                "l": level_code(s["level"]), **self.pt_flags(s), **({"pk": "c"} if s.get("point_kind") in ("community", "postal") else {})} for s, inside in rows if s.get("lat") is not None]
         src_ids = sorted({s["contact_source"] for s in own if s.get("contact_source") in self.sources})
         name = c["name"]
-        desc = (_("1 publicly funded school in {city}, Ontario, and the closest schools nearby: grades, board, programs and EQAO results in context.", city=name) if n == 1 else
-                _("All {n} publicly funded schools in {city}, Ontario: elementary and secondary, public and Catholic, English and French, with French Immersion, boards and postal areas.", n=n, city=name))
+        only_fn = all(s["system"] == FIRST_NATION for s in own)
+        if only_fn:
+            desc = (_("1 First Nation school in {city}, Ontario, and the closest schools nearby: who runs it, grades and sources.", city=name) if n_fn == 1 else
+                    _("{n} First Nation schools in {city}, Ontario, and the closest schools nearby: who runs them, grades and sources.", n=n_fn, city=name))
+        else:
+            desc = (_("1 publicly funded school in {city}, Ontario, and the closest schools nearby: grades, board, programs and EQAO results in context.", city=name) if n == 1 else
+                    _("All {n} publicly funded schools in {city}, Ontario: elementary and secondary, public and Catholic, English and French, with French Immersion, boards and postal areas.", n=n, city=name))
         self.render(f"city/{c['slug']}/index.html", "city.html", page_kind="city", map=True,
                     title=_("Schools in {city}, Ontario", city=name), description=clip(desc, 160),
                     card={"file": f"c/{c['slug']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": _("Schools in {city}", city=name),
-                          "s": (_("1 school") if n == 1 else _("{n} schools", n=i18n.num(n))) + " · Ontario", "m": "", "sys": "brand"},
+                          "s": (_("1 school") if len(own) == 1 else _("{n} schools", n=i18n.num(len(own)))) + " · Ontario", "m": "", "sys": "brand"},
                     crumbs=[(_("Cities and towns"), "/cities/"), (name, None)],
-                    c=c, n=n, n_el=n_el, n_sec=n - n_el, glance=glance, private=self.private_rows(self.private_by_city.get(c["slug"], [])), groups=glist, progs=plist, boards=blist, small=len(own) < cities.SMALL,
+                    c=c, n=n, n_el=n_el, n_sec=n - n_el, n_fn=n_fn, glance=glance, private=self.private_rows(self.private_by_city.get(c["slug"], [])), groups=glist, progs=plist, boards=blist, small=len(own) < cities.SMALL,
                     fsas=[{"fsa": f, "place": self.fsas[f].get("place")} for f in c["fsas"] if f in self.fsas],
                     sources=[self.sources[i] for i in src_ids],
                     map_json=json.dumps({"fsa": name, "boundary": None, "schools": pts}, separators=(",", ":")).replace("</", "<\\/"))
@@ -1169,6 +1306,7 @@ class Site:
         downloads = []
         for name, title, desc in [
             ("schools.csv", _("Schools"), _("One row per school: board, level, grades, address, coordinates, contact, status.")),
+            ("first-nation-schools.csv", _("First Nation schools"), _("One row per First Nation school: who runs it, community, grades, address, where the point comes from, and the pages each fact rests on.")),
             ("eqao.csv", _("EQAO results"), _("Every school, assessment and year, with codes, board and Ontario medians.")),
             ("enrolment.csv", _("Enrolment"), _("Every school and year from 2011-12.")),
             ("student-experience.csv", _("Student experience"), _("EQAO questionnaire answers by school, with the whole board and Ontario, latest year.")),
@@ -1194,6 +1332,7 @@ class Site:
                     n_capacity=len(self.capacity), today=human_date(date.today().isoformat()),
                     description=_("For school board staff, principals and trustees: where each figure comes from, how to correct it, how to send boundary files or registration information, and how to cite a page."))
         self.private_index()
+        self.first_nation_pages()
         self.guides()
         self.render("404.html", "404.html", title=_("Page not found"), page_kind="404", path="/404.html")
 
@@ -1201,6 +1340,7 @@ class Site:
     def extras(self) -> None:
         sections = {
             "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
+                      "/first-nation-schools/", "/for-first-nations/",
                       "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/", "/guides/ap-ib-schools/"],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
@@ -1253,13 +1393,25 @@ class Site:
         }
         (DIST / "manifest.webmanifest").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
         (DIST / "healthz").write_text("ok\n", encoding="utf-8")
+        # First Nation schools used to be listed as private schools: their old addresses move permanently to the
+        # school page (nginx reads this map; scripts/serve.py does the same for tests). Two lines per address so
+        # the link works with or without its final slash.
+        moved = []
+        for s in sorted(self.schools.values(), key=lambda s: s["bsid"]):
+            num = (s.get("first_nation") or {}).get("ministry_number")
+            if num and num not in self.private:
+                for lg in i18n.LANGS:
+                    pre = "" if lg == "en" else f"/{lg}"
+                    for old in (f"{pre}/private-school/{num}/", f"{pre}/private-school/{num}"):
+                        moved.append(f"{old} {pre}/school/{s['bsid']}/;")
+        (DIST / "redirects.map").write_text("".join(x + "\n" for x in moved), encoding="utf-8", newline="\n")
 
 
 # share pictures: the accent colour of each system (the light-theme colours in app.css)
-CARD_COLORS = {"english-public": "#0b6e8a", "english-catholic": "#7a3d9b", "french-public": "#b04a17", "french-catholic": "#2f6f2a", "other": "#5b6068", "brand": "#0b5d4f"}
+CARD_COLORS = {"english-public": "#0b6e8a", "english-catholic": "#7a3d9b", "french-public": "#b04a17", "french-catholic": "#2f6f2a", "first-nation": "#a3264b", "other": "#5b6068", "brand": "#0b5d4f"}
 
 HERO_BOUNDS = (-83.3, -74.3, 41.9, 46.4)  # min lon, max lon, min lat, max lat: southern Ontario
-HERO_COLORS = {"english-public": "#1f8fb0", "english-catholic": "#9a5cc0", "french-public": "#d0682f", "french-catholic": "#4c9a44", "other": "#8a8f98"}
+HERO_COLORS = {"english-public": "#1f8fb0", "english-catholic": "#9a5cc0", "french-public": "#d0682f", "french-catholic": "#4c9a44", "first-nation": "#c8476b", "other": "#8a8f98"}
 
 
 def hero_svg(index: list[dict]) -> tuple[str, int, int]:
@@ -1277,8 +1429,8 @@ def hero_svg(index: list[dict]) -> tuple[str, int, int]:
     colors = HERO_COLORS
     groups: dict[str, list[str]] = {}
     for r in index:
-        if not (minx <= r["x"] <= maxx and miny <= r["y"] <= maxy):
-            continue
+        if r.get("pk") == "c" or not (minx <= r["x"] <= maxx and miny <= r["y"] <= maxy):
+            continue  # pk c: a First Nation school with no agreed pin is never drawn as a dot
         px = (r["x"] - minx) / (maxx - minx) * w
         py = h - (r["y"] - miny) / (maxy - miny) * h
         groups.setdefault(r["sys"], []).append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="1.9"/>')

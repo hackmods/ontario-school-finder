@@ -413,7 +413,8 @@ test.describe("home map answers the search box", () => {
     await page.locator("#q").fill("");
     await expect(hero.locator(".hero-hits circle")).toHaveCount(0);
     await expect(hero).toHaveAttribute("href", "/map/");
-    await expect(page.locator("[data-hero-cap]")).toHaveText(/Each dot is a publicly funded school/);
+    // "a school", not "a publicly funded school": First Nation schools with an agreed pin are on this map too
+    await expect(page.locator("[data-hero-cap]")).toHaveText(/^Each dot is a school/);
     expect(w.errors).toEqual([]);
   });
 
