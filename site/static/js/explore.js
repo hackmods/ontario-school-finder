@@ -1,9 +1,10 @@
 // /map/ — every school, with optional area layers. Each layer is labelled with exactly what it is.
-import { qs, qsa, loadIndex, dataUrl, num } from "./lib.js";
+import { qs, qsa, loadIndex, dataUrl, num, t, levelMatches } from "./lib.js";
 import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, setSchoolFilter, addCommunities } from "./maps.js";
 
 const container = qs('[data-map="explore"]');
-const state = { level: "all", prog: "all", systems: new Set(qsa("[data-system]").map((x) => x.dataset.system)), area: "none" };
+// First Nation schools start unticked, like private schools (which have their own list): the boxes say what shows
+const state = { level: "all", prog: "all", systems: new Set(qsa("[data-system]").filter((x) => x.checked).map((x) => x.dataset.system)), area: "none" };
 // the same program flags as search: fi/ef = Ministry FSL list, fb/eb = the board's own Immersion / Extended French list
 const PROG_FILTERS = {
   fi: ["any", [">", ["get", "fi"], 0], [">", ["get", "fb"], 0]],
@@ -13,7 +14,36 @@ const PROG_FILTERS = {
   ap: ["any", [">", ["get", "ap"], 0], [">", ["get", "apb"], 0]],
   ib: ["any", ["!=", ["get", "ib"], ""], [">", ["get", "ibb"], 0]],
 };
+// the same tests on a search-index row, for the count under the filters
+const PROG_TESTS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb };
+// whole sentences per program, so each language can word them its own way
+const SHOWING = {
+  all: (what) => t("Showing {what}", { what }),
+  fi: (what) => t("Showing {what} with French Immersion", { what }),
+  ef: (what) => t("Showing {what} with Extended French", { what }),
+  sh: (what) => t("Showing {what} with a Specialist High Skills Major (SHSM)", { what }),
+  ap: (what) => t("Showing {what} with Advanced Placement (AP) courses", { what }),
+  ib: (what) => t("Showing {what} with an International Baccalaureate (IB) programme", { what }),
+};
 const cache = new Map();
+let allRows = [];
+
+// "Showing 114 schools with Advanced Placement (AP) courses": a tap on a filter says what it did,
+// even before the map has loaded or when the matching schools are off screen
+function showCount() {
+  const el = qs("[data-map-count]");
+  if (!el || !allRows.length) return;
+  const n = allRows.filter((r) => state.systems.has(r.sys) && levelMatches(state.level, r.l) && (!PROG_TESTS[state.prog] || PROG_TESTS[state.prog](r))).length;
+  const what = n === 1 ? t("1 school") : t("{n} schools", { n: num(n) });
+  let msg = (SHOWING[state.prog] || SHOWING.all)(what);
+  if (!n && state.level === "E" && ["sh", "ap"].includes(state.prog)) msg += ". " + t("This is a high school program: choose Secondary or All.");
+  else if (!n && !state.systems.size) msg += ". " + t("Tick a school system below to show its schools.");
+  el.textContent = msg;
+}
+function update() {
+  if (mapRef) setSchoolFilter(mapRef, "schools", schoolFilter());
+  showCount();
+}
 let mapRef, glRef;
 
 async function geo(name) {
@@ -69,9 +99,9 @@ if (container) {
   lazyMap(container, { cooperative: false, locate: true, map: { center: [-79.6, 44.2], zoom: 6.2, minZoom: 4 } }, async (map, gl, info) => {
     mapRef = map;
     glRef = gl;
-    const rows = await loadIndex();
+    const rows = allRows.length ? allRows : await loadIndex();
     names = Object.fromEntries(rows.filter((r) => r.sys === "first-nation").map((r) => [r.id, r.n]));
-    for (const k of state.systems) {
+    for (const k of qsa("[data-system]").map((x) => x.dataset.system)) {
       const c = qs(`[data-system-count="${k}"]`);
       if (c) c.textContent = num(rows.filter((r) => r.sys === k).length);
     }
@@ -87,23 +117,26 @@ for (const b of qsa("[data-level]")) {
   b.addEventListener("click", () => {
     state.level = b.dataset.level;
     qsa("[data-level]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
-    if (mapRef) setSchoolFilter(mapRef, "schools", schoolFilter());
+    update();
   });
 }
 for (const b of qsa("[data-prog]")) {
   b.addEventListener("click", () => {
     state.prog = b.dataset.prog;
     qsa("[data-prog]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    const about = qs("[data-prog-about]");
+    if (about) about.hidden = state.prog === "all";
+    for (const p of qsa("[data-about]")) p.hidden = p.dataset.about !== state.prog;
     const note = qs("[data-prog-note]");
     if (note) note.hidden = state.prog === "all";
-    if (mapRef) setSchoolFilter(mapRef, "schools", schoolFilter());
+    update();
   });
 }
 for (const c of qsa("[data-system]")) {
   c.addEventListener("change", () => {
     if (c.checked) state.systems.add(c.dataset.system);
     else state.systems.delete(c.dataset.system);
-    if (mapRef) setSchoolFilter(mapRef, "schools", schoolFilter());
+    update();
     if (c.dataset.system === "first-nation") drawCommunities();
   });
 }
@@ -115,3 +148,6 @@ for (const r of qsa('input[name="area"]')) {
 }
 qs("[data-area-system]")?.addEventListener("change", drawArea);
 qs("[data-area-level]")?.addEventListener("change", drawArea);
+
+// the count needs only the index, not the map, so it shows straight away
+loadIndex().then((rows) => { allRows = rows; showCount(); }).catch(() => {});

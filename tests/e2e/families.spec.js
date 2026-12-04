@@ -343,3 +343,55 @@ test.describe("student experience stays compact", () => {
     await expect(row.locator("thead")).toContainText("Whole board");
   });
 });
+
+test.describe("phones", () => {
+  test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+
+  test("map: filters sit above the map and say what a tap did", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto("/map/");
+    const count = page.locator("[data-map-count]");
+    await expect(count).toContainText(/Showing [\d,]+ schools/);
+    const filters = await page.locator(".map-filters").boundingBox();
+    const map = await page.locator('[data-map="explore"]').boundingBox();
+    expect(filters.y + filters.height).toBeLessThanOrEqual(map.y + 1);
+    await page.locator('[data-prog="ap"]').tap();
+    await expect(count).toContainText("with Advanced Placement (AP) courses");
+    await expect(page.locator('[data-about="ap"]')).toBeVisible();
+    await expect(page.locator('[data-about="sh"]')).toBeHidden();
+    // AP is a high school program: Elementary alone matches nothing, and the count says why
+    await page.locator('[data-level="E"]').tap();
+    await expect(count).toContainText("high school program");
+    await page.locator('[data-level="all"]').tap();
+    await page.locator('[data-prog="sh"]').tap();
+    await expect(count).toContainText("Specialist High Skills Major");
+    // the map still starts on screen with a program chosen
+    expect((await page.locator('[data-map="explore"]').boundingBox()).y).toBeLessThan(664);
+    expect(errors).toEqual([]);
+  });
+
+  test("menu drops over the page, scrolls on its own and closes every way", async ({ page }) => {
+    await page.goto("/map/");
+    const menu = page.locator("#mobile-menu");
+    const toggle = page.locator("[data-menu-toggle]");
+    await toggle.tap();
+    await expect(menu).toBeVisible();
+    await expect(page.locator("#mobile-menu a[aria-current='page']")).toHaveText("Map");
+    expect(await page.evaluate(() => document.documentElement.classList.contains("menu-open"))).toBe(true);
+    // a tap on the dimmed page closes it
+    const below = await menu.evaluate((m) => m.getBoundingClientRect().bottom);
+    expect(below).toBeLessThan(660);
+    await page.touchscreen.tap(200, Math.round((below + 664) / 2));
+    await expect(menu).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.classList.contains("menu-open"))).toBe(false);
+    await toggle.tap();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    // landscape: taller than the screen, so it scrolls and its last link can be reached
+    await page.setViewportSize({ width: 740, height: 340 });
+    await toggle.tap();
+    const fits = await menu.evaluate((m) => { m.scrollTop = m.scrollHeight; return m.scrollHeight > m.clientHeight && m.querySelector("nav a:last-child").getBoundingClientRect().bottom <= innerHeight; });
+    expect(fits).toBe(true);
+    await Promise.all([page.waitForURL("**/about/"), menu.locator("nav a:last-child").tap()]);
+  });
+});

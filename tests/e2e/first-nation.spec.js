@@ -101,13 +101,25 @@ test.describe("First Nation school page", () => {
 });
 
 test.describe("everywhere a school can be found", () => {
-  test("search finds First Nation schools by name, community and other names", async ({ page }) => {
+  test("search leaves First Nation schools out until asked, then finds them by name, community and other names", async ({ page }) => {
+    // off by default, like private schools: the results say how many match and offer them
+    await page.goto("/search/?q=Eenchokay");
+    await expect(page.locator(`.results-list a[href="/school/${COMMUNITY}/"]`)).toHaveCount(0);
+    await expect(page.locator("[data-results]")).toContainText("First Nation school also matches");
+    await page.locator("[data-fn]").click();
+    await expect(page.locator(`.results-list a[href="/school/${COMMUNITY}/"]`).first()).toBeVisible();
+    await expect(page).toHaveURL(/fn=1/);
     for (const [q, id] of [["Eenchokay", COMMUNITY], ["Pikangikum", COMMUNITY], ["Batchewana", PINNED]]) {
-      await page.goto(`/search/?q=${encodeURIComponent(q)}`);
+      await page.goto(`/search/?q=${encodeURIComponent(q)}&fn=1`);
       await expect(page.locator(`.results-list a[href="/school/${id}/"]`).first(), q).toBeVisible();
     }
+    // the suggestions under the header box offer them as one row
+    await page.goto("/about/");
+    await page.locator("#hq").fill("Pikangikum");
+    await expect(page.locator("#hq-list")).toContainText("First Nation school");
+    await expect(page.locator(`#hq-list a[href="/school/${COMMUNITY}/"]`)).toHaveCount(0);
     // Keewaytinook Internet High School teaches in Poplar Hill, among other communities
-    await page.goto("/search/?q=Poplar%20Hill");
+    await page.goto("/search/?q=Poplar%20Hill&fn=1");
     await expect(page.locator(".results-list .list li").first()).toContainText(/Keewaytinook|Poplar/);
   });
 
@@ -136,12 +148,14 @@ test.describe("everywhere a school can be found", () => {
     expect(ld).not.toContain("null");
   });
 
-  test("the Map page shows First Nation communities and the system can be switched off", async ({ page }) => {
+  test("the Map page leaves First Nation schools off until ticked, then shows their communities", async ({ page }) => {
     await page.goto("/map/");
     const box = page.locator('[data-system="first-nation"]');
-    await expect(box).toBeChecked();
+    await expect(box).not.toBeChecked();
     await mapReady(page, '[data-map="explore"]');
     const has = () => page.evaluate(() => !!document.querySelector('[data-map="explore"]')._map.getSource("communities"));
+    await expect.poll(has).toBe(false);
+    await box.check();
     await expect.poll(has, { timeout: 15_000 }).toBe(true);
     await box.uncheck();
     await expect.poll(has).toBe(false);

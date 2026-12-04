@@ -2,6 +2,7 @@
 import { qs, qsa, loadIndex, t, u, num } from "./lib.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
+import { inDefaultSearch } from "./search.js";
 
 const input = qs("#q");
 // the example placeholder doesn't fit a phone-width box; the "Or try" links below give the examples there
@@ -141,6 +142,7 @@ btn?.addEventListener("click", async () => {
   btn.disabled = true;
   try {
     state = await locate(status);
+    state = { ...state, rows: state.rows.filter(inDefaultSearch) }; // First Nation schools: left out, as in search
     panel.hidden = false;
     render();
     panel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });

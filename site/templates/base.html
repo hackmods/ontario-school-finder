@@ -88,19 +88,20 @@
   </div>
   <div class="mobile-menu" id="mobile-menu">
     <nav aria-label="{{ _('Mobile') }}">
-      <a href="{{ u('/search/') }}">{{ _("Search") }}</a>
-      <a href="{{ u('/map/') }}">{{ _("Map") }}</a>
-      <a href="{{ u('/boards/') }}">{{ _("School boards") }}</a>
-      <a href="{{ u('/cities/') }}">{{ _("Cities and towns") }}</a>
-      <a href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a>
-      <a href="{{ u('/compare/') }}">{{ _("Compare") }} <span class="badge-count" data-compare-count hidden>0</span></a>
-      <a href="{{ u('/guides/') }}">{{ _("Guides") }}</a>
-      <a href="{{ u('/methodology/') }}">{{ _("How it works") }}</a>
-      <a href="{{ u('/about/') }}">{{ _("About") }}</a>
+      <a href="{{ u('/search/') }}"{% if page_kind == "search" %} aria-current="page"{% endif %}>{{ _("Search") }}</a>
+      <a href="{{ u('/map/') }}"{% if page_kind == "map" %} aria-current="page"{% endif %}>{{ _("Map") }}</a>
+      <a href="{{ u('/boards/') }}"{% if page_kind in ("boards", "board") %} aria-current="page"{% endif %}>{{ _("School boards") }}</a>
+      <a href="{{ u('/cities/') }}"{% if page_kind in ("cities", "city") %} aria-current="page"{% endif %}>{{ _("Cities and towns") }}</a>
+      <a href="{{ u('/areas/') }}"{% if page_kind in ("areas", "fsa") %} aria-current="page"{% endif %}>{{ _("Postal areas") }}</a>
+      <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }} <span class="badge-count" data-compare-count hidden>0</span></a>
+      <a href="{{ u('/guides/') }}"{% if page_kind in ("guides", "guide") %} aria-current="page"{% endif %}>{{ _("Guides") }}</a>
+      <a href="{{ u('/methodology/') }}"{% if page_kind == "methodology" %} aria-current="page"{% endif %}>{{ _("How it works") }}</a>
+      <a href="{{ u('/about/') }}"{% if page_kind == "about" %} aria-current="page"{% endif %}>{{ _("About") }}</a>
     </nav>
     {{ lang_toggle(" lang-toggle-menu") }}
   </div>
 </header>
+<button class="menu-scrim" type="button" tabindex="-1" aria-hidden="true" data-menu-scrim hidden></button>
 {%- if lang == "fr" %}
 <div class="mt-notice" role="note">
   <div class="wrap"><p>Cette version française a été traduite automatiquement et n’a pas encore été révisée. En cas de doute, <a href="{{ alternates.en }}" lang="en" hreflang="en">la version anglaise</a> fait foi.<span class="mt-more"> Les noms des écoles, des conseils et des documents sont donnés tels quels.</span></p></div>

@@ -3,13 +3,29 @@ import { store, qs, qsa, t, u } from "./lib.js";
 import { getCompare, setCompare, toggleCompare } from "./compare-store.js";
 
 // ---- mobile menu --------------------------------------------------------
+// Drops over the page; the page behind is dimmed and held still while it is open. Closes on a second tap of
+// the button, a tap outside, Escape, choosing a link, or the screen growing past the phone layout.
 const toggle = qs("[data-menu-toggle]");
 const menu = qs("#mobile-menu");
-toggle?.addEventListener("click", () => {
-  const open = !menu.classList.contains("open");
+const scrim = qs("[data-menu-scrim]");
+function setMenu(open, { focus = false } = {}) {
+  if (!toggle || !menu) return;
   menu.classList.toggle("open", open);
   toggle.setAttribute("aria-expanded", String(open));
+  document.documentElement.classList.toggle("menu-open", open);
+  if (scrim) scrim.hidden = !open;
+  if (open) menu.scrollTop = 0;
+  if (focus) (open ? qs("a", menu) : toggle)?.focus();
+}
+toggle?.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+scrim?.addEventListener("click", () => setMenu(false));
+menu?.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu?.classList.contains("open")) setMenu(false, { focus: true });
 });
+matchMedia("(min-width: 821px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+// back/forward cache: a page restored with the menu open would come back dimmed and stuck
+addEventListener("pageshow", () => setMenu(false));
 
 // ---- theme --------------------------------------------------------------
 const themeBtn = qs("[data-theme-toggle]");
