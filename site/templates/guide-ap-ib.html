@@ -28,16 +28,16 @@
 <div class="table-wrap board-table-wrap" style="max-height:none"><table class="board-table" data-sortable>
   <caption class="visually-hidden">{{ _("Publicly funded schools with AP or IB, by school board") }}</caption>
   <thead><tr>
-    <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School board") }}</button></th>
     <th scope="col" data-sort="text"><button type="button">{{ _("School") }}</button></th>
+    <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School board") }}</button></th>
     <th scope="col" data-sort="text"><button type="button">{{ _("City or town") }}</button></th>
     <th scope="col" data-sort="num"><button type="button">{{ _("AP courses ({year})", year=ap_year) }}</button></th>
     <th scope="col" data-sort="text"><button type="button">{{ _("IB programmes") }}</button></th>
   </tr></thead>
   <tbody>
   {% for r in apib %}
-    <tr><td data-v="{{ r.board_name }}"><a href="{{ u('/board/' ~ r.board_number ~ '/') }}">{{ r.board_name }}</a></td>
-      <th scope="row" data-v="{{ r.name }}"><a href="{{ u('/school/' ~ r.bsid ~ '/') }}">{{ r.name }}</a></th>
+    <tr><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/school/' ~ r.bsid ~ '/') }}">{{ r.name }}</a></th>
+      <td data-v="{{ r.board_name }}" style="white-space:normal;min-width:110px"><a href="{{ u('/board/' ~ r.board_number ~ '/') }}">{{ r.board_name }}</a></td>
       <td data-v="{{ r.city or '' }}">{{ r.city or "—" }}</td>
       <td data-v="{{ r.ap if r.ap else (0.5 if r.ap_board else 0) }}" style="white-space:normal">{% if r.ap %}{{ r.ap }}{% if r.capstone %} · {{ _("Capstone") }}{% endif %}{% if r.ap_board %}<span class="small muted" style="display:block">{{ _("also on the board’s list") }}</span>{% endif %}{% elif r.ap_board %}{{ _("On the board’s list") }}{% else %}—{% endif %}</td>
       <td data-v="{{ r.ib|join(',') or ('~' if r.ib_board else '') }}" style="white-space:normal">{% if r.ib %}{{ ib_names(r.ib) }}{% if r.ib_board %}<span class="small muted" style="display:block">{{ _("also on the board’s list") }}</span>{% endif %}{% elif r.ib_board %}{{ _("On the board’s list") }}{% else %}—{% endif %}</td></tr>

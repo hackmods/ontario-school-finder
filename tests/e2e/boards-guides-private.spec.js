@@ -116,7 +116,7 @@ test.describe("guides", () => {
     const reding = pub.filter({ hasText: "Bishop Paul Francis Reding" });
     await expect(reding).toContainText("Halton CDSB");
     await expect(reding).toContainText("Capstone");
-    await expect(reding.locator("a").nth(1)).toHaveAttribute("href", "/school/689726/");
+    await expect(reding.locator("th a")).toHaveAttribute("href", "/school/689726/");
     await expect(pub.filter({ hasText: "Christ the King Separate School" })).toContainText("Primary Years");
     const priv = page.locator("#private ~ .table-wrap").first().locator("tbody tr");
     // two rows mention MacLachlan College (the college and its lower school): take the one linked to 665698
@@ -184,12 +184,17 @@ test.describe("private schools: a directory, kept apart", () => {
   });
 
   test("a private school with AP or IB lists them, with the list each came from", async ({ page }) => {
-    await page.goto("/private-school/665698/"); // MacLachlan College, Oakville
-    await expect(page.locator("main")).toContainText("Primary Years, Middle Years");
-    await expect(page.locator('main a[href="https://www.ibschoolsofontario.ca/schools/"]')).toHaveCount(1);
+    await page.goto("/private-school/665698/"); // MacLachlan College Lower School, Oakville
+    await expect(page.locator(".facts")).toContainText("Primary Years, Middle Years");
+    await expect(page.locator('.facts a[href="https://www.ibschoolsofontario.ca/schools/"]')).toHaveCount(1);
+    await expect(page.locator("#sources h2")).toHaveText("Sources");
+    await expect(page.locator("#sources")).toContainText(/IB Schools of Ontario member list, read on \d{4}-\d\d-\d\d/);
     await page.goto("/private-school/665266/");
     await expect(page.locator("main")).toContainText(/\d+ authorized courses in 2026-27/);
-    await expect(page.locator('main a[href="https://apcourseaudit.inflexion.org/ledger/"]')).toHaveCount(1);
+    await expect(page.locator('.facts a[href="https://apcourseaudit.inflexion.org/ledger/"]')).toHaveCount(1);
+    await expect(page.locator("#sources")).toContainText(/AP Course Ledger, College Board: authorized AP courses for 2026-27, read on/);
+    await page.goto("/private-school/882408/"); // no AP or IB: one source
+    await expect(page.locator("#sources h2")).toHaveText("Source");
   });
 
   test("the directory lists places first and finds a school by name; search and Compare never include private schools", async ({ page }) => {

@@ -72,8 +72,11 @@
 
 <section class="block" id="sources">
   <div class="wrap">
-    <h2>{{ _("Source") }}</h2>
+    {%- set ap_on = s.programs.ap and ap_source %}{% set ib_on = s.programs.ib and ib_source %}
+    <h2>{{ _("Sources") if ap_on or ib_on else _("Source") }}</h2>
     <p>{{ src.publisher }} · <a href="{{ src.landing }}" rel="noopener">{{ src.title }}</a> · <a href="{{ src.licence_url }}" rel="noopener">{{ src.licence }}</a> · {{ _("retrieved {date}", date=src.retrieved) }}</p>
+    {% if ap_on %}<p>{{ _h('<a href="{url}" rel="noopener">AP Course Ledger</a>, College Board: authorized AP courses for {year}, read on {date}.', url=ap_source.url, year=ap_source.year, date=ap_source.retrieved) }}</p>{% endif %}
+    {% if ib_on %}<p>{{ _h('<a href="{url}" rel="noopener">IB Schools of Ontario</a> member list, read on {date}.', url=ib_source.url, date=ib_source.retrieved) }}</p>{% endif %}
     <p class="small muted">{{ _h('Schools report these details to the Ministry themselves. If something is wrong, the school corrects it with the Ministry; if this page differs from the Ministry’s list, <a href="{url}">tell us</a>.', url=u('/corrections/')) }}</p>
   </div>
 </section>

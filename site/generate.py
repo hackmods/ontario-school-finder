@@ -973,6 +973,7 @@ class Site:
                     description=clip(_("{name}, a private school{where}: address, grades level and whether it offers Ontario diploma credits. The Ministry publishes no results for private schools.", name=s["name"], where=where), 160),
                     crumbs=[(_("Private schools"), "/private-schools/"), (s["name"], None)], ld=[{k: v for k, v in ld.items() if v}],
                     s=s, addr=addr, level=self.PRIVATE_LEVEL[s["level"]], city=city, has_fsa=s.get("fsa") in self.fsas, src=self.private_source,
+                    ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                     others=self.private_rows([x for x in self.private_by_city.get(slug, []) if x is not s][:12]) if slug else [],
                     n_others=max(0, len(self.private_by_city.get(slug, [])) - 1) if slug else 0,
                     map_json=json.dumps({"fsa": s["name"], "boundary": None, "schools": pts}, separators=(",", ":")).replace("</", "<\\/"))
