@@ -206,9 +206,12 @@ def test_student_experience_keeps_withheld_and_levels_apart(schools):
 
 def test_sources_record_licence_status_period_and_retrieval_separately(sources):
     for sid, x in sources.items():
-        assert x["licence_status"] in ("open", "no-licence-stated", "pending-permission", "link-only", "unavailable"), sid
+        assert x["licence_status"] in ("open", "no-licence-stated", "pending-permission", "link-only", "facts-only", "unavailable"), sid
         assert "year" in x and "retrieved" in x and "release" in x
     assert sources["nutrition-2017-12"]["historical"] is True
     assert sources["sif-2024-25"]["release"] == "preliminary"
     assert sources["efis-fs-2024-25"]["licence_status"] == "no-licence-stated"
     assert all(x["licence_status"] == "pending-permission" for k, x in sources.items() if k.startswith("bdy-"))
+    # AP and IB lists: only which schools offer the program is copied (no licence stated)
+    assert sources["ap-ledger-2026-27"]["licence_status"] == "facts-only"
+    assert sources["ibso-schools"]["licence_status"] == "facts-only"

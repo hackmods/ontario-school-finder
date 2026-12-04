@@ -76,6 +76,16 @@ def record(source_id: str, *, url: str, path: Path | None, note: str = "", resp:
 
 # Set by ``python -m pipeline.build --refresh``: cached files are kept, but each one is checked with the
 # publisher once per run (a conditional request when the server gave an ETag or Last-Modified date).
+def record_snapshot(source_id: str, *, url: str, path: Path, retrieved: str, note: str = "") -> dict:
+    """Manifest entry for a committed snapshot (a source read by hand or in a browser, not downloadable):
+    ``retrieved`` is the date it was read, not the date of this build."""
+    entry = record(source_id, url=url, path=path, note=note)
+    m = _load_manifest()
+    m[source_id]["retrieved"] = retrieved
+    _save_manifest(m)
+    return {**entry, "retrieved": retrieved}
+
+
 REVALIDATE = False
 _revalidated: set[str] = set()
 

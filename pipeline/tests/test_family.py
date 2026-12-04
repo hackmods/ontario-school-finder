@@ -155,7 +155,7 @@ def test_board_file_schema(path):
         for lv in r.get("applies", []):
             assert lv in ("elementary", "secondary"), r["id"]
         if r.get("program"):
-            assert r["program"] in ("french-immersion", "extended-french", "shsm"), r["id"]
+            assert r["program"] in ("french-immersion", "extended-french", "shsm", "ap", "ib"), r["id"]
         # "couldn't check" (the board's page couldn't be read) is a kind of not_found, never a claim about the board
         if r.get("unchecked"):
             assert r["kind"] == "not_found" and r["unchecked"] is True, r["id"]
@@ -169,7 +169,7 @@ def test_board_file_schema(path):
         assert re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", d["decided"]) and d["schools"] and d["match"], d["id"]
         assert d["kind"] == "decision" and d["topic"] in family.BoardInfo.TOPICS, d["id"]
     for lst in b.get("school_programs") or []:
-        assert lst["program"] in ("french-immersion", "extended-french") and lst["url"].startswith("https://") and lst["schools"]
+        assert lst["program"] in ("french-immersion", "extended-french", "ap", "ib") and lst["url"].startswith("https://") and lst["schools"]
         assert all(re.fullmatch(r"\d{6}", x) for x in lst["schools"])
     if DISTRICT.fullmatch(b["board"]):
         missing = set(family.BoardInfo.TOPICS) - {r["topic"] for r in b["records"]}

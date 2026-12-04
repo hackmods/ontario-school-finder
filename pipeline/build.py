@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, config, eras, fetch, geo, loaders, parse, report, sources
+from . import boundaries, config, eras, fetch, geo, loaders, parse, programs, report, sources
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -258,6 +258,12 @@ def _build(clean: bool = False) -> dict:
     log(f"loading {sources.SHSM_RESOURCE['id']} (Specialist High Skills Majors)")
     shsm = loaders.load_shsm(sources.SHSM_RESOURCE)
     rep.count(sources.SHSM_RESOURCE["id"], shsm["stats"]["programs"], f"SHSM programs at {shsm['stats']['schools']} schools")
+    log(f"loading {sources.AP_RESOURCE['id']} (Advanced Placement)")
+    ap = loaders.load_ap_ledger(sources.AP_RESOURCE)
+    rep.count(sources.AP_RESOURCE["id"], ap["stats"]["schools"], f"schools with {ap['stats'].get('courses', 0)} authorized AP courses")
+    log(f"loading {sources.IBSO_RESOURCE['id']} (International Baccalaureate)")
+    ibso = loaders.load_ibso(sources.IBSO_RESOURCE)
+    rep.count(sources.IBSO_RESOURCE["id"], ibso["stats"]["members"], "IB Schools of Ontario members")
     eqao_open = {}
     for res in sources.EQAO_OPEN_RESOURCES:
         log(f"loading {res['id']} (EQAO open data)")
@@ -601,6 +607,26 @@ def _build(clean: bool = False) -> dict:
             "nutrition": {"meals": meals, "year": sources.NUTRITION_RESOURCE["year"], "source_id": sources.NUTRITION_RESOURCE["id"]} if meals else None,
         }
         s["earlyon_in_fsa"] = len(eo_by_fsa.get(s["fsa"], []))
+    # ---------------- programs: Advanced Placement, International Baccalaureate (matched by address, then name) ----------------
+    private = programs.load_private()
+    matcher = programs.Matcher(programs.candidates(schools, private))
+    overrides = programs.load_overrides()
+    ap_m = programs.match_rows("ap", ap["rows"], matcher, overrides)
+    ib_m = programs.match_rows("ib", ibso["rows"], matcher, overrides)
+    apr, ibr = sources.AP_RESOURCE, sources.IBSO_RESOURCE
+    ap_entry = lambda r: {"courses": r["courses"], "last_year_only": r["last_year_only"], "capstone": r["capstone"], "delivery": r["delivery"], "name_on_list": r["name"],
+                          "year": apr["year"], "source_id": apr["id"]}
+    ib_entry = lambda r: {"programmes": r["programmes"], "name_on_list": r["name"], "source_id": ibr["id"]}
+    for s in schools:
+        a, i = ap_m["matched"].get(s["bsid"]), ib_m["matched"].get(s["bsid"])
+        s["programs"]["ap"] = ap_entry(a) if a else None
+        s["programs"]["ib"] = ib_entry(i) if i else None
+    private_programs = {}
+    for key, m, entry in (("ap", ap_m, ap_entry), ("ib", ib_m, ib_entry)):
+        for pid, r in m["matched"].items():
+            if pid.startswith("private:"):
+                private_programs.setdefault(pid.split(":", 1)[1], {})[key] = entry(r)
+    rep.ap_ib = {"ap": ap_m, "ib": ib_m, "private": len(private_programs)}
     known = {s["bsid"] for s in schools}
     rep.programs = {
         "fsl_matched": sum(1 for s in schools if s["programs"]["fsl"]),
@@ -861,6 +887,7 @@ def _build(clean: bool = False) -> dict:
                               "questions": list(eqao_sq[res["id"]]["questions"].values()),
                               "history": sq_history[res["id"]]}
     write_outputs(schools, boards, fsas, src_table, census, rep, [y for y, _ in eqao_years_all], prov_median, sq_meta)
+    (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
     rep.write(config.REPORT, schools=schools, boards=boards, fsas=fsas, sources_table=src_table)
     log(f"done in {rep.elapsed}s: {len(schools)} schools, {len(boards)} boards, {len(fsas)} FSAs")
@@ -1035,9 +1062,12 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         "fi": 1 if (s["programs"]["fsl"] or {}).get("immersion") else None,
         "ef": 1 if (s["programs"]["fsl"] or {}).get("extended") else None,
         "sh": len(s["programs"]["shsm"]["sectors"]) if s["programs"]["shsm"] else None,
+        # authorized AP courses this school year; IB programmes offered ("MYP,DP")
+        "ap": len(s["programs"]["ap"]["courses"]) if s["programs"]["ap"] else None,
+        "ib": ",".join(s["programs"]["ib"]["programmes"]) if s["programs"]["ib"] else None,
     } for s in sorted(schools, key=lambda s: s["name"])]
     for r in idx:  # program flags only where true: most schools have none, so don't ship thousands of nulls
-        for k in ("fi", "ef", "sh"):
+        for k in ("fi", "ef", "sh", "ap", "ib"):
             if r[k] is None:
                 del r[k]
     dump(out / "schools-index.json", idx)
@@ -1098,16 +1128,19 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         w = csv.writer(fh)
         cols = ["bsid", "name", "board_number", "board_name", "board_type", "language", "level", "grades", "special", "address",
                 "city", "postal_code", "fsa", "lat", "lon", "geocoded", "phone", "email", "website", "status", "date_open"]
-        # program flags come from their own files (FSL list, SHSM list, the 2017 nutrition list): see programs_source_ids
-        extra = ["french_immersion", "extended_french", "core_french", "fsl_list_year", "shsm_sectors",
-                 "nutrition_program_historical", "class_size_status", "nearest_school_area"]
+        # program flags come from their own files (FSL list, SHSM list, AP Course Ledger, IB Schools of Ontario,
+        # the 2017 nutrition list): see programs_source_ids
+        extra = ["french_immersion", "extended_french", "core_french", "fsl_list_year", "shsm_sectors", "ap_courses", "ap_list_year",
+                 "ib_programmes", "nutrition_program_historical", "class_size_status", "nearest_school_area"]
         w.writerow(cols + ["source_id"] + extra + ["programs_source_ids"])
         yn = {True: "yes", False: "no", None: ""}
         for s in schools:
             f, sh, nu = s["programs"]["fsl"], s["programs"]["shsm"], s["programs"]["nutrition"]
+            ap, ib = s["programs"]["ap"], s["programs"]["ib"]
             w.writerow([s.get(c) for c in cols] + [s["contact_source"]] + [
                 yn[f["immersion"]] if f else "", yn[f["extended"]] if f else "", yn[f["core"]] if f else "", f["year"] if f else "",
                 "; ".join(x["sector"] for x in sh["sectors"]) if sh else "",
+                "; ".join(ap["courses"]) if ap else "", ap["year"] if ap else "", " ".join(ib["programmes"]) if ib else "",
                 f"historically listed ({nu['year']}): {', '.join(nu['meals'])}; current availability unverified" if nu else "",
                 s["class_size_status"]["status"], s["proximity_area"],
                 " ".join(p["source_id"] for p in s["programs"].values() if p)])

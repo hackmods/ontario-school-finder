@@ -77,12 +77,18 @@ board doesn't publish it.
 
 ### Board program lists (`school_programs`)
 
-Only when the board publishes an explicit list of its French Immersion (or Extended French) schools:
+Only when the board publishes an explicit list of its French Immersion (or Extended French) schools, or of the
+secondary schools that run Advanced Placement (`"program": "ap"`) or International Baccalaureate (`"program": "ib"`):
 
 ```json
 { "program": "french-immersion", "title": "<page title>", "url": "<page>", "verified": "YYYY-MM-DD",
   "schools": { "<bsid>": "<name as the board lists it> (<city>)" } }
 ```
+
+For `ap`, list only schools the board says teach AP courses (usually Grades 11-12). A school listed only for
+"AP Prep" / "Pre-AP" (Grades 9-10) or only for AP exam self-study is **not** an AP school here: leave it out and
+name it in `notes.doubts`. For `ib`, list schools the board says run an IB programme (Diploma, Middle Years,
+Primary Years or Career-related); a "pre-IB" Grade 9-10 stream at a Diploma school counts as that school.
 
 Match each listed school to exactly one school in your input file by name **and** city, checked against its grade
 range and level. If a name could match two schools, or none, leave it out and put it in `notes.unmatched_list_names`.

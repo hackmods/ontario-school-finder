@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-11-27 02:45 UTC in 211 s.
+Generated 2026-12-04 02:25 UTC in 173 s.
 
 ## Output
 
@@ -55,6 +55,8 @@ Generated 2026-11-27 02:45 UTC in 211 s.
 | classsize-2025-26 | 3930 | school-years of elementary class lists | 2026-11-27 | https://data.ontario.ca/dataset/c43b5632-599b-43d1-86b5-2439f3d68c93/resource/6f67ef06-a420-47cb-bf6b-2621adc2ffb0/download/2025-26_elementary_class_sizes_open_data1.xlsx |
 | fsl-2024-25 | 4336 | English-language schools with French program flags | 2026-11-27 | https://data.ontario.ca/dataset/0743f4d3-64bb-4b76-b9fc-51743c7a7f46/resource/3b211d55-85b6-4f35-ac54-58e2d2452372/download/schools_offering_fsl_2425_en.txt |
 | shsm-2025-26 | 2660 | SHSM programs at 736 schools | 2026-11-27 | https://data.ontario.ca/dataset/8ee79eb8-9e2c-4fb0-a2a5-51f54f2f383f/resource/e2336170-94cb-475f-8ada-0a0250dc258a/download/shsm_2025-26_program_list_en.csv |
+| ap-ledger-2026-27 | 156 | schools with 1027 authorized AP courses | 2026-12-03 | https://apcourseaudit.inflexion.org/ledger/ |
+| ibso-schools | 95 | IB Schools of Ontario members | 2026-12-04 | https://www.ibschoolsofontario.ca/schools/ |
 | eqao-g3-2025-26 | 3626 | schools in EQAO's file | 2026-11-27 | https://www.eqao.com/wp-content/uploads/2026/10/Grade-3-2025-2026-Achievement-Results.zip |
 | eqao-g6-2025-26 | 3453 | schools in EQAO's file | 2026-11-27 | https://www.eqao.com/wp-content/uploads/2026/10/Grade-6-2025-2026-Achievement-Results.zip |
 | eqao-g9-2025-26 | 824 | schools in EQAO's file | 2026-11-27 | https://www.eqao.com/wp-content/uploads/2026/10/Grade-9-2025-2026-Achievement-Results.zip |
@@ -577,12 +579,21 @@ Drawn only for regular schools families attend by neighbourhood. Not drawn: imme
 
 ## Licences of the files used
 
-Published openly by the government, no licence stated: 1 files; Open licence: 68 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
+Facts from a public list, no licence stated: only which schools offer the program is copied: 2 files; Published openly by the government, no licence stated: 1 files; Open licence: 68 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
 
 ## Programs (French as a second language, SHSM)
 
 - Schools with French program flags: 4269; school numbers in the file but not in the school list: 67 (003592, 020878, 044706, 064305, 114373, 180213, 186395, 208367, 337899, 359861, 368807, 398055…)
 - Schools with SHSM programs: 734; not in the school list: 2 (705446, 707523)
+
+## Programs (Advanced Placement, International Baccalaureate)
+
+Matched by street address and postal code, then by exact name in the same city. Rows below were not matched:
+settle each in pipeline/programs/overrides.json (a school number, "private:<number>", or null for not a school we list).
+
+- AP Course Ledger: 155 matched (97 public, 58 private; by address 147, name 2, override 4, postal 2), 0 unresolved, 1 set aside by hand
+- IB Schools of Ontario: 92 matched (65 public, 27 private; by address 81, name 4, override 2, postal 5), 0 unresolved, 3 set aside by hand
+- Private schools with AP or IB: 85
 
 ## Other gaps
 

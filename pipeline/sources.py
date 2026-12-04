@@ -16,6 +16,7 @@ LICENCE_STATUS = {
     "no-licence-stated": "Published openly by the government, no licence stated",
     "pending-permission": "No licence stated: shown while we ask the publisher for permission, removed on request",
     "link-only": "Linked, not copied (no licence to republish)",
+    "facts-only": "Facts from a public list, no licence stated: only which schools offer the program is copied",
     "unavailable": "Not available to download",
 }
 
@@ -263,6 +264,28 @@ DATASETS: dict[str, dict] = {
         "licence_status": "open",
         "cadence": "Yearly, each autumn",
     },
+    "ap_ledger": {
+        "brief_no": 22,
+        "title": "AP Course Ledger (authorized Advanced Placement courses)",
+        "publisher": "College Board",
+        "landing": "https://apcourseaudit.inflexion.org/ledger/",
+        "licence": ("No licence stated: a public search of authorized courses. Only which Ontario schools offer which AP courses is copied, read in a browser", "https://apcourseaudit.inflexion.org/ledger/"),
+        "used_for": "Added for parents: which schools (public, Catholic, French-language and private) have College Board-authorized Advanced Placement courses this school year, and which courses.",
+        "status": "used",
+        "licence_status": "facts-only",
+        "cadence": "Yearly; the Ledger is updated each November for the current school year",
+    },
+    "ibso": {
+        "brief_no": 23,
+        "title": "IB Schools of Ontario member schools",
+        "publisher": "IB Schools of Ontario",
+        "landing": "https://www.ibschoolsofontario.ca/schools/",
+        "licence": ("No licence stated: the association's public member list. Only which schools offer which IB programmes is copied", "https://www.ibschoolsofontario.ca/schools/"),
+        "used_for": "Added for parents: which schools offer International Baccalaureate programmes (Primary Years, Middle Years, Diploma, Career-related). Membership-based, so an IB school that is not a member is missing.",
+        "status": "used",
+        "licence_status": "facts-only",
+        "cadence": "Whenever the association updates its list; read on each rebuild",
+    },
     "attendance": {
         "brief_no": 11,
         "title": "Board-published attendance boundaries",
@@ -431,6 +454,8 @@ def all_resources() -> list[dict]:
     out.append({**FSL_ENROL_RESOURCE, "dataset": "fsl_enrol"})
     out.append({**EARLYON_RESOURCE, "dataset": "earlyon"})
     out.append({**NUTRITION_RESOURCE, "dataset": "nutrition"})
+    out.append({**AP_RESOURCE, "dataset": "ap_ledger"})
+    out.append({**IBSO_RESOURCE, "dataset": "ibso"})
     for r in BOUNDARY_LAYERS:
         out.append({**r, "dataset": "attendance"})
     out.append({**FSA_RESOURCE, "dataset": "fsa_boundary"})
@@ -538,6 +563,20 @@ EARLYON_RESOURCE = dict(
     id="earlyon-2026-11", year="November 2026",
     url="https://data.ontario.ca/dataset/70611b4f-807a-4a28-b227-d0ff75986c26/resource/77660aeb-f583-4814-9a0c-72756b78f5c0/download/locationlist_-_en_-_prod_-_nov_5th_2026_-_open_data_extract.xlsx",
 )
+# Advanced Placement: the College Board's AP Course Ledger, Canada > Ontario, read in a browser (the Ledger is a
+# search page with no public download) into a committed snapshot. Refresh each November for the new school year.
+AP_RESOURCE = dict(
+    id="ap-ledger-2026-27", year="2026-27", local="pipeline/programs/ap-ledger-2026-27.json",
+    url="https://apcourseaudit.inflexion.org/ledger/",
+    note="Read in a browser (Country Canada, Province Ontario); only authorized AP courses for the school year are used",
+)
+# International Baccalaureate: the IB Schools of Ontario member table (one HTML table with DP/MYP/PYP/CP flags).
+IBSO_RESOURCE = dict(
+    id="ibso-schools", label="member list",
+    url="https://www.ibschoolsofontario.ca/schools/",
+    note="Membership-based: an IB World School that is not a member is not listed",
+)
+
 NUTRITION_RESOURCE = dict(
     id="nutrition-2017-12", year="December 2017",
     url="https://files.ontario.ca/opendata/dataset_snp_siteinfo_csv_20171206.csv",
