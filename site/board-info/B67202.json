@@ -268,6 +268,16 @@
         "835099": "Nicholson Catholic College (Belleville)",
         "841358": "St Paul Catholic Secondary School (Trenton)"
       }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate",
+      "url": "https://www.alcdsb.on.ca/apps/pages/ib",
+      "verified": "2026-12-03",
+      "schools": {
+        "752932": "Regiopolis-Notre Dame Catholic High School (Kingston)",
+        "835099": "Nicolson Catholic College (Belleville)"
+      }
     }
   ],
   "schools": {

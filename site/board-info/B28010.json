@@ -294,6 +294,25 @@
         "490822": "Boreal Public School (Sault Ste. Marie)",
         "958050": "Superior Heights C&VS (Sault Ste. Marie)"
       }
+    },
+    {
+      "program": "ap",
+      "title": "Advanced Placement",
+      "url": "https://www.adsb.on.ca/advanced-placement",
+      "verified": "2026-12-03",
+      "schools": {
+        "953148": "White Pines C & VS (Sault Ste Marie)",
+        "958050": "Superior Heights C & VS (Sault Ste. Marie)"
+      }
+    },
+    {
+      "program": "ib",
+      "title": "International Baccalaureate (IB) Programme",
+      "url": "https://www.adsb.on.ca/ib-1753897006661",
+      "verified": "2026-12-03",
+      "schools": {
+        "920533": "Korah Collegiate (Sault Ste Marie)"
+      }
     }
   ]
 }

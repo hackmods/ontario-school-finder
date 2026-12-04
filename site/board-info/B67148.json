@@ -381,6 +381,19 @@
         "776726": "St. Benedict CSS (Cambridge)",
         "786217": "St. David CSS (Waterloo)"
       }
+    },
+    {
+      "program": "ap",
+      "title": "Advanced Placement (AP)",
+      "url": "https://www.wcdsb.ca/programs-and-services/advanced-placement/",
+      "verified": "2026-12-03",
+      "schools": {
+        "732320": "Monsignor Doyle CSS (Cambridge)",
+        "753009": "Resurrection CSS (Kitchener)",
+        "776726": "St. Benedict CSS (Cambridge)",
+        "786217": "St. David CSS (Waterloo)",
+        "832103": "St. Marys HS (Kitchener)"
+      }
     }
   ],
   "decisions": [

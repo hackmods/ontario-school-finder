@@ -347,7 +347,7 @@ def build(fsa_gdf, geo_dir, log=print) -> dict:
             # nothing below is published for First Nation schools by Ontario; the community holds it
             "eqao": [], "enrolment": [], "grade_enrolment": [], "context": None, "class_size": [],
             "class_size_status": {"status": "held_by_community"},
-            "programs": {"fsl": None, "shsm": None, "nutrition": None},
+            "programs": {"fsl": None, "shsm": None, "nutrition": None, "ap": None, "ib": None},
             "student_experience": [], "official_area": None, "nearest_area": None,
             "immersion_only": False, "proximity_area": "first_nation",
         })

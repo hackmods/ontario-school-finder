@@ -23,6 +23,11 @@ names (schools, boards, cities, document titles) and numbers as they are.
 | French-language school | école de langue française |
 | French as a second language (FSL) | français langue seconde (FLS) |
 | Specialist High Skills Major (SHSM) | Majeure Haute Spécialisation (MHS) |
+| Advanced Placement (AP) | Placement avancé (AP); keep "AP" and the College Board course names in English |
+| AP Course Ledger | AP Course Ledger (keep the name) |
+| International Baccalaureate (IB) | Baccalauréat International (IB) |
+| IB Primary Years / Middle Years / Diploma / Career-related | Primaire / Intermédiaire / Diplôme / Orientation professionnelle (short forms of Programme primaire, Programme d'éducation intermédiaire, Programme du diplôme, Programme à orientation professionnelle) |
+| IB Schools of Ontario | IB Schools of Ontario (keep the name) |
 | special education | éducation de l'enfance en difficulté |
 | SEAC | comité consultatif pour l'enfance en difficulté (CCED) |
 | IEP | plan d'enseignement individualisé (PEI) |

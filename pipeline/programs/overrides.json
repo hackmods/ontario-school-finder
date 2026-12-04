@@ -1,0 +1,25 @@
+{
+  "_about": "AP and IB list rows the matcher can't settle on its own (see pipeline/programs.py). Key: <source>|<name on the list>|<city on the list>. Value: an Ontario school number, \"private:<Ministry number>\" for a private school, or null for a row that is not a school we list (null rows are counted, not reported). Say why in _why.",
+  "_why": {
+    "ib|Lower Canada College|QC H4A 2M5": "A Montreal school that is a member of the Ontario association; not in Ontario.",
+    "ib|TFS - Canada's International School|Toronto": "The Toronto French School's current name; same address as the Ministry's private school list entry.",
+    "ib|Conseil des écoles catholique du Centre-Est|Ottawa": "A whole school board (CECCE) is the member, not one school; the list doesn't say which of its schools run which programme.",
+    "ib|Conseil des écoles publiques de l'Est de l'Ontario|Ottawa": "A whole school board (CEPEO) is the member, not one school; the list doesn't say which of its schools run the programme.",
+    "ap|Amberson High School|Markham": "Two private schools are registered at 7100 Birchmount Road; the Ministry's \"Amberson High School\" has the Ledger's exact name (the other is Amberson College High School, suite 202).",
+    "ap|AY Jackson Secondary School|Kanata": "A.Y. Jackson Secondary School, same street address (the Ledger writes AY).",
+    "ap|Miniversity Academy Toronto|Markham": "Not in the Ministry's private school list (checked December 2026) under this name or address.",
+    "ap|Ontario Virtual School|Toronto": "The Ministry lists this online school as OVS at the same address (2 Sheppard Ave E, suite 1501).",
+    "ap|Bayview Glen School|Toronto": "The Ledger gives the elementary campus address (275 Duncan Mill Rd); the Ministry lists the school that teaches high school grades as Bayview Glen, 85 Moatfield Dr.",
+    "ib|St. Judes Academy|Mississauga": "The Ministry lists St. Jude's Academy twice: an elementary school at 2150 Torquay Mews (the address on the IB list) and the secondary school, with no address given. The Diploma Programme is for Grades 11-12, so the row goes to the secondary school."
+  },
+  "ap|AY Jackson Secondary School|Kanata": "890243",
+  "ap|Amberson High School|Markham": "private:884298",
+  "ap|Bayview Glen School|Toronto": "private:887188",
+  "ap|Miniversity Academy Toronto|Markham": null,
+  "ap|Ontario Virtual School|Toronto": "private:665804",
+  "ib|Conseil des écoles catholique du Centre-Est|Ottawa": null,
+  "ib|Conseil des écoles publiques de l'Est de l'Ontario|Ottawa": null,
+  "ib|Lower Canada College|QC H4A 2M5": null,
+  "ib|St. Judes Academy|Mississauga": "private:883829",
+  "ib|TFS - Canada's International School|Toronto": "private:887072"
+}

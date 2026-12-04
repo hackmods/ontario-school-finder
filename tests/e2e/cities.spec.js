@@ -33,6 +33,8 @@ test.describe("city and town pages", () => {
     expect(Number(await cell.textContent())).toBe(await page.locator("#g-english-public-elementary .tiles > li").count());
     await expect(page.locator("#schools")).toContainText("White Oaks");
     await expect(page.locator("#programs #french-immersion a.row-link").first()).toBeVisible();
+    await expect(page.locator("#programs #ap a.row-link").first()).toBeVisible(); // Oakville has AP schools
+    await expect(page.locator('#programs .block-intro a[href="/guides/ap-ib-schools/"]')).toHaveCount(1);
     await expect(page.locator("#boards")).toContainText("Halton DSB");
     await expect(page.locator("#postal-areas a").first()).toHaveAttribute("href", /^\/fsa\/L6[A-Z]\/$/);
     await expect(page.locator("#nearby-places")).toContainText("Burlington");

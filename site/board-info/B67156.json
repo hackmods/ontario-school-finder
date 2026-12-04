@@ -287,6 +287,21 @@
       "verified": "2026-11-26"
     }
   ],
+  "school_programs": [
+    {
+      "program": "ap",
+      "title": "About Us",
+      "url": "https://www.niagaracatholic.ca/board/about_us",
+      "verified": "2026-12-03",
+      "schools": {
+        "690791": "Blessed Trinity (Grimsby)",
+        "715247": "Holy Cross (St Catharines)",
+        "726087": "Lakeshore Catholic (Port Colborne)",
+        "740195": "Notre Dame (Welland)",
+        "761710": "Saint Paul (Niagara Falls)"
+      }
+    }
+  ],
   "decisions": [
     {
       "id": "ncdsb-nf-boundary-2026",

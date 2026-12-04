@@ -22,6 +22,7 @@ class Report:
         self.relocated: list[dict] = []
         self.class_size: dict = {}
         self.programs: dict = {}
+        self.ap_ib: dict = {}
         self.boundaries: dict = {}
         self.eqao_open: dict = {}
         self.eqao_sq: dict = {}
@@ -184,6 +185,21 @@ class Report:
                   + (f" ({', '.join(pg['fsl_unmatched'][:12])}{'…' if len(pg['fsl_unmatched']) > 12 else ''})" if pg["fsl_unmatched"] else ""),
                   f"- Schools with SHSM programs: {pg['shsm_matched']}; not in the school list: {len(pg['shsm_unmatched'])}"
                   + (f" ({', '.join(pg['shsm_unmatched'][:12])}{'…' if len(pg['shsm_unmatched']) > 12 else ''})" if pg["shsm_unmatched"] else ""), ""]
+        if self.ap_ib:
+            L += ["## Programs (Advanced Placement, International Baccalaureate)", "",
+                  "Matched by street address and postal code, then by exact name in the same city. Rows below were not matched:",
+                  "settle each in pipeline/programs/overrides.json (a school number, \"private:<number>\", or null for not a school we list).", ""]
+            for key, title in (("ap", "AP Course Ledger"), ("ib", "IB Schools of Ontario")):
+                m = self.ap_ib[key]
+                pub = sum(1 for i in m["matched"] if not i.startswith("private:"))
+                how = ", ".join(f"{k} {v}" for k, v in sorted(m["how"].items()))
+                L.append(f"- {title}: {len(m['matched'])} matched ({pub} public, {len(m['matched']) - pub} private; by {how or 'nothing'}), "
+                         f"{len(m['unresolved'])} unresolved, {m['ignored']} set aside by hand")
+                for u in m["unresolved"]:
+                    r = u["row"]
+                    L.append(f"  - `{key}|{r['name']}|{r.get('city') or ''}` ({r.get('address') or 'no address'}): {u['why']}"
+                             + (f"; candidates {', '.join(u['candidates'][:5])}" if u["candidates"] else ""))
+            L += [f"- Private schools with AP or IB: {self.ap_ib['private']}", ""]
         L += ["## Other gaps", "",
               f"- Schools with a licensed child care site at the same address: {self.childcare_at_school}",
               f"- Schools not in the current contact list: {sum(1 for s in schools if s['status'] != 'open')}",

@@ -345,6 +345,15 @@
         "810916": "St. Joseph's (St. Thomas)",
         "831190": "St. Mary's (Woodstock)"
       }
+    },
+    {
+      "program": "ib",
+      "title": "Schools",
+      "url": "https://www.ldcsb.ca/apps/pages/schools",
+      "verified": "2026-12-03",
+      "schools": {
+        "695734": "Catholic Central (London)"
+      }
     }
   ]
 }

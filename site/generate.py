@@ -290,6 +290,8 @@ class Site:
         self.env.filters["listing"] = listing
         self.env.filters["grades"] = grades_text
         self.env.filters["date_text"] = date_text
+        self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)
+        self.env.globals["ap_year"] = family.AP_YEAR
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
         self.env.filters.update(num=lambda v, d=None: i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
@@ -713,24 +715,35 @@ class Site:
         """Program flags for a map point, the same short keys as the search index (popups show badges from them)."""
         f = (s.get("programs") or {}).get("fsl") or {}
         sh = (s.get("programs") or {}).get("shsm")
+        ap, ib = (s.get("programs") or {}).get("ap"), (s.get("programs") or {}).get("ib")
+        listed = self.info.board_listed(s)
         out = {"lang": (s.get("language") or "")[:1], "fi": 1 if f.get("immersion") else 0, "ef": 1 if f.get("extended") else 0,
-               "sh": len(sh["sectors"]) if sh else 0, "fb": 1 if "french-immersion" in self.info.board_listed(s) else 0}
+               "sh": len(sh["sectors"]) if sh else 0, "ap": len(ap["courses"]) if ap else 0, "ib": ",".join(ib["programmes"]) if ib else "",
+               **self.board_flags(listed)}
         return {k: v for k, v in out.items() if v}
+
+    # Search-index and map-point flags for programs a school's board lists it under (from site/board-info),
+    # next to the official lists' flags: fb = French Immersion, eb = Extended French, apb = AP, ibb = IB.
+    BOARD_FLAGS = {"french-immersion": "fb", "extended-french": "eb", "ap": "apb", "ib": "ibb"}
+
+    def board_flags(self, listed: dict) -> dict:
+        return {flag: 1 for prog, flag in self.BOARD_FLAGS.items() if prog in listed}
 
     def board_records(self, board: str) -> dict:
         return self.info.for_board(board)
 
     def index_with_board_lists(self) -> int:
-        """Add board-listed programs to the search index the browser loads (/data/schools-index.json):
-        fb = the school's board lists it as a French Immersion school (shown even when the Ministry's
-        preliminary FSL list doesn't flag it, so search, maps and the school page agree)."""
+        """Add board-listed programs to the search index the browser loads (/data/schools-index.json), the
+        BOARD_FLAGS keys (fb = the board lists it as a French Immersion school, shown even when the Ministry's
+        preliminary FSL list doesn't flag it), so search, maps and the school page agree."""
         p = DIST / "data" / "schools-index.json"
         idx = load(p)
         n = 0
         for r in idx:
             s = self.schools.get(r["id"])
-            if s and "french-immersion" in self.info.board_listed(s):
-                r["fb"] = 1
+            flags = self.board_flags(self.info.board_listed(s)) if s else {}
+            if flags:
+                r.update(flags)
                 n += 1
         p.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         # Compare reads each school's JSON: give it the same practical facts the school page shows
@@ -1052,6 +1065,11 @@ class Site:
                 s = self.private.get(num)
                 if s and s.get("website") and status in ("dead", "parked", "elsewhere"):
                     s["website"], s["website_hidden"] = None, j.get("checked")
+        # AP and IB lists matched to private schools by the pipeline (pipeline/programs.py)
+        pp = DATA / "private-programs.json"
+        programs = json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else {}
+        for num, s in self.private.items():
+            s["programs"] = programs.get(num) or {}
         self.private_by_city, self.private_by_fsa = defaultdict(list), defaultdict(list)
         for s in sorted(self.private.values(), key=lambda s: plain(s["name"])):
             if s.get("city"):
@@ -1083,6 +1101,7 @@ class Site:
                     description=clip(_("{name}, a private school{where}: address, grades level and whether it offers Ontario diploma credits. The Ministry publishes no results for private schools.", name=s["name"], where=where), 160),
                     crumbs=[(_("Private schools"), "/private-schools/"), (s["name"], None)], ld=[{k: v for k, v in ld.items() if v}],
                     s=s, addr=addr, level=self.PRIVATE_LEVEL[s["level"]], city=city, has_fsa=s.get("fsa") in self.fsas, src=self.private_source,
+                    ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                     others=self.private_rows([x for x in self.private_by_city.get(slug, []) if x is not s][:12]) if slug else [],
                     n_others=max(0, len(self.private_by_city.get(slug, [])) - 1) if slug else 0,
                     map_json=json.dumps({"fsa": s["name"], "boundary": None, "schools": pts}, separators=(",", ":")).replace("</", "<\\/"))
@@ -1119,17 +1138,45 @@ class Site:
         collected = set(self.info.boards)
         not_collected = [{"number": b["number"], "name": b["name"]} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"]))
                          if b["number"] not in collected and b.get("language") == "English" and len(b["schools"]) > 3]
+        # AP and IB: every school a provincial list (AP Course Ledger, IB Schools of Ontario) or its board's own list
+        # names, by board; private schools apart. Offering a program, never results.
+        apib = []
+        for s in self.schools.values():
+            pr, bl = s.get("programs") or {}, self.info.board_listed(s)
+            ap, ib = pr.get("ap"), pr.get("ib")
+            if not (ap or ib or "ap" in bl or "ib" in bl):
+                continue
+            apib.append({"bsid": s["bsid"], "name": s["name"], "city": s.get("city"), "board_number": s["board_number"], "board_name": s["board_name"],
+                         "system": s["system"], "level": s["level"], "ap": len(ap["courses"]) if ap else 0, "ap_board": "ap" in bl,
+                         "capstone": bool(ap and ap.get("capstone")), "ib": ib["programmes"] if ib else [], "ib_board": "ib" in bl})
+        apib.sort(key=lambda r: (plain(r["board_name"]), plain(r["name"])))
+        apib_private = []
+        for s in sorted(self.private.values(), key=lambda s: plain(s["name"])):
+            ap, ib = s["programs"].get("ap"), s["programs"].get("ib")
+            if ap or ib:
+                apib_private.append({"number": s["number"], "name": s["name"], "city": s.get("city"), "ap": len(ap["courses"]) if ap else 0,
+                                     "capstone": bool(ap and ap.get("capstone")), "ib": ib["programmes"] if ib else []})
+        systems = [k for k in self.meta["systems"] if any(r["system"] == k for r in apib)]
+        apib_counts = [{"label": self.meta["systems"][k], "ap": sum(1 for r in apib if r["system"] == k and (r["ap"] or r["ap_board"])),
+                        "ib": sum(1 for r in apib if r["system"] == k and (r["ib"] or r["ib_board"]))} for k in systems]
+        apib_lists = sorted(({"number": num, "name": by_number[num]["name"], "program": lst["program"], "title": lst["title"], "url": lst["url"],
+                              "verified": lst["verified"], "n": len(lst["schools"])}
+                             for num, lists in self.info.lists.items() if num in by_number for lst in lists if lst["program"] in ("ap", "ib")),
+                            key=lambda r: (plain(r["name"]), r["program"]))
         pages = [
             ("reading-eqao-results", "guide-eqao.html", _("How to read EQAO results"), _("What the Grade 3, 6, 9 and 10 assessments measure, what “provincial standard” means, why small schools swing, and why 2021-22 started a new trend line.")),
             ("comparing-schools-without-rankings", "guide-rankings.html", _("Comparing schools without rankings"), _("Why this site doesn’t rank schools, what EQAO says about rankings, and four fairer ways to compare.")),
             ("french-immersion-by-board", "guide-fi.html", _("French Immersion entry grades by school board"), _("The grade French Immersion starts in at each Ontario English-language board, with a link to the board’s own page and the date it was read.")),
+            ("ap-ib-schools", "guide-ap-ib.html", _("Advanced Placement and IB schools"), _("Which Ontario schools have College Board-authorized Advanced Placement courses or an International Baccalaureate programme, by school board, with private schools listed apart.")),
         ]
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
         self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
-                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, and French Immersion entry grades by board."))
+                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, and AP and IB schools."))
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
+                        apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists,
+                        ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
                         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
                              "dateModified": (self.meta.get("data_updated") or "")[:10], "author": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
@@ -1157,7 +1204,7 @@ class Site:
             groups[(s["system"], s["level"])].append(e)
             if inside:
                 for b in badges:
-                    if b["key"] in ("french-immersion", "extended-french", "shsm"):
+                    if b["key"] in ("french-immersion", "extended-french", "shsm", "ap", "ib"):
                         progs[b["key"]].append(e)
         glist = []
         for system in SYSTEM_ORDER:
@@ -1166,7 +1213,8 @@ class Site:
                 if items:
                     glist.append({"system": system, "system_label": self.meta["systems"][system], "level": level, "entries": items,
                                   "count": sum(1 for x in items if x["inside"])})
-        prog_titles = {"french-immersion": _("French Immersion"), "extended-french": _("Extended French"), "shsm": _("Specialist High Skills Major (SHSM)")}
+        prog_titles = {"french-immersion": _("French Immersion"), "extended-french": _("Extended French"), "shsm": _("Specialist High Skills Major (SHSM)"),
+                       "ap": _("Advanced Placement (AP)"), "ib": _("International Baccalaureate (IB)")}
         plist = [{"key": k, "title": prog_titles[k], "entries": sorted(progs[k], key=lambda x: x["name"])} for k in prog_titles if progs.get(k)]
         boards = Counter((s["board_number"], s["board_name"]) for s in own if s["board_number"])
         blist = [{"number": num, "name": name, "count": k} for (num, name), k in sorted(boards.items(), key=lambda kv: (-kv[1], kv[0][1]))]
@@ -1293,7 +1341,7 @@ class Site:
         sections = {
             "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
                       "/first-nation-schools/", "/for-first-nations/",
-                      "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/"],
+                      "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/", "/guides/ap-ib-schools/"],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
             "areas": [f"/fsa/{f}/" for f in self.fsas],

@@ -84,10 +84,10 @@ test.describe("printing a school page", () => {
 });
 
 test.describe("guides", () => {
-  test("the index lists three guides and each has its sources", async ({ page }) => {
+  test("the index lists four guides and each has its sources", async ({ page }) => {
     const errors = watch(page);
     await page.goto("/guides/");
-    await expect(page.locator("a.guide-card")).toHaveCount(3);
+    await expect(page.locator("a.guide-card")).toHaveCount(4);
     await page.goto("/guides/reading-eqao-results/");
     await expect(page.locator("h1")).toHaveText("How to read EQAO results");
     await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", /^https:\/\/www\.eqao\.com\//);
@@ -104,6 +104,34 @@ test.describe("guides", () => {
     await expect(halton.locator("td").first()).toContainText("Grade 2");
     await expect(halton.locator("td a")).toHaveAttribute("href", /^https:\/\/www\.hdsb\.ca\//);
     await expect(page.locator("#not-read ~ .cols").last()).toContainText("Toronto DSB");
+  });
+
+  test("AP and IB schools: by board, private schools apart, offering not results, both sources linked", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto("/guides/ap-ib-schools/");
+    await expect(page.locator("h1")).toHaveText("Advanced Placement and IB schools");
+    await expect(page.locator("#what ~ ul").first()).toContainText("not a results measure");
+    const pub = page.locator("#table ~ .table-wrap").first().locator("tbody tr");
+    expect(await pub.count()).toBeGreaterThan(80);
+    const reding = pub.filter({ hasText: "Bishop Paul Francis Reding" });
+    await expect(reding).toContainText("Halton CDSB");
+    await expect(reding).toContainText("Capstone");
+    await expect(reding.locator("th a")).toHaveAttribute("href", "/school/689726/");
+    await expect(pub.filter({ hasText: "Christ the King Separate School" })).toContainText("Primary Years");
+    const priv = page.locator("#private ~ .table-wrap").first().locator("tbody tr");
+    // two rows mention MacLachlan College (the college and its lower school): take the one linked to 665698
+    await expect(priv.filter({ has: page.locator('a[href="/private-school/665698/"]') })).toContainText("Primary Years, Middle Years");
+    await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", "https://apcourseaudit.inflexion.org/ledger/");
+    await expect(page.locator(".guide-sources a").nth(1)).toHaveAttribute("href", "https://www.ibschoolsofontario.ca/schools/");
+    // sorting by AP courses puts the most first
+    await page.locator("#table ~ .table-wrap").first().getByRole("button", { name: /AP courses/ }).click();
+    const first = Number((await pub.first().locator("td").nth(2).innerText()).match(/^\d+/)?.[0]);
+    expect(first).toBeGreaterThan(15);
+    await page.goto("/fr/guides/ap-ib-schools/");
+    await expect(page.locator("html")).toHaveAttribute("lang", /^fr/);
+    await expect(page.locator("h1")).not.toHaveText("Advanced Placement and IB schools");
+    expect(await (await page.request.get("/sitemaps/pages-en.xml")).text()).toContain("/guides/ap-ib-schools/</loc>");
+    expect(errors).toEqual([]);
   });
 });
 
@@ -155,9 +183,24 @@ test.describe("private schools: a directory, kept apart", () => {
     if (await page.locator("#private").count()) await expect(page.locator("#private")).toContainText("Private schools");
   });
 
+  test("a private school with AP or IB lists them, with the list each came from", async ({ page }) => {
+    await page.goto("/private-school/665698/"); // MacLachlan College Lower School, Oakville
+    await expect(page.locator(".facts")).toContainText("Primary Years, Middle Years");
+    await expect(page.locator('.facts a[href="https://www.ibschoolsofontario.ca/schools/"]')).toHaveCount(1);
+    await expect(page.locator("#sources h2")).toHaveText("Sources");
+    await expect(page.locator("#sources")).toContainText(/IB Schools of Ontario member list, read on \d{4}-\d\d-\d\d/);
+    await page.goto("/private-school/665266/");
+    await expect(page.locator("main")).toContainText(/\d+ authorized courses in 2026-27/);
+    await expect(page.locator('.facts a[href="https://apcourseaudit.inflexion.org/ledger/"]')).toHaveCount(1);
+    await expect(page.locator("#sources")).toContainText(/AP Course Ledger, College Board: authorized AP courses for 2026-27, read on/);
+    await page.goto("/private-school/882408/"); // no AP or IB: one source
+    await expect(page.locator("#sources h2")).toHaveText("Source");
+  });
+
   test("the directory lists places first and finds a school by name; search and Compare never include private schools", async ({ page }) => {
     await page.goto("/private-schools/");
     await expect(page.locator(".note").first()).toContainText("No test results");
+    await expect(page.locator('.note a[href="/guides/ap-ib-schools/#private"]')).toHaveCount(1);
     await expect(page.locator("[data-filter-reveal]")).toBeHidden();
     await page.fill("[data-filter-input]", "3sixty");
     await expect(page.locator("[data-filter-item]:visible")).toHaveCount(1);
@@ -170,7 +213,7 @@ test.describe("private schools: a directory, kept apart", () => {
 
   test("phone: private, guide and board-facing pages don't spill sideways", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const url of ["/private-school/882408/", "/private-schools/", "/guides/", "/guides/french-immersion-by-board/", "/for-school-boards/", "/whats-new/", "/fr/private-school/882408/", "/fr/for-school-boards/"]) {
+    for (const url of ["/private-school/882408/", "/private-schools/", "/guides/", "/guides/french-immersion-by-board/", "/guides/ap-ib-schools/", "/for-school-boards/", "/whats-new/", "/fr/private-school/882408/", "/fr/for-school-boards/"]) {
       await page.goto(url);
       expect(await noSpill(page), url).toBe(true);
     }
@@ -186,6 +229,7 @@ test.describe("the new pages can be found", () => {
     await expect(page.locator('main a[href="/for-school-boards/"]')).toBeVisible();
     await page.goto("/corrections/");
     await expect(page.locator('main a[href="/for-school-boards/"]')).toBeVisible();
+    await expect(page.locator("#programs")).toContainText("renews them with the College Board");
     await page.goto("/data/");
     await expect(page.locator("main")).toContainText("its own CSV download");
     await page.goto("/compare/");

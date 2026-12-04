@@ -1,0 +1,3056 @@
+{
+ "_about": "College Board AP Course Ledger, Country Canada, Province Ontario, school year 2026-27, read in a browser one school page at a time (the Ledger has no public download). Facts only: which school has which authorized AP course. courses = authorized for 2026-27; last_year_only = authorized for 2025-26 but not (yet) for 2026-27. Refresh each November (see docs/HANDOFF.md).",
+ "source": {
+  "url": "https://apcourseaudit.inflexion.org/ledger/",
+  "school_year": "2026-27",
+  "retrieved": "2026-12-03",
+  "note": "Read in a browser: the Ledger's search (Canada, Ontario, 2026-27) listed 156 schools; each school's Authorized AP Courses page was read."
+ },
+ "rows": [
+  {
+   "ai": "826403",
+   "name": "Abbey Park High School",
+   "address": "1455 Glen Abbey Gate",
+   "city": "Oakville",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "English Literature and Composition"
+   ],
+   "last_year_only": [
+    "Physics 1",
+    "Physics 2",
+    "Seminar"
+   ]
+  },
+  {
+   "ai": "826979",
+   "name": "Academie Saint Cecile International School",
+   "address": "925 Cousineau Rd",
+   "city": "Windsor",
+   "postal": "N9G 1V8",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Psychology"
+   ],
+   "last_year_only": [
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "665499",
+   "name": "Ace Acumen Heights North York Campus",
+   "address": "1440 Don Mills Rd Unit 101",
+   "city": "North York",
+   "postal": "M3B 3M1",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Statistics"
+   ],
+   "last_year_only": [
+    "Chinese Language and Culture"
+   ]
+  },
+  {
+   "ai": "817498",
+   "name": "Al-Risala Academy",
+   "address": "1224 Dundas St E Unit 15",
+   "city": "Mississauga",
+   "postal": "L4Y 4A2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus BC",
+    "Chemistry",
+    "Physics C: Mechanics"
+   ],
+   "last_year_only": [
+    "Physics 1",
+    "Precalculus"
+   ]
+  },
+  {
+   "ai": "826032",
+   "name": "Albert College",
+   "address": "160 Dundas St W",
+   "city": "Belleville",
+   "postal": "K8P 1A6",
+   "delivery": "in person",
+   "courses": [
+    "Computer Science A",
+    "English Language and Composition",
+    "World History: Modern"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826070",
+   "name": "Aldershot Secondary School",
+   "address": "50 Fairwood Pl W",
+   "city": "Burlington",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "English Language and Composition",
+    "Environmental Science",
+    "French Language and Culture",
+    "Music Theory",
+    "Precalculus"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826936",
+   "name": "All Saints Catholic Secondary School",
+   "address": "3001 Country Lane",
+   "city": "Whitby",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "392028",
+   "name": "Amberson High School",
+   "address": "7100 Birchmount Rd",
+   "city": "Markham",
+   "postal": "L3R 4H2",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Precalculus"
+   ],
+   "last_year_only": [
+    "Chemistry"
+   ]
+  },
+  {
+   "ai": "826396",
+   "name": "Appleby College",
+   "address": "540 Lakeshore Rd W",
+   "city": "Oakville",
+   "postal": "L6K 3P1",
+   "delivery": "in person",
+   "courses": [
+    "Business with Personal Finance",
+    "Computer Science A",
+    "English Language and Composition",
+    "French Language and Culture",
+    "Physics 1",
+    "Research"
+   ],
+   "last_year_only": [
+    "African American Studies",
+    "Art History",
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Chinese Language and Culture",
+    "Computer Science Principles",
+    "English Literature and Composition",
+    "Environmental Science",
+    "Human Geography",
+    "Macroeconomics",
+    "Music Theory",
+    "Physics 2",
+    "Precalculus",
+    "Psychology",
+    "Seminar",
+    "Spanish Language and Culture",
+    "Statistics",
+    "United States History",
+    "World History: Modern"
+   ]
+  },
+  {
+   "ai": "826216",
+   "name": "Assumption College School",
+   "address": "257 Shellard Lane",
+   "city": "Brantford",
+   "postal": "N3T 0M7",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "Calculus AB"
+   ]
+  },
+  {
+   "ai": "826068",
+   "name": "Assumption Secondary School",
+   "address": "3230 Woodward Ave",
+   "city": "Burlington",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Comparative Government and Politics",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Human Geography",
+    "Physics 1",
+    "Research",
+    "Seminar"
+   ],
+   "last_year_only": [
+    "French Language and Culture",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826251",
+   "name": "AY Jackson Secondary School",
+   "address": "150 Abbeyhill Dr",
+   "city": "Kanata",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826277",
+   "name": "Bayridge Secondary School",
+   "address": "1059 Taylor-Kidd Blvd",
+   "city": "Kingston",
+   "postal": "K7M 6J9",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Computer Science A"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826034",
+   "name": "Bayside Secondary School",
+   "address": "1247 Old Highway 2",
+   "city": "Belleville",
+   "postal": "K8R 0B1",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "French Language and Culture",
+    "World History: Modern"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826959",
+   "name": "Bayview Glen School",
+   "address": "275 Duncan Mill Rd",
+   "city": "Toronto",
+   "postal": "M3B 3H9",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Comparative Government and Politics",
+    "Computer Science A",
+    "Drawing",
+    "Environmental Science",
+    "European History",
+    "Human Geography",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "Psychology",
+    "Research",
+    "Seminar",
+    "Statistics",
+    "United States History"
+   ],
+   "last_year_only": [
+    "French Language and Culture",
+    "Spanish Language and Culture"
+   ]
+  },
+  {
+   "ai": "826576",
+   "name": "Bishop Alexander Carter School",
+   "address": "539 Francis St",
+   "city": "Hanmer",
+   "postal": "P3P 1E6",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826231",
+   "name": "Bishop Allen Academy",
+   "address": "721 Royal York Rd",
+   "city": "Etobicoke",
+   "postal": "M8Y 2T3",
+   "delivery": "in person and online",
+   "courses": [
+    "Biology",
+    "Chemistry",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Physics 1",
+    "Psychology"
+   ],
+   "last_year_only": [
+    "Calculus AB"
+   ]
+  },
+  {
+   "ai": "826755",
+   "name": "Bishop Marrocco Thomas Merton Catholic Secondary School And Regional Arts Centre",
+   "address": "1515 Bloor Street West",
+   "city": "Toronto",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "English Literature and Composition"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Chemistry",
+    "Physics 1"
+   ]
+  },
+  {
+   "ai": "826327",
+   "name": "Bishop Paul Francis Reding Catholic Secondary School",
+   "address": "1120 Main St E",
+   "city": "Milton",
+   "postal": "L9T 6H7",
+   "delivery": "in person",
+   "courses": [
+    "Computer Science A",
+    "French Language and Culture",
+    "Research",
+    "Seminar",
+    "Statistics",
+    "World History: Modern"
+   ],
+   "last_year_only": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science Principles",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "European History",
+    "Human Geography",
+    "Physics 1",
+    "Precalculus",
+    "United States History"
+   ]
+  },
+  {
+   "ai": "826198",
+   "name": "Bishop Ryan Catholic Secondary School",
+   "address": "1824 Rymal Rd E",
+   "city": "Hannon",
+   "postal": "L0R 1P0",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Chemistry"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826756",
+   "name": "Bishop Strachan School",
+   "address": "298 Lonsdale Rd",
+   "city": "Toronto",
+   "postal": "M4V 1X2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Research",
+    "Seminar",
+    "Statistics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826264",
+   "name": "Blessed Trinity Secondary School",
+   "address": "145 Livingston Ave",
+   "city": "Grimsby",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "2-D Art and Design",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826758",
+   "name": "Bloor Collegiate Institute",
+   "address": "90 Croatia St",
+   "city": "Toronto",
+   "postal": "M6H 0G4",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "2-D Art and Design",
+    "Chemistry",
+    "European History",
+    "Physics C: Mechanics"
+   ]
+  },
+  {
+   "ai": "826911",
+   "name": "Bluevale Collegiate Institute",
+   "address": "80 Bluevale St N",
+   "city": "Waterloo",
+   "postal": "N2J 3R5",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Chemistry",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826949",
+   "name": "Brebeuf College School",
+   "address": "211 Steeles Avenue East",
+   "city": "Willowdale",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "English Language and Composition"
+   ],
+   "last_year_only": [
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826455",
+   "name": "Bronte College Senior Campus",
+   "address": "88 Bronte College Crt",
+   "city": "Mississauga",
+   "postal": "L5B 1M9",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Art History",
+    "Calculus AB",
+    "Calculus BC",
+    "Drawing",
+    "Microeconomics",
+    "Physics 1",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Precalculus"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Chemistry",
+    "Chinese Language and Culture",
+    "English Literature and Composition",
+    "Macroeconomics",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826420",
+   "name": "Cairine Wilson Secondary School",
+   "address": "975 Orleans Blvd",
+   "city": "Gloucester",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Chemistry"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826298",
+   "name": "Cambridge International Academy",
+   "address": "1-300 Water St",
+   "city": "Whitby",
+   "postal": "L1N 9J2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Human Geography",
+    "Precalculus",
+    "United States History",
+    "World History: Modern"
+   ],
+   "last_year_only": [
+    "Calculus AB",
+    "Chemistry"
+   ]
+  },
+  {
+   "ai": "823430",
+   "name": "Canada Cambridge Academy",
+   "address": "1001 Denison St Unit 102",
+   "city": "Markham",
+   "postal": "L3R 2Z6",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "112853",
+   "name": "CanSTEM Education Private School",
+   "address": "Unit 10 Plaza 1 350 Rutherford Rd South",
+   "city": "Brampton",
+   "postal": "L6W 4N6",
+   "delivery": "in person and online",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Art History",
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Environmental Science",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Statistics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826199",
+   "name": "Cathedral High School",
+   "address": "30 Wentworth St N",
+   "city": "Hamilton",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Physics 1"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826058",
+   "name": "Central Peel Secondary School",
+   "address": "32 Kennedy Rd N",
+   "city": "Brampton",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Physics 1",
+    "Psychology",
+    "Research",
+    "Seminar"
+   ],
+   "last_year_only": [
+    "Drawing",
+    "French Language and Culture",
+    "Physics 2",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826772",
+   "name": "Central Toronto Academy",
+   "address": "570 Shaw St",
+   "city": "Toronto",
+   "postal": "M6G 3L6",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "197415",
+   "name": "Century Private School",
+   "address": "11181 Yonge St",
+   "city": "Richmond Hill",
+   "postal": "L4S 1L2",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Statistics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826775",
+   "name": "Chaminade College School",
+   "address": "490 Queens Dr",
+   "city": "Toronto",
+   "postal": "M6L 1M8",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826499",
+   "name": "Christ The King Catholic Secondary School",
+   "address": "161 Guelph St",
+   "city": "Georgetown",
+   "postal": "L7G 4A1",
+   "delivery": "in person",
+   "courses": [
+    "English Literature and Composition",
+    "European History"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Human Geography",
+    "Physics 1"
+   ]
+  },
+  {
+   "ai": "826770",
+   "name": "Cornerstone Montessori Preparatory School",
+   "address": "177 Beverley St",
+   "city": "Toronto",
+   "postal": "M5T 1Y7",
+   "delivery": "in person",
+   "courses": [
+    "English Literature and Composition"
+   ],
+   "last_year_only": [
+    "Physics 1"
+   ]
+  },
+  {
+   "ai": "826749",
+   "name": "Corpus Christi Catholic Secondary School",
+   "address": "5150 Upper Middle Rd",
+   "city": "Burlington",
+   "postal": "L7L 0E5",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "English Literature and Composition",
+    "Physics 1",
+    "Seminar"
+   ],
+   "last_year_only": [
+    "Chemistry"
+   ]
+  },
+  {
+   "ai": "826255",
+   "name": "Country Day School",
+   "address": "13415 Dufferin St",
+   "city": "King City",
+   "postal": "L7B 1K5",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Comparative Government and Politics",
+    "English Literature and Composition",
+    "Macroeconomics",
+    "Microeconomics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826956",
+   "name": "Crescent School",
+   "address": "2365 Bayview Ave",
+   "city": "Toronto",
+   "postal": "M2L 1A2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "English Literature and Composition",
+    "Environmental Science",
+    "French Language and Culture",
+    "Human Geography",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Research",
+    "Seminar",
+    "Statistics"
+   ],
+   "last_year_only": [
+    "Chinese Language and Culture"
+   ]
+  },
+  {
+   "ai": "826771",
+   "name": "Crestwood Preparatory College",
+   "address": "217 Brookbanks Dr",
+   "city": "Toronto",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Business with Personal Finance",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "European History",
+    "French Language and Culture",
+    "Microeconomics",
+    "Physics 1",
+    "Precalculus",
+    "Spanish Language and Culture",
+    "United States History"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826778",
+   "name": "De La Salle College",
+   "address": "131 Farnham Ave",
+   "city": "Toronto",
+   "postal": "M4V 1H7",
+   "delivery": "in person",
+   "courses": [
+    "Chemistry",
+    "French Language and Culture",
+    "Macroeconomics",
+    "Microeconomics"
+   ],
+   "last_year_only": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Computer Science A",
+    "Computer Science Principles",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "European History",
+    "Physics 1",
+    "Precalculus",
+    "Psychology",
+    "Research",
+    "Seminar",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826826",
+   "name": "Discovery Academy",
+   "address": "10030 Yonge St",
+   "city": "Richmond Hill",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826124",
+   "name": "Downsview Secondary School",
+   "address": "7 Hawksdale Rd",
+   "city": "North York",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Seminar"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826912",
+   "name": "Dr Frank J Hayden Secondary School",
+   "address": "3040 Tim Dobbie Dr",
+   "city": "Burlington",
+   "postal": "L7M 0M3",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB"
+   ],
+   "last_year_only": [
+    "Chemistry",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Physics 1"
+   ]
+  },
+  {
+   "ai": "826244",
+   "name": "Earl of March Secondary School",
+   "address": "No 4 the Pkwy",
+   "city": "Kanata",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Chemistry",
+    "Computer Science A",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "European History",
+    "French Language and Culture",
+    "Physics 1",
+    "Physics 2",
+    "United States History"
+   ]
+  },
+  {
+   "ai": "826929",
+   "name": "Ecole Ronald-Marion",
+   "address": "2235 Rd Brock",
+   "city": "Pickering",
+   "postal": "L1X 0K2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Language and Composition",
+    "French Language and Culture",
+    "Precalculus",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "829698",
+   "name": "Ecole Secondaire David Saint Jacques",
+   "address": "80 Burlington Dr",
+   "city": "Kitchener",
+   "postal": "N2B 1T5",
+   "delivery": "in person",
+   "courses": [
+    "Calculus BC",
+    "Chemistry"
+   ],
+   "last_year_only": [
+    "Calculus AB",
+    "Computer Science A",
+    "French Language and Culture",
+    "Precalculus"
+   ]
+  },
+  {
+   "ai": "826253",
+   "name": "Ecole Secondaire De Lamothe-Cadillac",
+   "address": "1775 Totten St",
+   "city": "Windsor",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Chemistry",
+    "French Language and Culture"
+   ],
+   "last_year_only": [
+    "Biology",
+    "English Language and Composition"
+   ]
+  },
+  {
+   "ai": "826953",
+   "name": "Ecole Secondaire Etienne-Brule",
+   "address": "300 Rd Banbury",
+   "city": "Toronto",
+   "postal": "M2L 2V3",
+   "delivery": "in person",
+   "courses": [
+    "English Language and Composition",
+    "English Literature and Composition"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Chemistry",
+    "European History",
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826218",
+   "name": "Ecole Secondaire Norval-Morrisseau",
+   "address": "51 Rue Wright",
+   "city": "Richmond Hill",
+   "postal": "L4C 4A2",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Chemistry",
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826179",
+   "name": "Elton Academy",
+   "address": "2 East Beaver Creek Rd Bldg 4",
+   "city": "Richmond Hill",
+   "postal": "L4B 2N3",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC"
+   ],
+   "last_year_only": [
+    "Chinese Language and Culture",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826985",
+   "name": "Father Bressani Catholic High School",
+   "address": "250 Ansley Grove Rd",
+   "city": "Woodbridge",
+   "postal": "L4L 3W4",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Physics 1",
+    "Physics 2",
+    "Precalculus",
+    "United States History"
+   ],
+   "last_year_only": [
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826575",
+   "name": "Father Henry Carr Catholic Secondary School",
+   "address": "1760 Martin Grove Rd",
+   "city": "Etobicoke",
+   "postal": "M9V 3S4",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Physics 1"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826152",
+   "name": "Father John Redmond Catholic High School",
+   "address": "28 Colonel Samuel Smith Park Drive",
+   "city": "Etobicoke",
+   "postal": "M8V 4B7",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826541",
+   "name": "Fletchers Meadow Secondary School",
+   "address": "10750 Chinguacousy Rd",
+   "city": "Brampton",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Chemistry"
+   ],
+   "last_year_only": [
+    "Seminar"
+   ]
+  },
+  {
+   "ai": "826181",
+   "name": "Garth Webb Secondary School",
+   "address": "2820 Westoak Trails Blvd",
+   "city": "Oakville",
+   "postal": "L6M 4W2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "English Literature and Composition",
+    "Macroeconomics",
+    "Precalculus",
+    "World History: Modern"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826230",
+   "name": "Georges P Vanier High School",
+   "address": "100 Macklin St N",
+   "city": "Hamilton",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "French Language and Culture"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Chemistry",
+    "Psychology"
+   ]
+  },
+  {
+   "ai": "826952",
+   "name": "Georges Vanier Secondary School",
+   "address": "3000 Don Mills Rd",
+   "city": "North York",
+   "postal": "M2J 3B6",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Physics 1",
+    "Precalculus"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826159",
+   "name": "Georgian Bay District Secondary School",
+   "address": "925 Hugel Ave",
+   "city": "Midland",
+   "postal": "L4R 1X8",
+   "delivery": "in person",
+   "courses": [
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826799",
+   "name": "Greenwood College School",
+   "address": "443 Mount Pleasant Rd",
+   "city": "Toronto",
+   "postal": "M4S 2L8",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "820610",
+   "name": "Halton Raakel School",
+   "address": "7481 Woodbine Ave Unit 205",
+   "city": "Markham",
+   "postal": "L3R 2W1",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Business with Personal Finance",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Comparative Government and Politics",
+    "Computer Science A",
+    "English Language and Composition",
+    "Environmental Science",
+    "Human Geography",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Mechanics",
+    "Psychology",
+    "Research",
+    "Seminar",
+    "United States History",
+    "World History: Modern"
+   ],
+   "last_year_only": [
+    "Chinese Language and Culture",
+    "French Language and Culture",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826804",
+   "name": "Havergal College",
+   "address": "1451 Ave Rd",
+   "city": "Toronto",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Computer Science Principles",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Environmental Science",
+    "French Language and Culture",
+    "Microeconomics",
+    "Psychology",
+    "Research",
+    "Seminar",
+    "Statistics",
+    "United States History",
+    "World History: Modern"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826207",
+   "name": "Hillfield Strathallan College",
+   "address": "299 Fennell Ave W",
+   "city": "Hamilton",
+   "postal": "L9C 1G3",
+   "delivery": "in person",
+   "courses": [
+    "Human Geography"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Chinese Language and Culture",
+    "English Literature and Composition",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics C: Mechanics"
+   ]
+  },
+  {
+   "ai": "826599",
+   "name": "Holy Cross Secondary School",
+   "address": "460 Linwell Rd",
+   "city": "St Catharines",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "Environmental Science",
+    "Precalculus",
+    "Seminar"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826474",
+   "name": "Holy Trinity Catholic Secondary School",
+   "address": "2420 Sixth Line",
+   "city": "Oakville",
+   "postal": "L6H 5Z8",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "European History",
+    "French Language and Culture",
+    "Human Geography",
+    "Physics 1",
+    "Research",
+    "Seminar"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826583",
+   "name": "Holy Trinity School",
+   "address": "11300 Bayview Ave",
+   "city": "Richmond Hill",
+   "postal": "L4S 1L4",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Human Geography"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "821376",
+   "name": "Hudson College",
+   "address": "21 Ascot Ave",
+   "city": "Toronto",
+   "postal": "M6E 1E6",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826429",
+   "name": "Iroquois Ridge High School",
+   "address": "1123 Glenashton Dr",
+   "city": "Oakville",
+   "postal": "L6H 5M1",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "French Language and Culture",
+    "Physics 1",
+    "Physics 2",
+    "Precalculus"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826573",
+   "name": "Jaya International High School",
+   "address": "204-3105 Dundas St W",
+   "city": "Mississauga",
+   "postal": "L5L 3R8",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2"
+   ],
+   "last_year_only": [
+    "Calculus BC",
+    "Chinese Language and Culture",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826969",
+   "name": "Jean Augustine Secondary School",
+   "address": "500 Elbern Markell Dr",
+   "city": "Brampton",
+   "postal": "L6X 5L3",
+   "delivery": "in person",
+   "courses": [
+    "Business with Personal Finance",
+    "English Language and Composition",
+    "French Language and Culture",
+    "Physics 2",
+    "Precalculus",
+    "Psychology",
+    "Seminar"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Chemistry",
+    "World History: Modern"
+   ]
+  },
+  {
+   "ai": "826342",
+   "name": "John Fraser Secondary School",
+   "address": "2665 Erin Centre Blvd",
+   "city": "Mississauga",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Human Geography",
+    "Macroeconomics",
+    "Physics 1",
+    "Precalculus",
+    "Psychology",
+    "Seminar",
+    "World History: Modern"
+   ],
+   "last_year_only": [
+    "French Language and Culture",
+    "Research"
+   ]
+  },
+  {
+   "ai": "826412",
+   "name": "Kingsway College",
+   "address": "1200 Leland Rd",
+   "city": "Oshawa",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Precalculus"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826138",
+   "name": "La Citadelle International Academy of Arts & Science",
+   "address": "36 Scarsdale Rd",
+   "city": "North York",
+   "postal": "M3B 2R7",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "English Literature and Composition",
+    "Physics 1",
+    "Psychology"
+   ],
+   "last_year_only": [
+    "Chemistry"
+   ]
+  },
+  {
+   "ai": "826294",
+   "name": "Lakefield College School",
+   "address": "4391 County Rd 29",
+   "city": "Lakefield",
+   "postal": "K0L 2H0",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Biology",
+    "Business with Personal Finance",
+    "Calculus AB",
+    "Chemistry",
+    "Comparative Government and Politics",
+    "Computer Science Principles",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Human Geography",
+    "Microeconomics",
+    "Physics 1",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Research",
+    "Seminar",
+    "Statistics"
+   ],
+   "last_year_only": [
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826545",
+   "name": "Lakeshore Catholic High School",
+   "address": "150 Janet St",
+   "city": "Port Colborne",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "World History: Modern"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826702",
+   "name": "Lasalle Secondary School",
+   "address": "1545 Kennedy St",
+   "city": "Sudbury",
+   "postal": "P3A 2G1",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "English Literature and Composition",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826320",
+   "name": "London Central Secondary School",
+   "address": "509 Waterloo St",
+   "city": "London",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "English Literature and Composition",
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826816",
+   "name": "Loretto Abbey High School",
+   "address": "101 Mason Blvd",
+   "city": "Toronto",
+   "postal": "M5M 3E2",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "Music Theory"
+   ]
+  },
+  {
+   "ai": "826267",
+   "name": "Loyalist Collegiate And Vocational Institute",
+   "address": "153 Van Order Dr",
+   "city": "Kingston",
+   "postal": "K7M 1B9",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus BC",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Physics C: Mechanics",
+    "Statistics"
+   ],
+   "last_year_only": [
+    "Chemistry",
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "176965",
+   "name": "Lynn-Rose College",
+   "address": "7310 Rapistan Crt",
+   "city": "Mississauga",
+   "postal": "L5N 6L8",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science Principles",
+    "English Literature and Composition",
+    "Human Geography",
+    "Physics 1",
+    "Precalculus"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826538",
+   "name": "Maclachlan College - Upper School",
+   "address": "2794 South Sheridan Way",
+   "city": "Oakville",
+   "postal": "L6J 7T4",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Computer Science A",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "European History",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "000087",
+   "name": "Maplewood Academy",
+   "address": "28 Fairlawn Ave",
+   "city": "Toronto",
+   "postal": "M5M 1S7",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC",
+    "Macroeconomics",
+    "Microeconomics",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826131",
+   "name": "Marc Garneau Collegiate Institute",
+   "address": "135 Overlea Blvd",
+   "city": "North York",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Business with Personal Finance",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Environmental Science",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Psychology",
+    "United States History",
+    "World History: Modern"
+   ],
+   "last_year_only": [
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826346",
+   "name": "Markham District High School",
+   "address": "89 Church St",
+   "city": "Markham",
+   "postal": "L3P 2M3",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826347",
+   "name": "Markville Secondary School",
+   "address": "1000 Carlton Rd",
+   "city": "Markham",
+   "postal": "L3P 7P5",
+   "delivery": "in person",
+   "courses": [
+    "Chemistry",
+    "English Language and Composition",
+    "European History",
+    "Microeconomics"
+   ],
+   "last_year_only": [
+    "Calculus AB",
+    "Human Geography"
+   ]
+  },
+  {
+   "ai": "826239",
+   "name": "Martingrove Collegiate Institute",
+   "address": "50 Winterton Dr",
+   "city": "Etobicoke",
+   "postal": "M9B 3G7",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1",
+    "Precalculus",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826705",
+   "name": "Marymount Academy",
+   "address": "165 D'youville St",
+   "city": "Sudbury",
+   "postal": "P3C 5E7",
+   "delivery": "in person",
+   "courses": [
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826424",
+   "name": "McCanny Secondary School",
+   "address": "1051 McNicoll Avenue",
+   "city": "Toronto",
+   "postal": "M1W 3W6",
+   "delivery": "in person",
+   "courses": [
+    "Art History",
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Chinese Language and Culture",
+    "Computer Science A",
+    "English Language and Composition",
+    "French Language and Culture"
+   ],
+   "last_year_only": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Comparative Government and Politics",
+    "Computer Science Principles",
+    "Drawing",
+    "English Literature and Composition",
+    "Environmental Science",
+    "European History",
+    "Human Geography",
+    "Latin",
+    "Macroeconomics",
+    "Microeconomics",
+    "Music Theory",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Psychology",
+    "Spanish Language and Culture",
+    "Spanish Literature and Culture",
+    "Statistics",
+    "U.S. Government and Politics",
+    "United States History",
+    "World History: Modern"
+   ]
+  },
+  {
+   "ai": "826375",
+   "name": "Mentor College",
+   "address": "40 Forest Ave",
+   "city": "Mississauga",
+   "postal": "L5G 1L1",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Comparative Government and Politics",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Statistics",
+    "United States History"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826356",
+   "name": "Milton District High School",
+   "address": "396 Williams Ave",
+   "city": "Milton",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Physics 1",
+    "Physics 2"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "211365",
+   "name": "Miniversity Academy Toronto",
+   "address": "208-8920 Woodbine Ave",
+   "city": "Markham",
+   "postal": "L3R 9W9",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Business with Personal Finance",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Chinese Language and Culture",
+    "Comparative Government and Politics",
+    "Computer Science Principles",
+    "Cybersecurity",
+    "English Literature and Composition",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Psychology",
+    "Research",
+    "Seminar",
+    "Statistics",
+    "United States History",
+    "World History: Modern"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826563",
+   "name": "Mississauga Secondary School",
+   "address": "550 Courtney Park Dr W",
+   "city": "Mississauga",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Physics 1",
+    "Physics 2",
+    "Precalculus"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826074",
+   "name": "Nelson High School",
+   "address": "4181 New St",
+   "city": "Burlington",
+   "postal": "L7L 1T3",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Drawing",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Human Geography",
+    "Physics 1",
+    "Physics 2",
+    "Precalculus",
+    "Psychology",
+    "World History: Modern"
+   ],
+   "last_year_only": [
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826634",
+   "name": "Newtons Grove School",
+   "address": "6850 Goreway Dr",
+   "city": "Mississauga",
+   "postal": "L4V 1V7",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "Microeconomics",
+    "Music Theory",
+    "Physics 1"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826247",
+   "name": "North Park Secondary School",
+   "address": "10 North Park Dr",
+   "city": "Brampton",
+   "postal": "L6S 3M1",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Chemistry",
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826837",
+   "name": "Northern Secondary School",
+   "address": "851 Mount Pleasant Rd",
+   "city": "Toronto",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Psychology",
+    "United States History",
+    "World History: Modern"
+   ],
+   "last_year_only": [
+    "Calculus AB",
+    "Computer Science A"
+   ]
+  },
+  {
+   "ai": "826917",
+   "name": "Notre Dame College",
+   "address": "64 Smith St",
+   "city": "Welland",
+   "postal": "L3C 4H4",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826841",
+   "name": "Notre Dame Secondary School",
+   "address": "12 Malvern Ave",
+   "city": "Toronto",
+   "postal": "M4E 3E1",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "English Language and Composition",
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "852414",
+   "name": "Oak Hill Academy",
+   "address": "1886 Governors Road",
+   "city": "Copetown",
+   "postal": "L0R 1J0",
+   "delivery": "in person",
+   "courses": [
+    "Calculus BC",
+    "Chemistry",
+    "Precalculus"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826399",
+   "name": "Oakville Trafalgar High School",
+   "address": "1460 Devon Rd",
+   "city": "Oakville",
+   "postal": "L6J 3L6",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Business with Personal Finance",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "French Language and Culture",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "United States History"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "622128",
+   "name": "One Direction Academy",
+   "address": "220 Lesmill Road",
+   "city": "Toronto",
+   "postal": "M3B 2T5",
+   "delivery": "in person and online",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC",
+    "Microeconomics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "070164",
+   "name": "Ontario Virtual School",
+   "address": "1501-2 Sheppard Ave E",
+   "city": "Toronto",
+   "postal": "M2N 5Y7",
+   "delivery": "online",
+   "courses": [
+    "Biology",
+    "Calculus BC",
+    "English Literature and Composition",
+    "Environmental Science",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 2",
+    "Precalculus",
+    "Psychology",
+    "Statistics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826762",
+   "name": "Our Lady Queen Of The World Catholic Academy",
+   "address": "10475 Bayview Ave",
+   "city": "Richmond Hill",
+   "postal": "L4C 3P2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1",
+    "Physics 2",
+    "Psychology",
+    "Seminar"
+   ],
+   "last_year_only": [
+    "Research"
+   ]
+  },
+  {
+   "ai": "826368",
+   "name": "Pickering College",
+   "address": "16945 Bayview Ave",
+   "city": "Newmarket",
+   "postal": "L3Y 4X2",
+   "delivery": "in person",
+   "courses": [
+    "Business with Personal Finance",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science Principles",
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "407180",
+   "name": "Ready Global Academy Canada",
+   "address": "205 Placer Court",
+   "city": "North York",
+   "postal": "M2H 0A9",
+   "delivery": "online",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Statistics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826580",
+   "name": "Richmond Hill High School",
+   "address": "201 Yorkland St",
+   "city": "Richmond Hill",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Human Geography",
+    "Microeconomics",
+    "Physics 1",
+    "Psychology",
+    "Research",
+    "Seminar"
+   ],
+   "last_year_only": [
+    "Physics 2",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "826463",
+   "name": "Rick Hansen Secondary School",
+   "address": "1150 Dream Crest Rd",
+   "city": "Mississauga",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Physics 1",
+    "Physics 2"
+   ],
+   "last_year_only": [
+    "Chemistry"
+   ]
+  },
+  {
+   "ai": "826858",
+   "name": "Royal Saint George's College",
+   "address": "120 Howland Ave",
+   "city": "Toronto",
+   "postal": "M5R 3B5",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Business with Personal Finance",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Research",
+    "Seminar",
+    "Spanish Language and Culture",
+    "Statistics"
+   ],
+   "last_year_only": [
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826363",
+   "name": "Sacred Heart Catholic High School",
+   "address": "908 Lemar Rd",
+   "city": "Newmarket",
+   "postal": "L3Y 1R9",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "English Literature and Composition",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826019",
+   "name": "Saint Andrew's College",
+   "address": "15800 Yonge St N",
+   "city": "Aurora",
+   "postal": "L4G 3H7",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Comparative Government and Politics",
+    "Computer Science A",
+    "Computer Science Principles",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Human Geography",
+    "Macroeconomics",
+    "Microeconomics",
+    "Precalculus",
+    "Research",
+    "Seminar",
+    "United States History"
+   ],
+   "last_year_only": [
+    "French Language and Culture",
+    "German Language and Culture",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "800044",
+   "name": "Saint Annes School",
+   "address": "306 St. John's Sideroad",
+   "city": "Aurora",
+   "postal": "L4G 4B4",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics C: Mechanics",
+    "Precalculus",
+    "Psychology",
+    "Research",
+    "Seminar",
+    "Statistics",
+    "United States History"
+   ],
+   "last_year_only": [
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826082",
+   "name": "Saint Benedict Catholic Secondary School",
+   "address": "50 Saginaw Pkwy",
+   "city": "Cambridge",
+   "postal": "N1R 5W1",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826345",
+   "name": "Saint Brother Andre Catholic High School",
+   "address": "6160 16th Ave",
+   "city": "Markham",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1",
+    "Physics 2"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826857",
+   "name": "Saint Clement's School",
+   "address": "21 St Clements Ave",
+   "city": "Toronto",
+   "postal": "M4R 1G8",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Human Geography",
+    "Microeconomics",
+    "Physics 1",
+    "Research",
+    "Seminar",
+    "Statistics"
+   ],
+   "last_year_only": [
+    "French Language and Culture",
+    "Macroeconomics",
+    "World History: Modern"
+   ]
+  },
+  {
+   "ai": "825983",
+   "name": "Saint Edmund Campion Secondary School",
+   "address": "275 Brisdale Dr",
+   "city": "Brampton",
+   "postal": "L7A 3C7",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition"
+   ],
+   "last_year_only": [
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826725",
+   "name": "Saint Ignatius Secondary School",
+   "address": "285 Gibson St",
+   "city": "Thunder Bay",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "European History",
+    "Physics 1"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826185",
+   "name": "Saint James Catholic High School",
+   "address": "57 Victoria Rd N",
+   "city": "Guelph",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Chemistry",
+    "Psychology"
+   ],
+   "last_year_only": [
+    "Biology"
+   ]
+  },
+  {
+   "ai": "826661",
+   "name": "Saint Joan Of Arc Catholic Academy",
+   "address": "959 Midland Ave",
+   "city": "Scarborough",
+   "postal": "M1K 4G4",
+   "delivery": "in person",
+   "courses": [
+    "English Literature and Composition"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Physics 1"
+   ]
+  },
+  {
+   "ai": "826437",
+   "name": "Saint Joan of Arcade Catholic High School",
+   "address": "1 St. Joan of Arc Ave",
+   "city": "Maple",
+   "postal": "L6A 1W9",
+   "delivery": "in person",
+   "courses": [
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826641",
+   "name": "Saint John Henry Newman Catholic High School",
+   "address": "100 Brimley Rd S",
+   "city": "Scarborough",
+   "postal": "M1M 3X4",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "English Literature and Composition",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826439",
+   "name": "Saint Joseph Secondary School",
+   "address": "5555 Creditview Rd",
+   "city": "Mississauga",
+   "postal": "L5V 2B9",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1",
+    "Physics 2"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826389",
+   "name": "Saint Joseph-Scollard Hall Catholic Secondary School",
+   "address": "675 O'Brien Street",
+   "city": "North Bay",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Chemistry",
+    "English Literature and Composition",
+    "European History",
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826859",
+   "name": "Saint Joseph's College",
+   "address": "74 Wellesley St W",
+   "city": "Toronto",
+   "postal": "M5S 1C4",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "Statistics",
+    "World History: Modern"
+   ]
+  },
+  {
+   "ai": "826534",
+   "name": "Saint Mary Catholic Secondary School",
+   "address": "1918 Whites Road",
+   "city": "Pickering",
+   "postal": "L1V 1R9",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826291",
+   "name": "Saint Mary's High School",
+   "address": "1500 Block Line Rd",
+   "city": "Kitchener",
+   "postal": "N2C 2S2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Physics 1"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826867",
+   "name": "Saint Mildred's Lightbourn School",
+   "address": "1080 Linbrook Rd",
+   "city": "Oakville",
+   "postal": "L6J 2L1",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Chinese Language and Culture",
+    "English Literature and Composition",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "French Language and Culture",
+    "Psychology"
+   ]
+  },
+  {
+   "ai": "826377",
+   "name": "Saint Paul Catholic High School",
+   "address": "3834 Windermere Rd",
+   "city": "Niagara Falls",
+   "postal": "L2J 2Y5",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition"
+   ],
+   "last_year_only": [
+    "Precalculus"
+   ]
+  },
+  {
+   "ai": "826528",
+   "name": "Saint Peter Secondary School",
+   "address": "730 Medical Dr",
+   "city": "Peterborough",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB"
+   ],
+   "last_year_only": [
+    "English Literature and Composition"
+   ]
+  },
+  {
+   "ai": "826611",
+   "name": "Saint Theresa of Lisieux Catholic High School",
+   "address": "230 Shaftsbury Ave",
+   "city": "Richmond Hill",
+   "postal": "L4C 0E8",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "Physics 1",
+    "Physics 2"
+   ],
+   "last_year_only": [
+    "Human Geography",
+    "United States History"
+   ]
+  },
+  {
+   "ai": "826619",
+   "name": "Sandalwood Heights Secondary School",
+   "address": "2671 Sandalwood Pky E",
+   "city": "Brampton",
+   "postal": "L6R 0K7",
+   "delivery": "in person",
+   "courses": [
+    "Physics 1"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826650",
+   "name": "Scarborough Academy Technical And Comprehensive @W A Porter Collegiate Institute",
+   "address": "40 Fairfax Cres",
+   "city": "Scarborough",
+   "postal": "M1L 1Z9",
+   "delivery": "in person",
+   "courses": [
+    "Chemistry",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826122",
+   "name": "Senator O'Connor College",
+   "address": "60 Rowena Dr",
+   "city": "Toronto",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "French Language and Culture",
+    "Physics 1"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "803866",
+   "name": "Sherwood Heights School Erin Mills Campus",
+   "address": "3650 Platinum Dr",
+   "city": "Mississauga",
+   "postal": "L5M 0Y7",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826214",
+   "name": "Sir Allan MacNab Secondary School",
+   "address": "145 Magnolia Dr",
+   "city": "Hamilton",
+   "postal": "L9C 5P4",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "734379",
+   "name": "St Kateri Tekakwitha Catholic Secondary School",
+   "address": "1125 Kennedy Circle East",
+   "city": "Milton",
+   "postal": "L9E 1B4",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Chemistry",
+    "Computer Science A",
+    "Drawing",
+    "English Language and Composition",
+    "Physics 1",
+    "Seminar",
+    "United States History"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826701",
+   "name": "Superior Heights Collegiate Vocational School",
+   "address": "750 North St",
+   "city": "Sault Ste. Marie",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826574",
+   "name": "Thistletown Collegiate Institute",
+   "address": "20 Fordwich Cres",
+   "city": "Etobicoke",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "English Language and Composition",
+    "Physics 1",
+    "Precalculus"
+   ],
+   "last_year_only": [
+    "Macroeconomics",
+    "Microeconomics"
+   ]
+  },
+  {
+   "ai": "826400",
+   "name": "Thomas A Blakelock High School",
+   "address": "1160 Rebecca St",
+   "city": "Oakville",
+   "postal": "L6L 1Y9",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Chemistry",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Physics 1",
+    "Precalculus",
+    "Research",
+    "Seminar"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826729",
+   "name": "Thornlea Secondary School",
+   "address": "8075 Bayview Ave",
+   "city": "Thornhill",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Physics 1"
+   ],
+   "last_year_only": [
+    "Calculus BC",
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "821829",
+   "name": "Toronto International Academy",
+   "address": "223-1140 Burnhamthorpe Rd W",
+   "city": "Mississauga",
+   "postal": "L5C 4E9",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC",
+    "Computer Science A",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Precalculus"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "000113",
+   "name": "Toronto International Oslife School",
+   "address": "204-2227 South Millway",
+   "city": "Mississauga",
+   "postal": "L5L 3R6",
+   "delivery": "in person and online",
+   "courses": [
+    "Chemistry",
+    "Environmental Science",
+    "Psychology"
+   ],
+   "last_year_only": [
+    "Calculus AB",
+    "Calculus BC",
+    "Macroeconomics",
+    "Physics 1"
+   ]
+  },
+  {
+   "ai": "826335",
+   "name": "Toronto STEM School",
+   "address": "285 Eglinton Ave E",
+   "city": "Toronto",
+   "postal": "M4P 1L3",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Business with Personal Finance",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "Cybersecurity",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Human Geography",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Precalculus",
+    "Psychology",
+    "Research",
+    "Seminar"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826942",
+   "name": "Trafalgar Castle School",
+   "address": "401 Reynolds St",
+   "city": "Whitby",
+   "postal": "L1N 3W9",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "Biology",
+    "Calculus AB",
+    "Computer Science A",
+    "Computer Science Principles",
+    "Drawing",
+    "English Language and Composition",
+    "Precalculus",
+    "Psychology",
+    "Statistics"
+   ],
+   "last_year_only": [
+    "English Literature and Composition",
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826556",
+   "name": "Trinity College School",
+   "address": "55 Deblaquire St N",
+   "city": "Port Hope",
+   "postal": "L1A 4K7",
+   "delivery": "in person",
+   "courses": [
+    "2-D Art and Design",
+    "3-D Art and Design",
+    "African American Studies",
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "Drawing",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Microeconomics",
+    "Physics 1",
+    "Precalculus",
+    "Psychology",
+    "Research",
+    "Seminar",
+    "Statistics"
+   ],
+   "last_year_only": [
+    "French Language and Culture"
+   ]
+  },
+  {
+   "ai": "826081",
+   "name": "Uchenna Academy",
+   "address": "950 Dupont St",
+   "city": "Toronto",
+   "postal": "M6H 1Z2",
+   "delivery": "in person",
+   "courses": [
+    "Business with Personal Finance",
+    "Calculus AB",
+    "English Language and Composition",
+    "Physics 1",
+    "Precalculus",
+    "Psychology",
+    "Seminar",
+    "United States History"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826877",
+   "name": "University of Toronto Schools",
+   "address": "371 Bloor St W",
+   "city": "Toronto",
+   "postal": "M5S 2R7",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "Computer Science A",
+    "Computer Science Principles",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "French Language and Culture",
+    "Human Geography",
+    "Latin",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Precalculus",
+    "Research",
+    "Seminar",
+    "World History: Modern"
+   ],
+   "last_year_only": [
+    "Chinese Language and Culture",
+    "Environmental Science",
+    "Statistics"
+   ]
+  },
+  {
+   "ai": "564404",
+   "name": "USCA Academy",
+   "address": "2-977 Pantera Dr",
+   "city": "Mississauga",
+   "postal": "L4W 2W6",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Computer Science A",
+    "English Language and Composition",
+    "English Literature and Composition",
+    "Human Geography",
+    "Psychology"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826488",
+   "name": "Villanova College",
+   "address": "2480 15th Sideroad",
+   "city": "King City",
+   "postal": "L7B 0P5",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "English Literature and Composition",
+    "Macroeconomics",
+    "Microeconomics",
+    "Physics 1",
+    "Physics 2",
+    "Physics C: Electricity and Magnetism",
+    "Physics C: Mechanics",
+    "Statistics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826910",
+   "name": "Waterloo Collegiate",
+   "address": "300 Hazel St",
+   "city": "Waterloo",
+   "postal": "N2L 3P2",
+   "delivery": "in person",
+   "courses": [
+    "Biology",
+    "Calculus AB",
+    "Calculus BC",
+    "Chemistry",
+    "Physics 1",
+    "Physics 2"
+   ],
+   "last_year_only": [
+    "English Literature and Composition"
+   ]
+  },
+  {
+   "ai": "826470",
+   "name": "Webtree Academy",
+   "address": "100-60 Scarsdale Rd",
+   "city": "North York",
+   "postal": "M3B 2R7",
+   "delivery": "in person",
+   "courses": [
+    "Macroeconomics",
+    "Microeconomics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826632",
+   "name": "White Pines College And Vocational School",
+   "address": "1007 Trunk Rd",
+   "city": "Sault Ste. Marie",
+   "postal": "P6A 5K9",
+   "delivery": "in person",
+   "courses": [
+    "English Literature and Composition"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "752106",
+   "name": "William Academy Cobourg Campus",
+   "address": "135 King Street West",
+   "city": "Cobourg",
+   "postal": "K9A 2M7",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC",
+    "Macroeconomics",
+    "Microeconomics",
+    "Statistics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826126",
+   "name": "William L MacKenzie College Institute",
+   "address": "20 Tillplain Rd",
+   "city": "North York",
+   "postal": "M3H 5R2",
+   "delivery": "in person",
+   "courses": [
+    "Calculus AB",
+    "Calculus BC",
+    "Computer Science A",
+    "Microeconomics",
+    "Precalculus",
+    "Statistics"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826990",
+   "name": "Woodstock Collegiate Institute",
+   "address": "35 Riddell St",
+   "city": "Woodstock",
+   "postal": null,
+   "delivery": "in person",
+   "courses": [
+    "English Literature and Composition",
+    "French Language and Culture"
+   ],
+   "last_year_only": []
+  },
+  {
+   "ai": "826887",
+   "name": "York Memorial Collegiate Institute",
+   "address": "1700 Keele St",
+   "city": "York",
+   "postal": "M6M 3W5",
+   "delivery": "in person",
+   "courses": [
+    "English Literature and Composition",
+    "Physics 1",
+    "Physics 2",
+    "Psychology"
+   ],
+   "last_year_only": [
+    "Biology",
+    "Calculus AB",
+    "Chemistry",
+    "French Language and Culture",
+    "Seminar",
+    "Statistics"
+   ]
+  }
+ ]
+}

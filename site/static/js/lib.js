@@ -93,15 +93,24 @@ export const PROGRAM_LABELS = {
   "french-immersion": "French Immersion",
   "extended-french": "Extended French",
   shsm: "Specialist High Skills Major",
+  ap: "Advanced Placement (AP)",
+  ib: "International Baccalaureate (IB)",
 };
+// IB programmes as the IB Schools of Ontario list writes them (keep in step with IB_NAMES in site/family.py)
+export const IB_NAMES = { PYP: "Primary Years", MYP: "Middle Years", DP: "Diploma", CP: "Career-related" };
+// the AP Course Ledger snapshot's school year (keep in step with AP_YEAR in site/family.py)
+export const AP_YEAR = "2026-27";
 
-/** Program badges for a search-index row or map point: fi/fb = French Immersion (Ministry list / board's list). */
+/** Program badges for a search-index row or map point: fi/fb = French Immersion, ef/eb = Extended French (Ministry list / board's list). */
 export function programBadges(r) {
   const out = [];
   if (r.lang === "F") out.push({ key: "french-language", label: t(PROGRAM_LABELS["french-language"]) });
   if (r.fi || r.fb) out.push({ key: "french-immersion", label: t(PROGRAM_LABELS["french-immersion"]) });
-  if (r.ef) out.push({ key: "extended-french", label: t(PROGRAM_LABELS["extended-french"]) });
+  if (r.ef || r.eb) out.push({ key: "extended-french", label: t(PROGRAM_LABELS["extended-french"]) });
   if (r.sh) out.push({ key: "shsm", label: +r.sh === 1 ? t("SHSM · 1 sector") : t("SHSM · {n} sectors", { n: r.sh }) });
+  // ap = authorized AP courses (College Board Ledger), ib = IB programmes ("MYP,DP"); apb/ibb = the board's own list
+  if (r.ap || r.apb) out.push({ key: "ap", label: !r.ap ? t("AP") : +r.ap === 1 ? t("AP · 1 course") : t("AP · {n} courses", { n: r.ap }) });
+  if (r.ib || r.ibb) out.push({ key: "ib", label: r.ib ? t("IB · {programmes}", { programmes: String(r.ib).split(",").map((p) => t(IB_NAMES[p] || p)).join(", ") }) : t("IB") });
   return out;
 }
 
