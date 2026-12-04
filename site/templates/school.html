@@ -192,8 +192,9 @@
         {% elif ap_board %}
         <p style="margin:0">{{ _h('{board} lists this school for Advanced Placement on <a href="{url}" rel="noopener">its own page</a> (checked {checked}).', board=s.board_name, url=ap_board.url, checked=ap_board.verified) }}</p>
         {% else %}
-        <p class="muted" style="margin:0">{{ _("No authorized AP courses are listed for this school on the College Board’s AP Course Ledger for {year}. Some schools offer AP preparation or exam self-study without authorized courses; ask the school.", year=ap_year) }}</p>
+        <p class="muted" style="margin:0">{{ _("No authorized AP courses are listed for this school on the College Board’s AP Course Ledger for {year}. The Ledger fills in through the school year, and some schools offer AP preparation or exam self-study without authorized courses; ask the school.", year=ap_year) }}</p>
         {% endif %}
+        <p class="small" style="margin:10px 0 0"><a href="{{ u('/guides/ap-ib-schools/') }}">{{ _("Guide: Advanced Placement and IB schools") }}</a></p>
       </div>
       {% endif %}
       {%- set ib = s.programs.ib %}{% set ib_board = fv.listed.get("ib") %}
@@ -207,6 +208,7 @@
         {% else %}
         <p style="margin:0">{{ _h('{board} lists this school for the International Baccalaureate on <a href="{url}" rel="noopener">its own page</a> (checked {checked}).', board=s.board_name, url=ib_board.url, checked=ib_board.verified) }}</p>
         {% endif %}
+        <p class="small" style="margin:10px 0 0"><a href="{{ u('/guides/ap-ib-schools/') }}">{{ _("Guide: Advanced Placement and IB schools") }}</a></p>
       </div>
       {% endif %}
       {%- set nut = s.programs.nutrition %}

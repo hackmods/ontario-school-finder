@@ -87,6 +87,7 @@ test.describe("school page for families", () => {
     await expect(ap).toContainText("not AP exam results");
     await expect(ap.locator("a.ref")).toHaveAttribute("href", "#src-ap-ledger-2026-27");
     await expect(page.locator("#src-ap-ledger-2026-27")).toHaveCount(1);
+    await expect(ap.locator('a[href="/guides/ap-ib-schools/"]')).toHaveCount(1);
     await expect(page.locator("#ib")).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -94,6 +95,7 @@ test.describe("school page for families", () => {
   test("AP: a high school with none says so, and points to the Ledger's year", async ({ page }) => {
     await page.goto("/school/890200/"); // A N Myer SS: not on the 2026-27 Ledger
     await expect(page.locator("#ap")).toContainText("No authorized AP courses are listed for this school");
+    await expect(page.locator("#ap")).toContainText("The Ledger fills in through the school year");
     await expect(page.locator(".head-meta")).not.toContainText("AP ·");
   });
 
@@ -102,6 +104,7 @@ test.describe("school page for families", () => {
     await expect(page.locator(".head-meta")).toContainText("IB · Primary Years");
     await expect(page.locator("#ib .chip-static")).toHaveText(["Primary Years"]);
     await expect(page.locator("#ib")).toContainText("IB Schools of Ontario");
+    await expect(page.locator('#ib a[href="/guides/ap-ib-schools/"]')).toHaveCount(1);
     await expect(page.locator("#ap")).toHaveCount(0);
   });
 
