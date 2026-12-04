@@ -9,6 +9,9 @@ const PROG_FILTERS = {
   fi: ["any", [">", ["get", "fi"], 0], [">", ["get", "fb"], 0]],
   ef: ["any", [">", ["get", "ef"], 0], [">", ["get", "eb"], 0]],
   sh: [">", ["get", "sh"], 0],
+  // ap/ib = the College Board's AP Course Ledger / the IB Schools of Ontario list, apb/ibb = the board's own list
+  ap: ["any", [">", ["get", "ap"], 0], [">", ["get", "apb"], 0]],
+  ib: ["any", ["!=", ["get", "ib"], ""], [">", ["get", "ibb"], 0]],
 };
 const cache = new Map();
 let mapRef, glRef;

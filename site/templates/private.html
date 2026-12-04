@@ -25,6 +25,9 @@
             {%- else %}{{ _("Not listed as offering credits toward the Ontario Secondary School Diploma. The Ministry does not inspect private schools that don’t.") }}{% endif %}</dd></div>
           <div><dt>{{ _("How it teaches") }}</dt><dd>{{ _(s.program_type) if s.program_type else "—" }}</dd></div>
           {% if s.association %}<div><dt>{{ _("Association") }}</dt><dd>{{ s.association }}</dd></div>{% endif %}
+          {%- set ap = s.programs.ap %}{% set ib = s.programs.ib %}
+          {% if ap %}<div><dt>{{ _("Advanced Placement (AP)") }}</dt><dd>{{ _("1 authorized course in {year}", year=ap.year) if ap.courses|length == 1 else _("{n} authorized courses in {year}", n=ap.courses|length, year=ap.year) }}: {{ ap.courses|join(", ") }}. <span class="muted small">{{ _h('From the College Board’s <a href="{url}" rel="noopener">AP Course Ledger</a>.', url="https://apcourseaudit.inflexion.org/ledger/") }}</span></dd></div>{% endif %}
+          {% if ib %}<div><dt>{{ _("International Baccalaureate (IB)") }}</dt><dd>{{ ib_names(ib.programmes) }}. <span class="muted small">{{ _h('From the <a href="{url}" rel="noopener">IB Schools of Ontario</a> member list.', url="https://www.ibschoolsofontario.ca/schools/") }}</span></dd></div>{% endif %}
           {% if s.phone %}<div><dt>{{ _("Phone") }}</dt><dd><a href="tel:{{ s.phone|replace('-', '') }}">{{ s.phone }}</a></dd></div>{% endif %}
           {% if s.website %}<div><dt>{{ _("Website") }}</dt><dd><a href="{{ s.website }}" rel="nofollow noopener">{{ s.website|replace("https://", "")|replace("http://", "")|trim("/") }}</a> <span class="muted small">{{ _("as listed by the Ministry") }}</span></dd></div>
           {% elif s.website_hidden %}<div><dt>{{ _("Website") }}</dt><dd class="muted">{{ _("The website in the Ministry’s list no longer works or now leads somewhere else (checked {date}).", date=s.website_hidden) }}</dd></div>{% endif %}

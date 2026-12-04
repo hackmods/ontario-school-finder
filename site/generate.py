@@ -279,6 +279,10 @@ class Site:
         self.env.filters["listing"] = listing
         self.env.filters["grades"] = grades_text
         self.env.filters["date_text"] = date_text
+        # translate a data value (an AP course name, an SHSM sector) in a filter chain: courses|map("t")
+        self.env.filters["t"] = lambda v: i18n.CURRENT(v)
+        self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)
+        self.env.globals["ap_year"] = family.AP_YEAR
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
         self.env.filters.update(num=lambda v, d=None: i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
@@ -585,14 +589,16 @@ class Site:
         """Program flags for a map point, the same short keys as the search index (popups show badges from them)."""
         f = (s.get("programs") or {}).get("fsl") or {}
         sh = (s.get("programs") or {}).get("shsm")
+        ap, ib = (s.get("programs") or {}).get("ap"), (s.get("programs") or {}).get("ib")
         listed = self.info.board_listed(s)
         out = {"lang": (s.get("language") or "")[:1], "fi": 1 if f.get("immersion") else 0, "ef": 1 if f.get("extended") else 0,
-               "sh": len(sh["sectors"]) if sh else 0, **self.board_flags(listed)}
+               "sh": len(sh["sectors"]) if sh else 0, "ap": len(ap["courses"]) if ap else 0, "ib": ",".join(ib["programmes"]) if ib else "",
+               **self.board_flags(listed)}
         return {k: v for k, v in out.items() if v}
 
     # Search-index and map-point flags for programs a school's board lists it under (from site/board-info),
-    # next to the official lists' flags: fb = French Immersion, eb = Extended French.
-    BOARD_FLAGS = {"french-immersion": "fb", "extended-french": "eb"}
+    # next to the official lists' flags: fb = French Immersion, eb = Extended French, apb = AP, ibb = IB.
+    BOARD_FLAGS = {"french-immersion": "fb", "extended-french": "eb", "ap": "apb", "ib": "ibb"}
 
     def board_flags(self, listed: dict) -> dict:
         return {flag: 1 for prog, flag in self.BOARD_FLAGS.items() if prog in listed}
@@ -933,6 +939,11 @@ class Site:
                 s = self.private.get(num)
                 if s and s.get("website") and status in ("dead", "parked", "elsewhere"):
                     s["website"], s["website_hidden"] = None, j.get("checked")
+        # AP and IB lists matched to private schools by the pipeline (pipeline/programs.py)
+        pp = DATA / "private-programs.json"
+        programs = json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else {}
+        for num, s in self.private.items():
+            s["programs"] = programs.get(num) or {}
         self.private_by_city, self.private_by_fsa = defaultdict(list), defaultdict(list)
         for s in sorted(self.private.values(), key=lambda s: plain(s["name"])):
             if s.get("city"):
@@ -1038,7 +1049,7 @@ class Site:
             groups[(s["system"], s["level"])].append(e)
             if inside:
                 for b in badges:
-                    if b["key"] in ("french-immersion", "extended-french", "shsm"):
+                    if b["key"] in ("french-immersion", "extended-french", "shsm", "ap", "ib"):
                         progs[b["key"]].append(e)
         glist = []
         for system in SYSTEM_ORDER:
@@ -1047,7 +1058,8 @@ class Site:
                 if items:
                     glist.append({"system": system, "system_label": self.meta["systems"][system], "level": level, "entries": items,
                                   "count": sum(1 for x in items if x["inside"])})
-        prog_titles = {"french-immersion": _("French Immersion"), "extended-french": _("Extended French"), "shsm": _("Specialist High Skills Major (SHSM)")}
+        prog_titles = {"french-immersion": _("French Immersion"), "extended-french": _("Extended French"), "shsm": _("Specialist High Skills Major (SHSM)"),
+                       "ap": _("Advanced Placement (AP)"), "ib": _("International Baccalaureate (IB)")}
         plist = [{"key": k, "title": prog_titles[k], "entries": sorted(progs[k], key=lambda x: x["name"])} for k in prog_titles if progs.get(k)]
         boards = Counter((s["board_number"], s["board_name"]) for s in own)
         blist = [{"number": num, "name": name, "count": k} for (num, name), k in sorted(boards.items(), key=lambda kv: (-kv[1], kv[0][1]))]
