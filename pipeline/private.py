@@ -250,11 +250,12 @@ def place(schools: list[dict], limit: int | None = None) -> Counter:
 
 
 def first_nation_numbers() -> set[str]:
-    """Ministry numbers of the schools listed as First Nation schools (see site/first-nation/schools.json)."""
+    """Ministry numbers of the First Nation schools kept out of this directory (see site/first-nation/schools.json):
+    those with a First Nation school page, and those taken down at a community's request (never relisted as private)."""
     if not FIRST_NATION_RECORDS.exists():
         return set()
     recs = json.loads(FIRST_NATION_RECORDS.read_text(encoding="utf-8"))
-    return {s["ministry_number"] for s in recs.get("schools", []) if s.get("ministry_number")}
+    return {s["ministry_number"] for s in [*recs.get("schools", []), *recs.get("withdrawn", [])] if s.get("ministry_number")}
 
 
 def main(argv: list[str]) -> int:

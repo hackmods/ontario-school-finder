@@ -162,3 +162,22 @@ Plan and status: [plans/reach-boards-experience.md](plans/reach-boards-experienc
   a score and goes stale. Schools use one picture for both languages (the text is the same); boards and cities
   have one per language. Private school pages, guides and the rest keep the site-wide picture. There is no
   server to draw on demand, so the cards are files, kept small (32 colours, about 15 KB each).
+
+## First Nation schools, a fifth system (2026-12-03)
+
+Method, rules and how to refresh, correct, take down or add a school: [first-nation.md](first-nation.md).
+
+- **A system of their own, not private schools.** 53 First Nation schools had been listed as private schools ("not
+  publicly funded") because the Ministry registers them on its private school list. They are run by First Nations,
+  their education authorities or the federal government, and funded mainly by the federal government. They now have
+  school pages like any provincial school (owner: "so they don't feel second class"), plus the schools in O. Reg.
+  261/19 Table 1: 75 in all.
+- **Consent (owner's 1A):** schools on a government list are listed now and each authority is notified at launch;
+  a hand-found school is listed only after a yes; anything comes down the same day on request.
+- **No results from anywhere (3C):** EQAO has none of these schools, and results belong to the community (OCAP®).
+  Nothing is estimated or borrowed; they are never in a median, similar-schools list, nearest-school area or board
+  area. Authorities can send results to show as sent.
+- **No pin until two readers agree (4B):** otherwise the reserve outline or, in a town, the postal area, with
+  distances labelled by where they're measured from. 3 pins on 2026-12-03.
+- **Counts are split:** "<provincial> + <N> First Nation" everywhere; provincial numbers didn't change
+  (`scripts/diff_provincial.py`).

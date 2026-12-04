@@ -1,5 +1,5 @@
 {
- "_about": "First Nation schools on Ontario School Finder: one record per school, researched from each school's, First Nation's or education authority's own pages, Government of Canada and Ontario pages and news, and checked by a second reader. Directories and job boards are leads only, never a source. Ministry facts (number, diploma credits, program type) are read from the Ministry's list at build time. A pin is shown only where two readers agreed within 150 m. `notes` are for maintainers and never shown. Corrections and removals: see /for-first-nations/. Built by hand, checked by pipeline/first_nation.py.",
+ "_about": "First Nation schools on Ontario School Finder: one record per school, researched from each school's, First Nation's or education authority's own pages, Government of Canada and Ontario pages and news, and checked by a second reader. Directories and job boards are leads only, never a source. Ministry facts (number, diploma credits, program type) are read from the Ministry's list at build time. A pin is shown only where two readers agreed within 150 m. `notes` are for maintainers and never shown. Corrections and removals: see /for-first-nations/. Built by hand, checked by pipeline/first_nation.py. A school taken down at a community's request leaves `schools` and gets an entry in `withdrawn` ({ministry_number or id, date}) so it is never relisted, here or as a private school; see docs/first-nation.md.",
  "verified": "2026-12-03",
  "schools": [
   {
@@ -3011,5 +3011,6 @@
    "verified": "2026-12-03"
   }
  ],
- "regulation_unmatched": []
+ "regulation_unmatched": [],
+ "withdrawn": []
 }

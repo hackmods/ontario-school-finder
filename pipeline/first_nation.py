@@ -134,9 +134,13 @@ def validate(records: dict, ministry: list[dict], regulation: dict, reserves: di
     flagged = {r["number"]: r for r in ministry if (r.get("special") or "").lower() == "first nation"}
     in_records = {s.get("ministry_number") for s in schools if s.get("ministry_number")}
     staying = {x.get("ministry_number") for x in records.get("stays_private") or []}
+    # taken down at a community's request: accounted for, never listed here or in the private directory
+    withdrawn = {x.get("ministry_number") for x in records.get("withdrawn") or [] if x.get("ministry_number")}
     for num, r in sorted(flagged.items()):
-        if num not in in_records and num not in staying:
-            problems.append(f"expected the Ministry's First Nation school {num} ({r['name']}) in schools or stays_private, found it in neither")
+        if num not in in_records and num not in staying and num not in withdrawn:
+            problems.append(f"expected the Ministry's First Nation school {num} ({r['name']}) in schools, stays_private or withdrawn, found it in none")
+    for num in sorted(withdrawn & (in_records | staying)):
+        problems.append(f"expected withdrawn school {num} to be gone from schools and stays_private, found it still listed")
     known_numbers = {r["number"] for r in ministry}
     for num in sorted((in_records | staying) - known_numbers):
         problems.append(f"expected Ministry school number {num} on the Ministry's private school list, found it missing (closed or renumbered?)")
@@ -205,6 +209,9 @@ def validate(records: dict, ministry: list[dict], regulation: dict, reserves: di
     for x in records.get("stays_private") or []:
         if not x.get("reason") or not _date_ok(x.get("verified"), today):
             problems.append(f"stays_private {x.get('ministry_number')}: expected a reason and a verified date, found {x!r}")
+    for x in records.get("withdrawn") or []:
+        if not (x.get("ministry_number") or x.get("id")) or not _date_ok(x.get("date"), today):
+            problems.append(f"withdrawn: expected a ministry_number or id and the date it came down, found {x!r}")
     return problems
 
 
@@ -381,6 +388,7 @@ def build(fsa_gdf, geo_dir, log=print) -> dict:
         "communities": len(feats),
         "stays_private": records.get("stays_private") or [],
         "regulation_unmatched": records.get("regulation_unmatched") or [],
+        "withdrawn": len(records.get("withdrawn") or []),  # a count only: the report doesn't name them
         "ministry_differences": differences,
         "pin_outside_postal_area": outside,
         "by_operator_kind": dict(Counter((s["first_nation"]["operator"] or {}).get("kind", "not confirmed") for s in out)),

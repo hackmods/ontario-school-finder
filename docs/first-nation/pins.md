@@ -1,5 +1,7 @@
 # First Nation school map pins
 
+The method behind First Nation schools (rules, sources, refreshing, take-downs): [docs/first-nation.md](../first-nation.md).
+
 A First Nation school gets a map pin only when two independent readers put the building within 150 m of each other (pipeline/first_nation.py, PIN_AGREE_M). Until then the page shows the community boundary (a school on a reserve) or the postal area (a school in a town), never a pin, and distances are measured from a point inside that area.
 
 Readers used on 2026-12-03:

@@ -56,7 +56,10 @@ class Report:
                   f"- Map pins agreed by two readers: **{fn['pins']}**; placed inside their community for distances: {len(fn['community_point'])}; placed by postal area until a pin is agreed: {len(fn['postal_point'])}",
                   f"- Communities on the map: {fn['communities']}",
                   "- Who runs them: " + ", ".join(f"{k} {v}" for k, v in sorted(fn["by_operator_kind"].items())),
-                  f"- Records last checked: {fn['records_verified']}", ""]
+                  f"- Records last checked: {fn['records_verified']}"]
+            if fn.get("withdrawn"):
+                L += [f"- Taken down at a community's request: {fn['withdrawn']}"]
+            L += [""]
             if fn["stays_private"]:
                 L += ["Marked \"First Nation\" by the Ministry but kept in the private directory:", ""]
                 L += [f"- {x['ministry_number']} {x.get('name', '')}: {x['reason']}" for x in fn["stays_private"]] + [""]

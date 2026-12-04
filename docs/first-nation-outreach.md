@@ -1,5 +1,7 @@
 # First Nation schools: launch notice and correction log
 
+The method behind First Nation schools (rules, sources, refreshing, take-downs): [first-nation.md](first-nation.md).
+
 **Drafts only. Nothing here has been sent.** The site owner sends every message, from their own address, after reading it. Agents never send outreach.
 
 Plan: notify each First Nation or education authority when First Nation schools go live (owner's decision 1A: list schools on government lists now, notify at launch, change or remove on request; add a hand-found school only after a yes). No reply means nothing changes for schools on a government list, and means **not listed** for a hand-found school.

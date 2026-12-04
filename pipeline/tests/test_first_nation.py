@@ -82,6 +82,24 @@ def test_validate_catches_what_it_should(records):
     assert "leads only" in problems
 
 
+def test_a_school_taken_down_is_accounted_for_and_never_relisted_as_private(records, tmp_path, monkeypatch):
+    """/for-first-nations/ promises a school comes down the same day it's asked: the record leaves `schools`, an entry
+    goes in `withdrawn`, the build still passes, and the private directory never picks the school back up."""
+    from pipeline import private
+    ministry = [{"number": "999999", "name": "Test School", "special": "First Nation"}]
+    gone = {"schools": [], "stays_private": [], "regulation_unmatched": [], "withdrawn": [{"ministry_number": "999999", "date": "2026-12-03"}]}
+    assert first_nation.validate(gone, ministry, {"items": []}, {}, today="2026-12-03") == []
+    # still listed as well as withdrawn, or no date: both stop the build
+    twice = dict(gone, stays_private=[{"ministry_number": "999999", "reason": "x", "verified": "2026-12-03"}])
+    assert "still listed" in "\n".join(first_nation.validate(twice, ministry, {"items": []}, {}, today="2026-12-03"))
+    undated = dict(gone, withdrawn=[{"ministry_number": "999999"}])
+    assert "the date it came down" in "\n".join(first_nation.validate(undated, ministry, {"items": []}, {}, today="2026-12-03"))
+    f = tmp_path / "schools.json"
+    f.write_text(json.dumps(gone), encoding="utf-8")
+    monkeypatch.setattr(private, "FIRST_NATION_RECORDS", f)
+    assert "999999" in private.first_nation_numbers()
+
+
 def test_committed_records_validate_against_their_own_lists(records):
     """Everything validate() checks that needs no download (the reserve check needs NRCan's file, at build time)."""
     from pipeline import private
