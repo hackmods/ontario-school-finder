@@ -59,6 +59,13 @@ const num = (v) => (v == null ? "—" : locNum(v));
 const money = (v) => (v == null ? "—" : t("${amount}", { amount: locNum(v) }));
 const codeChip = (code) => `<span class="code" title="${esc(t(state.meta.codes?.[code]?.explain || ""))}">${esc(code || "—")}</span>`;
 const swatch = (i) => `<span class="swatch" style="background:${COLORS[i]}"></span>`;
+// First Nation schools: Ontario publishes no results, enrolment, class sizes or student figures for them, and the
+// site never estimates them: those cells say so ("Held by the community"), never a blank or a zero.
+const isFN = (s) => s.system === "first-nation";
+const HELD = "held by the community"; // CSV value
+const held = () => `<span class="muted">${t("Held by the community")}</span>`;
+const levelText = (s) => (s.level === "both" ? t("Elementary and secondary") : s.level === "unconfirmed" ? t("Level not confirmed") : t(cap(s.level)));
+const noBoard = () => `<span class="muted">${t("Not part of a school board")}</span>`;
 
 function th(schools) {
   return `<thead><tr><th scope="col" class="sticky">${t("Measure")}</th>${schools.map((s, i) => `<th scope="col">${swatch(i)}<a href="${u(`/school/${s.bsid}/`)}">${esc(s.name)}</a></th>`).join("")}</tr></thead>`;
@@ -97,6 +104,7 @@ function practical(schools) {
   const fam = (s) => s.family || {};
   const csLabel = (s) => {
     const st = s.class_size_status?.status;
+    if (st === "held_by_community") return held();
     if (s.level !== "elementary") return `<span class="muted">${t("Not applicable (high school)")}</span>`;
     if (st === "reported") { const r = s.class_size?.[s.class_size.length - 1]; return r ? t("Reported to {year}", { year: esc(r.year) }) : t("Reported"); }
     if (st === "match_unresolved") return `<span class="muted">${t("Source match unresolved")}</span>`;
@@ -106,7 +114,7 @@ function practical(schools) {
   const rows = [
     { label: t("Grades offered"), sub: t("Ministry school list"), cells: schools.map((s) => esc(gradeSpan(s))), raw: schools.map((s) => s.grades) },
     { label: t("Programs"), sub: t("French Immersion, Extended French, SHSM; French-language schools teach in French all day"), cells: schools.map((s) => badgeList(fam(s).badges)), raw: schools.map((s) => (fam(s).badges || []).map((b) => b.label).join("; ")) },
-    { label: t("School type"), cells: schools.map((s) => esc(t(s.special || "Regular school"))), raw: schools.map((s) => s.special || "Regular school") },
+    { label: t("School type"), cells: schools.map((s) => esc(t(isFN(s) ? "First Nation school" : s.special || "Regular school"))), raw: schools.map((s) => (isFN(s) ? "First Nation school" : s.special || "Regular school")) },
     {
       label: t("French Immersion: how to get in"), sub: t("from the board's own page"),
       cells: schools.map((s) => {
@@ -119,9 +127,9 @@ function practical(schools) {
       }),
       raw: schools.map((s) => (fam(s).fi_entry || []).join(", ")),
     },
-    { label: t("Which school serves an address"), cells: schools.map((s) => link(fam(s).locator, t("Ask the board"))), raw: schools.map((s) => fam(s).locator?.url || "") },
-    { label: t("How to register"), cells: schools.map((s) => link(fam(s).register, t("Not yet collected"))), raw: schools.map((s) => fam(s).register?.url || "") },
-    { label: t("Attending outside your area"), cells: schools.map((s) => (fam(s).transfer ? (fam(s).transfer.kind === "not_found" ? `<span class="muted">${t("Not published by the board")}</span>` : link(fam(s).transfer, "")) : `<span class="muted">${t("Not yet collected")}</span>`)), raw: schools.map((s) => fam(s).transfer?.url || "") },
+    { label: t("Which school serves an address"), cells: schools.map((s) => link(fam(s).locator, isFN(s) ? t("Ask the school") : t("Ask the board"))), raw: schools.map((s) => fam(s).locator?.url || "") },
+    { label: t("How to register"), cells: schools.map((s) => link(fam(s).register, isFN(s) ? t("Ask the school") : t("Not yet collected"))), raw: schools.map((s) => fam(s).register?.url || "") },
+    { label: t("Attending outside your area"), cells: schools.map((s) => (isFN(s) ? `<span class="muted">${t("Ask the school")}</span>` : fam(s).transfer ? (fam(s).transfer.kind === "not_found" ? `<span class="muted">${t("Not published by the board")}</span>` : link(fam(s).transfer, "")) : `<span class="muted">${t("Not yet collected")}</span>`)), raw: schools.map((s) => fam(s).transfer?.url || "") },
     { label: t("Licensed child care at the school's address"), sub: t("a licence is not a guarantee of space"), cells: schools.map((s) => (s.childcare.at_address.length ? t("Yes ({n})", { n: s.childcare.at_address.length }) : t("None listed"))), raw: schools.map((s) => s.childcare.at_address.length) },
     { label: t("Class sizes"), cells: schools.map(csLabel), raw: schools.map((s) => s.class_size_status?.status || "") },
   ];
@@ -189,15 +197,15 @@ function overview(schools) {
     return { d: last.value - past.value, since: past.year };
   };
   const rows = [
-    { label: t("Board"), cells: schools.map((s) => `<a href="${u(`/board/${s.board_number}/`)}">${esc(s.board_name)}</a>`), raw: schools.map((s) => s.board_name) },
+    { label: t("Board"), cells: schools.map((s) => (isFN(s) ? `${s.board_name ? `${esc(s.board_name)}<div class="small muted">${t("runs the school")}</div>` : ""}${noBoard()}` : `<a href="${u(`/board/${s.board_number}/`)}">${esc(s.board_name)}</a>`)), raw: schools.map((s) => (isFN(s) ? `not a school board${s.board_name ? `; run by ${s.board_name}` : ""}` : s.board_name)) },
     { label: t("System"), cells: schools.map((s) => esc(t(SYSTEMS[s.system] || ""))), raw: schools.map((s) => SYSTEMS[s.system]) },
-    { label: t("Level and grades"), cells: schools.map((s) => `${esc(t(cap(s.level)))} · ${esc(gradesText(s.grades))}`), raw: schools.map((s) => `${cap(s.level)} ${s.grades || ""}`) },
-    { label: t("Language"), cells: schools.map((s) => esc(t(s.language))), raw: schools.map((s) => s.language) },
+    { label: t("Level and grades"), cells: schools.map((s) => `${esc(levelText(s))} · ${esc(gradesText(s.grades) || "—")}`), raw: schools.map((s) => `${s.level === "both" ? "Elementary and secondary" : cap(s.level)} ${s.grades || ""}`) },
+    { label: t("Language"), cells: schools.map((s) => (s.language ? esc(t(s.language)) : "—")), raw: schools.map((s) => s.language) },
     { label: t("Address"), cells: schools.map((s) => esc([s.address, s.city].filter(Boolean).join(", "))), raw: schools.map((s) => [s.address, s.city].filter(Boolean).join(", ")) },
     { label: t("Postal area"), cells: schools.map((s) => `<a href="${u(`/fsa/${s.fsa}/`)}">${esc(s.fsa)}</a>`), raw: schools.map((s) => s.fsa) },
     { label: t("Open at this school number since"), sub: t("1969 is the earliest date the Ministry's list uses; not the building's age"), cells: schools.map((s) => esc(s.family?.opened || "—")), raw: schools.map((s) => s.family?.opened || "") },
-    { label: t("Students (latest)"), cells: schools.map((s) => { const e = latestEnrol(s); return e ? `${num(e.value)}<div class="small muted">${esc(e.year)}</div>` : "—"; }), raw: schools.map((s) => latestEnrol(s)?.value) },
-    { label: t("Enrolment change (5 years)"), cells: schools.map((s) => { const c = change(s); return c ? `${c.d >= 0 ? "+" : "−"}${num(Math.abs(c.d))}<div class="small muted">${t("since {year}", { year: esc(c.since) })}</div>` : "—"; }), raw: schools.map((s) => change(s)?.d) },
+    { label: t("Students (latest)"), cells: schools.map((s) => { if (isFN(s)) return held(); const e = latestEnrol(s); return e ? `${num(e.value)}<div class="small muted">${esc(e.year)}</div>` : "—"; }), raw: schools.map((s) => (isFN(s) ? HELD : latestEnrol(s)?.value)) },
+    { label: t("Enrolment change (5 years)"), cells: schools.map((s) => { if (isFN(s)) return held(); const c = change(s); return c ? `${c.d >= 0 ? "+" : "−"}${num(Math.abs(c.d))}<div class="small muted">${t("since {year}", { year: esc(c.since) })}</div>` : "—"; }), raw: schools.map((s) => (isFN(s) ? HELD : change(s)?.d)) },
     {
       label: t("EarlyON centres in the postal area"), sub: t("free programs for children up to 6"),
       cells: schools.map((s) => (s.earlyon_in_fsa ? `<a href="${u(`/fsa/${s.fsa}/#earlyon`)}">${s.earlyon_in_fsa}</a>` : t("None listed"))),
@@ -218,14 +226,20 @@ function overview(schools) {
   if (schools.length > 1) {
     rows.push({ label: t("Distance from {name}", { name: esc(short(first.name)) }), cells: schools.map((s, i) => (i === 0 ? "—" : fmtKm(km([first.lon, first.lat], [s.lon, s.lat])))), raw: schools.map((s, i) => (i === 0 ? "" : km([first.lon, first.lat], [s.lon, s.lat]).toFixed(1))) });
   }
-  rows.push({ label: t("Links"), cells: schools.map((s) => [s.website ? `<a href="${esc(s.website)}" rel="noopener">${t("Website")}</a>` : "", `<a href="${esc(s.links.eqao)}" rel="noopener">${t("EQAO")}</a>`, s.phone ? `<a href="tel:${esc(s.phone.replace(/-/g, ""))}">${esc(s.phone)}</a>` : ""].filter(Boolean).join("<br>")), raw: schools.map((s) => s.website) });
+  rows.push({ label: t("Links"), cells: schools.map((s) => [s.website ? `<a href="${esc(s.website)}" rel="noopener">${t("Website")}</a>` : "", s.links?.eqao ? `<a href="${esc(s.links.eqao)}" rel="noopener">${t("EQAO")}</a>` : "", s.phone ? `<a href="tel:${esc(s.phone.replace(/-/g, ""))}">${esc(s.phone)}</a>` : ""].filter(Boolean).join("<br>")), raw: schools.map((s) => s.website) });
   return `<section class="cmp-section" id="cmp-overview"><h2>${t("Details")}</h2>${table("Details", schools, rows)}</section>`;
+}
+
+function fnNote(schools, what) {
+  const fn = schools.filter(isFN);
+  if (!fn.length) return "";
+  return `<div class="note" style="margin:12px 0"><div><p>${fn.map((s) => t("{name}: a First Nation school. Ontario publishes no {what} for First Nation schools; that information belongs to the community.", { name: esc(s.name), what: t(what) })).join(" ")} <a href="${u("/for-first-nations/#why")}">${t("Why")}</a></p></div></div>`;
 }
 
 function eqao(schools) {
   const meta = state.meta;
   const present = ORDER.filter((a) => schools.some((s) => s.eqao.some((e) => e.assessment === a)));
-  if (!present.length) return `<section class="cmp-section" id="cmp-eqao"><h2>${t("EQAO results")}</h2><div class="note"><div><p>${t("None of these schools has EQAO results in the source data (no Grade 3, 6, 9 or 10 students, or special-purpose schools).")}</p></div></div></section>`;
+  if (!present.length) return `<section class="cmp-section" id="cmp-eqao"><h2>${t("EQAO results")}</h2>${schools.every(isFN) ? "" : `<div class="note"><div><p>${t("None of these schools has EQAO results in the source data (no Grade 3, 6, 9 or 10 students, or special-purpose schools).")}</p></div></div>`}${fnNote(schools, "EQAO results")}</section>`;
   const langs = [...new Set(schools.map((s) => s.language))];
   const provByLang = {};
   for (const m of meta.province_medians) (provByLang[`${m.assessment}|${m.language}`] ||= {})[m.year] = m.median;
@@ -242,6 +256,7 @@ function eqao(schools) {
   ].filter(Boolean).join(" ");
   let html = `<section class="cmp-section" id="cmp-eqao"><h2>${t("EQAO results")} <span class="badge">${t("{from} to {to}", { from: esc(from), to: esc(meta.latest_eqao_year) })}</span></h2>
     <p class="block-intro">${intro}</p>
+    ${fnNote(schools, "EQAO results")}
     ${yearWarning("eqao", latestBySchool)}`;
   const paperRows = [];
   for (const a of present) {
@@ -372,6 +387,7 @@ function classSizes(schools) {
   // another school in the board (source match unresolved), or not in the lists at all
   const why = (s) => {
     const st = s.class_size_status?.status;
+    if (st === "held_by_community") return t("{name}: a First Nation school. Ontario publishes no class sizes for First Nation schools; that information belongs to the community.", { name: esc(s.name) });
     if (s.level !== "elementary") return t("{name}: not applicable (the Ministry publishes class sizes for elementary schools only).", { name: esc(s.name) });
     if (st === "match_unresolved") return t("{name}: source match unresolved. The class lists name schools without a number, and another school in its board has the same name, so neither can be shown.", { name: esc(s.name) });
     if (st === "not_listed") return t("{name}: not in the Ministry’s class lists.", { name: esc(s.name) });
@@ -418,25 +434,29 @@ function classSizes(schools) {
 function boardContext(schools) {
   const bc = state.boards;
   if (!bc) return "";
+  if (schools.every(isFN)) return "";
   const b = (s) => bc.boards[s.board_number] || {};
+  const nb = (s, cell) => (isFN(s) ? noBoard() : cell);
   const rows = [
-    { label: t("Board"), cells: schools.map((s) => `<a href="${u(`/board/${s.board_number}/#context`)}">${esc(s.board_name)}</a>`), raw: schools.map((s) => s.board_name) },
-    { label: t("Spending per student"), sub: t("{year} · Ontario's middle board {amount}", { year: esc(bc.spending_year), amount: money(bc.spending_median) }), cells: schools.map((s) => money(b(s).sp)), raw: schools.map((s) => b(s).sp) },
-    { label: t("Students suspended"), sub: t("share of the board's students, latest year"), cells: schools.map((s) => (b(s).sr != null ? `${pv(b(s).sr)}<div class="small muted">${t("{year} · Ontario {pct}", { year: esc(b(s).sry), pct: pv(b(s).srp) })}</div>` : "—")), raw: schools.map((s) => b(s).sr) },
-    { label: t("Students in French Immersion"), sub: t("share of the board's students, {year}", { year: esc(bc.fsl_year) }), cells: schools.map((s) => (b(s).fi != null ? pv(b(s).fi) : '<span class="muted">—</span>')), raw: schools.map((s) => b(s).fi) },
+    { label: t("Board"), cells: schools.map((s) => nb(s, `<a href="${u(`/board/${s.board_number}/#context`)}">${esc(s.board_name)}</a>`)), raw: schools.map((s) => (isFN(s) ? "not a school board" : s.board_name)) },
+    { label: t("Spending per student"), sub: t("{year} · Ontario's middle board {amount}", { year: esc(bc.spending_year), amount: money(bc.spending_median) }), cells: schools.map((s) => nb(s, money(b(s).sp))), raw: schools.map((s) => b(s).sp) },
+    { label: t("Students suspended"), sub: t("share of the board's students, latest year"), cells: schools.map((s) => isFN(s) ? noBoard() : (b(s).sr != null ? `${pv(b(s).sr)}<div class="small muted">${t("{year} · Ontario {pct}", { year: esc(b(s).sry), pct: pv(b(s).srp) })}</div>` : "—")), raw: schools.map((s) => b(s).sr) },
+    { label: t("Students in French Immersion"), sub: t("share of the board's students, {year}", { year: esc(bc.fsl_year) }), cells: schools.map((s) => nb(s, b(s).fi != null ? pv(b(s).fi) : '<span class="muted">—</span>')), raw: schools.map((s) => b(s).fi) },
   ];
   return `<section class="cmp-section" id="cmp-board"><h2>${t("School board context")}</h2><p class="block-intro">${t("These describe each school's whole board, not the school itself. Details are on each board's page.")}</p>${table("Board context", schools, rows)}</section>`;
 }
 
 function students(schools) {
   const fields = state.meta.context_fields;
-  const year = schools[0]?.context.year;
+  const year = schools.find((s) => s.context)?.context.year;
+  if (!year) return `<section class="cmp-section" id="cmp-students"><h2>${t("About the students")}</h2>${fnNote(schools, "student figures")}</section>`;
+  const lang = schools.find((s) => s.context)?.language;
   const rows = fields.map((f) => ({
     label: esc(t(f.label)), sub: esc(t(f.definition)), year,
-    cells: schools.map((s) => { const it = s.context.items.find((x) => x.key === f.key); return !it ? "—" : it.value != null ? pv(it.value) : codeChip(it.code); }),
-    raw: schools.map((s) => { const it = s.context.items.find((x) => x.key === f.key); return it ? (it.value ?? it.code) : null; }),
-    extra: state.ctx ? pct(state.ctx.province?.[schools[0].language]?.[f.key]) : "—",
-    extraRaw: state.ctx?.province?.[schools[0].language]?.[f.key] ?? "",
+    cells: schools.map((s) => { if (isFN(s)) return held(); const it = s.context?.items.find((x) => x.key === f.key); return !it ? "—" : it.value != null ? pv(it.value) : codeChip(it.code); }),
+    raw: schools.map((s) => { if (isFN(s)) return HELD; const it = s.context?.items.find((x) => x.key === f.key); return it ? (it.value ?? it.code) : null; }),
+    extra: state.ctx ? pct(state.ctx.province?.[lang]?.[f.key]) : "—",
+    extraRaw: state.ctx?.province?.[lang]?.[f.key] ?? "",
   }));
   return `<section class="cmp-section" id="cmp-students"><h2>${t("About the students")} <span class="badge">${esc(year || "")}</span></h2>
     <p class="block-intro">${t("Who each school serves. These describe the student population; they are not measures of quality. The Ministry rounds these to whole percentages, so 0% can still mean a few students. How many students are identified as gifted also depends on each board’s identification practice, so compare it within a board.")}</p>
@@ -447,8 +467,13 @@ function area(schools) {
   const fields = state.meta.census_fields.filter((f) => AREA_FIELDS.includes(f.key));
   const fmt = (f, v) => (v == null ? "—" : f.unit === "pct" ? pv(v) : f.unit === "dollars" ? money(v) : num(v));
   const rows = [{ label: t("Postal area"), cells: schools.map((s) => `<a href="${u(`/fsa/${s.fsa}/`)}">${esc(s.fsa)}</a>`), raw: schools.map((s) => s.fsa) }].concat(
-    fields.map((f) => ({ label: esc(t(f.label)), year: "2021", cells: schools.map((s) => fmt(f, state.fsas[s.fsa]?.census?.[f.key])), raw: schools.map((s) => state.fsas[s.fsa]?.census?.[f.key]) })),
+    fields.map((f) => ({ label: esc(t(f.label)), year: "2021", cells: schools.map((s) => (isFN(s) ? `<span class="muted">${t("Not shown for First Nation schools")}</span>` : fmt(f, state.fsas[s.fsa]?.census?.[f.key]))), raw: schools.map((s) => (isFN(s) ? "" : state.fsas[s.fsa]?.census?.[f.key])) })),
   );
+  // only First Nation schools: one note instead of a table of identical "not shown" rows
+  if (schools.every(isFN)) {
+    return `<section class="cmp-section" id="cmp-area"><h2>${t("The surrounding area")}</h2>
+      <div class="note"><div><p>${t("Census figures about a First Nation community are not shown on this site: information about a community is the community’s to share.")}</p></div></div>${table("Area", schools, rows.slice(0, 1))}</section>`;
+  }
   return `<section class="cmp-section" id="cmp-area"><h2>${t("The surrounding area")} <span class="badge">${t("2021 Census")}</span></h2>
     <p class="block-intro">${t("Statistics Canada figures for each school’s postal area (everyone who lives there, not only school families).")}</p>${table("Area", schools, rows)}</section>`;
 }

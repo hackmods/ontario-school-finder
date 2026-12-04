@@ -48,6 +48,8 @@ def build(schools: dict[str, dict]) -> dict[str, list[str]]:
     """bsid -> up to PEERS bsids of the closest schools in its group (closest first; pages list them A to Z)."""
     groups = defaultdict(list)
     for s in schools.values():
+        if s.get("system") == "first-nation":
+            continue  # First Nation schools are never peers: Ontario publishes nothing to compare them by
         if s.get("special") or s.get("status") != "open":
             continue  # alternative, hospital and adult programs, and schools no longer in the list, have no peers
         f = _features(s)

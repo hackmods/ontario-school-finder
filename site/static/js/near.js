@@ -1,9 +1,9 @@
 // "Use my location": the position stays in memory for this tab only. Never stored or sent anywhere.
-import { loadIndex, km, t } from "./lib.js";
+import { loadIndex, km, t, levelMatches } from "./lib.js";
 
 export function nearest(rows, at, { level = "all", limit = 20 } = {}) {
   return rows
-    .filter((r) => level === "all" || r.l === level)
+    .filter((r) => levelMatches(level, r.l))
     .map((r) => ({ ...r, d: km(at, [r.x, r.y]) }))
     .sort((a, b) => a.d - b.d)
     .slice(0, limit);

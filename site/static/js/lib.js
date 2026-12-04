@@ -20,6 +20,7 @@ export const SYSTEMS = {
   "english-catholic": "English Catholic",
   "french-public": "French public",
   "french-catholic": "French Catholic",
+  "first-nation": "First Nation",
   other: "Provincial or other",
 };
 
@@ -81,7 +82,9 @@ export const fmtKm = (d) => (d < 1 ? `${num(Math.round(d * 1000), { useGrouping:
 /** A grade range as the Ministry writes it ("JK-8"), in the page's language (French: "M-8"; JE = senior kindergarten). */
 export const gradesText = (g) => (LANG === "fr" && g ? String(g).replace(/\bJK\b/g, "M").replace(/\bSK\b/g, "JE") : g || "");
 
-export const levelName = (l) => (l === "E" ? t("Elementary") : l === "S" ? t("Secondary") : l);
+export const levelName = (l) => (l === "E" ? t("Elementary") : l === "S" ? t("Secondary") : l === "B" ? t("Elementary and secondary") : l === "U" ? t("Level not confirmed") : l);
+/** A level filter ("E" or "S") matches a school of that level, one that teaches both ("B") and one whose level isn't confirmed ("U"). */
+export const levelMatches = (want, l) => want === "all" || l === want || l === "B" || l === "U";
 
 // One program vocabulary for search, maps, school pages and Compare. Keep in step with
 // PROGRAM_LABELS in site/family.py (pipeline/tests/test_family.py checks they match).
@@ -138,6 +141,7 @@ export function loadIndex() {
       for (const r of rows) {
         r._n = norm(r.n);
         r._c = norm(r.c);
+        r._a = r.a ? norm(r.a) : ""; // First Nation schools: other names, community and sites
         r._b = norm(r.bn);
       }
       return rows;

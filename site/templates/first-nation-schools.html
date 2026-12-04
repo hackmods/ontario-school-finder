@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon, sysbadge -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("First Nation schools") }}</li></ol>
+  <h1>{{ _("First Nation schools in Ontario") }}</h1>
+  <p class="lede" style="margin:0">{{ _("{n} schools run by First Nations, their education authorities or the federal government. Each has a page like every other school on this site: who runs it, its community, grades, map, nearby schools and child care, with sources.", n=n|num) }}</p>
+</div></div>
+
+<section class="block"><div class="wrap">
+  <div class="note" style="max-width:90ch">{{ icon("info") }}<div>
+    <p>{{ _h('<strong>A school system of their own.</strong> First Nation schools are not part of Ontario’s publicly funded system and are not private schools. They are run by First Nations, their education authorities or the federal government, and funded mainly by the federal government. Some are on the Ministry of Education’s list so they can grant credits toward the Ontario Secondary School Diploma; {n_reg} are listed in Ontario’s <a href="{reg}" rel="noopener">Reciprocal Education Approach</a> regulation.', n_reg=n_reg|num, reg="https://www.ontario.ca/laws/regulation/190261") }}</p>
+    <p style="margin-top:8px">{{ _h('<strong>Results belong to each community.</strong> Ontario publishes no test results, enrolment or class sizes for these schools, and this site doesn’t estimate them or take them from anywhere else. Where a school or education authority shares its own reports, its page links to them. <a href="{url}">For First Nations and education authorities</a>: how to correct, remove, add a school or share results.', url=u('/for-first-nations/')) }}</p>
+  </div></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="map-shell">
+    <div class="map map-tall" data-map="first-nation" aria-label="{{ _('Map of First Nation communities with a school on this site') }}"></div>
+    <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript. The list below works without it.") }}</div></div>
+  </div>
+  <div class="legend" style="margin-top:12px"><ul class="legend-inline" style="gap:8px 20px">
+    <li><span class="sw sw-community" style="display:inline-block;width:22px;height:14px;border-radius:3px"></span>{{ _("First Nation community boundary") }}</li>
+    <li><span class="pin sys-first-nation"></span>{{ _("School pin agreed by two sources") }}</li>
+  </ul></div>
+  <p class="small muted" style="margin:8px 0 0">{{ _("Select a community to see its schools. {n_pins} of {n} schools have a pin so far: a pin is added only when two separate sources agree on where the building is. Schools in towns with no pin yet are in the list below.", n_pins=n_pins|num, n=n|num) }}</p>
+  <script type="application/json" id="map-data">{{ map_json|safe }}</script>
+</div></section>
+
+<section class="block" data-filter id="schools"><div class="wrap">
+  <h2>{{ _("Every First Nation school, A to Z") }}</h2>
+  <div class="list-filter" style="margin-top:0">
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="fnf">{{ _("Find a school, community or education authority") }}</label>
+      <input id="fnf" type="search" placeholder="{{ _('Find a school, community or education authority') }}" autocomplete="off" data-filter-input>
+    </div></div>
+    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No First Nation school on this site matches that.') }}"></span>
+  </div>
+  <div class="city-group" data-filter-group>
+  <ul class="tiles">{% for r in rows %}
+    <li data-filter-item="{{ r.name }} {{ r.community or '' }} {{ r.city or '' }} {{ r.operator or '' }}"><a class="row-link" href="{{ u('/school/' ~ r.bsid ~ '/') }}"><span class="pin sys-first-nation"></span><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ r.community or r.city or "" }}{% if r.grades %} · {{ r.grades|grades }}{% endif %}{% if r.label %} · {{ r.label }}{% endif %}{% if r.operator %} · {{ r.operator }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+  {% endfor %}</ul>
+  </div>
+  <p class="small muted" style="margin-top:20px">{{ _h('Not listed: First Nation schools that are on no public list. One is added only when its First Nation or education authority says yes. <a href="{url}">Add a school</a>.', url=u('/for-first-nations/') ~ '#add') }}</p>
+  <p class="small muted" style="margin:6px 0 0">{{ _h('Sources: the Ministry of Education’s school list, O. Reg. 261/19 Table 1, Natural Resources Canada’s reserve boundaries, and each school’s, First Nation’s or education authority’s own pages. <a href="{url}">How it works</a>.', url=u('/methodology/') ~ '#first-nation') }}</p>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script><script type="module" src="{{ asset('js/first-nation.js') }}"></script>{% endblock %}

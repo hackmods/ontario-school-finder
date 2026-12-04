@@ -39,7 +39,7 @@ export function searchAll(rows, boards, q, { limit = 50 } = {}) {
   const cityCount = new Map();
   const scored = [];
   for (const r of rows) {
-    const nameT = r._nt || (r._nt = r._n.split(" "));
+    const nameT = r._nt || (r._nt = r._a ? [...r._n.split(" "), ...r._a.split(" ")] : r._n.split(" "));
     const cityT = r._ct || (r._ct = r._c.split(" "));
     let score = 0;
     let ok = true;
