@@ -63,6 +63,22 @@ Maintenance these add:
   is Google pacing a days-old domain with ~31,500 pages and few links in. It shrinks as Google trusts the site,
   and links from boards, parent councils and local news help most.
 
+## Bing Webmaster Tools (2026-12-03)
+
+- URL Inspection on the home page said *Discovered but not crawled* (discovered 2026-11-28, the day of the first
+  IndexNow send), with *Crawl allowed*, *Indexing allowed* and *Page fetch* all **No** and no markup found. Those
+  "No"s are what Bing shows for any address it has not fetched yet; they are not a block. Checked the same day
+  with Bingbot's user agent: home page, `robots.txt` and `sitemap.xml` answer 200, `robots.txt` allows everything
+  except the query-string copies above, no `noindex` meta tag or `X-Robots-Tag` header, JSON-LD and Open Graph tags
+  are in the page, the IndexNow key file is live and Bing's IndexNow endpoint accepted the home page (HTTP 200).
+- What moves it along, in Bing Webmaster Tools: **URL Inspection → Live URL** on the home page (Bing fetches it
+  now; if that fails, the error says what Bingbot hit), then **Request indexing**; **Sitemaps → Submit sitemap**
+  with `https://ontarioschoolfinder.ca/sitemap.xml`; **Configuration → Crawl control** left at the default (not
+  "minimal"); **Configuration → Block URLs** empty. Bing is slower than Google with a new domain and few links in.
+- The server log's last field names the crawler (`bingbot`, `googlebot`, …, `-` for people), so
+  `caprover api … /user/apps/appData/ontario-schools/logs` shows whether Bingbot has reached the site. The log still
+  keeps no user agents, referrers or query strings.
+
 ## Open items for the owner
 
 1. **Ask the 7 boards for permission to show their boundaries.** They are live, labelled as shown
