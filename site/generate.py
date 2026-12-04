@@ -279,8 +279,6 @@ class Site:
         self.env.filters["listing"] = listing
         self.env.filters["grades"] = grades_text
         self.env.filters["date_text"] = date_text
-        # translate a data value (an AP course name, an SHSM sector) in a filter chain: courses|map("t")
-        self.env.filters["t"] = lambda v: i18n.CURRENT(v)
         self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)
         self.env.globals["ap_year"] = family.AP_YEAR
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
