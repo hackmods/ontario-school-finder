@@ -1011,17 +1011,45 @@ class Site:
         collected = set(self.info.boards)
         not_collected = [{"number": b["number"], "name": b["name"]} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"]))
                          if b["number"] not in collected and b.get("language") == "English" and len(b["schools"]) > 3]
+        # AP and IB: every school a provincial list (AP Course Ledger, IB Schools of Ontario) or its board's own list
+        # names, by board; private schools apart. Offering a program, never results.
+        apib = []
+        for s in self.schools.values():
+            pr, bl = s.get("programs") or {}, self.info.board_listed(s)
+            ap, ib = pr.get("ap"), pr.get("ib")
+            if not (ap or ib or "ap" in bl or "ib" in bl):
+                continue
+            apib.append({"bsid": s["bsid"], "name": s["name"], "city": s.get("city"), "board_number": s["board_number"], "board_name": s["board_name"],
+                         "system": s["system"], "level": s["level"], "ap": len(ap["courses"]) if ap else 0, "ap_board": "ap" in bl,
+                         "capstone": bool(ap and ap.get("capstone")), "ib": ib["programmes"] if ib else [], "ib_board": "ib" in bl})
+        apib.sort(key=lambda r: (plain(r["board_name"]), plain(r["name"])))
+        apib_private = []
+        for s in sorted(self.private.values(), key=lambda s: plain(s["name"])):
+            ap, ib = s["programs"].get("ap"), s["programs"].get("ib")
+            if ap or ib:
+                apib_private.append({"number": s["number"], "name": s["name"], "city": s.get("city"), "ap": len(ap["courses"]) if ap else 0,
+                                     "capstone": bool(ap and ap.get("capstone")), "ib": ib["programmes"] if ib else []})
+        systems = [k for k in self.meta["systems"] if any(r["system"] == k for r in apib)]
+        apib_counts = [{"label": self.meta["systems"][k], "ap": sum(1 for r in apib if r["system"] == k and (r["ap"] or r["ap_board"])),
+                        "ib": sum(1 for r in apib if r["system"] == k and (r["ib"] or r["ib_board"]))} for k in systems]
+        apib_lists = sorted(({"number": num, "name": by_number[num]["name"], "program": lst["program"], "title": lst["title"], "url": lst["url"],
+                              "verified": lst["verified"], "n": len(lst["schools"])}
+                             for num, lists in self.info.lists.items() if num in by_number for lst in lists if lst["program"] in ("ap", "ib")),
+                            key=lambda r: (plain(r["name"]), r["program"]))
         pages = [
             ("reading-eqao-results", "guide-eqao.html", _("How to read EQAO results"), _("What the Grade 3, 6, 9 and 10 assessments measure, what “provincial standard” means, why small schools swing, and why 2021-22 started a new trend line.")),
             ("comparing-schools-without-rankings", "guide-rankings.html", _("Comparing schools without rankings"), _("Why this site doesn’t rank schools, what EQAO says about rankings, and four fairer ways to compare.")),
             ("french-immersion-by-board", "guide-fi.html", _("French Immersion entry grades by school board"), _("The grade French Immersion starts in at each Ontario English-language board, with a link to the board’s own page and the date it was read.")),
+            ("ap-ib-schools", "guide-ap-ib.html", _("Advanced Placement and IB schools"), _("Which Ontario schools have College Board-authorized Advanced Placement courses or an International Baccalaureate programme, by school board, with private schools listed apart.")),
         ]
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
         self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
-                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, and French Immersion entry grades by board."))
+                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, and AP and IB schools."))
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
+                        apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists,
+                        ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
                         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
                              "dateModified": (self.meta.get("data_updated") or "")[:10], "author": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
@@ -1174,7 +1202,7 @@ class Site:
     def extras(self) -> None:
         sections = {
             "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
-                      "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/"],
+                      "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/", "/guides/ap-ib-schools/"],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
             "areas": [f"/fsa/{f}/" for f in self.fsas],

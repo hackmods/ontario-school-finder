@@ -15,6 +15,7 @@
     <a href="#medians">{{ _("Comparisons") }}</a>
     <a href="#coverage">{{ _("Missing information") }}</a>
     <a href="#board-info">{{ _("Board information") }}</a>
+    <a href="#programs">{{ _("AP and IB") }}</a>
     <a href="#codes">{{ _("Codes") }}</a>
     <a href="#context">{{ _("Students & enrolment") }}</a>
     <a href="#boundaries">{{ _("Map areas") }}</a>
@@ -75,6 +76,11 @@
 <p>{{ _("For each board we cover, we read the board’s own pages and documents by hand and record, in plain words, how families register, how program entry and out-of-area requests work, the transportation rules, special education, accessibility and newcomer support, the board’s plans and how to take part. Each item links to the board’s page, says what kind of fact it is (a published rule, a process decided case by case, an approved decision, a proposal or a forecast) and when we checked it, and is shown on every school page of that board it applies to. Deadlines are marked as possibly out of date after {days} days. Where a board doesn’t publish something, the page says so. We never fill in forms, use sign-in systems, or claim a school has space.", days=90) }} {{ _("Boards and school authorities covered: {n} (checked {when}); any other shows “not yet collected” and a link to the board. Board pages are written in English or French; we summarise them in English.", n=cov.boards, when=covwhen) }}</p>
 <p>{{ _("Programs a board lists on its own pages (for example DSBN’s French Immersion schools) are matched to schools by hand and shown next to the Ministry’s list; when the two disagree, the school page shows both.") }}</p>
 <p>{{ _h("<strong>Nearest-school areas</strong> are drawn only for regular schools families attend by neighbourhood. They are not drawn for special-purpose schools, or for English-language elementary schools the Ministry lists as offering French Immersion but neither Core nor Extended French (Core French is required in Grades 4 to 8 of the regular English program, so these are almost certainly Immersion schools families choose for the program).") }}</p>
+
+<h2 id="programs">{{ _("Advanced Placement and International Baccalaureate") }}</h2>
+<p>{{ _("A school is tagged for Advanced Placement (AP) when the College Board’s AP Course Ledger lists at least one authorized AP course there for the current school year, and for the International Baccalaureate (IB) when it is on the IB Schools of Ontario member list. A tag says the school offers the program. It is not a results measure: no AP or IB exam result is shown.") }}</p>
+<p>{{ _("The Ledger has no download for the public, so it is read in a browser, like a person would, once a year and again later in the year. Only facts are kept: which school has which authorized course. It fills in through the school year, so courses a school had last year but has not yet renewed are listed apart on its page. The IB list is read on every update. Neither list carries a reuse licence.") }}</p>
+<p>{{ _("Neither list uses Ministry school numbers, so each row is matched by street address first, then postal code, then name in the same city. A row that could be two schools, or none, is left out and listed in the build report, never guessed, and settled by hand. A board’s own AP or IB list, where we have one, is shown next to these, and the school page says when they disagree. Private schools on either list are tagged on their own pages.") }}</p>
 
 <h2 id="codes">{{ _("Codes for missing or withheld values") }}</h2>
 <p>{{ _h("We never turn a code into a number. A coded value is stored as empty (<code>null</code>) with a flag, and the page shows the code.") }}</p>

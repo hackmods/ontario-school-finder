@@ -1,6 +1,8 @@
 {
   "_about": "Hand-kept list for /whats-new/. The page sorts by date, newest first. kind: data | pages | fix. Text is plain English; French goes in a fragment under site/i18n/fr/ keyed by the English text (the build lists any that are missing).",
   "entries": [
+    {"date": "2026-12-03", "kind": "data", "title": "Advanced Placement and IB schools", "text": "Schools with College Board-authorized Advanced Placement courses or an International Baccalaureate programme are tagged, with their courses or programmes, on school pages, search, the map, Compare and a new guide. It shows which schools offer them, not exam results."},
+    {"date": "2026-12-03", "kind": "fix", "title": "Boards’ own Extended French lists", "text": "Where a board lists its Extended French schools on its own pages, those schools now carry the Extended French badge and show up in search and on the map, as French Immersion lists already did."},
     {"date": "2026-11-28", "kind": "pages", "title": "A picture of its own when you share a page", "text": "Sharing a school, board or city page now shows that school’s, board’s or place’s name in the preview, not the same picture for every page."},
     {"date": "2026-11-28", "kind": "pages", "title": "City and town pages", "text": "Every city, town and village with a school has its own page: schools by system and level, programs, boards, postal areas and nearby places."},
     {"date": "2026-11-28", "kind": "pages", "title": "Student experience is shorter and easier to read", "text": "One line per question with marks for the school, the board and Ontario. The exact wording, each year and every answer open with a tap."},

@@ -162,3 +162,32 @@ Plan and status: [plans/reach-boards-experience.md](plans/reach-boards-experienc
   a score and goes stale. Schools use one picture for both languages (the text is the same); boards and cities
   have one per language. Private school pages, guides and the rest keep the site-wide picture. There is no
   server to draw on demand, so the cards are files, kept small (32 colours, about 15 KB each).
+
+## AP and IB tags (2026-12-03)
+
+A teacher at an English Catholic board asked for Advanced Placement tags ("a huge selling point"), noting that AP
+results are not published the same way everywhere. Owner chose AP, IB, a guide page and boards' own lists.
+
+- **Offering, never results.** A tag says a school has the program. No AP or IB exam result is shown: the College
+  Board and the IB publish none by Ontario school, and boards report theirs differently. Every AP card says so.
+- **AP comes from the College Board's AP Course Ledger**, the only list that covers every system (public,
+  Catholic, French-language, private). It has no download for the public and no reuse licence, so it is read in a
+  browser like a person would (Canada, Ontario; every result page, every school's course list) and only the facts
+  are kept: which school has which authorized course, this year and last. Stored as a dated snapshot,
+  `pipeline/programs/ap-ledger-<year>.json`. Licence status `facts-only`.
+- **IB comes from the IB Schools of Ontario member table** (programme flags and street addresses). ibo.org refuses
+  automated reading, so it is not used. CECCE and CEPEO belong to IB Schools of Ontario as whole boards, so their
+  individual IB schools are not on that list; their own lists (if published) fill the gap.
+- **Matching is by street address first** (civic number plus street name, then postal code), then name in the same
+  city, because both lists write school names their own way ("St." / "Saint", "CSS" / "Catholic Secondary School",
+  French abbreviations). A row that matches two schools or none is reported in `pipeline/report.md`, never guessed,
+  and fixed by hand in `pipeline/programs/overrides.json` with a reason. A secondary program never lands on an
+  elementary-only school.
+- **Courses not yet renewed are shown apart.** The Ledger fills in through the school year (on 2026-12-03, 71 of
+  156 Ontario schools had courses authorized last year but not yet for 2026-27). The badge counts this year's
+  authorized courses; the school page lists last year's others as "not yet listed for this year: ask the school".
+- **Boards' own lists are a second source**, shown the same way as French Immersion: both named, and "Sources
+  differ" when only the board lists a school. A school listed only for "AP Prep" (Grades 9-10) or AP exam
+  self-study is not an AP school.
+- **No tags without a consolidated source.** Gifted, arts, elite athlete, STEM, Indigenous-focused, Montessori and
+  Cambridge programs were considered: no province-wide list exists, so they are not tagged.

@@ -14,6 +14,30 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## AP and IB tags (2026-12-03)
+
+Schools carry Advanced Placement (AP) and International Baccalaureate (IB) badges, cards, map and search filters,
+Compare rows and a guide (`/guides/ap-ib-schools/`). Why and how: [DECISIONS.md](DECISIONS.md#ap-and-ib-tags-2026-12-03).
+Which boards publish their own lists: [program-sources.md](program-sources.md).
+
+Maintenance:
+
+- **AP Course Ledger: re-read each November, and again in February.** It has no public download. Open
+  https://apcourseaudit.inflexion.org/ledger/ in a browser, choose Country = Canada and State/Province = ON, read
+  every result page and every school's course list (the current and the previous school year columns), and write
+  `pipeline/programs/ap-ledger-<school year>.json` in the same shape as the current file. Then set
+  `AP_RESOURCE` in `pipeline/sources.py`, `AP_YEAR` in `site/family.py` and `AP_YEAR` in `site/static/js/lib.js`
+  to the new year (a test checks they agree). The Ledger fills in through the year (on 2026-12-03, 71 of 156
+  schools had last year's courses not yet renewed), so the February read is the fuller one. If the site starts
+  refusing automated reading or asks for a sign-in, stop: never work around it.
+- **IB Schools of Ontario** is fetched on every rebuild. If its table's columns change, the build stops with
+  `SchemaChanged` rather than guessing.
+- **Unmatched rows**: `pipeline/report.md` "## Programs" lists any AP or IB row that matched no school or two.
+  Fix each in `pipeline/programs/overrides.json` (`"<ap|ib>|<name>|<city>": "<school number>"`, `"private:<number>"`
+  or `null` to set it aside), with the reason under the same key in its `_why` object.
+- **Boards' own AP/IB lists** live in `site/board-info/<board>.json` `school_programs` and are rechecked with the
+  November board-info pass.
+
 ## Added 2026-11-28 (plan: [plans/reach-boards-experience.md](plans/reach-boards-experience.md))
 
 Student experience redesign, city and town pages, structured data, IndexNow, board tables with CSV, schools like

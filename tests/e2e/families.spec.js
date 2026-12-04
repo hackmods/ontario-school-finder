@@ -76,6 +76,35 @@ test.describe("school page for families", () => {
     await expect(page.locator("#attendance")).toContainText("3.2 km");
   });
 
+  test("AP: courses authorized this year, Capstone, last year's courses apart, never exam results", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto("/school/689726/"); // Bishop Paul Francis Reding CSS, Milton (Halton CDSB)
+    await expect(page.locator(".head-meta")).toContainText(/AP · \d+ courses?/);
+    const ap = page.locator("#ap");
+    await expect(ap.locator(".chip-static").first()).toBeVisible();
+    await expect(ap).toContainText("AP Capstone");
+    await expect(ap).toContainText("not yet listed for 2026-27");
+    await expect(ap).toContainText("not AP exam results");
+    await expect(ap.locator("a.ref")).toHaveAttribute("href", "#src-ap-ledger-2026-27");
+    await expect(page.locator("#src-ap-ledger-2026-27")).toHaveCount(1);
+    await expect(page.locator("#ib")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("AP: a high school with none says so, and points to the Ledger's year", async ({ page }) => {
+    await page.goto("/school/890200/"); // A N Myer SS: not on the 2026-27 Ledger
+    await expect(page.locator("#ap")).toContainText("No authorized AP courses are listed for this school");
+    await expect(page.locator(".head-meta")).not.toContainText("AP ·");
+  });
+
+  test("IB: an elementary Primary Years school gets the IB card and no AP card", async ({ page }) => {
+    await page.goto("/school/697168/"); // Christ the King, Windsor (Windsor-Essex CDSB)
+    await expect(page.locator(".head-meta")).toContainText("IB · Primary Years");
+    await expect(page.locator("#ib .chip-static")).toHaveText(["Primary Years"]);
+    await expect(page.locator("#ib")).toContainText("IB Schools of Ontario");
+    await expect(page.locator("#ap")).toHaveCount(0);
+  });
+
   test("French-language school is not described as French as a second language", async ({ page }) => {
     const idx = await (await page.request.get("/data/schools-index.json")).json();
     const fr = idx.find((r) => r.lang === "F" && r.l === "E");
@@ -178,6 +207,14 @@ test.describe("map for families", () => {
     await page.getByRole("button", { name: "SHSM" }).click();
     expect(await filter()).toContain('["get","sh"]');
     expect(await filter()).not.toContain('["get","fi"]');
+    // AP counts the Ledger (ap) or the board's own list (apb); IB the IB Schools of Ontario list (ib) or the board's (ibb)
+    await page.getByRole("button", { name: "AP", exact: true }).click();
+    expect(await filter()).toContain('["get","ap"]');
+    expect(await filter()).toContain('["get","apb"]');
+    await page.getByRole("button", { name: "IB", exact: true }).click();
+    expect(await filter()).toContain('["get","ib"]');
+    expect(await filter()).toContain('["get","ibb"]');
+    expect(await filter()).not.toContain('["get","apb"]');
     await page.getByRole("button", { name: "Any program" }).click();
     expect(await filter()).not.toContain('["get","sh"]');
     await expect(note).toBeHidden();

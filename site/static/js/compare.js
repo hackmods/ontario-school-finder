@@ -226,7 +226,7 @@ function overview(schools) {
       cells: schools.map((s) => {
         const ap = s.programs?.ap;
         if (ap) return `${ap.courses.length}<div class="small muted">${esc(ap.courses.join(", "))}</div>`;
-        if (hasBadge(s, "ap")) return t("On the board's list");
+        if (hasBadge(s, "ap")) return t("On the board’s list");
         return s.level === "secondary" ? t("None listed") : "—";
       }),
       raw: schools.map((s) => (s.programs?.ap ? s.programs.ap.courses.join("; ") : hasBadge(s, "ap") ? "on the board's list" : "")),
@@ -236,7 +236,7 @@ function overview(schools) {
       cells: schools.map((s) => {
         const ib = s.programs?.ib;
         if (ib) return esc(ib.programmes.map((p) => t(IB_NAMES[p] || p)).join(", "));
-        if (hasBadge(s, "ib")) return t("On the board's list");
+        if (hasBadge(s, "ib")) return t("On the board’s list");
         return s.level === "secondary" ? t("None listed") : "—";
       }),
       raw: schools.map((s) => (s.programs?.ib ? s.programs.ib.programmes.map((p) => IB_NAMES[p] || p).join("; ") : hasBadge(s, "ib") ? "on the board's list" : "")),

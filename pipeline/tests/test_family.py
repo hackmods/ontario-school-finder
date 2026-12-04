@@ -73,11 +73,48 @@ def test_board_extended_french_list_counts_too():
     assert both[0]["official_missing"] is False and both[0]["source"] == "Ministry FSL list 2024-25 and board's list"
 
 
+AP = {"courses": ["Calculus BC", "Research", "Seminar"], "last_year_only": [], "capstone": True, "delivery": "in person",
+      "year": "2026-27", "source_id": "ap-ledger-2026-27"}
+
+
+def test_ap_badge_counts_authorized_courses_and_names_the_ledger():
+    b = family.program_badges(school(programs={"fsl": None, "shsm": None, "ap": AP}))
+    assert [(x["key"], x["label"]) for x in b] == [("ap", "AP · 3 courses")]
+    assert b[0]["source"] == "AP Course Ledger 2026-27" and b[0]["official_missing"] is False
+    one = family.program_badges(school(programs={"ap": {**AP, "courses": ["Calculus BC"]}}))
+    assert one[0]["label"] == "AP · 1 course"
+
+
+def test_ap_from_the_boards_list_only_says_the_sources_differ():
+    b = family.program_badges(school(programs={"fsl": None}), {"ap": {"url": "https://example.invalid"}})
+    assert [(x["key"], x["label"], x["source"]) for x in b] == [("ap", "AP", "board's list")]
+    assert b[0]["official_missing"] is True and b[0]["official_list"] == f"the College Board’s AP Course Ledger for {family.AP_YEAR}"
+    both = family.program_badges(school(programs={"ap": AP}), {"ap": {"url": "https://example.invalid"}})
+    assert both[0]["source"] == "AP Course Ledger 2026-27 and board's list" and both[0]["official_missing"] is False
+
+
+def test_ib_badge_names_the_programmes_in_order():
+    b = family.program_badges(school(programs={"ib": {"programmes": ["MYP", "DP"], "source_id": "ibso-schools"}}))
+    assert [(x["key"], x["label"]) for x in b] == [("ib", "IB · Middle Years, Diploma")]
+    only_board = family.program_badges(school(programs={}), {"ib": {"url": "https://example.invalid"}})
+    assert only_board[0]["label"] == "IB" and only_board[0]["official_missing"] is True
+
+
+def test_ap_year_is_the_same_everywhere():
+    sys.path.insert(0, str(ROOT))
+    from pipeline import sources
+    js = (ROOT / "site" / "static" / "js" / "lib.js").read_text(encoding="utf-8")
+    assert family.AP_YEAR == sources.AP_RESOURCE["year"] == re.search(r'export const AP_YEAR = "([^"]+)"', js).group(1)
+    assert sources.AP_RESOURCE["local"].endswith(f"ap-ledger-{family.AP_YEAR}.json")
+
+
 def test_program_labels_match_the_browser_copy():
     js = (ROOT / "site" / "static" / "js" / "lib.js").read_text(encoding="utf-8")
     block = re.search(r"export const PROGRAM_LABELS = \{(.*?)\};", js, re.S).group(1)
     pairs = dict(re.findall(r'"?([\w-]+)"?:\s*"([^"]+)"', block))
     assert pairs == family.PROGRAM_LABELS
+    ib = re.search(r"export const IB_NAMES = \{(.*?)\};", js, re.S).group(1)
+    assert dict(re.findall(r'"?(\w+)"?:\s*"([^"]+)"', ib)) == family.IB_NAMES
 
 
 @pytest.fixture(scope="module")

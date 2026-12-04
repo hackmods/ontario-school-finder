@@ -265,7 +265,7 @@ DATASETS: dict[str, dict] = {
         "cadence": "Yearly, each autumn",
     },
     "ap_ledger": {
-        "brief_no": 22,
+        "brief_no": 23,
         "title": "AP Course Ledger (authorized Advanced Placement courses)",
         "publisher": "College Board",
         "landing": "https://apcourseaudit.inflexion.org/ledger/",
@@ -273,10 +273,10 @@ DATASETS: dict[str, dict] = {
         "used_for": "Added for parents: which schools (public, Catholic, French-language and private) have College Board-authorized Advanced Placement courses this school year, and which courses.",
         "status": "used",
         "licence_status": "facts-only",
-        "cadence": "Yearly; the Ledger is updated each November for the current school year",
+        "cadence": "Through the school year as schools renew their courses; read here each November and again in February",
     },
     "ibso": {
-        "brief_no": 23,
+        "brief_no": 24,
         "title": "IB Schools of Ontario member schools",
         "publisher": "IB Schools of Ontario",
         "landing": "https://www.ibschoolsofontario.ca/schools/",
@@ -568,7 +568,7 @@ EARLYON_RESOURCE = dict(
 AP_RESOURCE = dict(
     id="ap-ledger-2026-27", year="2026-27", local="pipeline/programs/ap-ledger-2026-27.json",
     url="https://apcourseaudit.inflexion.org/ledger/",
-    note="Read in a browser (Country Canada, Province Ontario); only authorized AP courses for the school year are used",
+    note="Only the authorized AP courses for the school year are used.",
 )
 # International Baccalaureate: the IB Schools of Ontario member table (one HTML table with DP/MYP/PYP/CP flags).
 IBSO_RESOURCE = dict(
