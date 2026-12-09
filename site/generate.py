@@ -299,6 +299,8 @@ class Site:
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
         self.env.filters.update(num=lambda v, d=None: i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
+        # the "After high school" guide is built only with its figures and the colleges and universities list
+        self.env.globals["after_hs_guide"] = bool(self.transitions) and bool(getattr(self, "ps", None))
         # every page is rendered once per language: _ and _h translate, u() makes a link in the current language
         self.env.globals.update(_=lambda s, **kw: i18n.CURRENT(s, **kw), _h=lambda s, **kw: i18n.CURRENT.html(s, **kw),
                                 u=lambda p: i18n.CURRENT.url(p), lang="en")
@@ -1360,6 +1362,7 @@ class Site:
             pages.append(("after-high-school", "guide-after-high-school.html", _("After high school"),
                           _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
+        self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
         self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
                     description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, AP and IB schools, and what comes after high school."))
         for slug, tpl, title, desc in pages:
@@ -1536,8 +1539,7 @@ class Site:
     def extras(self) -> None:
         sections = {
             "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
-                      "/first-nation-schools/", "/for-first-nations/",
-                      "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/", "/guides/ap-ib-schools/"],
+                      "/first-nation-schools/", "/for-first-nations/"] + [f"/guides/{slug}/" for slug in getattr(self, "guide_slugs", [])],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
             "areas": [f"/fsa/{f}/" for f in self.fsas],
