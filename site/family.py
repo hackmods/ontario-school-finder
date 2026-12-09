@@ -58,7 +58,9 @@ PROGRAM_HELP = {
 # Programs a board itself says run inside a school building, from its own published lists (site/board-info
 # school_programs; docs/special-ed-sources.md): special education classes, where entry is decided by the board through
 # an Identification, Placement and Review Committee (IPRC), and before- and after-school programs the board runs
-# itself. They are not program badges: never a search flag, a Compare program or a "Sources differ" note.
+# itself. They are not program badges or "Sources differ" notes. Special education classes are never a search flag or
+# a Compare row (placement is the board's); a board-run before/after program counts in the before/after filter and
+# Compare row next to licensed sites (generate.building_flags, flag bab).
 BUILDING_PROGRAMS = ("special-ed-class", "board-before-after")
 # Kinds of special education class, as boards group them (the board's own wording is kept next to it, in "label").
 SPECIAL_ED_TYPES = {
