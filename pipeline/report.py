@@ -20,6 +20,8 @@ class Report:
         self.boards_without_area: list[str] = []
         self.childcare_at_school = 0
         self.relocated: list[dict] = []
+        self.not_relocated: list[dict] = []
+        self.private_placing: dict = {}
         self.class_size: dict = {}
         self.programs: dict = {}
         self.ap_ib: dict = {}
@@ -126,7 +128,29 @@ class Report:
         geocoded = [s for s in schools if s["geocoded"] and not s.get("coord_note")]
         for s in geocoded:
             L.append(f"  - geocoded {s['bsid']} {s['name']} ({s['geocode_precision']})")
+        if self.not_relocated:
+            L.append(f"- Left where the Ministry put them, over 1 km outside their own postal area, because the geolocator did not confirm "
+                     f"the street address: {len(self.not_relocated)}")
+            for m in self.not_relocated:
+                L.append(f"  - {m['bsid']} {m['name']}: {m['off_km']} km off; {m['why']}")
         L.append("")
+
+        pp = self.private_placing
+        if pp:
+            L += ["## Private school pins", "",
+                  f"Placed by `python -m pipeline.private` on {pp.get('placed')}. A school gets a pin only where one of the geolocator's answers "
+                  "is the street address itself, on the street asked, inside the school's postal area (pipeline/geocoding.py); "
+                  "otherwise it is listed without one.", ""]
+            L += [f"- {k}: {v}" for k, v in (pp.get("tally") or {}).items()] + [""]
+            later = pp.get("later_answer") or []
+            if later:
+                L += [f"Placed by a later answer, because the geolocator's first was on another street or outside the postal area ({len(later)}):", ""]
+                L += [f"- {x['number']} {x['name']}: asked {x['asked']}; first answer {x['first']}; used {x['used']}" for x in later] + [""]
+            unplaced = pp.get("not_placed") or []
+            told = [x for x in unplaced if x["why"] != "no street-level answer"]
+            if told:
+                L += [f"Not placed ({len(told)}; another {len(unplaced) - len(told)} had no street-level answer at all):", ""]
+                L += [f"- {x['number']} {x['name']} ({x['asked']}): {x['why']}" for x in told] + [""]
 
         checked = self.fsa_checked
         mism = self.fsa_mismatches

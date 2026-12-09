@@ -9,8 +9,11 @@ offer credits toward the Ontario Secondary School Diploma, program type, special
 and website. Left out on purpose: principal's name, email and fax.
 
 The list has no coordinates, so each address is placed with the same Natural Resources Canada geolocator
-the main pipeline uses (one request a second, cached in pipeline/cache/geocode.json, so a re-run only
-looks up new addresses). A school whose address can't be placed is still listed, without a map point.
+the main pipeline uses (pipeline/geocoding.py: one request a second, cached in pipeline/cache/geocode.json, so a
+re-run only looks up new addresses). A school whose address can't be placed is still listed, without a map point.
+
+    python -m pipeline.private --replace  -> place the schools already in site/private-schools.json again, without
+                                             reading a new list (after a change to the placing rules)
 
 The output is committed, like site/school-links.json, so the site builds without re-running this.
 Refresh it when the Ministry publishes a new list: update PRIVATE_RESOURCE in pipeline/sources.py, run this, review
@@ -25,14 +28,13 @@ from __future__ import annotations
 import json
 import re
 import sys
-import time
 from collections import Counter
 from datetime import date
 from pathlib import Path
 
 import openpyxl
 
-from . import config, fetch
+from . import config, fetch, geocoding
 from .sources import OGL_ON, PRIVATE_RESOURCE
 
 FIRST_NATION_RECORDS = config.ROOT / "site" / "first-nation" / "schools.json"
@@ -154,99 +156,72 @@ def _fsa_box(fsa: str | None) -> tuple[float, float, float, float] | None:
     return (min(p[1] for p in pts), max(p[1] for p in pts), min(p[0] for p in pts), max(p[0] for p in pts))
 
 
-GEOCODER = "https://www.geolocator.api.geo.ca/geolocation/en/locate"
-_cache: dict | None = None
-
-
-def lookup(address: str, city: str | None, postal: str | None):
-    """One address from the Natural Resources Canada geolocator, sharing the main pipeline's cache file and keys.
-
-    Unlike pipeline.build.geocode this asks once: the service answers some requests with HTTP 500 for a while,
-    and three slow retries per address made a 30-minute job take hours. An error is not cached, so the next run
-    asks again; a real "nothing found" is cached like any answer. Returns a hit, None, or "error"."""
-    global _cache
-    if _cache is None:
-        _cache = json.loads(config.GEOCODE_CACHE.read_text(encoding="utf-8")) if config.GEOCODE_CACHE.exists() else {}
-    key = f"{address}|{city}|{postal}"
-    if key in _cache:
-        return _cache[key]
-    time.sleep(1.1)  # stay under the service's fair use (one request a second)
-    try:
-        r = fetch.session().get(GEOCODER, params={"q": ", ".join(x for x in [address, city, "Ontario"] if x)}, timeout=20)
-        if r.status_code != 200:
-            return "error"
-        js = r.json()
-    except Exception:  # noqa: BLE001 (a time-out or a bad answer is the same to us: ask again next run)
-        return "error"
-    hit = None
-    for x in js if isinstance(js, list) else []:
-        title = x.get("title", "")
-        if "Ontario" not in title and not (postal and title.startswith(postal[:3])):
-            continue
-        lon, lat = x["geometry"]["coordinates"][:2]
-        hit = {"lat": round(lat, 6), "lon": round(lon, 6), "match": title, "precision": x.get("qualifier", "")}
-        break
-    _cache[key] = hit
-    if len(_cache) % 25 == 0:
-        save_cache()
-    return hit
-
-
-def save_cache() -> None:
-    if _cache is not None:
-        config.GEOCODE_CACHE.parent.mkdir(parents=True, exist_ok=True)
-        config.GEOCODE_CACHE.write_text(json.dumps(_cache, indent=1, sort_keys=True), encoding="utf-8")
-
-
-ADDRESS_LEVEL = re.compile(r"POSITION|ADDRESS")  # the same rule as pipeline.build.address_level
 PAD = 0.02  # about 2 km: postal areas are outlines of delivery routes, and a school can sit just over the line
 
 
-def place(schools: list[dict], limit: int | None = None) -> Counter:
-    """Coordinates from the street address, kept only when they fall in the school's own postal area.
+def place(schools: list[dict], limit: int | None = None) -> tuple[Counter, dict]:
+    """Coordinates from the street address, kept only when the geolocator's answer is that address (see
+    pipeline/geocoding.py): address-level, on the same street, and inside the school's own postal area.
 
-    The geolocator answers a street it can't find with a place of the same name somewhere else (an address in
-    "North York" came back as a hamlet 20 km away), so every answer is checked against the outline of the
-    postal area in the school's postal code. Former municipalities are the usual cause, so a miss is tried
-    again as Toronto (M postal codes) and then without the city. A school that still can't be placed is
-    listed without a map point: never guessed."""
+    The geolocator answers a street it can't find with something else nearby: "100 Pertosa Drive, Brampton" came back
+    as 100 Archdekin Drive, "211 Consumers Road, North York" as a hamlet 20 km away. So every answer is read, and one
+    counts only when it is the street address itself (not the middle of the street, INTERPOLATED_CENTROID, or a named
+    place, LOCATION), on the street asked, and inside the outline of the postal area in the school's postal code (where
+    that area has no outline, the answer must name the school's town). Former municipalities are the usual cause of a
+    miss, so a miss is tried again as Toronto (M postal codes) and then without the city. A school that still can't be
+    placed is listed without a map point: never guessed.
+
+    Returns the tally and, for the pipeline report, the schools placed by an answer other than the geolocator's first
+    and the schools not placed, each with the reason."""
     tally = Counter()
+    later, unplaced = [], []
     done = 0
     for s in schools:
+        if limit is not None and done >= limit:
+            break
+        s["lat"] = s["lon"] = s["geocode"] = None
         if not s["address"] or not s["city"]:
             tally["no address"] += 1
             continue
-        if limit is not None and done >= limit:
-            break
         done += 1
         if done % 100 == 0:
             print(f"  looked up {done}", file=sys.stderr, flush=True)
         box = _fsa_box(s["fsa"])
-        tries = [s["city"]] + (["Toronto"] if (s["postal_code"] or "").startswith("M") and s["city"] != "Toronto" else []) + [None]
-        for n, city in enumerate(tries):
-            hit = lookup(s["address"], city, s["postal_code"])
-            if hit == "error":
-                tally["service errors (tried again next run)"] += 1
-                continue
-            if not hit:
-                continue
-            # Only an answer for the street address itself counts. The service also answers with the middle of
-            # the street (INTERPOLATED_CENTROID) or a named place or intersection (LOCATION); inside the right
-            # postal area those look plausible but can be a kilometre or two off, and the page says the point is
-            # "placed from the street address".
-            if not ADDRESS_LEVEL.search(hit.get("precision") or ""):
-                continue
+
+        def inside(h: dict) -> bool:
             if box:
-                ok = box[0] - PAD <= hit["lat"] <= box[1] + PAD and box[2] - PAD <= hit["lon"] <= box[3] + PAD
-            else:  # no outline to check against: inside Ontario is all that can be asked
-                ok = ONTARIO[0] <= hit["lat"] <= ONTARIO[1] and ONTARIO[2] <= hit["lon"] <= ONTARIO[3]
-            if ok:
+                return box[0] - PAD <= h["lat"] <= box[1] + PAD and box[2] - PAD <= h["lon"] <= box[3] + PAD
+            # no outline to check against: inside Ontario, and the answer names the school's town
+            return ONTARIO[0] <= h["lat"] <= ONTARIO[1] and ONTARIO[2] <= h["lon"] <= ONTARIO[3] and geocoding.names_town(h["match"], s["city"])
+
+        def good(h: dict) -> bool:
+            return geocoding.address_level(h) and geocoding.same_street(s["address"], h["match"], s["city"]) and inside(h)
+
+        tries = [s["city"]] + (["Toronto"] if (s["postal_code"] or "").startswith("M") and s["city"] != "Toronto" else []) + [None]
+        why, errors = None, 0
+        for n, city in enumerate(tries):
+            found = geocoding.answers(s["address"], city, s["postal_code"], good)
+            if found is None:
+                errors += 1
+                continue
+            hit = geocoding.pick(found, good, s["city"])
+            if hit:
                 s["lat"], s["lon"], s["geocode"] = hit["lat"], hit["lon"], "address"
                 tally["placed" if n == 0 else "placed on a second try"] += 1
+                if found and hit is not found[0] and found[0].get("lat") is not None:
+                    later.append({"number": s["number"], "name": s["name"], "asked": s["address"], "first": found[0]["match"], "used": hit["match"]})
                 break
+            if found and not why:
+                why = geocoding.why_not(found, s["address"], s["city"], f"outside postal area {s['fsa']}" if box else f"in a town other than {s['city']}")
         else:
-            tally["not placed"] += 1
-    return tally
+            if errors == len(tries):
+                tally["service errors (tried again next run)"] += 1
+                why = "the geolocator did not answer (asked again next run)"
+            else:
+                tally["not placed"] += 1
+                why = why or "no street-level answer"
+            unplaced.append({"number": s["number"], "name": s["name"], "asked": f"{s['address']}, {s['city']}", "why": why})
+    return tally, {"tally": dict(tally), "later_answer": later, "not_placed": unplaced}
 
 
 def first_nation_numbers() -> set[str]:
@@ -260,18 +235,25 @@ def first_nation_numbers() -> set[str]:
 
 def main(argv: list[str]) -> int:
     limit = int(argv[argv.index("--limit") + 1]) if "--limit" in argv else None
-    schools, source = load()
-    fn = first_nation_numbers()
-    moved = [s for s in schools if s["number"] in fn]
-    schools = [s for s in schools if s["number"] not in fn]
-    print(f"{len(moved)} First Nation schools left out (they have First Nation school pages)")
-    print(f"{len(schools)} private schools in the list; levels {dict(Counter(s['level'] for s in schools))}; "
-          f"offer or applied for diploma credits {sum(1 for s in schools if s['ossd'])}; with a website {sum(1 for s in schools if s['website'])}")
-    tally = place(schools, limit)
-    save_cache()
+    if "--replace" in argv:  # the list as it is, placed again (no new list read)
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
+        schools, source, built = prev["schools"], prev["source"], prev["built"]
+        print(f"{len(schools)} private schools in {OUT.name} (list built {built}), placed again")
+    else:
+        schools, source = load()
+        built = date.today().isoformat()
+        fn = first_nation_numbers()
+        moved = [s for s in schools if s["number"] in fn]
+        schools = [s for s in schools if s["number"] not in fn]
+        print(f"{len(moved)} First Nation schools left out (they have First Nation school pages)")
+        print(f"{len(schools)} private schools in the list; levels {dict(Counter(s['level'] for s in schools))}; "
+              f"offer or applied for diploma credits {sum(1 for s in schools if s['ossd'])}; with a website {sum(1 for s in schools if s['website'])}")
+    tally, placing = place(schools, limit)
+    geocoding.save()
     print(f"placing addresses: {dict(tally)}")
+    placing["placed"] = date.today().isoformat()
     OUT.write_text(json.dumps({"_about": "Built by `python -m pipeline.private` from the Ministry's private school contact list. Do not edit by hand.",
-                               "source": source, "built": date.today().isoformat(), "schools": schools}, ensure_ascii=False, indent=1) + "\n",
+                               "source": source, "built": built, "schools": schools, "placing": placing}, ensure_ascii=False, indent=1) + "\n",
                    encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")
     return 0

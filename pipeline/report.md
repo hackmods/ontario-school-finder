@@ -257,7 +257,7 @@ Left out of the osap file on purpose:
   - SC0602 Our Lady of Lourdes Catholic Junior High School: no usable location in any source year and no geocoder match
   - SC0601 St Martin of Tours Catholic School: no usable location in any source year and no geocoder match
   - SC1111 Dr Bette Stephenson Secondary School: no usable location in any source year and no geocoder match
-- Moved to their street address because source coordinates were over 1 km outside their own postal area: 34
+- Moved to their street address because source coordinates were over 1 km outside their own postal area: 36
   - 922089 École secondaire David Saint-Jacques: 3.0 km off; now at 80 Burlington Drive, City Of Kitchener, Ontario
   - 474256 École élémentaire David-Saint-Jacques: 3.0 km off; now at 80 Burlington Drive, City Of Kitchener, Ontario
   - 165212 École élémentaire Gabriel-Dumont: 6.0 km off; now at 2463 Evans Boulevard, City Of London, Ontario
@@ -266,9 +266,11 @@ Left out of the osap file on purpose:
   - 845744 ÉÉC Saint-Noël-Chabanel-Toronto: 4.6 km off; now at 30 Thistle Down Boulevard, City Of Toronto, Ontario
   - 704717 École secondaire catholique E.J.Lajeunesse: 3.3 km off; now at 600 E C Row Avenue West, City Of Windsor, Ontario
   - 900516 École publique Centre d'éducation et de formation de: 42.8 km off; now at 429 Abbott Street, Town Of Hawkesbury, Ontario
+  - 922854 Lifetime Learning Centre Secondary School: 1.6 km off; now at 34 Catherine Street, City Of St. Catharines, Ontario
   - 682867 Father Donald MacLellan Catholic Sec Sch Catholic School: 9.0 km off; now at 458 Fairall Street, Town Of Ajax, Ontario
   - 684465 Thomas Merton Catholic Secondary School: 14.4 km off; now at 255 Morden Road, Town Of Oakville, Ontario
   - 940925 Gary Allan High School - STEP: 13.1 km off; now at 3250 New Street, City Of Burlington, Ontario
+  - 891401 Hill Park System Alternative Education: 3.6 km off; now at 100 James Street South, City Of Hamilton, Ontario
   - 914410 Lakehead Alternative School: 6.7 km off; now at 333 High Street North, City Of Thunder Bay, Ontario
   - 806137 St. John French Immersion School: 2.9 km off; now at 1212 Coronation Drive, City Of London, Ontario
   - 815222 St Kateri Tekakwitha Catholic Elementary School: 3.9 km off; now at 25 Whyte Avenue North, City Of Thorold, Ontario
@@ -293,10 +295,209 @@ Left out of the osap file on purpose:
   - 809381 St Joseph Catholic Elementary School: 1.4 km off; now at 388 Whites Hill Avenue, City Of Markham, Ontario
   - 820733 St Luke Learning Centre: 1.6 km off; now at 301 Barrhill Road, City Of Vaughan, Ontario
   - geocoded 992038 TVO/Independent Learning Centre (INTERPOLATED_POSITION)
+- Left where the Ministry put them, over 1 km outside their own postal area, because the geolocator did not confirm the street address: 53
+  - 834301 St. Genevieve Catholic School/Ecole Catholique Sainte-Genevieve: 2.6 km off; no street-level answer
+  - 023549 Académie Alexandre-Dumas: 2.5 km off; the geolocator's answers are on another street: 255 Scarborough Road, City Of Toronto, Ontario
+  - 310415 École intermédiaire Ronald-Marion: 1.2 km off; the answer on its street is outside its postal area: 2235 Brock Road, City Of Pickering, Ontario
+  - 901037 École secondaire Ronald-Marion: 1.2 km off; the answer on its street is outside its postal area: 2235 Brock Road, City Of Pickering, Ontario
+  - 393396 École élémentaire Chantal-Benoit: 123.8 km off; the geolocator's answers are on another street: 53 Morton Avenue, Town Of East Gwillimbury, Ontario
+  - 298133 École élémentaire Ronald-Marion: 1.2 km off; the answer on its street is outside its postal area: 2235 Brock Road, City Of Pickering, Ontario
+  - 861529 ÉÉC Sainte-Croix: 131.9 km off; the answer on its street is outside its postal area: 351 Lafontaine Road West, Township Of Tiny, Ontario
+  - 735920 École élémentaire catholique Notre-Dame-des-Champs: 1.7 km off; the geolocator's answers are on another street: 6280 Renaud Road, City Of Ottawa, Ontario
+  - 706418 Blessed Michael J. McGivney Catholic Elementary School: 15.6 km off; the answer on its street is outside its postal area: 450 Fernforest Drive, City Of Brampton, Ontario
+  - 736228 St. Oscar Romero School: 10.9 km off; no street-level answer
+  - 124745 Kedron Public School: 2.3 km off; the answer on its street is outside its postal area: 1935 Ritson Road North, City Of Oshawa, Ontario
+  - 569216 Valley View Public School: 4.2 km off; the answer on its street is outside its postal area: 3530 Westney Road, City Of Pickering, Ontario
+  - 090816 Central Public School: 12.0 km off; the answer on its street is outside its postal area: 135 George Street, City Of Brantford, Ontario
+  - 452734 Legacy Oak Trail Public School: 10.4 km off; the answer on its street is outside its postal area: 1950 Kelly Road, Town Of Lasalle, Ontario
+  - 710997 Guardian Angels Catholic Elementary School: 9.8 km off; the answer on its street is outside its postal area: 705 Centre Road, City Of Hamilton, Ontario
+  - 050415 Balaclava Public School: 2.8 km off; the answer on its street is outside its postal area: 280 Concession 10 East, City Of Hamilton, Ontario
+  - 198668 Flamborough Centre School: 7.5 km off; no street-level answer
+  - 480418 Rockton School: 6.2 km off; no street-level answer
+  - 516244 Sir Wilfrid Laurier Public School: 11.3 km off; the answer on its street is outside its postal area: 70 Albright Road, City Of Hamilton, Ontario
+  - 893803 Bayside Secondary School: 1.1 km off; no street-level answer
+  - 513611 Bayside Secondary School - Elementary (Elementary): 27.3 km off; no street-level answer
+  - 091987 North Hope Central Public School: 1.0 km off; the answer on its street is outside its postal area: 3278 Ganaraska Road, Municipality Of Port Hope, Ontario
+  - 501484 Savant Lake Public School: 16.7 km off; no street-level answer
+  - 118575 Bernier-Stokes Elementary School: 84.3 km off; the geolocator's answers are on another street: 3 Collins Drive, Municipality Of Kincardine, Ontario
+  - 819769 LDCSB Online School High School: 2.3 km off; the answer on its street is outside its postal area: 5200 Wellington Road South, City Of London, Ontario
+  - 752827 Regina Mundi College: 2.3 km off; the answer on its street is outside its postal area: 5250 Wellington Road South, City Of London, Ontario
+  - 400475 Nobel Public School: 2.6 km off; the answer on its street is outside its postal area: 146 Hammel Avenue, Municipality Of Mcdougall, Ontario
+  - 729795 St Isidore Elementary School: 1.9 km off; no street-level answer
+  - 200369 Mino Mikan Elementary School: 2.0 km off; no street-level answer
+  - 494011 Russell D Barber Public School: 4.6 km off; the answer on its street is outside its postal area: 255 North Park Drive, City Of Brampton, Ontario
+  - 002933 Adjala Central Public School: 1.3 km off; no street-level answer
+  - 595993 Sir William Osler Public School: 1.2 km off; the answer on its street is outside its postal area: 3823 County Road 88, Town Of Bradford West Gwillimbury, Ontario
+  - 136020 Cedar Hollow Public School: 1.1 km off; the answer on its street is outside its postal area: 1800 Cedarhollow Boulevard, City Of London, Ontario
+  - 728063 Loretto College School: 1.2 km off; the answer on its street is outside its postal area: 151 Rosemount Avenue, City Of Toronto, Ontario
+  - 805971 St Josaphat Catholic School: 1.6 km off; no street-level answer
+  - 830933 St Mary Catholic School: 1.8 km off; the geolocator's answers are on another street: 20 Portugal Square, City Of Toronto, Ontario
+  - 685550 St Oscar Romero Catholic Secondary School: 2.1 km off; the answer on its street is outside its postal area: 99 Humber Boulevard, City Of Toronto, Ontario
+  - 264695 Horizon Alternative Senior School: 1.2 km off; the answer on its street is outside its postal area: 570 Shaw Street, City Of Toronto, Ontario
+  - 932116 Oasis Alternative Secondary School: 4.1 km off; the answer on its street is outside its postal area: 115 Simpson Avenue, City Of Toronto, Ontario
+  - 520110 Spectrum Alternative Senior School: 2.4 km off; the geolocator's answers are on another street: 529 York Hill Boulevard, City Of Vaughan, Ontario
+  - 034789 Honey Harbour Public School: 16.8 km off; the answer on its street is outside its postal area: 2586 Honey Harbour Road, Township Of Georgian Bay, Ontario
+  - 035240 North Grenville Intermediate School: 3.6 km off; no street-level answer
+  - 461059 Aberfoyle Public School: 8.2 km off; the answer on its street is outside its postal area: 16 Old Brock Road, Township Of Puslinch, Ontario
+  - 090247 Centennial Hylands Elementary School: 17.5 km off; the answer on its street is outside its postal area: 35 School Road, Town Of Shelburne, Ontario
+  - 099139 Centre Peel Public School: 3.5 km off; no street-level answer
+  - 208310 East Garafraxa Central Public School: 7.0 km off; no street-level answer
+  - 096502 Glenbrook Elementary School: 17.8 km off; the answer on its street is outside its postal area: 300 Fiddle Park Lane, Town Of Shelburne, Ontario
+  - 223735 Hyland Heights Elementary School: 18.4 km off; no street-level answer
+  - 690767 Blessed Sacrament Catholic Elementary School: 4.9 km off; the answer on its street is outside its postal area: 367 The Country Way, City Of Kitchener, Ontario
+  - 868286 St Don Bosco Catholic Secondary School: 42.3 km off; the answer on its street is outside its postal area: 77 Young Street, City Of Kitchener, Ontario
+  - 454734 Giinawind Public School: 3.4 km off; no street-level answer
+  - 771520 St Anne Secondary School: 1.4 km off; no street-level answer
+  - 814080 St Raphael the Archangel Catholic Elementary School: 7.9 km off; the answer on its street is outside its postal area: 131 Ravineview Drive, City Of Vaughan, Ontario
+
+## Private school pins
+
+Placed by `python -m pipeline.private` on 2026-12-09. A school gets a pin only where one of the geolocator's answers is the street address itself, on the street asked, inside the school's postal area (pipeline/geocoding.py); otherwise it is listed without one.
+
+- placed: 1104
+- placed on a second try: 95
+- not placed: 379
+- no address: 15
+
+Placed by a later answer, because the geolocator's first was on another street or outside the postal area (38):
+
+- 884336 Akshar Academy: asked 111 Queen Street; first answer 111 Queen Mary Drive, City Of Brampton, Ontario; used 111 Queen Street West, City Of Brampton, Ontario
+- 883124 Al Haadi (9828770 Canada Institute): asked 690 Progress Avenue; first answer 690 Progress Avenue, City Of Kingston, Ontario; used 690 Progress Avenue, City Of Toronto, Ontario
+- 665378 Arthur Christian School: asked 161 Eliza Street; first answer 161 Eliza Street, Town Of Prescott, Ontario; used 161 Eliza Street, Township Of Wellington North, Ontario
+- 665288 Asynchronous Academy: asked 404 St. Albert St.; first answer Albert Road, Municipality Of Kincardine, Ontario; used 404 St Albert Street, Municipality Of Kincardine, Ontario
+- 668367 Beaverbrook Math Academy: asked 2 Beaverbrook Road; first answer 2 Beaverbrook Lane, City Of Ottawa, Ontario; used 2 Beaverbrook Road, City Of Ottawa, Ontario
+- 884468 Caledonia Islamic School: asked 29 Caithness Street; first answer 29 Caithness Court, City Of London, Ontario; used 29 Caithness Street West, Haldimand County, Ontario
+- 666590 Can-AIM High School: asked 2 Elmhurst Drive; first answer 2 Etobicoke Drive, City Of Brampton, Ontario; used 2 Elmhurst Drive, City Of Toronto, Ontario
+- 882108 CanKnow Academy: asked 23 Chalfont Road; first answer 23 Chalfont Road, City Of London, Ontario; used 23 Chalfont Road, City Of Toronto, Ontario
+- 665348 CIF Online Islamic School: asked 314 Ninth Street West; first answer 314 8th Street West, City Of Cornwall, Ontario; used 314 9th Street West, City Of Cornwall, Ontario
+- 668953 Cornerstone Reformed Protestant School: asked 13 S Elizabeth Street; first answer 13 Teeswater Street, City Of Ottawa, Ontario; used 13 Elizabeth Street South, Municipality Of South Bruce, Ontario
+- 669699 Dundas Valley Montessori School: asked 14 Kemp Drive; first answer 14 Kemp Drive, City Of Ottawa, Ontario; used 14 Kemp Drive, City Of Hamilton, Ontario
+- 667463 Emmanuel Christian Academy: asked 35 Seymour E Street; first answer Seymour Lake, Algoma, Ontario (Lake); used 35 Seymour Street East, Municipality Of Centre Hastings, Ontario
+- 883831 Emmaus Learning Pod: asked 47 Arthur St. S.; first answer 47 Arthur Street South, City Of Guelph, Ontario; used 47 Arthur Street South, Township Of Woolwich, Ontario
+- 882430 Forest Hill Tutoring: asked 423 Spadina Road; first answer 423 Spadina Avenue, City Of Toronto, Ontario; used 423 Spadina Road, City Of Toronto, Ontario
+- 884742 GREATER TORONTO BAPTIST CHRISTIAN ACADEMY: asked 1224 Lawrence Avenue; first answer 1224 Lawrence Avenue East, City Of Toronto, Ontario; used 1224 Lawrence Avenue West, City Of Toronto, Ontario
+- 878227 Howick Maples Parochial School: asked 87852 Fordwich Line 2; first answer 87852 Gorrie Line, Township Of Howick, Ontario; used 87852 Fordwich Line, Township Of Howick, Ontario
+- 665365 Khairul Ummah School: asked 25 Civic Road; first answer Scarborough Village, York, Ontario (Unincorporated area); used 25 Civic Road, City Of Toronto, Ontario
+- 669546 Lakeside Parochial School: asked 2 Bay Street; first answer 2 Charlton Crescent, City Of North Bay, Ontario; used 2 Bay Street, Municipality Of Charlton And Dack, Ontario
+- 666076 Langside Parochial: asked 479 Langside Street 5; first answer Lucknow, Bruce, Ontario (Unincorporated area); used 479 Langside Street, Township Of Huron-Kinloss, Ontario
+- 666972 Madinatul Uloom Academy Inc: asked 710 Progress Ave; first answer 710 Progress Avenue, City Of Kingston, Ontario; used 710 Progress Avenue, City Of Toronto, Ontario
+- 877492 Madinatul-Uloom Academy: asked 670 Progress Ave; first answer 670 Progress Avenue, City Of Kingston, Ontario; used 670 Progress Avenue, City Of Toronto, Ontario
+- 883812 Malvern Montessori School: asked 10 Sewells Rd; first answer 10 Sewells Lane, City Of Brampton, Ontario; used 10 Sewells Road, City Of Toronto, Ontario
+- 666204 Maple Leaf Secondary School: asked 2375 Brimley Road; first answer 2375 Scarborough Pickering Townline, City Of Toronto, Ontario; used 2375 Brimley Road, City Of Toronto, Ontario
+- 667794 Maplebridge International School: asked 100 King Street West St; first answer King City, York, Ontario (Unincorporated area); used 100 King Street West, City Of Toronto, Ontario
+- 883239 Netivot Hatorah Day School: asked 18 Atkinson Ave; first answer 18 Atkinson Avenue, City Of Toronto, Ontario; used 18 Atkinson Avenue, City Of Vaughan, Ontario
+- 669302 OneSchool Global - Hamilton: asked 441 Old Brock Rd; first answer 441 Dundas Street, Township Of Brock, Ontario; used 441 Old Brock Road, City Of Hamilton, Ontario
+- 669289 Ontario International Private School: asked 95 Peachtree Lane; first answer 95 Peachtree Crescent, City Of Cambridge, Ontario; used 95 Peach Tree Lane, Town Of Grimsby, Ontario
+- 884146 Ottawa Islamic School: asked 10 Coral Ave; first answer 10 Nepean Place, City Of Brampton, Ontario; used 10 Coral Avenue, City Of Ottawa, Ontario
+- 669660 Pathways Educational Services Inc: asked 650 Woodlawn Road; first answer 650 Woodlawn Road East, City Of Guelph, Ontario; used 650 Woodlawn Road West, City Of Guelph, Ontario
+- 882110 Riverforest Montessori School: asked 1595 3RD AVE W; first answer 1595 6th Avenue West, City Of Owen Sound, Ontario; used 1595 3rd Avenue West, City Of Owen Sound, Ontario
+- 885220 St. Anne's School: asked 306 St. John's Sideroad; first answer 306 Vandorf Sideroad, Town Of Aurora, Ontario; used 306 St Johns Sideroad, Town Of Aurora, Ontario
+- 878561 St. Thomas of Villanova College School: asked 2480 15th Sideroad; first answer 2480 17th Sideroad, Township Of King, Ontario; used 2480 15th Sideroad, Township Of King, Ontario
+- 885040 Talenta Academy: asked 2020 Ellesmere Road; first answer 2020 Scarborough Pickering Townline, City Of Toronto, Ontario; used 2020 Ellesmere Road, City Of Toronto, Ontario
+- 886831 Timothy Christian School: asked 28 Elmhurst Dr; first answer 28 Elmhurst Drive, City Of Hamilton, Ontario; used 28 Elmhurst Drive, City Of Toronto, Ontario
+- 889458 Timothy Christian School: asked 1735 4th Ave W; first answer 1735 7th Avenue West, City Of Owen Sound, Ontario; used 1735 4th Avenue West, City Of Owen Sound, Ontario
+- 665614 Um Al-Qura Islamic School: asked 265 Blv Yorkland; first answer 265 Yorkland Road, City Of Toronto, Ontario; used 265 Yorkland Boulevard, City Of Toronto, Ontario
+- 669082 Ummaty School: asked 154 Colonnade Rd; first answer 154 Nepean Street, City Of Ottawa, Ontario; used 154 Colonnade Road South, City Of Ottawa, Ontario
+- 888174 York Academy: asked 7191 Yonge Street; first answer 7191 Yonge Street, Town Of Innisfil, Ontario; used 7191 Yonge Street, City Of Vaughan, Ontario
+
+Not placed (92; another 287 had no street-level answer at all):
+
+- 665734 Acton Academy Mississauga (295 Queen Street South, Streetsville): the answer on its street is outside postal area L5M: 295 Queen Street South, Norfolk County, Ontario
+- 883112 Agile Preparatory Academy (52 Church Street, Toronto): the answer on its street is outside postal area M5C: 52 Church Street, City Of Toronto, Ontario
+- 883230 Agincourt International Academy (80 Nashdene Ave, Building F, Scarborough): the geolocator's answers are on another street: 80 Nashdene Road, City Of Toronto, Ontario
+- 669605 Ahmadiyya Muslim Elementary School (AMES) Barrie (4th Line, Cookstown): the geolocator's answers are on another street: 4 Line 4 South, Township Of Oro-Medonte, Ontario
+- 884619 Aitchison school of Canada INC (800 RD QUEENSTON, Stoney Creek): the geolocator's answers are on another street: 800 Stoney Creek Road, Haldimand County, Ontario
+- 884122 Ariss Valley Parochial School (5986 Eighth Line, Ariss): the answer on its street is outside postal area N0B: 5986 Perth Line 8, Township Of Perth South, Ontario
+- 889722 Arkana Education Sudbury (Level 2, 124 Cedar Street, Sudbury): the geolocator's answers are on another street: 2 Cedar Street, District Of Sudbury, Ontario
+- 667474 At Last Forest School- Farm School (241063 Concession 3 Kemble 3, Kemble): the geolocator's answers are on another street: 3 Concession 3 Townsend, Norfolk County, Ontario
+- 887316 Balanced Education Network B.E.N. School (394 Ha HARVIE AVE, Toronto): the geolocator's answers are on another street: 394 Harvie Avenue, City Of Toronto, Ontario
+- 881988 Bayfield School (41 County Rd 39, Consecon): the geolocator's answers are on another street: 41 Consecon Street, County Of Prince Edward County, Ontario
+- 881343 Brampton Stars Learning Academy (28 Sky Harbour Drive, Brampton): the answer on its street is outside postal area L5C: 28 Sky Harbour Drive, City Of Brampton, Ontario
+- 882314 Bridge International School (75 Uni International Blvd, Etobicoke): the geolocator's answers are on another street: 75 International Boulevard, City Of Toronto, Ontario
+- 881976 Brock Elementary School (2065 Brock Road North, Pickering): the geolocator's answers are on another street: 2065 Brock Road, City Of Pickering, Ontario
+- 666831 Brooklin Mill Montessori School Inc (23-25 Cassels Rd E, Brooklin): the geolocator's answers are on another street: 23 Cassels Road East, Town Of Whitby, Ontario
+- 886378 Cairn Christian School – Stoney Creek (795 Highway 8, Stoney Creek): the geolocator's answers are on another street: 795 Stoney Creek Road, Haldimand County, Ontario
+- 885509 Calvin Christian School (547 West 5th Street, Hamilton): the geolocator's answers are on another street: 547 Concession 5 West, City Of Hamilton, Ontario
+- 665442 Camp Kandalore (1143 Kandalore Road, Algonquin Highlands): the geolocator's answers are on another street: 1143 Camp Kandalore Drive, Township Of Algonquin Highlands, Ontario
+- 669458 Canada Cambridge Academy (1001 Dennison Street, Markham): the geolocator's answers are on another street: 1001 Dennison Road, Township Of Minden Hills, Ontario
+- 666769 Canada International College (7050 Woodbine Ave, Markham): the answer on its street is outside postal area M1T: 7050 Woodbine Avenue, City Of Markham, Ontario
+- 884581 Canada International School of Excellence (36 Divinity Cir, Brampton): the geolocator's answers are on another street: 36 Slater Circle, City Of Brampton, Ontario
+- 669784 Canadian Academy of Secondary Studies (28 Rosedale Heights Drive, Thornhill): the geolocator's answers are on another street: 28 Thornhill Drive, City Of Guelph, Ontario
+- 668458 CANADIAN GRAD ACADEMY (110 Didsbury Road, Kanata): the geolocator's answers are on another street: 110 Kanata Crescent, City Of London, Ontario
+- 669752 Canadian International Learning (18 Fleming Crescent, Caledonia): the answer on its street is outside postal area N3W: 18 Fleming Crescent, City Of Toronto, Ontario
+- 668792 Cedar Echo Parochial School (299 BRUCE ROAD 11 3, Chesley): the geolocator's answers are on another street: 299 Bruce Road 3, Municipality Of South Bruce, Ontario
+- 885389 Cold Creek Parochial School (1050 Cold Creek Road, Eganville): the answer on its street is outside postal area N0G: 1050 Cold Creek Road, Township Of North Algona Wilberforce, Ontario
+- 665782 Connect International School (460 Str Richmond, Toronto): the geolocator's answers are on another street: 460 2nd Concession Road Str, Norfolk County, Ontario
+- 886462 Cornerstone Christian School Emo (11 School Street, Emo): the geolocator's answers are on another street: 11 Front Street, Township Of Emo, Ontario
+- 886138 Dasmesh Khalsa School (5 Cherrycrest Drive, Brampton): the geolocator's answers are on another street: 5 Donaldson Drive, City Of Brampton, Ontario
+- 668038 Durham Elementary Private School (505 Adelaide Street East, Oshawa): the geolocator's answers are on another street: 505 Adelaide Avenue East, City Of Oshawa, Ontario
+- 876593 Elm Creek Parochial School (8410 Concession 3, Listowel): the answer on its street is outside postal area N4W: 8410 Concession 3, Township Of Uxbridge, Ontario
+- 665537 Entsyoyaneren'ne Secondary School (245 Garner Road, Ancaster): the geolocator's answers are on another street: 245 Ancaster Avenue, City Of Ottawa, Ontario
+- 885999 Ethos of Learning (128 KI, Port Hope): the geolocator's answers are on another street: 128 Hope Street North, Municipality Of Port Hope, Ontario
+- 667608 Fairbanks Parochial School (083526 Southgate Road 8 2, Mount Forest): the geolocator's answers are on another street: 8 Mount Forest Avenue, Municipality Of Kincardine, Ontario
+- 883093 Glad Tidings Christian School (54 Park St, Tara): the geolocator's answers are on another street: 54 Tara Crescent, City Of Markham, Ontario
+- 669460 GlenOak Academy (1575 Clarkson Road North, Mississauga): the geolocator's answers are on another street: 1575 Clarkson Road, City Of Mississauga, Ontario
+- 669898 GlobalCan Academy (49 Prunella Crescent, Holland Landing): the geolocator's answers are on another street: 49 Holland Crescent, City Of Kingston, Ontario
+- 885118 Great Lakes Christian High School (4875 King St, Beamsville): the geolocator's answers are on another street: 4875 King Road, Township Of King, Ontario
+- 665747 Green Apple Alternative School (5 Brisdale Drive, Brampton): the geolocator's answers are on another street: 5 Donaldson Drive, City Of Brampton, Ontario
+- 668757 Haliburton Forest School (1012 Garden Gate Drive, Algonquin Highlands): the geolocator's answers are on another street: 1012 Dalmation Drive, Township Of Algonquin Highlands, Ontario
+- 666594 Hamilton Montessori School (299 Barton Street, Stoney Creek): the geolocator's answers are on another street: 299 Stoney Creek Road, Haldimand County, Ontario
+- 665766 Heritage Lane Parochial School (412056 Soughtgate Sideroad 41, Holstein): the geolocator's answers are on another street: 41 Sideroad 41, Municipality Of South Bruce, Ontario
+- 888184 Hillview Christian Day School (R.R.#4 RR 4 116 Fort Stewart Rd, Bancroft): the geolocator's answers are on another street: 4 Stewart Road, Town Of Bancroft, Ontario
+- 875660 Hitherfield School (2439 Tenth Side Road, Campbellville): the geolocator's answers are on another street: 2439 Campbellville Road, Town Of Milton, Ontario
+- 668801 Hundred Acre Wood Primary Pod (316362 3 Line C RR 1, Grey Highlands): the geolocator's answers are on another street: 3 Centre Street, Municipality Of Grey Highlands, Ontario
+- 669185 Islamic School Of Brantford (984 Colborne ST E, Brantford): the geolocator's answers are on another street: 984 Colborne Street, City Of Brantford, Ontario
+- 885436 John Calvin Private School (320 Station Street, Smithville): the geolocator's answers are on another street: 320 Smithville Road, Haldimand County, Ontario
+- 884269 Ketchum (37 Jud Franklin St., Carleton Place): the geolocator's answers are on another street: 37 Franklin Street, Town Of Carleton Place, Ontario
+- 881284 Kids Inc. (5567 Fourth Line Line RR#2, Hillsburgh): the answer on its street is outside postal area N0B: 5567 4 Line, Township Of Perth South, Ontario
+- 877581 KinderKollege Elementary School (205 Queen Street, Brampton): the geolocator's answers are on another street: 205 Queen Mary Drive, City Of Brampton, Ontario
+- 665398 King's Christian Collegiate (3525 Fourth Line, Oakville): the geolocator's answers are on another street: 3525 9th Line, Town Of Oakville, Ontario
+- 665070 KW Montessori School (527 Bridgeport Road East, Kitchener): the geolocator's answers are on another street: 527 Bridgeport Road, City Of Kitchener, Ontario
+- 880256 Lakeview Montessori School (13797 Riverside Dr E, Tecumseh): the geolocator's answers are on another street: 13797 Riverside Drive, Town Of Tecumseh, Ontario
+- 881789 Lighthouse Christian School (59 Victoria Street, Port Burwell): the geolocator's answers are on another street: 59 Burwell Road, Norfolk County, Ontario
+- 668587 Lynden School (3105 Dundas Street West, Mississaug): the answer on its street is outside postal area L5L: 3105 Dundas Street West, Town Of Oakville, Ontario
+- 665008 Maple Crest Early School Ltd. (49 Highway 20 West, Fonthill): the geolocator's answers are on another street: 49 Fonthill Road, City Of Hamilton, Ontario
+- 667590 Mentor College Primary Campus (56 Cayuga Avenue, Mississauga): the answer on its street is outside postal area L5G: 56 Cayuga Avenue, City Of Toronto, Ontario
+- 668371 Modern Montessori Academy (74 Florence Dr, Oakville): the answer on its street is outside postal area L6K: 74 Florence Drive, Town Of Whitby, Ontario
+- 883281 Neustadt Horizon Parochial School (032226 Sideroad 5 1, Ayton): the geolocator's answers are on another street: 5 Ayton Lane, City Of Ottawa, Ontario
+- 885142 Niagara Christian Collegiate (2619 Niagara Parkway, Fort Erie): the geolocator's answers are on another street: 2619 Niagara River Parkway, Town Of Fort Erie, Ontario
+- 669044 Niagara Christian Collegiate Middle Scho (2619 Niagara Parkway, Fort Erie): the geolocator's answers are on another street: 2619 Niagara River Parkway, Town Of Fort Erie, Ontario
+- 886341 Northbridge Collegiate (2349 Fairview St, Burlington): the answer on its street is outside postal area L5B: 2349 Fairview Street, City Of Burlington, Ontario
+- 665034 Nurture the Nature Forest School (337 390 Morningside Avenue, Scarborough): the geolocator's answers are on another street: 337 Morningside Avenue, City Of Toronto, Ontario
+- 875236 Old Colony Christian Academy- Kingsville (1521 Road 4 West, Kingsville): the geolocator's answers are on another street: 1521 Concession Road 4 West, Town Of Kingsville, Ontario
+- 667498 Ontario International Institute (80 Nashdene Ave, Building F, Scarborough): the geolocator's answers are on another street: 80 Nashdene Road, City Of Toronto, Ontario
+- 885338 Ontario Online Schools (1055 Shawnmarr Drive, Mississauga): the geolocator's answers are on another street: 1055 Shawnmarr Road, City Of Mississauga, Ontario
+- 669229 Pucks and Pencils (108 St George Street, Port Dover): the geolocator's answers are on another street: 108 1st Avenue Port Dover, Norfolk County, Ontario
+- 882306 Queen Elizabeth Academy (1020 Johnson's Lane, Mississauga): the geolocator's answers are on another street: 1020 Madigans Lane, City Of Mississauga, Ontario
+- 884138 Saugeen Riverside Parochial School (044432 Southgate Road 04 1, Mount Forest): the geolocator's answers are on another street: 4 Mount Forest Avenue, Municipality Of Kincardine, Ontario
+- 668502 Seminary of Sacred Knowledge (6101 Essex county Road 20, Amherstburg): the geolocator's answers are on another street: 6101 County Road 20, Town Of Amherstburg, Ontario
+- 882490 Sikhi Maarag School (2960 Drew Dr, Mississauga): the geolocator's answers are on another street: 2960 Drew Road, City Of Mississauga, Ontario
+- 669034 Simcoe High School (100 Pertosa Drive, Brampton): the geolocator's answers are on another street: 100 Archdekin Drive, City Of Brampton, Ontario
+- 886215 Spadina International School (42 Radison Lane, Hamilton): the geolocator's answers are on another street: 42 Sonoma Lane, City Of Hamilton, Ontario
+- 668619 St. Lawrence Academy, The (560 Edward Street South, Prescott): the geolocator's answers are on another street: 560 Edward Street, Town Of Prescott, Ontario
+- 668511 Stellar Toronto High School (7191, Markham): the geolocator's answers are on another street: 7191 Markham Road, City Of Markham, Ontario
+- 665302 Stemlar Academy (27 Peterman Street, Aurora): the geolocator's answers are on another street: 27 Peterman Lane, Town Of Bradford West Gwillimbury, Ontario
+- 885826 STEMVOX Academy (1130 8th Street East, Owen Sound): the geolocator's answers are on another street: 1130 4th Avenue East, City Of Owen Sound, Ontario
+- 669033 The Forest Courtyard Initiative (6380 2nd Line, Tottenham): the answer on its street is outside postal area L0G: 6380 Line 2, Township Of Ramara, Ontario
+- 669687 Thornhill High School (124 Cedar Street, Sudbury): the answer on its street is outside postal area P3E: 124 Cedar Street, City Of Greater Sudbury, Ontario
+- 884244 Tiny Oaks Forest School (5597 Line 6, Beeton): the answer on its street is outside postal area L4N: 5597 6 Line, Township Of Perth South, Ontario
+- 882853 Todd Parochial (85872 St Helen's Line 2, Lucknow): the geolocator's answers are on another street: 85872 Lucknow Line, Township Of Ashfield-Colborne-Wawanosh, Ontario
+- 882432 Tollgate Parochial (7121 Sideroad 2 5, Mount Forest): the geolocator's answers are on another street: 7121 Sideroad 5, Town Of Innisfil, Ontario
+- 669949 Trenton Collegiate Institute (83 Marmora, Trenton): the answer on its street is outside postal area K8V: 83 North Marmora Road, Municipality Of Marmora And Lake, Ontario
+- 884816 True North Academy (202 Ontario Street, Stayner): the geolocator's answers are on another street: 202 Stayner Street, Township Of Clearview, Ontario
+- 668518 Upper York School (2832 16th Avenue, Markham): the geolocator's answers are on another street: 2832 14th Avenue, City Of Markham, Ontario
+- 881623 USCA Academy (977 Pantera Drive, Mississauga): the geolocator's answers are on another street: 977 Mississauga Heights Drive, City Of Mississauga, Ontario
+- 889263 Valley View Parochial School (391 Southline Avernue, Kincardine): the geolocator's answers are on another street: 391 Southline Avenue, Township Of Huron-Kinloss, Ontario
+- 666080 Wallace Wood (5067 Line 87, Listowel): the answer on its street is outside postal area N5W: 5067 87 Line, Municipality Of North Perth, Ontario
+- 669203 Wells Academy (7030 Suite 500, Markham): the geolocator's answers are on another street: 7030 Markham Road, City Of Markham, Ontario
+- 884981 West Bentinck Amish Parochial School (521144 Conc. 12 3, Elmwood): the geolocator's answers are on another street: 12 Concession 12, Municipality Of Brockton, Ontario
+- 876194 Westboro Academy (1000 Brookfield East Road, Ottawa): the geolocator's answers are on another street: 1000 Brookfield Road, City Of Ottawa, Ontario
+- 887471 Winterbourne Parochial School (1210 Jiggs Hollow Road 2, West Montrose): the geolocator's answers are on another street: 1210 Jiggs Way, Township Of Central Frontenac, Ontario
+- 875627 Woodland Springs Parochial School (044037 Southgate Road 4 1, Mount Forest): the geolocator's answers are on another street: 4 Mount Forest Avenue, Municipality Of Kincardine, Ontario
 
 ## FSA check (postal code vs. the FSA polygon containing the school's point)
 
-- Checked: 4945; matching: 4723 (**95.51%**); mismatches: 222
+- Checked: 4945; matching: 4725 (**95.55%**); mismatches: 220
 
 | bsid | school | postal-code FSA | polygon FSA |
 |---|---|---|---|
@@ -336,7 +537,6 @@ Left out of the osap file on purpose:
 | 323187 | École élémentaire publique Louis-Riel | K1B | K0A |
 | 164852 | École élémentaire publique Marie-Curie | K1V | K1H |
 | 228010 | Grapeview Public School | L2R | L2S |
-| 922854 | Lifetime Learning Centre Secondary School | L2R | L2N |
 | 313114 | Lincoln Centennial Public School | L2N | L2M |
 | 951561 | West Niagara Secondary School | L3J | L0R |
 | 920363 | Kirkland Lake District Composite Secondary School | P2N | P0K |
@@ -370,7 +570,6 @@ Left out of the osap file on purpose:
 | 050415 | Balaclava Public School | L8B | L0R |
 | 898848 | Bernie Custis Secondary School | L8M | L8L |
 | 198668 | Flamborough Centre School | L8N | L8B |
-| 891401 | Hill Park System Alternative Education | L8P | L8V |
 | 360309 | Memorial Elementary School Public School | L8M | L8L |
 | 480418 | Rockton School | L9H | L0R |
 | 516244 | Sir Wilfrid Laurier Public School | L9H | L8K |

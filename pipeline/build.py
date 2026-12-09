@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, config, eras, fetch, first_nation, geo, loaders, parse, postsecondary, programs, report, sources
+from . import boundaries, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, report, sources
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -81,46 +81,30 @@ def date_open(v) -> str | None:
 
 
 # ---------------------------------------------------------------------------
-# Geocoding fallback (only for schools without source coordinates)
+# Geocoding fallback (only for schools without source coordinates, or with coordinates far outside their postal area)
 # ---------------------------------------------------------------------------
 
-GEOCODER = "https://www.geolocator.api.geo.ca/geolocation/en/locate"
+address_level = geocoding.address_level
 
 
-def geocode(address: str, city: str | None, postal: str | None) -> dict | None:
-    cache = {}
-    if config.GEOCODE_CACHE.exists():
-        cache = json.loads(config.GEOCODE_CACHE.read_text(encoding="utf-8"))
-    key = f"{address}|{city}|{postal}"
-    if key in cache:
-        return cache[key]
-    q = ", ".join(x for x in [address, city, "Ontario"] if x)
-    time.sleep(1.1)  # stay well under the service's fair use (one request per second)
-    try:
-        js = fetch.get_json(GEOCODER, params={"q": q})
-    except SourceUnavailable:
-        return None
-    hit = None
-    for r in js if isinstance(js, list) else []:
-        title = r.get("title", "")
-        if "Ontario" not in title and not (postal and title.startswith(postal[:3])):
-            continue
-        lon, lat = r["geometry"]["coordinates"][:2]
-        hit = {"lat": round(lat, 6), "lon": round(lon, 6), "match": title, "precision": r.get("qualifier", "")}
-        break
-    cache[key] = hit
-    config.GEOCODE_CACHE.parent.mkdir(parents=True, exist_ok=True)
-    config.GEOCODE_CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True), encoding="utf-8")
-    return hit
+def geocode(address: str, city: str | None, postal: str | None, outline, towns: tuple) -> tuple[dict | None, str]:
+    """A school's street address from the geolocator, or None and why not (pipeline/geocoding.py).
 
+    Only an answer that is the street address itself, on the street asked, and inside the outline of the school's
+    postal area counts (where the area has no outline, the answer must name the school's town or municipality).
+    The geolocator answers a street it can't find with something else nearby, and the first answer is not always
+    the right one, so every answer is read. outline: the postal area's polygon (lon/lat), or None."""
+    from shapely.geometry import Point
 
-def address_level(hit: dict | None) -> bool:
-    """True when the geolocator placed the street address itself.
+    def good(h: dict) -> bool:
+        inside = outline.contains(Point(h["lon"], h["lat"])) if outline is not None else geocoding.names_town(h["match"], *towns)
+        return address_level(h) and geocoding.same_street(address, h["match"], city) and inside
 
-    When it can't find a street it answers with a place of the same name instead (qualifier LOCATION), which can
-    be a different town: "211 Consumers Road, North York" came back as a hamlet 20 km away (2026-11-28, found
-    while placing private schools). Only an address-level answer may place a school."""
-    return bool(hit and re.search(r"POSITION|ADDRESS", hit.get("precision") or ""))
+    found = geocoding.answers(address, city, postal, good, retries=3)
+    if found is None:
+        return None, "the geolocator did not answer (asked again next run)"
+    hit = geocoding.pick(found, good, *towns)
+    return (hit, "") if hit else (None, geocoding.why_not(found, address, city, "outside its postal area" if outline is not None else "in another town"))
 
 
 # ---------------------------------------------------------------------------
@@ -313,6 +297,7 @@ def _build(clean: bool = False) -> dict:
         rep.note(f"FSA boundaries: Statistics Canada's download site blocked automated access ({fsa_via.split('(', 1)[-1].rstrip(')')}). "
                  f"Used Esri Canada's open republication of the same 2021 file: {sources.FSA_RESOURCE['mirror_landing']}")
     fsa_codes = sorted(fsa_gdf["fsa"])
+    fsa_outline = dict(zip(fsa_gdf["fsa"], fsa_gdf.geometry))  # lon/lat: a geocoder answer must fall in the school's own area
 
     log("loading census profile (Statistics Canada API)")
     census = loaders.load_census(fsa_codes)
@@ -345,16 +330,18 @@ def _build(clean: bool = False) -> dict:
                     lat, lon, coord_source = old["Latitude"], old["Longitude"], res["id"]
                     coord_fallback["earlier_year"] += 1
                     break
+        why = ""
         if lat is None:
             street = parse.clean_text(r["Street"]) or (parse.clean_text(c["Street"]) if c else None)
             city = parse.clean_text(r["City"]) or (parse.clean_text(c["City"]) if c else None)
             if street:
-                hit = geocode(street, city, postal)
-                if address_level(hit):  # a same-named place elsewhere is not a location for this school
+                towns = (city, (parse.clean_text(r["Municipality"]) or "").split(",")[0])
+                hit, why = geocode(street, city, postal, fsa_outline.get(parse.fsa_of(postal)), towns)
+                if hit:
                     lat, lon, geocoded, precision, coord_source = hit["lat"], hit["lon"], True, hit["precision"], "geocoder"
                     coord_fallback["geocoded"] += 1
         if lat is None or not (41.5 < float(lat) < 57.5 and -95.5 < float(lon) < -74.0):
-            excluded.append({"bsid": bsid, "name": name, "reason": "no usable location in any source year and no geocoder match"})
+            excluded.append({"bsid": bsid, "name": name, "reason": "no usable location in any source year and no geocoder match" + (f" ({why})" if why else "")})
             continue
         if not level:
             excluded.append({"bsid": bsid, "name": name, "reason": f"unknown school level {r['School Level']!r}"})
@@ -406,11 +393,12 @@ def _build(clean: bool = False) -> dict:
 
     # Some source coordinates are plainly wrong (a Kitchener school plotted in Woodstock).
     # When a school's point is more than 1 km outside the postal area of its own postal code,
-    # look its street address up; use that location only if it lands inside the right postal
-    # area (two independent signals agreeing). Every moved school is flagged and reported.
+    # look its street address up; use that location only if the answer is that address, on the
+    # same street, inside the right postal area (two independent signals agreeing). Every moved
+    # school is flagged and reported, and so is every school left where the Ministry put it.
     fsa_proj_full = geo.to_projected(fsa_gdf).set_index("fsa")
     pts_proj = geo.to_projected(pts)
-    relocated = []
+    relocated, not_relocated = [], []
     for s, pt in zip(schools, pts_proj.geometry):
         pf = poly_fsa.get(s["bsid"])
         if not s["fsa"] or pf == s["fsa"] or s["fsa"] not in fsa_proj_full.index or s["geocoded"]:
@@ -418,17 +406,17 @@ def _build(clean: bool = False) -> dict:
         off_m = fsa_proj_full.loc[s["fsa"]].geometry.distance(pt)
         if off_m < 1000 or not s["address"]:
             continue
-        hit = geocode(s["address"], s["city"], s["postal_code"].replace(" ", "") if s["postal_code"] else None)
-        if not address_level(hit):
-            continue
-        cand = geo.points_gdf([{"bsid": s["bsid"], "lat": hit["lat"], "lon": hit["lon"]}])
-        if geo.fsa_containing(cand, fsa_gdf).get(s["bsid"]) != s["fsa"]:
+        hit, why = geocode(s["address"], s["city"], s["postal_code"].replace(" ", "") if s["postal_code"] else None,
+                           fsa_outline.get(s["fsa"]), (s["city"], (s["municipality"] or "").split(",")[0]))
+        if not hit:
+            not_relocated.append({"bsid": s["bsid"], "name": s["name"], "off_km": round(off_m / 1000, 1), "why": why})
             continue
         relocated.append({"bsid": s["bsid"], "name": s["name"], "off_km": round(off_m / 1000, 1), "from": [s["lat"], s["lon"]], "to": [hit["lat"], hit["lon"]], "match": hit["match"]})
         s.update(lat=hit["lat"], lon=hit["lon"], geocoded=True, geocode_precision=hit["precision"], coord_source="geocoder",
                  coord_note=f"The Ministry's coordinates for this school were {round(off_m / 1000, 1)} km outside its postal area, so it is placed by its street address instead.")
         poly_fsa[s["bsid"]] = s["fsa"]
-    rep.relocated = relocated
+    rep.relocated, rep.not_relocated = relocated, not_relocated
+    geocoding.save()
     mismatches = []
     for s in schools:
         pf = poly_fsa.get(s["bsid"])
@@ -922,6 +910,8 @@ def _build(clean: bool = False) -> dict:
     postsecondary.write(config.OUT, geo_dir, ps["institutions"], ps_near, ps["report"])
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
+    priv = config.ROOT / "site" / "private-schools.json"
+    rep.private_placing = (json.loads(priv.read_text(encoding="utf-8")).get("placing") or {}) if priv.exists() else {}
     rep.write(config.REPORT, schools=schools, boards=boards, fsas=fsas, sources_table=src_table)
     log(f"done in {rep.elapsed}s: {len(schools)} schools and {len(fn_schools)} First Nation schools, {len(boards)} boards, {len(fsas)} FSAs")
     return {"schools": len(schools), "first_nation": len(fn_schools), "boards": len(boards), "fsas": len(fsas)}

@@ -72,9 +72,12 @@ Maintenance these add:
   new entry goes in a fragment under `site/i18n/fr/` keyed by the English text.
 - **Private schools**: `python -m pipeline.private` rebuilds `site/private-schools.json` (committed) from the
   Ministry's monthly list. Update `PRIVATE_RESOURCE` in `pipeline/private.py` for a new month. Addresses are
-  placed with the Natural Resources Canada geolocator, cached in `pipeline/cache/geocode.json`; the service
-  sometimes answers HTTP 500 for a while, and those addresses are simply asked again on the next run, so run it
-  twice if the printed count of service errors is not zero. Then check the websites:
+  placed with the Natural Resources Canada geolocator (`pipeline/geocoding.py`, shared with the provincial
+  schools' fallback and the campuses: every answer is read, and one places a school only when it is the street
+  address itself, on the street asked, inside the school's postal area), cached in `pipeline/cache/geocode.json`;
+  the service sometimes answers HTTP 500 for a while, and those addresses are simply asked again on the next run,
+  so run it twice if the printed count of service errors is not zero. After a change to the placing rules,
+  `python -m pipeline.private --replace` places the committed list again without reading a new one. Then check the websites:
   `node scripts/check-school-links.mjs <out.json> --private` and rebuild `site/private-links.json` from the
   result (`scripts/private-links.mjs <out.json>`).
 - **Guides held back**: kindergarten registration, boundaries, and who can attend Catholic and French-language
