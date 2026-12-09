@@ -286,5 +286,72 @@
       ],
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "special-ed-class",
+      "title": "Plan pour l'éducation spécialisée (CSCDGR) 2025-26",
+      "url": "https://cscdgr.education/wp-content/uploads/2026/07/Plan-EED_CSCDGR_2025-26.pdf",
+      "source_date": "2025-26",
+      "verified": "2026-12-08",
+      "schools": {
+        "686760": {
+          "name": "École catholique Anicet-Morin (Timmins)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe d'anomalies d'ordre intellectuel (classe distincte avec intégration partielle)"
+            }
+          ]
+        },
+        "787124": {
+          "name": "École catholique St-Dominique (Timmins)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe distincte avec intégration partielle (anomalies associées)"
+            }
+          ]
+        },
+        "864650": {
+          "name": "École secondaire catholique Thériault (Timmins)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe d'anomalies d'ordre intellectuel (classe distincte avec intégration partielle)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "program": "board-before-after",
+      "title": "Programmes avant et après l’école",
+      "url": "https://cscdgr.education/education/petite-enfance/programmes-avant-et-apres-lecole/",
+      "verified": "2026-12-08",
+      "schools": {
+        "793108": {
+          "name": "École catholique St-François-Xavier (Mattice)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "798401": {
+          "name": "École catholique Pavillon Notre-Dame (Hearst)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "860310": {
+          "name": "École catholique Ste-Anne (Hearst)",
+          "options": [
+            "before",
+            "after"
+          ]
+        }
+      }
+    }
   ]
 }

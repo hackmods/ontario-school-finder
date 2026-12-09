@@ -249,5 +249,73 @@
       "verified": "2026-11-26",
       "unchecked": true
     }
+  ],
+  "school_programs": [
+    {
+      "program": "special-ed-class",
+      "title": "Élèves ayant des besoins particuliers",
+      "url": "https://www.franco-nord.ca/Programmes-et-Services/Pour-tous-les-%C3%A9l%C3%A8ves/%C3%89l%C3%A8ves-ayant-des-besoins-particuliers",
+      "verified": "2026-12-08",
+      "schools": {
+        "685011": {
+          "name": "École secondaire catholique Algonquin (North Bay)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Carrefour en autisme"
+            },
+            {
+              "type": "multiple",
+              "label": "Carrefour des anomalies multiples (handicap de développement, déficience intellectuelle, autisme)"
+            }
+          ]
+        },
+        "710660": {
+          "name": "École secondaire catholique Franco-Cité (Sturgeon Falls)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Carrefour des anomalies multiples (handicap de développement, déficience intellectuelle, autisme)"
+            }
+          ]
+        },
+        "712592": {
+          "name": "École élémentaire catholique Saint-Anges (North Bay)",
+          "classes": [
+            {
+              "type": "behaviour",
+              "label": "Carrefour de comportement (problèmes sérieux de comportement)"
+            }
+          ]
+        },
+        "730335": {
+          "name": "École Ste-Marguerite d'Youville (Verner)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Carrefour des anomalies multiples (handicap de développement, déficience intellectuelle, autisme)"
+            }
+          ]
+        },
+        "753068": {
+          "name": "École La Résurrection (Sturgeon Falls)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Carrefour des anomalies multiples (handicap de développement, déficience intellectuelle, autisme)"
+            }
+          ]
+        },
+        "781255": {
+          "name": "École élémentaire catholique Saint-Joseph (Sturgeon Falls)",
+          "classes": [
+            {
+              "type": "behaviour",
+              "label": "Carrefour de comportement (problèmes sérieux de comportement)"
+            }
+          ]
+        }
+      }
+    }
   ]
 }

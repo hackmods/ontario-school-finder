@@ -38,6 +38,22 @@ Map, and the nearest campuses on every high school page. Method and yearly refre
   names ontariocolleges.ca, OUAC and OSAP, which refuse automated reading (as above); its dual credit, co-op and
   OYAP line only asks questions and states nothing about them.
 
+## Special education classes and board-run before/after school (2026-12-08)
+
+Collected for 22 boards (319 schools) and 7 boards (112 schools); every board's outcome is in
+[special-ed-sources.md](special-ed-sources.md), the brief in
+[board-info-briefs/special-ed-classes.md](board-info-briefs/special-ed-classes.md). Open:
+
+- **Needs a person in a browser** (sites refuse automated reading): Toronto DSB, Toronto Catholic, Peel, Dufferin-Peel
+  Catholic, Ottawa-Carleton DSB (its Extended Day Program is board-run: the biggest gap), Rainbow, Peterborough Victoria
+  Northumberland and Clarington Catholic, CSDC de l'Est ontarien, Waterloo Region (before/after page); script-loaded
+  lists at Keewatin-Patricia, Huron-Superior Catholic and Upper Canada DSB; St Clair Catholic's plan is a scanned PDF.
+- **Re-check each fall**: plans are posted for the new school year between June and December; classes move. Lists
+  are flagged "may be out of date" a year after `verified`.
+- Windsor-Essex Catholic's site (wecdsb.ca) served a parked-domain page for every URL on 2026-12-08: check its links.
+- Next steps worth doing: a board page section listing its schools with classes; a search filter only if families
+  ask (placement is the board's decision, so a filter could suggest a choice that isn't theirs).
+
 ## AP and IB tags (2026-12-03)
 
 Schools carry Advanced Placement (AP) and International Baccalaureate (IB) badges, cards, map and search filters,

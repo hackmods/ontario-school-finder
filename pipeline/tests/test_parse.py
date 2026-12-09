@@ -101,3 +101,24 @@ def test_french_codes_map_to_their_english_meaning():
 ])
 def test_repeated_school_phrase_is_shown_once(raw, shown):
     assert parse.tidy_school_name(raw) == shown
+
+
+@pytest.mark.parametrize("a, b", [
+    ("55 Elm Street", "55 Elm St."),
+    ("458 Fairall Street, Unit 3", "458 Fairall St"),
+    ("210 Paisley Boulevard West", "210 Paisley Blvd W"),
+    ("12A Main Street North", "12 Main St N"),
+])
+def test_street_key_reads_one_address_two_ways(a, b):
+    assert parse.street_key(a) == parse.street_key(b) is not None
+
+
+def test_street_key_needs_a_number_and_keeps_numbers_apart():
+    assert parse.street_key("Elm Street") is None and parse.street_key(None) is None
+    assert parse.street_key("55 Elm St") != parse.street_key("57 Elm St")
+    assert parse.street_key("55 Elm St") != parse.street_key("55 Elm Ave")
+
+
+def test_place_key():
+    assert parse.place_key("St. Catharines") == parse.place_key("st catharines") == "stcatharines"
+    assert parse.place_key("") is None and parse.place_key(None) is None

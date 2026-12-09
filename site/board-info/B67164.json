@@ -364,6 +364,102 @@
         "720232": "Holy Trinity (Simcoe)",
         "751898": "St. John's College (Brantford)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Plan 2026-27",
+      "url": "https://www1.bhncdsb.ca/wp-content/uploads/BHNCDSB_Files/Reports/Reports%20and%20plans/Reports%20and%20Plans%20Current/Special_Education_Plan_FINAL_2026_2027.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "688088": {
+          "name": "Assumption College School (Brantford)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Personal Active Learning (PAL) Program, non-credit, self-contained"
+            },
+            {
+              "type": "intellectual",
+              "label": "Community Living Program, non-credit, self-contained"
+            },
+            {
+              "type": "intellectual",
+              "label": "Job Skills Program, self-contained (secondary)"
+            }
+          ]
+        },
+        "720232": {
+          "name": "Holy Trinity Catholic High School (Simcoe)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Personal Active Learning (PAL) Program, non-credit, self-contained"
+            },
+            {
+              "type": "intellectual",
+              "label": "Community Living Program, non-credit, self-contained"
+            },
+            {
+              "type": "intellectual",
+              "label": "Job Skills Program, self-contained (secondary)"
+            }
+          ]
+        },
+        "739200": {
+          "name": "Notre Dame (Brantford)",
+          "classes": [
+            {
+              "type": "behaviour",
+              "label": "Primary Learning Strategies Class, Grades 2-3, full time, behaviour"
+            }
+          ]
+        },
+        "750259": {
+          "name": "Madonna Della Libera (Brantford)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Spectrum Abilities Program, junior grades, full time, autism"
+            }
+          ]
+        },
+        "751898": {
+          "name": "St. John's College (Brantford)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Personal Active Learning (PAL) Program, non-credit, self-contained"
+            },
+            {
+              "type": "intellectual",
+              "label": "Community Living Program, non-credit, self-contained"
+            },
+            {
+              "type": "intellectual",
+              "label": "Job Skills Program, self-contained (secondary)"
+            }
+          ]
+        },
+        "793256": {
+          "name": "St. Gabriel School (Brantford)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Spectrum Abilities Program, junior grades, full time, autism"
+            }
+          ]
+        },
+        "840556": {
+          "name": "St. Patrick's School (Caledonia)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Spectrum Abilities Program, junior grades, full time, autism"
+            }
+          ]
+        }
+      }
     }
   ]
 }
