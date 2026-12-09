@@ -96,7 +96,7 @@ const badgeLabel = (b) => {
 };
 const hasBadge = (s, key) => (s.family?.badges || []).some((b) => b.key === key);
 // a licensed site at the school's address offering care before or after the school day (the Ministry's program options)
-const baHere = (s) => (s.childcare?.at_address || []).some((c) => /(Before|After) school/.test(c.options || ""));
+const baHere = (s) => (s.childcare?.at_address || []).some((c) => /\b(Before|After) school\b/.test(c.options || ""));
 const badgeList = (bs) => (bs?.length ? bs.map((b) => `<span class="badge badge-prog prog-${esc(b.key)}">${esc(badgeLabel(b))}</span>`).join(" ") : `<span class="muted">${t("None listed")}</span>`);
 
 // "Grade 1 to Grade 8", rebuilt from the Ministry's range ("1-8") the way site/family.py words it

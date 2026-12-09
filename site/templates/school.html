@@ -478,8 +478,6 @@
       {% else %}
       <p class="muted">{{ _("No licensed child care is listed at this school’s street address.") }}</p>
       {% endif %}
-      <p class="small"><a href="{{ u('/fsa/' ~ s.fsa ~ '/#childcare') }}">{{ _("1 licensed child care site in postal area {fsa}", fsa=s.fsa) if s.childcare.in_fsa_count == 1 else _("{n} licensed child care sites in postal area {fsa}", n=s.childcare.in_fsa_count, fsa=s.fsa) }}</a> <span class="muted">{{ _("(the postal area, not necessarily close by)") }}</span> · <a class="ref" href="#src-{{ s.childcare.source_id }}">{{ _("source") }}</a></p>
-      <p class="small" style="margin:0 0 6px"><a href="https://www.earlyyears.edu.gov.on.ca/LCCWWeb/childcare/search.xhtml" rel="noopener">{{ _("Ontario’s licensed child care search") }}</a> <span class="muted">· {{ _("current licences and inspection results for each provider") }}</span></p>
       {% if s.earlyon_at_address %}
       <h3 style="font-size:1rem;margin:14px 0 4px">{{ _("EarlyON in this building") }}</h3>
       <ul class="list">{% for e in s.earlyon_at_address %}
@@ -487,6 +485,8 @@
       {% endfor %}</ul>
       <p class="small muted">{{ _("Free drop-in programs for children up to age 6 with a parent or caregiver, run in the school building. Days and hours vary: check with the centre.") }} <a class="ref" href="#src-{{ s.earlyon_at_address[0].source_id }}">{{ _("source") }}</a></p>
       {% endif %}
+      <p class="small"><a href="{{ u('/fsa/' ~ s.fsa ~ '/#childcare') }}">{{ _("1 licensed child care site in postal area {fsa}", fsa=s.fsa) if s.childcare.in_fsa_count == 1 else _("{n} licensed child care sites in postal area {fsa}", n=s.childcare.in_fsa_count, fsa=s.fsa) }}</a> <span class="muted">{{ _("(the postal area, not necessarily close by)") }}</span> · <a class="ref" href="#src-{{ s.childcare.source_id }}">{{ _("source") }}</a></p>
+      <p class="small" style="margin:0 0 6px"><a href="https://www.earlyyears.edu.gov.on.ca/LCCWWeb/childcare/search.xhtml" rel="noopener">{{ _("Ontario’s licensed child care search") }}</a> <span class="muted">· {{ _("current licences and inspection results for each provider") }}</span></p>
       {% if s.earlyon_in_fsa %}<p class="small" style="margin:0"><a href="{{ u('/fsa/' ~ s.fsa ~ '/#earlyon') }}">{{ _("1 EarlyON Child and Family Centre in {fsa}", fsa=s.fsa) if s.earlyon_in_fsa == 1 else _("{n} EarlyON Child and Family Centres in {fsa}", n=s.earlyon_in_fsa, fsa=s.fsa) }}</a> <span class="muted">· {{ _("free drop-in programs for children up to age 6") }}</span></p>{% endif %}
     </div>
     <div class="card">
