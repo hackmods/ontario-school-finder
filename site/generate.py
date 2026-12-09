@@ -1251,7 +1251,8 @@ class Site:
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, kpis=kpis, ougs=ougs,
                     campuses=listed, other_sites=other_sites, ps_meta=self.ps_meta, src=self.sources,
-                    map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins}, separators=(",", ":")).replace("</", "<\\/"))
+                    unpinned=[c for c in listed if c["status"] == "open" and not c["pin"]],
+                    map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins, "maxZoom": 13}, separators=(",", ":")).replace("</", "<\\/"))
 
     def ps_index(self) -> None:
         groups = []
@@ -1271,9 +1272,15 @@ class Site:
                 if r["id"] not in seen:
                     seen.add(r["id"])
                     uniq.append(r)
-            places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": self.ps_rows(uniq)})
+            shown = self.ps_rows(uniq)
+            for r in shown:  # "Main Campus · Main campus" and "Brock University · Main campus" say the kind once
+                plain_campus = plain(r["campus"] or "")
+                r["sub"] = " · ".join(x for x in (r["campus"] if plain_campus not in (plain(r["kind_label"]), plain(r["name"])) else None, r["kind_label"]) if x)
+            places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": shown})
         self.render("colleges-universities/index.html", "postsecondary-index.html", title=_("Colleges and universities in Ontario"), page_kind="post-secondary-index",
                     crumbs=[(_("Colleges and universities"), None)], groups=groups, places=places, ps_meta=self.ps_meta,
+                    n_campuses=sum(1 for i in self.ps.values() for c in i["campuses"] if c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS),
+                    n_pins=sum(1 for i in self.ps.values() for c in i["campuses"] if c["pin"]),
                     n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
                     description=_("Ontario’s publicly assisted colleges and universities, A to Z and by city: campuses, students each year and graduate outcomes from Ontario’s published data. Listed apart from schools, never ranked."))
 
