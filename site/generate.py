@@ -1198,7 +1198,14 @@ class Site:
         return out or None
 
     def ps_rows(self, rows: list[dict]) -> list[dict]:
-        return [{**r, "name": r["name_fr"] if i18n.CURRENT.lang == "fr" and r.get("name_fr") else r["name"], "kind_label": _(self.PS_KIND[r["kind"]])} for r in rows]
+        out = []
+        for r in rows:
+            name = r["name_fr"] if i18n.CURRENT.lang == "fr" and r.get("name_fr") else r["name"]
+            kind = _(self.PS_KIND[r["kind"]])
+            # the campus and its kind, said once: not "Main Campus · Main campus" or "Brock University · Main campus"
+            campus = r.get("campus") if plain(r.get("campus") or "") not in (plain(kind), plain(name), plain(r["name"])) else None
+            out.append({**r, "name": name, "kind_label": kind, "sub": " · ".join(x for x in (campus, kind) if x)})
+        return out
 
     def ps_page(self, inst: dict) -> None:
         t, name = inst["type"], self.ps_name(inst)
@@ -1272,11 +1279,7 @@ class Site:
                 if r["id"] not in seen:
                     seen.add(r["id"])
                     uniq.append(r)
-            shown = self.ps_rows(uniq)
-            for r in shown:  # "Main Campus · Main campus" and "Brock University · Main campus" say the kind once
-                plain_campus = plain(r["campus"] or "")
-                r["sub"] = " · ".join(x for x in (r["campus"] if plain_campus not in (plain(r["kind_label"]), plain(r["name"])) else None, r["kind_label"]) if x)
-            places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": shown})
+            places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": self.ps_rows(uniq)})
         self.render("colleges-universities/index.html", "postsecondary-index.html", title=_("Colleges and universities in Ontario"), page_kind="post-secondary-index",
                     crumbs=[(_("Colleges and universities"), None)], groups=groups, places=places, ps_meta=self.ps_meta,
                     n_campuses=sum(1 for i in self.ps.values() for c in i["campuses"] if c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS),

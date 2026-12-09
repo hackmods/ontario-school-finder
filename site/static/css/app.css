@@ -1047,7 +1047,8 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .ps-place li .s { display: block; color: var(--ink-3); font-size: .84rem; }
 .ps-top { display: grid; gap: 16px; }
 .ps-top > * { min-width: 0; }
-.ps-top .map { height: clamp(300px, 52vh, 460px); }
+.ps-top .map { height: clamp(240px, 40vh, 360px); }
+.ps-top .list-filter { margin: 14px 0 0; }
 /* wide: the map fills its column beside the note; absolute so the map's own canvas can't grow the row */
 @media (min-width: 980px) {
   .ps-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }

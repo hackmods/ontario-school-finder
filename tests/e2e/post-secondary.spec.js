@@ -220,7 +220,15 @@ test.describe("Campus pins and layout", () => {
     await expect.poll(() => page.evaluate(() => !!document.querySelector('[data-map="ps-index"]')._map.getSource("campuses"))).toBe(true);
     await expect(page.locator("#places .ps-place")).not.toHaveCount(0);
     await expect(page.locator("#ps-belleville")).not.toContainText("Main Campus · Main campus");
+    // the search box sits under the chips, beside the map, and still filters the lists below
+    await page.fill("[data-filter-input]", "niagara");
+    await expect(page.locator('[data-filter-item]:visible a[href="/college/niagara-college/"]')).toHaveCount(1);
+    await expect(page.locator("#places")).toBeHidden();
     expect(errors).toEqual([]);
+    // city pages say a campus's kind once, as the list does
+    await page.goto("/city/belleville/");
+    await expect(page.locator("#post-secondary")).toContainText("Main campus");
+    await expect(page.locator("#post-secondary")).not.toContainText("Main Campus · Main campus");
   });
 });
 

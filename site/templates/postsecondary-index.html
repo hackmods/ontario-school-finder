@@ -6,6 +6,7 @@
   <h1>{{ _("Colleges and universities in Ontario") }}</h1>
   <p class="lede" style="margin:0">{{ _("Ontario’s {c} public colleges and {u} public universities, with their campuses and the figures Ontario publishes openly for each: students each year, graduate outcomes and OSAP loan default rates.", c=n_college, u=n_univ) }}</p>
 </div></div>
+<div data-filter>
 <section class="block"><div class="wrap ps-top">
   <div>
     <div class="note">{{ icon("info") }}<div>
@@ -17,6 +18,13 @@
       <li><a class="chip" href="#universities">{{ _("Universities") }} <span class="muted">{{ n_univ }}</span></a></li>
       <li><a class="chip" href="#places">{{ _("By city or town") }}</a></li>
     </ul>
+    <div class="list-filter">
+      <div class="search search-sm"><div class="search-box">
+        <label class="visually-hidden" for="psf">{{ _("Find a college, university or place") }}</label>
+        <input id="psf" type="search" placeholder="{{ _('Find a college, university or place') }}" autocomplete="off" data-filter-input>
+      </div></div>
+      <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No college or university in the list matches that.') }}"></span>
+    </div>
   </div>
   <div>
     <div class="map-shell">
@@ -26,14 +34,7 @@
     <p class="small muted" style="margin:6px 0 0">{{ _("{pins} of {n} campuses are on the map, each placed from its street address. Tap one to open its college or university. The others are listed on their institution’s page.", pins=n_pins, n=n_campuses) }}</p>
   </div>
 </div></section>
-<section class="block" data-filter style="padding-top:0"><div class="wrap">
-  <div class="list-filter" style="margin-top:0">
-    <div class="search search-sm"><div class="search-box">
-      <label class="visually-hidden" for="psf">{{ _("Find a college, university or place") }}</label>
-      <input id="psf" type="search" placeholder="{{ _('Find a college, university or place') }}" autocomplete="off" data-filter-input>
-    </div></div>
-    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No college or university in the list matches that.') }}"></span>
-  </div>
+<section class="block" style="padding-top:0"><div class="wrap">
   {% for g in groups %}
   <div class="city-group" data-filter-group id="{{ 'colleges' if g.type == 'college' else 'universities' }}">
     <h2 style="font-size:1.2rem">{{ g.label }} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h2>
@@ -62,5 +63,6 @@
     <p>{{ _("Institutions and campuses as the Ministry of Colleges and Universities names them in its {year} enrolment files; campus addresses checked by hand on {date}.", year=ps_meta.latest_year, date=ps_meta.verified) }} <a href="{{ u('/data/') }}#post-secondary">{{ _("Download the list (CSV)") }}</a></p>
   </div>
 </div></section>
+</div>
 {% endblock %}
 {% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script><script type="module" src="{{ asset('js/ps-index.js') }}"></script>{% endblock %}
