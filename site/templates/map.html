@@ -25,6 +25,9 @@
       <button class="chip" type="button" data-prog="sh" aria-pressed="false" title="{{ _('Specialist High Skills Major (SHSM)') }}">{{ _("SHSM") }}</button>
       <button class="chip" type="button" data-prog="ap" aria-pressed="false" title="{{ _('Advanced Placement (AP)') }}">{{ _("AP") }}</button>
       <button class="chip" type="button" data-prog="ib" aria-pressed="false" title="{{ _('International Baccalaureate (IB)') }}">{{ _("IB") }}</button>
+      <button class="chip" type="button" data-prog="cc" aria-pressed="false" title="{{ _('Licensed child care in the building') }}">{{ _("Child care") }}</button>
+      <button class="chip" type="button" data-prog="ba" aria-pressed="false" title="{{ _('Licensed before- or after-school care in the building') }}">{{ _("Before/after school") }}</button>
+      <button class="chip" type="button" data-prog="eo" aria-pressed="false" title="{{ _('EarlyON Child and Family Centre in the building') }}">{{ _("EarlyON") }}</button>
     </div>
     <p class="map-count" data-map-count role="status" aria-live="polite"></p>
     <div class="prog-about small" data-prog-about hidden>
@@ -33,10 +36,13 @@
       <p data-about="sh" hidden>{{ _h("<strong>Specialist High Skills Major (SHSM)</strong>: a Ministry program for grades 11 and 12. Students take a bundle of courses, certifications and co-op in one field, like health and wellness or construction, and earn a red seal on their diploma.") }}</p>
       <p data-about="ap" hidden>{{ _h('<strong>Advanced Placement (AP)</strong>: university-level courses in high school, with College Board exams each May. A good score can earn credit or advanced standing at many universities. <a href="{url}">AP and IB schools by board</a>.', url=u("/guides/ap-ib-schools/")) }}</p>
       <p data-about="ib" hidden>{{ _h('<strong>International Baccalaureate (IB)</strong>: an international program. The Diploma Programme runs in grades 11 and 12; some schools also have the Middle Years (grades 6 to 10) or Primary Years Programme. <a href="{url}">AP and IB schools by board</a>.', url=u("/guides/ap-ib-schools/")) }}</p>
+      <p data-about="cc" hidden>{{ _h("<strong>Child care in the building</strong>: a licensed child care centre at the school’s street address, from the Ministry’s list of licensed sites. A licence is not a promise of space: register with the provider.") }}</p>
+      <p data-about="ba" hidden>{{ _h("<strong>Before- and after-school care</strong>: a licensed site at the school’s address that offers care before or after the school day. Some boards run their own programs, which may not be on the licensed list: ask the school.") }}</p>
+      <p data-about="eo" hidden>{{ _h("<strong>EarlyON</strong>: free drop-in programs for children up to age 6 with a parent or caregiver. These centres are run in the school building.") }}</p>
     </div>
    </div>
     <div class="legend">
-      <p class="small muted prog-sources" data-prog-note hidden>{{ _("From the Ministry’s French program and Specialist High Skills Major (SHSM) lists, the College Board’s AP Course Ledger and the IB Schools of Ontario list, plus a board’s own program lists where we have them. Which school a child can attend for a program is set by the board.") }}</p>
+      <p class="small muted prog-sources" data-prog-note hidden>{{ _("From the Ministry’s French program and Specialist High Skills Major (SHSM) lists, the College Board’s AP Course Ledger and the IB Schools of Ontario list, plus a board’s own program lists where we have them. Which school a child can attend for a program is set by the board. Child care and EarlyON come from the Ministry’s lists of licensed child care and EarlyON sites, matched to the school by street address.") }}</p>
       <h3>{{ _("School system") }}</h3>
       <ul>
         {% for key, label in systems %}<li><label class="layer-toggle"><input type="checkbox"{% if key != "first-nation" %} checked{% endif %} data-system="{{ key }}"><span class="lab"><span class="sw-dot sys-{{ key }}" style="display:inline-block;vertical-align:-2px;margin:0 6px 0 0"></span>{{ _(label) }}</span><span class="muted small" data-system-count="{{ key }}"></span></label></li>{% endfor %}
