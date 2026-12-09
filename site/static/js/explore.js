@@ -149,5 +149,9 @@ for (const r of qsa('input[name="area"]')) {
 qs("[data-area-system]")?.addEventListener("change", drawArea);
 qs("[data-area-level]")?.addEventListener("change", drawArea);
 
+// a link can open the map on one program (/map/?prog=ap, from the AP and IB guide)
+const startProg = new URLSearchParams(location.search).get("prog");
+if (startProg && startProg !== "all") qsa("[data-prog]").find((b) => b.dataset.prog === startProg)?.click();
+
 // the count needs only the index, not the map, so it shows straight away
 loadIndex().then((rows) => { allRows = rows; showCount(); }).catch(() => {});
