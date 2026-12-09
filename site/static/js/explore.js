@@ -15,11 +15,11 @@ const PROG_FILTERS = {
   ib: ["any", ["!=", ["get", "ib"], ""], [">", ["get", "ibb"], 0]],
   // in the building, from the licensed child care file and the EarlyON list, matched by street address
   cc: [">", ["get", "cc"], 0],
-  ba: [">", ["get", "ba"], 0],
+  ba: ["any", [">", ["get", "ba"], 0], [">", ["get", "bab"], 0]],  // licensed, or a program the board runs itself
   eo: [">", ["get", "eo"], 0],
 };
 // the same tests on a search-index row, for the count under the filters
-const PROG_TESTS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba, eo: (r) => r.eo };
+const PROG_TESTS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba || r.bab, eo: (r) => r.eo };
 // whole sentences per program, so each language can word them its own way
 const SHOWING = {
   all: (what) => t("Showing {what}", { what }),
@@ -29,7 +29,7 @@ const SHOWING = {
   ap: (what) => t("Showing {what} with Advanced Placement (AP) courses", { what }),
   ib: (what) => t("Showing {what} with an International Baccalaureate (IB) programme", { what }),
   cc: (what) => t("Showing {what} with licensed child care in the building", { what }),
-  ba: (what) => t("Showing {what} with licensed before- or after-school care in the building", { what }),
+  ba: (what) => t("Showing {what} with before- or after-school care in the building (licensed, or run by the board)", { what }),
   eo: (what) => t("Showing {what} with an EarlyON centre in the building", { what }),
 };
 const cache = new Map();

@@ -146,6 +146,19 @@ test.describe("school page for families", () => {
     await expect(page.locator("#nearby")).toContainText("its own before- and after-school program");
   });
 
+  test("a board-run program with no licensed site still counts as before/after care: page, search and Compare", async ({ page }) => {
+    const ST_ELIZABETH = "789070"; // Ottawa Catholic Extended Day Program; no licensed before/after site at its address
+    await page.goto(`/school/${ST_ELIZABETH}/`);
+    await expect(page.locator(".kpi", { hasText: "Child care at this address" })).toContainText("Board-run before/after program here");
+    await page.goto("/search/?q=St%20Elizabeth");
+    await page.locator('[data-f="prog"][data-v="ba"]').click();
+    await expect(page.locator(`a[href="/school/${ST_ELIZABETH}/"]`).first()).toBeVisible();
+    await page.goto(`/compare/?ids=${ST_ELIZABETH},690023`);
+    const row = page.locator("tr", { hasText: "Before- or after-school care at the school’s address" });
+    await expect(row).toContainText("Yes: run by the board");
+    await expect(row).toContainText("programs a board lists as its own");
+  });
+
   test("French page: the class kind in French and the IPRC as CIPR", async ({ page }) => {
     await page.goto("/fr/school/156051/"); // Mauril-Bélanger, Vanier (CEPEO)
     const card = page.locator("#in-building");

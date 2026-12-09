@@ -720,7 +720,7 @@ class Site:
         listed = self.info.board_listed(s)
         out = {"lang": (s.get("language") or "")[:1], "fi": 1 if f.get("immersion") else 0, "ef": 1 if f.get("extended") else 0,
                "sh": len(sh["sectors"]) if sh else 0, "ap": len(ap["courses"]) if ap else 0, "ib": ",".join(ib["programmes"]) if ib else "",
-               **self.board_flags(listed)}
+               **self.board_flags(listed), **self.building_flags(s)}
         return {k: v for k, v in out.items() if v}
 
     # Search-index and map-point flags for programs a school's board lists it under (from site/board-info),
@@ -729,6 +729,12 @@ class Site:
 
     def board_flags(self, listed: dict) -> dict:
         return {flag: 1 for prog, flag in self.BOARD_FLAGS.items() if prog in listed}
+
+    def building_flags(self, s: dict) -> dict:
+        """bab = the board lists a before- or after-school program it runs itself in this building (site/board-info
+        board-before-after), so the before/after filter finds it next to licensed sites (ba). Special education classes
+        get no flag: a child is placed in one by the board's IPRC, not by choosing a school."""
+        return {"bab": 1} if self.info.in_building(s)["before_after"] else {}
 
     def board_records(self, board: str) -> dict:
         return self.info.for_board(board)
@@ -742,7 +748,7 @@ class Site:
         n = 0
         for r in idx:
             s = self.schools.get(r["id"])
-            flags = self.board_flags(self.info.board_listed(s)) if s else {}
+            flags = {**self.board_flags(self.info.board_listed(s)), **self.building_flags(s)} if s else {}
             if flags:
                 r.update(flags)
                 n += 1
@@ -766,6 +772,8 @@ class Site:
                 "fi_entry": fi_entry, "opened": family.opened_label(s.get("date_open")),
                 "fi_page": next(({"url": r["url"], "title": r["title"]} for r in T.get("program", []) if r.get("program") == "french-immersion"), None),
                 "transfer": next(({"url": r["url"], "title": r["title"], "kind": r["kind"]} for r in T.get("transfer", [])), None),
+                # before/after programs the board runs itself here (Compare's before/after row, next to licensed sites)
+                "board_before_after": [{"url": e["url"], "title": e["title"], "options": e["options"]} for e in self.info.in_building(s)["before_after"]],
             }}
             (DIST / "data" / "schools" / f"{s['bsid']}.json").write_text(json.dumps(s_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         return n
