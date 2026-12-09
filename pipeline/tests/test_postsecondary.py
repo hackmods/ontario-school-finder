@@ -1,0 +1,252 @@
+"""Colleges and universities (pipeline/postsecondary.py): the loaders stop on a changed file, the records are checked
+against every list, suppressed values never become 0, and nothing reaches a school's figures."""
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import pytest
+
+from pipeline import fetch, postsecondary as ps, sources
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "site" / "data"
+OUT = DATA / "post-secondary.json"
+
+
+# ---------------- parsing ----------------
+
+def test_a_suppressed_count_is_none_never_zero_and_a_partly_suppressed_total_is_a_minimum():
+    c = ps.Count()
+    c.add("*", "t")
+    assert c.out() == {"n": None, "note": "suppressed"}
+    c.add(12, "t")
+    assert c.out() == {"n": 12, "note": "at_least"}
+    d = ps.Count()
+    d.add(5, "t")
+    d.add(7.0, "t")
+    assert d.out() == {"n": 12, "note": None}
+    with pytest.raises(fetch.SchemaChanged):
+        d.add("about 40", "t")
+
+
+KPI = """﻿Graduate Employment Rate at 6 months after graduation (expressed as a percentage),,
+,,
+College,2021 to 2022 KPI (2020 to 2021 Grads),2022 to 2023 KPI (2021 to 2022 Grads)
+Algonquin,84.6,86.3
+Hearst Test,*,
+Province,83.4,85.8
+"""
+
+
+def test_kpi_tables_parse_and_a_renamed_header_stops_the_build():
+    t = ps.parse_kpi_csv(KPI, "kpi")
+    assert t["years"] == [{"year": "2021-22", "grads": "2020-21"}, {"year": "2022-23", "grads": "2021-22"}]
+    assert t["rows"]["Algonquin"] == [(84.6, None), (86.3, None)]
+    assert t["rows"]["Hearst Test"] == [(None, "suppressed"), (None, "missing")]
+    with pytest.raises(fetch.SchemaChanged):
+        ps.parse_kpi_csv(KPI.replace("2022 to 2023 KPI (2021 to 2022 Grads)", "KPI 2022-23"), "kpi")
+    with pytest.raises(fetch.SchemaChanged):
+        ps.parse_kpi_csv(KPI.replace("Province", "Ontario"), "kpi")
+
+
+def _ougs_rows(cell="x"):
+    rows = []
+    for title in ps.OUGS_TITLES.values():
+        rows += [(title + " (and Graduation Year)",), ("Institution", 2019, 2020), ("Hearst", 0.8, cell), ("Province", 0.904, 0.862), (None,)]
+    return rows
+
+
+def test_ougs_x_is_suppressed_and_fractions_become_percent():
+    t = ps.parse_ougs(_ougs_rows(), "ougs")
+    assert t["six_months"]["years"] == [2019, 2020]
+    assert t["six_months"]["rows"]["Hearst"] == [(80.0, None), (None, "suppressed")]
+    assert t["two_years"]["rows"]["Province"] == [(90.4, None), (86.2, None)]
+    with pytest.raises(fetch.SchemaChanged):
+        ps.parse_ougs(_ougs_rows(cell=1.7), "ougs")  # not a share
+    with pytest.raises(fetch.SchemaChanged):
+        ps.parse_ougs([r for r in _ougs_rows() if not (r and str(r[0]).startswith(ps.OUGS_TITLES["two_years"]))], "ougs")
+
+
+def test_osap_rows_parse_and_a_moved_column_stops_the_build():
+    head = ("Institution ", " 2023 Canada-Ontario Integrated Student Loan Default Rate (2)/(1)", "RAP", "both", "(1) # of Canada-Ontario Integrated Student Loan Recipients in 2020-21")
+    rows = [("title",), head, ("ALGONQUIN COLLEGE", 0.0523, 0.15, 0.2, 4835), ("TINY COLLEGE", "*", "*", "*", "*"), ("*",), ("Notes for rates",)]
+    t = ps.parse_osap(rows, "osap")
+    assert t["ALGONQUIN COLLEGE"] == {"rate": 5.2, "why": None, "recipients": 4835}
+    assert t["TINY COLLEGE"] == {"rate": None, "why": "suppressed", "recipients": None}
+    with pytest.raises(fetch.SchemaChanged):
+        ps.parse_osap([rows[0], (head[0], "RAP Usage Rate", *head[2:]), *rows[2:]], "osap")
+
+
+# ---------------- validation against the lists ----------------
+
+def _fixture():
+    def count(n):
+        c = ps.Count()
+        c.add(n, "t")
+        return c
+
+    camp = defaultdict(lambda: defaultdict(dict))
+    camp["Test College"]["Main (main)"]["2024-25"] = count(500)
+    camp["Test College"]["Partner A"]["2024-25"] = count("*")
+    status = defaultdict(lambda: defaultdict(dict))
+    status["Test College"]["2024-25"] = {"Domestic": count(400), "International": count(100)}
+    mcu_c = {"campus": camp, "status": status, "latest": "2024-25", "years": ["2024-25"], "origins": ["Domestic", "International"]}
+    mcu_u = {"campus": defaultdict(dict), "status": defaultdict(dict), "latest": "2024-25", "years": ["2024-25"], "origins": ["Domestic", "International"]}
+    records = {"verified": "2026-12-08", "ignore": {"osap": [{"name": "RMC", "why": "federal"}]}, "institutions": [{
+        "id": "test-college", "type": "college", "name": "Test College", "names": {"mcu": "Test College", "kpi": "Test", "osap": "TEST COLLEGE"},
+        "website": "https://test.example.ca/", "admissions_url": None, "language": None, "language_source": None,
+        "campuses": [
+            {"mcu": "Main (main)", "name": "Main", "kind": "main", "status": "open", "address": "1 College Way", "city": "Town", "postal_code": "K1A 0B1",
+             "source": {"energy": {"organization": "Test College", "property": "Main building"}}},
+            {"mcu": "Partner A", "name": "Partner A", "kind": "partner", "status": "ended", "status_source": {"url": "https://test.example.ca/a", "read": "2026-12-08"},
+             "address": None, "city": None, "postal_code": None, "source": None},
+        ]}]}
+    kpi = {"employment": {"source_id": "k", "years": [], "rows": {"Test": [], "Province": []}}}
+    ougs = {"source_id": "o", "six_months": {"years": [], "rows": {"Province": []}}, "two_years": {"years": [], "rows": {"Province": []}}}
+    osap = {"institutions": {"TEST COLLEGE": {}, "RMC": {}}, "totals": {}}
+    bps = {("Test College", "Main building"): [("1 College Way", "Town", "K1A0B1")]}
+    return records, {"college": mcu_c, "university": mcu_u}, kpi, ougs, osap, bps
+
+
+def test_matching_records_and_lists_pass():
+    assert ps.validate(*_fixture(), today="2026-12-08") == []
+
+
+def test_a_new_campus_in_the_enrolment_file_stops_the_build():
+    records, mcu, *rest = _fixture()
+    c = ps.Count()
+    c.add(40, "t")
+    mcu["college"]["campus"]["Test College"]["New Campus"]["2024-25"] = c
+    problems = ps.validate(records, mcu, *rest, today="2026-12-08")
+    assert any("New Campus" in p for p in problems), problems
+
+
+def test_a_name_in_a_figures_file_that_matches_nothing_stops_the_build():
+    records, mcu, kpi, ougs, osap, bps = _fixture()
+    osap["institutions"]["MYSTERY UNIVERSITY"] = {}
+    kpi["employment"]["rows"]["Mystery"] = []
+    problems = ps.validate(records, mcu, kpi, ougs, osap, bps, today="2026-12-08")
+    assert any("MYSTERY UNIVERSITY" in p for p in problems) and any("'Mystery'" in p for p in problems), problems
+
+
+def test_an_energy_row_that_no_longer_gives_the_address_stops_the_build():
+    records, mcu, kpi, ougs, osap, bps = _fixture()
+    bps[("Test College", "Main building")] = [("9 Other Road", "Town", "K1A 0B1")]
+    problems = ps.validate(records, mcu, kpi, ougs, osap, bps, today="2026-12-08")
+    assert any("energy-file row" in p for p in problems), problems
+
+
+def test_an_address_needs_a_dated_source_and_a_closed_campus_needs_its_source():
+    records, *rest = _fixture()
+    camp = records["institutions"][0]["campuses"]
+    camp[0]["source"] = {"url": "https://test.example.ca/campus", "read": "2027-01-01"}  # read in the future
+    camp[1]["status_source"] = None
+    problems = ps.validate(records, *rest, today="2026-12-08")
+    assert any("an address needs its source" in p for p in problems) and any("closed or paused" in p for p in problems), problems
+
+
+# ---------------- nearest campuses ----------------
+
+def test_nearest_campus_counts_main_campuses_and_campuses_only():
+    insts = [
+        {"id": "far-college", "type": "college", "campuses": [{"pin": True, "kind": "main", "affiliated": False, "status": "open", "lat": 43.0, "lon": -80.0}]},
+        {"id": "near-partner", "type": "college", "campuses": [
+            {"pin": True, "kind": "partner", "affiliated": False, "status": "open", "lat": 43.65, "lon": -79.38},
+            {"pin": True, "kind": "campus", "affiliated": False, "status": "ended", "lat": 43.651, "lon": -79.381},
+            {"pin": False, "kind": "campus", "affiliated": False, "status": "open", "lat": None, "lon": None}]},
+        {"id": "uni", "type": "university", "campuses": [
+            {"pin": True, "kind": "campus", "affiliated": True, "status": "open", "lat": 43.65, "lon": -79.38},
+            {"pin": True, "kind": "main", "affiliated": False, "status": "open", "lat": 43.7, "lon": -79.4}]},
+    ]
+    schools = [{"bsid": "1", "level": "secondary", "lat": 43.65, "lon": -79.38}, {"bsid": "2", "level": "elementary", "lat": 43.65, "lon": -79.38}]
+    near = ps.nearest(schools, insts)
+    assert set(near) == {"1"}
+    assert near["1"]["c"][:2] == ["far-college", 0]
+    assert near["1"]["u"][:2] == ["uni", 1]
+    assert 5 < near["1"]["u"][2] < 7
+
+
+# ---------------- the built data ----------------
+
+needs_build = pytest.mark.skipif(not OUT.exists(), reason="site/data/post-secondary.json not built")
+
+
+@pytest.fixture(scope="module")
+def built():
+    return json.loads(OUT.read_text(encoding="utf-8"))
+
+
+@needs_build
+def test_every_institution_names_only_sources_in_the_sources_table(built):
+    src = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
+    ids = {r["id"] for r in sources.all_resources()}
+    for inst in built["institutions"]:
+        used = {inst["enrolment_source"]} | {m["source_id"] for m in (inst["kpi"] or {}).values()}
+        if inst["ougs"]:
+            used.add(inst["ougs"]["source_id"])
+        if inst["osap"]:
+            used.add(inst["osap"]["source_id"])
+        assert used <= ids and used <= set(src), (inst["id"], used - set(src))
+        assert used <= {s["source_id"] for s in inst["sources"]}, inst["id"]
+
+
+@needs_build
+def test_suppressed_values_are_none_never_zero(built):
+    for inst in built["institutions"]:
+        for c in inst["campuses"]:
+            assert not (c["headcount"]["note"] == "suppressed" and c["headcount"]["n"] is not None), (inst["id"], c["mcu"])
+        for r in inst["trend"]:
+            for k in ("total", "domestic", "international"):
+                assert not (r[k]["note"] == "suppressed" and r[k]["n"] is not None), (inst["id"], r["year"], k)
+        for m in (inst["kpi"] or {}).values():
+            for r in m["series"]:
+                assert (r["value"] is None) == (r["why"] is not None), (inst["id"], r)
+
+
+@needs_build
+def test_every_pin_has_its_postal_area_and_open_status(built):
+    for inst in built["institutions"]:
+        for c in inst["campuses"]:
+            if c["pin"]:
+                assert c["fsa"] and c["fsa"] == c["postal_code"][:3] and c["status"] == "open" and c["kind"] in ps.PIN_KINDS, (inst["id"], c["mcu"])
+            else:
+                assert c["lat"] is None, (inst["id"], c["mcu"])
+
+
+@needs_build
+def test_institutions_never_enter_the_schools_data(built):
+    idx = json.loads((DATA / "schools-index.json").read_text(encoding="utf-8"))
+    ps_ids = {i["id"] for i in built["institutions"]}
+    assert not ps_ids & {r["id"] for r in idx}
+    sample = next((DATA / "schools").glob("*.json"))
+    assert "ps_near" not in json.loads(sample.read_text(encoding="utf-8"))
+    schools = {p.stem for p in (DATA / "schools").glob("*.json")}
+    assert set(built["near"]) <= schools
+
+
+# ---------------- placing campuses ----------------
+
+def test_addresses_are_asked_the_way_the_geolocator_reads_them():
+    assert ps.query_forms("280-33 City Centre Dr.", "Mississauga") == [("33 City Centre Dr.", "Mississauga"), ("33 City Centre Drive", "Mississauga")]
+    assert ps.query_forms("24 Queen St. East (A-101 Welcome Centre)", "Brampton")[-1] == ("24 Queen Street East", "Brampton")
+    assert ps.query_forms("One Georgian Drive", "Barrie") == [("1 Georgian Drive", "Barrie")]
+    assert ps.query_forms("21, boulevard Lasalle", "Sudbury") == [("21 Lasalle Boulevard", "Sudbury")]
+    assert ("481 Barton Street", "Hamilton") in ps.query_forms("481 Barton Street", "Stoney Creek")
+    assert ps.query_forms("211 Consumers Rd, Unit 1000", "North York")[0] == ("211 Consumers Rd", "North York")
+
+
+@pytest.mark.parametrize("asked,answer,ok", [
+    ("395 Theriault Boulevard", "395 Lonergan Boulevard, City Of Timmins, Ontario", False),
+    ("140 Government Road East", "140 Government Road West, Town Of Kirkland Lake, Ontario", False),
+    ("100 College Drive", "100 College Street, Township Of North Dundas, Ontario", False),
+    ("59 St. George Street", "59 George Street, City Of Toronto, Ontario", False),
+    ("100 Niagara College Boulevard", "100 Niagara Street, City Of Welland, Ontario", False),
+    ("60 9e Rue", "60 9 Street, Town Of Hearst, Ontario", True),
+    ("1001 Grand Ave. W.", "1001 Grand Avenue West, Municipality Of Chatham-Kent, Ontario", True),
+    ("27 King's College Circle", "27 Kings College Circle, City Of Toronto, Ontario", True),
+    ("9500 Airport Rd", "9500 Airport Road West, City Of Hamilton, Ontario", True),  # no direction given: any
+])
+def test_an_answer_on_another_street_is_never_a_pin(asked, answer, ok):
+    assert ps.same_street(asked, answer) is ok

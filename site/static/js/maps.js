@@ -13,7 +13,7 @@ export const SYSTEM_COLORS = {
   light: { "english-public": "#0b6e8a", "english-catholic": "#7a3d9b", "french-public": "#b04a17", "french-catholic": "#2f6f2a", "first-nation": "#a3264b", other: "#5b6068" },
   dark: { "english-public": "#4fb6d6", "english-catholic": "#c193e0", "french-public": "#f08a5a", "french-catholic": "#7fc477", "first-nation": "#ec8aa4", other: "#a1a7af" },
 };
-export const LAYER_COLORS = { fsa: "#1f6feb", board: "#b0640a", nearest: "#6b4fbb", official: "#c2410c", school: "#0b5d4f", schoolDark: "#56c9ad", community: "#a3264b", communityDark: "#ec8aa4" };
+export const LAYER_COLORS = { fsa: "#1f6feb", board: "#b0640a", nearest: "#6b4fbb", official: "#c2410c", school: "#0b5d4f", schoolDark: "#56c9ad", community: "#a3264b", communityDark: "#ec8aa4", campus: "#334155", campusDark: "#cbd5e1" };
 
 let libPromise;
 export function loadMapLib() {
@@ -113,12 +113,13 @@ export function pointsFC(rows) {
       geometry: { type: "Point", coordinates: [r.x, r.y] },
       properties: { id: r.id, n: r.n, sys: r.sys, l: r.l || "", g: r.g || "", c: r.c || "", bn: r.bn || "", in: r.in ?? true, main: !!r.main,
         lang: r.lang || "", fi: r.fi || 0, fb: r.fb || 0, ef: r.ef || 0, eb: r.eb || 0, sh: r.sh || 0,
-        ap: r.ap || 0, apb: r.apb || 0, ib: r.ib || "", ibb: r.ibb || 0, href: r.href || "" },
+        ap: r.ap || 0, apb: r.apb || 0, ib: r.ib || "", ibb: r.ibb || 0, href: r.href || "", ps: r.ps || "" },
     })),
   };
 }
 
 export function popupHTML(p) {
+  if (p.ps) return `<div class="pop"><div class="t">${esc(p.n)}</div><div class="s">${esc(p.c || "")}</div></div>`; // a campus on its institution's page
   const sub = [levelName(p.l), gradesText(p.g), t(SYSTEMS[p.sys] || "")].filter(Boolean).join(" · ");
   return `<div class="pop"><div class="t">${esc(p.n)}</div><div class="s">${esc(sub)}${p.c ? ` · ${esc(p.c)}` : ""}</div>${badgesHTML(p)}<a href="${u(p.href || `/school/${encodeURIComponent(p.id)}/`)}">${t("View school →")}</a></div>`;
 }
@@ -234,6 +235,37 @@ export function addArea(map, id, data, { color, dashed = false, fill = 0.08, wid
     { id: `${id}-line`, type: "line", source: id, paint: { "line-color": color, "line-width": width, ...(dashed ? { "line-dasharray": [2, 1.5] } : {}) } },
     before,
   );
+}
+
+// College and university campuses (data/geo/post-secondary.geojson: i = institution id, t = "c"/"u", n = institution,
+// c = campus, k = kind, a = affiliated college). A layer of its own, never mixed with the schools; off until ticked.
+const CAMPUS_KIND = { main: "Main campus", campus: "Campus", partner: "Partner campus", "at-other-institution": "At another institution" };
+export function addCampuses(map, gl, id, fc) {
+  const color = isDark() ? LAYER_COLORS.campusDark : LAYER_COLORS.campus;
+  if (map.getSource(id)) map.getSource(id).setData(fc);
+  else map.addSource(id, { type: "geojson", data: fc });
+  if (!map.getLayer(id)) {
+    map.addLayer({ id, type: "circle", source: id, paint: {
+      "circle-color": isDark() ? "#16191c" : "#ffffff", "circle-stroke-color": color, "circle-stroke-width": 3,
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 3.5, 10, 6, 14, 8] } });
+    map.addLayer({ id: `${id}-labels`, type: "symbol", source: id, minzoom: 9,
+      layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 11 },
+      paint: { "text-color": color, "text-halo-color": isDark() ? "#16191c" : "#ffffff", "text-halo-width": 1.4 } });
+  }
+  if (bound(map, id)) return;
+  const popup = new gl.Popup({ closeButton: true, maxWidth: "300px", offset: 8 });
+  map.on("click", id, (e) => {
+    const p = e.features[0].properties;
+    const href = u(`/${p.t === "c" ? "college" : "university"}/${encodeURIComponent(p.i)}/`);
+    const sub = [p.c, t(CAMPUS_KIND[p.k] || ""), p.a ? t("affiliated college") : ""].filter(Boolean).join(" · ");
+    popup.setLngLat(e.features[0].geometry.coordinates).setHTML(`<div class="pop"><div class="t">${esc(p.n)}</div><div class="s">${esc(sub)}</div><a href="${href}">${p.t === "c" ? t("View college →") : t("View university →")}</a></div>`).addTo(map);
+  });
+  map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
+}
+export function removeCampuses(map, id) {
+  for (const l of [`${id}-labels`, id]) if (map.getLayer(l)) map.removeLayer(l);
+  if (map.getSource(id)) map.removeSource(id);
 }
 
 /**

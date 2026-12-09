@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, config, eras, fetch, first_nation, geo, loaders, parse, programs, report, sources
+from . import boundaries, config, eras, fetch, first_nation, geo, loaders, parse, postsecondary, programs, report, sources
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -745,6 +745,9 @@ def _build(clean: bool = False) -> dict:
     # school list and the reserves file, and on a clean run their retrieval dates must reach the sources table
     log("First Nation schools")
     fn = first_nation.build(fsa_gdf, geo_dir, log=log)
+    # colleges and universities: a directory beside the schools (its downloads must also reach the sources table)
+    log("colleges and universities")
+    ps = postsecondary.build(fsa_gdf, log=log)
 
     # ---------------- links + sources per school ----------------
     manifest = {res["id"]: fetch.manifest_entry(res["id"]) for res in sources.all_resources()}
@@ -777,6 +780,14 @@ def _build(clean: bool = False) -> dict:
         if nearby_all.get(s["bsid"]) is not nearby.get(s["bsid"]):
             s["nearby"] = [first_nation.nearby_entry(n, by_id_all) for n in nearby_all[s["bsid"]]]
     first_nation.finish(fn_schools, src_table, nearby_all, by_id_all)
+    # colleges and universities never enter a school's figures: the nearest campuses go in post-secondary.json
+    postsecondary.finish(ps["institutions"], src_table)
+    ps_near = postsecondary.nearest(schools + fn_schools, ps["institutions"])
+    rep.post_secondary = {**ps["report"], "secondary_schools_measured": len(ps_near)}
+    rep.count(sources.COLLEGE_ENROL_RESOURCE["id"], ps["report"]["colleges"], "public colleges (campuses checked against the records)")
+    rep.count(sources.UNIV_ENROL_RESOURCE["id"], ps["report"]["universities"], "public universities (campuses checked against the records)")
+    rep.count(sources.BPS_ENERGY_RESOURCE["id"], ps["report"]["from_energy_file"], "campus addresses taken from a named building row")
+    rep.count(sources.PS_PAGES_RESOURCE["id"], ps["report"]["campuses"], "campuses in the hand-kept records")
     rep.first_nation = fn["report"]
     rep.count(sources.PRIVATE_RESOURCE["id"], fn["report"]["with_ministry_number"], "First Nation schools on the Ministry's private school list")
     rep.count(sources.RESERVES_RESOURCE["id"], fn["report"]["communities"], "reserves with a First Nation school on this site")
@@ -908,6 +919,7 @@ def _build(clean: bool = False) -> dict:
                               "questions": list(eqao_sq[res["id"]]["questions"].values()),
                               "history": sq_history[res["id"]]}
     write_outputs(schools + fn_schools, boards, fsas, src_table, census, rep, [y for y, _ in eqao_years_all], prov_median, sq_meta)
+    postsecondary.write(config.OUT, geo_dir, ps["institutions"], ps_near, ps["report"])
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
     rep.write(config.REPORT, schools=schools, boards=boards, fsas=fsas, sources_table=src_table)
@@ -1125,6 +1137,8 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
                    "first_nation": sum(1 for s in schools if s["system"] == first_nation.SYSTEM), "boards": len(boards), "fsas": len(fsas)},
         "first_nation": {k: v for k, v in (getattr(rep, "first_nation", None) or {}).items()
                          if k in ("schools", "with_ministry_number", "in_regulation", "pins", "communities", "records_verified")},
+        "post_secondary": {k: v for k, v in (getattr(rep, "post_secondary", None) or {}).items()
+                           if k in ("institutions", "colleges", "universities", "campuses", "pins", "latest_year", "records_verified")},
         "eqao_years": list(reversed(eqao_years)),
         "latest_eqao_year": eqao_years[0],
         "latest_sif": sources.SIF_RESOURCES[0]["id"],

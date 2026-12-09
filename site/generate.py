@@ -27,6 +27,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -275,6 +276,7 @@ class Site:
         self.cities = cities.build(self.schools)
         self.peers = similar.build(self.schools)
         self.load_private()
+        self.load_postsecondary()
         print(f"loaded {len(self.schools)} schools, {len(self.boards)} boards, {len(self.fsas)} FSAs, {len(self.cities)} cities and towns in {time.time() - t0:.1f}s")
         self.assets = Assets(STATIC)
         self.env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
@@ -526,7 +528,7 @@ class Site:
         desc = clip(desc, 160)  # search results cut descriptions at about 160 characters
         self.render(f"school/{s['bsid']}/index.html", "school.html",
                     title=f"{s['name']} — {s['city'] or s['board_name']}", description=desc, page_kind="school", map=True,
-                    s=s, results=results, historical=historical, system_label=sys_label, address_line=addr, official_label=official_label,
+                    ps_near=self.ps_near_view(s), s=s, results=results, historical=historical, system_label=sys_label, address_line=addr, official_label=official_label,
                     official_when=official_when, fv=family_view, nearby_badges=nearby_badges,
                     contact_label=self.sources.get("contact-2026-11", {}).get("year", _("current")),
                     enrol_latest=enrol_latest, enrol_change=enrol_change,
@@ -601,7 +603,7 @@ class Site:
         questions = self.fn_questions(s, v, offered)
         self.render(f"school/{s['bsid']}/index.html", "school-fn.html",
                     title=f"{s['name']} — {where}", description=desc, page_kind="school", map=True,
-                    s=s, v=v, system_label=self.meta["systems"][s["system"]], address_line=addr, offered=offered,
+                    ps_near=self.ps_near_view(s), s=s, v=v, system_label=self.meta["systems"][s["system"]], address_line=addr, offered=offered,
                     grade_span=family.grade_span_label(s.get("grades")) if offered else None,
                     nearby_badges=nearby_badges, childcare_date=human_date(s["childcare"]["snapshot"]), questions=questions,
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"),
@@ -970,6 +972,7 @@ class Site:
         fsa_places = Counter(cities.slug(self.schools[x]["city"]) for x in f["in"] if x in self.schools)
         self.render(f"fsa/{f['fsa']}/index.html", "fsa.html", title=_("Schools in postal area {fsa}", fsa=f["fsa"]) + place, page_kind="fsa", map=True,
                     crumbs=[(_("Postal areas"), "/areas/"), (f["fsa"], None)], private=self.private_rows(self.private_by_fsa.get(f["fsa"], [])),
+                    ps=self.ps_rows(self.ps_by_fsa.get(f["fsa"], [])),
                     fsa_places=[{"slug": k, "name": self.cities[k]["name"], "count": len(self.cities[k]["ids"])} for k, n in fsa_places.most_common() if k in self.cities],
                     description=_("Public schools in and near Ontario postal area {fsa}{place}, grouped by board and level, with 2021 Census context and licensed child care.", fsa=f["fsa"], place=place),
                     f=f, groups=glist, census_kpis=kpis, census_rows=census_rows, near_km=1.5,
@@ -1118,6 +1121,155 @@ class Site:
                     description=_("A directory of Ontario private schools from the Ministry’s list: name, place, level and whether they offer diploma credits. No results are published for private schools, so none are shown."))
 
     # ------------------------------------------------------------------
+    # ------------------------------------------------------------------
+    # Colleges and universities: a directory beside the schools (pipeline/postsecondary.py). Never in a school's
+    # figures, the schools' search index, Compare or a median. Campuses are listed apart on city and postal-area
+    # pages, and each high school names its nearest college and university campus (straight-line distance).
+    PS_PIN_KINDS = ("main", "campus", "partner", "at-other-institution")
+    PS_KIND = {"main": "Main campus", "campus": "Campus", "partner": "Partner campus",
+               "at-other-institution": "At another institution", "online": "Online", "unclear": "Other teaching site",
+               "outside-ontario": "Outside Ontario"}
+    PS_STATUS = {"ended": "No longer enrolling: the site has closed or its partnership has ended",
+                 "closing": "Not taking new students", "paused": "Operations paused"}
+    PS_KPI = [("employment", "Graduates employed 6 months after graduating", "Graduates employed six months after graduating, among those in the labour force."),
+              ("graduate_satisfaction", "Graduates satisfied with their program", "Graduates satisfied or very satisfied with the usefulness of their education for their goals."),
+              ("employer_satisfaction", "Employers satisfied with graduates they hired", "Employers satisfied or very satisfied with the college graduates they hired."),
+              ("graduation", "Graduation rate", "Students who finished their program within twice its length.")]
+
+    def load_postsecondary(self) -> None:
+        self.ps, self.ps_near, self.ps_meta = {}, {}, {}
+        self.ps_by_city, self.ps_by_fsa = defaultdict(list), defaultdict(list)
+        p = DATA / "post-secondary.json"
+        if not p.exists():
+            return
+        j = load(p)
+        self.ps = {i["id"]: i for i in j["institutions"]}
+        self.ps_near = j["near"]
+        self.ps_meta = {k: j.get(k) for k in ("latest_year", "verified", "osap_ontario")}
+        for inst in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
+            for c in inst["campuses"]:
+                if c["status"] != "open" or not c["address"] or c["kind"] not in self.PS_PIN_KINDS:
+                    continue
+                row = {"id": inst["id"], "type": inst["type"], "name": inst["name"], "name_fr": inst.get("name_fr"), "href": self.ps_href(inst),
+                       "campus": c["name"], "kind": c["kind"], "affiliated": c["affiliated"], "partner": c.get("partner_name"), "address": c["address"], "city": c["city"]}
+                if c.get("city"):
+                    self.ps_by_city[cities.slug(c["city"])].append(row)
+                if c.get("fsa"):
+                    self.ps_by_fsa[c["fsa"]].append(row)
+
+    @staticmethod
+    def ps_href(inst: dict) -> str:
+        return f"/{inst['type']}/{inst['id']}/"
+
+    def ps_name(self, inst: dict) -> str:
+        return inst["name_fr"] if i18n.CURRENT.lang == "fr" and inst.get("name_fr") else inst["name"]
+
+    def ps_near_view(self, s: dict) -> dict | None:
+        """The nearest college and university campus to a secondary school, for its page."""
+        n = self.ps_near.get(s["bsid"])
+        if not n:
+            return None
+        out = {}
+        for key, t in (("c", "college"), ("u", "university")):
+            if key in n:
+                iid, ci, km = n[key]
+                inst = self.ps[iid]
+                c = inst["campuses"][ci]
+                out[t] = {"href": self.ps_href(inst), "name": self.ps_name(inst), "campus": c["name"], "main": c["kind"] == "main", "km": km, "city": c["city"]}
+        return out or None
+
+    def ps_rows(self, rows: list[dict]) -> list[dict]:
+        return [{**r, "name": r["name_fr"] if i18n.CURRENT.lang == "fr" and r.get("name_fr") else r["name"], "kind_label": _(self.PS_KIND[r["kind"]])} for r in rows]
+
+    def ps_page(self, inst: dict) -> None:
+        t, name = inst["type"], self.ps_name(inst)
+        href = self.ps_href(inst)
+        main = next((c for c in inst["campuses"] if c["kind"] == "main"), inst["campuses"][0])
+        # enrolment by year: a bar per year, a suppressed year drawn as an empty outline (never a zero)
+        pts = [{"year": r["year"], "value": r["total"]["n"], "code": _("fewer than 10") if r["total"]["note"] == "suppressed" else None} for r in inst["trend"]]
+        enrol_svg = charts.wide_bar_chart(pts, title=_("Students at {name} each year", name=name))
+        kpis = []
+        for key, label, explain in self.PS_KPI if inst["kpi"] else []:
+            m = inst["kpi"][key]
+            rows = [{"year": r["year"], "value": r["value"], "ontario": r["ontario"], "code": _("not published") if r["why"] == "suppressed" else None} for r in m["series"]]
+            low = min([v for r in rows for v in (r["value"], r["ontario"]) if v is not None] or [0])
+            kpis.append({"key": key, "label": _(label), "explain": _(explain), "m": m, "rows": rows,
+                         "svg": charts.card_line_chart(rows, [r["year"] for r in rows], title=_("{measure} at {name} and all Ontario colleges, by year", measure=_(label), name=name),
+                                                       main_key="value", main_label=name, board_key="_none", prov_key="ontario", gap=False, ymax=100)})
+        ougs = []
+        if inst["ougs"]:
+            for key, label in (("six_months", _("Graduates employed 6 months after graduating")), ("two_years", _("Graduates employed 2 years after graduating"))):
+                m = inst["ougs"][key]
+                rows = [{"year": str(r["year"]), "value": r["value"], "ontario": r["ontario"], "code": _("not published") if r["why"] == "suppressed" else None} for r in m["series"]]
+                ougs.append({"key": key, "label": label, "m": m, "rows": rows,
+                             "svg": charts.card_line_chart(rows, [r["year"] for r in rows], title=_("{measure}: {name} and all Ontario universities, by graduating year", measure=label, name=name),
+                                                           main_key="value", main_label=name, board_key="_none", prov_key="ontario", gap=False, ymax=100)})
+        campuses = []
+        pins = []
+        for ci, c in enumerate(inst["campuses"]):
+            campuses.append({**c, "kind_label": _(self.PS_KIND[c["kind"]]), "status_label": _(self.PS_STATUS[c["status"]]) if c["status"] != "open" else None,
+                             "city_slug": cities.slug(c["city"]) if c.get("city") and cities.slug(c["city"]) in self.cities else None,
+                             "has_fsa": c.get("fsa") in self.fsas, "src_host": urlparse((c.get("source") or {}).get("url") or "").netloc.removeprefix("www.")})
+            if c["pin"]:
+                pins.append({"id": f"{inst['id']}-{ci}", "n": c["name"], "sys": "other", "x": c["lon"], "y": c["lat"], "in": True, "main": c["kind"] == "main",
+                             "ps": t[0], "c": _(self.PS_KIND[c["kind"]])})
+        listed = [c for c in campuses if c["kind"] in self.PS_PIN_KINDS]
+        other_sites = [c for c in campuses if c["kind"] not in self.PS_PIN_KINDS]
+        ld = {"@context": "https://schema.org", "@type": "CollegeOrUniversity", "name": name, "alternateName": inst.get("legal_name"),
+              "url": f"{SITE_URL}{i18n.CURRENT.url(href)}", "sameAs": [inst["website"]]}
+        if main.get("address"):
+            ld["address"] = {"@type": "PostalAddress", "streetAddress": main["address"], "addressLocality": main.get("city"), "addressRegion": "ON",
+                             "postalCode": main.get("postal_code"), "addressCountry": "CA"}
+        if main.get("pin"):
+            ld["geo"] = {"@type": "GeoCoordinates", "latitude": main["lat"], "longitude": main["lon"]}
+        kind_name = _("Public college") if t == "college" else _("Public university")
+        where = main.get("city") or ""
+        self.render(f"{t}/{inst['id']}/index.html", "postsecondary.html", page_kind="post-secondary", map=bool(pins),
+                    title=_("{name} ({kind})", name=name, kind=kind_name.lower() if i18n.CURRENT.lang == "en" else kind_name),
+                    description=clip(_("{name}, a public {type} in Ontario: its campuses, students each year, graduate outcomes and OSAP loan default rate, each from Ontario’s published data.",
+                                       name=name, type=_("college") if t == "college" else _("university")), 160),
+                    crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
+                    card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
+                    inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, kpis=kpis, ougs=ougs,
+                    campuses=listed, other_sites=other_sites, ps_meta=self.ps_meta, src=self.sources,
+                    map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins}, separators=(",", ":")).replace("</", "<\\/"))
+
+    def ps_index(self) -> None:
+        groups = []
+        for t, label in (("college", _("Colleges")), ("university", _("Universities"))):
+            items = sorted((i for i in self.ps.values() if i["type"] == t), key=lambda i: plain(self.ps_name(i)))
+            groups.append({"type": t, "label": label, "rows": [{"href": self.ps_href(i), "name": self.ps_name(i),
+                                                                 "city": next((c["city"] for c in i["campuses"] if c["kind"] == "main"), None),
+                                                                 "language": i.get("language")} for i in items]})
+        by_city = defaultdict(list)
+        for slug, rows in self.ps_by_city.items():
+            for r in rows:
+                by_city[slug].append(r)
+        places = []
+        for slug, rows in sorted(by_city.items(), key=lambda kv: plain(kv[1][0]["city"])):
+            seen, uniq = set(), []
+            for r in sorted(rows, key=lambda r: (r["type"], plain(r["name"]))):
+                if r["id"] not in seen:
+                    seen.add(r["id"])
+                    uniq.append(r)
+            places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": self.ps_rows(uniq)})
+        self.render("colleges-universities/index.html", "postsecondary-index.html", title=_("Colleges and universities in Ontario"), page_kind="post-secondary-index",
+                    crumbs=[(_("Colleges and universities"), None)], groups=groups, places=places, ps_meta=self.ps_meta,
+                    n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
+                    description=_("Ontario’s publicly assisted colleges and universities, A to Z and by city: campuses, students each year and graduate outcomes from Ontario’s published data. Listed apart from schools, never ranked."))
+
+    def ps_search_index(self) -> list[dict]:
+        """A small list for the search box: institutions and their campus places (never mixed into the schools' index)."""
+        out = []
+        for i in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
+            places = sorted({c["city"] for c in i["campuses"] if c.get("city") and c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS})
+            out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": i.get("legal_name") or None, "p": places})
+        for r in out:
+            for k in ("nf", "a"):
+                if r[k] is None:
+                    del r[k]
+        return out
+
     def guides(self) -> None:
         """Plain-language guides. Each rests on sources this site already reads (EQAO's own pages, the boards' own pages)."""
         fi = []
@@ -1239,7 +1391,7 @@ class Site:
         else:
             desc = (_("1 publicly funded school in {city}, Ontario, and the closest schools nearby: grades, board, programs and EQAO results in context.", city=name) if n == 1 else
                     _("All {n} publicly funded schools in {city}, Ontario: elementary and secondary, public and Catholic, English and French, with French Immersion, boards and postal areas.", n=n, city=name))
-        self.render(f"city/{c['slug']}/index.html", "city.html", page_kind="city", map=True,
+        self.render(f"city/{c['slug']}/index.html", "city.html", page_kind="city", map=True, ps=self.ps_rows(self.ps_by_city.get(c["slug"], [])),
                     title=_("Schools in {city}, Ontario", city=name), description=clip(desc, 160),
                     card={"file": f"c/{c['slug']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": _("Schools in {city}", city=name),
                           "s": (_("1 school") if len(own) == 1 else _("{n} schools", n=i18n.num(len(own)))) + " · Ontario", "m": "", "sys": "brand"},
@@ -1311,9 +1463,12 @@ class Site:
             ("enrolment.csv", _("Enrolment"), _("Every school and year from 2011-12.")),
             ("student-experience.csv", _("Student experience"), _("EQAO questionnaire answers by school, with the whole board and Ontario, latest year.")),
             ("fsa-census.csv", _("Postal-area census"), _("2021 Census figures for every Ontario FSA.")),
+            ("colleges-universities.csv", _("Colleges and universities"), _("One row per campus of every public college and university: kind, address, coordinates, students in the latest year, and where the address comes from.")),
             ("sources.csv", _("Sources"), _("Every source file with URL, licence and retrieval date.")),
         ]:
             p = DATA / "downloads" / name
+            if not p.exists():
+                continue
             downloads.append({"href": f"/data/downloads/{name}", "title": title, "desc": desc, "size": _("{n} MB", n=f"{p.stat().st_size / 1e6:.1f}") if p.stat().st_size > 1e5 else _("{n} KB", n=p.stat().st_size // 1024)})
         self.render("data/index.html", "data.html", title=_("Download the data"), page_kind="data", downloads=downloads, crumbs=[(_("Data"), None)],
                     ld=[{"@context": "https://schema.org", "@type": "Dataset", "name": str(_("Ontario School Finder data downloads")),
@@ -1332,6 +1487,8 @@ class Site:
                     n_capacity=len(self.capacity), today=human_date(date.today().isoformat()),
                     description=_("For school board staff, principals and trustees: where each figure comes from, how to correct it, how to send boundary files or registration information, and how to cite a page."))
         self.private_index()
+        if self.ps:
+            self.ps_index()
         self.first_nation_pages()
         self.guides()
         self.render("404.html", "404.html", title=_("Page not found"), page_kind="404", path="/404.html")
@@ -1347,6 +1504,7 @@ class Site:
             "areas": [f"/fsa/{f}/" for f in self.fsas],
             "cities": [f"/city/{c}/" for c in sorted(self.cities)],
             "private-schools": [f"/private-school/{n}/" for n in sorted(self.private)],
+            "post-secondary": ["/colleges-universities/"] + [self.ps_href(i) for i in sorted(self.ps.values(), key=lambda i: i["id"])],
         }
         lastmod = (self.meta.get("data_updated") or "")[:10]
         at = lambda lg, path: f"{SITE_URL}{path if lg == 'en' else '/' + lg + path}"  # noqa: E731
@@ -1515,6 +1673,8 @@ def main() -> int:
             site.city_page(c)
         for s in site.private.values():
             site.private_page(s)
+        for inst in site.ps.values():
+            site.ps_page(inst)
         site.index_pages()
     missing = sorted(i18n.CURRENT.missing)
     (HERE / "i18n" / "missing-fr.txt").write_text("".join(m + "\n" for m in missing), encoding="utf-8")
@@ -1530,9 +1690,11 @@ def main() -> int:
     site.extras()
     (DIST / "static" / "img" / "hero-map.svg").write_text(site.hero["svg"], encoding="utf-8")
     (DIST / "data" / "context-medians.json").write_text(site.ctx_json, encoding="utf-8")
+    (DIST / "data" / "post-secondary-index.json").write_text(json.dumps(site.ps_search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     gz = precompress()
     counts = {"school": len(list((DIST / "school").glob("*/index.html"))), "board": len(list((DIST / "board").glob("*/index.html"))),
-              "fsa": len(list((DIST / "fsa").glob("*/index.html"))), "city": len(list((DIST / "city").glob("*/index.html"))), "private": len(list((DIST / "private-school").glob("*/index.html")))}
+              "fsa": len(list((DIST / "fsa").glob("*/index.html"))), "city": len(list((DIST / "city").glob("*/index.html"))), "private": len(list((DIST / "private-school").glob("*/index.html"))),
+              "post_secondary": len(list((DIST / "college").glob("*/index.html"))) + len(list((DIST / "university").glob("*/index.html")))}
     (DIST / "build.json").write_text(json.dumps({"built": datetime.now().isoformat(timespec="seconds"), "pages": site.pages, **counts}), encoding="utf-8")
     print(f"generated {site.pages} pages ({counts}) and {gz} gzip files in {time.time() - t0:.1f}s -> {DIST}")
     return 0

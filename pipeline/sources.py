@@ -323,6 +323,101 @@ DATASETS: dict[str, dict] = {
         "licence_status": "facts-only",
         "cadence": "Whenever the association updates its list; read on each rebuild",
     },
+    # ---- colleges and universities (pipeline/postsecondary.py): listed apart, never in a school figure ----
+    "college_enrol": {
+        "brief_no": 27,
+        "title": "College enrolment",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "college-enrolment",
+        "ckan_id": "college-enrolment",
+        "licence": OGL_ON,
+        "used_for": "Added for families: each public college's campuses as the Ministry names them, full-time fall headcount by campus, and domestic and international students each year since 2012-13.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each spring",
+    },
+    "univ_enrol": {
+        "brief_no": 28,
+        "title": "University enrolment",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "university-enrolment",
+        "ckan_id": "university-enrolment",
+        "licence": OGL_ON,
+        "used_for": "Added for families: each public university's campuses (and affiliated colleges) as the Ministry names them, headcount by campus, and domestic and international students each year since 2012-13.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each spring",
+    },
+    "college_kpi": {
+        "brief_no": 29,
+        "title": "College graduate outcomes survey (Key Performance Indicators)",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "college-graduate-outcomes-survey",
+        "ckan_id": "college-graduate-outcomes-survey",
+        "licence": OGL_ON,
+        "used_for": "Added for families: each college's graduate employment rate six months after graduation, graduate satisfaction and employer satisfaction, next to all Ontario colleges, 2015-16 to 2022-23.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly in the past; the 2022-23 reporting year is the latest published",
+    },
+    "college_grad_rate": {
+        "brief_no": 30,
+        "title": "College graduation rate",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "college-graduate-rate",
+        "ckan_id": "college-graduate-rate",
+        "licence": OGL_ON,
+        "used_for": "Added for families: each college's graduation rate (students who finished their program), next to all Ontario colleges, 2015-16 to 2022-23.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly in the past; the 2022-23 reporting year is the latest published",
+    },
+    "ougs": {
+        "brief_no": 31,
+        "title": "Ontario university graduate survey",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "ontario-university-graduate-survey",
+        "ckan_id": "ontario-university-graduate-survey",
+        "licence": OGL_ON,
+        "used_for": "Added for families: the share of each university's graduates employed six months and two years after graduating, next to all Ontario universities, graduating years 2010 to 2020.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly in the past; the 2022-23 survey (2020 graduates) is the latest published",
+    },
+    "osap_default": {
+        "brief_no": 32,
+        "title": "OSAP default rates and Repayment Assistance Plan usage rates",
+        "publisher": "Ontario Ministry of Colleges and Universities (OSAP)",
+        "landing": "https://osap.gov.on.ca/OSAPPortal/en/PlanYourEducation/ChooseaCareerSchoolProgram/POCONT1_096897",
+        "licence": ("No licence stated (© King's Printer for Ontario). Published openly by OSAP for students choosing a school; used with the site owner's approval", "https://osap.gov.on.ca/OSAPPortal/en/PlanYourEducation/ChooseaCareerSchoolProgram/POCONT1_096897"),
+        "used_for": "Added for families: the share of each college's and university's former OSAP borrowers in default on their student loans, next to the rate for all Ontario colleges or universities (2023 rates).",
+        "status": "used",
+        "licence_status": "no-licence-stated",
+        "cadence": "Yearly",
+    },
+    "bps_energy": {
+        "brief_no": 33,
+        "title": "Energy use and greenhouse gas emissions for the Broader Public Sector",
+        "publisher": "Ontario Ministry of Energy and Mines",
+        "landing": DATA_ON + "energy-use-and-greenhouse-gas-emissions-for-the-broader-public-sector",
+        "ckan_id": "energy-use-and-greenhouse-gas-emissions-for-the-broader-public-sector",
+        "licence": OGL_ON,
+        "used_for": "Street addresses of college and university campuses that the institution's own pages did not give: each campus names the building row it uses, and the build checks the row is still there.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly",
+    },
+    "ps_pages": {
+        "brief_no": 34,
+        "title": "Colleges' and universities' own web pages",
+        "publisher": "Each college and university",
+        "landing": "https://github.com/hackmods/ontario-school-finder/blob/main/site/post-secondary/institutions.json",
+        "licence": ("No licence stated: facts read from each institution's own pages (campus addresses, language of instruction, a campus that closed), with the page and the date read", "https://github.com/hackmods/ontario-school-finder/blob/main/site/post-secondary/institutions.json"),
+        "used_for": "Campus street addresses, the language of instruction where the institution states it, and campuses that closed or paused. A second reader re-read each page; nothing else is copied.",
+        "status": "used",
+        "licence_status": "facts-only",
+        "cadence": "Checked by hand each year",
+    },
     "attendance": {
         "brief_no": 11,
         "title": "Board-published attendance boundaries",
@@ -500,6 +595,16 @@ def all_resources() -> list[dict]:
     out.append({**PRIVATE_RESOURCE, "dataset": "private_list"})
     out.append({**RESERVES_RESOURCE, "dataset": "reserves"})
     out.append({**REGULATION_RESOURCE, "dataset": "reg_261_19"})
+    out.append({**COLLEGE_ENROL_RESOURCE, "dataset": "college_enrol"})
+    out.append({**UNIV_ENROL_RESOURCE, "dataset": "univ_enrol"})
+    for r in COLLEGE_KPI_RESOURCES:
+        out.append({**r, "dataset": "college_kpi"})
+    out.append({**COLLEGE_GRAD_RESOURCE, "dataset": "college_grad_rate"})
+    out.append({**OUGS_RESOURCE, "dataset": "ougs"})
+    for r in OSAP_RESOURCES:
+        out.append({**r, "dataset": "osap_default"})
+    out.append({**BPS_ENERGY_RESOURCE, "dataset": "bps_energy"})
+    out.append({**PS_PAGES_RESOURCE, "dataset": "ps_pages"})
     return out
 
 
@@ -642,6 +747,46 @@ REGULATION_RESOURCE = dict(
     id="reg-261-19-table-1", label="read December 3, 2026",
     url="https://www.ontario.ca/laws/regulation/190261", retrieved="2026-12-03",
     note="Hand transcription of Table 1 (e-Laws currency date November 27, 2026; last amendment O. Reg. 194/25). Not an official version.",
+)
+
+# ---- colleges and universities (pipeline/postsecondary.py) ----
+COLLEGE_ENROL_RESOURCE = dict(
+    id="college-enrol-2024-25", year="2012-13 to 2024-25", label="headcount, 2012-13 to 2024-25",
+    url="https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx",
+    note="Full-time fall headcount. Counts below 10 are suppressed ('*') and shown as not published.",
+)
+UNIV_ENROL_RESOURCE = dict(
+    id="univ-enrol-2024-25", year="2012-13 to 2024-25", label="headcount, 2012-13 to 2024-25",
+    url="https://data.ontario.ca/dataset/45ccffe6-4ef7-4e21-8206-ef430faf6092/resource/59b71ef5-e837-4dc7-a7f4-e4921815871c/download/university_enrolment_headcount_2024-25.xlsx",
+    note="Headcount, undergraduate and graduate. Small counts are suppressed ('*') and shown as not published.",
+)
+KPI_URL = "https://files.ontario.ca/mcu_2/mcu-caat-kpi-data-2022-23-{}-en-2024-02-22.csv"
+COLLEGE_KPI_RESOURCES = [
+    dict(id="college-kpi-employment", label="graduate employment rate, 2015-16 to 2022-23", year="2015-16 to 2022-23", url=KPI_URL.format("grad-employment-rate-table-2"), measure="employment"),
+    dict(id="college-kpi-grad-satisfaction", label="graduate satisfaction, 2015-16 to 2022-23", year="2015-16 to 2022-23", url=KPI_URL.format("graduate-satisfaction-table-3"), measure="graduate_satisfaction"),
+    dict(id="college-kpi-employer-satisfaction", label="employer satisfaction, 2015-16 to 2022-23", year="2015-16 to 2022-23", url=KPI_URL.format("employer-satisfaction-table-4"), measure="employer_satisfaction"),
+]
+COLLEGE_GRAD_RESOURCE = dict(
+    id="college-kpi-graduation", label="graduation rate, 2015-16 to 2022-23", year="2015-16 to 2022-23", url=KPI_URL.format("graduation-rate-table-5"), measure="graduation",
+)
+OUGS_RESOURCE = dict(
+    id="ougs-2022-23", year="2022-23 survey", label="2022-23 survey, graduates of 2010 to 2020",
+    url="https://data.ontario.ca/dataset/c8835c55-47ad-46b7-ab82-2e64e05679ed/resource/34514ae3-927c-4510-a727-f18c4177f3d8/download/ontario_university_graduate_survey_en.xlsx",
+    note="Where 10 or fewer graduates answered, the Ministry shows 'x'; shown here as not published.",
+)
+OSAP_RESOURCES = [
+    dict(id="osap-default-2023-colleges", year="2023", label="2023, colleges", url="https://osap.gov.on.ca/native/POCONT1_096684", sheet="Colleges by Institution"),
+    dict(id="osap-default-2023-universities", year="2023", label="2023, universities", url="https://osap.gov.on.ca/native/POCONT1_096685", sheet="Universities by Institution"),
+]
+BPS_ENERGY_RESOURCE = dict(
+    id="bps-energy-2024", year="2024",
+    url="https://data.ontario.ca/dataset/5e976319-9769-4f77-aab9-d170e0131efe/resource/b6b569cf-5d3a-4b96-9972-ea428c316278/download/2024_final_data_set.xlsx",
+    note="Only the street address of named college and university buildings is used.",
+)
+PS_PAGES_RESOURCE = dict(
+    id="ps-records", label="read December 8, 2026", local="site/post-secondary/institutions.json",
+    url="https://github.com/hackmods/ontario-school-finder/blob/main/site/post-secondary/institutions.json", retrieved="2026-12-08",
+    note="Each campus address names the page it was read on and the date; a second reader re-read each page.",
 )
 
 # Board columns of the EFIS financial-statement file, by name -> Ministry board number.

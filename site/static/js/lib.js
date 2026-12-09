@@ -159,6 +159,13 @@ export function loadIndex() {
 }
 
 let boardsPromise;
+// colleges and universities: a small list of their own (never mixed into the schools' index); empty if it fails
+let psPromise;
+export function loadPostSecondary() {
+  psPromise ||= fetch(dataUrl("/data/post-secondary-index.json")).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  return psPromise;
+}
+
 export function loadBoards() {
   boardsPromise ||= fetch(dataUrl("/data/boards-index.json")).then((r) => r.json());
   return boardsPromise;

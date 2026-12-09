@@ -85,8 +85,11 @@ def main() -> int:
     for k in ("province_medians", "eqao_years", "layers", "official_boundaries"):
         if old_meta.get(k) != new_meta.get(k):
             problems.append(f"meta.{k} changed")
-    if new_meta["counts"].get("provincial", new_meta["counts"]["schools"]) != old_meta["counts"]["schools"]:
-        problems.append(f"provincial school count {old_meta['counts']['schools']} -> {new_meta['counts'].get('provincial')}")
+    # an old build from before First Nation schools has no "provincial" count: its "schools" is the provincial count
+    old_n = old_meta["counts"].get("provincial", old_meta["counts"]["schools"])
+    new_n = new_meta["counts"].get("provincial", new_meta["counts"]["schools"])
+    if new_n != old_n:
+        problems.append(f"provincial school count {old_n} -> {new_n}")
     print(f"{n} provincial schools compared, {len(fn_ids)} First Nation schools added")
     for x in problems[:60]:
         print("  " + x)

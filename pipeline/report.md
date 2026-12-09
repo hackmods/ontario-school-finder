@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-04 04:33 UTC in 226 s.
+Generated 2026-12-09 03:26 UTC in 164 s.
 
 ## Output
 
@@ -38,6 +38,117 @@ Where a record differs from the Ministry's list (check whether the Ministry chan
 | 663727 | Wahsa Distance Education Centre | address | 74 Front Street | 74 Front Street, PO Box 1118 |
 | 663662 | Wiikwemkoong High School | address | 34 Henry St | 34 Henry Street |
 | 663735 | Zhingwaako Zaaga'igan School | address | Lac La Croix First Nation | Box 640 |
+
+## Colleges and universities (a directory; never in a school figure)
+
+- Institutions: **47** (24 colleges, 23 universities), enrolment year 2024-25
+- Campuses: **199**; placed on the map: **118**; addresses from the energy file: 34
+- By kind: at-other-institution 15, campus 97, main 47, online 5, outside-ontario 1, partner 25, unclear 9
+- Secondary schools given a nearest college and university campus: 957
+- Records last checked: 2026-12-08
+
+Campuses with a confirmed address but no map pin:
+
+- algonquin-college: Heritage Institute - Perth Campus: the geocoder found no street-level match
+- canadore-college: College Drive: the geocoder found no street-level match
+- canadore-college: Aviation: the geocoder found no street-level match
+- canadore-college: Parry Sound: the geocoder found no street-level match
+- college-boreal: Timmins: the geocoder found no street-level match
+- conestoga-college: Doon: the geocoder's street-level answer (299 Doon Valley Drive, City Of Kitchener, Ontario) is 6.4 km from postal area N2G
+- confederation-college: Lake of the Woods: the geocoder found no street-level match
+- fanshawe-college: St. Thomas/Elgin Campus: the geocoder found no street-level match
+- fleming-college: Haliburton Campus: the geocoder found no street-level match
+- georgian-college: Barrie Downtown Campus: the geocoder found no street-level match
+- georgian-college: Owen Sound Campus: the geocoder found no street-level match
+- loyalist-college: Main Campus: the geocoder found no street-level match
+- niagara-college: Welland Campus: the geocoder found no street-level match
+- northern-college: Kirkland Lake Campus: the geocoder found no street-level match
+- seneca-polytechnic: Peterborough Campus: the geocoder found no street-level match
+- sheridan-college: Hazel McCallion: the geocoder found no street-level match
+- st-clair-college: South Campus: the geocoder found no street-level match
+- brock-university: Brock University: the geocoder found no street-level match
+- nipissing-university: Nipissing University: the geocoder found no street-level match
+- universite-de-l-ontario-francais: Université de l'Ontario français: the geocoder found no street-level match
+- university-of-guelph: Ridgetown College: no postal code, so the point can't be checked against its postal area
+- university-of-toronto: Emmanuel College: the geocoder found no street-level match
+- university-of-toronto: Knox College: the geocoder found no street-level match
+- university-of-waterloo: Kitchener - Pharmacy: the geocoder found no street-level match
+- york-university: York Markham Campus: the geocoder found no street-level match
+
+Pins just outside their own postal area (a big campus’s postal code can belong to the area next door; within 1500 m):
+
+- canadore-college: Commerce Court: 119 m outside P1A (60 Commerce Crescent, City Of North Bay, Ontario)
+- centennial-college: Ashtonbee Campus: 332 m outside M1L (75 Ashtonbee Road, City Of Toronto, Ontario)
+- centennial-college: Morningside Campus: 3 m outside M1C (755 Morningside Avenue, City Of Toronto, Ontario)
+- college-boreal: Sudbury: 3 m outside P3A (21 Lasalle Boulevard, City Of Greater Sudbury, Ontario)
+- conestoga-college: Cambridge-Reuter Drive Campus: 700 m outside N3E (25 Reuter Drive, City Of Cambridge, Ontario)
+- fanshawe-college: Oxford Street Campus: 1249 m outside N5Y (1001 Fanshawe College Boulevard, City Of London, Ontario)
+- fanshawe-college: Oxford County Campus: 145 m outside N4V (369 Finkle Street, City Of Woodstock, Ontario)
+- fleming-college: Sutherland Campus: 222 m outside K9J (599 Brealey Drive, City Of Peterborough, Ontario)
+- mohawk-college: MOHAWK Wentworth Heights – Schlegel: 2 m outside L9B (1620 Upper Wentworth Street, City Of Hamilton, Ontario)
+- st-clair-college: Thames Campus: 313 m outside N7M (1001 Grand Avenue West, Municipality Of Chatham-Kent, Ontario)
+- st-lawrence-college: Kingston Campus: 1041 m outside K7L (100 Portsmouth Avenue, City Of Kingston, Ontario)
+- algoma-university: ALGOMA - Brampton: 2 m outside L6V (24 Queen Street East, City Of Brampton, Ontario)
+- carleton-university: Carleton University: 111 m outside K1S (1125 Colonel By Drive, City Of Ottawa, Ontario)
+- wilfrid-laurier-university: Wilfrid Laurier University - Kitchener Campus: 117 m outside N2H (120 Duke Street West, City Of Kitchener, Ontario)
+
+Open campuses with no confirmed address yet (listed, no pin):
+
+- algoma-university: ALGOMA - Timmins (at-other-institution)
+- brock-university: Brock University - Burlington Campus (campus)
+- canadore-college: AEI - Muncey (at-other-institution)
+- canadore-college: First Nations Technical Institute (at-other-institution)
+- canadore-college: Kenjgewin Ted Education Institute (at-other-institution)
+- canadore-college: Oshki-Pimache-O-Win Education and Training Institute (at-other-institution)
+- canadore-college: Stanford - Brampton (partner)
+- canadore-college: Stanford - Mississauga (partner)
+- canadore-college: Stanford - Scarborough (partner)
+- conestoga-college: Kitchener Downtown (campus)
+- confederation-college: Dryden (campus)
+- confederation-college: Rainy River District (campus)
+- fanshawe-college: Fanshawe College at ILAC International College (partner)
+- fleming-college: Toronto - Trebas Campus (partner)
+- george-brown-college: Hospitality and Tourism Centre (campus)
+- george-brown-college: Toronto Metropolitan University (at-other-institution)
+- george-brown-college: Young Centre for the Performing Arts (campus)
+- humber-college: IGS (partner)
+- lakehead-university: Lakehead - Georgian (at-other-institution)
+- lambton-college: Lambton Mississauga (partner)
+- loyalist-college: Loyalist College in Toronto – Toronto Campus (partner)
+- mcmaster-university: McMaster Nursing at Conestoga (at-other-institution)
+- mcmaster-university: McMaster Nursing at Mohawk (at-other-institution)
+- mohawk-college: Mississauga Campus (partner)
+- sault-college: Brampton (partner)
+- sault-college: Fort Frances of Seven Generations Educational Institute (at-other-institution)
+- sault-college: Kenora Campus of Seven Generations Educational Institute (at-other-institution)
+- sault-college: Toronto (partner)
+- st-clair-college: ACE Acumen Academy - Brampton (partner)
+- st-clair-college: ACE Acumen Academy - Mississauga (partner)
+- st-clair-college: ACE Acumen Academy - Toronto (partner)
+- university-of-toronto: Regis College (campus)
+- university-of-toronto: Trinity College (Theology only) (campus)
+- western-university: Brescia University College (campus)
+- wilfrid-laurier-university: Waterloo Lutheran Seminary (campus)
+
+Campuses closed, closing or paused (listed with a note, no pin):
+
+- georgian-college: Georgian College at ILAC International College (ended)
+- georgian-college: South Georgian Bay Campus (paused)
+- lambton-college: Lambton Toronto (closing)
+- niagara-college: Toronto School of Management (ended)
+- seneca-polytechnic: Markham Campus (Seneca International Academy) (ended)
+- st-lawrence-college: Alpha International Academy (ended)
+
+Left out of the mcu file on purpose:
+
+- Dominican: Dominican University College has no enrolment in the 2024-25 file.
+
+Left out of the osap file on purpose:
+
+- DOMINICAIN UNIVERSITY COLLEGE: No enrolment in 2024-25, and its rates are suppressed.
+- ROYAL MILITARY COLLEGE OF CANADA: A federal institution, not publicly assisted by Ontario.
+- SAINT PAUL UNIVERSITY: Federated with the University of Ottawa; the Ministry counts its students under Ottawa, so it has no page of its own here.
+- SIX NATIONS POLYTECHNIC: An Indigenous Institute; Indigenous Institutes are not listed yet.
 
 ## Records per source
 
@@ -113,6 +224,10 @@ Where a record differs from the Ministry's list (check whether the Ministry chan
 | childcare-2026-09 | 6355 | active licensed sites (snapshot 2026-09-30) | 2026-12-04 | https://data.ontario.ca/dataset/7efd8b4b-cc63-4337-a551-c940a346605b/resource/2b81313c-9ada-4680-abba-4470ec386a2e/download/child_care_facilities_open_data_sep_2026.xlsx |
 | fsa-boundary-2021 | 520 | Ontario FSA polygons | 2026-12-04 | https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Forward_Sortation_Area_(FSA)_Boundaries_2021/FeatureServer/0 |
 | census-2021-fsa | 520 | FSAs with census figures (of 520) | 2026-12-04 | https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/dataflow/STC_CP/DF_FSA/1.0 |
+| college-enrol-2024-25 | 24 | public colleges (campuses checked against the records) | 2026-12-09 | https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx |
+| univ-enrol-2024-25 | 23 | public universities (campuses checked against the records) | 2026-12-09 | https://data.ontario.ca/dataset/45ccffe6-4ef7-4e21-8206-ef430faf6092/resource/59b71ef5-e837-4dc7-a7f4-e4921815871c/download/university_enrolment_headcount_2024-25.xlsx |
+| bps-energy-2024 | 34 | campus addresses taken from a named building row | 2026-12-09 | https://data.ontario.ca/dataset/5e976319-9769-4f77-aab9-d170e0131efe/resource/b6b569cf-5d3a-4b96-9972-ea428c316278/download/2024_final_data_set.xlsx |
+| ps-records | 199 | campuses in the hand-kept records | 2026-12-08 | https://github.com/hackmods/ontario-school-finder/blob/main/site/post-secondary/institutions.json |
 | private-contact-2026-11 | 52 | First Nation schools on the Ministry's private school list | 2026-12-04 | https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx |
 | nrcan-reserves-on | 53 | reserves with a First Nation school on this site | 2026-12-04 | https://proxyinternet.nrcan-rncan.gc.ca/arcgis/rest/services/CLSS-SATC/CLSS_Administrative_Boundaries/MapServer/0 |
 | reg-261-19-table-1 | 63 | First Nation schools in Table 1 | 2026-12-03 | https://www.ontario.ca/laws/regulation/190261 |
@@ -610,7 +725,7 @@ Drawn only for regular schools families attend by neighbourhood. Not drawn: imme
 
 ## Licences of the files used
 
-Facts from a public list, no licence stated: only which schools offer the program is copied: 2 files; Published openly by the government, no licence stated: 1 files; Open licence: 71 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
+Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Published openly by the government, no licence stated: 3 files; Open licence: 79 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
 
 ## Programs (French as a second language, SHSM)
 

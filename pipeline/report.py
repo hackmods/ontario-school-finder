@@ -29,6 +29,7 @@ class Report:
         self.eqao_sq_history: dict = {}
         self.proximity: Counter = Counter()
         self.first_nation: dict = {}
+        self.post_secondary: dict = {}
         self.elapsed = 0
 
     def count(self, source_id: str, n: int, what: str) -> None:
@@ -74,6 +75,29 @@ class Report:
             if fn["pin_outside_postal_area"]:
                 L += ["Agreed pins outside the postal area of the school's postal code:", ""]
                 L += [f"- {x['bsid']} {x['name']}: postal code {x['postal_fsa']}, point in {x['polygon_fsa']}" for x in fn["pin_outside_postal_area"]] + [""]
+
+        ps = self.post_secondary
+        if ps:
+            L += ["## Colleges and universities (a directory; never in a school figure)", "",
+                  f"- Institutions: **{ps['institutions']}** ({ps['colleges']} colleges, {ps['universities']} universities), enrolment year {ps['latest_year']}",
+                  f"- Campuses: **{ps['campuses']}**; placed on the map: **{ps['pins']}**; addresses from the energy file: {ps['from_energy_file']}",
+                  "- By kind: " + ", ".join(f"{k} {v}" for k, v in sorted(ps["by_kind"].items())),
+                  f"- Secondary schools given a nearest college and university campus: {ps.get('secondary_schools_measured', 0)}",
+                  f"- Records last checked: {ps['records_verified']}", ""]
+            if ps["unplaced"]:
+                L += ["Campuses with a confirmed address but no map pin:", ""]
+                L += [f"- {x['id']}: {x['campus']}: {x['why']}" for x in ps["unplaced"]] + [""]
+            if ps.get("beside"):
+                L += [f"Pins just outside their own postal area (a big campus’s postal code can belong to the area next door; within {ps.get('beside_limit_m', 1000)} m):", ""]
+                L += [f"- {x['id']}: {x['campus']}: {x['m']} m outside {x['fsa']} ({x['match']})" for x in ps["beside"]] + [""]
+            if ps["no_address"]:
+                L += ["Open campuses with no confirmed address yet (listed, no pin):", ""]
+                L += [f"- {x['id']}: {x['campus']} ({x['kind']})" for x in ps["no_address"]] + [""]
+            if ps["not_open"]:
+                L += ["Campuses closed, closing or paused (listed with a note, no pin):", ""]
+                L += [f"- {x['id']}: {x['campus']} ({x['status']})" for x in ps["not_open"]] + [""]
+            for k, items in ps["ignored"].items():
+                L += [f"Left out of the {k} file on purpose:", ""] + [f"- {x['name']}: {x['why']}" for x in items] + [""]
 
         L += ["## Records per source", "", "| source_id | records | what | retrieved | URL |", "|---|---:|---|---|---|"]
         for sid, n, what in self.counts:
