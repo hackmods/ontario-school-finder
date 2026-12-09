@@ -970,6 +970,9 @@ class Site:
                 {"label": _("Children 0–17 in low income"), "value": fmt("low_income_0_17_pct"), "d": _("LIM-AT, 2020")},
                 {"label": _("Non-official language at home"), "value": fmt("home_other_pct"), "d": _("French at home: {pct}", pct=fmt("home_french_pct"))},
             ]
+            if c.get("edu_postsecondary_pct") is not None:
+                kpis.append({"label": _("Adults 25–64 with a postsecondary credential"), "value": fmt("edu_postsecondary_pct"),
+                             "d": _("College: {college} · Bachelor’s or higher: {degree}", college=fmt("edu_college_pct"), degree=fmt("edu_bachelor_plus_pct"))})
         census_rows = [{"label": x["label"], "value": fmt(x["key"])} for x in self.meta["census_fields"]] if c else []
         pts = []
         for bsid, inside in ids:

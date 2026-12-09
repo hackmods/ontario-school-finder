@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import html
 import io
 import json
 import re
@@ -405,13 +406,35 @@ def _fsa_from_mirror(res: dict):
 # ---------------------------------------------------------------------------
 
 
+def check_census_names(codelist_xml: str) -> None:
+    """Every characteristic id we read must still carry the name we expect (ids are positions in a long list)."""
+    found = {}
+    for m in re.finditer(r'<structure:Code id="(\d+)"[^>]*>(.*?)</structure:Code>', codelist_xml, re.S):
+        n = re.search(r'<common:Name xml:lang="en">([^<]*)<', m.group(2))
+        if n:
+            found[m.group(1)] = html.unescape(n.group(1))
+    def norm(s):
+        return re.sub(r"\s+", " ", (s or "").replace("’", "'")).strip().lower()
+    wrong = [f"  {cid}: expected {want!r}, found {found.get(cid)!r}" for cid, want in sources.CENSUS_NAMES.items() if norm(found.get(cid)) != norm(want)]
+    unnamed = sorted({c for _, c, _, _, _ in sources.CENSUS_FIELDS} - set(sources.CENSUS_NAMES), key=int)
+    if wrong or unnamed:
+        raise SchemaChanged(f"{sources.CENSUS_RESOURCE['id']}: census characteristic ids changed meaning.\n" + "\n".join(wrong)
+                            + (f"\n  no expected name recorded for: {unnamed}" if unnamed else ""))
+
+
 def load_census(fsas: list[str]) -> dict:
     res = sources.CENSUS_RESOURCE
     cache = config.RAW / "census-2021-fsa.json"
+    names = config.RAW / "census-2021-characteristics.xml"
+    if not names.exists():
+        names.write_text(fetch.get_text(sources.CENSUS_CODELIST, headers={"Accept": "application/vnd.sdmx.structure+xml;version=2.1"}), encoding="utf-8")
+    check_census_names(names.read_text(encoding="utf-8"))
     chars = sorted({c for _, c, _, _, _ in sources.CENSUS_FIELDS}, key=int)
-    if cache.exists():
-        table = json.loads(cache.read_text(encoding="utf-8"))
-    else:
+    need = {f"{c}:{s}" for _, c, s, _, _ in sources.CENSUS_FIELDS}
+    table = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else None
+    if table is not None and not need <= set().union(*table.values()):
+        table = None  # a field was added since the cached copy: ask again
+    if table is None:
         table = {}
         batch = 40
         for i in range(0, len(fsas), batch):
