@@ -362,6 +362,133 @@
       "schools": {
         "950848": "Superior CVI (Thunder Bay)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education",
+      "url": "https://www.lakeheadschools.ca/learning-programs/special-education/",
+      "verified": "2026-12-08",
+      "schools": {
+        "570125": {
+          "name": "Vance Chapman Public School (Thunder Bay)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Special Needs Class"
+            }
+          ]
+        },
+        "602620": {
+          "name": "Westmount Public School (Thunder Bay)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Special Needs Class"
+            },
+            {
+              "type": "multiple",
+              "label": "Multi-needs Class"
+            }
+          ]
+        },
+        "915424": {
+          "name": "Hammarskjold High School (Thunder Bay)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Special Needs Class"
+            },
+            {
+              "type": "multiple",
+              "label": "Multi-needs Class"
+            },
+            {
+              "type": "intellectual",
+              "label": "Pre-workplace Program (PWP)"
+            }
+          ]
+        },
+        "950848": {
+          "name": "Superior CVI (Thunder Bay)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Pre-workplace Placement (PWP)"
+            }
+          ]
+        },
+        "952087": {
+          "name": "Westgate CVI (Thunder Bay)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Special Needs Class"
+            },
+            {
+              "type": "multiple",
+              "label": "Multi-needs Class"
+            },
+            {
+              "type": "intellectual",
+              "label": "Pre-workplace Program (PWP)"
+            }
+          ]
+        },
+        "011517": {
+          "name": "Algonquin Avenue Public School (Thunder Bay)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Special Needs Class"
+            },
+            {
+              "type": "multiple",
+              "label": "Multi-needs Class"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "program": "board-before-after",
+      "title": "Child Care",
+      "url": "https://www.lakeheadschools.ca/our-schools/child-care/",
+      "verified": "2026-12-08",
+      "schools": {
+        "116073": {
+          "name": "Ecole Elsie MacGill (Thunder Bay)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "127868": {
+          "name": "Crestview (Murillo)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "198587": {
+          "name": "Five Mile (Thunder Bay)",
+          "options": [
+            "after"
+          ]
+        },
+        "222372": {
+          "name": "Gorham & Ware (Gorham)",
+          "options": [
+            "after"
+          ]
+        },
+        "353159": {
+          "name": "McKenzie (Shuniah)",
+          "options": [
+            "before",
+            "after"
+          ]
+        }
+      }
     }
   ]
 }

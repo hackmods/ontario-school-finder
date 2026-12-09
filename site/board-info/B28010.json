@@ -313,6 +313,162 @@
       "schools": {
         "920533": "Korah Collegiate (Sault Ste Marie)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Algoma District School Board Special Education Plan 2026-2027",
+      "url": "https://www.adsb.on.ca/documents/5a1194ae-a0c5-4b9d-b4c2-0856c5d6fbe3/ADSB-Special-Education-Plan-2026.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "202614": {
+          "name": "FH Clergue FI Public School (Sault Ste Marie)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Structured Learning Classroom (SLC), autism"
+            }
+          ]
+        },
+        "230561": {
+          "name": "Greenwood Public School (Sault Ste Marie)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Structured Learning Classroom (SLC), autism"
+            }
+          ]
+        },
+        "434922": {
+          "name": "Parkland Public School (Sault Ste Marie)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Structured Learning Classroom (SLC), autism"
+            }
+          ]
+        },
+        "485497": {
+          "name": "River View Public School (Sault Ste Marie)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Structured Learning Classroom (SLC), autism"
+            }
+          ]
+        },
+        "490822": {
+          "name": "Boreal FI Public School (Sault Ste Marie)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Structured Learning Classroom (SLC), autism"
+            }
+          ]
+        },
+        "891347": {
+          "name": "Central Algoma Secondary School (Desbarats)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "LEAD (Learning for Emotional & Academic Development), non-credit"
+            }
+          ]
+        },
+        "895270": {
+          "name": "W.C. Eaket (Blind River)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "LEAD (Learning for Emotional & Academic Development), non-credit"
+            }
+          ]
+        },
+        "908010": {
+          "name": "Elliot Lake Secondary School (Elliot Lake)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "LEAD (Learning for Emotional & Academic Development), non-credit"
+            }
+          ]
+        },
+        "920533": {
+          "name": "Korah (Sault Ste Marie)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "LEAD (Learning for Emotional & Academic Development), non-credit"
+            }
+          ]
+        },
+        "926086": {
+          "name": "Michipicoten High School (Wawa)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "LEAD (Learning for Emotional & Academic Development), non-credit"
+            }
+          ]
+        },
+        "953148": {
+          "name": "White Pines (Sault Ste Marie)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "DARE, Grades 9-10 (non-credit)"
+            },
+            {
+              "type": "intellectual",
+              "label": "Field School (non-credit workplace readiness; host school)"
+            },
+            {
+              "type": "intellectual",
+              "label": "LEAD (Learning for Emotional & Academic Development), non-credit"
+            }
+          ]
+        },
+        "958050": {
+          "name": "Superior Heights C&VS (Sault Ste. Marie)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Community Education Program (non-credit, secondary)"
+            },
+            {
+              "type": "intellectual",
+              "label": "LEAD (Learning for Emotional & Academic Development), non-credit"
+            }
+          ]
+        },
+        "093548": {
+          "name": "Central Avenue Public School (Elliot Lake)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Structured Learning Classroom (SLC), autism, 2 classes (Primary and Junior)"
+            }
+          ]
+        },
+        "019186": {
+          "name": "Anna McCrea Public School (Sault Ste Marie)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Practical Learning Classroom (PLC), developmental/intellectual disability, Junior/Intermediate"
+            }
+          ]
+        },
+        "054542": {
+          "name": "Blind River Public School (Blind River)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Education Classroom (DEC), Primary/Junior"
+            }
+          ]
+        }
+      }
     }
   ]
 }

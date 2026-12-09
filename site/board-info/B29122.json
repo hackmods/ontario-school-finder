@@ -299,5 +299,77 @@
       "summary": "Talk to the teacher first, then the principal, then the superintendent responsible for the school. If it is still not settled, the Student and Family Assistance Office takes requests through an online form and says it acknowledges them within 2 business days.",
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "special-ed-class",
+      "title": "Plan de l'éducation spécialisée 2026-2027 (PDF, révisé juin 2026)",
+      "url": "https://www.nouvelon.ca/wp-content/uploads/2026/09/Plan_ES_2026_2027_CSCNouvelon_revise_juin2026.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "698989": {
+          "name": "Collège Notre-Dame (Sudbury)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Programme d'habiletés à la vie adulte avec intégration (HVAI), anomalies multiples (secondaire)"
+            },
+            {
+              "type": "multiple",
+              "label": "Programme d'habiletés à la vie adulte avec appui (HVAA), anomalies multiples (secondaire)"
+            }
+          ]
+        },
+        "705970": {
+          "name": "École élémentaire catholique Jean-Paul II (Val Caron)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Programme de surdicécité (élémentaire)"
+            },
+            {
+              "type": "multiple",
+              "label": "Programme pour des élèves ayant des anomalies multiples (élémentaire)"
+            }
+          ]
+        },
+        "707449": {
+          "name": "École élémentaire catholique Félix-Ricard (Sudbury)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Programme pour des élèves sous le spectre de l'autisme (élémentaire)"
+            },
+            {
+              "type": "multiple",
+              "label": "Programme pour des élèves ayant des anomalies multiples (élémentaire)"
+            }
+          ]
+        },
+        "771473": {
+          "name": "École secondaire catholique l'Horizon (Val Caron)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Programme d'habiletés à la vie adulte avec intégration (HVAI), anomalies multiples (secondaire)"
+            },
+            {
+              "type": "multiple",
+              "label": "Programme d'habiletés à la vie adulte avec appui (HVAA), anomalies multiples (secondaire)"
+            }
+          ]
+        },
+        "862886": {
+          "name": "École élémentaire Sainte-Marie (Azilda)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Programme pour des élèves sous le spectre de l'autisme (élémentaire)"
+            }
+          ]
+        }
+      }
+    }
   ]
 }
