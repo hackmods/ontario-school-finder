@@ -21,6 +21,8 @@ for (const table of document.querySelectorAll("table[data-sortable]")) {
         return sign * (th.dataset.sort === "num" ? Number(a.v) - Number(b.v) : collator.compare(a.v, b.v));
       });
       body.append(...rows.map((r) => r.tr));
+      table.dispatchEvent(new Event("sorted", { bubbles: true })); // filter.js keeps a capped list's top rows
+
     });
   });
 }

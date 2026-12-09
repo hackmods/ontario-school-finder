@@ -191,6 +191,12 @@ test.describe("their own pages", () => {
     for (const id of ["what", "why", "sources", "correct", "remove", "add", "send-results", "cite"]) await expect(page.locator(`#${id}`)).toBeVisible();
     await expect(page.locator("#remove + p")).toContainText("same day");
     await expect(page.locator('#remove + p + p a[href="/corrections/"]')).toBeVisible(); // and says how to ask
+    await expect(page.locator('.subnav a[href="#send-results"]')).toBeVisible();
+    // on a phone the card with the contact buttons comes before the long text, not after it
+    await page.setViewportSize({ width: 390, height: 844 });
+    const [aside, what] = await Promise.all([page.locator(".doc-aside").boundingBox(), page.locator("#what").boundingBox()]);
+    expect(aside.y).toBeLessThan(what.y);
+    await page.setViewportSize({ width: 1280, height: 720 });
     // the correction form knows a First Nation school has no board, and sends authorities to their page
     await page.goto("/corrections/?school=F00002"); // operator not confirmed yet
     const box = page.locator("[data-correction-school]");

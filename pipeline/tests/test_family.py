@@ -266,6 +266,20 @@ def test_entry_grades_join_every_immersion_entry_point():
     assert family.entry_grades([{"topic": "program"}]) is None
 
 
+def test_secondary_schools_ask_about_dual_credit_co_op_and_oyap(info):
+    """No open list says which schools offer dual credit, co-op or OYAP, so secondary pages ask (and skip the
+    before- and after-school care question meant for younger children)."""
+    s = {**school(), "level": "secondary"}
+    for shsm, words in ((None, "how do students sign up"), ({"sectors": [{"sector": "Health and Wellness"}], "year": "2025-26"}, "Specialist High Skills Major")):
+        badges = family.program_badges({**s, "programs": {"shsm": shsm}})
+        qs = family.visit_questions(s, info=info.for_school(s, set()), badges=badges, offered=["9", "12"],
+                                    class_status=None, has_childcare_here=True, sq=[])
+        text = " ".join(qs)
+        assert "dual credit" in text and "OYAP" in text and words in text
+        assert "child care" not in text and "after-school care" not in text
+        assert len(qs) <= 8
+
+
 def _info_with(tmp_path, lists):
     (tmp_path / "_meta.json").write_text(json.dumps({"refresh_days": {"dates": 90, "contacts": 180, "rules": 365, "plans": 365}}), encoding="utf-8")
     (tmp_path / "B99998.json").write_text(json.dumps({"board": "B99998", "name": "Test DSB", "short": "Test DSB", "checked": "2026-12-08",
