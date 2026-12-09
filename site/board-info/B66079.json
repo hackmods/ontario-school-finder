@@ -400,6 +400,330 @@
         "919195": "Kenner Collegiate Vocational Institute (Peterborough)",
         "967836": "Cobourg Collegiate Institute (Cobourg)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Primary Communication Classrooms (PCC)",
+      "url": "https://www.kprschools.ca/learning-and-programs/special-education/services-and-programs/primary-communication-classrooms-pcc/",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "102644": {
+          "name": "C. R. Gummow Public School (Cobourg)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        },
+        "256897": {
+          "name": "Hillcrest Public School (Campbellford)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        },
+        "282081": {
+          "name": "James Strath Public School (Peterborough)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        },
+        "325040": {
+          "name": "Lydia Trull Public School (Courtice)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        },
+        "384747": {
+          "name": "Newcastle Public School (Newcastle)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        },
+        "428680": {
+          "name": "Otonabee Valley Public School (Peterborough)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        },
+        "527661": {
+          "name": "Spring Valley Public School (Brighton)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        },
+        "602361": {
+          "name": "Westmount Public School (Peterborough)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        },
+        "069841": {
+          "name": "Courtice North Public School (Courtice)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Communication Classroom (PCC), Grades 1-3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Learning and Life Skills Program",
+      "url": "https://www.kprschools.ca/learning-and-programs/special-education/services-and-programs/learning-and-life-skills-program/",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "147621": {
+          "name": "Dr. M. S. Hawkins Senior Public School (Port Hope)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "244422": {
+          "name": "Harold Longworth Public School (Bowmanville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "255912": {
+          "name": "Highland Heights Public School (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "282081": {
+          "name": "James Strath Public School (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "289841": {
+          "name": "Kent Public School (Campbellford)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "289884": {
+          "name": "Kenner Intermediate School (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "325040": {
+          "name": "Lydia Trull Public School (Courtice)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "357120": {
+          "name": "John M James Public School (Bowmanville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "380733": {
+          "name": "Murray Centennial Public School (Trenton)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "462225": {
+          "name": "Queen Elizabeth Public School (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "489298": {
+          "name": "Roger Neilson Public School (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "551074": {
+          "name": "Terry Fox Public School (Cobourg)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "890464": {
+          "name": "Adam Scott Collegiate Vocational Institute (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "895539": {
+          "name": "Bowmanville High School (Bowmanville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "898260": {
+          "name": "Campbellford District High School (Campbellford)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "901687": {
+          "name": "Clarington Central Secondary School (Bowmanville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "903078": {
+          "name": "Courtice Secondary School (Courtice)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "903337": {
+          "name": "Crestwood Secondary School (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "906719": {
+          "name": "East Northumberland Secondary School (Brighton)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "919195": {
+          "name": "Kenner Collegiate Vocational Institute (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "931543": {
+          "name": "Norwood District High School (Norwood)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "936090": {
+          "name": "Port Hope High School (Port Hope)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "947563": {
+          "name": "Thomas A. Stewart Secondary School (Peterborough)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "967836": {
+          "name": "Cobourg Collegiate Institute (Cobourg)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        },
+        "062995": {
+          "name": "Brighton Public School (Brighton)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Learning and Life Skills (LLS) program"
+            }
+          ]
+        }
+      }
     }
   ],
   "schools": {

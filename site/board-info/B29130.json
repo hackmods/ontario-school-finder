@@ -275,5 +275,33 @@
       "summary": "Start with the teacher or staff member, then the school principal, then the school's supervision officer or the superintendent. If you still have no answer, contact the Bureau d'assistance aux élèves et aux familles, which acknowledges requests within two business days and aims to answer within five. Requests not first raised at school and with the superintendent are not reviewed.",
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "special-ed-class",
+      "title": "Éducation spécialisée",
+      "url": "https://csdcab.ca/education/education-specialisee/",
+      "verified": "2026-12-08",
+      "schools": {
+        "701718": {
+          "name": "École catholique secondaire de La Vérendrye (Thunder Bay)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Programme de développement des compétences personnelles, sociales et académiques (PDCPSA), classe distincte"
+            }
+          ]
+        },
+        "860515": {
+          "name": "École catholique secondaire de La Vérendrye, 7e à 12e (Thunder Bay)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Programme de développement des compétences personnelles, sociales et académiques (PDCPSA), classe distincte"
+            }
+          ]
+        }
+      }
+    }
   ]
 }

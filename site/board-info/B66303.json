@@ -315,6 +315,105 @@
         "918997": "Collège français (Toronto)",
         "952803": "École secondaire Toronto Ouest (Toronto)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Plan annuel 2026-2027 de l'éducation spécialisée",
+      "url": "https://csviamonde.ca/fileadmin/Plan_annuel_de_l_Education_specialisee_CSViamonde_2026_v2.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "156167": {
+          "name": "École élémentaire Antonine-Maillet (Oshawa)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (classe distincte)"
+            }
+          ]
+        },
+        "165441": {
+          "name": "École élémentaire Carrefour des Jeunes (Brampton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (classe distincte)"
+            }
+          ]
+        },
+        "165484": {
+          "name": "École élémentaire Pavillon de la jeunesse (Hamilton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (classe distincte)"
+            }
+          ]
+        },
+        "191313": {
+          "name": "École élémentaire La Pommeraie (London)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (classe distincte)"
+            }
+          ]
+        },
+        "282260": {
+          "name": "École élémentaire Jeanne-Lajoie (North York)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (classe distincte)"
+            }
+          ]
+        },
+        "419354": {
+          "name": "École élémentaire L'Héritage (St. Catharines)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (classe distincte)"
+            }
+          ]
+        },
+        "907588": {
+          "name": "École secondaire Étienne-Brûlé (North York)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif, secondaire (classe distincte, principalement TSA, déficience intellectuelle ou handicap de développement)"
+            }
+          ]
+        },
+        "918997": {
+          "name": "Collège français (Toronto)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif, secondaire (classe distincte, principalement TSA, déficience intellectuelle ou handicap de développement)"
+            }
+          ]
+        },
+        "925326": {
+          "name": "École secondaire Roméo-Dallaire (Barrie)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif, secondaire (classe distincte, principalement TSA, déficience intellectuelle ou handicap de développement)"
+            }
+          ]
+        },
+        "032247": {
+          "name": "École élémentaire La Source (Barrie)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (classe distincte)"
+            }
+          ]
+        }
+      }
     }
   ]
 }

@@ -386,6 +386,412 @@
       "schools": {
         "920100": "Erie Migration District School (Kingsville)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Plan 2025 (GECDSB)",
+      "url": "https://www.publicboard.ca/media/katnimkw/gecdsb-special-education-plan-2025.pdf",
+      "verified": "2026-12-08",
+      "schools": {
+        "123838": {
+          "name": "Coronation Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 2 rooms"
+            }
+          ]
+        },
+        "131245": {
+          "name": "Beacon Heights Public School (Tecumseh)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "142948": {
+          "name": "Dougall Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "147362": {
+          "name": "West Gate Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 2 rooms"
+            }
+          ]
+        },
+        "201391": {
+          "name": "Forest Glade Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 2 rooms"
+            }
+          ]
+        },
+        "203009": {
+          "name": "Begley Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 3 rooms"
+            }
+          ]
+        },
+        "211192": {
+          "name": "Brock Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "222119": {
+          "name": "Ford City Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "243524": {
+          "name": "Talbot Trail Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 3 rooms"
+            }
+          ]
+        },
+        "279315": {
+          "name": "McWilliam Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 2 rooms"
+            }
+          ]
+        },
+        "283347": {
+          "name": "Campbell Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "294659": {
+          "name": "King Edward Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 3 rooms"
+            }
+          ]
+        },
+        "300500": {
+          "name": "Erie Migration District Elementary School (Kingsville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "308897": {
+          "name": "LaSalle Public School (Lasalle)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "327026": {
+          "name": "Hetherington Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "334012": {
+          "name": "Essex PS (Essex)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 3 rooms"
+            }
+          ]
+        },
+        "338206": {
+          "name": "M.D. Bennie Public School (Leamington)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "343536": {
+          "name": "Marlborough Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 2 rooms"
+            }
+          ]
+        },
+        "411787": {
+          "name": "Northwood Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 3 rooms"
+            }
+          ]
+        },
+        "435872": {
+          "name": "Eastview Horizon Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 3 rooms"
+            }
+          ]
+        },
+        "452734": {
+          "name": "Legacy Oak Public School (Lasalle)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "457280": {
+          "name": "Princess Elizabeth Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "462098": {
+          "name": "Queen Elizabeth Public School (Leamington)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 2 rooms"
+            }
+          ]
+        },
+        "491764": {
+          "name": "Roseville Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "526703": {
+          "name": "Southwood Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 3 rooms"
+            }
+          ]
+        },
+        "574155": {
+          "name": "Queen Victoria Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "590984": {
+          "name": "Suzuki Public School (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "902299": {
+          "name": "Tecumseh Vista Academy Sec. (Tecumseh)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 2 classrooms"
+            }
+          ]
+        },
+        "909440": {
+          "name": "Essex DHS (Essex)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 1 classroom"
+            }
+          ]
+        },
+        "916422": {
+          "name": "North Star (Amherstburg)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 1 classroom"
+            },
+            {
+              "type": "general",
+              "label": "MAPS (My Achievement Pathway to Success), IPRC required"
+            }
+          ]
+        },
+        "918806": {
+          "name": "Westview Freedom Academy (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 4 classrooms"
+            },
+            {
+              "type": "autism",
+              "label": "Stepping-In, system placement for complex special needs including ASD, 1 classroom"
+            },
+            {
+              "type": "general",
+              "label": "MAPS (My Achievement Pathway to Success), IPRC required"
+            }
+          ]
+        },
+        "920100": {
+          "name": "Erie Migration Secondary (Kingsville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 2 classrooms"
+            }
+          ]
+        },
+        "922188": {
+          "name": "Leamington (Leamington)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 1 classroom"
+            },
+            {
+              "type": "general",
+              "label": "MAPS (My Achievement Pathway to Success), IPRC required"
+            }
+          ]
+        },
+        "929727": {
+          "name": "Belle River DHS (Belle River)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 2 classrooms"
+            },
+            {
+              "type": "autism",
+              "label": "Stepping-In, system placement for complex special needs including ASD, 1 classroom"
+            }
+          ]
+        },
+        "939218": {
+          "name": "Riverside (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 3 classrooms"
+            }
+          ]
+        },
+        "939765": {
+          "name": "Sandwich Secondary (Lasalle)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 2 classrooms"
+            }
+          ]
+        },
+        "949612": {
+          "name": "Massey (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 5 classrooms"
+            }
+          ]
+        },
+        "950009": {
+          "name": "Herman Secondary (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 3 classrooms"
+            }
+          ]
+        },
+        "950394": {
+          "name": "Walkerville (Windsor)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "STEPS (Skills to Enhance Personal Success), full-day self-contained, profound and complex needs, 3 classrooms"
+            }
+          ]
+        },
+        "018660": {
+          "name": "Amherstburg Public School (Amherstburg)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "019054": {
+          "name": "Anderdon Public School (Amherstburg)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        },
+        "001104": {
+          "name": "AV Graham Public School (Tecumseh)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "GAINS (Giving Attention to Individual Needs), full-day self-contained, profound and complex needs, 1 room"
+            }
+          ]
+        }
+      }
     }
   ],
   "schools": {

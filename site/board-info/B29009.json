@@ -308,5 +308,34 @@
       ],
       "verified": "2026-11-26"
     }
+  ],
+  "school_programs": [
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Plan 2026-2028 (NCDSB Updated 2026-2028 Special Education Plan)",
+      "url": "https://ncdsb.on.ca/wp-content/uploads/2026/07/NCDSB-Updated-2026-2028-Special-Education-Plan-Final.pdf",
+      "source_date": "2025-26",
+      "verified": "2026-12-08",
+      "schools": {
+        "758914": {
+          "name": "Sacred Heart School (Kirkland Lake)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Multiple Exceptionalities class (maximum of 8 students)"
+            }
+          ]
+        },
+        "815616": {
+          "name": "St. Joseph (South Porcupine)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Multiple Exceptionalities class (half time, maximum of 6 students)"
+            }
+          ]
+        }
+      }
+    }
   ]
 }

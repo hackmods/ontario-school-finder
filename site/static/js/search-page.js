@@ -20,7 +20,7 @@ const filters = { level: "all", lang: "all", sys: "all", prog: "all", grade: par
 // program filters use flags from the search index: fi = French Immersion (Ministry list), fb = French Immersion
 // (the board's own list), ef/eb = Extended French (Ministry / board list), sh = SHSM sectors
 // ap/ib = AP courses (College Board Ledger) / IB programmes (IB Schools of Ontario), apb/ibb = the board's own list
-const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb };
+const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba, eo: (r) => r.eo };
 let base = [];
 let distances = null;
 let heading = "";
@@ -95,7 +95,7 @@ function render(extraTop = "") {
     : includeFN && filters.sys === "all" && base.some((r) => !inDefaultSearch(r)) ? `<p class="small muted" style="margin:0">${t("First Nation schools are included.")} <button class="linkish" type="button" data-fn>${t("Leave them out")}</button></p>` : "";
   const gradeNote = filters.grade === "all" ? "" : `<p class="small muted" style="margin:0">${t("Showing schools whose Ministry grade range includes {grade}. Check with the school: grades can change, and a program may start in a later grade.", { grade: esc(t(gradeName(filters.grade)).toLowerCase()) })}${unknown ? ` ${unknownNote(unknown)} <button class="linkish" type="button" data-unknown>${unknownBtn(unknown)}</button>` : ""}</p>`;
   const sysOpts = [["all", t("All systems")], ...Object.entries(SYSTEMS).filter(([k]) => base.some((r) => r.sys === k)).map(([k, v]) => [k, t(v)])];
-  const progOpts = [["all", t("All programs")], ["fi", t("French Immersion")], ["ef", t("Extended French")], ["sh", t("Specialist High Skills Major")], ["ap", t("Advanced Placement (AP)")], ["ib", t("International Baccalaureate (IB)")]].filter(([k]) => k === "all" || base.some((r) => PROGRAMS[k](r)));
+  const progOpts = [["all", t("All programs")], ["fi", t("French Immersion")], ["ef", t("Extended French")], ["sh", t("Specialist High Skills Major")], ["ap", t("Advanced Placement (AP)")], ["ib", t("International Baccalaureate (IB)")], ["cc", t("Child care in the building")], ["ba", t("Before- or after-school care")], ["eo", t("EarlyON in the building")]].filter(([k]) => k === "all" || base.some((r) => PROGRAMS[k](r)));
   root.innerHTML = `${extraTop}
     ${base.length ? `<div class="toolbar"><h2 style="margin:0;font-size:1.25rem">${heading}</h2><span class="results-count" data-count>${rows.length === 1 ? t("1 school") : t("{n} schools", { n: num(rows.length) })}</span></div>
     <div style="display:grid;gap:10px;margin-bottom:14px">
