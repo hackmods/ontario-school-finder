@@ -1198,7 +1198,14 @@ class Site:
         return out or None
 
     def ps_rows(self, rows: list[dict]) -> list[dict]:
-        return [{**r, "name": r["name_fr"] if i18n.CURRENT.lang == "fr" and r.get("name_fr") else r["name"], "kind_label": _(self.PS_KIND[r["kind"]])} for r in rows]
+        out = []
+        for r in rows:
+            name = r["name_fr"] if i18n.CURRENT.lang == "fr" and r.get("name_fr") else r["name"]
+            kind = _(self.PS_KIND[r["kind"]])
+            # the campus and its kind, said once: not "Main Campus · Main campus" or "Brock University · Main campus"
+            campus = r.get("campus") if plain(r.get("campus") or "") not in (plain(kind), plain(name), plain(r["name"])) else None
+            out.append({**r, "name": name, "kind_label": kind, "sub": " · ".join(x for x in (campus, kind) if x)})
+        return out
 
     def ps_page(self, inst: dict) -> None:
         t, name = inst["type"], self.ps_name(inst)
@@ -1251,7 +1258,8 @@ class Site:
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, kpis=kpis, ougs=ougs,
                     campuses=listed, other_sites=other_sites, ps_meta=self.ps_meta, src=self.sources,
-                    map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins}, separators=(",", ":")).replace("</", "<\\/"))
+                    unpinned=[c for c in listed if c["status"] == "open" and not c["pin"]],
+                    map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins, "maxZoom": 13}, separators=(",", ":")).replace("</", "<\\/"))
 
     def ps_index(self) -> None:
         groups = []
@@ -1274,6 +1282,8 @@ class Site:
             places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": self.ps_rows(uniq)})
         self.render("colleges-universities/index.html", "postsecondary-index.html", title=_("Colleges and universities in Ontario"), page_kind="post-secondary-index",
                     crumbs=[(_("Colleges and universities"), None)], groups=groups, places=places, ps_meta=self.ps_meta,
+                    n_campuses=sum(1 for i in self.ps.values() for c in i["campuses"] if c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS),
+                    n_pins=sum(1 for i in self.ps.values() for c in i["campuses"] if c["pin"]),
                     n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
                     description=_("Ontario’s publicly assisted colleges and universities, A to Z and by city: campuses, students each year and graduate outcomes from Ontario’s published data. Listed apart from schools, never ranked."))
 

@@ -10,7 +10,7 @@ const SECONDARY = "898848"; // Bernie Custis Secondary School, Hamilton
 const ELEMENTARY = "000078"; // A A Wright Public School, Wallaceburg
 const GUIDE = "/guides/after-high-school/";
 const TRANSITIONS = JSON.parse(require("fs").readFileSync(path.join(__dirname, "..", "..", "site", "data", "transitions.json"), "utf8"));
-const BROCK_TOWN = "935455"; // DSBN Academy, St. Catharines: Brock's own address has no pin, so it's measured to its postal area
+const UNPINNED_TOWN = "810916"; // St Joseph's High School, St. Thomas: Fanshawe's St. Thomas campus has no pin, so it's measured to its postal area
 const FN_TOWN = "663921"; // Dennis Franklin Cromarty High School, Thunder Bay: no agreed pin, measured from its postal area
 
 function watch(page) {
@@ -104,11 +104,11 @@ test.describe("Campuses beside schools", () => {
   });
 
   test("a campus with no pin still counts, measured to its postal area and marked about", async ({ page }) => {
-    await page.goto(`/school/${BROCK_TOWN}/`);
+    await page.goto(`/school/${UNPINNED_TOWN}/`);
     const card = page.locator("#after-high-school");
-    const uni = card.locator("li", { hasText: "Nearest university campus" });
-    await expect(uni.locator('a[href="/university/brock-university/"]')).toHaveCount(1);
-    await expect(uni).toContainText(/about [\d.]+ km/);
+    const col = card.locator("li", { hasText: "Nearest college campus" });
+    await expect(col.locator('a[href="/college/fanshawe-college/"]')).toHaveCount(1);
+    await expect(col).toContainText(/about [\d.]+ km/);
     await expect(card).toContainText("“About”: that campus has no pin yet");
   });
 
@@ -183,6 +183,52 @@ test.describe("After high school guide", () => {
     await expect(page.locator("h1")).toHaveText("Après l’école secondaire");
     await expect(page.locator(".doc-main")).toContainText("Région du Nord");
     await expect(page.locator(".doc-main")).toContainText("RAFEO");
+  });
+});
+
+test.describe("Campus pins and layout", () => {
+  test("Niagara College: both campuses are on its map, Welland placed with OpenStreetMap", async ({ page }) => {
+    await page.goto("/college/niagara-college/");
+    const pins = await page.evaluate(() => JSON.parse(document.getElementById("map-data").textContent).schools.map((s) => s.n));
+    expect(pins.sort()).toEqual(["Daniel J. Patterson", "Welland Campus"]);
+    await expect(page.locator("#campuses tr", { hasText: "Welland Campus" })).toContainText("placed with OpenStreetMap");
+    await expect(page.locator(".ps-unpinned")).toHaveCount(0);
+    await mapReady(page, '[data-map="fsa"]');
+  });
+
+  test("a campus with no pin is named under the map", async ({ page }) => {
+    await page.goto("/college/fanshawe-college/");
+    await expect(page.locator(".ps-unpinned")).toContainText("St. Thomas/Elgin Campus");
+  });
+
+  test("phone: each campus is one card with its address and students in view", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/college/niagara-college/");
+    const row = page.locator("#campuses tbody tr").first();
+    for (const cell of await row.locator("th, td").all()) {
+      const box = await cell.boundingBox();
+      expect(box.x + box.width).toBeLessThanOrEqual(375);
+    }
+    await expect(row.locator("td.n")).toBeVisible();
+    expect(await row.locator("td.n").evaluate((el) => getComputedStyle(el, "::before").content)).toContain("Students, fall");
+  });
+
+  test("the list has a campus map, and places pack into columns", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto("/colleges-universities/");
+    await mapReady(page, '[data-map="ps-index"]');
+    await expect.poll(() => page.evaluate(() => !!document.querySelector('[data-map="ps-index"]')._map.getSource("campuses"))).toBe(true);
+    await expect(page.locator("#places .ps-place")).not.toHaveCount(0);
+    await expect(page.locator("#ps-belleville")).not.toContainText("Main Campus · Main campus");
+    // the search box sits under the chips, beside the map, and still filters the lists below
+    await page.fill("[data-filter-input]", "niagara");
+    await expect(page.locator('[data-filter-item]:visible a[href="/college/niagara-college/"]')).toHaveCount(1);
+    await expect(page.locator("#places")).toBeHidden();
+    expect(errors).toEqual([]);
+    // city pages say a campus's kind once, as the list does
+    await page.goto("/city/belleville/");
+    await expect(page.locator("#post-secondary")).toContainText("Main campus");
+    await expect(page.locator("#post-secondary")).not.toContainText("Main Campus · Main campus");
   });
 });
 

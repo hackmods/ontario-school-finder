@@ -2,6 +2,9 @@
 {%- from "_icons.html" import icon -%}
 {%- from "_sources.html" import source_groups -%}
 {%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
+{%- macro not_on_map() -%}
+{% if unpinned %}<p class="small ps-unpinned"><strong>{{ _("Not on the map:") }}</strong> {% for c in unpinned %}{{ c.name }} <span class="muted">({{ _("the address finder can’t place its address yet") if c.address else _("address not confirmed yet") }})</span>{{ "; " if not loop.last }}{% endfor %}</p>{% endif %}
+{%- endmacro -%}
 {% block main %}
 {%- set college = inst.type == "college" %}
 <div class="page-head">
@@ -54,9 +57,10 @@
           <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript.") }}</div></div>
         </div>
         <p class="small muted" style="margin:6px 0 0">{{ _("Each pin is placed from the campus’s street address, only where the geolocator finds that exact address in or beside the campus’s own postal area; it may be off by a building or two. Campuses it can’t find, or with no confirmed address, have no pin.") }}</p>
+        {{ not_on_map() }}
         <script type="application/json" id="map-data">{{ map_json|safe }}</script>
         {% else %}
-        <div class="card"><p class="muted" style="margin:0">{{ _("No map: no campus address could be placed with certainty yet.") }}</p></div>
+        <div class="card"><p class="muted" style="margin:0">{{ _("No map: no campus address could be placed with certainty yet.") }}</p>{{ not_on_map() }}</div>
         {% endif %}
       </div>
     </div>
@@ -76,10 +80,10 @@
             <span class="prog-badges"><span class="badge">{{ c.kind_label }}</span>{% if c.affiliated %}<span class="badge">{{ _("Affiliated college") }}</span>{% endif %}{% if c.partner_name %}<span class="badge">{{ _("with {name}", name=c.partner_name) }}</span>{% endif %}</span>
             {% if c.status_label %}<span class="small" style="display:block;font-weight:500">{{ c.status_label }}{% if c.status_source %} · <a href="{{ c.status_source.url }}" rel="noopener">{{ _("checked {date}", date=c.status_source.read|long_date) }}</a>{% endif %}</span>{% endif %}
           </th>
-          <td>{% if c.address %}{{ c.address }}, {{ c.city }}{% if c.postal_code %} {{ c.postal_code }}{% endif %}
-            <span class="small muted" style="display:block">{% if c.source.energy %}{{ _("Address from Ontario’s energy-use file") }} <a class="ref" href="#src-bps-energy-2024">{{ _("source") }}</a>{% else %}{{ _("Address from {site}, read {date}", site=c.src_host, date=c.source.read|long_date) }} <a class="ref" href="{{ c.source.url }}" rel="noopener">{{ _("page") }}</a>{% endif %}{% if c.pin %} · {{ _("on the map") }}{% endif %}{% if c.city_slug %} · <a href="{{ u('/city/' ~ c.city_slug ~ '/') }}#post-secondary">{{ _("schools in {city}", city=c.city) }}</a>{% endif %}</span>
+          <td data-label="{{ _('Address') }}">{% if c.address %}{{ c.address }}, {{ c.city }}{% if c.postal_code %} {{ c.postal_code }}{% endif %}
+            <span class="small muted" style="display:block">{% if c.source.energy %}{{ _("Address from Ontario’s energy-use file") }} <a class="ref" href="#src-bps-energy-2024">{{ _("source") }}</a>{% else %}{{ _("Address from {site}, read {date}", site=c.src_host, date=c.source.read|long_date) }} <a class="ref" href="{{ c.source.url }}" rel="noopener">{{ _("page") }}</a>{% endif %}{% if c.pin %} · {{ _("on the map") }}{% if c.pin_from == "osm" %} ({{ _("placed with OpenStreetMap") }}){% endif %}{% elif c.status == "open" %} · {{ _("not on the map yet") }}{% endif %}{% if c.city_slug %} · <a href="{{ u('/city/' ~ c.city_slug ~ '/') }}#post-secondary">{{ _("schools in {city}", city=c.city) }}</a>{% endif %}</span>
           {% else %}<span class="muted">{% if c.city %}{{ c.city }} · {% endif %}{{ _("Address not confirmed yet") }}</span>{% endif %}</td>
-          <td class="n">{{ count(c.headcount) }}</td>
+          <td class="n" data-label="{{ _('Students, fall {year}', year=ps_meta.latest_year) }}">{{ count(c.headcount) }}</td>
         </tr>
       {% endfor %}
       </tbody>
@@ -113,7 +117,7 @@
     {% if college %}
     {% if kpis %}
     <p class="block-intro">{{ _("Ontario’s Key Performance Indicators for colleges, beside the result for all Ontario colleges. Each year is the reporting year; it describes students who graduated the year before. These are the latest the Ministry has published ({year}).", year=kpis[0].m.year) }}</p>
-    <div class="grid grid-2">
+    <div class="grid ps-kpis">
     {% for k in kpis %}
       <div class="card" id="kpi-{{ k.key }}">
         <h3 style="font-size:1rem">{{ k.label }}</h3>
@@ -133,7 +137,7 @@
     {% else %}
     {% if ougs %}
     <p class="block-intro">{{ _("From the Ontario University Graduate Survey: the share of graduates in the labour force who had a job, six months and two years after graduating, beside all Ontario universities. The latest survey ({survey}) asked people who graduated in {year}.", survey=inst.ougs.survey, year=ougs[0].m.year) }}</p>
-    <div class="grid grid-2">
+    <div class="grid ps-kpis">
     {% for k in ougs %}
       <div class="card" id="ougs-{{ k.key }}">
         <h3 style="font-size:1rem">{{ k.label }}</h3>
@@ -155,12 +159,13 @@
   </div>
 </section>
 
-<section class="block" id="osap">
-  <div class="wrap">
+<section class="block">
+  <div class="wrap ps-pair">
+   <div id="osap">
     <h2>{{ _("Student loan default rate (OSAP)") }}</h2>
     {% set o = inst.osap %}
     {% if o %}
-    <div class="card" style="max-width:72ch">
+    <div class="card">
       <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ pct(o.rate) if o.rate is not none else "—" }}</strong> <span class="muted">{{ _("in {year} · all Ontario {type} {ontario}", year=o.year, type=_("colleges") if college else _("universities"), ontario=pct(o.ontario)) }}</span></p>
       {% if o.rate is none %}<p class="small muted" style="margin:4px 0 0">{{ _("Not published: fewer than 10 borrowers.") }}</p>{% endif %}
       <p style="margin:10px 0 0">{{ _("Of the students with an OSAP loan who left {name} after 2020-21 (their last year of OSAP), the share whose loan was in default by July 2023: they had missed payments under the loan’s terms. {n} former students are counted.", name=name, n=o.recipients|num if o.recipients is not none else "—") }}</p>
@@ -169,11 +174,8 @@
     {% else %}
     <p class="muted">{{ _("{name} is not in OSAP’s default-rate list.", name=name) }}</p>
     {% endif %}
-  </div>
-</section>
-
-<section class="block" id="not-published">
-  <div class="wrap">
+   </div>
+   <div id="not-published">
     <h2>{{ _("Not published openly") }}</h2>
     <p class="block-intro">{{ _("Families often ask for these, but Ontario publishes no open file for them, so this site shows none:") }}</p>
     <ul>
@@ -183,6 +185,7 @@
       {% if not college %}<li>{{ _("University graduation rates: the Ministry’s dataset has no data in it.") }}</li>{% endif %}
       <li>{{ _("Rankings: this site never ranks schools, colleges or universities.") }}</li>
     </ul>
+   </div>
   </div>
 </section>
 

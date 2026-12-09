@@ -55,7 +55,7 @@
     <h2>{{ _("Colleges and universities here") }} <span class="badge">{{ ps|length }}</span></h2>
     <p class="block-intro">{{ _h('Public college and university campuses with an address here. Listed for reference: they are not part of any school figure on this site. <a href="{url}">All colleges and universities</a>.', url=u('/colleges-universities/')) }}</p>
     <ul class="tiles">{% for p in ps %}
-      <li><a class="row-link" href="{{ u(p.href) }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ p.campus }} · {{ p.kind_label }}{% if p.affiliated %} · {{ _("affiliated college") }}{% endif %}</span><span class="s" style="display:block">{{ p.address }}</span></span>{{ icon("chev", "chev") }}</a></li>
+      <li><a class="row-link" href="{{ u(p.href) }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ p.sub }}{% if p.affiliated %} · {{ _("affiliated college") }}{% endif %}</span><span class="s" style="display:block">{{ p.address }}</span></span>{{ icon("chev", "chev") }}</a></li>
     {% endfor %}</ul>
   </div>
 </section>
