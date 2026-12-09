@@ -715,14 +715,32 @@ def build(fsa_gdf, log=print) -> dict:
     return {"institutions": out, "report": report}
 
 
-def nearest(schools: list[dict], institutions: list[dict]) -> dict[str, dict]:
-    """For each secondary school: the nearest open college campus and the nearest open university campus with a pin
-    (main campuses and campuses, not partner sites or affiliated colleges), straight-line km to one decimal."""
+def town_points(fsa_gdf) -> dict[str, tuple[float, float]]:
+    """A point inside each town postal area, to stand in for a campus with no pin. Rural postal areas (second
+    character 0) are left out: they can be 100 km across, too large to stand in for a campus."""
+    return {f: (round(g.representative_point().y, 6), round(g.representative_point().x, 6))
+            for f, g in zip(fsa_gdf["fsa"], fsa_gdf.geometry) if f and f[1] != "0"}
+
+
+def nearest(schools: list[dict], institutions: list[dict], stand_in: dict[str, tuple[float, float]] | None = None) -> dict[str, dict]:
+    """For each secondary school: the nearest open college campus and the nearest open university campus (main
+    campuses and campuses, not partner sites or affiliated colleges), straight-line km to one decimal.
+
+    A campus with a pin is measured to its pin. A campus with no pin yet is measured to a point inside its town
+    postal area (``stand_in``), and the answer carries that postal area as a fourth item so the page can say
+    "about": without it, a St. Catharines high school was told its nearest university was in Hamilton, because
+    Brock's own address can't be placed."""
+    stand_in = stand_in or {}
     cands = {"college": [], "university": []}
     for inst in institutions:
         for ci, c in enumerate(inst["campuses"]):
-            if c["pin"] and c["kind"] in NEAR_KINDS and not c["affiliated"] and c["status"] == "open":
-                cands[inst["type"]].append((inst["id"], ci, math.radians(c["lat"]), math.radians(c["lon"])))
+            if c["kind"] not in NEAR_KINDS or c["affiliated"] or c["status"] != "open":
+                continue
+            if c["pin"]:
+                cands[inst["type"]].append((inst["id"], ci, math.radians(c["lat"]), math.radians(c["lon"]), None))
+            elif c.get("fsa") in stand_in:
+                lat, lon = stand_in[c["fsa"]]
+                cands[inst["type"]].append((inst["id"], ci, math.radians(lat), math.radians(lon), c["fsa"]))
     out = {}
     for s in schools:
         if s.get("level") not in ("secondary", "both") or s.get("lat") is None:
@@ -731,13 +749,13 @@ def nearest(schools: list[dict], institutions: list[dict]) -> dict[str, dict]:
         rec = {}
         for t, key in (("college", "c"), ("university", "u")):
             best = None
-            for iid, ci, cla, clo in cands[t]:
+            for iid, ci, cla, clo, fsa in cands[t]:
                 h = math.sin((cla - la) / 2) ** 2 + math.cos(la) * math.cos(cla) * math.sin((clo - lo) / 2) ** 2
                 d = 2 * 6371.0 * math.asin(math.sqrt(h))
                 if best is None or d < best[2]:
-                    best = (iid, ci, d)
+                    best = (iid, ci, d, fsa)
             if best:
-                rec[key] = [best[0], best[1], round(best[2], 1)]
+                rec[key] = [best[0], best[1], round(best[2], 1)] + ([best[3]] if best[3] else [])
         if rec:
             out[s["bsid"]] = rec
     return out

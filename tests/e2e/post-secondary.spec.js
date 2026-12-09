@@ -8,6 +8,7 @@ const COLLEGE = "/college/mohawk-college/";
 const UNIVERSITY = "/university/mcmaster-university/";
 const SECONDARY = "898848"; // Bernie Custis Secondary School, Hamilton
 const ELEMENTARY = "000078"; // A A Wright Public School, Wallaceburg
+const BROCK_TOWN = "935455"; // DSBN Academy, St. Catharines: Brock's own address has no pin, so it's measured to its postal area
 const FN_TOWN = "663921"; // Dennis Franklin Cromarty High School, Thunder Bay: no agreed pin, measured from its postal area
 
 function watch(page) {
@@ -97,6 +98,15 @@ test.describe("Campuses beside schools", () => {
     await expect(card).toContainText("Straight-line distance");
     await expect(card.locator('a[href^="/college/"]')).toHaveCount(1);
     await expect(card.locator('a[href^="/university/"]')).toHaveCount(1);
+  });
+
+  test("a campus with no pin still counts, measured to its postal area and marked about", async ({ page }) => {
+    await page.goto(`/school/${BROCK_TOWN}/`);
+    const card = page.locator("#after-high-school");
+    const uni = card.locator("li", { hasText: "Nearest university campus" });
+    await expect(uni.locator('a[href="/university/brock-university/"]')).toHaveCount(1);
+    await expect(uni).toContainText(/about [\d.]+ km/);
+    await expect(card).toContainText("“About”: that campus has no pin yet");
   });
 
   test("an elementary school has no nearest-campus card", async ({ page }) => {

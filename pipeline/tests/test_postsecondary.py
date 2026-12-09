@@ -168,6 +168,33 @@ def test_nearest_campus_counts_main_campuses_and_campuses_only():
     assert 5 < near["1"]["u"][2] < 7
 
 
+def test_a_campus_with_no_pin_is_measured_to_its_town_postal_area_and_says_so():
+    # Brock's own address can't be placed: without a stand-in, a St. Catharines high school was told its nearest
+    # university was McMaster, in Hamilton
+    insts = [
+        {"id": "far", "type": "university", "campuses": [{"pin": True, "kind": "main", "affiliated": False, "status": "open", "lat": 43.26, "lon": -79.92}]},
+        {"id": "here", "type": "university", "campuses": [{"pin": False, "kind": "main", "affiliated": False, "status": "open", "lat": None, "lon": None, "fsa": "L2S"}]},
+        {"id": "rural", "type": "college", "campuses": [{"pin": False, "kind": "main", "affiliated": False, "status": "open", "lat": None, "lon": None, "fsa": "L0S"}]},
+    ]
+    school = [{"bsid": "1", "level": "secondary", "lat": 43.14, "lon": -79.26}]
+    without = ps.nearest(school, insts)
+    assert without["1"]["u"][0] == "far" and len(without["1"]["u"]) == 3 and "c" not in without["1"]
+    stand_in = {"L2S": (43.12, -79.24)}  # a rural area (second character 0) never stands in: town_points leaves it out
+    near = ps.nearest(school, insts, stand_in)
+    assert near["1"]["u"][0] == "here" and near["1"]["u"][3] == "L2S" and near["1"]["u"][2] < 5
+    assert "c" not in near["1"]
+
+
+def test_town_points_leave_out_rural_postal_areas():
+    import geopandas as gpd
+    from shapely.geometry import box
+    gdf = gpd.GeoDataFrame({"fsa": ["L2S", "L0S"]}, geometry=[box(-79.3, 43.1, -79.2, 43.2), box(-80, 43, -79, 44)], crs="EPSG:4326")
+    pts = ps.town_points(gdf)
+    assert set(pts) == {"L2S"}
+    lat, lon = pts["L2S"]
+    assert 43.1 < lat < 43.2 and -79.3 < lon < -79.2
+
+
 # ---------------- the built data ----------------
 
 needs_build = pytest.mark.skipif(not OUT.exists(), reason="site/data/post-secondary.json not built")

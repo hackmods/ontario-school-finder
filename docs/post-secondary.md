@@ -13,6 +13,10 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 - **Never in a school figure.** Institutions are not in `schools-index.json`, medians, similar schools,
   nearest-school areas, board areas or Compare. The nearest campuses live in `post-secondary.json` (`near`), not in
   the school files, so `scripts/diff_provincial.py` stays clean.
+- **Nearest campuses count every open campus.** A campus is measured to its pin. One with no pin yet is measured
+  to a point inside its town postal area (`town_points`) and the page says "about": otherwise a St. Catharines
+  high school was told its nearest university was in Hamilton, because Brock's own address can't be placed. A
+  rural postal area (second character 0) is too large to stand in, so a campus there with no pin is left out.
 - **No copied programs.** ontariocolleges.ca's terms forbid reuse and OUInfo refuses automated reading, so each page
   links to the institution's own pages, ontariocolleges.ca or OUAC, and OSAP instead.
 - **Suppressed is null, never 0.** The Ministry suppresses counts under 10 (`*`); a total with some suppressed parts
