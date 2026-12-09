@@ -615,6 +615,13 @@ def _build(clean: bool = False) -> dict:
         }
         s["earlyon_at_address"] = [{**{k: e[k] for k in ("name", "address", "city", "postal_code")}, "source_id": sources.EARLYON_RESOURCE["id"]}
                                    for e in eo_here.get(s["bsid"], [])]
+    # the other way round, for postal-area pages: which school building a site is in (first by name if two share one)
+    by_bsid = {s["bsid"]: s for s in schools}
+    site_school = {}
+    for here in (cc_here, eo_here):
+        for bsid, rows in sorted(here.items(), key=lambda kv: by_bsid[kv[0]]["name"]):
+            for r in rows:
+                site_school.setdefault(id(r), {"bsid": bsid, "name": by_bsid[bsid]["name"]})
     rep.childcare_at_school = sum(1 for s in schools if s["childcare"]["at_address"])
     rep.childcare_before_after = sum(1 for s in schools if before_after_here(s))
     rep.earlyon_at_school = sum(1 for s in schools if s["earlyon_at_address"])
@@ -914,10 +921,10 @@ def _build(clean: bool = False) -> dict:
             "census": census["rows"].get(f), "census_source": sources.CENSUS_RESOURCE["id"] if f in census["rows"] else None,
             "boundary": layers["fsa_detail"].get(f), "boundary_source": sources.FSA_RESOURCE["id"] if f in layers["fsa_detail"] else None,
             "childcare": {"count": len(cc), "source_id": sources.CHILDCARE_RESOURCE["id"],
-                          "sites": [{k: x[k] for k in ("name", "type", "language", "address", "city", "postal_code")} for x in cc]},
+                          "sites": [{**{k: x[k] for k in ("name", "type", "language", "address", "city", "postal_code")}, "school": site_school.get(id(x))} for x in cc]},
             "rural": f[1] == "0",
             "earlyon": {"count": len(eo_by_fsa.get(f, [])), "source_id": sources.EARLYON_RESOURCE["id"],
-                        "sites": [{k: x[k] for k in ("name", "address", "city", "postal_code")} for x in eo_by_fsa.get(f, [])]},
+                        "sites": [{**{k: x[k] for k in ("name", "address", "city", "postal_code")}, "school": site_school.get(id(x))} for x in eo_by_fsa.get(f, [])]},
         }
         if not inside and not near:
             # nothing within the buffer (large rural FSAs at the edge): list the closest schools to the area's centre
