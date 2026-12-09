@@ -868,9 +868,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.819184,
-   "lon": -79.251116,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878456",
@@ -948,9 +948,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.45913,
-   "lon": -79.580745,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "886708",
@@ -1128,9 +1128,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.683408,
+   "lon": -79.762668,
+   "geocode": "address"
   },
   {
    "number": "877760",
@@ -1308,9 +1308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.715071,
+   "lon": -79.568289,
+   "geocode": "address"
   },
   {
    "number": "878472",
@@ -2148,8 +2148,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.163229,
-   "lon": -83.021944,
+   "lat": 42.184586,
+   "lon": -83.020579,
    "geocode": "address"
   },
   {
@@ -2408,9 +2408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Mennonite school community",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.829836,
+   "lon": -80.53252,
+   "geocode": "address"
   },
   {
    "number": "876798",
@@ -2688,9 +2688,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 44.167783,
+   "lon": -81.637951,
+   "geocode": "address"
   },
   {
    "number": "669486",
@@ -3208,9 +3208,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.687538,
-   "lon": -79.454391,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887463",
@@ -3248,9 +3248,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.779396,
+   "lon": -79.390895,
+   "geocode": "address"
   },
   {
    "number": "883576",
@@ -3368,9 +3368,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.951742,
-   "lon": -77.353742,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668433",
@@ -3548,8 +3548,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.330311,
-   "lon": -75.900812,
+   "lat": 45.328943,
+   "lon": -75.899895,
    "geocode": "address"
   },
   {
@@ -4608,9 +4608,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.677898,
-   "lon": -79.586809,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669755",
@@ -4728,9 +4728,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.852666,
-   "lon": -79.076613,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669584",
@@ -4808,9 +4808,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.956468,
-   "lon": -78.958982,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667560",
@@ -5168,9 +5168,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.073958,
+   "lon": -79.95282,
+   "geocode": "address"
   },
   {
    "number": "882720",
@@ -5368,9 +5368,9 @@
    "program_type": "Site based only",
    "special": "Summer",
    "association": null,
-   "lat": 45.115024,
-   "lon": -78.79844,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882554",
@@ -6408,9 +6408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.060098,
-   "lon": -81.152779,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887439",
@@ -7008,8 +7008,8 @@
    "program_type": "Online Only",
    "special": null,
    "association": null,
-   "lat": 45.025255,
-   "lon": -74.740687,
+   "lat": 45.026838,
+   "lon": -74.741289,
    "geocode": "address"
   },
   {
@@ -7548,9 +7548,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 48.627801,
-   "lon": -93.832283,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665238",
@@ -8728,9 +8728,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.263376,
+   "lon": -79.964402,
+   "geocode": "address"
   },
   {
    "number": "888575",
@@ -8808,9 +8808,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.908938,
-   "lon": -78.84854,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885860",
@@ -8928,9 +8928,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.135214,
+   "lon": -79.431007,
+   "geocode": "address"
   },
   {
    "number": "876771",
@@ -9008,9 +9008,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Waldorf Early Childhood Association of North America",
-   "lat": 44.154061,
-   "lon": -81.276373,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "881769",
@@ -9388,9 +9388,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.598962,
+   "lon": -80.558486,
+   "geocode": "address"
   },
   {
    "number": "884041",
@@ -9488,9 +9488,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.962064,
-   "lon": -78.291499,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "881691",
@@ -9728,9 +9728,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.187402,
-   "lon": -81.626146,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883823",
@@ -10148,9 +10148,9 @@
    "program_type": "Site based only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.688871,
+   "lon": -79.412772,
+   "geocode": "address"
   },
   {
    "number": "884992",
@@ -10768,9 +10768,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": "Ontario Federation of Independent Schools",
-   "lat": 43.528081,
-   "lon": -79.638616,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883977",
@@ -11148,9 +11148,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 43.909909,
-   "lon": -79.615874,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "889920",
@@ -11268,9 +11268,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.711031,
+   "lon": -79.468983,
+   "geocode": "address"
   },
   {
    "number": "665747",
@@ -11648,9 +11648,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.371831,
-   "lon": -78.713414,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885398",
@@ -12168,9 +12168,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.010837,
-   "lon": -81.050171,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "881754",
@@ -12208,8 +12208,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.93528,
-   "lon": -81.537519,
+   "lat": 43.91128,
+   "lon": -81.477836,
    "geocode": "address"
   },
   {
@@ -12328,9 +12328,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.979859,
-   "lon": -77.730872,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "875660",
@@ -12348,9 +12348,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Federation of Independent Schools",
-   "lat": 43.478823,
-   "lon": -79.989115,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665275",
@@ -12508,9 +12508,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.760671,
-   "lon": -79.358466,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878227",
@@ -12528,8 +12528,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.816609,
-   "lon": -81.094422,
+   "lat": 43.826647,
+   "lon": -81.019374,
    "geocode": "address"
   },
   {
@@ -12648,9 +12648,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.316541,
-   "lon": -80.650503,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885304",
@@ -13488,9 +13488,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.144939,
-   "lon": -80.210611,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883218",
@@ -13908,9 +13908,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "League of Canadian Reformed School Societies",
-   "lat": 43.005612,
-   "lon": -79.663001,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885185",
@@ -14528,9 +14528,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.140222,
-   "lon": -76.144104,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878863",
@@ -15128,9 +15128,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": 43.47544,
-   "lon": -80.487377,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665452",
@@ -15308,9 +15308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 47.810151,
+   "lon": -79.990522,
+   "geocode": "address"
   },
   {
    "number": "887889",
@@ -15348,9 +15348,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Montessori Administrators (CCMA)",
-   "lat": 42.322852,
-   "lon": -82.856656,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882152",
@@ -15408,9 +15408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.972379,
+   "lon": -81.420994,
+   "geocode": "address"
   },
   {
    "number": "885783",
@@ -15768,9 +15768,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.811445,
-   "lon": -80.729698,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "877158",
@@ -17168,9 +17168,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.648148,
+   "lon": -79.382519,
+   "geocode": "address"
   },
   {
    "number": "886814",
@@ -18968,9 +18968,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.808637,
+   "lon": -79.442383,
+   "geocode": "address"
   },
   {
    "number": "882061",
@@ -19008,9 +19008,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.370674,
-   "lon": -81.434419,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882021",
@@ -19308,9 +19308,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.956183,
-   "lon": -78.976271,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669044",
@@ -19328,9 +19328,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.956183,
-   "lon": -78.976271,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668626",
@@ -19808,9 +19808,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Mennonite school community",
-   "lat": 43.657533,
-   "lon": -81.029023,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "878022",
@@ -19988,9 +19988,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.774735,
-   "lon": -79.188647,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668791",
@@ -20248,9 +20248,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.079486,
-   "lon": -82.799963,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884855",
@@ -20668,9 +20668,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Canadian Council of Christian Charities (CCCC)",
-   "lat": 43.819184,
-   "lon": -79.251116,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "669289",
@@ -20688,9 +20688,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.187901,
+   "lon": -79.530161,
+   "geocode": "address"
   },
   {
    "number": "881793",
@@ -20808,9 +20808,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.540917,
-   "lon": -79.600094,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885032",
@@ -21648,9 +21648,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.54068,
+   "lon": -80.310859,
+   "geocode": "address"
   },
   {
    "number": "889191",
@@ -22508,9 +22508,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.787896,
-   "lon": -80.209476,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883813",
@@ -22588,9 +22588,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.546418,
-   "lon": -79.609003,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883297",
@@ -23148,8 +23148,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.576889,
-   "lon": -80.954241,
+   "lat": 44.576208,
+   "lon": -80.949863,
    "geocode": "address"
   },
   {
@@ -24288,9 +24288,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 42.060126,
-   "lon": -83.035226,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "877328",
@@ -24608,9 +24608,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.71103,
-   "lon": -79.65235,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "876780",
@@ -24668,9 +24668,9 @@
    "program_type": "Online/Site Based",
    "special": "All Year Round",
    "association": null,
-   "lat": 43.70323,
-   "lon": -79.743879,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668952",
@@ -25248,8 +25248,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Conference of Independent Schools of Ontario",
-   "lat": 43.985607,
-   "lon": -79.443972,
+   "lat": 44.015675,
+   "lon": -79.482367,
    "geocode": "address"
   },
   {
@@ -25428,9 +25428,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.712914,
-   "lon": -75.515782,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "665688",
@@ -25508,8 +25508,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": "Conference of Independent Schools of Ontario",
-   "lat": 43.981466,
-   "lon": -79.550471,
+   "lat": 43.944924,
+   "lon": -79.541723,
    "geocode": "address"
   },
   {
@@ -25688,9 +25688,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.56973,
-   "lon": -80.938525,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "884189",
@@ -27548,8 +27548,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": "EDVance",
-   "lat": 44.578688,
-   "lon": -80.955229,
+   "lat": 44.578152,
+   "lon": -80.950757,
    "geocode": "address"
   },
   {
@@ -27648,9 +27648,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.927762,
-   "lon": -81.543205,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "882432",
@@ -28868,9 +28868,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.418181,
-   "lon": -80.100062,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "876496",
@@ -28988,8 +28988,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 43.774394,
-   "lon": -79.337101,
+   "lat": 43.773128,
+   "lon": -79.335195,
    "geocode": "address"
   },
   {
@@ -29348,9 +29348,9 @@
    "program_type": "Online Only",
    "special": null,
    "association": null,
-   "lat": 43.83055,
-   "lon": -79.357242,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885905",
@@ -29568,9 +29568,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.090542,
-   "lon": -81.454437,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "668451",
@@ -30408,9 +30408,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.259315,
-   "lon": -81.062737,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "889580",
@@ -30468,9 +30468,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 45.374187,
-   "lon": -75.674543,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "666421",
@@ -31008,8 +31008,8 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 42.163229,
-   "lon": -83.021944,
+   "lat": 42.184586,
+   "lon": -83.020579,
    "geocode": "address"
   },
   {
@@ -31288,9 +31288,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": 44.187595,
-   "lon": -81.626636,
-   "geocode": "address"
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "881774",
@@ -31668,9 +31668,9 @@
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.802517,
+   "lon": -79.42126,
+   "geocode": "address"
   },
   {
    "number": "888280",
@@ -31872,5 +31872,2558 @@
    "lon": -78.837907,
    "geocode": "address"
   }
- ]
+ ],
+ "placing": {
+  "tally": {
+   "placed": 1104,
+   "placed on a second try": 95,
+   "not placed": 379,
+   "no address": 15
+  },
+  "later_answer": [
+   {
+    "number": "884336",
+    "name": "Akshar Academy",
+    "asked": "111 Queen Street",
+    "first": "111 Queen Mary Drive, City Of Brampton, Ontario",
+    "used": "111 Queen Street West, City Of Brampton, Ontario"
+   },
+   {
+    "number": "883124",
+    "name": "Al Haadi (9828770 Canada Institute)",
+    "asked": "690 Progress Avenue",
+    "first": "690 Progress Avenue, City Of Kingston, Ontario",
+    "used": "690 Progress Avenue, City Of Toronto, Ontario"
+   },
+   {
+    "number": "665378",
+    "name": "Arthur Christian School",
+    "asked": "161 Eliza Street",
+    "first": "161 Eliza Street, Town Of Prescott, Ontario",
+    "used": "161 Eliza Street, Township Of Wellington North, Ontario"
+   },
+   {
+    "number": "665288",
+    "name": "Asynchronous Academy",
+    "asked": "404 St. Albert St.",
+    "first": "Albert Road, Municipality Of Kincardine, Ontario",
+    "used": "404 St Albert Street, Municipality Of Kincardine, Ontario"
+   },
+   {
+    "number": "668367",
+    "name": "Beaverbrook Math Academy",
+    "asked": "2 Beaverbrook Road",
+    "first": "2 Beaverbrook Lane, City Of Ottawa, Ontario",
+    "used": "2 Beaverbrook Road, City Of Ottawa, Ontario"
+   },
+   {
+    "number": "884468",
+    "name": "Caledonia Islamic School",
+    "asked": "29 Caithness Street",
+    "first": "29 Caithness Court, City Of London, Ontario",
+    "used": "29 Caithness Street West, Haldimand County, Ontario"
+   },
+   {
+    "number": "666590",
+    "name": "Can-AIM High School",
+    "asked": "2 Elmhurst Drive",
+    "first": "2 Etobicoke Drive, City Of Brampton, Ontario",
+    "used": "2 Elmhurst Drive, City Of Toronto, Ontario"
+   },
+   {
+    "number": "882108",
+    "name": "CanKnow Academy",
+    "asked": "23 Chalfont Road",
+    "first": "23 Chalfont Road, City Of London, Ontario",
+    "used": "23 Chalfont Road, City Of Toronto, Ontario"
+   },
+   {
+    "number": "665348",
+    "name": "CIF Online Islamic School",
+    "asked": "314 Ninth Street West",
+    "first": "314 8th Street West, City Of Cornwall, Ontario",
+    "used": "314 9th Street West, City Of Cornwall, Ontario"
+   },
+   {
+    "number": "668953",
+    "name": "Cornerstone Reformed Protestant School",
+    "asked": "13 S Elizabeth Street",
+    "first": "13 Teeswater Street, City Of Ottawa, Ontario",
+    "used": "13 Elizabeth Street South, Municipality Of South Bruce, Ontario"
+   },
+   {
+    "number": "669699",
+    "name": "Dundas Valley Montessori School",
+    "asked": "14 Kemp Drive",
+    "first": "14 Kemp Drive, City Of Ottawa, Ontario",
+    "used": "14 Kemp Drive, City Of Hamilton, Ontario"
+   },
+   {
+    "number": "667463",
+    "name": "Emmanuel Christian Academy",
+    "asked": "35 Seymour E Street",
+    "first": "Seymour Lake, Algoma, Ontario (Lake)",
+    "used": "35 Seymour Street East, Municipality Of Centre Hastings, Ontario"
+   },
+   {
+    "number": "883831",
+    "name": "Emmaus Learning Pod",
+    "asked": "47 Arthur St. S.",
+    "first": "47 Arthur Street South, City Of Guelph, Ontario",
+    "used": "47 Arthur Street South, Township Of Woolwich, Ontario"
+   },
+   {
+    "number": "882430",
+    "name": "Forest Hill Tutoring",
+    "asked": "423 Spadina Road",
+    "first": "423 Spadina Avenue, City Of Toronto, Ontario",
+    "used": "423 Spadina Road, City Of Toronto, Ontario"
+   },
+   {
+    "number": "884742",
+    "name": "GREATER TORONTO BAPTIST CHRISTIAN ACADEMY",
+    "asked": "1224 Lawrence Avenue",
+    "first": "1224 Lawrence Avenue East, City Of Toronto, Ontario",
+    "used": "1224 Lawrence Avenue West, City Of Toronto, Ontario"
+   },
+   {
+    "number": "878227",
+    "name": "Howick Maples Parochial School",
+    "asked": "87852 Fordwich Line 2",
+    "first": "87852 Gorrie Line, Township Of Howick, Ontario",
+    "used": "87852 Fordwich Line, Township Of Howick, Ontario"
+   },
+   {
+    "number": "665365",
+    "name": "Khairul Ummah School",
+    "asked": "25 Civic Road",
+    "first": "Scarborough Village, York, Ontario (Unincorporated area)",
+    "used": "25 Civic Road, City Of Toronto, Ontario"
+   },
+   {
+    "number": "669546",
+    "name": "Lakeside Parochial School",
+    "asked": "2 Bay Street",
+    "first": "2 Charlton Crescent, City Of North Bay, Ontario",
+    "used": "2 Bay Street, Municipality Of Charlton And Dack, Ontario"
+   },
+   {
+    "number": "666076",
+    "name": "Langside Parochial",
+    "asked": "479 Langside Street 5",
+    "first": "Lucknow, Bruce, Ontario (Unincorporated area)",
+    "used": "479 Langside Street, Township Of Huron-Kinloss, Ontario"
+   },
+   {
+    "number": "666972",
+    "name": "Madinatul Uloom Academy Inc",
+    "asked": "710 Progress Ave",
+    "first": "710 Progress Avenue, City Of Kingston, Ontario",
+    "used": "710 Progress Avenue, City Of Toronto, Ontario"
+   },
+   {
+    "number": "877492",
+    "name": "Madinatul-Uloom Academy",
+    "asked": "670 Progress Ave",
+    "first": "670 Progress Avenue, City Of Kingston, Ontario",
+    "used": "670 Progress Avenue, City Of Toronto, Ontario"
+   },
+   {
+    "number": "883812",
+    "name": "Malvern Montessori School",
+    "asked": "10 Sewells Rd",
+    "first": "10 Sewells Lane, City Of Brampton, Ontario",
+    "used": "10 Sewells Road, City Of Toronto, Ontario"
+   },
+   {
+    "number": "666204",
+    "name": "Maple Leaf Secondary School",
+    "asked": "2375 Brimley Road",
+    "first": "2375 Scarborough Pickering Townline, City Of Toronto, Ontario",
+    "used": "2375 Brimley Road, City Of Toronto, Ontario"
+   },
+   {
+    "number": "667794",
+    "name": "Maplebridge International School",
+    "asked": "100 King Street West St",
+    "first": "King City, York, Ontario (Unincorporated area)",
+    "used": "100 King Street West, City Of Toronto, Ontario"
+   },
+   {
+    "number": "883239",
+    "name": "Netivot Hatorah Day School",
+    "asked": "18 Atkinson Ave",
+    "first": "18 Atkinson Avenue, City Of Toronto, Ontario",
+    "used": "18 Atkinson Avenue, City Of Vaughan, Ontario"
+   },
+   {
+    "number": "669302",
+    "name": "OneSchool Global - Hamilton",
+    "asked": "441 Old Brock Rd",
+    "first": "441 Dundas Street, Township Of Brock, Ontario",
+    "used": "441 Old Brock Road, City Of Hamilton, Ontario"
+   },
+   {
+    "number": "669289",
+    "name": "Ontario International Private School",
+    "asked": "95 Peachtree Lane",
+    "first": "95 Peachtree Crescent, City Of Cambridge, Ontario",
+    "used": "95 Peach Tree Lane, Town Of Grimsby, Ontario"
+   },
+   {
+    "number": "884146",
+    "name": "Ottawa Islamic School",
+    "asked": "10 Coral Ave",
+    "first": "10 Nepean Place, City Of Brampton, Ontario",
+    "used": "10 Coral Avenue, City Of Ottawa, Ontario"
+   },
+   {
+    "number": "669660",
+    "name": "Pathways Educational Services Inc",
+    "asked": "650 Woodlawn Road",
+    "first": "650 Woodlawn Road East, City Of Guelph, Ontario",
+    "used": "650 Woodlawn Road West, City Of Guelph, Ontario"
+   },
+   {
+    "number": "882110",
+    "name": "Riverforest Montessori School",
+    "asked": "1595 3RD AVE W",
+    "first": "1595 6th Avenue West, City Of Owen Sound, Ontario",
+    "used": "1595 3rd Avenue West, City Of Owen Sound, Ontario"
+   },
+   {
+    "number": "885220",
+    "name": "St. Anne's School",
+    "asked": "306 St. John's Sideroad",
+    "first": "306 Vandorf Sideroad, Town Of Aurora, Ontario",
+    "used": "306 St Johns Sideroad, Town Of Aurora, Ontario"
+   },
+   {
+    "number": "878561",
+    "name": "St. Thomas of Villanova College School",
+    "asked": "2480 15th Sideroad",
+    "first": "2480 17th Sideroad, Township Of King, Ontario",
+    "used": "2480 15th Sideroad, Township Of King, Ontario"
+   },
+   {
+    "number": "885040",
+    "name": "Talenta Academy",
+    "asked": "2020 Ellesmere Road",
+    "first": "2020 Scarborough Pickering Townline, City Of Toronto, Ontario",
+    "used": "2020 Ellesmere Road, City Of Toronto, Ontario"
+   },
+   {
+    "number": "886831",
+    "name": "Timothy Christian School",
+    "asked": "28 Elmhurst Dr",
+    "first": "28 Elmhurst Drive, City Of Hamilton, Ontario",
+    "used": "28 Elmhurst Drive, City Of Toronto, Ontario"
+   },
+   {
+    "number": "889458",
+    "name": "Timothy Christian School",
+    "asked": "1735 4th Ave W",
+    "first": "1735 7th Avenue West, City Of Owen Sound, Ontario",
+    "used": "1735 4th Avenue West, City Of Owen Sound, Ontario"
+   },
+   {
+    "number": "665614",
+    "name": "Um Al-Qura Islamic School",
+    "asked": "265 Blv Yorkland",
+    "first": "265 Yorkland Road, City Of Toronto, Ontario",
+    "used": "265 Yorkland Boulevard, City Of Toronto, Ontario"
+   },
+   {
+    "number": "669082",
+    "name": "Ummaty School",
+    "asked": "154 Colonnade Rd",
+    "first": "154 Nepean Street, City Of Ottawa, Ontario",
+    "used": "154 Colonnade Road South, City Of Ottawa, Ontario"
+   },
+   {
+    "number": "888174",
+    "name": "York Academy",
+    "asked": "7191 Yonge Street",
+    "first": "7191 Yonge Street, Town Of Innisfil, Ontario",
+    "used": "7191 Yonge Street, City Of Vaughan, Ontario"
+   }
+  ],
+  "not_placed": [
+   {
+    "number": "665161",
+    "name": "Above and Beyond Learning Experience Inc",
+    "asked": "7810 ON 89, Alliston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881692",
+    "name": "Acheron College (Joyceville/Pittsburgh)",
+    "asked": "3766 HWY 15 Joyceville, Kingston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667407",
+    "name": "Acheron College (Millhaven/Bath)",
+    "asked": "5775 Bath Road, Bath",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881407",
+    "name": "Acheron College (Warkworth)",
+    "asked": "15847 County Road 29, Warkworth",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884888",
+    "name": "Acton Academy Lanark",
+    "asked": "152 Church Street, Smiths Falls",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665734",
+    "name": "Acton Academy Mississauga",
+    "asked": "295 Queen Street South, Streetsville",
+    "why": "the answer on its street is outside postal area L5M: 295 Queen Street South, Norfolk County, Ontario"
+   },
+   {
+    "number": "883112",
+    "name": "Agile Preparatory Academy",
+    "asked": "52 Church Street, Toronto",
+    "why": "the answer on its street is outside postal area M5C: 52 Church Street, City Of Toronto, Ontario"
+   },
+   {
+    "number": "883230",
+    "name": "Agincourt International Academy",
+    "asked": "80 Nashdene Ave, Building F, Scarborough",
+    "why": "the geolocator's answers are on another street: 80 Nashdene Road, City Of Toronto, Ontario"
+   },
+   {
+    "number": "669605",
+    "name": "Ahmadiyya Muslim Elementary School (AMES) Barrie",
+    "asked": "4th Line, Cookstown",
+    "why": "the geolocator's answers are on another street: 4 Line 4 South, Township Of Oro-Medonte, Ontario"
+   },
+   {
+    "number": "886226",
+    "name": "AIM Montessori Academy Inc.",
+    "asked": "3515 King St., Inglewood",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884619",
+    "name": "Aitchison school of Canada INC",
+    "asked": "800 RD QUEENSTON, Stoney Creek",
+    "why": "the geolocator's answers are on another street: 800 Stoney Creek Road, Haldimand County, Ontario"
+   },
+   {
+    "number": "885404",
+    "name": "Al Salam Islamic School",
+    "asked": "160 Salvation Rd, Brampton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "878090",
+    "name": "Al-Hijra",
+    "asked": "5100 Howard Ave, Old Castle",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "889687",
+    "name": "Amish Parochial School #5",
+    "asked": "6327 Road 116 1, Milverton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "876364",
+    "name": "Amish Parochial School #7",
+    "asked": "129 Perth Road, Newton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665285",
+    "name": "Amish Parochial school #8",
+    "asked": "7023 Road 136 1, Newton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669786",
+    "name": "Ancaster Forest and Nature School",
+    "asked": "437 Wilson Street, Ancaster",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885063",
+    "name": "Apex Academy",
+    "asked": "76 Lake Street, St. Catharines",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884122",
+    "name": "Ariss Valley Parochial School",
+    "asked": "5986 Eighth Line, Ariss",
+    "why": "the answer on its street is outside postal area N0B: 5986 Perth Line 8, Township Of Perth South, Ontario"
+   },
+   {
+    "number": "889722",
+    "name": "Arkana Education Sudbury",
+    "asked": "Level 2, 124 Cedar Street, Sudbury",
+    "why": "the geolocator's answers are on another street: 2 Cedar Street, District Of Sudbury, Ontario"
+   },
+   {
+    "number": "667562",
+    "name": "At Last Forest School Kincardine",
+    "asked": "512-550 Bruce Avenue, Ripley",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667474",
+    "name": "At Last Forest School- Farm School",
+    "asked": "241063 Concession 3 Kemble 3, Kemble",
+    "why": "the geolocator's answers are on another street: 3 Concession 3 Townsend, Norfolk County, Ontario"
+   },
+   {
+    "number": "669748",
+    "name": "At Last Forest Schools - Galbriath",
+    "asked": "7407 Road 140, Newton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669532",
+    "name": "Autumn Hill Academy",
+    "asked": "9050 Dufferin Street, Concord",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667321",
+    "name": "AVRO Academy",
+    "asked": "1640A Avenue Road, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887316",
+    "name": "Balanced Education Network B.E.N. School",
+    "asked": "394 Ha HARVIE AVE, Toronto",
+    "why": "the geolocator's answers are on another street: 394 Harvie Avenue, City Of Toronto, Ontario"
+   },
+   {
+    "number": "876763",
+    "name": "Base Christian School",
+    "asked": "850 Sawmill Rd, Bloomingdale",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883821",
+    "name": "Baxter Forest School",
+    "asked": "7498 Carter Road, Kars",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881988",
+    "name": "Bayfield School",
+    "asked": "41 County Rd 39, Consecon",
+    "why": "the geolocator's answers are on another street: 41 Consecon Street, County Of Prince Edward County, Ontario"
+   },
+   {
+    "number": "884634",
+    "name": "Beaver Valley Parochial School",
+    "asked": "491769 Southgate Sideroad 49 1, Holstein",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "889024",
+    "name": "Bethel Baptist Academy",
+    "asked": "4059 Highway 3 East, Simcoe",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882337",
+    "name": "Blue Mountain Wild School",
+    "asked": "316362 3 Line, Kimbercote Farms Line, Kimberly",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885564",
+    "name": "Blueberry Creek Forest School & Nature C",
+    "asked": "17638 Hwy 7, Tay Valley",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882162",
+    "name": "Blyth Academy Mississauga",
+    "asked": "507 Lakeshore Road East, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881534",
+    "name": "Bonnechere Valley",
+    "asked": "5773 Highway 60 1, Douglas",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881343",
+    "name": "Brampton Stars Learning Academy",
+    "asked": "28 Sky Harbour Drive, Brampton",
+    "why": "the answer on its street is outside postal area L5C: 28 Sky Harbour Drive, City Of Brampton, Ontario"
+   },
+   {
+    "number": "882544",
+    "name": "Brant Quran Academy",
+    "asked": "143 King Edward Street, Paris",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665026",
+    "name": "Bravo Education Centre",
+    "asked": "101 Cathedral High Street, Markham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882314",
+    "name": "Bridge International School",
+    "asked": "75 Uni International Blvd, Etobicoke",
+    "why": "the geolocator's answers are on another street: 75 International Boulevard, City Of Toronto, Ontario"
+   },
+   {
+    "number": "881976",
+    "name": "Brock Elementary School",
+    "asked": "2065 Brock Road North, Pickering",
+    "why": "the geolocator's answers are on another street: 2065 Brock Road, City Of Pickering, Ontario"
+   },
+   {
+    "number": "666831",
+    "name": "Brooklin Mill Montessori School Inc",
+    "asked": "23-25 Cassels Rd E, Brooklin",
+    "why": "the geolocator's answers are on another street: 23 Cassels Road East, Town Of Whitby, Ontario"
+   },
+   {
+    "number": "667769",
+    "name": "Brookside Bells Parochial School",
+    "asked": "7597 Sideroad 6, Kenilworth",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883107",
+    "name": "Brookside Christian School",
+    "asked": "7800 County Road 131, Listowel",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665400",
+    "name": "Brussels Old Colony Christian School",
+    "asked": "650 Alexander Street, Brussels",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885668",
+    "name": "By Design Learning Centre",
+    "asked": "207321 Hwy 9, Mono",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669071",
+    "name": "C.E. Academy",
+    "asked": "155 Queen Street East, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884804",
+    "name": "Cairn Christian School – Smithville",
+    "asked": "6470 Regional 14 Rd, Smithville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886378",
+    "name": "Cairn Christian School – Stoney Creek",
+    "asked": "795 Highway 8, Stoney Creek",
+    "why": "the geolocator's answers are on another street: 795 Stoney Creek Road, Haldimand County, Ontario"
+   },
+   {
+    "number": "882720",
+    "name": "Calton Christian School",
+    "asked": "6732 Richmond Road, Aylmer",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "878260",
+    "name": "Calvary Christian Academy",
+    "asked": "9749 15 Hwy RR 6, Smiths Falls",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885509",
+    "name": "Calvin Christian School",
+    "asked": "547 West 5th Street, Hamilton",
+    "why": "the geolocator's answers are on another street: 547 Concession 5 West, City Of Hamilton, Ontario"
+   },
+   {
+    "number": "889979",
+    "name": "Cambridge International Academy",
+    "asked": "1-300 Water Street, Whitby",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669498",
+    "name": "Camp Arowhon",
+    "asked": "1 Arowhon Road, Algonquin Park",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665442",
+    "name": "Camp Kandalore",
+    "asked": "1143 Kandalore Road, Algonquin Highlands",
+    "why": "the geolocator's answers are on another street: 1143 Camp Kandalore Drive, Township Of Algonquin Highlands, Ontario"
+   },
+   {
+    "number": "669458",
+    "name": "Canada Cambridge Academy",
+    "asked": "1001 Dennison Street, Markham",
+    "why": "the geolocator's answers are on another street: 1001 Dennison Road, Township Of Minden Hills, Ontario"
+   },
+   {
+    "number": "666769",
+    "name": "Canada International College",
+    "asked": "7050 Woodbine Ave, Markham",
+    "why": "the answer on its street is outside postal area M1T: 7050 Woodbine Avenue, City Of Markham, Ontario"
+   },
+   {
+    "number": "884581",
+    "name": "Canada International School of Excellence",
+    "asked": "36 Divinity Cir, Brampton",
+    "why": "the geolocator's answers are on another street: 36 Slater Circle, City Of Brampton, Ontario"
+   },
+   {
+    "number": "884215",
+    "name": "Canadian Academy of Learning",
+    "asked": "370A Redmaple Rd, Richmond Hill",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669784",
+    "name": "Canadian Academy of Secondary Studies",
+    "asked": "28 Rosedale Heights Drive, Thornhill",
+    "why": "the geolocator's answers are on another street: 28 Thornhill Drive, City Of Guelph, Ontario"
+   },
+   {
+    "number": "668458",
+    "name": "CANADIAN GRAD ACADEMY",
+    "asked": "110 Didsbury Road, Kanata",
+    "why": "the geolocator's answers are on another street: 110 Kanata Crescent, City Of London, Ontario"
+   },
+   {
+    "number": "669752",
+    "name": "Canadian International Learning",
+    "asked": "18 Fleming Crescent, Caledonia",
+    "why": "the answer on its street is outside postal area N3W: 18 Fleming Crescent, City Of Toronto, Ontario"
+   },
+   {
+    "number": "664521",
+    "name": "Cat Lake Christian School",
+    "asked": "Lakeside Road, Cat Lake",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668792",
+    "name": "Cedar Echo Parochial School",
+    "asked": "299 BRUCE ROAD 11 3, Chesley",
+    "why": "the geolocator's answers are on another street: 299 Bruce Road 3, Municipality Of South Bruce, Ontario"
+   },
+   {
+    "number": "883839",
+    "name": "Cedar Grove School",
+    "asked": "2590 County Road 15, Picton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882985",
+    "name": "Cedar Heights Parochial School",
+    "asked": "1323 Heights Rd 3, Lindsay",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880334",
+    "name": "Cedar Valley School",
+    "asked": "19767 County Road 43, Alexandria",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669257",
+    "name": "Cedarvale Christian School",
+    "asked": "5405 11th Line, Harriston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882412",
+    "name": "Cedarville Breezes Parochial School",
+    "asked": "085165 Grey Road 14, Conn",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881225",
+    "name": "Central Montessori School - Thornhill",
+    "asked": "72 Steeles Avenue West, Thornhill",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666652",
+    "name": "Children's Urban Enrichment Studio",
+    "asked": "2986 Lakeshore Boulevard West, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669600",
+    "name": "Christian Virtual School",
+    "asked": "38 Mary Street, Clinton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885389",
+    "name": "Cold Creek Parochial School",
+    "asked": "1050 Cold Creek Road, Eganville",
+    "why": "the answer on its street is outside postal area N0G: 1050 Cold Creek Road, Township Of North Algona Wilberforce, Ontario"
+   },
+   {
+    "number": "881198",
+    "name": "Community Christian School",
+    "asked": "2681 Glen Street, Metcalfe",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885380",
+    "name": "Community Christian School",
+    "asked": "35 High Street, Drayton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669705",
+    "name": "Concordia Ontario Academy",
+    "asked": "1165 Centre Street, Fenwick",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665782",
+    "name": "Connect International School",
+    "asked": "460 Str Richmond, Toronto",
+    "why": "the geolocator's answers are on another street: 460 2nd Concession Road Str, Norfolk County, Ontario"
+   },
+   {
+    "number": "669325",
+    "name": "Convoy Int'l Secondary Academy-ESSA",
+    "asked": "8058 8th Line West, Utopia",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "877832",
+    "name": "Corinth Christian School",
+    "asked": "54519 Eden Line Line, Aylmer",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669233",
+    "name": "Cornell International Academy",
+    "asked": "14635 Woodbine Ave, Gormley",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883846",
+    "name": "Cornerstone Christian High School",
+    "asked": "101 Nanticoke Creek Parkway, Townsend",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886462",
+    "name": "Cornerstone Christian School Emo",
+    "asked": "11 School Street, Emo",
+    "why": "the geolocator's answers are on another street: 11 Front Street, Township Of Emo, Ontario"
+   },
+   {
+    "number": "665334",
+    "name": "Cornerstone Schoolhouse",
+    "asked": "169 Beech St, Clinton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665932",
+    "name": "Cossara Summers Education Centre",
+    "asked": "5635 Yonge Street M2M 3S9, North York",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884921",
+    "name": "Country Echoes Parochial School",
+    "asked": "8117 Line 12 1, Conn",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665114",
+    "name": "Coyote Nature School",
+    "asked": "539 Victoria Street, Harrington",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669698",
+    "name": "Crane Lake Discovery Camp",
+    "asked": "200 South Crane Lake Road, MacTier",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881305",
+    "name": "Croton Christian Day School",
+    "asked": "29923 Oakdale Road, Croton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886138",
+    "name": "Dasmesh Khalsa School",
+    "asked": "5 Cherrycrest Drive, Brampton",
+    "why": "the geolocator's answers are on another street: 5 Donaldson Drive, City Of Brampton, Ontario"
+   },
+   {
+    "number": "665015",
+    "name": "Dasmesh Khalsa School Woodstock",
+    "asked": "87 Blandford Street, Innerkip",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886320",
+    "name": "Dayspring Christian School",
+    "asked": "172 Wilson Road, Stirling",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669753",
+    "name": "Dookh Nivaaran Khalsa School",
+    "asked": "7677 County Rd 42, Maidstone",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887714",
+    "name": "Dufferin Area Christian School",
+    "asked": "394016 County Rd 12, Amaranth",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888575",
+    "name": "Dunnville Christian Private Elementary",
+    "asked": "37 Robinson Rd RR 1, Dunnville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668038",
+    "name": "Durham Elementary Private School",
+    "asked": "505 Adelaide Street East, Oshawa",
+    "why": "the geolocator's answers are on another street: 505 Adelaide Avenue East, City Of Oshawa, Ontario"
+   },
+   {
+    "number": "886062",
+    "name": "East Vaughan School",
+    "asked": "9500 Dufferin Street, Maple",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667101",
+    "name": "Ebb and Flow Forest School",
+    "asked": "532 Blue Lake Road, St. George",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883964",
+    "name": "Edge Hill Country School",
+    "asked": "423281 Concession 6 RR 1, Durham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881776",
+    "name": "Edward International Academy",
+    "asked": "430 King Street, Wallaceburg",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "876593",
+    "name": "Elm Creek Parochial School",
+    "asked": "8410 Concession 3, Listowel",
+    "why": "the answer on its street is outside postal area N4W: 8410 Concession 3, Township Of Uxbridge, Ontario"
+   },
+   {
+    "number": "886956",
+    "name": "Elmara International School",
+    "asked": "208 Rover Street, Stittsville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881651",
+    "name": "Elora Road Christian School",
+    "asked": "5696 Wellington Rd 7 RR 5, Guelph",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "889776",
+    "name": "Emmanuel Christian High School",
+    "asked": "680 Tower Street South, Fergus",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665537",
+    "name": "Entsyoyaneren'ne Secondary School",
+    "asked": "245 Garner Road, Ancaster",
+    "why": "the geolocator's answers are on another street: 245 Ancaster Avenue, City Of Ottawa, Ontario"
+   },
+   {
+    "number": "875821",
+    "name": "Ethnos Academy",
+    "asked": "313363 Highway 6 South St, Durham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885999",
+    "name": "Ethos of Learning",
+    "asked": "128 KI, Port Hope",
+    "why": "the geolocator's answers are on another street: 128 Hope Street North, Municipality Of Port Hope, Ontario"
+   },
+   {
+    "number": "667763",
+    "name": "Everest Academy",
+    "asked": "2600 Rutherford Road, Concord",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667608",
+    "name": "Fairbanks Parochial School",
+    "asked": "083526 Southgate Road 8 2, Mount Forest",
+    "why": "the geolocator's answers are on another street: 8 Mount Forest Avenue, Municipality Of Kincardine, Ontario"
+   },
+   {
+    "number": "888931",
+    "name": "Farewell Parochial School",
+    "asked": "9173 Concession 11 5, Mount Forest",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883638",
+    "name": "Fernbank Parochial School",
+    "asked": "7452 Perth Road 121 1, Newton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886312",
+    "name": "Flexi Academy",
+    "asked": "23 Moonstream Crt., Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665974",
+    "name": "Foley Mountain Forest School",
+    "asked": "480 Foley Mountain Lane, Westport",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669317",
+    "name": "Fordyce Parochial School",
+    "asked": "38725 Belfast Road 3, Wingham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884992",
+    "name": "Forest Hills Private School & Retreat Center Inc.",
+    "asked": "316667 31s, Embro",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669576",
+    "name": "Foundations Montessori School",
+    "asked": "265 Wilson Street East, Ancaster",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668218",
+    "name": "Four Corners Amish School",
+    "asked": "11115 Carter Road, Aylmer",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "877700",
+    "name": "Four Winds Montessori School Inc.",
+    "asked": "116 Church St, Bowmanville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888320",
+    "name": "Fourth Peel Parochial",
+    "asked": "7443 Fourth Line, Wallenstein",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884982",
+    "name": "Free Spirit Forest and Nature School",
+    "asked": "879 Sixth Street, Collingwood",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887036",
+    "name": "Georgian Heights School",
+    "asked": "137845 Grey Rd 12, Meaford",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668438",
+    "name": "Gibraltar Leadership Academy Clarington",
+    "asked": "2038 Nash Rd., Bowmanville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883093",
+    "name": "Glad Tidings Christian School",
+    "asked": "54 Park St, Tara",
+    "why": "the geolocator's answers are on another street: 54 Tara Crescent, City Of Markham, Ontario"
+   },
+   {
+    "number": "886284",
+    "name": "Glen Bernard Camp",
+    "asked": "2066 South Lake Bernard Rd, Sundridge",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "875066",
+    "name": "Glen Meyer Old Colony School",
+    "asked": "1436 1st Concession Road, Langton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669800",
+    "name": "Glenlee Parochial School",
+    "asked": "6644 Minto Sixth Line 1, Harriston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669460",
+    "name": "GlenOak Academy",
+    "asked": "1575 Clarkson Road North, Mississauga",
+    "why": "the geolocator's answers are on another street: 1575 Clarkson Road, City Of Mississauga, Ontario"
+   },
+   {
+    "number": "669898",
+    "name": "GlobalCan Academy",
+    "asked": "49 Prunella Crescent, Holland Landing",
+    "why": "the geolocator's answers are on another street: 49 Holland Crescent, City Of Kingston, Ontario"
+   },
+   {
+    "number": "885614",
+    "name": "Goldstone Parochial School",
+    "asked": "7205 Sideroad 19 2, Alma",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667231",
+    "name": "Gospel Christian School",
+    "asked": "6236 Imperial Road, Aylmer",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665206",
+    "name": "Gospel Light Christian School",
+    "asked": "714229 Baseline Rd, Ceylon",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666244",
+    "name": "Gowanstown Old Colony Mennonite Christia",
+    "asked": "8727 Road 164, Gowanstown",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669769",
+    "name": "Grace Academy",
+    "asked": "23 Dover Street, Otterville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885533",
+    "name": "Grandview Adventist Academy",
+    "asked": "3975 6 Hwy, Mount Hope",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885118",
+    "name": "Great Lakes Christian High School",
+    "asked": "4875 King St, Beamsville",
+    "why": "the geolocator's answers are on another street: 4875 King Road, Township Of King, Ontario"
+   },
+   {
+    "number": "665747",
+    "name": "Green Apple Alternative School",
+    "asked": "5 Brisdale Drive, Brampton",
+    "why": "the geolocator's answers are on another street: 5 Donaldson Drive, City Of Brampton, Ontario"
+   },
+   {
+    "number": "666793",
+    "name": "Green High School",
+    "asked": "300 JOHN AVE, Thornhill",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668757",
+    "name": "Haliburton Forest School",
+    "asked": "1012 Garden Gate Drive, Algonquin Highlands",
+    "why": "the geolocator's answers are on another street: 1012 Dalmation Drive, Township Of Algonquin Highlands, Ontario"
+   },
+   {
+    "number": "885398",
+    "name": "Halton Hills Christian School",
+    "asked": "11643 Trafalgar Road, Georgetown",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666594",
+    "name": "Hamilton Montessori School",
+    "asked": "299 Barton Street, Stoney Creek",
+    "why": "the geolocator's answers are on another street: 299 Stoney Creek Road, Haldimand County, Ontario"
+   },
+   {
+    "number": "669207",
+    "name": "Hanover Community Christian School",
+    "asked": "628 11th Street, Hanover",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886067",
+    "name": "Harvesters Christian School",
+    "asked": "9488 Westminster Drive, London",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887242",
+    "name": "Havergal College",
+    "asked": "1451 Avenue Rd, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "876500",
+    "name": "Heritage Academy",
+    "asked": "207 Bayswater Avenue, Ottawa",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "875864",
+    "name": "Heritage Christian School",
+    "asked": "2850 Fourth Ave, Jordan Station",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880272",
+    "name": "Heritage Christian School",
+    "asked": "159 Colborne St W, Lindsay",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885053",
+    "name": "Heritage Community Christian School",
+    "asked": "7463 County Road 28, Addison",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665766",
+    "name": "Heritage Lane Parochial School",
+    "asked": "412056 Soughtgate Sideroad 41, Holstein",
+    "why": "the geolocator's answers are on another street: 41 Sideroad 41, Municipality Of South Bruce, Ontario"
+   },
+   {
+    "number": "882850",
+    "name": "Hill Academy, The",
+    "asked": "20490 Porterfield Road, Caledon",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888184",
+    "name": "Hillview Christian Day School",
+    "asked": "R.R.#4 RR 4 116 Fort Stewart Rd, Bancroft",
+    "why": "the geolocator's answers are on another street: 4 Stewart Road, Town Of Bancroft, Ontario"
+   },
+   {
+    "number": "875660",
+    "name": "Hitherfield School",
+    "asked": "2439 Tenth Side Road, Campbellville",
+    "why": "the geolocator's answers are on another street: 2439 Campbellville Road, Town Of Milton, Ontario"
+   },
+   {
+    "number": "669380",
+    "name": "Holy Nation Christian School",
+    "asked": "100 HASLEY AVE, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668940",
+    "name": "Holyrood East Parochial School",
+    "asked": "2086 Bruce County Road 6 3, Holyrood",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669688",
+    "name": "Homestead Farm and Forest Nature School",
+    "asked": "1690 Highway 9, Mildmay",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668304",
+    "name": "Horton High School",
+    "asked": "2 Duncan Mills Rd, North York",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883001",
+    "name": "Hummingbird Montessori School",
+    "asked": "3521 Simcoe County Rd. 124, Nottawa",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668801",
+    "name": "Hundred Acre Wood Primary Pod",
+    "asked": "316362 3 Line C RR 1, Grey Highlands",
+    "why": "the geolocator's answers are on another street: 3 Centre Street, Municipality Of Grey Highlands, Ontario"
+   },
+   {
+    "number": "885212",
+    "name": "Huron Hills Parochial School",
+    "asked": "759 Karishea Ave 3, Holyrood",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885940",
+    "name": "Immanuel Christian School",
+    "asked": "120 Glover's Rd, Oshawa",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885224",
+    "name": "Infinity Academy",
+    "asked": "1198 Ridge Rd N, Ridgeway",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886638",
+    "name": "Innocent Hearts Secondary School",
+    "asked": "2710 North Park Drive, Brampton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886120",
+    "name": "INSTITUTE OF BUSINESS AND TECHNOLOGY (PRIVATE SCHOOL)",
+    "asked": "1885, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "877280",
+    "name": "Intola Baptist Church",
+    "asked": "6771 Mapleward Road, Thunder Bay",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883867",
+    "name": "Islamic Institute Al-Rashid",
+    "asked": "18345 COUNTY RD 2 RR1, Cornwall",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669185",
+    "name": "Islamic School Of Brantford",
+    "asked": "984 Colborne ST E, Brantford",
+    "why": "the geolocator's answers are on another street: 984 Colborne Street, City Of Brantford, Ontario"
+   },
+   {
+    "number": "666124",
+    "name": "Jamia Islamia",
+    "asked": "3555 St Joseph BLVD, Orleans",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886637",
+    "name": "Jarvis District Christian School",
+    "asked": "149 Talbot St. East, Jarvis",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669574",
+    "name": "Jaya International High School",
+    "asked": "3105 Dundas Street West, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885436",
+    "name": "John Calvin Private School",
+    "asked": "320 Station Street, Smithville",
+    "why": "the geolocator's answers are on another street: 320 Smithville Road, Haldimand County, Ontario"
+   },
+   {
+    "number": "882992",
+    "name": "Jordan Christian School",
+    "asked": "4171 Fifteenth St, Jordan Station",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884902",
+    "name": "JTeach Academy",
+    "asked": "655 Thomas Cook Avenue, Maple",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884980",
+    "name": "Kawartha Farm School Inc.",
+    "asked": "1304 Prospect Road, Woodville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "876569",
+    "name": "Kenilworth Krest Parochial School",
+    "asked": "7240 Sideroad 6 5, Mount Forest",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666491",
+    "name": "Kennedy Montessori Private School",
+    "asked": "7781 Kennedy Rd, Unionville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884269",
+    "name": "Ketchum",
+    "asked": "37 Jud Franklin St., Carleton Place",
+    "why": "the geolocator's answers are on another street: 37 Franklin Street, Town Of Carleton Place, Ontario"
+   },
+   {
+    "number": "888468",
+    "name": "Keystone School",
+    "asked": "186 St. George Street, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881284",
+    "name": "Kids Inc.",
+    "asked": "5567 Fourth Line Line RR#2, Hillsburgh",
+    "why": "the answer on its street is outside postal area N0B: 5567 4 Line, Township Of Perth South, Ontario"
+   },
+   {
+    "number": "885089",
+    "name": "KIND Forest School",
+    "asked": "1404 O'Brien Street, North Bay",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "877581",
+    "name": "KinderKollege Elementary School",
+    "asked": "205 Queen Street, Brampton",
+    "why": "the geolocator's answers are on another street: 205 Queen Mary Drive, City Of Brampton, Ontario"
+   },
+   {
+    "number": "885630",
+    "name": "King Christian School",
+    "asked": "19740 Bathurst St, East Gwillimbury",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "889241",
+    "name": "King's Academy",
+    "asked": "410 Sunset Drive, St. Thomas",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665398",
+    "name": "King's Christian Collegiate",
+    "asked": "3525 Fourth Line, Oakville",
+    "why": "the geolocator's answers are on another street: 3525 9th Line, Town Of Oakville, Ontario"
+   },
+   {
+    "number": "886917",
+    "name": "King's Cross Academy",
+    "asked": "194552 19Th Line, Ingersoll",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882601",
+    "name": "Kingsway Christian Academy",
+    "asked": "3776 Highway 3, Balmoral",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665070",
+    "name": "KW Montessori School",
+    "asked": "527 Bridgeport Road East, Kitchener",
+    "why": "the geolocator's answers are on another street: 527 Bridgeport Road, City Of Kitchener, Ontario"
+   },
+   {
+    "number": "665461",
+    "name": "La Villa Montessori School",
+    "asked": "1943 Ironoak Way, Oakville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885371",
+    "name": "Lakefield College School",
+    "asked": "4391 County Road 29, Lakefield",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "878359",
+    "name": "Lakelet Parochial School",
+    "asked": "44736 Glennanon Rd 1, Clifford",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880256",
+    "name": "Lakeview Montessori School",
+    "asked": "13797 Riverside Dr E, Tecumseh",
+    "why": "the geolocator's answers are on another street: 13797 Riverside Drive, Town Of Tecumseh, Ontario"
+   },
+   {
+    "number": "883078",
+    "name": "Lamlash Echoes",
+    "asked": "421785 Conc. 6 NDR, Elmwood",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885122",
+    "name": "Lead Academy",
+    "asked": "80F Centurian Drive, Markham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "889197",
+    "name": "Learning Beam Academy",
+    "asked": "209 -19 Woodbine Downs Boulevard, Etobicoke",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881789",
+    "name": "Lighthouse Christian School",
+    "asked": "59 Victoria Street, Port Burwell",
+    "why": "the geolocator's answers are on another street: 59 Burwell Road, Norfolk County, Ontario"
+   },
+   {
+    "number": "882491",
+    "name": "Limehouse Forest School",
+    "asked": "12389 5th Line, Limehouse",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884652",
+    "name": "Literacy and Mathematics Academy",
+    "asked": "1 King Street West, Stoney Creek",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669606",
+    "name": "Living Gospel Mission School",
+    "asked": "8277 Plank Road South 1, Straffordville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886594",
+    "name": "Louis Legrand School",
+    "asked": "1395 Sandhil drive, Ancaster",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666858",
+    "name": "Lutherwood Parochial School",
+    "asked": "8476 Wellington Rd 16 2, Arthur",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888117",
+    "name": "Lycée Claudel",
+    "asked": "1635 Lycee Place, Ottawa",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668587",
+    "name": "Lynden School",
+    "asked": "3105 Dundas Street West, Mississaug",
+    "why": "the answer on its street is outside postal area L5L: 3105 Dundas Street West, Town Of Oakville, Ontario"
+   },
+   {
+    "number": "669485",
+    "name": "M'Learning Student Centre",
+    "asked": "3-5695 Rivergrove Avenue, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667088",
+    "name": "Maple Bear International School Toronto",
+    "asked": "1003 University Avenue, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665008",
+    "name": "Maple Crest Early School Ltd.",
+    "asked": "49 Highway 20 West, Fonthill",
+    "why": "the geolocator's answers are on another street: 49 Fonthill Road, City Of Hamilton, Ontario"
+   },
+   {
+    "number": "885665",
+    "name": "Maple Drive Parochial",
+    "asked": "6784 First Line W, Elora",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "877905",
+    "name": "Maple Grove Amish Parochial School",
+    "asked": "2849 Bruce Road 15 1, Tiverton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665776",
+    "name": "Maple Grove Parochial School",
+    "asked": "38725 Belfast Road 3, Wingham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668847",
+    "name": "Maple Root Academy",
+    "asked": "5 -211 Dunwin Drive, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883140",
+    "name": "Maple View Parochial School",
+    "asked": "9542 Arthur Con 6 N 6, Mount Forest",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882271",
+    "name": "Maranatha Christian Day School",
+    "asked": "31 John St, Drayton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888338",
+    "name": "Maranatha Christian School",
+    "asked": "8037 Wellington Rd 19, Fergus",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666556",
+    "name": "March Academy Private School",
+    "asked": "325 Sandhill Rd 1, Kanata",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884125",
+    "name": "Markham Waterloo Continuing Education",
+    "asked": "7758 Wellington Road 8 2, Alma",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665107",
+    "name": "Marshy Breezes Parochial School",
+    "asked": "601281 Sideroad 8 4, Chesley",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "876160",
+    "name": "Mary, Mother of God School",
+    "asked": "1515A Queen St W, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885754",
+    "name": "Matthews Hall",
+    "asked": "1370 Oxford St W, London",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669686",
+    "name": "MEI Academy World High School",
+    "asked": "15816 Regional Road 50, Bolton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667590",
+    "name": "Mentor College Primary Campus",
+    "asked": "56 Cayuga Avenue, Mississauga",
+    "why": "the answer on its street is outside postal area L5G: 56 Cayuga Avenue, City Of Toronto, Ontario"
+   },
+   {
+    "number": "882564",
+    "name": "Merit College Online",
+    "asked": "3601 Hwy 7 Suite 808, Markham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887913",
+    "name": "MESIVTA EITZ CHAIM",
+    "asked": "80 BOULEVARD, Thornhill",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665576",
+    "name": "Middlebrook Parochial School",
+    "asked": "6534 8th Line W 1, Elora",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "875180",
+    "name": "Minto Meadow Parochial School",
+    "asked": "6497 Tenth Line 1, Harriston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668371",
+    "name": "Modern Montessori Academy",
+    "asked": "74 Florence Dr, Oakville",
+    "why": "the answer on its street is outside postal area L6K: 74 Florence Drive, Town Of Whitby, Ontario"
+   },
+   {
+    "number": "668872",
+    "name": "Montessori Casa Private School and Childcare Ltd.",
+    "asked": "1203 Dri St. Martin's, Pickering",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666440",
+    "name": "Montessori School of Kleinburg",
+    "asked": "10515 27 Highway, Kleinburg",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884227",
+    "name": "Mount Salem Christian School",
+    "asked": "6560 Springfield Road 6, Aylmer",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880043",
+    "name": "Muskoka Christian School",
+    "asked": "370 South Mary Lake Rd, Port Sydney",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883281",
+    "name": "Neustadt Horizon Parochial School",
+    "asked": "032226 Sideroad 5 1, Ayton",
+    "why": "the geolocator's answers are on another street: 5 Ayton Lane, City Of Ottawa, Ontario"
+   },
+   {
+    "number": "669679",
+    "name": "Newton's Grove School Etobicoke Primary Campus",
+    "asked": "6850 Str Bloor, Etobicoke",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885142",
+    "name": "Niagara Christian Collegiate",
+    "asked": "2619 Niagara Parkway, Fort Erie",
+    "why": "the geolocator's answers are on another street: 2619 Niagara River Parkway, Town Of Fort Erie, Ontario"
+   },
+   {
+    "number": "669044",
+    "name": "Niagara Christian Collegiate Middle Scho",
+    "asked": "2619 Niagara Parkway, Fort Erie",
+    "why": "the geolocator's answers are on another street: 2619 Niagara River Parkway, Town Of Fort Erie, Ontario"
+   },
+   {
+    "number": "884643",
+    "name": "Nimbus Christian Education",
+    "asked": "11643 Trafalgar Road, Georgetown",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "878669",
+    "name": "North Hill Private School",
+    "asked": "9555 Weston Rd, Woodbridge",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "889008",
+    "name": "North Star Christian Day School",
+    "asked": "Mine Centre Road, Mine Centre",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668014",
+    "name": "North Valley Parochial School",
+    "asked": "950205 Hwy 569 2, Thornloe",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886341",
+    "name": "Northbridge Collegiate",
+    "asked": "2349 Fairview St, Burlington",
+    "why": "the answer on its street is outside postal area L5B: 2349 Fairview Street, City Of Burlington, Ontario"
+   },
+   {
+    "number": "881877",
+    "name": "Northside Christian School",
+    "asked": "6020 Perth Line 87, Listowel",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "878022",
+    "name": "Northstar Montessori Private School",
+    "asked": "4900 Tomken Rd, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880672",
+    "name": "Northway Collegiate",
+    "asked": "5 Montpelier Street, Brampton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668441",
+    "name": "Nova Independent School",
+    "asked": "1002 Beaverbrook Road, Ottawa",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665034",
+    "name": "Nurture the Nature Forest School",
+    "asked": "337 390 Morningside Avenue, Scarborough",
+    "why": "the geolocator's answers are on another street: 337 Morningside Avenue, City Of Toronto, Ontario"
+   },
+   {
+    "number": "884901",
+    "name": "Old Colony Christian Academy",
+    "asked": "21311 Campbell Road 1, Wheatley",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "875236",
+    "name": "Old Colony Christian Academy- Kingsville",
+    "asked": "1521 Road 4 West, Kingsville",
+    "why": "the geolocator's answers are on another street: 1521 Concession Road 4 West, Town Of Kingsville, Ontario"
+   },
+   {
+    "number": "887462",
+    "name": "OnScholars",
+    "asked": "23 Moonstream Court, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667498",
+    "name": "Ontario International Institute",
+    "asked": "80 Nashdene Ave, Building F, Scarborough",
+    "why": "the geolocator's answers are on another street: 80 Nashdene Road, City Of Toronto, Ontario"
+   },
+   {
+    "number": "881793",
+    "name": "Ontario International School",
+    "asked": "1884 Foster Brook St, Oshawa",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885338",
+    "name": "Ontario Online Schools",
+    "asked": "1055 Shawnmarr Drive, Mississauga",
+    "why": "the geolocator's answers are on another street: 1055 Shawnmarr Road, City Of Mississauga, Ontario"
+   },
+   {
+    "number": "882465",
+    "name": "Ontario Virtual Academy",
+    "asked": "740 Ave Clarkson Whitlock, Milton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880744",
+    "name": "Orangeville Christian School",
+    "asked": "553281 County Rd 16, Mono",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884416",
+    "name": "Orangeville Forest School",
+    "asked": "673067 Hurontario Street, Orangeville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884377",
+    "name": "Oro Medonte Forest School",
+    "asked": "4055 Line 5N, Coldwater",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882692",
+    "name": "OSA Private School",
+    "asked": "1565 Maple Grove Road, Kanata",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667913",
+    "name": "Ottawa Victory Christian Academy",
+    "asked": "1080B St. Pierre Street, Orleans",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668714",
+    "name": "Otter Valley Christian School",
+    "asked": "54571 Eden Line, Eden",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "876658",
+    "name": "Owen Sound Canadian Reformed School",
+    "asked": "177551 Concession Road 5, Owen Sound",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667985",
+    "name": "Oxford Reformed Christian School",
+    "asked": "333182 Plank Line, Mt. Elgin",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668691",
+    "name": "Parry Sound Forest School",
+    "asked": "1 College Dr., Parry Sound",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885187",
+    "name": "Parry Sound International School",
+    "asked": "5 Hunter Glen Rd, Dunchurch",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888311",
+    "name": "Pathfinder Christian School",
+    "asked": "7244 Line 86 3, Wallenstein",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665848",
+    "name": "Peak Centre Academy",
+    "asked": "555 MARCH RD, Kanata",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884670",
+    "name": "Pebblestone Parochial School",
+    "asked": "223798 Southgate Road 22, Holstein",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669450",
+    "name": "Penguin Private School",
+    "asked": "3461 Lakeshore Blvd West, Etobicoke",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884630",
+    "name": "Perth Children's House",
+    "asked": "Scotch Line, Perth",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668618",
+    "name": "Pine and Pasture Academy",
+    "asked": "30 Pifer Road, Kakabeka Falls",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888435",
+    "name": "Pineview Mennonite School",
+    "asked": "270 Hwy 617, Stratton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "875228",
+    "name": "Plattsville Christian Private Elementary",
+    "asked": "19 Albert St, Plattsville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884230",
+    "name": "Plymouth Canadian Academy",
+    "asked": "2734 Midland Ave. M1S 1S1 Cana, Scarborough",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882469",
+    "name": "Polkadots Playland & Montessori Centre",
+    "asked": "305 Royal West Drive, Brampton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887834",
+    "name": "Portlock Parochial School",
+    "asked": "773 Fisher Road 1, Bruce Mines",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884983",
+    "name": "Prairie View School",
+    "asked": "36642 Belfast Road 7, Lucknow",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "878154",
+    "name": "Pretty River Academy",
+    "asked": "11521 Hwy 26 West, Collingwood",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "877999",
+    "name": "Providence Reformed Collegiate",
+    "asked": "93 Queen St, Komoka",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669229",
+    "name": "Pucks and Pencils",
+    "asked": "108 St George Street, Port Dover",
+    "why": "the geolocator's answers are on another street: 108 1st Avenue Port Dover, Norfolk County, Ontario"
+   },
+   {
+    "number": "882306",
+    "name": "Queen Elizabeth Academy",
+    "asked": "1020 Johnson's Lane, Mississauga",
+    "why": "the geolocator's answers are on another street: 1020 Madigans Lane, City Of Mississauga, Ontario"
+   },
+   {
+    "number": "667746",
+    "name": "READ WRITE THINK",
+    "asked": "9500 Dufferin Street, Maple",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880574",
+    "name": "Rhema Christian School",
+    "asked": "29 COUNTY RD 4, Peterborough",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881705",
+    "name": "River Road Nature School",
+    "asked": "2355 River Rd., Cayuga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665725",
+    "name": "Riverside Christian Montessori School",
+    "asked": "3 Front Street South, York",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880876",
+    "name": "Riverside Parochial School",
+    "asked": "401 Pappin Rd 1, Beachburg",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885879",
+    "name": "Rocky Ridge Parochial",
+    "asked": "442 Boundary Road 1, Bruce Mines",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884142",
+    "name": "Roots with Boots Learning",
+    "asked": "840 County Road 20, Kingsville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887617",
+    "name": "Rosseau Lake College Private School",
+    "asked": "1967 Bright Street Street, Rosseau",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880957",
+    "name": "Rotherglen School",
+    "asked": "3553 South Common Crt, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665214",
+    "name": "Royal Canadian High School",
+    "asked": "78 Allure St., Newmarket",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669115",
+    "name": "Royal Ontario Academy",
+    "asked": "320 Bay Street, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887085",
+    "name": "Saba's Academy",
+    "asked": "1675 The Chase Road, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883135",
+    "name": "Safinah Academy",
+    "asked": "2197 Maple Grove Rd, Bowmanville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "878170",
+    "name": "Salaheddin Islamic School",
+    "asked": "741 Kennedy Road, Scarborough",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "875392",
+    "name": "Salem Valley Parochial School",
+    "asked": "42609 Salem Road 1, Wingham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886146",
+    "name": "Sandy Lake Christian School",
+    "asked": "RR1, Site 7A, Keewatin",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882644",
+    "name": "Saugeen Pines Parochial School",
+    "asked": "042100 Road 71 4, Mount Forest",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884138",
+    "name": "Saugeen Riverside Parochial School",
+    "asked": "044432 Southgate Road 04 1, Mount Forest",
+    "why": "the geolocator's answers are on another street: 4 Mount Forest Avenue, Municipality Of Kincardine, Ontario"
+   },
+   {
+    "number": "665111",
+    "name": "Seedlings Forest School",
+    "asked": "4472 Long Lake Road, Sudbury",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668502",
+    "name": "Seminary of Sacred Knowledge",
+    "asked": "6101 Essex county Road 20, Amherstburg",
+    "why": "the geolocator's answers are on another street: 6101 County Road 20, Town Of Amherstburg, Ontario"
+   },
+   {
+    "number": "669301",
+    "name": "Seven Bridges Parochial School",
+    "asked": "9326 Wellington Road 6 1, Harriston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "875643",
+    "name": "Sherwood Heights School",
+    "asked": "3650 Platinum Dr, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882005",
+    "name": "Shiloh Christian School",
+    "asked": "47334 Church Street 3, St. Thomas",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882490",
+    "name": "Sikhi Maarag School",
+    "asked": "2960 Drew Dr, Mississauga",
+    "why": "the geolocator's answers are on another street: 2960 Drew Road, City Of Mississauga, Ontario"
+   },
+   {
+    "number": "666374",
+    "name": "Silverwoods International School",
+    "asked": "5871 Highway 7, Markham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669034",
+    "name": "Simcoe High School",
+    "asked": "100 Pertosa Drive, Brampton",
+    "why": "the geolocator's answers are on another street: 100 Archdekin Drive, City Of Brampton, Ontario"
+   },
+   {
+    "number": "881066",
+    "name": "Smithville District Christian High Schoo",
+    "asked": "6488 Townline Rd, Smithville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886178",
+    "name": "SNMC Albushra School",
+    "asked": "3020 Woodroffe Ave, Nepean",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888702",
+    "name": "Sonrise Christian Academy",
+    "asked": "58 Johnson St, Picton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882097",
+    "name": "South Bend Parochial School",
+    "asked": "391486 Grey Road 109 3, Mount Forest",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886215",
+    "name": "Spadina International School",
+    "asked": "42 Radison Lane, Hamilton",
+    "why": "the geolocator's answers are on another street: 42 Sonoma Lane, City Of Hamilton, Ontario"
+   },
+   {
+    "number": "878219",
+    "name": "Spruce Vale Parochial School",
+    "asked": "8276 14th Concession 1, Moorefield",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882120",
+    "name": "St. Joseph Island Christian School",
+    "asked": "1188 Richards Street, Richard's Landing",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668619",
+    "name": "St. Lawrence Academy, The",
+    "asked": "560 Edward Street South, Prescott",
+    "why": "the geolocator's answers are on another street: 560 Edward Street, Town Of Prescott, Ontario"
+   },
+   {
+    "number": "669373",
+    "name": "St. Thomas Community Christian Elem Sch",
+    "asked": "77 Fairview Avenue, St Thomas",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886351",
+    "name": "St. Thomas Community Christian School",
+    "asked": "345 Fairview Ave, St Thomas",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669557",
+    "name": "ST.CUTHBERT CLASSICAL ACADEMY",
+    "asked": "550 Highway 7 East, Richmond Hill",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668877",
+    "name": "Star Academy",
+    "asked": "1400A South Sercice Road, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668511",
+    "name": "Stellar Toronto High School",
+    "asked": "7191, Markham",
+    "why": "the geolocator's answers are on another street: 7191 Markham Road, City Of Markham, Ontario"
+   },
+   {
+    "number": "665302",
+    "name": "Stemlar Academy",
+    "asked": "27 Peterman Street, Aurora",
+    "why": "the geolocator's answers are on another street: 27 Peterman Lane, Town Of Bradford West Gwillimbury, Ontario"
+   },
+   {
+    "number": "885826",
+    "name": "STEMVOX Academy",
+    "asked": "1130 8th Street East, Owen Sound",
+    "why": "the geolocator's answers are on another street: 1130 4th Avenue East, City Of Owen Sound, Ontario"
+   },
+   {
+    "number": "883188",
+    "name": "Stirton Parochial School",
+    "asked": "7939 Eighth Line, Drayton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666142",
+    "name": "Stone Haven Parochial School",
+    "asked": "2146 Stone Road, Renfrew",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882132",
+    "name": "STRATHROY PRIVATE MENNONITE CHRISTIN SCHOOL",
+    "asked": "24542 MELBOURN RD 3, Strathroy",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668381",
+    "name": "Sunnybrook Secondary School",
+    "asked": "45A West Wilmot Street, Richmond Hill",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666117",
+    "name": "Sunnywood Parochial School",
+    "asked": "1004 Centre Line Road, Lindsay",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668864",
+    "name": "Sunrise Christian School",
+    "asked": "7892 PERTH ROAD 121, Listowel",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666886",
+    "name": "Sunrise Echo Parochial School",
+    "asked": "5945 14th Line 3, Clifford",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668379",
+    "name": "Tarbiyah Elementary School",
+    "asked": "89 Ontario Street North, Milton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884892",
+    "name": "TBMS-Canada's International School",
+    "asked": "Goldhawk Trail, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669149",
+    "name": "Terra Viva Montessori Bilingual",
+    "asked": "92 Main Street, St. Catherines",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "667064",
+    "name": "The Boundless School",
+    "asked": "7513 River Road 1, Palmer Rapids",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "888750",
+    "name": "The Educators Academy",
+    "asked": "9715 James Potter Road, Brampton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886025",
+    "name": "The Element",
+    "asked": "425 Marché Way, Ottawa",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669033",
+    "name": "The Forest Courtyard Initiative",
+    "asked": "6380 2nd Line, Tottenham",
+    "why": "the answer on its street is outside postal area L0G: 6380 Line 2, Township Of Ramara, Ontario"
+   },
+   {
+    "number": "669143",
+    "name": "The Girls Academy",
+    "asked": "89 Perth Line, Gowanstown",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "880430",
+    "name": "The Learning Garden",
+    "asked": "729 River Rd, Manotick",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665806",
+    "name": "The Maples Independent Country",
+    "asked": "513047 2nd Line, Amaranth",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668822",
+    "name": "The Owl's Nest Holistic Alternative Scho",
+    "asked": "5642 11 Line, Harriston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665096",
+    "name": "The Oxford School",
+    "asked": "595459 Hwy 59, Woodstock",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669845",
+    "name": "The Three Sisters Village",
+    "asked": "6600 County Road 21, Alliston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669687",
+    "name": "Thornhill High School",
+    "asked": "124 Cedar Street, Sudbury",
+    "why": "the answer on its street is outside postal area P3E: 124 Cedar Street, City Of Greater Sudbury, Ontario"
+   },
+   {
+    "number": "888398",
+    "name": "Three Brother Academy",
+    "asked": "343609 Ebenezer Rd, Mount Elgin",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886203",
+    "name": "Thunder Bay Christian School",
+    "asked": "37 Cooper Rd, Rosslyn",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668503",
+    "name": "Tiffin Forest & Nature School",
+    "asked": "8195 8th Line, Utopia",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665607",
+    "name": "Tillsonburg Christian School",
+    "asked": "165 Goshen Road 2, Tillsonburg",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886068",
+    "name": "Timothy Canadian Reformed School",
+    "asked": "430 East 25th St, Hamilton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885770",
+    "name": "Timothy Christian School",
+    "asked": "12600 County Road 18 Road, Williamsburg",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884244",
+    "name": "Tiny Oaks Forest School",
+    "asked": "5597 Line 6, Beeton",
+    "why": "the answer on its street is outside postal area L4N: 5597 6 Line, Township Of Perth South, Ontario"
+   },
+   {
+    "number": "882853",
+    "name": "Todd Parochial",
+    "asked": "85872 St Helen's Line 2, Lucknow",
+    "why": "the geolocator's answers are on another street: 85872 Lucknow Line, Township Of Ashfield-Colborne-Wawanosh, Ontario"
+   },
+   {
+    "number": "882432",
+    "name": "Tollgate Parochial",
+    "asked": "7121 Sideroad 2 5, Mount Forest",
+    "why": "the geolocator's answers are on another street: 7121 Sideroad 5, Town Of Innisfil, Ontario"
+   },
+   {
+    "number": "882401",
+    "name": "Toronto High School",
+    "asked": "7191 Yonge Street, Markham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881941",
+    "name": "Toronto Imperial School",
+    "asked": "217 Birmingham Street, Etobicoke",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666629",
+    "name": "Toronto International Academy",
+    "asked": "1140 Burnhamthorpe Road West, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669949",
+    "name": "Trenton Collegiate Institute",
+    "asked": "83 Marmora, Trenton",
+    "why": "the answer on its street is outside postal area K8V: 83 North Marmora Road, Municipality Of Marmora And Lake, Ontario"
+   },
+   {
+    "number": "875511",
+    "name": "Trillium School",
+    "asked": "4277 14th Ave, Markham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "886194",
+    "name": "Triple Hills",
+    "asked": "9048 Jeffray Line 2, Wingham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884816",
+    "name": "True North Academy",
+    "asked": "202 Ontario Street, Stayner",
+    "why": "the geolocator's answers are on another street: 202 Stayner Street, Township Of Clearview, Ontario"
+   },
+   {
+    "number": "889728",
+    "name": "Unionville College, Montessori and Eleme",
+    "asked": "4486 16th Avenue, Unionville",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668518",
+    "name": "Upper York School",
+    "asked": "2832 16th Avenue, Markham",
+    "why": "the geolocator's answers are on another street: 2832 14th Avenue, City Of Markham, Ontario"
+   },
+   {
+    "number": "881623",
+    "name": "USCA Academy",
+    "asked": "977 Pantera Drive, Mississauga",
+    "why": "the geolocator's answers are on another street: 977 Mississauga Heights Drive, City Of Mississauga, Ontario"
+   },
+   {
+    "number": "889263",
+    "name": "Valley View Parochial School",
+    "asked": "391 Southline Avernue, Kincardine",
+    "why": "the geolocator's answers are on another street: 391 Southline Avenue, Township Of Huron-Kinloss, Ontario"
+   },
+   {
+    "number": "666098",
+    "name": "Vaughan College",
+    "asked": "9121 Weston RD, Woodbridge",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668835",
+    "name": "Vedic Roots Montessori Academy",
+    "asked": "5816 Sheppard Ave E, Scarborough",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668527",
+    "name": "Walford Parochial School",
+    "asked": "23 River Road West, Massey",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "666080",
+    "name": "Wallace Wood",
+    "asked": "5067 Line 87, Listowel",
+    "why": "the answer on its street is outside postal area N5W: 5067 87 Line, Municipality Of North Perth, Ontario"
+   },
+   {
+    "number": "886610",
+    "name": "Wallaceburg Christian Private School",
+    "asked": "693 Albert Street, Wallaceburg",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669750",
+    "name": "Walnut Forest Academy",
+    "asked": "464 Wilson Street, Eden Mills",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "876852",
+    "name": "Walsingham Christian School",
+    "asked": "1 Concession Road 6 1, Walsingham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668627",
+    "name": "Ways Ivy Academy",
+    "asked": "350 Highway 7, Richmond Hill",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669203",
+    "name": "Wells Academy",
+    "asked": "7030 Suite 500, Markham",
+    "why": "the geolocator's answers are on another street: 7030 Markham Road, City Of Markham, Ontario"
+   },
+   {
+    "number": "884981",
+    "name": "West Bentinck Amish Parochial School",
+    "asked": "521144 Conc. 12 3, Elmwood",
+    "why": "the geolocator's answers are on another street: 12 Concession 12, Municipality Of Brockton, Ontario"
+   },
+   {
+    "number": "876194",
+    "name": "Westboro Academy",
+    "asked": "1000 Brookfield East Road, Ottawa",
+    "why": "the geolocator's answers are on another street: 1000 Brookfield Road, City Of Ottawa, Ontario"
+   },
+   {
+    "number": "669775",
+    "name": "Wildhearts: A Prince Edward County Forest and Nature School",
+    "asked": "2590 County Road 15, Picton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665327",
+    "name": "Wildwood Parochial School",
+    "asked": "512 Sideroad 5 3, Paisley",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887420",
+    "name": "Winfield Parochial School",
+    "asked": "7479 Sixth Line 2, Drayton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881287",
+    "name": "Wingham Baptist Church School",
+    "asked": "35 John W, Wingham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887471",
+    "name": "Winterbourne Parochial School",
+    "asked": "1210 Jiggs Hollow Road 2, West Montrose",
+    "why": "the geolocator's answers are on another street: 1210 Jiggs Way, Township Of Central Frontenac, Ontario"
+   },
+   {
+    "number": "889201",
+    "name": "Wise Owl Private School",
+    "asked": "99A Sheppard Avenue W, North York",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "882502",
+    "name": "Woodland Corners Parochial School",
+    "asked": "5334 13th Line 4, Harriston",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "875627",
+    "name": "Woodland Springs Parochial School",
+    "asked": "044037 Southgate Road 4 1, Mount Forest",
+    "why": "the geolocator's answers are on another street: 4 Mount Forest Avenue, Municipality Of Kincardine, Ontario"
+   },
+   {
+    "number": "881774",
+    "name": "Woodside Melody Parochial",
+    "asked": "144460 Southgate Road 14 1, Holstein",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "665374",
+    "name": "WorldStrides",
+    "asked": "3280 Bloor Street West, Toronto",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669677",
+    "name": "Xpert Private High School",
+    "asked": "50 Lacoste Boulevard, Brampton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883487",
+    "name": "Xyna International High School",
+    "asked": "60 GILLINGHAM DR, Brampton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "887625",
+    "name": "Yatton Mennonite Parochial School",
+    "asked": "7279 Third Line 2, Wallenstein",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "883302",
+    "name": "Yorkville School - Richmond Hill",
+    "asked": "650 Hwy 7 East, Richmond Hill",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "669838",
+    "name": "Zoe Christian Academy",
+    "asked": "299 McFadden Road, Apsley",
+    "why": "no street-level answer"
+   }
+  ],
+  "placed": "2026-12-09"
+ }
 }

@@ -25,15 +25,14 @@ import io
 import json
 import math
 import re
-import time
 import zipfile
 from collections import Counter, defaultdict
 from datetime import date
 
 import openpyxl
 
-from . import config, fetch, geo, sources
-from .fetch import SourceUnavailable
+from . import config, fetch, geo, geocoding, sources
+from .geocoding import query_forms, same_street
 
 RECORDS = config.ROOT / "site" / "post-secondary" / "institutions.json"
 TYPES = ("college", "university")
@@ -536,93 +535,22 @@ def _trend(status: dict, inst: str, origins: list[str]) -> list[dict]:
 
 
 # ---------------- placing campuses ----------------
-# The schools' geocoder (build.geocode) keeps only the geolocator's first answer, so "100 College Drive, North Bay"
-# became "100 College Street, North Dundas". Campuses get their own: the address written the way the geolocator reads
-# it, every answer looked at, and an answer kept only when it is the street address itself, in the same city, inside
-# the campus's postal area or within BESIDE_M of it (a big campus's postal code can belong to the area next door:
-# Laurentian's P3E code, its buildings in P0M). Answers are cached per query; an error answer is never cached.
-GEOCODER = "https://www.geolocator.api.geo.ca/geolocation/en/locate"
+# With pipeline/geocoding.py, as the schools are: the address written the way the geolocator reads it (query_forms),
+# every answer looked at, and an answer kept only when it is the street address itself, on the street asked, in the same
+# city, inside the campus's postal area or within BESIDE_M of it (a big campus's postal code can belong to the area next
+# door: Laurentian's P3E code, its buildings in P0M). Answers are cached per query; an error answer is never cached.
 CAMPUS_CACHE = config.CACHE / "geocode-campuses.json"
 BESIDE_M = 1500
-# places the geolocator knows only by today's municipality (it answers "City Of Hamilton", not Stoney Creek)
-MUNICIPALITY = {"Stoney Creek": "Hamilton", "Mount Hope": "Hamilton", "Ancaster": "Hamilton", "Dundas": "Hamilton", "North York": "Toronto",
-                "Scarborough": "Toronto", "Etobicoke": "Toronto", "Haileybury": "Temiskaming Shores", "Sturgeon Falls": "West Nipissing",
-                "Ridgetown": "Chatham-Kent", "Simcoe": "Norfolk", "Orleans": "Ottawa", "Kanata": "Ottawa", "Nepean": "Ottawa",
-                "King City": "King", "Lindsay": "Kawartha Lakes"}
-ABBREV = [(r"\bBlvd\b\.?", "Boulevard"), (r"\bAve\b\.?", "Avenue"), (r"\bRd\b\.?", "Road"), (r"\bDr\b\.?", "Drive"), (r"\bCres\b\.?", "Crescent"),
-          (r"\bSt\b\.?(?=\s*(?:[NSEW]\b\.?|North|South|East|West)?\s*$)", "Street"), (r"\bW\b\.?$", "West"), (r"\bE\b\.?$", "East"),
-          (r"\bS\b\.?$", "South"), (r"\bN\b\.?$", "North"), (r"\bLakeshore\b", "Lake Shore")]
-FRENCH_TYPES = {"boulevard": "Boulevard", "rue": "Street", "avenue": "Avenue", "chemin": "Road", "promenade": "Drive"}
-
-
-def query_forms(address: str, city: str) -> list[tuple[str, str]]:
-    """(address, city) pairs to ask the geolocator, in order: no unit, suite or note in brackets, "1" for "One",
-    a French street type moved after the name, then abbreviations spelled out, then today's municipality."""
-    a = re.sub(r"\([^)]*\)", " ", address)
-    a = re.sub(r"(?:,\s*|\s+)(?:#|unit\b|suite\b)\s*[\w-]+", " ", a, flags=re.I)
-    a = re.sub(r"^\s*\w+-(?=\d)", "", a)  # 280-33 City Centre Dr. = unit 280 at 33
-    a = re.sub(r"^\s*one\b", "1", a, flags=re.I)
-    a = re.sub(r"^(\d+\w?),\s*", r"\1 ", a)
-    if m := re.match(r"^(\d+\w?)\s+(boulevard|rue|avenue|chemin|promenade)\s+(.+)$", a.strip(), flags=re.I):
-        a = f"{m[1]} {m[3]} {FRENCH_TYPES[m[2].lower()]}"
-    a = re.sub(r"\s+", " ", a).strip(" ,")
-    full = a
-    for pat, rep in ABBREV:
-        full = re.sub(pat, rep, full)
-    forms = []
-    for c in [city, MUNICIPALITY.get(city)]:
-        for x in [a, full]:
-            if c and (x, c) not in forms:
-                forms.append((x, c))
-    return forms
 
 
 def _ask(query: str, cache: dict) -> list[dict]:
     if query in cache:
         return cache[query]
-    time.sleep(1.1)  # the service's fair use: one request a second
-    try:
-        js = fetch.get_json(GEOCODER, params={"q": query})
-    except SourceUnavailable:
-        return []
-    if not isinstance(js, list):
+    found = geocoding.ask(query, retries=3)
+    if found is None:
         return []  # {"message": "Internal server error"}: ask again next build
-    cache[query] = [{"title": r.get("title", ""), "qualifier": r.get("qualifier", ""), "lon": round(r["geometry"]["coordinates"][0], 6),
-                     "lat": round(r["geometry"]["coordinates"][1], 6)} for r in js if "Ontario" in r.get("title", "")]
+    cache[query] = [{"title": h["match"], "qualifier": h["precision"], "lon": h["lon"], "lat": h["lat"]} for h in found]
     return cache[query]
-
-
-def _simple(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", re.sub(r"[’']", "", (text or "").lower()).replace("é", "e").replace("è", "e")).strip()
-
-
-STREET_TYPES = {"street": "street", "road": "road", "avenue": "avenue", "boulevard": "boulevard", "drive": "drive", "crescent": "crescent",
-                "way": "way", "court": "court", "place": "place", "lane": "lane", "parkway": "parkway", "circle": "circle", "terrace": "terrace",
-                "trail": "trail", "highway": "highway", "rue": "street", "chemin": "road", "promenade": "drive"}
-DIRECTIONS = {"east", "west", "north", "south"}
-
-
-def _street(text: str) -> tuple[str, frozenset, str | None, str | None]:
-    """House number, street-name words, street type and direction of "395 Theriault Boulevard" or a geolocator title
-    ("395 Lonergan Boulevard, City Of Timmins, Ontario"). "9e Rue" reads as 9 Street."""
-    words = _simple(text.split(",")[0]).split()
-    num = words[0] if words and words[0][0].isdigit() else ""
-    rest = [re.sub(r"^(\d+)(?:e|st|nd|rd|th)$", r"\1", w) for w in words[1 if num else 0:]]
-    kind = next((STREET_TYPES[w] for w in rest if w in STREET_TYPES), None)
-    way = next((w for w in rest if w in DIRECTIONS), None)
-    return num, frozenset(w for w in rest if w not in STREET_TYPES and w not in DIRECTIONS), kind, way
-
-
-def same_street(asked: str, answer: str) -> bool:
-    """The geolocator answers the nearest thing it knows: "395 Theriault Boulevard" came back as "395 Lonergan
-    Boulevard", "140 Government Road East" as "...West", "100 College Drive" as "100 College Street". Keep an answer
-    only when the number and street name agree, and the type and direction too where the address gives them."""
-    full = asked
-    for pat, rep in ABBREV:
-        full = re.sub(pat, rep, full)
-    a, b = _street(full), _street(answer)
-    return (a[0] == b[0] and bool(a[1]) and a[1] <= b[1] and (a[2] is None or a[2] == b[2])
-            and (a[3] is None or a[3] == b[3]))
 
 
 def place_campus(address: str, city: str, fsa: str, fsa_proj, cache: dict) -> tuple[dict | None, str]:
@@ -632,12 +560,9 @@ def place_campus(address: str, city: str, fsa: str, fsa_proj, cache: dict) -> tu
     to_proj = Transformer.from_crs(config.GEO_CRS, config.PROJECTED_CRS, always_xy=True)
     outline = fsa_proj.get(fsa)
     why = "the geocoder found no street-level match"
-    towns = {_simple(x) for x in (city, MUNICIPALITY.get(city)) if x}
     for addr, c in query_forms(address, city):
         for h in _ask(f"{addr}, {c}, Ontario", cache):
-            if not re.search(r"POSITION|ADDRESS", h["qualifier"]):
-                continue
-            if not any(f" {t} " in f" {_simple(h['title'])} " for t in towns) or not same_street(addr, h["title"]):
+            if not geocoding.address_level(h) or not geocoding.names_town(h["title"], city) or not same_street(addr, h["title"], city):
                 continue
             d = outline.distance(Point(*to_proj.transform(h["lon"], h["lat"]))) if outline is not None else None
             if d is None:

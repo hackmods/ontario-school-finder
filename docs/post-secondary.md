@@ -24,7 +24,7 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 - **Never guess an address.** An address comes from the institution's own page (URL and date read) or a named
   building in the broader public sector energy file, and a second reader re-read it. A pin needs the Natural
   Resources Canada geolocator to answer with the street address itself (same number, street name, type, direction
-  and city: `same_street`) inside the campus's own postal area or within 1.5 km of it (a big campus's postal code
+  and city: `same_street` in `pipeline/geocoding.py`, which the school geocoders use too) inside the campus's own postal area or within 1.5 km of it (a big campus's postal code
   often belongs to the area next door: Laurentian's P3E, St. Lawrence Kingston's K7L). Every answer is read, not
   just the first, and an error answer is never cached (`pipeline/cache/geocode-campuses.json`). Otherwise the
   campus is listed with no pin, and `pipeline/report.md` says why.
@@ -35,7 +35,7 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 |---|---|
 | Hand-kept records: names in every file, language, website, admissions page, each campus's kind, status, address and source | `site/post-secondary/institutions.json` |
 | Sources (`college_enrol` … `ps_pages`, briefs 27–34) | `pipeline/sources.py` (`COLLEGE_ENROL_RESOURCE` … `PS_PAGES_RESOURCE`) |
-| Loaders, checks, geocoding, nearest campuses, outputs | `pipeline/postsecondary.py`, called from `pipeline/build.py` |
+| Loaders, checks, geocoding, nearest campuses, outputs | `pipeline/postsecondary.py`, called from `pipeline/build.py`; address matching in `pipeline/geocoding.py` |
 | Built data | `site/data/post-secondary.json`, `site/data/geo/post-secondary.geojson`, `site/data/downloads/colleges-universities.csv` |
 | Pages | `site/generate.py` (`load_postsecondary`, `ps_page`, `ps_index`, `ps_near_view`), `site/templates/postsecondary*.html`, sections in `city.html`, `fsa.html`, `school.html`, `school-fn.html` |
 | Map and search | `addCampuses` in `site/static/js/maps.js`, `drawCampuses` in `explore.js`, `searchPostSecondary` in `search.js` (`/data/post-secondary-index.json`) |
