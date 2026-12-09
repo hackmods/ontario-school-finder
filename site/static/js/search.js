@@ -192,8 +192,10 @@ class Combobox {
       for (const c of res.cities.slice(0, 2)) add("Cities", { href: u(`/search/?q=${encodeURIComponent(c.name)}`), icon: "city", t: t("Schools in {city}", { city: esc(c.name) }), s: c.count === 1 ? t("1 school") : t("{n} schools", { n: num(c.count) }) });
       for (const b of res.boards.slice(0, 2)) add("Boards", { href: u(`/board/${b.n}/`), icon: "board", t: highlight(b.name, res.qn), s: t("{system} · {n} schools", { system: t(SYSTEMS[b.sys] || ""), n: num(b.count) }) });
     }
-    if (this.mode !== "compare" && res.kind === "text" && this.ps?.length) {
-      const ps = searchPostSecondary(this.ps, q);
+    // Colleges and universities, in their own group: above the schools when the words name one ("McMaster"),
+    // below them when they only match a town ("Kingston"), so the first schools stay where they were
+    const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length ? searchPostSecondary(this.ps, q) : null;
+    const addPs = () => {
       const fr = document.documentElement.lang.startsWith("fr");
       for (const r of [...ps.names, ...ps.places].slice(0, 3)) {
         const name = fr && r.nf ? r.nf : r.n;
@@ -201,10 +203,13 @@ class Combobox {
           s: esc([r.t === "c" ? t("Public college") : t("Public university"), (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · ")) });
       }
       if (ps.generic) add("Colleges and universities", { href: u("/colleges-universities/"), icon: "school", t: t("All colleges and universities"), s: t("Ontario’s public colleges and universities, A to Z") });
-    }
+    };
+    const psFirst = ps && (ps.names.length || ps.generic);
+    if (psFirst) addPs();
     for (const r of res.schools.slice(0, res.kind === "text" ? 7 : 5)) {
       add("Schools", { href: u(`/school/${r.id}/`), icon: "school", t: highlight(r.n, res.qn), s: esc(schoolSub(r)), id: r.id, name: r.n });
     }
+    if (ps && !psFirst) addPs();
     if (this.mode !== "compare" && looksLikeAddress(q)) {
       add("Address", { href: u(`/search/?q=${encodeURIComponent(q)}&address=1`), icon: "search", t: t("Find schools near “{q}”", { q: esc(q) }), s: t("Address search by Natural Resources Canada") });
     }
