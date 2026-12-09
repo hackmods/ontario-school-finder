@@ -20,7 +20,7 @@ const filters = { level: "all", lang: "all", sys: "all", prog: "all", grade: par
 // program filters use flags from the search index: fi = French Immersion (Ministry list), fb = French Immersion
 // (the board's own list), ef/eb = Extended French (Ministry / board list), sh = SHSM sectors
 // ap/ib = AP courses (College Board Ledger) / IB programmes (IB Schools of Ontario), apb/ibb = the board's own list
-const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba, eo: (r) => r.eo };
+const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba || r.bab, eo: (r) => r.eo };
 let base = [];
 let distances = null;
 let heading = "";

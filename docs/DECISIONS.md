@@ -45,10 +45,12 @@ The brief ([idea.md](idea.md)) was treated as a strong starting point. These are
 - **Board programs in the building (2026-12-08).** Special education classes and before- and after-school programs a
   board runs itself have no open dataset, so they are collected by hand from each board's own Special Education Plan
   or program page ([special-ed-sources.md](special-ed-sources.md)), one reader plus a second reader rechecking every
-  row. They show in a separate card ("Board programs in this building"), never as program badges, search filters or
-  Compare rows: a family can choose a school for French Immersion, but a child is *placed* in a special education
-  class by the board's IPRC, so the page says that each time, with the board named as the source and the date
-  checked. A school missing from a board's list is never shown as having none (lists change every year), and boards
+  row. They show in a separate card ("Board programs in this building") and on board pages. Special education classes
+  are never program badges, search filters or Compare rows: a family can choose a school for French Immersion, but a
+  child is *placed* in a special education class by the board's IPRC, so the page says that each time, with the board
+  named as the source and the date checked. A board-run before/after program is care a family does choose, so it
+  counts in the existing before/after filter (search, Map), the Compare row and the child care figure next to licensed
+  sites (most board-run programs are on the licensed list too; 2 of 102 checked were not). A school missing from a board's list is never shown as having none (lists change every year), and boards
   that only describe classes board-wide get nothing on school pages. Treatment programs, support centres where
   pupils stay in a regular class, and Section 23 programs are left out.
 

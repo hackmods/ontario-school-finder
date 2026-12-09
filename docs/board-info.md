@@ -39,7 +39,9 @@ guess. Coverage and the boards that couldn't be collected are listed in [HANDOFF
   or `{"name": ..., "options": ["before", "after"]}`; the list may carry `source_date` (the plan's school year).
   They show on the school page in "Board programs in this building", with the board as the source and the date
   checked, and say that entry to a special education class is decided by the board through its IPRC. They are never
-  program badges, search flags or "Sources differ" notes, and a school missing from a list is never shown as "none".
+  program badges or "Sources differ" notes; special education classes are never a search filter or Compare row, while a
+  board-run before/after program counts in the before/after filter and Compare row next to licensed sites. A school
+  missing from a list is never shown as "none".
   Which boards publish them: [special-ed-sources.md](special-ed-sources.md); brief:
   [special-ed-classes.md](board-info-briefs/special-ed-classes.md).
 
