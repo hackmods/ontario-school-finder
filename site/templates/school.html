@@ -212,6 +212,27 @@
         <p class="small" style="margin:10px 0 0"><a href="{{ u('/guides/ap-ib-schools/') }}">{{ _("Guide: Advanced Placement and IB schools") }}</a></p>
       </div>
       {% endif %}
+      {%- set here = fv.in_building %}
+      {% if here.special_ed or here.before_after %}
+      <div class="card" id="in-building">
+        <h3>{{ icon("school", "card-ic") }}{{ _("Board programs in this building") }}</h3>
+        <p class="small muted" style="margin:0 0 10px">{{ _("Programs {board} lists at this school on its own pages. No provincial list covers them.", board=s.board_name) }}</p>
+        {% if here.special_ed %}
+        <p class="small" style="margin:0 0 6px"><strong>{{ _("Special education classes") }}</strong></p>
+        {% for e in here.special_ed %}
+        <ul class="chips" data-in-building="special-ed">{% for c in e.classes %}<li class="chip-static">{{ c.type_label }}{% if c.label and c.label|lower != c.type_label|lower %}<span class="muted small"> · {{ c.label }}</span>{% endif %}</li>{% endfor %}</ul>
+        <p class="small muted" style="margin:6px 0 10px">{% if e.source_date %}{{ _h('Source: {board}, <a href="{url}" rel="noopener">{title}</a> ({year}), checked {checked}.', board=s.board_name, url=e.url, title=e.title, year=e.source_date, checked=e.verified) }}{% else %}{{ _h('Source: {board}, <a href="{url}" rel="noopener">{title}</a>, checked {checked}.', board=s.board_name, url=e.url, title=e.title, checked=e.verified) }}{% endif %}{% if e.stale %} <strong>{{ _("may be out of date: check the board’s page") }}</strong>{% endif %}</p>
+        {% endfor %}
+        <p class="small" style="margin:0 0 14px">{{ _h('<strong>Entry is decided by the board.</strong> A child is placed in a special education class through {board}’s Identification, Placement and Review Committee (IPRC), not by choosing or registering at this school. Classes can move from year to year.', board=s.board_name) }}</p>
+        {% endif %}
+        {% for e in here.before_after %}
+        <p class="small" style="margin:0 0 6px"><strong>{{ _("Before- and after-school program run by the board") }}</strong></p>
+        {% if e.options %}<ul class="chips" data-in-building="before-after"><li class="chip-static">{{ e.options_label }}</li></ul>{% endif %}
+        <p class="small" style="margin:10px 0 0">{{ _("{board} runs this program itself, so it may not be on the Ministry’s list of licensed child care. Registration, fees and hours are set by the board.", board=s.board_name) }}</p>
+        <p class="small muted" style="margin:6px 0 12px">{% if e.source_date %}{{ _h('Source: {board}, <a href="{url}" rel="noopener">{title}</a> ({year}), checked {checked}.', board=s.board_name, url=e.url, title=e.title, year=e.source_date, checked=e.verified) }}{% else %}{{ _h('Source: {board}, <a href="{url}" rel="noopener">{title}</a>, checked {checked}.', board=s.board_name, url=e.url, title=e.title, checked=e.verified) }}{% endif %}{% if e.stale %} <strong>{{ _("may be out of date: check the board’s page") }}</strong>{% endif %}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
       {%- set nut = s.programs.nutrition %}
       {% if nut %}
       <div class="card">
@@ -427,6 +448,7 @@
       <div class="card">
         <h3>{{ icon("child", "card-ic") }}{{ _("Special education") }}</h3>
         {% set sp = T.get("special_education", []) + T.get("seac", []) %}
+        {% if fv.in_building.special_ed %}<p class="small note-inline">{{ _h('{board} lists <a href="#in-building">special education classes in this building</a>. Entry is decided through the board’s IPRC.', board=info.board_name) }}</p>{% endif %}
         {% if sp %}{{ records(sp) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
         <p class="small" style="margin:8px 0 0">{{ _h('For everyone in Ontario: <a href="https://www.ontario.ca/page/special-education" rel="noopener">Special education in Ontario</a> (Ontario.ca) explains Individual Education Plans (IEPs), Identification, Placement and Review Committees (IPRCs) and parents’ rights, and the <a href="https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/special" rel="noopener">Ministry’s policy and resource guide</a> has the details.') }}</p>
       </div>
@@ -478,6 +500,7 @@
       {% else %}
       <p class="muted">{{ _("No licensed child care is listed at this school’s street address.") }}</p>
       {% endif %}
+      {% if fv.in_building.before_after %}<p class="small">{{ _h('{board} also lists <a href="#in-building">its own before- and after-school program</a> in this building.', board=s.board_name) }}</p>{% endif %}
       {% if s.earlyon_at_address %}
       <h3 style="font-size:1rem;margin:14px 0 4px">{{ _("EarlyON in this building") }}</h3>
       <ul class="list">{% for e in s.earlyon_at_address %}

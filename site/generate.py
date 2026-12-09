@@ -685,6 +685,7 @@ class Site:
         questions = family.visit_questions(s, info=info, badges=badges, offered=offered, class_status=cs,
                                            has_childcare_here=bool(s["childcare"]["at_address"]), sq=s.get("student_experience") or [])
         return {"offered": offered, "grade_span": family.grade_span_label(s.get("grades")), "badges": badges, "listed": listed,
+                "in_building": self.info.in_building(s),
                 "opened": family.opened_label(s.get("date_open")),
                 "info": info, "sq": sq, "cs_status": cs, "cs_text": cs_text, "prox_text": prox_text, "questions": questions,
                 "locator": self.env.globals["locators"].get(s["board_number"])}
