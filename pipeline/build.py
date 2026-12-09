@@ -786,8 +786,10 @@ def _build(clean: bool = False) -> dict:
     first_nation.finish(fn_schools, src_table, nearby_all, by_id_all)
     # colleges and universities never enter a school's figures: the nearest campuses go in post-secondary.json
     postsecondary.finish(ps["institutions"], src_table)
-    ps_near = postsecondary.nearest(schools + fn_schools, ps["institutions"])
-    rep.post_secondary = {**ps["report"], "secondary_schools_measured": len(ps_near)}
+    ps_near = postsecondary.nearest(schools + fn_schools, ps["institutions"], postsecondary.town_points(fsa_gdf))
+    n_postal = sum(1 for r in ps_near.values() for v in r.values() if len(v) > 3)
+    log(f"  nearest campuses: {len(ps_near)} high schools, {n_postal} answers measured to a campus's postal area (no pin yet)")
+    rep.post_secondary = {**ps["report"], "secondary_schools_measured": len(ps_near), "near_to_postal_area": n_postal}
     rep.count(sources.COLLEGE_ENROL_RESOURCE["id"], ps["report"]["colleges"], "public colleges (campuses checked against the records)")
     rep.count(sources.UNIV_ENROL_RESOURCE["id"], ps["report"]["universities"], "public universities (campuses checked against the records)")
     rep.count(sources.BPS_ENERGY_RESOURCE["id"], ps["report"]["from_energy_file"], "campus addresses taken from a named building row")

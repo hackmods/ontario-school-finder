@@ -1174,10 +1174,11 @@ class Site:
         out = {}
         for key, t in (("c", "college"), ("u", "university")):
             if key in n:
-                iid, ci, km = n[key]
+                iid, ci, km, *postal = n[key]  # a fourth item: the campus has no pin, measured to its postal area
                 inst = self.ps[iid]
                 c = inst["campuses"][ci]
-                out[t] = {"href": self.ps_href(inst), "name": self.ps_name(inst), "campus": c["name"], "main": c["kind"] == "main", "km": km, "city": c["city"]}
+                out[t] = {"href": self.ps_href(inst), "name": self.ps_name(inst), "campus": c["name"], "main": c["kind"] == "main", "km": km, "city": c["city"],
+                          "about": postal[0] if postal else None}
         return out or None
 
     def ps_rows(self, rows: list[dict]) -> list[dict]:
