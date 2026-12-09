@@ -277,3 +277,60 @@ def test_addresses_are_asked_the_way_the_geolocator_reads_them():
 ])
 def test_an_answer_on_another_street_is_never_a_pin(asked, answer, ok):
     assert ps.same_street(asked, answer) is ok
+
+
+# When the geolocator's address service doesn't know a campus street, its general search's OpenStreetMap features
+# place the pin, held to the same tests (Niagara College's Welland campus had no pin until 2026-12-09).
+WELLAND = (-79.26508, 43.01537)
+NIAGARA_ST = {"lat": 42.994119, "lon": -79.252681, "qualifier": "INTERPOLATED_POSITION", "title": "100 Niagara Street, City Of Welland, Ontario"}
+
+
+def _outline_around(lon, lat, metres=600):
+    from pyproj import Transformer
+    from shapely.geometry import Point
+    from pipeline import config
+    x, y = Transformer.from_crs(config.GEO_CRS, config.PROJECTED_CRS, always_xy=True).transform(lon, lat)
+    return {"L3C": Point(x, y).buffer(metres)}
+
+
+def _feature(name, lon, lat):
+    m = ps.geocoding.OSM_ADDRESS.search(name)
+    return {"name": name, "title": f"{m[1]} {m[2]}", "lat": lat, "lon": lon, "category": "Amenity"}
+
+
+def _cache(*features):
+    return {"100 Niagara College Boulevard, Welland, Ontario": [NIAGARA_ST],
+            "search:100 Niagara College Boulevard, Welland": list(features)}
+
+
+def test_an_openstreetmap_feature_at_the_address_places_the_campus_the_locate_service_cant():
+    hit, why = ps.place_campus("100 Niagara College Boulevard", "Welland", "L3C", _outline_around(*WELLAND),
+                               _cache(_feature("Niagara College, 100, Niagara College Boulevard", *WELLAND)), ("Niagara College", "Welland Campus"))
+    assert why == "" and hit["via"] == "osm" and (hit["lon"], hit["lat"]) == WELLAND
+
+
+def test_an_openstreetmap_feature_on_another_street_or_far_away_is_never_a_pin():
+    other = _feature("Something, 100, Niagara Street", *WELLAND)
+    far = _feature("Niagara College, 100, Niagara College Boulevard", -79.0, 43.3)
+    hit, why = ps.place_campus("100 Niagara College Boulevard", "Welland", "L3C", _outline_around(*WELLAND), _cache(other, far))
+    assert hit is None and "km from postal area L3C" in why
+
+
+def test_where_several_features_share_the_address_the_one_naming_the_institution_wins():
+    shop = _feature("Subway, 376, Wallbridge-Loyalist Road", -77.42991, 44.15588)
+    college = _feature("Loyalist College, 376, Wallbridge-Loyalist Road", -77.43026, 44.15719)
+    cache = {"376 Wallbridge-Loyalist Road, Belleville, Ontario": [], "search:376 Wallbridge-Loyalist Road, Belleville": [shop, college]}
+    outline = _outline_around(-77.43, 44.156)
+    hit, _ = ps.place_campus("376 Wallbridge-Loyalist Road", "Belleville", "L3C", outline, cache, ("Loyalist College", "Main Campus"))
+    assert hit["title"].startswith("Loyalist College")
+
+
+@pytest.mark.parametrize("name,title", [
+    ("Niagara College, 100, Niagara College Boulevard", "100 Niagara College Boulevard"),
+    ("Collège Boréal - Timmins Campus, 395, Thériault Boulevard", "395 Thériault Boulevard"),
+    ("School of Pharmacy, 10A, Victoria Street South", "10A Victoria Street South"),
+    ("Craig Street, Perth, Lanark County", None),  # a street, no house number: never an address
+])
+def test_a_features_own_address_is_read_from_the_end_of_its_name(name, title):
+    m = ps.geocoding.OSM_ADDRESS.search(name)
+    assert (f"{m[1]} {m[2]}" if m else None) == title

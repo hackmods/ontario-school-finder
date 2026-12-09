@@ -553,24 +553,63 @@ def _ask(query: str, cache: dict) -> list[dict]:
     return cache[query]
 
 
-def place_campus(address: str, city: str, fsa: str, fsa_proj, cache: dict) -> tuple[dict | None, str]:
-    """The geolocator's answer for a campus, or None and why. fsa_proj: FSA code -> outline in config.PROJECTED_CRS."""
+def _search(query: str, cache: dict) -> list[dict]:
+    key = "search:" + query  # the search's answers sit beside the locate answers, under their own key
+    if key in cache:
+        return cache[key]
+    found = geocoding.search(query, retries=3)
+    if found is None:
+        return []
+    cache[key] = found
+    return found
+
+
+def place_campus(address: str, city: str, fsa: str, fsa_proj, cache: dict, names: tuple[str, ...] = ()) -> tuple[dict | None, str]:
+    """The geolocator's answer for a campus, or None and why. fsa_proj: FSA code -> outline in config.PROJECTED_CRS.
+
+    The locate service first; when none of its answers is the street address, the geo.ca search's OpenStreetMap
+    features, held to the same tests (same number and street, in or beside the postal area). Several features can
+    share one address (a campus's buildings, a shop in it): one whose name has the institution's or campus's name
+    (names) wins, else the first."""
     from pyproj import Transformer
     from shapely.geometry import Point
     to_proj = Transformer.from_crs(config.GEO_CRS, config.PROJECTED_CRS, always_xy=True)
     outline = fsa_proj.get(fsa)
     why = "the geocoder found no street-level match"
+
+    def distance(h):
+        return outline.distance(Point(*to_proj.transform(h["lon"], h["lat"]))) if outline is not None else None
+
     for addr, c in query_forms(address, city):
         for h in _ask(f"{addr}, {c}, Ontario", cache):
             if not geocoding.address_level(h) or not geocoding.names_town(h["title"], city) or not same_street(addr, h["title"], city):
                 continue
-            d = outline.distance(Point(*to_proj.transform(h["lon"], h["lat"]))) if outline is not None else None
+            d = distance(h)
             if d is None:
                 why = "its postal area has no outline to check against"
                 continue
             if d <= BESIDE_M:
-                return {**h, "query": f"{addr}, {c}", "beside_m": round(d) if d else 0}, ""
+                return {**h, "query": f"{addr}, {c}", "beside_m": round(d) if d else 0, "via": "locate"}, ""
             why = f"the geocoder's street-level answer ({h['title']}) is {d / 1000:.1f} km from postal area {fsa}"
+    wanted = [geocoding.simple(n) for n in names if n]
+    for addr, c in query_forms(address, city):
+        good = []
+        for h in _search(f"{addr}, {c}", cache):
+            if not same_street(addr, h["title"], city):
+                continue
+            d = distance(h)
+            if d is None:
+                why = "its postal area has no outline to check against"
+                continue
+            if d > BESIDE_M:
+                why = f"the OpenStreetMap feature at that address ({h['name']}) is {d / 1000:.1f} km from postal area {fsa}"
+                continue
+            good.append((h, d))
+        if good:
+            named = [g for g in good if any(w and w in geocoding.simple(g[0]["name"]) for w in wanted)]
+            h, d = (named or good)[0]
+            return {"title": f"{h['name']} (OpenStreetMap)", "qualifier": "OSM", "lat": h["lat"], "lon": h["lon"],
+                    "query": f"{addr}, {c}", "beside_m": round(d) if d else 0, "via": "osm"}, ""
     return None, why
 
 
@@ -599,14 +638,14 @@ def build(fsa_gdf, log=print) -> dict:
             pc = c.get("postal_code")
             fsa = fsa_of(pc) if fsa_of(pc) in fsa_codes else None
             camp = {k: c.get(k) for k in ("mcu", "name", "kind", "partner_name", "affiliated", "status", "status_source", "address", "city", "postal_code", "source")}
-            camp.update({"fsa": fsa, "headcount": hc.out() if hc else {"n": 0, "note": None}, "lat": None, "lon": None, "pin": False})
+            camp.update({"fsa": fsa, "headcount": hc.out() if hc else {"n": 0, "note": None}, "lat": None, "lon": None, "pin": False, "pin_from": None})
             if c.get("address") and c["kind"] in PIN_KINDS and c["status"] == "open":
                 if not fsa:
                     unplaced.append({"id": inst["id"], "campus": c["name"], "why": "no postal code, so the point can't be checked against its postal area"})
                 else:
-                    hit, why = place_campus(c["address"], c["city"], fsa, fsa_proj, cache)
+                    hit, why = place_campus(c["address"], c["city"], fsa, fsa_proj, cache, (inst["name"], c["name"]))
                     if hit:
-                        camp.update({"lat": hit["lat"], "lon": hit["lon"], "pin": True})
+                        camp.update({"lat": hit["lat"], "lon": hit["lon"], "pin": True, "pin_from": hit["via"]})
                         if hit["beside_m"]:
                             beside.append({"id": inst["id"], "campus": c["name"], "fsa": fsa, "m": hit["beside_m"], "match": hit["title"]})
                     else:
@@ -720,7 +759,7 @@ def write(out_dir, geo_dir, institutions: list[dict], near: dict, report: dict) 
     with open(out_dir / "downloads" / "colleges-universities.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["institution", "type", "campus_ministry_name", "campus", "kind", "affiliated", "status", "address", "city", "postal_code",
-                    "lat", "lon", f"headcount_{report['latest_year']}", "headcount_note", "address_source"])
+                    "lat", "lon", f"headcount_{report['latest_year']}", "headcount_note", "address_source", "point_source"])
         for inst in institutions:
             for c in inst["campuses"]:
                 src = c.get("source") or {}
@@ -728,4 +767,5 @@ def write(out_dir, geo_dir, institutions: list[dict], near: dict, report: dict) 
                          else (f"{src['url']} (read {src['read']})" if src.get("url") else ""))
                 w.writerow([inst["name"], inst["type"], c["mcu"], c["name"], c["kind"], "yes" if c["affiliated"] else "", c["status"],
                             c["address"] or "", c["city"] or "", c["postal_code"] or "", c["lat"] if c["pin"] else "", c["lon"] if c["pin"] else "",
-                            "" if c["headcount"]["n"] is None else c["headcount"]["n"], c["headcount"]["note"] or "", where])
+                            "" if c["headcount"]["n"] is None else c["headcount"]["n"], c["headcount"]["note"] or "", where,
+                            {"locate": "NRCan geolocator", "osm": "OpenStreetMap via the NRCan geolocator search"}.get(c.get("pin_from"), "")])

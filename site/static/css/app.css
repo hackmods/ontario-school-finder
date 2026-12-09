@@ -1015,6 +1015,46 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .tiles .row-link .t { font-weight: 600; }
 .tiles .prog-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 [data-filter-item][hidden], [data-filter-group][hidden] { display: none; }
+/* colleges and universities: graduate cards two across (four make a square, never three and a lone fourth); the loan
+   default rate beside "Not published" on a wide screen; the campus table as one card per campus on a phone */
+.ps-kpis { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .ps-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ps-pair { display: grid; gap: 8px 40px; }
+.ps-pair > * { min-width: 0; }
+.ps-pair ul { padding-left: 1.2em; }
+@media (min-width: 1000px) { .ps-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.ps-unpinned { margin: 6px 0 0; color: var(--ink-2); }
+.ps-campuses .badge { white-space: normal; }
+@media (max-width: 719px) {
+  .ps-campuses thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ps-campuses, .ps-campuses tbody, .ps-campuses tr, .ps-campuses th, .ps-campuses td { display: block; }
+  .ps-campuses tr { padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .ps-campuses th, .ps-campuses td { padding: 0; border: 0; }
+  .ps-campuses td { margin-top: 6px; }
+  .ps-campuses td.n { text-align: left; }
+  .ps-campuses td.n::before { content: attr(data-label) ": "; color: var(--ink-3); font-size: .82rem; font-weight: 600; }
+  tbody tr:hover td { background: none; }
+}
+/* the index's places: every town with its campuses, packed in columns instead of one heading row per town */
+.ps-places { columns: 3 260px; column-gap: 28px; margin-top: 8px; }
+.ps-place { break-inside: avoid; padding: 10px 0 12px; border-top: 1px solid var(--line-2); }
+.ps-place h3 { font-size: 1rem; margin: 0 0 4px; }
+.ps-place h3 a { color: var(--ink); text-decoration: none; }
+.ps-place h3 a:hover { text-decoration: underline; }
+.ps-place ul { list-style: none; margin: 0; padding: 0; }
+.ps-place li { margin: 3px 0; line-height: 1.35; }
+.ps-place li a { font-weight: 600; }
+.ps-place li .s { display: block; color: var(--ink-3); font-size: .84rem; }
+.ps-top { display: grid; gap: 16px; }
+.ps-top > * { min-width: 0; }
+.ps-top .map { height: clamp(300px, 52vh, 460px); }
+/* wide: the map fills its column beside the note; absolute so the map's own canvas can't grow the row */
+@media (min-width: 980px) {
+  .ps-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .ps-top > :last-child { display: flex; flex-direction: column; }
+  .ps-top .map-shell { flex: 1 1 auto; min-height: 340px; }
+  .ps-top .map { position: absolute; inset: 0; height: auto; }
+}
 /* boards, postal areas and nearby places side by side when there is room */
 .around { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
 .around .card { margin: 0; scroll-margin-top: calc(var(--header-h) + 12px); }

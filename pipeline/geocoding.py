@@ -282,6 +282,42 @@ def ask(query: str, postal: str | None = None, retries: int = 1) -> list[dict] |
     return out
 
 
+# The geolocator's general search (the geo.ca search box) also answers with OpenStreetMap features (key "nominatim"),
+# which know campus streets the locate service doesn't ("100 Niagara College Boulevard, Welland": locate answers 100
+# Niagara Street, search answers "Niagara College, 100, Niagara College Boulevard"). A feature's name ends with its
+# own house number and street, so it can be held to the same same_street test as a locate answer.
+SEARCH = "https://geolocator.api.geo.ca/"
+OSM_ADDRESS = re.compile(r",\s*(\d+[A-Za-z]?),\s*([^,]+?)\s*$")
+
+
+def search(query: str, retries: int = 1) -> list[dict] | None:
+    """The OpenStreetMap features the geo.ca search answers for one query, in its order, each as {"name", "title",
+    "lat", "lon", "category"} with title "<number> <street>" read from the end of the feature's name; only Ontario
+    features that carry a house number. None when the service failed (not cached: ask again next run)."""
+    global _errors_in_a_row
+    if _errors_in_a_row >= STOP_AFTER_ERRORS:
+        return None
+    time.sleep(1.1)  # the same fair use as the locate service
+    try:
+        js = fetch.get_json(SEARCH, params={"q": query, "lang": "en"}, retries=retries)
+    except SourceUnavailable:
+        js = None
+    if not isinstance(js, list):
+        _errors_in_a_row += 1
+        return None
+    _errors_in_a_row = 0
+    out = []
+    for x in js:
+        if x.get("key") != "nominatim" or x.get("province") != "Ontario":
+            continue
+        m = OSM_ADDRESS.search(x.get("name") or "")
+        if not m or x.get("lat") is None or x.get("lng") is None:
+            continue
+        out.append({"name": x["name"], "title": f"{m[1]} {m[2]}", "lat": round(x["lat"], 6), "lon": round(x["lng"], 6),
+                    "category": x.get("category")})
+    return out
+
+
 _cache: dict | None = None
 _unsaved = 0
 

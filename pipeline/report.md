@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-09 05:25 UTC in 287 s.
+Generated 2026-12-09 17:49 UTC in 218 s.
 
 ## Output
 
@@ -42,38 +42,22 @@ Where a record differs from the Ministry's list (check whether the Ministry chan
 ## Colleges and universities (a directory; never in a school figure)
 
 - Institutions: **47** (24 colleges, 23 universities), enrolment year 2024-25
-- Campuses: **199**; placed on the map: **118**; addresses from the energy file: 34
+- Campuses: **199**; placed on the map: **134**; addresses from the energy file: 34
 - By kind: at-other-institution 15, campus 97, main 47, online 5, outside-ontario 1, partner 25, unclear 9
-- Secondary schools given a nearest college and university campus: 957; answers measured to a campus's postal area because it has no pin yet: 250
+- Secondary schools given a nearest college and university campus: 957; answers measured to a campus's postal area because it has no pin yet: 74
 - Records last checked: 2026-12-08
 
 Campuses with a confirmed address but no map pin:
 
 - algonquin-college: Heritage Institute - Perth Campus: the geocoder found no street-level match
-- canadore-college: College Drive: the geocoder found no street-level match
 - canadore-college: Aviation: the geocoder found no street-level match
-- canadore-college: Parry Sound: the geocoder found no street-level match
-- college-boreal: Timmins: the geocoder found no street-level match
-- conestoga-college: Doon: the geocoder's street-level answer (299 Doon Valley Drive, City Of Kitchener, Ontario) is 6.4 km from postal area N2G
+- conestoga-college: Doon: the OpenStreetMap feature at that address (Doon Valley / Pinnacle, 299, Doon Valley Drive) is 6.2 km from postal area N2G
 - confederation-college: Lake of the Woods: the geocoder found no street-level match
 - fanshawe-college: St. Thomas/Elgin Campus: the geocoder found no street-level match
-- fleming-college: Haliburton Campus: the geocoder found no street-level match
-- georgian-college: Barrie Downtown Campus: the geocoder found no street-level match
-- georgian-college: Owen Sound Campus: the geocoder found no street-level match
-- loyalist-college: Main Campus: the geocoder found no street-level match
-- niagara-college: Welland Campus: the geocoder found no street-level match
 - northern-college: Kirkland Lake Campus: the geocoder found no street-level match
 - seneca-polytechnic: Peterborough Campus: the geocoder found no street-level match
-- sheridan-college: Hazel McCallion: the geocoder found no street-level match
 - st-clair-college: South Campus: the geocoder found no street-level match
-- brock-university: Brock University: the geocoder found no street-level match
-- nipissing-university: Nipissing University: the geocoder found no street-level match
-- universite-de-l-ontario-francais: Université de l'Ontario français: the geocoder found no street-level match
 - university-of-guelph: Ridgetown College: no postal code, so the point can't be checked against its postal area
-- university-of-toronto: Emmanuel College: the geocoder found no street-level match
-- university-of-toronto: Knox College: the geocoder found no street-level match
-- university-of-waterloo: Kitchener - Pharmacy: the geocoder found no street-level match
-- york-university: York Markham Campus: the geocoder found no street-level match
 
 Pins just outside their own postal area (a big campus’s postal code can belong to the area next door; within 1500 m):
 
@@ -85,11 +69,14 @@ Pins just outside their own postal area (a big campus’s postal code can belong
 - fanshawe-college: Oxford Street Campus: 1249 m outside N5Y (1001 Fanshawe College Boulevard, City Of London, Ontario)
 - fanshawe-college: Oxford County Campus: 145 m outside N4V (369 Finkle Street, City Of Woodstock, Ontario)
 - fleming-college: Sutherland Campus: 222 m outside K9J (599 Brealey Drive, City Of Peterborough, Ontario)
+- loyalist-college: Main Campus: 665 m outside K8N (Loyalist College, 376, Wallbridge-Loyalist Road (OpenStreetMap))
 - mohawk-college: MOHAWK Wentworth Heights – Schlegel: 2 m outside L9B (1620 Upper Wentworth Street, City Of Hamilton, Ontario)
 - st-clair-college: Thames Campus: 313 m outside N7M (1001 Grand Avenue West, Municipality Of Chatham-Kent, Ontario)
 - st-lawrence-college: Kingston Campus: 1041 m outside K7L (100 Portsmouth Avenue, City Of Kingston, Ontario)
 - algoma-university: ALGOMA - Brampton: 2 m outside L6V (24 Queen Street East, City Of Brampton, Ontario)
+- brock-university: Brock University: 1041 m outside L2S (Goodman School of Business, 1812, Sir Isaac Brock Way (OpenStreetMap))
 - carleton-university: Carleton University: 111 m outside K1S (1125 Colonel By Drive, City Of Ottawa, Ontario)
+- universite-de-l-ontario-francais: Université de l'Ontario français: 53 m outside M5E (Université de l'Ontario français, 9, Lower Jarvis Street (OpenStreetMap))
 - wilfrid-laurier-university: Wilfrid Laurier University - Kitchener Campus: 117 m outside N2H (120 Duke Street West, City Of Kitchener, Ontario)
 
 Open campuses with no confirmed address yet (listed, no pin):
