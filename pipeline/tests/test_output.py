@@ -258,3 +258,20 @@ def test_child_care_and_earlyon_in_the_building(schools):
     with open(DATA / "downloads" / "schools.csv", encoding="utf-8") as fh:
         head = fh.readline()
     assert all(c in head for c in ("childcare_at_address", "before_after_school_care_at_address", "earlyon_at_address"))
+
+
+def test_postal_area_sites_name_their_school_building(schools):
+    """Postal-area lists point a child care or EarlyON site at the school whose building it is in."""
+    by_id = {s["bsid"]: s for s in schools}
+    tagged = 0
+    for p in (DATA / "fsa").glob("*.json"):
+        f = load(p)
+        for kind, here in (("childcare", "childcare"), ("earlyon", "earlyon")):
+            for x in f[kind]["sites"]:
+                if not x.get("school"):
+                    continue
+                tagged += 1
+                s = by_id[x["school"]["bsid"]]
+                names = [c["name"] for c in s["childcare"]["at_address"]] if here == "childcare" else [e["name"] for e in s["earlyon_at_address"]]
+                assert x["name"] in names, (p.name, x)
+    assert tagged >= 3000
