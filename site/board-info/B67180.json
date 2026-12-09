@@ -355,6 +355,332 @@
       "verified": "2026-11-26"
     }
   ],
+  "school_programs": [
+    {
+      "program": "board-before-after",
+      "title": "Extended Day Program & EarlyON (EDP school list)",
+      "url": "https://www.ocsb.ca/our-schools/child-care/",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "688193": {
+          "name": "Assumption School (Vanier)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "688738": {
+          "name": "St. Elizabeth Ann Seton School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "688878": {
+          "name": "St. Patrick School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "689130": {
+          "name": "St. Rose of Lima School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "689971": {
+          "name": "Good Shepherd School (Gloucester)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "695963": {
+          "name": "Chapel Hill Catholic School (Orleans)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "699241": {
+          "name": "Convent Glen Catholic School (Orleans)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "699896": {
+          "name": "Corpus Christi School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "700193": {
+          "name": "Divine Infant School (Orleans)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "700227": {
+          "name": "St. Cecilia School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "702385": {
+          "name": "St. Dominic School (Cumberland)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "707694": {
+          "name": "St. Michael School, Fitzroy (Fitzroy Harbour)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "707821": {
+          "name": "Our Lady of Mount Carmel School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "708267": {
+          "name": "St. Martin de Porres School (Kanata)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "708470": {
+          "name": "St. Leonard School (Manotick)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "708739": {
+          "name": "St. Mary School (Gloucester)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "711497": {
+          "name": "Holy Redeemer School (Kanata)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "720569": {
+          "name": "St. Michael School, Corkery (Carp)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "724530": {
+          "name": "Georges Vanier School (Kanata)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "729795": {
+          "name": "St. Isidore School (Kanata)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "731374": {
+          "name": "St. Gemma School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "740586": {
+          "name": "St. Catherine School (Metcalfe)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "741485": {
+          "name": "Holy Family School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "741680": {
+          "name": "St. Kateri Tekawitha School (Orleans)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "749168": {
+          "name": "Our Lady of Victory School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "750271": {
+          "name": "St. John Paul II School (Gloucester)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "751375": {
+          "name": "St. John XXIII School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "752193": {
+          "name": "Our Lady of Wisdom School (Orleans)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "753823": {
+          "name": "Our Lady of Fatima School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "773085": {
+          "name": "St. Anthony School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "775290": {
+          "name": "St. Augustine School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "779326": {
+          "name": "St. Bernard School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "780774": {
+          "name": "St. Brigid School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "785822": {
+          "name": "St. Daniel School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "789070": {
+          "name": "St. Elizabeth School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "796093": {
+          "name": "St. Gregory School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "804126": {
+          "name": "St. John the Apostle School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "821195": {
+          "name": "St. Marguerite d'Youville School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "835617": {
+          "name": "St. Monica School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "838912": {
+          "name": "St. Gabriel School (Kanata)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "845620": {
+          "name": "St. Philip School (Richmond)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "849260": {
+          "name": "St. Rita School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "849407": {
+          "name": "St. Benedict School (Nepean)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "856118": {
+          "name": "St. Thomas More School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "864609": {
+          "name": "Holy Cross School (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        }
+      }
+    }
+  ],
   "schools": {
     "688193": {
       "records": [

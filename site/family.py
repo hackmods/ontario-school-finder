@@ -55,6 +55,27 @@ PROGRAM_HELP = {
     "ib": "International Baccalaureate programmes: Primary Years (to about Grade 6), Middle Years (about Grades 6 to 10), the Diploma (Grades 11 and 12) and Career-related.",
 }
 
+# Programs a board itself says run inside a school building, from its own published lists (site/board-info
+# school_programs; docs/special-ed-sources.md): special education classes, where entry is decided by the board through
+# an Identification, Placement and Review Committee (IPRC), and before- and after-school programs the board runs
+# itself. They are not program badges: never a search flag, a Compare program or a "Sources differ" note.
+BUILDING_PROGRAMS = ("special-ed-class", "board-before-after")
+# Kinds of special education class, as boards group them (the board's own wording is kept next to it, in "label").
+SPECIAL_ED_TYPES = {
+    "gifted": "Gifted",
+    "autism": "Autism",
+    "intellectual": "Developmental or intellectual disability",
+    "learning": "Learning disability",
+    "behaviour": "Behaviour",
+    "language": "Language and communication",
+    "deaf-hh": "Deaf or hard of hearing",
+    "vision": "Blind or low vision",
+    "physical": "Physical or medical needs",
+    "multiple": "Multiple exceptionalities",
+    "general": "Special education class",
+}
+BEFORE_AFTER = {"before": "Before school", "after": "After school"}
+
 # How a missing value is described (never collapse these into "No" or an unexplained dash).
 COVERAGE = {
     "reported": "Reported",
@@ -215,9 +236,59 @@ class BoardInfo:
         """{program: {title, url, name_on_list, verified}} for programs the school's board lists it under."""
         out = {}
         for lst in self.lists.get(s["board_number"], []):
+            if lst["program"] in BUILDING_PROGRAMS:
+                continue
             if s["bsid"] in lst["schools"]:
                 out[lst["program"]] = {"title": lst["title"], "url": lst["url"], "name_on_list": lst["schools"][s["bsid"]], "verified": lst["verified"]}
         return out
+
+    def in_building(self, s: dict) -> dict:
+        """Programs the school's board lists in this building ({"special_ed": [...], "before_after": [...]}), one entry
+        per board list that names the school: the list's title, link, date checked and school year, the name as the
+        board wrote it, and the classes (kind, its label in the page's language, the board's own wording) or the
+        before/after options."""
+        out: dict[str, list] = {"special_ed": [], "before_after": []}
+        for lst in self.lists.get(s["board_number"], []):
+            row = lst["schools"].get(s["bsid"]) if lst["program"] in BUILDING_PROGRAMS else None
+            if not row:
+                continue
+            year = lst.get("source_date")  # "2026-27"; left out when the title already says it ("Plan 2026-2027")
+            if year and (year in lst["title"] or f"{year[:4]}-{year[:2]}{year[5:]}" in lst["title"]):
+                year = None
+            base = {"title": lst["title"], "url": lst["url"], "verified": lst["verified"], "source_date": year,
+                    "name_on_list": row["name"], "stale": (self.today - date.fromisoformat(lst["verified"])).days > self.refresh.get("rules", 365)}
+            if lst["program"] == "special-ed-class":
+                classes = []  # a board listing two identical classes at one school shows the kind once
+                for c in row["classes"]:
+                    c = {"type": c["type"], "type_label": _(SPECIAL_ED_TYPES[c["type"]]), "label": c.get("label") or ""}
+                    if c not in classes:
+                        classes.append(c)
+                out["special_ed"].append({**base, "classes": classes})
+            else:
+                opts = [o for o in ("before", "after") if o in row.get("options", [])]
+                out["before_after"].append({**base, "options": opts, "options_label": " · ".join(_(BEFORE_AFTER[o]) for o in opts)})
+        return out
+
+    def board_building(self, schools: list[dict]) -> dict:
+        """The same lists for a whole board page: each kind of special education class with the schools that have it,
+        the schools with a board-run before- or after-school program, and the board documents they come from."""
+        kinds: dict[str, dict] = {}
+        before_after, sources = [], {}
+        for s in sorted(schools, key=lambda s: s["name"]):
+            here = self.in_building(s)
+            for e in here["special_ed"]:
+                sources[e["url"]] = e
+                for c in e["classes"]:
+                    k = kinds.setdefault(c["type"], {"type": c["type"], "type_label": c["type_label"], "schools": []})
+                    if not any(x["bsid"] == s["bsid"] for x in k["schools"]):
+                        k["schools"].append({"bsid": s["bsid"], "name": s["name"]})
+            for e in here["before_after"]:
+                sources[e["url"]] = e
+                if not any(x["bsid"] == s["bsid"] for x in before_after):
+                    before_after.append({"bsid": s["bsid"], "name": s["name"], "options_label": e["options_label"]})
+        order = list(SPECIAL_ED_TYPES)
+        return {"special_ed": sorted(kinds.values(), key=lambda k: order.index(k["type"])), "before_after": before_after,
+                "sources": [{k: e[k] for k in ("title", "url", "verified", "source_date", "stale")} for e in sources.values()]}
 
     def for_board(self, board: str) -> dict:
         b = self.boards.get(board)

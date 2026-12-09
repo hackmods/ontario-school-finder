@@ -382,6 +382,534 @@
       "schools": {
         "931934": "Oakridge Secondary School (London)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Plan 2026-27 (PDF)",
+      "url": "https://media-002-ca.cdn.govstack.com/tvdsb-014-ca/media/epyg4t24/working-2026-27-spec-ed.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "106526": {
+          "name": "Chippewa Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "131377": {
+          "name": "Winchester Street Public School (Woodstock)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Elementary Autism Spectrum Disorder class"
+            },
+            {
+              "type": "general",
+              "label": "Elementary Transitions program"
+            }
+          ]
+        },
+        "170500": {
+          "name": "Elgin Court Public School (St Thomas)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary Transitions program"
+            }
+          ]
+        },
+        "203521": {
+          "name": "Forest City Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "218863": {
+          "name": "Sir Isaac Brock Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "245038": {
+          "name": "Harrisfield Public School (Ingersoll)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "302716": {
+          "name": "Knollwood Park Public School (London)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Elementary Autism Spectrum Disorder class"
+            }
+          ]
+        },
+        "318051": {
+          "name": "Lockes Public School (St Thomas)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Elementary Autism Spectrum Disorder class"
+            }
+          ]
+        },
+        "321370": {
+          "name": "Lord Nelson Public School (London)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary Transitions program"
+            }
+          ]
+        },
+        "378119": {
+          "name": "Mountsfield Public School (London)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Elementary Giftedness class"
+            }
+          ]
+        },
+        "381568": {
+          "name": "Mitchell Hepburn Public School (St Thomas)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "403377": {
+          "name": "North Meadows Elementary School (Strathroy)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary Transitions program"
+            }
+          ]
+        },
+        "438062": {
+          "name": "Laurie Hawkins Public School (Ingersoll)",
+          "classes": [
+            {
+              "type": "learning",
+              "label": "Elementary Accelerate class"
+            }
+          ]
+        },
+        "510700": {
+          "name": "Orchard Park Public School (London)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Elementary Giftedness class"
+            }
+          ]
+        },
+        "530212": {
+          "name": "St Georges Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "566225": {
+          "name": "University Heights Public School (London)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Elementary Autism Spectrum Disorder class"
+            }
+          ]
+        },
+        "579327": {
+          "name": "W Sherwood Fox Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "586970": {
+          "name": "Stoney Creek Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "602272": {
+          "name": "Westmount Public School (London)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary Transitions program"
+            }
+          ]
+        },
+        "605816": {
+          "name": "Wilfrid Jury Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "612707": {
+          "name": "Wilton Grove Public School (London)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Elementary Autism Spectrum Disorder class"
+            }
+          ]
+        },
+        "612766": {
+          "name": "Arthur Stringer Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "890073": {
+          "name": "A B Lucas Secondary School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "899305": {
+          "name": "Central Elgin Collegiate Institute (St Thomas)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "901644": {
+          "name": "Clarke Road Secondary School (London)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Secondary Autism Spectrum Disorder program"
+            },
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "902420": {
+          "name": "College Avenue Secondary School (Woodstock)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "904503": {
+          "name": "Lord Dorchester Secondary School (Dorchester)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "906581": {
+          "name": "East Elgin Secondary School (Aylmer)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "912824": {
+          "name": "Glencoe District High School (Glencoe)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "912956": {
+          "name": "Glendale High School (Tillsonburg)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "914908": {
+          "name": "H B Beal Secondary School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "918024": {
+          "name": "Huron Park Secondary School (Woodstock)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Secondary Autism Spectrum Disorder program"
+            },
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            },
+            {
+              "type": "general",
+              "label": "Secondary Transitions program"
+            }
+          ]
+        },
+        "918156": {
+          "name": "Ingersoll District Collegiate Institute (Ingersoll)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "923745": {
+          "name": "London Central Secondary School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "923877": {
+          "name": "London South Collegiate Institute (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "925560": {
+          "name": "Medway High School (Arva)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "927430": {
+          "name": "Montcalm Secondary School (London)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Secondary Autism Spectrum Disorder program"
+            },
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            },
+            {
+              "type": "deaf-hh",
+              "label": "Secondary d/Deaf and Hard of Hearing program"
+            },
+            {
+              "type": "general",
+              "label": "Secondary Transitions program"
+            }
+          ]
+        },
+        "931934": {
+          "name": "Oakridge Secondary School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "940437": {
+          "name": "Saunders Secondary School (London)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Secondary Autism Spectrum Disorder program"
+            },
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            },
+            {
+              "type": "general",
+              "label": "Secondary Transitions program"
+            }
+          ]
+        },
+        "941743": {
+          "name": "Sir Frederick Banting Secondary School (London)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Secondary Autism Spectrum Disorder program"
+            },
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "942162": {
+          "name": "Sir Wilfrid Laurier Secondary School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            },
+            {
+              "type": "general",
+              "label": "Secondary Transitions program"
+            }
+          ]
+        },
+        "944939": {
+          "name": "Parkside Collegiate Institute (St Thomas)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Secondary Autism Spectrum Disorder program"
+            },
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            },
+            {
+              "type": "general",
+              "label": "Secondary Transitions program"
+            }
+          ]
+        },
+        "945846": {
+          "name": "Strathroy District Collegiate Institute (Strathroy)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Secondary Autism Spectrum Disorder program"
+            },
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "952346": {
+          "name": "Westminster Secondary School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "954551": {
+          "name": "Woodstock Collegiate Institute (Woodstock)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Secondary Developmental Education class"
+            }
+          ]
+        },
+        "058416": {
+          "name": "Byron Somerset Public School (London)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Elementary Autism Spectrum Disorder class"
+            }
+          ]
+        },
+        "082759": {
+          "name": "Caradoc Public School (Mount Brydges)",
+          "classes": [
+            {
+              "type": "learning",
+              "label": "Elementary Accelerate class"
+            }
+          ]
+        },
+        "046639": {
+          "name": "Mary Wright Public School (Strathroy)",
+          "classes": [
+            {
+              "type": "learning",
+              "label": "Elementary Accelerate class"
+            },
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "011576": {
+          "name": "Algonquin Public School (Woodstock)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "011622": {
+          "name": "Annandale Public School (Tillsonburg)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        },
+        "026395": {
+          "name": "Ashley Oaks Public School (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Elementary Developmental Education class"
+            }
+          ]
+        }
+      }
     }
   ],
   "schools": {

@@ -206,8 +206,21 @@ def test_board_file_schema(path):
         assert re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", d["decided"]) and d["schools"] and d["match"], d["id"]
         assert d["kind"] == "decision" and d["topic"] in family.BoardInfo.TOPICS, d["id"]
     for lst in b.get("school_programs") or []:
-        assert lst["program"] in ("french-immersion", "extended-french", "ap", "ib") and lst["url"].startswith("https://") and lst["schools"]
+        assert lst["program"] in ("french-immersion", "extended-french", "ap", "ib", *family.BUILDING_PROGRAMS)
+        assert lst["url"].startswith("https://") and lst["schools"] and lst["title"].strip()
+        assert date.fromisoformat(lst["verified"]) <= date.today()
+        assert re.fullmatch(r"\d{4}-\d{2}", lst.get("source_date", "2026-27")), f"{b['board']}: source_date is a school year (2026-27)"
         assert all(re.fullmatch(r"\d{6}", x) for x in lst["schools"])
+        for bsid, row in lst["schools"].items():
+            if lst["program"] == "special-ed-class":
+                # where the class is and what kind, never who may join it (the board decides, through an IPRC)
+                assert row["name"].strip() and row["classes"], f"{b['board']} {bsid}: name and classes"
+                assert all(c["type"] in family.SPECIAL_ED_TYPES for c in row["classes"]), f"{b['board']} {bsid}: class type"
+                assert set(row) <= {"name", "classes"}, f"{b['board']} {bsid}: only name and classes"
+            elif lst["program"] == "board-before-after":
+                assert row["name"].strip() and set(row.get("options", [])) <= {"before", "after"}, f"{b['board']} {bsid}"
+            else:
+                assert isinstance(row, str) and row.strip(), f"{b['board']} {bsid}: the name as the board lists it"
     if DISTRICT.fullmatch(b["board"]):
         missing = set(family.BoardInfo.TOPICS) - {r["topic"] for r in b["records"]}
         assert not missing, f"{b['board']}: no record for {sorted(missing)} (use kind not_found when the board doesn't publish it)"
@@ -251,3 +264,66 @@ def test_entry_grades_join_every_immersion_entry_point():
     assert family.grade_words(["K", "4"]) == "Senior kindergarten or Grade 4"
     assert family.entry_grades(recs, "extended-french") == ["7"]
     assert family.entry_grades([{"topic": "program"}]) is None
+
+
+def _info_with(tmp_path, lists):
+    (tmp_path / "_meta.json").write_text(json.dumps({"refresh_days": {"dates": 90, "contacts": 180, "rules": 365, "plans": 365}}), encoding="utf-8")
+    (tmp_path / "B99998.json").write_text(json.dumps({"board": "B99998", "name": "Test DSB", "short": "Test DSB", "checked": "2026-12-08",
+                                                     "records": [], "school_programs": lists}), encoding="utf-8")
+    return family.BoardInfo(tmp_path, today=date(2026, 12, 8))
+
+
+SPECIAL_ED = {"program": "special-ed-class", "title": "Special Education Plan", "url": "https://example.ca/sep.pdf",
+              "source_date": "2026-27", "verified": "2026-12-08",
+              "schools": {"123456": {"name": "Maple PS (Town)", "classes": [{"type": "gifted", "label": "Gifted, Grades 4-8"},
+                                                                            {"type": "autism", "label": "ASD"}]}}}
+BEFORE_AFTER = {"program": "board-before-after", "title": "Extended Day Program locations", "url": "https://example.ca/edp",
+                "verified": "2025-10-01", "schools": {"123456": {"name": "Maple PS", "options": ["after", "before"]}}}
+
+
+def test_board_programs_in_the_building_come_with_their_source(tmp_path):
+    info = _info_with(tmp_path, [SPECIAL_ED, BEFORE_AFTER])
+    s = {**school(), "bsid": "123456", "board_number": "B99998"}
+    here = info.in_building(s)
+    [sp] = here["special_ed"]
+    assert sp["url"] == SPECIAL_ED["url"] and sp["source_date"] == "2026-27" and sp["verified"] == "2026-12-08" and not sp["stale"]
+    assert [(c["type"], c["type_label"], c["label"]) for c in sp["classes"]] == [("gifted", "Gifted", "Gifted, Grades 4-8"), ("autism", "Autism", "ASD")]
+    [ba] = here["before_after"]
+    assert ba["options"] == ["before", "after"] and ba["options_label"] == "Before school · After school"
+    assert ba["source_date"] is None and ba["stale"] is True  # checked more than a year before "today"
+    assert info.in_building({**s, "bsid": "654321"}) == {"special_ed": [], "before_after": []}
+    # the school year is said once: not again after a title that already gives it
+    titled = _info_with(tmp_path, [{**SPECIAL_ED, "title": "Special Education Plan 2026-2027"}])
+    assert titled.in_building(s)["special_ed"][0]["source_date"] is None
+
+
+def test_board_programs_in_the_building_are_not_program_badges(tmp_path):
+    """A special education class is placed by the board's IPRC, not chosen: never a badge, a search flag or "Sources differ"."""
+    ap = {"program": "ap", "title": "AP", "url": "https://example.ca/ap", "verified": "2026-12-08", "schools": {"123456": "Maple PS (Town)"}}
+    info = _info_with(tmp_path, [SPECIAL_ED, BEFORE_AFTER, ap])
+    s = {**school(), "bsid": "123456", "board_number": "B99998", "level": "secondary", "programs": {}}
+    listed = info.board_listed(s)
+    assert set(listed) == {"ap"}
+    assert {b["key"] for b in family.program_badges(s, listed)} == {"ap"}
+
+
+def test_every_class_kind_and_option_has_a_french_label():
+    fr = {}
+    for p in (ROOT / "site" / "i18n" / "fr").glob("*.json"):
+        fr.update(json.loads(p.read_text(encoding="utf-8")))
+    for label in [*family.SPECIAL_ED_TYPES.values(), *family.BEFORE_AFTER.values()]:
+        assert fr.get(label), f"no French for {label!r}"
+
+
+def test_board_page_lists_schools_by_kind_of_class(tmp_path):
+    second = {**SPECIAL_ED, "schools": {**SPECIAL_ED["schools"], "222222": {"name": "Birch PS", "classes": [{"type": "autism"}, {"type": "autism"}]}}}
+    info = _info_with(tmp_path, [second, BEFORE_AFTER])
+    schools = [{**school(), "bsid": "123456", "name": "Maple PS", "board_number": "B99998"},
+               {**school(), "bsid": "222222", "name": "Birch PS", "board_number": "B99998"},
+               {**school(), "bsid": "333333", "name": "Cedar PS", "board_number": "B99998"}]
+    b = info.board_building(schools)
+    # in the order of SPECIAL_ED_TYPES, schools by name, each school once per kind
+    assert [(k["type"], [x["name"] for x in k["schools"]]) for k in b["special_ed"]] == [("gifted", ["Maple PS"]), ("autism", ["Birch PS", "Maple PS"])]
+    assert [(x["bsid"], x["options_label"]) for x in b["before_after"]] == [("123456", "Before school · After school")]
+    assert {e["url"] for e in b["sources"]} == {SPECIAL_ED["url"], BEFORE_AFTER["url"]}
+    assert info.board_building(schools[2:]) == {"special_ed": [], "before_after": [], "sources": []}

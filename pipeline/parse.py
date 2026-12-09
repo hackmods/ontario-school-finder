@@ -210,6 +210,37 @@ def clean_text(v) -> str | None:
     return s or None
 
 
+# Street words written several ways in the Ministry files ("Street"/"St", "Avenue"/"Ave"/"Av", "North"/"N").
+_STREET_WORDS = {
+    "street": "st", "avenue": "ave", "av": "ave", "road": "rd", "drive": "dr", "boulevard": "blvd", "boul": "blvd",
+    "crescent": "cres", "cr": "cres", "court": "crt", "ct": "crt", "place": "pl", "lane": "ln", "trail": "trl",
+    "parkway": "pkwy", "highway": "hwy", "circle": "cir", "square": "sq", "terrace": "terr", "concession": "conc",
+    "sideroad": "sdrd", "chemin": "ch", "north": "n", "south": "s", "east": "e", "west": "w", "nord": "n", "sud": "s",
+    "est": "e", "ouest": "o", "saint": "st", "mount": "mt",
+}
+
+
+def street_key(address: str | None) -> tuple[str, str] | None:
+    """(street number, street name in one spelling) for matching two lists' addresses: "55 Elm Street, Unit 2"
+    and "55 Elm St." give ("55", "elm st"). None when there is no leading street number."""
+    if not address:
+        return None
+    a = re.sub(r"[.,#'’]", " ", address.lower())
+    m = re.match(r"\s*(\d+)[a-z]?(?:-\d+)?\s+(.+)", a)
+    if not m:
+        return None
+    rest = re.split(r"\b(?:unit|suite|room|rm|box|p\s*o|rr|r\s*r)\b", m.group(2))[0]
+    words = [_STREET_WORDS.get(w, w) for w in rest.split()]
+    return (m.group(1), " ".join(words)) if words else None
+
+
+def place_key(city: str | None) -> str | None:
+    """A city or town name as lower-case ASCII letters only ("St. Catharines" -> "stcatharines"), for matching
+    addresses. Both lists go through the same function, so dropped accents drop the same way on each side."""
+    k = re.sub(r"[^a-z]", "", (city or "").lower())
+    return k or None
+
+
 # A phrase ending in "School", said twice in a row: "Glenwood School School",
 # "B Davison Secondary School Secondary School", "Forest City Public School Public School".
 _REPEATED_SCHOOL = re.compile(r"\b((?:[\w'’.-]+ ){0,2}School) \1\b", re.IGNORECASE)
