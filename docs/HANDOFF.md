@@ -38,6 +38,22 @@ Map, and the nearest campuses on every high school page. Method and yearly refre
   names ontariocolleges.ca, OUAC and OSAP, which refuse automated reading (as above); its dual credit, co-op and
   OYAP line only asks questions and states nothing about them.
 
+## Child care and EarlyON in the building (2026-12-08, PR #47)
+
+`pipeline/build.in_school_building` places a licensed child care site or EarlyON centre in a school when it has the
+same postal code and street number, or the same street number, street and city (`parse.street_key`,
+`parse.place_key`). Build of 2026-12-09: 3,147 schools with child care in the building (361 more than the
+postal-code rule alone), 2,931 with licensed before/after care (from the Ministry's program options), 424 with an
+EarlyON centre. Rules: [DECISIONS.md](DECISIONS.md).
+
+- **Check a sample after any change to the matcher or a new child care file:**
+  `.venv/Scripts/python scripts/in_building_spot_check.py` prints random street-rule matches to read by eye (all 20
+  were real on 2026-12-08; most carry the school's name).
+- EarlyON inside First Nation community buildings is not matched (community data isn't matched on this site).
+- The French for the new wording is machine-translated like the rest; a person should read a live school page.
+- **Ideas not built**: bell times, feeder schools, lunch and recess times, the secondary timetable model. Research
+  and effort: [bell-times.md](bell-times.md).
+
 ## Special education classes and board-run before/after school (2026-12-08)
 
 Collected for 22 boards (319 schools) and 7 boards (112 schools); every board's outcome is in
@@ -51,8 +67,10 @@ Collected for 22 boards (319 schools) and 7 boards (112 schools); every board's 
 - **Re-check each fall**: plans are posted for the new school year between June and December; classes move. Lists
   are flagged "may be out of date" a year after `verified`.
 - Windsor-Essex Catholic's site (wecdsb.ca) served a parked-domain page for every URL on 2026-12-08: check its links.
-- Next steps worth doing: a board page section listing its schools with classes; a search filter only if families
-  ask (placement is the board's decision, so a filter could suggest a choice that isn't theirs).
+- Done since: board pages list their schools by kind of class (#48), and board-run before/after programs count in
+  the before/after filter and Compare row next to licensed sites (#53, index flag `bab`). Special education classes
+  stay out of filters and Compare unless families ask (placement is the board's decision, so a filter could suggest a
+  choice that isn't theirs).
 
 ## AP and IB tags (2026-12-03)
 
@@ -326,13 +344,18 @@ Reviewed and not worth doing now (2026-11-26):
   the map silently doesn't load.
 
 ### Tooling on Windows
-- Shell edits (`node -e`, heredocs) strip `\` and `$`: regexes and template literals came out broken
-  three times. Use a real file editor for those.
+- Shell edits (`node -e`, heredocs, `sed`) strip `\` and `$`: regexes and template literals came out broken
+  four times. Use a real file editor for those. On 2026-12-08 `\b` in a `compare.js` regex was saved as a backspace
+  character, so Compare said "None listed" everywhere while every test passed; in Git Bash,
+  `grep -l "$(printf '[\001-\010]')" site/static/js/*.js` finds such characters (`grep -P` doesn't work there).
 - Never pipe Python into `python -` from a heredoc: it hangs. Write a script file, and run it with `PYTHONPATH=.`
   from the repo root if it imports `pipeline`.
-- Worktrees: copy `site/data` and `pipeline/cache` in, use the main checkout's `.venv`, and make
-  `node_modules` a junction. Before `git worktree remove`, run `cmd //c rmdir <worktree>\node_modules` and move the
-  shell out of the folder, or the delete fails with "Permission denied".
+- Worktrees: copy `site/data` and `pipeline/cache` in, use the main checkout's `.venv` by absolute path, and run
+  `npm ci` in the worktree (a few seconds). Don't junction `node_modules` to the main checkout:
+  `git worktree remove --force` can empty a junction's target. If one exists, run `cmd //c rmdir <worktree>\node_modules`
+  first, and move the shell out of the folder, or the delete fails with "Permission denied".
+- The desktop app's browser preview reads `~/Projects/.claude/launch.json`, not the worktree's: add a temporary entry
+  there (with `cwd` set to the worktree) and remove it afterwards.
 - Playwright against another port: `BASE_URL=http://127.0.0.1:<port> npx playwright test`.
 
 ### Git and PRs
@@ -342,8 +365,16 @@ Reviewed and not worth doing now (2026-11-26):
   shared lines by hand.
 
 ### Deploying
-- There is no staging. Deploy only from the main checkout, level with `origin/main`. A stale checkout
-  would roll production back.
+- There is no staging. Deploy only what is level with `origin/main`. A stale checkout would roll production back.
+- **Several sessions share the main checkout (2026-12-09).** One session's `publish.sh` packed `site/dist` while
+  another's `generate.py` was rewriting it (publish stopped at a missing `build.json`, nothing shipped); a second try
+  was refused with "app is currently in a building process" because a third session was deploying a newer main. So:
+  - before deploying, look for other `generate.py`, `check.sh`, `publish.sh` or `pipeline.build` processes and for
+    new merges to `origin/main`;
+  - deploy from a clean detached worktree at `origin/main` (copy `pipeline/cache`, `npm ci`, run the main checkout's
+    `.venv` by absolute path, then the steps in `scripts/publish.sh`), not from a checkout others build in;
+  - after a deploy, if `build.json` shows a time that isn't yours, diff a few live JS/CSS files against your
+    `site/dist` (strip `\r` first) to see whose build is live, and never redeploy an older main over a newer one.
 - **Caching (fixed 2026-11-26).** Before this, only each page's entry script had a `?v=`. The modules it
   imports (`./lib.js`, `./search.js`) and the data it fetched were cached for an hour, and the map
   library for 30 days, so after a deploy returning visitors could run new pages on old code or data.
