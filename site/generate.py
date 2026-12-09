@@ -290,6 +290,8 @@ class Site:
         self.env.filters["listing"] = listing
         self.env.filters["grades"] = grades_text
         self.env.filters["date_text"] = date_text
+        # an ISO date as the site writes dates elsewhere ("December 3, 2026"); anything else passes through
+        self.env.filters["long_date"] = lambda v: human_date(v) if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v) else (v or "")
         self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)
         self.env.globals["ap_year"] = family.AP_YEAR
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
@@ -720,7 +722,7 @@ class Site:
         listed = self.info.board_listed(s)
         out = {"lang": (s.get("language") or "")[:1], "fi": 1 if f.get("immersion") else 0, "ef": 1 if f.get("extended") else 0,
                "sh": len(sh["sectors"]) if sh else 0, "ap": len(ap["courses"]) if ap else 0, "ib": ",".join(ib["programmes"]) if ib else "",
-               **self.board_flags(listed)}
+               **self.board_flags(listed), **self.building_flags(s)}
         return {k: v for k, v in out.items() if v}
 
     # Search-index and map-point flags for programs a school's board lists it under (from site/board-info),
@@ -729,6 +731,12 @@ class Site:
 
     def board_flags(self, listed: dict) -> dict:
         return {flag: 1 for prog, flag in self.BOARD_FLAGS.items() if prog in listed}
+
+    def building_flags(self, s: dict) -> dict:
+        """bab = the board lists a before- or after-school program it runs itself in this building (site/board-info
+        board-before-after), so the before/after filter finds it next to licensed sites (ba). Special education classes
+        get no flag: a child is placed in one by the board's IPRC, not by choosing a school."""
+        return {"bab": 1} if self.info.in_building(s)["before_after"] else {}
 
     def board_records(self, board: str) -> dict:
         return self.info.for_board(board)
@@ -742,7 +750,7 @@ class Site:
         n = 0
         for r in idx:
             s = self.schools.get(r["id"])
-            flags = self.board_flags(self.info.board_listed(s)) if s else {}
+            flags = {**self.board_flags(self.info.board_listed(s)), **self.building_flags(s)} if s else {}
             if flags:
                 r.update(flags)
                 n += 1
@@ -766,6 +774,8 @@ class Site:
                 "fi_entry": fi_entry, "opened": family.opened_label(s.get("date_open")),
                 "fi_page": next(({"url": r["url"], "title": r["title"]} for r in T.get("program", []) if r.get("program") == "french-immersion"), None),
                 "transfer": next(({"url": r["url"], "title": r["title"], "kind": r["kind"]} for r in T.get("transfer", [])), None),
+                # before/after programs the board runs itself here (Compare's before/after row, next to licensed sites)
+                "board_before_after": [{"url": e["url"], "title": e["title"], "options": e["options"]} for e in self.info.in_building(s)["before_after"]],
             }}
             (DIST / "data" / "schools" / f"{s['bsid']}.json").write_text(json.dumps(s_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         return n
@@ -1167,6 +1177,12 @@ class Site:
                               "verified": lst["verified"], "n": len(lst["schools"])}
                              for num, lists in self.info.lists.items() if num in by_number for lst in lists if lst["program"] in ("ap", "ib")),
                             key=lambda r: (plain(r["name"]), r["program"]))
+        # the headline figures above the guide's table: publicly funded schools by program, private schools, boards with a list
+        apib_totals = {"ap": sum(1 for r in apib if r["ap"] or r["ap_board"]), "ib": sum(1 for r in apib if r["ib"] or r["ib_board"]),
+                       "private": len(apib_private), "boards": len({r["number"] for r in apib_lists})}
+        apib_board_lists = {}  # one card per board, its AP and IB lists inside, in the same A to Z order
+        for r in apib_lists:
+            apib_board_lists.setdefault(r["number"], {"number": r["number"], "name": r["name"], "lists": []})["lists"].append(r)
         pages = [
             ("reading-eqao-results", "guide-eqao.html", _("How to read EQAO results"), _("What the Grade 3, 6, 9 and 10 assessments measure, what “provincial standard” means, why small schools swing, and why 2021-22 started a new trend line.")),
             ("comparing-schools-without-rankings", "guide-rankings.html", _("Comparing schools without rankings"), _("Why this site doesn’t rank schools, what EQAO says about rankings, and four fairer ways to compare.")),
@@ -1179,7 +1195,7 @@ class Site:
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
-                        apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists,
+                        apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
                         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",

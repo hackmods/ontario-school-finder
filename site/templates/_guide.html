@@ -1,4 +1,5 @@
 {# Shared frame for a guide: heading, a readable column, and an aside with the other guides. #}
+{%- from "_icons.html" import icon -%}
 {% macro head(title, lede) %}
 <div class="page-head"><div class="wrap">
   <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/guides/') }}">{{ _("Guides") }}</a></li><li aria-current="page">{{ title }}</li></ol>
@@ -16,6 +17,18 @@
     <ul class="mini-links">{% for g in guides %}<li><a href="{{ u('/guides/' ~ g.slug ~ '/') }}">{{ g.title }}</a></li>{% endfor %}</ul>
   </div>
 </aside>
+{% endmacro %}
+
+{# The end of a full-width guide (one with no aside): the other guides as cards, so the page doesn't stop at its sources. #}
+{% macro more(guides) %}
+<section class="block guide-more" aria-labelledby="more-guides"><div class="wrap">
+  <h2 id="more-guides">{{ _("More guides") }}</h2>
+  <div class="around">
+    {% for g in guides %}
+    <a class="card guide-card" href="{{ u('/guides/' ~ g.slug ~ '/') }}"><h3>{{ g.title }}</h3><p>{{ g.desc }}</p><span class="guide-go">{{ _("Read the guide") }} {{ icon("chev", "chev") }}</span></a>
+    {% endfor %}
+  </div>
+</div></section>
 {% endmacro %}
 
 {% macro sources(items) %}
