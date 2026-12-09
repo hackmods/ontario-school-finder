@@ -31,3 +31,15 @@ def test_school_link_list_is_well_formed():
     for bsid, v in links["schools"].items():
         assert re.fullmatch(r"\d{6}", bsid)
         assert v["status"] in ("dead", "parked", "unrelated") and v["detail"] and v["url"].startswith("http")
+
+
+def test_every_census_field_has_statcans_name_and_a_renamed_id_stops_the_build():
+    from pipeline import loaders
+    from pipeline.fetch import SchemaChanged
+    assert {c for _, c, _, _, _ in sources.CENSUS_FIELDS} <= set(sources.CENSUS_NAMES)
+    def xml(names):
+        codes = "".join(f'<structure:Code id="{k}"><common:Name xml:lang="en">{v}</common:Name></structure:Code>' for k, v in names.items())
+        return f"<x>{codes}</x>"
+    loaders.check_census_names(xml({**sources.CENSUS_NAMES, "2024": "Bachelor&#8217;s degree or higher"}))  # curly apostrophe is fine
+    with pytest.raises(SchemaChanged, match="2022"):
+        loaders.check_census_names(xml({**sources.CENSUS_NAMES, "2022": "Master's degree"}))

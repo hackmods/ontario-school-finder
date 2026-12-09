@@ -273,7 +273,14 @@ def visit_questions(s: dict, *, info: dict, badges: list[dict], offered: list[st
         q.append(_("If we want a school other than our area school, how do we ask, by when, and who decides?"))
     else:
         q.append(_("Is this the school for our address? How are requests to attend another school handled?"))
-    if has_childcare_here:
+    if s.get("level") == "secondary":
+        # No open list says which schools offer dual credit, co-op or OYAP, so families ask; before- and
+        # after-school care is a question for younger children.
+        if "shsm" in keys:
+            q.append(_("Does the school offer dual credit courses with a college, cooperative education (co-op) or the Ontario Youth Apprenticeship Program (OYAP), and how do students join a Specialist High Skills Major?"))
+        else:
+            q.append(_("Does the school offer dual credit courses with a college, cooperative education (co-op) or the Ontario Youth Apprenticeship Program (OYAP), and how do students sign up?"))
+    elif has_childcare_here:
         q.append(_("How do we register for the child care at the school, and is there before- and after-school care for my child's age?"))
     else:
         q.append(_("Is there before- and after-school care nearby, and how do families register?"))
