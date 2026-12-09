@@ -313,3 +313,17 @@ def test_every_class_kind_and_option_has_a_french_label():
         fr.update(json.loads(p.read_text(encoding="utf-8")))
     for label in [*family.SPECIAL_ED_TYPES.values(), *family.BEFORE_AFTER.values()]:
         assert fr.get(label), f"no French for {label!r}"
+
+
+def test_board_page_lists_schools_by_kind_of_class(tmp_path):
+    second = {**SPECIAL_ED, "schools": {**SPECIAL_ED["schools"], "222222": {"name": "Birch PS", "classes": [{"type": "autism"}, {"type": "autism"}]}}}
+    info = _info_with(tmp_path, [second, BEFORE_AFTER])
+    schools = [{**school(), "bsid": "123456", "name": "Maple PS", "board_number": "B99998"},
+               {**school(), "bsid": "222222", "name": "Birch PS", "board_number": "B99998"},
+               {**school(), "bsid": "333333", "name": "Cedar PS", "board_number": "B99998"}]
+    b = info.board_building(schools)
+    # in the order of SPECIAL_ED_TYPES, schools by name, each school once per kind
+    assert [(k["type"], [x["name"] for x in k["schools"]]) for k in b["special_ed"]] == [("gifted", ["Maple PS"]), ("autism", ["Birch PS", "Maple PS"])]
+    assert [(x["bsid"], x["options_label"]) for x in b["before_after"]] == [("123456", "Before school · After school")]
+    assert {e["url"] for e in b["sources"]} == {SPECIAL_ED["url"], BEFORE_AFTER["url"]}
+    assert info.board_building(schools[2:]) == {"special_ed": [], "before_after": [], "sources": []}

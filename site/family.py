@@ -269,6 +269,27 @@ class BoardInfo:
                 out["before_after"].append({**base, "options": opts, "options_label": " · ".join(_(BEFORE_AFTER[o]) for o in opts)})
         return out
 
+    def board_building(self, schools: list[dict]) -> dict:
+        """The same lists for a whole board page: each kind of special education class with the schools that have it,
+        the schools with a board-run before- or after-school program, and the board documents they come from."""
+        kinds: dict[str, dict] = {}
+        before_after, sources = [], {}
+        for s in sorted(schools, key=lambda s: s["name"]):
+            here = self.in_building(s)
+            for e in here["special_ed"]:
+                sources[e["url"]] = e
+                for c in e["classes"]:
+                    k = kinds.setdefault(c["type"], {"type": c["type"], "type_label": c["type_label"], "schools": []})
+                    if not any(x["bsid"] == s["bsid"] for x in k["schools"]):
+                        k["schools"].append({"bsid": s["bsid"], "name": s["name"]})
+            for e in here["before_after"]:
+                sources[e["url"]] = e
+                if not any(x["bsid"] == s["bsid"] for x in before_after):
+                    before_after.append({"bsid": s["bsid"], "name": s["name"], "options_label": e["options_label"]})
+        order = list(SPECIAL_ED_TYPES)
+        return {"special_ed": sorted(kinds.values(), key=lambda k: order.index(k["type"])), "before_after": before_after,
+                "sources": [{k: e[k] for k in ("title", "url", "verified", "source_date", "stale")} for e in sources.values()]}
+
     def for_board(self, board: str) -> dict:
         b = self.boards.get(board)
         if not b:

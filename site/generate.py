@@ -908,7 +908,7 @@ class Site:
                     "board": b["number"], "system": b["system"]}
         places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
         board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
-        self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools),
+        self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools), building=self.info.board_building(schools),
                     card={"file": f"b/{b['number']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": b["name"],
                           "s": _("1 school") if len(schools) == 1 else _("{n} schools", n=i18n.num(len(schools))), "m": _(b.get("system_label") or ""), "sys": b.get("system")},
                     crumbs=[(_("School boards"), "/boards/"), (b["name"], None)],

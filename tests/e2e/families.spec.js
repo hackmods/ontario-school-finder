@@ -154,6 +154,15 @@ test.describe("school page for families", () => {
     await expect(card).toContainText("comité d’identification, de placement et de révision (CIPR)");
   });
 
+  test("the board page lists its schools by kind of class, linking each school", async ({ page }) => {
+    await page.goto("/board/B66044/"); // Thames Valley DSB
+    const card = page.locator("#families #in-building");
+    await expect(card).toContainText("Board programs by school building");
+    await expect(card.locator("summary").filter({ hasText: "Autism" })).toHaveCount(1);
+    await expect(card.locator("details").filter({ hasText: "Autism" }).locator('a[href="/school/131377/#in-building"]')).toHaveCount(1);
+    await expect(card).toContainText("not by choosing or registering at a school");
+  });
+
   test("no board list naming the school: no in-building card, and no claim that there is none", async ({ page }) => {
     await page.goto(`/school/${PP}/`);
     await expect(page.locator("#in-building")).toHaveCount(0);
