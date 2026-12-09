@@ -290,6 +290,8 @@ class Site:
         self.env.filters["listing"] = listing
         self.env.filters["grades"] = grades_text
         self.env.filters["date_text"] = date_text
+        # an ISO date as the site writes dates elsewhere ("December 3, 2026"); anything else passes through
+        self.env.filters["long_date"] = lambda v: human_date(v) if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v) else (v or "")
         self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)
         self.env.globals["ap_year"] = family.AP_YEAR
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)

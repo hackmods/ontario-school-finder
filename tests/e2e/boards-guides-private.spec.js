@@ -126,6 +126,9 @@ test.describe("guides", () => {
     await expect(maclachlan.locator(".badge")).toHaveText(["Primary Years", "Middle Years"]);
     await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", "https://apcourseaudit.inflexion.org/ledger/");
     await expect(page.locator(".guide-sources a").nth(1)).toHaveAttribute("href", "https://www.ibschoolsofontario.ca/schools/");
+    // dates read the way the rest of the site writes them, not as ISO
+    await expect(page.locator(".guide-sources li").first()).toContainText(/read on [A-Z][a-z]+ \d{1,2}, \d{4}\./);
+    await expect(page.locator(".apib-lists").first()).toContainText(/read on [A-Z][a-z]+ \d{1,2}, \d{4}/);
     // sorting by AP courses puts the most first
     await pubTable.getByRole("button", { name: /AP courses/ }).click();
     const first = Number((await pub.first().locator("td").nth(2).innerText()).match(/^\d+/)?.[0]);
@@ -156,6 +159,7 @@ test.describe("guides", () => {
     await page.fill("[data-filter-input]", "");
     await page.locator("[data-filter-more]").first().click();
     await expect(pub.filter({ visible: true })).toHaveCount(total);
+    await expect(pub.nth(20).locator("th a")).toBeFocused(); // the keyboard lands on the first row it revealed
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/map/?prog=ap");
     await expect(page.locator('[data-prog="ap"]')).toHaveAttribute("aria-pressed", "true");

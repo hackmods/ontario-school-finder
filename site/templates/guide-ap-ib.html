@@ -153,7 +153,7 @@
       <ul class="apib-list-links">
         {% for r in board.lists %}
         <li><span class="badge badge-prog">{{ _("AP") if r.program == "ap" else _("IB") }}</span>
-          <span><a href="{{ r.url }}" rel="noopener">{{ r.title }}</a><span class="small muted" style="display:block">{{ _("1 school") if r.n == 1 else _("{n} schools", n=r.n) }} · {{ _("read on {date}", date=r.verified) }}</span></span></li>
+          <span><a href="{{ r.url }}" rel="noopener">{{ r.title }}</a><span class="small muted" style="display:block">{{ _("1 school") if r.n == 1 else _("{n} schools", n=r.n) }} · {{ _("read on {date}", date=r.verified|long_date) }}</span></span></li>
         {% endfor %}
       </ul>
     </li>
@@ -179,8 +179,8 @@
     <div class="card">
       <h2 id="sources">{{ _("Sources") }}</h2>
       <ul class="guide-sources">
-        {% if ap_source %}<li>{{ _h('<a href="{url}" rel="noopener">AP Course Ledger</a>, College Board: authorized AP courses for {year}, read on {date}.', url=ap_source.url, year=ap_source.year, date=ap_source.retrieved) }}</li>{% endif %}
-        {% if ib_source %}<li>{{ _h('<a href="{url}" rel="noopener">IB Schools of Ontario</a> member list, read on {date}.', url=ib_source.url, date=ib_source.retrieved) }}</li>{% endif %}
+        {% if ap_source %}<li>{{ _h('<a href="{url}" rel="noopener">AP Course Ledger</a>, College Board: authorized AP courses for {year}, read on {date}.', url=ap_source.url, year=ap_source.year, date=ap_source.retrieved|long_date) }}</li>{% endif %}
+        {% if ib_source %}<li>{{ _h('<a href="{url}" rel="noopener">IB Schools of Ontario</a> member list, read on {date}.', url=ib_source.url, date=ib_source.retrieved|long_date) }}</li>{% endif %}
       </ul>
       <p class="small muted" style="margin-bottom:0">{{ _h('Neither list carries a reuse licence, so only which schools offer which program is copied. How schools are matched to the lists: <a href="{url}">How it works</a>. If a school is missing or wrong, <a href="{fix}">tell us</a>.', url=u('/methodology/') ~ '#programs', fix=u('/corrections/')) }}</p>
     </div>

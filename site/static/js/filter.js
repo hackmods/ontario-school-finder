@@ -71,8 +71,11 @@ for (const root of document.querySelectorAll("[data-filter]")) {
   }
   for (const g of limited) {
     g.btn?.addEventListener("click", () => {
+      const next = g.el.querySelectorAll("[data-filter-item]:not([hidden])").length;
       g.open = true;
       apply();
+      // the button hides itself: keep the keyboard on the list, at the first row it revealed
+      g.el.querySelectorAll("[data-filter-item]:not([hidden])")[next]?.querySelector("a")?.focus();
     });
     g.mq.addEventListener("change", apply);
   }
