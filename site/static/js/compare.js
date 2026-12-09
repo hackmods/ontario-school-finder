@@ -26,7 +26,7 @@ const GRADES = ["JK", "K", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9",
 const GRADE_LABEL = (g) => (g === "JK" ? t("Junior kindergarten") : g === "K" ? t("Kindergarten") : t("Grade {n}", { n: g.slice(1) }));
 // grade codes from the data: "JK", "K" (senior kindergarten), "3"
 const gradeNm = (g) => (g === "JK" ? t("Junior kindergarten") : g === "K" ? t("Senior kindergarten") : t("Grade {n}", { n: g }));
-const AREA_FIELDS = ["population", "children_0_14_pct", "couple_hh_children_pct", "one_parent_hh_pct", "median_household_income", "low_income_0_17_pct", "home_other_pct", "home_french_pct"];
+const AREA_FIELDS = ["population", "children_0_14_pct", "couple_hh_children_pct", "one_parent_hh_pct", "median_household_income", "low_income_0_17_pct", "home_other_pct", "home_french_pct", "edu_postsecondary_pct", "edu_college_pct", "edu_bachelor_plus_pct"];
 
 const state = { schools: [], fsas: {}, meta: null, ctx: null, boards: null, opts: { prov: true, board: false, diff: false }, csv: [] };
 

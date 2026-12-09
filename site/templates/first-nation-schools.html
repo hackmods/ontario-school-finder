@@ -6,15 +6,20 @@
   <h1>{{ _("First Nation schools in Ontario") }}</h1>
   <p class="lede" style="margin:0">{{ _("{n} schools run by First Nations, their education authorities or the federal government. Each has a page like every other school on this site: who runs it, its community, grades, map, nearby schools and child care, with sources.", n=n|num) }}</p>
 </div></div>
+<nav class="subnav is-static" aria-label="{{ _('On this page') }}"><div class="wrap">
+  <a href="#about">{{ _("About these schools") }}</a>
+  <a href="#map">{{ _("Map") }}</a>
+  <a href="#schools">{{ _("Every school, A to Z") }}</a>
+</div></nav>
 
-<section class="block"><div class="wrap">
+<section class="block" id="about"><div class="wrap">
   <div class="note" style="max-width:90ch">{{ icon("info") }}<div>
     <p>{{ _h('<strong>A school system of their own.</strong> First Nation schools are not part of Ontario’s publicly funded system and are not private schools. They are run by First Nations, their education authorities or the federal government, and funded mainly by the federal government. Some are on the Ministry of Education’s list so they can grant credits toward the Ontario Secondary School Diploma; {n_reg} are listed in Ontario’s <a href="{reg}" rel="noopener">Reciprocal Education Approach</a> regulation.', n_reg=n_reg|num, reg="https://www.ontario.ca/laws/regulation/190261") }}</p>
     <p style="margin-top:8px">{{ _h('<strong>Results belong to each community.</strong> Ontario publishes no test results, enrolment or class sizes for these schools, and this site doesn’t estimate them or take them from anywhere else. Where a school or education authority shares its own reports, its page links to them. <a href="{url}">For First Nations and education authorities</a>: how to correct, remove, add a school or share results.', url=u('/for-first-nations/')) }}</p>
   </div></div>
 </div></section>
 
-<section class="block"><div class="wrap">
+<section class="block" id="map"><div class="wrap">
   <div class="map-shell">
     <div class="map map-tall" data-map="first-nation" aria-label="{{ _('Map of First Nation communities with a school on this site') }}"></div>
     <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript. The list below works without it.") }}</div></div>
@@ -32,7 +37,7 @@
   <div class="list-filter" style="margin-top:0">
     <div class="search search-sm"><div class="search-box">
       <label class="visually-hidden" for="fnf">{{ _("Find a school, community or education authority") }}</label>
-      <input id="fnf" type="search" placeholder="{{ _('Find a school, community or education authority') }}" autocomplete="off" data-filter-input>
+      <input id="fnf" type="search" placeholder="{{ _('Find a school, community or education authority') }}" data-placeholder-short="{{ _('School or community') }}" autocomplete="off" data-filter-input>
     </div></div>
     <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No First Nation school on this site matches that.') }}"></span>
   </div>

@@ -62,7 +62,7 @@
 
 <h2 id="sources">{{ _("Sources") }}</h2>
 <ul class="guide-sources">
-  <li><a href="{{ tr.source.landing }}" rel="noopener">{{ _("Ontario Data Catalogue: Transitions to Postsecondary Education") }}</a> <span class="muted">· {{ _("Ministry of Colleges and Universities, Open Government Licence – Ontario, downloaded {date}", date=tr.source.retrieved) }}</span></li>
+  <li><a href="{{ tr.source.landing }}" rel="noopener">{{ _("Ontario Data Catalogue: Transitions to Postsecondary Education") }}</a> <span class="muted">· {{ _("Ministry of Colleges and Universities, Open Government Licence – Ontario, downloaded {date}", date=tr.source.retrieved|long_date) }}</span></li>
   <li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities on this site, each with its own sources") }}</a></li>
   <li><a href="{{ u('/methodology/') }}#dataset-shsm">{{ _("The Ministry of Education’s Specialist High Skills Major list") }}</a></li>
 </ul>
