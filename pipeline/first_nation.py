@@ -474,6 +474,7 @@ def childcare(fn: list[dict], rows: list[dict], snapshot: str, eo_by_fsa: dict, 
             "snapshot": snapshot,
         }
         s["earlyon_in_fsa"] = len(eo_by_fsa.get(s["fsa"], []))
+        s["earlyon_at_address"] = []  # same shape as other schools; community buildings aren't matched
 
 
 def finish(fn: list[dict], src_table: dict, nearby_all: dict, by_id_all: dict) -> None:

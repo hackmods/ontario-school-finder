@@ -8,6 +8,9 @@ const COLLEGE = "/college/mohawk-college/";
 const UNIVERSITY = "/university/mcmaster-university/";
 const SECONDARY = "898848"; // Bernie Custis Secondary School, Hamilton
 const ELEMENTARY = "000078"; // A A Wright Public School, Wallaceburg
+const GUIDE = "/guides/after-high-school/";
+const TRANSITIONS = JSON.parse(require("fs").readFileSync(path.join(__dirname, "..", "..", "site", "data", "transitions.json"), "utf8"));
+const BROCK_TOWN = "935455"; // DSBN Academy, St. Catharines: Brock's own address has no pin, so it's measured to its postal area
 const FN_TOWN = "663921"; // Dennis Franklin Cromarty High School, Thunder Bay: no agreed pin, measured from its postal area
 
 function watch(page) {
@@ -97,6 +100,16 @@ test.describe("Campuses beside schools", () => {
     await expect(card).toContainText("Straight-line distance");
     await expect(card.locator('a[href^="/college/"]')).toHaveCount(1);
     await expect(card.locator('a[href^="/university/"]')).toHaveCount(1);
+    await expect(card.locator('a[href="/guides/after-high-school/"]')).toHaveCount(1);
+  });
+
+  test("a campus with no pin still counts, measured to its postal area and marked about", async ({ page }) => {
+    await page.goto(`/school/${BROCK_TOWN}/`);
+    const card = page.locator("#after-high-school");
+    const uni = card.locator("li", { hasText: "Nearest university campus" });
+    await expect(uni.locator('a[href="/university/brock-university/"]')).toHaveCount(1);
+    await expect(uni).toContainText(/about [\d.]+ km/);
+    await expect(card).toContainText("“About”: that campus has no pin yet");
   });
 
   test("an elementary school has no nearest-campus card", async ({ page }) => {
@@ -136,10 +149,47 @@ test.describe("Campuses beside schools", () => {
   });
 });
 
+test.describe("After high school guide", () => {
+  test("the latest Grade 9 class's figures match the Ministry's file, with the regions and the source", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto(GUIDE);
+    await expect(page.locator("h1")).toHaveText("After high school");
+    const last = TRANSITIONS.cohorts[TRANSITIONS.cohorts.length - 1];
+    await expect(page.locator("#how-many + p")).toContainText(last.cohort);
+    const total = page.locator(".doc-main table").first().locator("tr", { hasText: "Any postsecondary" });
+    await expect(total).toContainText(`${last.measures.total.pct}%`);
+    await expect(total).toContainText(last.measures.total.n.toLocaleString("en-CA"));
+    // one row per cohort under the chart, and five regions
+    await expect(page.locator(".doc-main details.data-table tbody tr")).toHaveCount(TRANSITIONS.cohorts.length);
+    await expect(page.locator(".doc-main .chart svg")).not.toHaveCount(0);
+    for (const r of ["Central Region", "East Region", "North Region", "Toronto Region", "West Region"]) {
+      await expect(page.locator(".doc-main th[scope=row]", { hasText: r })).toHaveCount(1);
+    }
+    await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", "https://data.ontario.ca/dataset/transitions-to-postsecondary-education");
+    await expect(page.locator(".doc-main")).toContainText("never shows them for a school or a board");
+    // the guide points to the directory and the programs that lead there
+    await expect(page.locator('.doc-main a[href="/colleges-universities/#colleges"]')).toHaveCount(1);
+    await expect(page.locator('.doc-main a[href="/colleges-universities/#universities"]')).toHaveCount(1);
+    await expect(page.locator('.doc-main a[href="/guides/ap-ib-schools/"]')).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+
+  test("the guides index lists it, and the French guide is in French", async ({ page }) => {
+    await page.goto("/guides/");
+    await expect(page.locator(`a.guide-card[href="${GUIDE}"]`)).toHaveCount(1);
+    await page.goto("/colleges-universities/");
+    await expect(page.locator(`main a[href="${GUIDE}"]`)).toHaveCount(1);
+    await page.goto(`/fr${GUIDE}`);
+    await expect(page.locator("h1")).toHaveText("Après l’école secondaire");
+    await expect(page.locator(".doc-main")).toContainText("Région du Nord");
+    await expect(page.locator(".doc-main")).toContainText("RAFEO");
+  });
+});
+
 test.describe("Phones and evidence", () => {
   test("phone: the new pages don't spill sideways", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const url of ["/colleges-universities/", COLLEGE, UNIVERSITY, `/fr${COLLEGE}`, `/school/${SECONDARY}/`]) {
+    for (const url of ["/colleges-universities/", COLLEGE, UNIVERSITY, `/fr${COLLEGE}`, `/school/${SECONDARY}/`, GUIDE, `/fr${GUIDE}`]) {
       await page.goto(url);
       expect(await noSpill(page), url).toBe(true);
     }
@@ -160,5 +210,7 @@ test.describe("Phones and evidence", () => {
     await shot(phone, COLLEGE, "ps-college-390.png");
     await shot({ viewport: { width: 1280, height: 900 } }, COLLEGE, "ps-college-1280.png");
     await shot({ viewport: { width: 1280, height: 900 } }, "/colleges-universities/", "ps-list-1280.png");
+    await shot(phone, GUIDE, "guide-after-high-school-390.png");
+    await shot({ viewport: { width: 1280, height: 900 } }, GUIDE, "guide-after-high-school-1280.png");
   });
 });

@@ -41,6 +41,18 @@ The brief ([idea.md](idea.md)) was treated as a strong starting point. These are
 
 ## Child care
 - The licensed child care file has addresses but no coordinates. Instead of geocoding 6,000 sites, the site shows child care **at the school's own address** (same postal code and street number — about 2,800 schools have one) and a count and list for the school's postal area.
+- **In the building (2026-12-08).** A site counts as at the school when it has the same postal code and street number, **or** the same street number, street name and city (street words in one spelling: Street/St, North/N). Child care in a school often carries its own postal code, so the second rule finds 361 more schools (3,147 in all, December 2026 build). Both rules need the street number, so a centre elsewhere on the same street never matches; two schools sharing a building both show the site. The same match puts **EarlyON centres** in the building (424 schools). Licensed sites whose program options include before or after school are flagged as **before- and after-school care**; board-run programs that aren't licensed aren't in the file, so pages say to ask the school. Search and the Map filter on all three.
+- **Board programs in the building (2026-12-08).** Special education classes and before- and after-school programs a
+  board runs itself have no open dataset, so they are collected by hand from each board's own Special Education Plan
+  or program page ([special-ed-sources.md](special-ed-sources.md)), one reader plus a second reader rechecking every
+  row. They show in a separate card ("Board programs in this building") and on board pages. Special education classes
+  are never program badges, search filters or Compare rows: a family can choose a school for French Immersion, but a
+  child is *placed* in a special education class by the board's IPRC, so the page says that each time, with the board
+  named as the source and the date checked. A board-run before/after program is care a family does choose, so it
+  counts in the existing before/after filter (search, Map), the Compare row and the child care figure next to licensed
+  sites (most board-run programs are on the licensed list too; 2 of 102 checked were not). A school missing from a board's list is never shown as having none (lists change every year), and boards
+  that only describe classes board-wide get nothing on school pages. Treatment programs, support centres where
+  pupils stay in a regular class, and Section 23 programs are left out.
 
 ## Extras added for parents
 - Address search (NRCan Geolocation Service, on explicit search only, rate-limited) and "Use my location" (never stored or sent).
@@ -238,6 +250,12 @@ Method, files and the yearly refresh: [post-secondary.md](post-secondary.md).
   schools too, measured from the same point as their nearby list); adults' highest certificate on postal-area
   pages; a question about dual credit, co-op, OYAP and SHSM sign-up for high schools; an "After high school"
   guide.
+- **The "After high school" guide shows Ontario and its five regions only.** The Ministry's open "Transitions to
+  postsecondary education" file (Open Government Licence – Ontario) gives, for each Grade 9 class, the share who
+  entered university, college, an apprenticeship or other postsecondary education (an OSAP record) within 7
+  years. It is never shown for a school or board and never used to compare schools. Statements about
+  ontariocolleges.ca, OUAC, OSAP, dual credit and OYAP rest on pages that refuse automated reading, so the guide
+  links to them or asks the school, and the one descriptive sentence is held for a person to confirm (HANDOFF).
 - **Addresses by hand.** No open file gives campus addresses for every campus. 34 came from named buildings in the
   broader public sector energy file and 112 from institutions' own pages, each re-read by a second reader; 53
   campuses (online, unclear, partner sites with no confirmed building) have none and no pin.

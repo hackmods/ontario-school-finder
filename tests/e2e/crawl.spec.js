@@ -35,6 +35,13 @@ test.describe("crawling", () => {
     expect(en).toContain(`hreflang="fr-CA" href="${SITE}/fr/school/000078/"`);
     expect(en).toContain(`hreflang="x-default" href="${SITE}/school/000078/"`);
     expect(en).not.toMatch(/hreflang="(en|fr)"/);
+    // every guide that was built is in the pages sitemap, not a hand-kept list
+    const pages = await (await page.request.get("/sitemaps/pages-en.xml")).text();
+    const guides = await (await page.request.get("/guides/")).text();
+    const slugs = [...guides.matchAll(/guide-card" href="\/guides\/([a-z-]+)\/"/g)].map((m) => m[1]);
+    expect(slugs.length).toBeGreaterThan(4);
+    for (const slug of slugs) expect(pages).toContain(`<loc>${SITE}/guides/${slug}/</loc>`);
+    expect(pages).toContain(`<loc>${SITE}/guides/after-high-school/</loc>`);
   });
 
   test("school pages don't ask crawlers to follow the correction form or Compare links", async ({ page }) => {

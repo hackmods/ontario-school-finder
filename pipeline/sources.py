@@ -130,7 +130,7 @@ DATASETS: dict[str, dict] = {
         "publisher": "Statistics Canada",
         "landing": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm?Lang=E",
         "licence": STATCAN,
-        "used_for": "Area context on postal-area pages: population, children 0–14, families with children, household income, children in low income, languages.",
+        "used_for": "Area context on postal-area pages: population, children 0–14, families with children, household income, children in low income, languages, and the highest certificate, diploma or degree of adults aged 25 to 64 (long-form sample).",
         "status": "used",
         "licence_status": "open",
         "cadence": "Every census (five years)",
@@ -142,7 +142,7 @@ DATASETS: dict[str, dict] = {
         "landing": DATA_ON + "licensed-child-care-facilities-in-ontario",
         "ckan_id": "licensed-child-care-facilities-in-ontario",
         "licence": OGL_ON,
-        "used_for": "Licensed child care at each school's address and in each postal area.",
+        "used_for": "Licensed child care in each school's building (same postal code and street number, or the same street number, street and city) and in each postal area.",
         "status": "used",
         "licence_status": "open",
         "cadence": "A few times a year",
@@ -238,7 +238,7 @@ DATASETS: dict[str, dict] = {
         "landing": DATA_ON + "earlyon-child-and-family-centre-locations",
         "ckan_id": "earlyon-child-and-family-centre-locations",
         "licence": OGL_ON,
-        "used_for": "Added for parents: free EarlyON programs for children up to age 6 in each postal area, linked from school pages (November 2026 list).",
+        "used_for": "Added for parents: free EarlyON programs for children up to age 6 in the school building (matched by street address, like child care) and in each postal area (November 2026 list).",
         "status": "used",
         "licence_status": "open",
         "cadence": "A few times a year",
@@ -322,6 +322,19 @@ DATASETS: dict[str, dict] = {
         "status": "used",
         "licence_status": "facts-only",
         "cadence": "Whenever the association updates its list; read on each rebuild",
+    },
+    # ---- after high school (pipeline/transitions.py): figures for the "After high school" guide only ----
+    "transitions": {
+        "brief_no": 35,
+        "title": "Transitions to postsecondary education",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "transitions-to-postsecondary-education",
+        "ckan_id": "transitions-to-postsecondary-education",
+        "licence": OGL_ON,
+        "used_for": "The \"After high school\" guide: of the students who started Grade 9 in an Ontario publicly funded school each year, the share who entered college, university, an apprenticeship or other postsecondary education within 7 years, for Ontario and its five regions. Never shown for a school or board.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each summer",
     },
     # ---- colleges and universities (pipeline/postsecondary.py): listed apart, never in a school figure ----
     "college_enrol": {
@@ -547,7 +560,35 @@ CENSUS_FIELDS = [
     ("home_english_pct", "724", "4", "Speak English most often at home", "pct"),
     ("home_french_pct", "725", "4", "Speak French most often at home", "pct"),
     ("home_other_pct", "726", "4", "Speak a non-official language most often at home", "pct"),
+    # Highest certificate, diploma or degree, adults aged 25 to 64 (25% sample). The six rows that are not
+    # "any postsecondary" add up to 100%.
+    ("edu_none_pct", "2015", "4", "Adults 25–64: no certificate, diploma or degree", "pct"),
+    ("edu_high_school_pct", "2016", "4", "Adults 25–64: high school diploma is the highest", "pct"),
+    ("edu_postsecondary_pct", "2017", "4", "Adults 25–64: any postsecondary certificate, diploma or degree", "pct"),
+    ("edu_trades_pct", "2019", "4", "Adults 25–64: apprenticeship or trades certificate", "pct"),
+    ("edu_college_pct", "2022", "4", "Adults 25–64: college or other non-university diploma", "pct"),
+    ("edu_univ_below_ba_pct", "2023", "4", "Adults 25–64: university certificate below a bachelor’s degree", "pct"),
+    ("edu_bachelor_plus_pct", "2024", "4", "Adults 25–64: bachelor’s degree or higher", "pct"),
 ]
+
+# Statistics Canada's own English name for every characteristic id above (codelist CL_CHARACTERISTIC). The loader
+# stops if an id now means something else, instead of showing a different figure under our label.
+CENSUS_CODELIST = "https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/codelist/STC_CP/CL_CHARACTERISTIC"
+CENSUS_NAMES = {
+    "1": "Population, 2021", "6": "Population density per square kilometre", "7": "Land area in square kilometres",
+    "9": "0 to 14 years", "10": "0 to 4 years", "11": "5 to 9 years", "12": "10 to 14 years",
+    "100": "Total - Household type - 100% data", "103": "With children", "105": "One-parent-family households",
+    "229": "Median total income of household in 2020 ($)", "332": "0 to 17 years (%)",
+    "370": "English only", "371": "French only", "372": "English and French", "373": "Neither English nor French",
+    "724": "English", "725": "French", "726": "Non-official languages",
+    "2015": "No certificate, diploma or degree",
+    "2016": "High (secondary) school diploma or equivalency certificate",
+    "2017": "Postsecondary certificate, diploma or degree",
+    "2019": "Apprenticeship or trades certificate or diploma",
+    "2022": "College, CEGEP or other non-university certificate or diploma",
+    "2023": "University certificate or diploma below bachelor level",
+    "2024": "Bachelor's degree or higher",
+}
 
 # Links that explain codes and terms (cited on /methodology/).
 REFERENCES = [
@@ -595,6 +636,8 @@ def all_resources() -> list[dict]:
     out.append({**PRIVATE_RESOURCE, "dataset": "private_list"})
     out.append({**RESERVES_RESOURCE, "dataset": "reserves"})
     out.append({**REGULATION_RESOURCE, "dataset": "reg_261_19"})
+    for r in TRANSITIONS_RESOURCES:
+        out.append({**r, "dataset": "transitions"})
     out.append({**COLLEGE_ENROL_RESOURCE, "dataset": "college_enrol"})
     out.append({**UNIV_ENROL_RESOURCE, "dataset": "univ_enrol"})
     for r in COLLEGE_KPI_RESOURCES:
@@ -750,6 +793,15 @@ REGULATION_RESOURCE = dict(
 )
 
 # ---- colleges and universities (pipeline/postsecondary.py) ----
+_TRANSITIONS = "https://data.ontario.ca/dataset/66561997-d844-454d-bb0c-dbca0a8af7aa/resource/"
+TRANSITIONS_RESOURCES = [
+    dict(id="transitions-provincial-2026", year="Grade 9 cohorts 2010-11 to 2016-17", label="Ontario",
+         url=_TRANSITIONS + "d3f40ea8-0823-4c58-8bed-46aa4585b832/download/open_data_-_prov_-_english_-_july_2026.txt",
+         note="Rounded to the nearest 5; counts under 10 suppressed."),
+    dict(id="transitions-regional-2026", year="Grade 9 cohorts 2010-11 to 2016-17", label="by region",
+         url=_TRANSITIONS + "f650b325-3eab-4349-80cb-8983ecd42a02/download/open_data_-_reg_-_english_-_july_2026.txt",
+         note="The Ministry of Education's five regions. Rounded to the nearest 5; counts under 10 suppressed."),
+]
 COLLEGE_ENROL_RESOURCE = dict(
     id="college-enrol-2024-25", year="2012-13 to 2024-25", label="headcount, 2012-13 to 2024-25",
     url="https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx",

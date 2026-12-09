@@ -26,7 +26,7 @@ const GRADES = ["JK", "K", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9",
 const GRADE_LABEL = (g) => (g === "JK" ? t("Junior kindergarten") : g === "K" ? t("Kindergarten") : t("Grade {n}", { n: g.slice(1) }));
 // grade codes from the data: "JK", "K" (senior kindergarten), "3"
 const gradeNm = (g) => (g === "JK" ? t("Junior kindergarten") : g === "K" ? t("Senior kindergarten") : t("Grade {n}", { n: g }));
-const AREA_FIELDS = ["population", "children_0_14_pct", "couple_hh_children_pct", "one_parent_hh_pct", "median_household_income", "low_income_0_17_pct", "home_other_pct", "home_french_pct"];
+const AREA_FIELDS = ["population", "children_0_14_pct", "couple_hh_children_pct", "one_parent_hh_pct", "median_household_income", "low_income_0_17_pct", "home_other_pct", "home_french_pct", "edu_postsecondary_pct", "edu_college_pct", "edu_bachelor_plus_pct"];
 
 const state = { schools: [], fsas: {}, meta: null, ctx: null, boards: null, opts: { prov: true, board: false, diff: false }, csv: [] };
 
@@ -95,6 +95,11 @@ const badgeLabel = (b) => {
   return t(b.label);
 };
 const hasBadge = (s, key) => (s.family?.badges || []).some((b) => b.key === key);
+// a licensed site at the school's address offering care before or after the school day (the Ministry's program options)
+const baHere = (s) => (s.childcare?.at_address || []).some((c) => /\b(Before|After) school\b/.test(c.options || ""));
+// a before/after program the board lists as its own in this building (site/board-info board-before-after)
+const baBoard = (s) => (s.family?.board_before_after || []).length > 0;
+const baCell = (s) => (baHere(s) && baBoard(s) ? t("Yes: licensed, and run by the board") : baHere(s) ? t("Yes") : baBoard(s) ? t("Yes: run by the board") : t("None listed"));
 const badgeList = (bs) => (bs?.length ? bs.map((b) => `<span class="badge badge-prog prog-${esc(b.key)}">${esc(badgeLabel(b))}</span>`).join(" ") : `<span class="muted">${t("None listed")}</span>`);
 
 // "Grade 1 to Grade 8", rebuilt from the Ministry's range ("1-8") the way site/family.py words it
@@ -508,6 +513,8 @@ function area(schools) {
 function nearby(schools) {
   const rows = [
     { label: t("Licensed child care at the school’s address"), cells: schools.map((s) => (s.childcare.at_address.length ? s.childcare.at_address.map((c) => esc(c.name)).join("<br>") : t("None listed"))), raw: schools.map((s) => s.childcare.at_address.map((c) => c.name).join("; ")) },
+    { label: t("Before- or after-school care at the school’s address"), sub: t("licensed sites, and programs a board lists as its own (7 boards so far)"), cells: schools.map(baCell), raw: schools.map((s) => [baHere(s) ? "licensed" : "", baBoard(s) ? "board" : ""].filter(Boolean).join("; ")) },
+    { label: t("EarlyON in the building"), sub: t("free drop-in programs for children up to 6"), cells: schools.map((s) => ((s.earlyon_at_address || []).length ? s.earlyon_at_address.map((e) => esc(e.name)).join("<br>") : t("None listed"))), raw: schools.map((s) => (s.earlyon_at_address || []).map((e) => e.name).join("; ")) },
     { label: t("Licensed child care sites in the postal area"), cells: schools.map((s) => num(s.childcare.in_fsa_count)), raw: schools.map((s) => s.childcare.in_fsa_count) },
     { label: t("Nearest other school of the same level"), cells: schools.map((s) => (s.nearby[0] ? `<a href="${u(`/school/${s.nearby[0].bsid}/`)}">${esc(s.nearby[0].name)}</a><div class="small muted">${t("{n} km", { n: locNum(s.nearby[0].km) })}</div>` : "—")), raw: schools.map((s) => (s.nearby[0] ? `${s.nearby[0].name} (${s.nearby[0].km} km)` : "")) },
   ];

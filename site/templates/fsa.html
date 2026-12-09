@@ -85,7 +85,7 @@
       <thead><tr><th scope="col">{{ _("Measure") }}</th><th scope="col" class="n">{{ f.fsa }}</th></tr></thead>
       <tbody>{% for r in census_rows %}<tr><th scope="row" style="font-weight:550">{{ _(r.label) }}</th><td class="n">{{ r.value }}</td></tr>{% endfor %}</tbody>
     </table></div></details>
-    <p class="small muted">{{ _h("Source: <a href=\"#src-census-2021-fsa\">census-2021-fsa</a>. Income figures are for 2020, the year before the census.") }}</p>
+    <p class="small muted">{{ _h("Source: <a href=\"#src-census-2021-fsa\">census-2021-fsa</a>. Income figures are for 2020, the year before the census.") }} {{ _("Highest-diploma figures are estimates from the census long form (a 25% sample) for adults aged 25 to 64; postsecondary includes apprenticeship and trades certificates.") }}</p>
   </div>
 </section>
 {% endif %}
@@ -96,7 +96,7 @@
     {% if f.childcare.sites %}
     <details class="data-table card" style="padding:8px 16px"><summary>{{ _("Show all {n} licensed sites", n=f.childcare.count) }}</summary>
       <div class="table-wrap"><table><thead><tr><th scope="col">{{ _("Name") }}</th><th scope="col">{{ _("Type") }}</th><th scope="col">{{ _("Address") }}</th><th scope="col">{{ _("Language") }}</th></tr></thead>
-      <tbody>{% for c in f.childcare.sites|sort(attribute="name") %}<tr><td>{{ c.name }}</td><td>{{ _(c.type) }}</td><td>{{ c.address }}{% if c.city %}, {{ c.city }}{% endif %}</td><td>{{ c.language|listing }}</td></tr>{% endfor %}</tbody></table></div>
+      <tbody>{% for c in f.childcare.sites|sort(attribute="name") %}<tr><td>{{ c.name }}</td><td>{{ _(c.type) }}</td><td>{{ c.address }}{% if c.city %}, {{ c.city }}{% endif %}{% if c.school %}<br><span class="small">{{ _h('in the building of <a href="{url}">{school}</a>', url=u('/school/' ~ c.school.bsid ~ '/'), school=c.school.name) }}</span>{% endif %}</td><td>{{ c.language|listing }}</td></tr>{% endfor %}</tbody></table></div>
     </details>
     {% else %}<p class="muted">{{ _("No licensed child care sites list a postal code in {fsa}.", fsa=f.fsa) }}</p>{% endif %}
     <p class="small muted">{{ _("Active licences as of {date}. Home child care agencies are listed at their office address.", date=childcare_date) }}</p>
@@ -108,7 +108,7 @@
     <h2>{{ _("EarlyON Child and Family Centres in {fsa}", fsa=f.fsa) }} <span class="badge">{{ f.earlyon.count }}</span></h2>
     <p class="block-intro">{{ _("Free drop-in programs for children up to age 6 and their parents and caregivers, run by local agencies for the province.") }}</p>
     {% if f.earlyon.sites %}
-    <ul class="src-list eo-list">{% for e in f.earlyon.sites|sort(attribute="name") %}<li><span class="t">{{ e.name }}</span><span class="m">{{ e.address }}{% if e.city %}, {{ e.city }}{% endif %}</span></li>{% endfor %}</ul>
+    <ul class="src-list eo-list">{% for e in f.earlyon.sites|sort(attribute="name") %}<li><span class="t">{{ e.name }}</span><span class="m">{{ e.address }}{% if e.city %}, {{ e.city }}{% endif %}{% if e.school %} · {{ _h('in the building of <a href="{url}">{school}</a>', url=u('/school/' ~ e.school.bsid ~ '/'), school=e.school.name) }}{% endif %}</span></li>{% endfor %}</ul>
     {% else %}<p class="muted">{{ _("No EarlyON centre lists a postal code in {fsa}. Your municipality’s EarlyON page lists centres nearby.", fsa=f.fsa) }}</p>{% endif %}
     {% if f.earlyon.sites %}<p class="small muted" style="margin-top:10px">{{ _("Ministry list of EarlyON locations, November 2026.") }} <a class="ref" href="#src-{{ f.earlyon.source_id }}">{{ _("source") }}</a></p>{% endif %}
   </div>

@@ -84,10 +84,10 @@ test.describe("printing a school page", () => {
 });
 
 test.describe("guides", () => {
-  test("the index lists four guides and each has its sources", async ({ page }) => {
+  test("the index lists five guides and each has its sources", async ({ page }) => {
     const errors = watch(page);
     await page.goto("/guides/");
-    await expect(page.locator("a.guide-card")).toHaveCount(4);
+    await expect(page.locator("a.guide-card")).toHaveCount(5);
     await page.goto("/guides/reading-eqao-results/");
     await expect(page.locator("h1")).toHaveText("How to read EQAO results");
     await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", /^https:\/\/www\.eqao\.com\//);
@@ -110,23 +110,60 @@ test.describe("guides", () => {
     const errors = watch(page);
     await page.goto("/guides/ap-ib-schools/");
     await expect(page.locator("h1")).toHaveText("Advanced Placement and IB schools");
-    await expect(page.locator("#what ~ ul").first()).toContainText("not a results measure");
-    const pub = page.locator("#table ~ .table-wrap").first().locator("tbody tr");
+    await expect(page.locator("section:has(#what)")).toContainText("not a results measure");
+    await expect(page.locator(".stat-strip b").first()).toHaveText(/^\d+$/);
+    const pubTable = page.locator('table[data-apib="public"]');
+    const pub = pubTable.locator("tbody tr");
     expect(await pub.count()).toBeGreaterThan(80);
     const reding = pub.filter({ hasText: "Bishop Paul Francis Reding" });
     await expect(reding).toContainText("Halton CDSB");
     await expect(reding).toContainText("Capstone");
     await expect(reding.locator("th a")).toHaveAttribute("href", "/school/689726/");
     await expect(pub.filter({ hasText: "Christ the King Separate School" })).toContainText("Primary Years");
-    const priv = page.locator("#private ~ .table-wrap").first().locator("tbody tr");
+    const priv = page.locator('table[data-apib="private"] tbody tr');
     // two rows mention MacLachlan College (the college and its lower school): take the one linked to 665698
-    await expect(priv.filter({ has: page.locator('a[href="/private-school/665698/"]') })).toContainText("Primary Years, Middle Years");
+    const maclachlan = priv.filter({ has: page.locator('a[href="/private-school/665698/"]') });
+    await expect(maclachlan.locator(".badge")).toHaveText(["Primary Years", "Middle Years"]);
     await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", "https://apcourseaudit.inflexion.org/ledger/");
     await expect(page.locator(".guide-sources a").nth(1)).toHaveAttribute("href", "https://www.ibschoolsofontario.ca/schools/");
+    // dates read the way the rest of the site writes them, not as ISO
+    await expect(page.locator(".guide-sources li").first()).toContainText(/read on [A-Z][a-z]+ \d{1,2}, \d{4}\./);
+    await expect(page.locator(".apib-lists").first()).toContainText(/read on [A-Z][a-z]+ \d{1,2}, \d{4}/);
     // sorting by AP courses puts the most first
-    await page.locator("#table ~ .table-wrap").first().getByRole("button", { name: /AP courses/ }).click();
+    await pubTable.getByRole("button", { name: /AP courses/ }).click();
     const first = Number((await pub.first().locator("td").nth(2).innerText()).match(/^\d+/)?.[0]);
     expect(first).toBeGreaterThan(15);
+    // one box filters both tables by name, board or town; the chips narrow to AP or IB
+    const total = await pub.count();
+    await page.fill("[data-filter-input]", "Reding");
+    await expect(pub.filter({ visible: true })).toHaveCount(1);
+    await expect(page.locator("#private")).toBeHidden(); // no private school matches: its table steps aside
+    await expect(page.locator("[data-filter-status]")).toContainText("Showing 1 of");
+    await page.fill("[data-filter-input]", "");
+    await page.locator("[data-filter-chips] button", { hasText: /^IB$/ }).click();
+    const ib = await pub.filter({ visible: true }).count();
+    expect(ib).toBeGreaterThan(20);
+    expect(ib).toBeLessThan(total);
+    await expect(pub.filter({ visible: true }).filter({ hasText: "Christ the King Separate School" })).toHaveCount(1);
+    // the end of the page: the map opens on one program, and the other guides follow
+    await expect(page.locator('a[href="/map/?prog=ap"]')).toBeVisible();
+    await expect(page.locator(".guide-more a.guide-card")).toHaveCount(4);  // the other four guides, "After high school" included
+    expect(await noSpill(page)).toBe(true);
+    // phones: each school is a short card, the first 20 shown with a button for the rest; filtering searches them all
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    await expect(pub.filter({ visible: true })).toHaveCount(20);
+    expect(await noSpill(page)).toBe(true);
+    await page.fill("[data-filter-input]", "Reding");
+    await expect(pub.filter({ visible: true })).toHaveCount(1);
+    await page.fill("[data-filter-input]", "");
+    await page.locator("[data-filter-more]").first().click();
+    await expect(pub.filter({ visible: true })).toHaveCount(total);
+    await expect(pub.nth(20).locator("th a")).toBeFocused(); // the keyboard lands on the first row it revealed
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/map/?prog=ap");
+    await expect(page.locator('[data-prog="ap"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-map-count]")).toContainText("Advanced Placement");
     await page.goto("/fr/guides/ap-ib-schools/");
     await expect(page.locator("html")).toHaveAttribute("lang", /^fr/);
     await expect(page.locator("h1")).not.toHaveText("Advanced Placement and IB schools");

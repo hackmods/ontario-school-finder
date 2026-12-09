@@ -456,6 +456,126 @@
         "772099": "St. Kateri Tekakwitha Catholic Secondary School (Milton)",
         "854212": "St. Thomas Aquinas Catholic Secondary School (Oakville)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Specialized Classes and Programs at HCDSB",
+      "url": "https://www.hcdsb.org/learning-resources/special-education/specialized-classes-at-hcdsb/",
+      "verified": "2026-12-08",
+      "schools": {
+        "680039": {
+          "name": "St. John Paull II (Oakville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Essential Skills Class, Grades 5-8"
+            }
+          ]
+        },
+        "687286": {
+          "name": "Ascension (Burlington)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Essential Skills Class, Grades 5-8"
+            }
+          ]
+        },
+        "693987": {
+          "name": "Canadian Martyrs (Burlington)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Gifted Classroom, Grades 5-8"
+            }
+          ]
+        },
+        "700058": {
+          "name": "St. Josephine Bakhita (Milton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Structured Teaching Classroom, Grades 5-8"
+            }
+          ]
+        },
+        "719005": {
+          "name": "Holy Rosary Milton (Milton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Structured Teaching Classroom, Grades 5-8"
+            }
+          ]
+        },
+        "729159": {
+          "name": "St. Teresa of Calcutta (Oakville)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Community Living Class, Grades K-8"
+            }
+          ]
+        },
+        "734373": {
+          "name": "Our Lady of Victory (Milton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Essential Skills Class, Grades 5-8"
+            },
+            {
+              "type": "gifted",
+              "label": "Gifted Classroom, Grades 5-8"
+            }
+          ]
+        },
+        "755052": {
+          "name": "St. Gregory (Oakville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Structured Teaching Classroom, Grades 5-8"
+            }
+          ]
+        },
+        "768936": {
+          "name": "St. Andrew (Oakville)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Gifted Classroom, Grades 5-8"
+            }
+          ]
+        },
+        "780871": {
+          "name": "St. Brigid (Georgetown)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Essential Skills Class, Grades 5-8"
+            }
+          ]
+        },
+        "792039": {
+          "name": "St. Francis of Assisi (Georgetown)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Structured Teaching Classroom, Grades 5-8"
+            }
+          ]
+        },
+        "848484": {
+          "name": "St. Raphael (Burlington)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Structured Teaching Classroom, Grades 5-8"
+            }
+          ]
+        }
+      }
     }
   ],
   "schools": {

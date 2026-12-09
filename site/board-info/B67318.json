@@ -291,6 +291,210 @@
         "790001": "École secondaire catholique Sainte-Famille (Mississauga)",
         "865368": "École secondaire catholique Sainte-Trinité (Oakville)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Plan de l'éducation spécialisée 2026-2027",
+      "url": "https://cscmonavenir.ca/wp-content/uploads/2026/10/Plan-ES-complet-2026-CONSEIL-FINALE-REV-19-OCT-2026.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "683922": {
+          "name": "École secondaire catholique Académie Mère-Teresa (Hamilton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            },
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "690007": {
+          "name": "École élémentaire catholique Monseigneur-de-Laval (Hamilton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "690740": {
+          "name": "École élémentaire catholique Sainte-Jeanne-d'Arc (Brampton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            },
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "691950": {
+          "name": "École secondaire catholique Saint-Frère-André (Toronto)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "706477": {
+          "name": "École secondaire catholique Saint-Charles-Garnier (Whitby)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            },
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "707910": {
+          "name": "École élémentaire catholique Frère-André (Barrie)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "727270": {
+          "name": "École élémentaire catholique du Sacré-Coeur (Welland)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "732080": {
+          "name": "École élémentaire catholique Notre-Dame-de-Grâce (Etobicoke)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            },
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "733458": {
+          "name": "École secondaire catholique Monseigneur-de-Charbonnel (Toronto)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "737330": {
+          "name": "École élémentaire catholique Notre-Dame (Hamilton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "738166": {
+          "name": "École élémentaire catholique Notre-Dame-de-la-Jeunesse (Ajax)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "740390": {
+          "name": "École secondaire catholique Nouvelle-Alliance (Barrie)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "751073": {
+          "name": "École secondaire catholique Père-René-de-Galinée (Cambridge)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "782017": {
+          "name": "École secondaire catholique Saint-Jean-de-Brébeuf (Welland)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            },
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "790001": {
+          "name": "École secondaire catholique Sainte-Famille (Mississauga)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            },
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "819026": {
+          "name": "École élémentaire catholique Saint-Louis (Penetanguishene)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "846041": {
+          "name": "École secondaire catholique Père-Philippe-Lamarche (Toronto)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "854087": {
+          "name": "École catholique Pape-François (Stouffville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        },
+        "862525": {
+          "name": "École élémentaire catholique Sainte-Madeleine (Toronto)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Classe d'apprentissage alternatif (CAA)"
+            }
+          ]
+        }
+      }
     }
   ]
 }

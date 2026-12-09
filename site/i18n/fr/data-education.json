@@ -1,0 +1,10 @@
+{
+  "_note": "Census 2021 highest-diploma labels (pipeline/sources.py CENSUS_FIELDS). data*.json fragments reach the browser scripts too.",
+  "Adults 25–64: no certificate, diploma or degree": "Adultes de 25 à 64 ans : aucun certificat, diplôme ou grade",
+  "Adults 25–64: high school diploma is the highest": "Adultes de 25 à 64 ans : le diplôme d’études secondaires est le plus élevé",
+  "Adults 25–64: any postsecondary certificate, diploma or degree": "Adultes de 25 à 64 ans : un certificat, diplôme ou grade postsecondaire",
+  "Adults 25–64: apprenticeship or trades certificate": "Adultes de 25 à 64 ans : certificat d’apprenti ou d’une école de métiers",
+  "Adults 25–64: college or other non-university diploma": "Adultes de 25 à 64 ans : diplôme d’un collège ou autre diplôme non universitaire",
+  "Adults 25–64: university certificate below a bachelor’s degree": "Adultes de 25 à 64 ans : certificat universitaire inférieur au baccalauréat",
+  "Adults 25–64: bachelor’s degree or higher": "Adultes de 25 à 64 ans : baccalauréat ou grade supérieur"
+}

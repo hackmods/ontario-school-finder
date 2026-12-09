@@ -406,6 +406,104 @@
         "728632": "Cardinal Carter CHS (Aurora)",
         "849626": "St. Robert CHS (Thornhill)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Programs & Services",
+      "url": "https://www.ycdsb.ca/programs-services/special-education/programs/",
+      "verified": "2026-12-08",
+      "schools": {
+        "691356": {
+          "name": "St. Brother André CHS (Markham)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (secondary, core subjects)"
+            }
+          ]
+        },
+        "741752": {
+          "name": "Our Lady Help of Christians CES (Richmond Hill)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (elementary, Grades 5-8)"
+            }
+          ]
+        },
+        "756709": {
+          "name": "Sacred Heart CHS (Newmarket)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (secondary, core subjects)"
+            }
+          ]
+        },
+        "783137": {
+          "name": "St. Charles Garnier CES (Richmond Hill)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (elementary, Grades 5-8)"
+            }
+          ]
+        },
+        "785572": {
+          "name": "St. Julia Billiart CES (Markham)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (elementary, Grades 5-8)"
+            }
+          ]
+        },
+        "795887": {
+          "name": "St. Gregory the Great Catholic Academy (Woodbridge)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (elementary, Grades 5-8)"
+            }
+          ]
+        },
+        "816450": {
+          "name": "St. Justin Martyr CES (Markham)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (elementary, Grades 5-8)"
+            }
+          ]
+        },
+        "849901": {
+          "name": "Father Bressani CHS (Woodbridge)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (secondary, core subjects)"
+            }
+          ]
+        },
+        "852546": {
+          "name": "St. Theresa of Lisieux CHS (Richmond Hill)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (secondary, core subjects)"
+            }
+          ]
+        },
+        "874888": {
+          "name": "Our Lady Queen of the World Catholic Academy (Richmond Hill)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Program for Academic and Creative Extension (PACE), giftedness (secondary, core subjects)"
+            }
+          ]
+        }
+      }
     }
   ],
   "decisions": [

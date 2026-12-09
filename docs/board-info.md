@@ -32,6 +32,18 @@ guess. Coverage and the boards that couldn't be collected are listed in [HANDOFF
   of Ontario list). When they disagree (DSBN lists Bridgeview as an Immersion school; the Ministry's preliminary
   list doesn't), the page shows both and says "Sources differ". For AP, a school listed only for AP Prep or AP
   exam self-study is left out. Which boards publish AP and IB lists: [program-sources.md](program-sources.md).
+- **Programs in the building** that no open dataset covers go in `school_programs` too: `special-ed-class` (a
+  board's special education classes, by school, usually from its Special Education Plan) and `board-before-after`
+  (before- and after-school programs the board runs itself, not licensed child care). Each school's entry is an
+  object: `{"name": "<as the board lists it> (<city>)", "classes": [{"type": "gifted", "label": "<board's wording>"}]}`
+  or `{"name": ..., "options": ["before", "after"]}`; the list may carry `source_date` (the plan's school year).
+  They show on the school page in "Board programs in this building", with the board as the source and the date
+  checked, and say that entry to a special education class is decided by the board through its IPRC. They are never
+  program badges or "Sources differ" notes; special education classes are never a search filter or Compare row, while a
+  board-run before/after program counts in the before/after filter and Compare row next to licensed sites. A school
+  missing from a list is never shown as "none".
+  Which boards publish them: [special-ed-sources.md](special-ed-sources.md); brief:
+  [special-ed-classes.md](board-info-briefs/special-ed-classes.md).
 
 ## Fields
 

@@ -13,9 +13,13 @@ const PROG_FILTERS = {
   // ap/ib = the College Board's AP Course Ledger / the IB Schools of Ontario list, apb/ibb = the board's own list
   ap: ["any", [">", ["get", "ap"], 0], [">", ["get", "apb"], 0]],
   ib: ["any", ["!=", ["get", "ib"], ""], [">", ["get", "ibb"], 0]],
+  // in the building, from the licensed child care file and the EarlyON list, matched by street address
+  cc: [">", ["get", "cc"], 0],
+  ba: ["any", [">", ["get", "ba"], 0], [">", ["get", "bab"], 0]],  // licensed, or a program the board runs itself
+  eo: [">", ["get", "eo"], 0],
 };
 // the same tests on a search-index row, for the count under the filters
-const PROG_TESTS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb };
+const PROG_TESTS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba || r.bab, eo: (r) => r.eo };
 // whole sentences per program, so each language can word them its own way
 const SHOWING = {
   all: (what) => t("Showing {what}", { what }),
@@ -24,6 +28,9 @@ const SHOWING = {
   sh: (what) => t("Showing {what} with a Specialist High Skills Major (SHSM)", { what }),
   ap: (what) => t("Showing {what} with Advanced Placement (AP) courses", { what }),
   ib: (what) => t("Showing {what} with an International Baccalaureate (IB) programme", { what }),
+  cc: (what) => t("Showing {what} with licensed child care in the building", { what }),
+  ba: (what) => t("Showing {what} with before- or after-school care in the building (licensed, or run by the board)", { what }),
+  eo: (what) => t("Showing {what} with an EarlyON centre in the building", { what }),
 };
 const cache = new Map();
 let allRows = [];
@@ -162,6 +169,10 @@ for (const r of qsa('input[name="area"]')) {
 qs("[data-area-system]")?.addEventListener("change", drawArea);
 qs("[data-campuses]")?.addEventListener("change", drawCampuses);
 qs("[data-area-level]")?.addEventListener("change", drawArea);
+
+// a link can open the map on one program (/map/?prog=ap, from the AP and IB guide)
+const startProg = new URLSearchParams(location.search).get("prog");
+if (startProg && startProg !== "all") qsa("[data-prog]").find((b) => b.dataset.prog === startProg)?.click();
 
 // the count needs only the index, not the map, so it shows straight away
 loadIndex().then((rows) => { allRows = rows; showCount(); }).catch(() => {});

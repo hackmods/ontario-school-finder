@@ -392,6 +392,33 @@
         "858102": "St. Vincent de Paul Catholic Elementary School (Hamilton)",
         "863955": "Sts. Peter & Paul Catholic Elementary School (Hamilton)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "HWCDSB Special Education Programs and Services 2026-2027",
+      "url": "https://www.hwcdsb.ca/UserFiles/Servers/Server_370166/File/School%20Life/Programs%20and%20Curriculum/Special%20Education/2026-2027%20Special%20Education%20Programs%20and%20Services%20%20Final.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "745650": {
+          "name": "Our Lady of Lourdes Catholic Elementary School (Hamilton)",
+          "classes": [
+            {
+              "type": "language",
+              "label": "Primary Speech and Language Centre (Kindergarten Year 2 to Grade 3, severe speech and/or expressive language impairments)"
+            }
+          ]
+        },
+        "785865": {
+          "name": "St. Anthony Daniel Catholic Elementary School (Hamilton)",
+          "classes": [
+            {
+              "type": "learning",
+              "label": "Junior Academic Success Program (Grades 4-6, significant learning disability in phonological processing)"
+            }
+          ]
+        }
+      }
     }
   ],
   "schools": {

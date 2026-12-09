@@ -1110,7 +1110,7 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 
 /* ---- Guides, private school pages ---------------------------------------------------------------------- */
 a.guide-card { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
-a.guide-card h2 { font-size: 1.15rem; margin: 0; }
+a.guide-card :is(h2, h3) { font-size: 1.15rem; margin: 0; }
 a.guide-card p { margin: 0; color: var(--ink-2); }
 .guide-go { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 4px; color: var(--brand); font-weight: 650; }
 .guide-go .chev { width: 16px; height: 16px; }
@@ -1121,3 +1121,77 @@ a.guide-card p { margin: 0; color: var(--ink-2); }
 .doc > * { min-width: 0; } /* a wide table inside a text page scrolls in its own box instead of widening the page */
 .more-ways { margin: 16px 0 0; justify-content: center; }
 .guide-link { margin: -4px 0 12px; }
+
+/* ---- The AP and IB guide: full width, a filterable table that turns into cards on phones ---------------- */
+.apib-top { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 1000px) { .apib-top { grid-template-columns: minmax(0, 1fr) 340px; } .apib-counts { position: sticky; top: calc(var(--header-h) + 16px); } }
+.apib-explain { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.apib-explain .card p { margin: 0; }
+.apib-explain .card p + p { margin-top: 10px; }
+.apib-counts h3 { margin: 12px 0 4px; font-size: 1rem; }
+.apib-counts tr:last-child > * { border-bottom: 0; }
+.apib-lede { max-width: 78ch; }
+.apib-filter { margin: 4px 0 8px; }
+.apib-filter .chips { gap: 6px; }
+.apib-group { margin-top: 24px; scroll-margin-top: calc(var(--header-h) + 12px); }
+.apib-h { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.15rem; }
+.apib-note { margin: 0 0 10px; max-width: 78ch; }
+.apib-table td { white-space: normal; }
+.apib-table thead th:nth-child(1) { width: 30%; }
+.apib-table .apib-board { min-width: 130px; }
+.apib-n { font-weight: 650; white-space: nowrap; }
+.apib-cap { margin-left: 4px; font-size: .72rem; padding: 1px 7px; }
+.apib-also { display: block; margin-top: 2px; }
+.apib-table .prog-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.apib-lists { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.apib-lists > .card { padding: 14px 16px; }
+.apib-list-board { font-weight: 650; color: var(--ink); text-decoration: none; }
+.apib-list-board:hover { color: var(--brand); }
+.apib-list-links { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.apib-list-links li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; overflow-wrap: anywhere; font-size: .92rem; }
+.apib-actions { display: grid; gap: 12px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; color: var(--ink); text-decoration: none; }
+.apib-action .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-tint); color: var(--brand); flex: none; }
+.apib-action .ic svg { width: 20px; height: 20px; }
+.apib-action > span:nth-child(2) { flex: 1; min-width: 0; }
+.apib-action b { display: block; }
+.apib-action b + span { display: block; color: var(--ink-3); font-size: .86rem; margin-top: 2px; }
+.apib-action .chev { width: 18px; height: 18px; color: var(--ink-3); flex: none; }
+.apib-end { display: grid; gap: 16px; align-items: stretch; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.apib-end h2 { font-size: 1.2rem; margin: 0 0 10px; }
+.apib-end .guide-sources { margin: 0 0 12px; }
+.guide-more { padding-bottom: 48px; }
+/* phones: each school is a short card (its name; its board and town on one line; then its programs, with
+   nothing shown for a program it doesn't have) instead of a five-column table that scrolls sideways. The column
+   headings stay as a row of sort buttons, and filter.js shows the first rows with a button for the rest. */
+.apib-more { margin-top: 12px; }
+.apib-more[hidden] { display: none; }
+@media (max-width: 640px) {
+  .apib-wrap { max-height: none; overflow: visible; }
+  .apib-table, .apib-table tbody, .apib-table td { display: block; }
+  .apib-table thead tr { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line-2); }
+  .apib-table thead th { position: static; width: auto !important; border: 0; background: none; }
+  .apib-table thead button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px; flex-direction: row; align-items: center; gap: 4px; }
+  .apib-table thead th.n button { align-items: center; }
+  .apib-table tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .apib-table tbody tr:last-child { border-bottom: 0; }
+  .apib-table tbody tr[hidden] { display: none; }
+  .apib-table tbody th { display: block; position: static; flex: 1 0 100%; min-width: 0; max-width: none; padding: 0 0 2px; border: 0; font-size: .98rem; background: none; }
+  .apib-table td { padding: 0; border: 0; min-width: 0 !important; font-size: .86rem; color: var(--ink-2); }
+  .apib-table .apib-board + .apib-city::before { content: "·"; margin: 0 6px; color: var(--ink-3); }
+  .apib-table td.apib-prog { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; color: var(--ink); }
+  .apib-table td.apib-prog::before { content: attr(data-label); min-width: 2.2em; font: 700 .7rem/1.6 var(--font); letter-spacing: .04em; color: var(--ink-3); }
+  .apib-table td.apib-prog .apib-also { display: inline; margin: 0; }
+  .apib-table tbody tr:hover th, .apib-table tbody tr:hover td { background: none; }
+  .apib-table td.is-empty { display: none; }
+}
+
+/* pages that exist to be acted on (For First Nations, For school boards): below the two-column width the
+   card with the contact buttons comes first, not after the whole page, and its facts sit side by side */
+@media (max-width: 1099px) {
+  .doc-aside-first .doc-aside { order: -1; margin-top: 24px; }
+  .doc-aside-first .doc-main > h2:first-child { margin-top: 1em; }
+  .doc-aside-first .glance { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+}
+/* phones: a tall map of First Nation communities left little of the screen for scrolling past it to the list */
+@media (max-width: 640px) { .page-first-nation-index .map-tall { height: clamp(300px, 52vh, 440px); } }

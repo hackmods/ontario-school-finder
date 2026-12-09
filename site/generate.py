@@ -277,6 +277,8 @@ class Site:
         self.peers = similar.build(self.schools)
         self.load_private()
         self.load_postsecondary()
+        tp = DATA / "transitions.json"
+        self.transitions = load(tp) if tp.exists() else None
         print(f"loaded {len(self.schools)} schools, {len(self.boards)} boards, {len(self.fsas)} FSAs, {len(self.cities)} cities and towns in {time.time() - t0:.1f}s")
         self.assets = Assets(STATIC)
         self.env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
@@ -292,11 +294,15 @@ class Site:
         self.env.filters["listing"] = listing
         self.env.filters["grades"] = grades_text
         self.env.filters["date_text"] = date_text
+        # an ISO date as the site writes dates elsewhere ("December 3, 2026"); anything else passes through
+        self.env.filters["long_date"] = lambda v: human_date(v) if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v) else (v or "")
         self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)
         self.env.globals["ap_year"] = family.AP_YEAR
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
         self.env.filters.update(num=lambda v, d=None: i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
+        # the "After high school" guide is built only with its figures and the colleges and universities list
+        self.env.globals["after_hs_guide"] = bool(self.transitions) and bool(getattr(self, "ps", None))
         # every page is rendered once per language: _ and _h translate, u() makes a link in the current language
         self.env.globals.update(_=lambda s, **kw: i18n.CURRENT(s, **kw), _h=lambda s, **kw: i18n.CURRENT.html(s, **kw),
                                 u=lambda p: i18n.CURRENT.url(p), lang="en")
@@ -687,6 +693,7 @@ class Site:
         questions = family.visit_questions(s, info=info, badges=badges, offered=offered, class_status=cs,
                                            has_childcare_here=bool(s["childcare"]["at_address"]), sq=s.get("student_experience") or [])
         return {"offered": offered, "grade_span": family.grade_span_label(s.get("grades")), "badges": badges, "listed": listed,
+                "in_building": self.info.in_building(s),
                 "opened": family.opened_label(s.get("date_open")),
                 "info": info, "sq": sq, "cs_status": cs, "cs_text": cs_text, "prox_text": prox_text, "questions": questions,
                 "locator": self.env.globals["locators"].get(s["board_number"])}
@@ -721,7 +728,7 @@ class Site:
         listed = self.info.board_listed(s)
         out = {"lang": (s.get("language") or "")[:1], "fi": 1 if f.get("immersion") else 0, "ef": 1 if f.get("extended") else 0,
                "sh": len(sh["sectors"]) if sh else 0, "ap": len(ap["courses"]) if ap else 0, "ib": ",".join(ib["programmes"]) if ib else "",
-               **self.board_flags(listed)}
+               **self.board_flags(listed), **self.building_flags(s)}
         return {k: v for k, v in out.items() if v}
 
     # Search-index and map-point flags for programs a school's board lists it under (from site/board-info),
@@ -730,6 +737,12 @@ class Site:
 
     def board_flags(self, listed: dict) -> dict:
         return {flag: 1 for prog, flag in self.BOARD_FLAGS.items() if prog in listed}
+
+    def building_flags(self, s: dict) -> dict:
+        """bab = the board lists a before- or after-school program it runs itself in this building (site/board-info
+        board-before-after), so the before/after filter finds it next to licensed sites (ba). Special education classes
+        get no flag: a child is placed in one by the board's IPRC, not by choosing a school."""
+        return {"bab": 1} if self.info.in_building(s)["before_after"] else {}
 
     def board_records(self, board: str) -> dict:
         return self.info.for_board(board)
@@ -743,7 +756,7 @@ class Site:
         n = 0
         for r in idx:
             s = self.schools.get(r["id"])
-            flags = self.board_flags(self.info.board_listed(s)) if s else {}
+            flags = {**self.board_flags(self.info.board_listed(s)), **self.building_flags(s)} if s else {}
             if flags:
                 r.update(flags)
                 n += 1
@@ -767,6 +780,8 @@ class Site:
                 "fi_entry": fi_entry, "opened": family.opened_label(s.get("date_open")),
                 "fi_page": next(({"url": r["url"], "title": r["title"]} for r in T.get("program", []) if r.get("program") == "french-immersion"), None),
                 "transfer": next(({"url": r["url"], "title": r["title"], "kind": r["kind"]} for r in T.get("transfer", [])), None),
+                # before/after programs the board runs itself here (Compare's before/after row, next to licensed sites)
+                "board_before_after": [{"url": e["url"], "title": e["title"], "options": e["options"]} for e in self.info.in_building(s)["before_after"]],
             }}
             (DIST / "data" / "schools" / f"{s['bsid']}.json").write_text(json.dumps(s_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         return n
@@ -909,7 +924,7 @@ class Site:
                     "board": b["number"], "system": b["system"]}
         places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
         board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
-        self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools),
+        self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools), building=self.info.board_building(schools),
                     card={"file": f"b/{b['number']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": b["name"],
                           "s": _("1 school") if len(schools) == 1 else _("{n} schools", n=i18n.num(len(schools))), "m": _(b.get("system_label") or ""), "sys": b.get("system")},
                     crumbs=[(_("School boards"), "/boards/"), (b["name"], None)],
@@ -961,6 +976,9 @@ class Site:
                 {"label": _("Children 0–17 in low income"), "value": fmt("low_income_0_17_pct"), "d": _("LIM-AT, 2020")},
                 {"label": _("Non-official language at home"), "value": fmt("home_other_pct"), "d": _("French at home: {pct}", pct=fmt("home_french_pct"))},
             ]
+            if c.get("edu_postsecondary_pct") is not None:
+                kpis.append({"label": _("Adults 25–64 with a postsecondary credential"), "value": fmt("edu_postsecondary_pct"),
+                             "d": _("College: {college} · Bachelor’s or higher: {degree}", college=fmt("edu_college_pct"), degree=fmt("edu_bachelor_plus_pct"))})
         census_rows = [{"label": x["label"], "value": fmt(x["key"])} for x in self.meta["census_fields"]] if c else []
         pts = []
         for bsid, inside in ids:
@@ -1172,10 +1190,11 @@ class Site:
         out = {}
         for key, t in (("c", "college"), ("u", "university")):
             if key in n:
-                iid, ci, km = n[key]
+                iid, ci, km, *postal = n[key]  # a fourth item: the campus has no pin, measured to its postal area
                 inst = self.ps[iid]
                 c = inst["campuses"][ci]
-                out[t] = {"href": self.ps_href(inst), "name": self.ps_name(inst), "campus": c["name"], "main": c["kind"] == "main", "km": km, "city": c["city"]}
+                out[t] = {"href": self.ps_href(inst), "name": self.ps_name(inst), "campus": c["name"], "main": c["kind"] == "main", "km": km, "city": c["city"],
+                          "about": postal[0] if postal else None}
         return out or None
 
     def ps_rows(self, rows: list[dict]) -> list[dict]:
@@ -1270,6 +1289,37 @@ class Site:
                     del r[k]
         return out
 
+    TR_LABELS = [("university", "University"), ("college", "College"), ("apprenticeship", "Apprenticeship"),
+                 ("other", "Other (an OSAP record)"), ("total", "Any postsecondary"), ("none", "Didn’t enter within 7 years")]
+
+    def transitions_view(self) -> dict | None:
+        """The "After high school" guide's figures: the latest Grade 9 cohort for Ontario and its five regions, and a
+        line for every cohort. Never shown for a school or board."""
+        t = self.transitions
+        if not t:
+            return None
+        latest = t["cohorts"][-1]
+        m = latest["measures"]
+        start = int(latest["cohort"][:4])
+        rows = [{"year": c["cohort"], "total": c["measures"]["total"]["pct"], "university": c["measures"]["university"]["pct"],
+                 "college": c["measures"]["college"]["pct"]} for c in t["cohorts"]]
+        src = self.sources.get(t["source_ids"][0]) or {}
+        return {
+            "latest": {"cohort": latest["cohort"], "end": f"{start + 6}-{str(start + 7)[2:]}", "measures": m,
+                       "cohort_n": (m["total"]["n"] or 0) + (m["none"]["n"] or 0) if m["total"]["n"] is not None and m["none"]["n"] is not None else None},
+            "first": t["cohorts"][0]["cohort"],
+            "labels": [(k, _(label)) for k, label in self.TR_LABELS],
+            # the regions table: the total first, so it shows without scrolling on a phone
+            "region_cols": [("total", _("Any postsecondary")), ("university", _("University")), ("college", _("College")),
+                            ("apprenticeship", _("Apprenticeship")), ("other", _("Other"))],
+            "regions": [{"label": _(r["region"]), "measures": r["measures"]} for r in t["regions"]],
+            "chart": charts.wide_line_chart(rows, [r["year"] for r in rows], title=_("Students entering postsecondary education within 7 years of starting Grade 9, by the year they started"),
+                                            main_key="total", board_key="university", prov_key="college", main_label=_("Any postsecondary"), gap=False),
+            "rows": rows,
+            "source": {"landing": (self.meta["datasets"].get("transitions") or {}).get("landing"), "retrieved": src.get("retrieved"),
+                       "ids": t["source_ids"]},
+        }
+
     def guides(self) -> None:
         """Plain-language guides. Each rests on sources this site already reads (EQAO's own pages, the boards' own pages)."""
         fi = []
@@ -1315,21 +1365,33 @@ class Site:
                               "verified": lst["verified"], "n": len(lst["schools"])}
                              for num, lists in self.info.lists.items() if num in by_number for lst in lists if lst["program"] in ("ap", "ib")),
                             key=lambda r: (plain(r["name"]), r["program"]))
+        # the headline figures above the guide's table: publicly funded schools by program, private schools, boards with a list
+        apib_totals = {"ap": sum(1 for r in apib if r["ap"] or r["ap_board"]), "ib": sum(1 for r in apib if r["ib"] or r["ib_board"]),
+                       "private": len(apib_private), "boards": len({r["number"] for r in apib_lists})}
+        apib_board_lists = {}  # one card per board, its AP and IB lists inside, in the same A to Z order
+        for r in apib_lists:
+            apib_board_lists.setdefault(r["number"], {"number": r["number"], "name": r["name"], "lists": []})["lists"].append(r)
         pages = [
             ("reading-eqao-results", "guide-eqao.html", _("How to read EQAO results"), _("What the Grade 3, 6, 9 and 10 assessments measure, what “provincial standard” means, why small schools swing, and why 2021-22 started a new trend line.")),
             ("comparing-schools-without-rankings", "guide-rankings.html", _("Comparing schools without rankings"), _("Why this site doesn’t rank schools, what EQAO says about rankings, and four fairer ways to compare.")),
             ("french-immersion-by-board", "guide-fi.html", _("French Immersion entry grades by school board"), _("The grade French Immersion starts in at each Ontario English-language board, with a link to the board’s own page and the date it was read.")),
             ("ap-ib-schools", "guide-ap-ib.html", _("Advanced Placement and IB schools"), _("Which Ontario schools have College Board-authorized Advanced Placement courses or an International Baccalaureate programme, by school board, with private schools listed apart.")),
         ]
+        tr = self.transitions_view()
+        if tr and self.ps:
+            pages.append(("after-high-school", "guide-after-high-school.html", _("After high school"),
+                          _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
+        self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
         self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
-                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, and AP and IB schools."))
+                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, AP and IB schools, and what comes after high school."))
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
-                        apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists,
+                        apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
+                        tr=tr, n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
                         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
                              "dateModified": (self.meta.get("data_updated") or "")[:10], "author": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
                              "mainEntityOfPage": SITE_URL + i18n.CURRENT.url(f"/guides/{slug}/")}])
@@ -1497,8 +1559,7 @@ class Site:
     def extras(self) -> None:
         sections = {
             "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
-                      "/first-nation-schools/", "/for-first-nations/",
-                      "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/", "/guides/ap-ib-schools/"],
+                      "/first-nation-schools/", "/for-first-nations/"] + [f"/guides/{slug}/" for slug in getattr(self, "guide_slugs", [])],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
             "areas": [f"/fsa/{f}/" for f in self.fsas],
