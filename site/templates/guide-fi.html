@@ -26,7 +26,7 @@
     <tr><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
       <td data-v="{{ r.grades }}" style="white-space:normal">{{ r.grades }}</td>
       <td style="white-space:normal">{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.title or _("Board page") }}</a>{% else %}—{% endif %}</td>
-      <td>{{ r.verified or "—" }}</td></tr>
+      <td>{{ r.verified|long_date or "—" }}</td></tr>
   {% endfor %}
   </tbody>
 </table></div>
@@ -50,5 +50,6 @@
 <p class="small muted" style="max-width:72ch">{{ _h('Each row links to the board page it was read from. How board information is collected and dated: <a href="{url}">How it works</a>. If a row is out of date, <a href="{fix}">tell us</a>.', url=u('/methodology/') ~ '#board-info', fix=u('/corrections/')) }}</p>
 </div>
 </div>
+{{ g.more(guides) }}
 {% endblock %}
 {% block scripts %}<script type="module" src="{{ asset('js/sort.js') }}"></script>{% endblock %}
