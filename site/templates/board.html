@@ -131,6 +131,27 @@
       <div class="card"><h3>{{ icon("info", "card-ic") }}{{ _("Registering and getting in") }}</h3>{{ records(T.get("registration", []) + T.get("address_lookup", []) + T.get("transfer", []) + T.get("transportation", [])) }}</div>
       <div class="card"><h3>{{ icon("school", "card-ic") }}{{ _("Programs") }}</h3>{{ records(T.get("program", [])) }}</div>
       <div class="card"><h3>{{ icon("child", "card-ic") }}{{ _("Learning supports") }}</h3>{{ records(T.get("special_education", []) + T.get("seac", []) + T.get("accessibility", []) + T.get("newcomer", [])) }}</div>
+      {% if building and (building.special_ed or building.before_after) %}
+      <div class="card" id="in-building">
+        <h3>{{ icon("school", "card-ic") }}{{ _("Board programs by school building") }}</h3>
+        {% if building.special_ed %}
+        <p class="small" style="margin:0 0 6px"><strong>{{ _("Special education classes") }}</strong></p>
+        {% for k in building.special_ed %}
+        <details class="small" style="margin:0 0 4px"><summary>{{ k.type_label }} · {{ _("1 school") if k.schools|length == 1 else _("{n} schools", n=k.schools|length) }}</summary>
+          <ul class="plain-list" style="margin:4px 0 8px">{% for x in k.schools %}<li><a href="{{ u('/school/' ~ x.bsid ~ '/#in-building') }}">{{ x.name }}</a></li>{% endfor %}</ul>
+        </details>
+        {% endfor %}
+        <p class="small" style="margin:8px 0 12px">{{ _h('<strong>Entry is decided by the board.</strong> A child is placed in a special education class through {board}’s Identification, Placement and Review Committee (IPRC), not by choosing or registering at a school. Classes can move from year to year.', board=b.name) }}</p>
+        {% endif %}
+        {% if building.before_after %}
+        <details class="small" style="margin:0 0 8px"><summary><strong>{{ _("Before- and after-school program run by the board") }}</strong> · {{ _("1 school") if building.before_after|length == 1 else _("{n} schools", n=building.before_after|length) }}</summary>
+          <ul class="plain-list" style="margin:4px 0 8px">{% for x in building.before_after %}<li><a href="{{ u('/school/' ~ x.bsid ~ '/#in-building') }}">{{ x.name }}</a>{% if x.options_label %} <span class="muted">· {{ x.options_label }}</span>{% endif %}</li>{% endfor %}</ul>
+        </details>
+        {% endif %}
+        <p class="small muted" style="margin:0">{{ _("A school missing from these lists may still have a class or program: the board’s lists change every year.") }}</p>
+        {% for e in building.sources %}<p class="small muted" style="margin:4px 0 0">{% if e.source_date %}{{ _h('Source: {board}, <a href="{url}" rel="noopener">{title}</a> ({year}), checked {checked}.', board=b.name, url=e.url, title=e.title, year=e.source_date, checked=e.verified) }}{% else %}{{ _h('Source: {board}, <a href="{url}" rel="noopener">{title}</a>, checked {checked}.', board=b.name, url=e.url, title=e.title, checked=e.verified) }}{% endif %}{% if e.stale %} <strong>{{ _("may be out of date: check the board’s page") }}</strong>{% endif %}</p>{% endfor %}
+      </div>
+      {% endif %}
       <div class="card"><h3>{{ icon("map", "card-ic") }}{{ _("Plans, priorities and getting involved") }}</h3>{{ records(T.get("planning", []) + T.get("achievement_plan", []) + T.get("involvement", []) + T.get("concerns", [])) }}</div>
     </div>
   </div>

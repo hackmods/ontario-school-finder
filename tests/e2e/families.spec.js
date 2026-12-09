@@ -124,6 +124,51 @@ test.describe("school page for families", () => {
     await expect(page.locator("#programs")).toContainText("different from French Immersion");
   });
 
+  test("special education classes the board lists in the building: kind, board's wording, source, IPRC", async ({ page }) => {
+    await page.goto("/school/131377/"); // Winchester Street PS, Woodstock (Thames Valley DSB Special Education Plan 2026-27)
+    const card = page.locator("#programs #in-building");
+    await expect(card).toContainText("Board programs in this building");
+    await expect(card.locator('[data-in-building="special-ed"] .chip-static').first()).toContainText("Autism");
+    await expect(card).toContainText("Elementary Autism Spectrum Disorder class"); // the board's own wording
+    await expect(card).toContainText("Identification, Placement and Review Committee (IPRC)");
+    await expect(card).toContainText("checked 2026-12-");
+    await expect(card.locator('a[href^="https://"]').first()).toHaveAttribute("href", /tvdsb/i);
+    await expect(page.locator("#supports")).toContainText("special education classes in this building");
+    await expect(page.locator(".head-meta .badge-prog")).not.toContainText(["Autism"]); // never a program badge
+  });
+
+  test("a before- and after-school program the board runs itself", async ({ page }) => {
+    await page.goto("/school/690023/"); // St. Kateri Tekakwitha, Kitchener (Waterloo Catholic Extended Day Program)
+    const card = page.locator("#in-building");
+    await expect(card).toContainText("Before- and after-school program run by the board");
+    await expect(card.locator('[data-in-building="before-after"]')).toContainText("Before school · After school");
+    await expect(card).toContainText("may not be on the Ministry’s list of licensed child care");
+    await expect(page.locator("#nearby")).toContainText("its own before- and after-school program");
+  });
+
+  test("French page: the class kind in French and the IPRC as CIPR", async ({ page }) => {
+    await page.goto("/fr/school/156051/"); // Mauril-Bélanger, Vanier (CEPEO)
+    const card = page.locator("#in-building");
+    await expect(card).toContainText("Programmes du conseil dans cet édifice");
+    await expect(card.locator('[data-in-building="special-ed"] .chip-static').first()).toContainText("Autisme");
+    await expect(card).toContainText("comité d’identification, de placement et de révision (CIPR)");
+  });
+
+  test("the board page lists its schools by kind of class, linking each school", async ({ page }) => {
+    await page.goto("/board/B66044/"); // Thames Valley DSB
+    const card = page.locator("#families #in-building");
+    await expect(card).toContainText("Board programs by school building");
+    await expect(card.locator("summary").filter({ hasText: "Autism" })).toHaveCount(1);
+    await expect(card.locator("details").filter({ hasText: "Autism" }).locator('a[href="/school/131377/#in-building"]')).toHaveCount(1);
+    await expect(card).toContainText("not by choosing or registering at a school");
+  });
+
+  test("no board list naming the school: no in-building card, and no claim that there is none", async ({ page }) => {
+    await page.goto(`/school/${PP}/`);
+    await expect(page.locator("#in-building")).toHaveCount(0);
+    await expect(page.locator("#supports")).not.toContainText("special education classes in this building");
+  });
+
   test("a board we haven't collected yet says so instead of guessing", async ({ page }) => {
     // TDSB: its site refuses automated reading, so its records stay uncollected (docs/HANDOFF.md)
     await page.goto("/school/018929/");

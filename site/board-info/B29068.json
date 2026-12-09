@@ -308,6 +308,107 @@
         "778672": "St. Bernard (Thunder Bay)",
         "823651": "St. Martin (Thunder Bay)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Plan 2026-2027 (Thunder Bay Catholic DSB)",
+      "url": "https://tbcschools.ca/wp-content/uploads/2026/10/Special-Education-Plan-2026-20271.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "687111": {
+          "name": "St. Patrick (Thunder Bay)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "High School Transition Program, Grades 9-12"
+            },
+            {
+              "type": "intellectual",
+              "label": "Life Skills Centres (2), High School"
+            }
+          ]
+        },
+        "689637": {
+          "name": "Bishop Gallagher (Thunder Bay)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Senior Elementary Transition Program, Grades 7-8"
+            }
+          ]
+        },
+        "705217": {
+          "name": "Bishop E.Q. Jennings (Thunder Bay)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Senior Elementary Transition Program, Grades 7-8"
+            },
+            {
+              "type": "intellectual",
+              "label": "Life Skills Centre, Intermediate"
+            }
+          ]
+        },
+        "758400": {
+          "name": "PJP II (Thunder Bay)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Senior Elementary Transition Program, Grades 7-8"
+            },
+            {
+              "type": "intellectual",
+              "label": "Life Skills Centre, Intermediate"
+            }
+          ]
+        },
+        "798193": {
+          "name": "St. Ignatius (Thunder Bay)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "High School Transition Program, Grades 9-12"
+            },
+            {
+              "type": "intellectual",
+              "label": "Life Skills Centre, High School"
+            }
+          ]
+        },
+        "857998": {
+          "name": "St. Vincent (Thunder Bay)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Multidisciplinary Approach Program (MAP), Grades K-5 (K-Gr.1 and Gr.2-5 classes)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "program": "board-before-after",
+      "title": "Child Care",
+      "url": "https://tbcschools.ca/resources/child-care/",
+      "verified": "2026-12-08",
+      "schools": {
+        "714810": {
+          "name": "Holy Cross (Thunder Bay)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "741817": {
+          "name": "Our Lady of Charity (Thunder Bay)",
+          "options": [
+            "before",
+            "after"
+          ]
+        }
+      }
     }
   ]
 }

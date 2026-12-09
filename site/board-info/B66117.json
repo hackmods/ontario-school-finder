@@ -387,6 +387,350 @@
       "schools": {
         "914770": "Guelph Collegiate Vocational Institute (Guelph)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Plan 2026-2027",
+      "url": "https://files-backend.assets.thrillshare.ca/documents/asset/uploaded_file/1000003/Ugdsb/df951854-a752-4326-8964-120ce22020dc/UGDSB_Special_Education_Plan_2025-2026_June_11.pdf?disposition=inline",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "178969": {
+          "name": "Elora Public School (Elora)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "209635": {
+          "name": "John Black Elementary School (Fergus)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "223735": {
+          "name": "Hyland Heights Elementary School (Shelburne)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Mild Intellectual Disabilities (LRC-16), Junior/Intermediate program, partially integrated"
+            }
+          ]
+        },
+        "271678": {
+          "name": "Rickson Ridge Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "286729": {
+          "name": "June Avenue Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "366668": {
+          "name": "Minto Clifford Public School (Harriston)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "368644": {
+          "name": "Mitchell Woods Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Mild Intellectual Disabilities (LRC-16), Junior/Intermediate program, partially integrated"
+            }
+          ]
+        },
+        "368822": {
+          "name": "Montgomery Village Public School (Orangeville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "418765": {
+          "name": "Island Lake Public School (Orangeville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "428817": {
+          "name": "Ottawa Crescent Public School (Guelph)",
+          "classes": [
+            {
+              "type": "learning",
+              "label": "Learning Disabilities (LRC-8), Junior program, partially integrated"
+            },
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "434639": {
+          "name": "Parkinson Centennial Public School (Orangeville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Mild Intellectual Disabilities (LRC-16), Junior/Intermediate program, partially integrated"
+            },
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "457159": {
+          "name": "Princess Elizabeth Public School (Orangeville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "457930": {
+          "name": "Princess Margaret Public School (Orangeville)",
+          "classes": [
+            {
+              "type": "learning",
+              "label": "Learning Disabilities (LRC-8), Junior program, partially integrated"
+            }
+          ]
+        },
+        "458384": {
+          "name": "Priory Park Public School (Guelph)",
+          "classes": [
+            {
+              "type": "learning",
+              "label": "Learning Disabilities (LRC-8), Junior program, partially integrated"
+            },
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "460015": {
+          "name": "Victoria Cross Public School (Mount Forest)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "460796": {
+          "name": "Sir Isaac Brock Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "477283": {
+          "name": "Spencer Avenue Public School (Orangeville)",
+          "classes": [
+            {
+              "type": "gifted",
+              "label": "Giftedness (LRC-25), full time, Grades 4-8"
+            }
+          ]
+        },
+        "477416": {
+          "name": "John Galt Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "548618": {
+          "name": "Taylor Evans Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Mild Intellectual Disabilities (LRC-16), Junior/Intermediate program, partially integrated"
+            },
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "586866": {
+          "name": "Ken Danby Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "590665": {
+          "name": "Waverley Drive Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Mild Intellectual Disabilities (LRC-16), Junior/Intermediate program, partially integrated"
+            },
+            {
+              "type": "gifted",
+              "label": "Giftedness (LRC-25), full time, Grades 4-8"
+            }
+          ]
+        },
+        "609552": {
+          "name": "Willow Road Public School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        },
+        "899283": {
+          "name": "Centennial Collegiate Vocational Institute (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "900214": {
+          "name": "Centre Dufferin District High School (Shelburne)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "902462": {
+          "name": "College Heights Secondary School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "909831": {
+          "name": "Centre Wellington District High School (Fergus)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "914770": {
+          "name": "Guelph Collegiate Vocational School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "918679": {
+          "name": "John F. Ross Collegiate Vocational Institute (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "919827": {
+          "name": "Two Rivers Secondary School (Guelph)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "931284": {
+          "name": "Norwell District Secondary School (Palmerston)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "932450": {
+          "name": "Orangeville District Secondary School (Orangeville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "947253": {
+          "name": "Westside Secondary School (Orangeville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "953555": {
+          "name": "Wellington Heights Secondary School (Mount Forest)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time, Secondary Program"
+            }
+          ]
+        },
+        "024252": {
+          "name": "Arthur Public School (Arthur)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Mild Intellectual Disabilities (LRC-16), Junior/Intermediate program, partially integrated"
+            }
+          ]
+        },
+        "090247": {
+          "name": "Centennial Hylands Public School (Shelburne)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Developmental Disabilities/Intellectual Disabilities (LRC-10), full time"
+            }
+          ]
+        }
+      }
     }
   ],
   "decisions": [
