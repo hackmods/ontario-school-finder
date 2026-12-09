@@ -252,10 +252,17 @@ class BoardInfo:
             row = lst["schools"].get(s["bsid"]) if lst["program"] in BUILDING_PROGRAMS else None
             if not row:
                 continue
-            base = {"title": lst["title"], "url": lst["url"], "verified": lst["verified"], "source_date": lst.get("source_date"),
+            year = lst.get("source_date")  # "2026-27"; left out when the title already says it ("Plan 2026-2027")
+            if year and (year in lst["title"] or f"{year[:4]}-{year[:2]}{year[5:]}" in lst["title"]):
+                year = None
+            base = {"title": lst["title"], "url": lst["url"], "verified": lst["verified"], "source_date": year,
                     "name_on_list": row["name"], "stale": (self.today - date.fromisoformat(lst["verified"])).days > self.refresh.get("rules", 365)}
             if lst["program"] == "special-ed-class":
-                classes = [{"type": c["type"], "type_label": _(SPECIAL_ED_TYPES[c["type"]]), "label": c.get("label") or ""} for c in row["classes"]]
+                classes = []  # a board listing two identical classes at one school shows the kind once
+                for c in row["classes"]:
+                    c = {"type": c["type"], "type_label": _(SPECIAL_ED_TYPES[c["type"]]), "label": c.get("label") or ""}
+                    if c not in classes:
+                        classes.append(c)
                 out["special_ed"].append({**base, "classes": classes})
             else:
                 opts = [o for o in ("before", "after") if o in row.get("options", [])]

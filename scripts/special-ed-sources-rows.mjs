@@ -18,6 +18,7 @@ const OUT = {
   board_wide_only: "Board-wide only",
   third_party_list: "Operators listed (licensed)",
   not_found: "Not found",
+  unreadable: "Couldn't read",
   blocked: "Blocked",
 };
 const cell = (part, collected) => {

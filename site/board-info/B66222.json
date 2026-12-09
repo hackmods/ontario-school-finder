@@ -374,6 +374,250 @@
       "schools": {
         "407275": "York River Public School (Bancroft)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Resource Program Placements and Locations 2026-2027: Elementary Resource Programs (PDF)",
+      "url": "https://www.hpedsb.on.ca/UserFiles/Servers/Server_8476374/File/Programs%20&%20Learning/Special%20Education/Elementary%20Resource%20Program%20Summary%202026-2027.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "147957": {
+          "name": "Centennial Secondary School Elementary School (Belleville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource program, Intermediate"
+            }
+          ]
+        },
+        "162909": {
+          "name": "Trent River Public School (Trenton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource program, Primary/Junior"
+            }
+          ]
+        },
+        "199315": {
+          "name": "Easthill Elementary School (Belleville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource program, Primary/Junior/Intermediate"
+            }
+          ]
+        },
+        "246034": {
+          "name": "Harry J Clarke Public School (Belleville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource programs (2 programs), Primary/Junior/Intermediate"
+            }
+          ]
+        },
+        "300125": {
+          "name": "Central Hastings School (Madoc)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource programs (3 programs), Primary/Junior/Intermediate"
+            }
+          ]
+        },
+        "407275": {
+          "name": "York River Public School (Bancroft)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource program, Primary/Junior"
+            }
+          ]
+        },
+        "433497": {
+          "name": "Park Dale Public School (Belleville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource programs (2 programs), Primary/Junior/Intermediate"
+            }
+          ]
+        },
+        "453382": {
+          "name": "Prince Charles Public School (Trenton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource program, Primary/Junior"
+            }
+          ]
+        },
+        "453641": {
+          "name": "Prince Charles Public School (Belleville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource programs (2 programs), Primary/Junior"
+            }
+          ]
+        },
+        "455598": {
+          "name": "Prince of Wales Public School (Belleville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource programs (2 programs), Primary/Junior/Intermediate"
+            }
+          ]
+        },
+        "473211": {
+          "name": "Prince Edward Collegiate Institute Elementary School (Picton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource programs (2 programs), Primary/Junior/Intermediate"
+            }
+          ]
+        },
+        "507166": {
+          "name": "North Hastings High School - Elementary (Elementary) (Bancroft)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource program, Intermediate"
+            }
+          ]
+        },
+        "545008": {
+          "name": "Trenton High School Elementary School (Trenton)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource programs (2 programs), Intermediate"
+            }
+          ]
+        },
+        "564133": {
+          "name": "Tyendinaga Public School (Shannonville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource program, Primary/Junior/Intermediate"
+            }
+          ]
+        },
+        "600610": {
+          "name": "Susanna Moodie Senior Elementary School (Belleville)",
+          "classes": [
+            {
+              "type": "general",
+              "label": "Elementary resource program, Primary/Junior/Intermediate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Special Education Regional Program Placements and Locations 2026-2027: Secondary (PDF)",
+      "url": "https://www.hpedsb.on.ca/UserFiles/Servers/Server_8476374/File/Programs%20&%20Learning/Special%20Education/Secondary%20Regional%20Program%20Summary%202026-2027.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "893803": {
+          "name": "Bayside Secondary School (Belleville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Life Skills Program (LSP), 2 classes"
+            },
+            {
+              "type": "general",
+              "label": "Community Integration Program (CIP), 1 class"
+            }
+          ]
+        },
+        "899275": {
+          "name": "Centennial Secondary School (Belleville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Life Skills Program (LSP), 2 classes"
+            },
+            {
+              "type": "general",
+              "label": "Community Integration Program (CIP), 2 classes"
+            }
+          ]
+        },
+        "900478": {
+          "name": "Central Hastings School Secondary School (Madoc)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Life Skills Program (LSP), 2 classes"
+            },
+            {
+              "type": "general",
+              "label": "Community Integration Program (CIP), 3 classes"
+            }
+          ]
+        },
+        "927252": {
+          "name": "Eastside Secondary School (Belleville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Life Skills Program (LSP), 2 classes"
+            },
+            {
+              "type": "general",
+              "label": "Community Integration Program (CIP), 3 classes"
+            }
+          ]
+        },
+        "929980": {
+          "name": "North Hastings High School (Bancroft)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Life Skills Program (LSP), 1 class"
+            },
+            {
+              "type": "general",
+              "label": "Community Integration Program (CIP), 1 class"
+            }
+          ]
+        },
+        "936618": {
+          "name": "Prince Edward Collegiate Institute (Picton)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Life Skills Program (LSP), 1 class"
+            },
+            {
+              "type": "general",
+              "label": "Community Integration Program (CIP), 1 class"
+            }
+          ]
+        },
+        "948705": {
+          "name": "Trenton High School (Trenton)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Life Skills Program (LSP), 2 classes"
+            },
+            {
+              "type": "general",
+              "label": "Community Integration Program (CIP), 3 classes"
+            }
+          ]
+        }
+      }
     }
   ],
   "schools": {

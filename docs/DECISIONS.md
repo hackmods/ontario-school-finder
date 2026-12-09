@@ -42,6 +42,15 @@ The brief ([idea.md](idea.md)) was treated as a strong starting point. These are
 ## Child care
 - The licensed child care file has addresses but no coordinates. Instead of geocoding 6,000 sites, the site shows child care **at the school's own address** (same postal code and street number — about 2,800 schools have one) and a count and list for the school's postal area.
 - **In the building (2026-12-08).** A site counts as at the school when it has the same postal code and street number, **or** the same street number, street name and city (street words in one spelling: Street/St, North/N). Child care in a school often carries its own postal code, so the second rule finds about 320 more schools (about 3,150 in all). Both rules need the street number, so a centre elsewhere on the same street never matches; two schools sharing a building both show the site. The same match puts **EarlyON centres** in the building (about 420 schools). Licensed sites whose program options include before or after school are flagged as **before- and after-school care**; board-run programs that aren't licensed aren't in the file, so pages say to ask the school. Search and the Map filter on all three.
+- **Board programs in the building (2026-12-08).** Special education classes and before- and after-school programs a
+  board runs itself have no open dataset, so they are collected by hand from each board's own Special Education Plan
+  or program page ([special-ed-sources.md](special-ed-sources.md)), one reader plus a second reader rechecking every
+  row. They show in a separate card ("Board programs in this building"), never as program badges, search filters or
+  Compare rows: a family can choose a school for French Immersion, but a child is *placed* in a special education
+  class by the board's IPRC, so the page says that each time, with the board named as the source and the date
+  checked. A school missing from a board's list is never shown as having none (lists change every year), and boards
+  that only describe classes board-wide get nothing on school pages. Treatment programs, support centres where
+  pupils stay in a regular class, and Section 23 programs are left out.
 
 ## Extras added for parents
 - Address search (NRCan Geolocation Service, on explicit search only, rate-limited) and "Use my location" (never stored or sent).

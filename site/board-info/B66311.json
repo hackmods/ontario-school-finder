@@ -344,6 +344,301 @@
         "383392": "École élémentaire publique Rose des Vents (Cornwall)",
         "412597": "École élémentaire publique Charlotte-Lemieux (Nepean)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Plan des programmes et services - Éducation spécialisée 2026-2027",
+      "url": "https://cepeo.on.ca/wp-content/uploads/2026/09/Plan_des_programmes-et-services_Education-Specialisee_-2026-2027.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "156051": {
+          "name": "Mauril-Bélanger (Vanier)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "156108": {
+          "name": "L'Odyssée (Orléans)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "167811": {
+          "name": "Mamawi (Nepean)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "194239": {
+          "name": "Jeanne-Sauvé (Orléans)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "195774": {
+          "name": "Séraphin-Marion (Ottawa)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "287180": {
+          "name": "Grande-Ourse (Kanata)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "327445": {
+          "name": "Michaëlle-Jean (Barrhaven)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "383376": {
+          "name": "Terre des Jeunes (Alexandria)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Classe distincte avec anomalies diverses (TSA ou déficience intellectuelle), élémentaire"
+            }
+          ]
+        },
+        "384771": {
+          "name": "Madeleine-de-Roybon (Kingston)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Classe distincte avec anomalies diverses (TSA ou déficience intellectuelle), élémentaire"
+            }
+          ]
+        },
+        "412597": {
+          "name": "Charlotte-Lemieux (Ottawa)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "417726": {
+          "name": "Des Sentiers (Orléans)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe distincte | Déficience intellectuelle et difficultés adaptatives majeures (élémentaire)"
+            }
+          ]
+        },
+        "419796": {
+          "name": "Francojeunesse (Ottawa)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "430975": {
+          "name": "Orléans-Sud (Orléans)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (élémentaire)"
+            }
+          ]
+        },
+        "530457": {
+          "name": "Michel-Dupuis (Ottawa)",
+          "classes": [
+            {
+              "type": "multiple",
+              "label": "Classe distincte avec anomalies diverses (TSA ou déficience intellectuelle), élémentaire"
+            }
+          ]
+        },
+        "890139": {
+          "name": "Pierre-de-Blois (Nepean)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (secondaire)"
+            },
+            {
+              "type": "intellectual",
+              "label": "Classe distincte | Déficience intellectuelle légère (12 à 21 ans)"
+            }
+          ]
+        },
+        "898582": {
+          "name": "L'Académie de la Seigneurie (Casselman)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (secondaire)"
+            },
+            {
+              "type": "intellectual",
+              "label": "Classe distincte | Déficience intellectuelle légère (12 à 21 ans); classe distincte avec anomalies diverses (TSA ou déficience intellectuelle)"
+            }
+          ]
+        },
+        "907421": {
+          "name": "Omer-Deslauriers (Ottawa)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (secondaire)"
+            }
+          ]
+        },
+        "907430": {
+          "name": "De La Salle (Ottawa)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme orientés vers le marché du travail (14 à 21 ans)"
+            },
+            {
+              "type": "intellectual",
+              "label": "Classe distincte | Déficience intellectuelle légère (12 à 21 ans)"
+            },
+            {
+              "type": "intellectual",
+              "label": "Classe distincte | Handicap de développement (12 à 21 ans; déficience intellectuelle moyenne ou sévère)"
+            }
+          ]
+        },
+        "912662": {
+          "name": "Gisèle-Lalonde (Orléans)",
+          "classes": [
+            {
+              "type": "autism",
+              "label": "Classe distincte | Trouble du spectre de l'autisme (secondaire)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "program": "board-before-after",
+      "title": "Service de garde avant et après l'école",
+      "url": "https://cepeo.on.ca/services/services-aux-eleves/service-de-garde-apres-lecole/",
+      "verified": "2026-12-08",
+      "schools": {
+        "156108": {
+          "name": "L'Odyssée (Orléans)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "164852": {
+          "name": "Marie-Curie (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "195774": {
+          "name": "Séraphin-Marion (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "196502": {
+          "name": "L'Académie de la Seigneurie (Casselman)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "204986": {
+          "name": "Gabrielle-Roy (Gloucester)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "327445": {
+          "name": "Michaëlle-Jean (Barrhaven)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "383376": {
+          "name": "Terre des Jeunes (Alexandria)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "383392": {
+          "name": "Rose-des-Vents (Cornwall)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "419796": {
+          "name": "Francojeunesse (Ottawa)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "439568": {
+          "name": "L'Equinoxe (Pembroke)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "540030": {
+          "name": "Le Prélude (Orléans)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "079839": {
+          "name": "De la Rivière-Castor (Embrun)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "000230": {
+          "name": "Cité-Jeunesse (Trenton)",
+          "options": [
+            "before",
+            "after"
+          ]
+        }
+      }
     }
   ]
 }

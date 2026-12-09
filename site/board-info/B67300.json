@@ -372,6 +372,69 @@
       "schools": {
         "728772": "L'Essor (Tecumseh)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Plan ÉS final 2026-2027 (PDF)",
+      "url": "https://22.files.edl.io/6e34/06/30/26/130952-1ec8f800-a7e3-42d7-8cc3-44f3f5b35bc3.pdf",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "701777": {
+          "name": "École élémentaire catholique Ste-Jeanne-d'Arc (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe distincte de préparation à la vie"
+            }
+          ]
+        },
+        "705438": {
+          "name": "École secondaire catholique Notre-Dame (Woodstock)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe distincte de préparation à la vie"
+            }
+          ]
+        },
+        "708500": {
+          "name": "École secondaire catholique Monseigneur-Bruyère (London)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe distincte de préparation à la vie"
+            }
+          ]
+        },
+        "728772": {
+          "name": "École secondaire catholique l'Essor (Tecumseh)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe distincte de préparation à la vie"
+            }
+          ]
+        },
+        "855375": {
+          "name": "St Thomas d’Aquin (Sarnia)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe distincte de préparation à la vie"
+            }
+          ]
+        },
+        "863394": {
+          "name": "École élémentaire catholique Sainte-Thérèse (Windsor)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Classe distincte de préparation à la vie"
+            }
+          ]
+        }
+      }
     }
   ]
 }

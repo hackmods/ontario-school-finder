@@ -376,6 +376,136 @@
         "953121": "White Oaks Secondary School (Oakville)",
         "967740": "Craig Kielburger Secondary School (Milton)"
       }
+    },
+    {
+      "program": "special-ed-class",
+      "title": "Community Pathways Program",
+      "url": "https://www.hdsb.ca/academics-resources/special-education-programs-placements/community-pathways-program/",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "912433": {
+          "name": "Georgetown District High School (Georgetown)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Community Pathways Program (Mild Intellectual Disability, Developmental Disability, rarely Multiple)"
+            }
+          ]
+        },
+        "913260": {
+          "name": "Elsie MacGill Secondary School (Milton)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Community Pathways Program (Mild Intellectual Disability, Developmental Disability, rarely Multiple)"
+            }
+          ]
+        },
+        "924393": {
+          "name": "M. M. Robinson High School (Burlington)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Community Pathways Program (Mild Intellectual Disability, Developmental Disability, rarely Multiple)"
+            }
+          ]
+        },
+        "928160": {
+          "name": "Nelson High School (Burlington)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Community Pathways Program (Mild Intellectual Disability, Developmental Disability, rarely Multiple)"
+            }
+          ]
+        },
+        "947539": {
+          "name": "Thomas A. Blakelock High School (Oakville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Community Pathways Program (Mild Intellectual Disability, Developmental Disability, rarely Multiple)"
+            }
+          ]
+        },
+        "953121": {
+          "name": "White Oaks Secondary School, North Campus (Oakville)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Community Pathways Program (Mild Intellectual Disability, Developmental Disability, rarely Multiple)"
+            }
+          ]
+        },
+        "967740": {
+          "name": "Craig Kielburger Secondary School (Milton)",
+          "classes": [
+            {
+              "type": "intellectual",
+              "label": "Community Pathways Program (Mild Intellectual Disability, Developmental Disability, rarely Multiple)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "program": "board-before-after",
+      "title": "Before & After School Care",
+      "url": "https://www.hdsb.ca/students-families/before-after-school-care/",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "113514": {
+          "name": "Cedar Ridge Public School (Milton)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "134344": {
+          "name": "Harvest Oak Public School (Oakville)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "285161": {
+          "name": "John T. Tuck Public School (Burlington)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "291536": {
+          "name": "Kilbride Public School (Kilbride)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "304271": {
+          "name": "Lakeshore Public School (Burlington)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "550361": {
+          "name": "Tecumseh Public School (Burlington)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "094455": {
+          "name": "Central Public School (Burlington)",
+          "options": [
+            "before",
+            "after"
+          ]
+        }
+      }
     }
   ],
   "decisions": [

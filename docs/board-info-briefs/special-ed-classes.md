@@ -81,7 +81,7 @@ One file per board, even when nothing was found: `SCRATCH\out\<board>.json`, UTF
 {
   "board": "B66150",
   "short": "DSB Niagara",
-  "special_ed": { "outcome": "listed | board_wide_only | not_found | blocked",
+  "special_ed": { "outcome": "listed | board_wide_only | not_found | unreadable | blocked",
                   "title": "<document's own title>", "url": "<page or PDF>", "source_date": "2026-27",
                   "notes": "<one or two sentences: where in the document, how it is laid out>" },
   "before_after": { "outcome": "listed | third_party_list | not_found | blocked",
@@ -101,6 +101,8 @@ One file per board, even when nothing was found: `SCRATCH\out\<board>.json`, UTF
 }
 ```
 
+- `unreadable`: the board posts the document but it can't be read here (a scanned PDF with no text, a list behind a
+  sign-in); say what in `notes`.
 - `title`/`url`/`source_date` in `special_ed` and `before_after` are the best source you found even when it has no
   per-school list (e.g. the Special Education Plan that only describes classes board-wide). Omit them for `not_found`
   and `blocked`. `source_date` is the school year or date the document gives itself.

@@ -48,7 +48,9 @@ for (const f of fs.readdirSync(dir).filter((f) => /^B\d{5}\.json$/.test(f)).sort
       if (l.program === "special-ed-class" && !(v.name && v.classes?.length && v.classes.every((c) => TYPES.has(c.type)))) throw new Error(`${j.board}: ${id} needs name and classes of known types`);
       if (l.program === "board-before-after" && !(v.name && Array.isArray(v.options) && v.options.every((o) => ["before", "after"].includes(o)))) throw new Error(`${j.board}: ${id} needs name and options`);
     }
-    lists.push({ program: l.program, title: l.title, url: l.url, ...(l.source_date ? { source_date: l.source_date } : {}), verified: l.verified, schools: l.schools });
+    // source_date: the school year a list gives itself ("2026-2027 (June 2026)" -> "2026-27"); undated pages get none
+    const m = String(l.source_date || "").match(/^(\d{4})-(?:\d{2})?(\d{2})\b/);
+    lists.push({ program: l.program, title: l.title, url: l.url, ...(m ? { source_date: `${m[1]}-${m[2]}` } : {}), verified: l.verified, schools: l.schools });
   }
   // same key order as the hand-written files: school_programs right after records
   const ordered = {};

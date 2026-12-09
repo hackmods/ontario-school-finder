@@ -209,6 +209,7 @@ def test_board_file_schema(path):
         assert lst["program"] in ("french-immersion", "extended-french", "ap", "ib", *family.BUILDING_PROGRAMS)
         assert lst["url"].startswith("https://") and lst["schools"] and lst["title"].strip()
         assert date.fromisoformat(lst["verified"]) <= date.today()
+        assert re.fullmatch(r"\d{4}-\d{2}", lst.get("source_date", "2026-27")), f"{b['board']}: source_date is a school year (2026-27)"
         assert all(re.fullmatch(r"\d{6}", x) for x in lst["schools"])
         for bsid, row in lst["schools"].items():
             if lst["program"] == "special-ed-class":
@@ -272,7 +273,7 @@ def _info_with(tmp_path, lists):
     return family.BoardInfo(tmp_path, today=date(2026, 12, 8))
 
 
-SPECIAL_ED = {"program": "special-ed-class", "title": "Special Education Plan 2026-27", "url": "https://example.ca/sep.pdf",
+SPECIAL_ED = {"program": "special-ed-class", "title": "Special Education Plan", "url": "https://example.ca/sep.pdf",
               "source_date": "2026-27", "verified": "2026-12-08",
               "schools": {"123456": {"name": "Maple PS (Town)", "classes": [{"type": "gifted", "label": "Gifted, Grades 4-8"},
                                                                             {"type": "autism", "label": "ASD"}]}}}
@@ -291,6 +292,9 @@ def test_board_programs_in_the_building_come_with_their_source(tmp_path):
     assert ba["options"] == ["before", "after"] and ba["options_label"] == "Before school · After school"
     assert ba["source_date"] is None and ba["stale"] is True  # checked more than a year before "today"
     assert info.in_building({**s, "bsid": "654321"}) == {"special_ed": [], "before_after": []}
+    # the school year is said once: not again after a title that already gives it
+    titled = _info_with(tmp_path, [{**SPECIAL_ED, "title": "Special Education Plan 2026-2027"}])
+    assert titled.in_building(s)["special_ed"][0]["source_date"] is None
 
 
 def test_board_programs_in_the_building_are_not_program_badges(tmp_path):

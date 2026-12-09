@@ -394,6 +394,274 @@
         "786217": "St. David CSS (Waterloo)",
         "832103": "St. Marys HS (Kitchener)"
       }
+    },
+    {
+      "program": "board-before-after",
+      "title": "Contact an Extended Day Program",
+      "url": "https://www.wcdsb.ca/our-schools/register-for-school/extended-day-program/contact-an-extended-day-program/",
+      "source_date": "2026-27",
+      "verified": "2026-12-08",
+      "schools": {
+        "690023": {
+          "name": "St. Kateri Tekakwitha (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "690767": {
+          "name": "Blessed Sacrament (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "693693": {
+          "name": "Canadian Martyrs (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "716790": {
+          "name": "Holy Family (New Hamburg)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "718119": {
+          "name": "St. Josephine Bakhita (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "718920": {
+          "name": "Holy Rosary (Waterloo)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "720208": {
+          "name": "Holy Spirit (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "724602": {
+          "name": "John Sweeney (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "732338": {
+          "name": "Monsignor Haller (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "733121": {
+          "name": "St. Teresa of Calcutta (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "743186": {
+          "name": "Our Lady of Fatima (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "744700": {
+          "name": "Our Lady of Grace (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "746304": {
+          "name": "Our Lady of Lourdes (Waterloo)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "754410": {
+          "name": "Holy Trinity (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "764450": {
+          "name": "Sir Edgar Bauer (Waterloo)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "765678": {
+          "name": "St. Agnes (Waterloo)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "765694": {
+          "name": "St. Augustine (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "766844": {
+          "name": "St. Aloysius (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "770876": {
+          "name": "St. Anne (Cambridge) (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "771007": {
+          "name": "St. Anne (Kitchener) (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "777501": {
+          "name": "St. Bernadette (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "780650": {
+          "name": "St. Brigid (Ayr)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "785695": {
+          "name": "St. Daniel (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "786772": {
+          "name": "St. Dominic Savio (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "788694": {
+          "name": "St. Elizabeth (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "814687": {
+          "name": "St. Joseph (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "823317": {
+          "name": "St. Mark (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "829936": {
+          "name": "Saint John Paul II (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "831724": {
+          "name": "St. Gabriel (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "834440": {
+          "name": "St. Michael (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "841331": {
+          "name": "St. Paul (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "845108": {
+          "name": "St. Peter (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "851213": {
+          "name": "St. Teresa (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "851736": {
+          "name": "St. Teresa of Avila (Elmira)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "856592": {
+          "name": "St. Timothy (Kitchener)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "858013": {
+          "name": "St. Vincent de Paul (Cambridge)",
+          "options": [
+            "before",
+            "after"
+          ]
+        },
+        "866555": {
+          "name": "St. Clement (St Clements)",
+          "options": [
+            "before",
+            "after"
+          ]
+        }
+      }
     }
   ],
   "decisions": [
