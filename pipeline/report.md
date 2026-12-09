@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-09 03:26 UTC in 164 s.
+Generated 2026-12-09 03:50 UTC in 164 s.
 
 ## Output
 
@@ -224,6 +224,8 @@ Left out of the osap file on purpose:
 | childcare-2026-09 | 6355 | active licensed sites (snapshot 2026-09-30) | 2026-12-04 | https://data.ontario.ca/dataset/7efd8b4b-cc63-4337-a551-c940a346605b/resource/2b81313c-9ada-4680-abba-4470ec386a2e/download/child_care_facilities_open_data_sep_2026.xlsx |
 | fsa-boundary-2021 | 520 | Ontario FSA polygons | 2026-12-04 | https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Forward_Sortation_Area_(FSA)_Boundaries_2021/FeatureServer/0 |
 | census-2021-fsa | 520 | FSAs with census figures (of 520) | 2026-12-04 | https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/dataflow/STC_CP/DF_FSA/1.0 |
+| transitions-provincial-2026 | 7 | Grade 9 cohorts (Ontario) | 2026-12-09 | https://data.ontario.ca/dataset/66561997-d844-454d-bb0c-dbca0a8af7aa/resource/d3f40ea8-0823-4c58-8bed-46aa4585b832/download/open_data_-_prov_-_english_-_july_2026.txt |
+| transitions-regional-2026 | 5 | regions (latest cohort) | 2026-12-09 | https://data.ontario.ca/dataset/66561997-d844-454d-bb0c-dbca0a8af7aa/resource/f650b325-3eab-4349-80cb-8983ecd42a02/download/open_data_-_reg_-_english_-_july_2026.txt |
 | college-enrol-2024-25 | 24 | public colleges (campuses checked against the records) | 2026-12-09 | https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx |
 | univ-enrol-2024-25 | 23 | public universities (campuses checked against the records) | 2026-12-09 | https://data.ontario.ca/dataset/45ccffe6-4ef7-4e21-8206-ef430faf6092/resource/59b71ef5-e837-4dc7-a7f4-e4921815871c/download/university_enrolment_headcount_2024-25.xlsx |
 | bps-energy-2024 | 34 | campus addresses taken from a named building row | 2026-12-09 | https://data.ontario.ca/dataset/5e976319-9769-4f77-aab9-d170e0131efe/resource/b6b569cf-5d3a-4b96-9972-ea428c316278/download/2024_final_data_set.xlsx |
@@ -725,7 +727,7 @@ Drawn only for regular schools families attend by neighbourhood. Not drawn: imme
 
 ## Licences of the files used
 
-Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Published openly by the government, no licence stated: 3 files; Open licence: 79 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
+Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Published openly by the government, no licence stated: 3 files; Open licence: 81 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
 
 ## Programs (French as a second language, SHSM)
 

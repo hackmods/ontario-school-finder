@@ -84,10 +84,10 @@ test.describe("printing a school page", () => {
 });
 
 test.describe("guides", () => {
-  test("the index lists four guides and each has its sources", async ({ page }) => {
+  test("the index lists five guides and each has its sources", async ({ page }) => {
     const errors = watch(page);
     await page.goto("/guides/");
-    await expect(page.locator("a.guide-card")).toHaveCount(4);
+    await expect(page.locator("a.guide-card")).toHaveCount(5);
     await page.goto("/guides/reading-eqao-results/");
     await expect(page.locator("h1")).toHaveText("How to read EQAO results");
     await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", /^https:\/\/www\.eqao\.com\//);

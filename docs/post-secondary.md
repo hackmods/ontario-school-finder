@@ -36,7 +36,8 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 | Pages | `site/generate.py` (`load_postsecondary`, `ps_page`, `ps_index`, `ps_near_view`), `site/templates/postsecondary*.html`, sections in `city.html`, `fsa.html`, `school.html`, `school-fn.html` |
 | Map and search | `addCampuses` in `site/static/js/maps.js`, `drawCampuses` in `explore.js`, `searchPostSecondary` in `search.js` (`/data/post-secondary-index.json`) |
 | Report | `pipeline/report.md`, "## Colleges and universities" (campuses with no pin, and why) |
-| Tests | `pipeline/tests/test_postsecondary.py`, `tests/e2e/post-secondary.spec.js` |
+| "After high school" guide: Ontario's transitions file (brief 35) | `pipeline/transitions.py`, `site/data/transitions.json`, `transitions_view` in `site/generate.py`, `site/templates/guide-after-high-school.html` |
+| Tests | `pipeline/tests/test_postsecondary.py`, `pipeline/tests/test_transitions.py`, `tests/e2e/post-secondary.spec.js` |
 
 ### The records file
 
@@ -73,7 +74,9 @@ Royal Military College in the OSAP workbook.
 4. **OSAP default rates** (`OSAP_RESOURCES`), published on osap.gov.on.ca each year with no licence stated. They are
    shown with the owner's approval of 2026-12-08; recheck the page for a licence or terms each year.
 5. **Energy file** (`BPS_ENERGY_RESOURCE`): a new reporting year may rename buildings; the build says which.
-6. **Addresses**: re-read each `{url, read}` source once a year (a researcher and a second reader, as in
+6. **Transitions to postsecondary education** (`TRANSITIONS_RESOURCES`, each summer): the Ministry adds a Grade 9
+   class; the file names carry the month. The build stops if a column, a measure or a region changes.
+7. **Addresses**: re-read each `{url, read}` source once a year (a researcher and a second reader, as in
    [board-info-briefs](board-info-briefs/)), and update `read` and `verified`.
 
 ## Not listed yet (ready next steps)
