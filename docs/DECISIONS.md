@@ -250,6 +250,12 @@ Method, files and the yearly refresh: [post-secondary.md](post-secondary.md).
   schools too, measured from the same point as their nearby list); adults' highest certificate on postal-area
   pages; a question about dual credit, co-op, OYAP and SHSM sign-up for high schools; an "After high school"
   guide.
+- **The "After high school" guide shows Ontario and its five regions only.** The Ministry's open "Transitions to
+  postsecondary education" file (Open Government Licence – Ontario) gives, for each Grade 9 class, the share who
+  entered university, college, an apprenticeship or other postsecondary education (an OSAP record) within 7
+  years. It is never shown for a school or board and never used to compare schools. Statements about
+  ontariocolleges.ca, OUAC, OSAP, dual credit and OYAP rest on pages that refuse automated reading, so the guide
+  links to them or asks the school, and the one descriptive sentence is held for a person to confirm (HANDOFF).
 - **Addresses by hand.** No open file gives campus addresses for every campus. 34 came from named buildings in the
   broader public sector energy file and 112 from institutions' own pages, each re-read by a second reader; 53
   campuses (online, unclear, partner sites with no confirmed building) have none and no pin.

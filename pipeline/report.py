@@ -84,7 +84,8 @@ class Report:
                   f"- Institutions: **{ps['institutions']}** ({ps['colleges']} colleges, {ps['universities']} universities), enrolment year {ps['latest_year']}",
                   f"- Campuses: **{ps['campuses']}**; placed on the map: **{ps['pins']}**; addresses from the energy file: {ps['from_energy_file']}",
                   "- By kind: " + ", ".join(f"{k} {v}" for k, v in sorted(ps["by_kind"].items())),
-                  f"- Secondary schools given a nearest college and university campus: {ps.get('secondary_schools_measured', 0)}",
+                  f"- Secondary schools given a nearest college and university campus: {ps.get('secondary_schools_measured', 0)}; "
+                  f"answers measured to a campus's postal area because it has no pin yet: {ps.get('near_to_postal_area', 0)}",
                   f"- Records last checked: {ps['records_verified']}", ""]
             if ps["unplaced"]:
                 L += ["Campuses with a confirmed address but no map pin:", ""]

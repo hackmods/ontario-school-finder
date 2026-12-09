@@ -84,10 +84,10 @@ test.describe("printing a school page", () => {
 });
 
 test.describe("guides", () => {
-  test("the index lists four guides and each has its sources", async ({ page }) => {
+  test("the index lists five guides and each has its sources", async ({ page }) => {
     const errors = watch(page);
     await page.goto("/guides/");
-    await expect(page.locator("a.guide-card")).toHaveCount(4);
+    await expect(page.locator("a.guide-card")).toHaveCount(5);
     await page.goto("/guides/reading-eqao-results/");
     await expect(page.locator("h1")).toHaveText("How to read EQAO results");
     await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", /^https:\/\/www\.eqao\.com\//);
@@ -147,7 +147,7 @@ test.describe("guides", () => {
     await expect(pub.filter({ visible: true }).filter({ hasText: "Christ the King Separate School" })).toHaveCount(1);
     // the end of the page: the map opens on one program, and the other guides follow
     await expect(page.locator('a[href="/map/?prog=ap"]')).toBeVisible();
-    await expect(page.locator(".guide-more a.guide-card")).toHaveCount(3);
+    await expect(page.locator(".guide-more a.guide-card")).toHaveCount(4);  // the other four guides, "After high school" included
     expect(await noSpill(page)).toBe(true);
     // phones: each school is a short card, the first 20 shown with a button for the rest; filtering searches them all
     await page.setViewportSize({ width: 390, height: 844 });

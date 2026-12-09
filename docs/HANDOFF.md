@@ -31,6 +31,12 @@ Map, and the nearest campuses on every high school page. Method and yearly refre
 - **Each spring** the enrolment files gain a year and the build stops until the records match (steps in
   post-secondary.md). Campuses with no pin are listed in `pipeline/report.md`.
 - **OSAP default rates** have no licence stated (owner-approved 2026-12-08): recheck osap.gov.on.ca for terms each year.
+- **"After high school" guide** (`/guides/after-high-school/`): Ontario's open "Transitions to postsecondary
+  education" figures (`pipeline/transitions.py`, `site/data/transitions.json`), the paths, and questions to ask a
+  school. Each summer the Ministry adds a Grade 9 class: update `TRANSITIONS_RESOURCES` in `pipeline/sources.py`
+  (the file names carry the month). **For a person to confirm in a browser:** its "Applying and paying" paragraph
+  names ontariocolleges.ca, OUAC and OSAP, which refuse automated reading (as above); its dual credit, co-op and
+  OYAP line only asks questions and states nothing about them.
 
 ## Special education classes and board-run before/after school (2026-12-08)
 

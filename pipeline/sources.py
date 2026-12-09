@@ -323,6 +323,19 @@ DATASETS: dict[str, dict] = {
         "licence_status": "facts-only",
         "cadence": "Whenever the association updates its list; read on each rebuild",
     },
+    # ---- after high school (pipeline/transitions.py): figures for the "After high school" guide only ----
+    "transitions": {
+        "brief_no": 35,
+        "title": "Transitions to postsecondary education",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "transitions-to-postsecondary-education",
+        "ckan_id": "transitions-to-postsecondary-education",
+        "licence": OGL_ON,
+        "used_for": "The \"After high school\" guide: of the students who started Grade 9 in an Ontario publicly funded school each year, the share who entered college, university, an apprenticeship or other postsecondary education within 7 years, for Ontario and its five regions. Never shown for a school or board.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each summer",
+    },
     # ---- colleges and universities (pipeline/postsecondary.py): listed apart, never in a school figure ----
     "college_enrol": {
         "brief_no": 27,
@@ -623,6 +636,8 @@ def all_resources() -> list[dict]:
     out.append({**PRIVATE_RESOURCE, "dataset": "private_list"})
     out.append({**RESERVES_RESOURCE, "dataset": "reserves"})
     out.append({**REGULATION_RESOURCE, "dataset": "reg_261_19"})
+    for r in TRANSITIONS_RESOURCES:
+        out.append({**r, "dataset": "transitions"})
     out.append({**COLLEGE_ENROL_RESOURCE, "dataset": "college_enrol"})
     out.append({**UNIV_ENROL_RESOURCE, "dataset": "univ_enrol"})
     for r in COLLEGE_KPI_RESOURCES:
@@ -778,6 +793,15 @@ REGULATION_RESOURCE = dict(
 )
 
 # ---- colleges and universities (pipeline/postsecondary.py) ----
+_TRANSITIONS = "https://data.ontario.ca/dataset/66561997-d844-454d-bb0c-dbca0a8af7aa/resource/"
+TRANSITIONS_RESOURCES = [
+    dict(id="transitions-provincial-2026", year="Grade 9 cohorts 2010-11 to 2016-17", label="Ontario",
+         url=_TRANSITIONS + "d3f40ea8-0823-4c58-8bed-46aa4585b832/download/open_data_-_prov_-_english_-_july_2026.txt",
+         note="Rounded to the nearest 5; counts under 10 suppressed."),
+    dict(id="transitions-regional-2026", year="Grade 9 cohorts 2010-11 to 2016-17", label="by region",
+         url=_TRANSITIONS + "f650b325-3eab-4349-80cb-8983ecd42a02/download/open_data_-_reg_-_english_-_july_2026.txt",
+         note="The Ministry of Education's five regions. Rounded to the nearest 5; counts under 10 suppressed."),
+]
 COLLEGE_ENROL_RESOURCE = dict(
     id="college-enrol-2024-25", year="2012-13 to 2024-25", label="headcount, 2012-13 to 2024-25",
     url="https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx",

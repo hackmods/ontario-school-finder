@@ -277,6 +277,8 @@ class Site:
         self.peers = similar.build(self.schools)
         self.load_private()
         self.load_postsecondary()
+        tp = DATA / "transitions.json"
+        self.transitions = load(tp) if tp.exists() else None
         print(f"loaded {len(self.schools)} schools, {len(self.boards)} boards, {len(self.fsas)} FSAs, {len(self.cities)} cities and towns in {time.time() - t0:.1f}s")
         self.assets = Assets(STATIC)
         self.env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
@@ -299,6 +301,8 @@ class Site:
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
         self.env.filters.update(num=lambda v, d=None: i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
+        # the "After high school" guide is built only with its figures and the colleges and universities list
+        self.env.globals["after_hs_guide"] = bool(self.transitions) and bool(getattr(self, "ps", None))
         # every page is rendered once per language: _ and _h translate, u() makes a link in the current language
         self.env.globals.update(_=lambda s, **kw: i18n.CURRENT(s, **kw), _h=lambda s, **kw: i18n.CURRENT.html(s, **kw),
                                 u=lambda p: i18n.CURRENT.url(p), lang="en")
@@ -1285,6 +1289,37 @@ class Site:
                     del r[k]
         return out
 
+    TR_LABELS = [("university", "University"), ("college", "College"), ("apprenticeship", "Apprenticeship"),
+                 ("other", "Other (an OSAP record)"), ("total", "Any postsecondary"), ("none", "Didn’t enter within 7 years")]
+
+    def transitions_view(self) -> dict | None:
+        """The "After high school" guide's figures: the latest Grade 9 cohort for Ontario and its five regions, and a
+        line for every cohort. Never shown for a school or board."""
+        t = self.transitions
+        if not t:
+            return None
+        latest = t["cohorts"][-1]
+        m = latest["measures"]
+        start = int(latest["cohort"][:4])
+        rows = [{"year": c["cohort"], "total": c["measures"]["total"]["pct"], "university": c["measures"]["university"]["pct"],
+                 "college": c["measures"]["college"]["pct"]} for c in t["cohorts"]]
+        src = self.sources.get(t["source_ids"][0]) or {}
+        return {
+            "latest": {"cohort": latest["cohort"], "end": f"{start + 6}-{str(start + 7)[2:]}", "measures": m,
+                       "cohort_n": (m["total"]["n"] or 0) + (m["none"]["n"] or 0) if m["total"]["n"] is not None and m["none"]["n"] is not None else None},
+            "first": t["cohorts"][0]["cohort"],
+            "labels": [(k, _(label)) for k, label in self.TR_LABELS],
+            # the regions table: the total first, so it shows without scrolling on a phone
+            "region_cols": [("total", _("Any postsecondary")), ("university", _("University")), ("college", _("College")),
+                            ("apprenticeship", _("Apprenticeship")), ("other", _("Other"))],
+            "regions": [{"label": _(r["region"]), "measures": r["measures"]} for r in t["regions"]],
+            "chart": charts.wide_line_chart(rows, [r["year"] for r in rows], title=_("Students entering postsecondary education within 7 years of starting Grade 9, by the year they started"),
+                                            main_key="total", board_key="university", prov_key="college", main_label=_("Any postsecondary"), gap=False),
+            "rows": rows,
+            "source": {"landing": (self.meta["datasets"].get("transitions") or {}).get("landing"), "retrieved": src.get("retrieved"),
+                       "ids": t["source_ids"]},
+        }
+
     def guides(self) -> None:
         """Plain-language guides. Each rests on sources this site already reads (EQAO's own pages, the boards' own pages)."""
         fi = []
@@ -1342,15 +1377,21 @@ class Site:
             ("french-immersion-by-board", "guide-fi.html", _("French Immersion entry grades by school board"), _("The grade French Immersion starts in at each Ontario English-language board, with a link to the board’s own page and the date it was read.")),
             ("ap-ib-schools", "guide-ap-ib.html", _("Advanced Placement and IB schools"), _("Which Ontario schools have College Board-authorized Advanced Placement courses or an International Baccalaureate programme, by school board, with private schools listed apart.")),
         ]
+        tr = self.transitions_view()
+        if tr and self.ps:
+            pages.append(("after-high-school", "guide-after-high-school.html", _("After high school"),
+                          _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
+        self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
         self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
-                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, and AP and IB schools."))
+                    description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, AP and IB schools, and what comes after high school."))
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
+                        tr=tr, n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
                         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
                              "dateModified": (self.meta.get("data_updated") or "")[:10], "author": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
                              "mainEntityOfPage": SITE_URL + i18n.CURRENT.url(f"/guides/{slug}/")}])
@@ -1518,8 +1559,7 @@ class Site:
     def extras(self) -> None:
         sections = {
             "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
-                      "/first-nation-schools/", "/for-first-nations/",
-                      "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/guides/french-immersion-by-board/", "/guides/ap-ib-schools/"],
+                      "/first-nation-schools/", "/for-first-nations/"] + [f"/guides/{slug}/" for slug in getattr(self, "guide_slugs", [])],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
             "areas": [f"/fsa/{f}/" for f in self.fsas],

@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, config, eras, fetch, first_nation, geo, loaders, parse, postsecondary, programs, report, sources
+from . import boundaries, config, eras, fetch, first_nation, geo, loaders, parse, postsecondary, programs, report, sources, transitions
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -787,6 +787,10 @@ def _build(clean: bool = False) -> dict:
     # colleges and universities: a directory beside the schools (its downloads must also reach the sources table)
     log("colleges and universities")
     ps = postsecondary.build(fsa_gdf, log=log)
+    log("transitions to postsecondary education")
+    tr = transitions.build(log=log)
+    rep.count(sources.TRANSITIONS_RESOURCES[0]["id"], len(tr["cohorts"]), "Grade 9 cohorts (Ontario)")
+    rep.count(sources.TRANSITIONS_RESOURCES[1]["id"], len(tr["regions"]), "regions (latest cohort)")
 
     # ---------------- links + sources per school ----------------
     manifest = {res["id"]: fetch.manifest_entry(res["id"]) for res in sources.all_resources()}
@@ -961,6 +965,7 @@ def _build(clean: bool = False) -> dict:
                               "history": sq_history[res["id"]]}
     write_outputs(schools + fn_schools, boards, fsas, src_table, census, rep, [y for y, _ in eqao_years_all], prov_median, sq_meta)
     postsecondary.write(config.OUT, geo_dir, ps["institutions"], ps_near, ps["report"])
+    transitions.write(config.OUT, tr)
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
     rep.write(config.REPORT, schools=schools, boards=boards, fsas=fsas, sources_table=src_table)

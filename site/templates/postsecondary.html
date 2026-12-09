@@ -74,10 +74,10 @@
         <tr{% if c.status != "open" %} class="muted"{% endif %}>
           <th scope="row">{{ c.name }}
             <span class="prog-badges"><span class="badge">{{ c.kind_label }}</span>{% if c.affiliated %}<span class="badge">{{ _("Affiliated college") }}</span>{% endif %}{% if c.partner_name %}<span class="badge">{{ _("with {name}", name=c.partner_name) }}</span>{% endif %}</span>
-            {% if c.status_label %}<span class="small" style="display:block;font-weight:500">{{ c.status_label }}{% if c.status_source %} · <a href="{{ c.status_source.url }}" rel="noopener">{{ _("checked {date}", date=c.status_source.read) }}</a>{% endif %}</span>{% endif %}
+            {% if c.status_label %}<span class="small" style="display:block;font-weight:500">{{ c.status_label }}{% if c.status_source %} · <a href="{{ c.status_source.url }}" rel="noopener">{{ _("checked {date}", date=c.status_source.read|long_date) }}</a>{% endif %}</span>{% endif %}
           </th>
           <td>{% if c.address %}{{ c.address }}, {{ c.city }}{% if c.postal_code %} {{ c.postal_code }}{% endif %}
-            <span class="small muted" style="display:block">{% if c.source.energy %}{{ _("Address from Ontario’s energy-use file") }} <a class="ref" href="#src-bps-energy-2024">{{ _("source") }}</a>{% else %}{{ _("Address from {site}, read {date}", site=c.src_host, date=c.source.read) }} <a class="ref" href="{{ c.source.url }}" rel="noopener">{{ _("page") }}</a>{% endif %}{% if c.pin %} · {{ _("on the map") }}{% endif %}{% if c.city_slug %} · <a href="{{ u('/city/' ~ c.city_slug ~ '/') }}#post-secondary">{{ _("schools in {city}", city=c.city) }}</a>{% endif %}</span>
+            <span class="small muted" style="display:block">{% if c.source.energy %}{{ _("Address from Ontario’s energy-use file") }} <a class="ref" href="#src-bps-energy-2024">{{ _("source") }}</a>{% else %}{{ _("Address from {site}, read {date}", site=c.src_host, date=c.source.read|long_date) }} <a class="ref" href="{{ c.source.url }}" rel="noopener">{{ _("page") }}</a>{% endif %}{% if c.pin %} · {{ _("on the map") }}{% endif %}{% if c.city_slug %} · <a href="{{ u('/city/' ~ c.city_slug ~ '/') }}#post-secondary">{{ _("schools in {city}", city=c.city) }}</a>{% endif %}</span>
           {% else %}<span class="muted">{% if c.city %}{{ c.city }} · {% endif %}{{ _("Address not confirmed yet") }}</span>{% endif %}</td>
           <td class="n">{{ count(c.headcount) }}</td>
         </tr>

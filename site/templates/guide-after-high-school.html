@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{%- import "_guide.html" as g with context -%}
+{% block main %}
+{{ g.head(title, _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")) }}
+<div class="wrap doc"><div class="prose doc-main">
+
+<h2 id="paths">{{ _("The paths") }}</h2>
+<ul>
+  <li>{{ _h('<strong>College.</strong> Ontario has {n} public colleges. <a href="{url}">Each one, with its campuses and the figures Ontario publishes for it</a>.', n=n_college, url=u('/colleges-universities/') ~ '#colleges') }}</li>
+  <li>{{ _h('<strong>University.</strong> Ontario has {n} public universities. <a href="{url}">Each one, with its campuses</a>.', n=n_univ, url=u('/colleges-universities/') ~ '#universities') }}</li>
+  <li>{{ _h("<strong>An apprenticeship.</strong> Learning a skilled trade on the job with an employer.") }}</li>
+  <li>{{ _h("<strong>Other postsecondary education.</strong> A private career college, an Indigenous Institute, or a college or university outside Ontario. This site doesn’t list these yet.") }}</li>
+  <li>{{ _h("<strong>Work, or going on later.</strong> {p} of the students who started Grade 9 in {cohort} weren’t recorded as entering any postsecondary education within 7 years (below).", p=pct(tr.latest.measures.none.pct), cohort=tr.latest.cohort) }}</li>
+</ul>
+
+{% set last = tr.latest %}
+<h2 id="how-many">{{ _("How many students go on") }}</h2>
+<p>{{ _("Of the students who started Grade 9 in an Ontario publicly funded school in {cohort}, the share who entered each kind of postsecondary education within 7 years, that is by the end of {end}:", cohort=last.cohort, end=last.end) }}</p>
+<div class="table-wrap"><table>
+  <caption class="visually-hidden">{{ _("Entry to postsecondary education within 7 years of starting Grade 9, students who started in {cohort}", cohort=last.cohort) }}</caption>
+  <thead><tr><th scope="col">{{ _("Entered") }}</th><th scope="col" class="n">{{ _("Students") }}</th><th scope="col" class="n">{{ _("Share") }}</th></tr></thead>
+  <tbody>{% for key, label in tr.labels %}{% set v = last.measures[key] %}
+    <tr{% if key == "total" %} style="font-weight:600"{% endif %}><th scope="row">{{ label }}</th><td class="n">{{ v.n|num if v.n is not none else _("not published") }}</td><td class="n">{{ pct(v.pct) if v.pct is not none else "—" }}</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+<p class="small muted">{{ _("“Other” is a student with an OSAP record who isn’t in the college, university or apprenticeship files: at a private career college or a school outside Ontario, for example. A student who started more than 7 years after Grade 9, or studied outside Ontario without OSAP, isn’t counted as entering. The Ministry rounds every number to the nearest 5.") }}</p>
+
+<h3>{{ _("Each year’s Grade 9 students since {first}", first=tr.first) }}</h3>
+<div class="chart">{{ tr.chart|safe }}</div>
+<ul class="legend-inline"><li><i class="l-school"></i>{{ _("Any postsecondary") }}</li><li><i class="l-board"></i>{{ _("University") }}</li><li><i class="l-prov"></i>{{ _("College") }}</li></ul>
+<details class="data-table" style="margin-top:8px"><summary>{{ _("Show the numbers") }}</summary>
+  <div class="table-wrap"><table>
+    <caption class="visually-hidden">{{ _("Students entering postsecondary education within 7 years of starting Grade 9, by the year they started") }}</caption>
+    <thead><tr><th scope="col">{{ _("Started Grade 9") }}</th><th scope="col" class="n">{{ _("Any postsecondary") }}</th><th scope="col" class="n">{{ _("University") }}</th><th scope="col" class="n">{{ _("College") }}</th></tr></thead>
+    <tbody>{% for r in tr.rows %}<tr><th scope="row">{{ r.year }}</th><td class="n">{{ pct(r.total) if r.total is not none else "—" }}</td><td class="n">{{ pct(r.university) if r.university is not none else "—" }}</td><td class="n">{{ pct(r.college) if r.college is not none else "—" }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</details>
+
+<h3>{{ _("By region") }}</h3>
+<p>{{ _("The same measure for the five regions in the Ministry’s file, for students who started Grade 9 in {cohort}. Many things shape a region’s share, such as who lives there and how far away the nearest campus is; it isn’t a measure of its schools.", cohort=last.cohort) }}</p>
+<div class="table-wrap"><table>
+  <caption class="visually-hidden">{{ _("Entry to postsecondary education within 7 years of starting Grade 9, by region, students who started in {cohort}", cohort=last.cohort) }}</caption>
+  <thead><tr><th scope="col">{{ _("Region") }}</th>{% for key, label in tr.region_cols %}<th scope="col" class="n">{{ label }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in tr.regions %}
+    <tr><th scope="row">{{ r.label }}</th>{% for key, label in tr.region_cols %}{% set v = r.measures[key] %}<td class="n">{{ pct(v.pct) if v.pct is not none else "—" }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody>
+</table></div>
+<p class="small muted">{{ _("These figures are for Ontario and its regions only. This site never shows them for a school or a board, and never compares schools by them.") }}</p>
+
+<h2 id="in-high-school">{{ _("In high school: programs that point the way") }}</h2>
+<ul>
+  <li>{{ _h("<strong>Specialist High Skills Majors (SHSM).</strong> A focus on one career sector through a bundle of courses, industry certifications and work experience, recorded on the diploma. Each high school page lists its sectors from the Ministry of Education’s list.") }}</li>
+  <li>{{ _h('<strong>Advanced Placement and International Baccalaureate.</strong> Shown on each school’s page and in the <a href="{url}">AP and IB guide</a>.', url=u('/guides/ap-ib-schools/')) }}</li>
+  <li>{{ _h("<strong>Dual credit, co-op and the Ontario Youth Apprenticeship Program (OYAP).</strong> No list this site reads covers them, so ask the school: can students take a college course for a high school credit, do a co-op placement, or start an apprenticeship while in high school, and how do they sign up?") }}</li>
+</ul>
+
+<h2 id="near">{{ _("Campuses near a school") }}</h2>
+<p>{{ _h('Every high school page names the nearest college campus and the nearest university campus, as the crow flies. City and postal-area pages list the campuses there, and the <a href="{map}">Map</a> can show them all.', map=u('/map/')) }}</p>
+
+<h2 id="applying">{{ _("Applying and paying") }}</h2>
+<p>{{ _("Each college and university page links to the application service for Ontario colleges (ontariocolleges.ca) or universities (OUAC), to OSAP, Ontario’s student financial aid, and, where we found it, to the institution’s own admissions page. Programs, admission requirements, costs and aid rules are on those sites; this site doesn’t copy them.") }}</p>
+
+<h2 id="sources">{{ _("Sources") }}</h2>
+<ul class="guide-sources">
+  <li><a href="{{ tr.source.landing }}" rel="noopener">{{ _("Ontario Data Catalogue: Transitions to Postsecondary Education") }}</a> <span class="muted">· {{ _("Ministry of Colleges and Universities, Open Government Licence – Ontario, downloaded {date}", date=tr.source.retrieved|long_date) }}</span></li>
+  <li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities on this site, each with its own sources") }}</a></li>
+  <li><a href="{{ u('/methodology/') }}#dataset-shsm">{{ _("The Ministry of Education’s Specialist High Skills Major list") }}</a></li>
+</ul>
+<p class="small muted">{{ _h('If something here is wrong, <a href="{url}">tell us</a>.', url=u('/corrections/')) }}</p>
+</div>
+{{ g.aside(guides, [("/colleges-universities/", _("Colleges and universities")), ("/map/", _("Map")), ("/methodology/#post-secondary", _("How the college and university list is made"))]) }}
+</div>
+{% endblock %}
