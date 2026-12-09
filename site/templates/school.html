@@ -119,7 +119,8 @@
         <div class="v">{% if enrol_latest and enrol_latest.value is not none %}{{ (enrol_latest.value)|num }}{% elif enrol_latest %}<span class="code" title="{{ _(code_text(enrol_latest.code)) }}">{{ enrol_latest.code }}</span>{% else %}—{% endif %}</div>
         <div class="d">{% if enrol_change %}{{ enrol_change }}{% else %}{{ _("Rounded by the Ministry") }}{% endif %}</div></div>
       <div class="kpi"><div class="k">{{ _("Latest EQAO year") }}</div><div class="v">{{ latest_eqao or "—" }}</div><div class="d">{{ _("1 assessment with results") if results|length == 1 else _("{n} assessments with results", n=results|length) }}</div></div>
-      <div class="kpi"><div class="k">{{ _("Child care at this address") }}</div><div class="v">{{ s.childcare.at_address|length or _("None") }}</div><div class="d">{{ _("Licensed, {date}", date=childcare_date) }}</div></div>
+      {%- set cc_opts = s.childcare.at_address|map(attribute="options")|select|join(" ") %}{% set ba_here = "Before school" in cc_opts or "After school" in cc_opts %}
+      <div class="kpi"><div class="k">{{ _("Child care at this address") }}</div><div class="v">{% if s.childcare.at_address %}<a href="#nearby">{{ s.childcare.at_address|length }}</a>{% else %}{{ _("None") }}{% endif %}</div><div class="d">{% if ba_here %}{{ _("Includes before- or after-school care") }}{% else %}{{ _("Licensed, {date}", date=childcare_date) }}{% endif %}{% if s.earlyon_at_address %} · {{ _("EarlyON here too") }}{% endif %}</div></div>
       <div class="kpi"><div class="k">{{ _("Nearest other {level} school", level=_(s.level)) }}</div><div class="v">{% if s.nearby %}{{ s.nearby[0].km }} <small>{{ _("km") }}</small>{% else %}—{% endif %}</div><div class="d">{{ _("Straight-line distance") }}</div></div>
     </div>
     <div class="map-shell" style="margin-top:16px">
@@ -467,7 +468,7 @@
 <section class="block" id="nearby">
   <div class="wrap cards">
     <div class="card">
-      <h2 style="font-size:1.2rem">{{ icon("child", "card-ic") }}{{ _("Licensed child care") }}</h2>
+      <h2 style="font-size:1.2rem">{{ icon("child", "card-ic") }}{{ _("Child care in this building") if (s.childcare.at_address or s.earlyon_at_address) else _("Licensed child care") }}</h2>
       {% if s.childcare.at_address %}
       <p class="small muted">{{ _h('Licensed by the Ministry <strong>at this school’s street address</strong> ({date}):', date=childcare_date) }}</p>
       <ul class="list">{% for c in s.childcare.at_address %}
@@ -479,6 +480,13 @@
       {% endif %}
       <p class="small"><a href="{{ u('/fsa/' ~ s.fsa ~ '/#childcare') }}">{{ _("1 licensed child care site in postal area {fsa}", fsa=s.fsa) if s.childcare.in_fsa_count == 1 else _("{n} licensed child care sites in postal area {fsa}", n=s.childcare.in_fsa_count, fsa=s.fsa) }}</a> <span class="muted">{{ _("(the postal area, not necessarily close by)") }}</span> · <a class="ref" href="#src-{{ s.childcare.source_id }}">{{ _("source") }}</a></p>
       <p class="small" style="margin:0 0 6px"><a href="https://www.earlyyears.edu.gov.on.ca/LCCWWeb/childcare/search.xhtml" rel="noopener">{{ _("Ontario’s licensed child care search") }}</a> <span class="muted">· {{ _("current licences and inspection results for each provider") }}</span></p>
+      {% if s.earlyon_at_address %}
+      <h3 style="font-size:1rem;margin:14px 0 4px">{{ _("EarlyON in this building") }}</h3>
+      <ul class="list">{% for e in s.earlyon_at_address %}
+        <li><div class="row-link" style="cursor:default"><div class="main"><div class="t">{{ e.name }}</div><div class="s">{{ e.address }}{% if e.city %}, {{ e.city }}{% endif %}</div></div></div></li>
+      {% endfor %}</ul>
+      <p class="small muted">{{ _("Free drop-in programs for children up to age 6 with a parent or caregiver, run in the school building. Days and hours vary: check with the centre.") }} <a class="ref" href="#src-{{ s.earlyon_at_address[0].source_id }}">{{ _("source") }}</a></p>
+      {% endif %}
       {% if s.earlyon_in_fsa %}<p class="small" style="margin:0"><a href="{{ u('/fsa/' ~ s.fsa ~ '/#earlyon') }}">{{ _("1 EarlyON Child and Family Centre in {fsa}", fsa=s.fsa) if s.earlyon_in_fsa == 1 else _("{n} EarlyON Child and Family Centres in {fsa}", n=s.earlyon_in_fsa, fsa=s.fsa) }}</a> <span class="muted">· {{ _("free drop-in programs for children up to age 6") }}</span></p>{% endif %}
     </div>
     <div class="card">

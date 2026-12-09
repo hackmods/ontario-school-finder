@@ -240,3 +240,21 @@ def test_ap_and_ib_reach_school_records_the_index_and_the_csv(schools):
     assert all(c in head for c in ("ap_courses", "ap_list_year", "ib_programmes"))
     report = (ROOT / "pipeline" / "report.md").read_text(encoding="utf-8")
     assert "## Programs (Advanced Placement, International Baccalaureate)" in report
+
+
+def test_child_care_and_earlyon_in_the_building(schools):
+    """Matched by street address (postal code and number, or number, street and city): about 3,100 schools have
+    licensed child care at their address and about 400 an EarlyON centre."""
+    regular = [s for s in schools if s["system"] != "first-nation"]
+    cc = [s for s in regular if s["childcare"]["at_address"]]
+    eo = [s for s in regular if s["earlyon_at_address"]]
+    assert 2500 <= len(cc) <= 4000 and 250 <= len(eo) <= 700
+    assert all(e["source_id"].startswith("earlyon-") for s in eo for e in s["earlyon_at_address"])
+    idx = {r["id"]: r for r in load(DATA / "schools-index.json")}
+    assert sum(1 for r in idx.values() if r.get("cc")) == len(cc)
+    assert sum(1 for r in idx.values() if r.get("eo")) == len(eo)
+    ba = [r for r in idx.values() if r.get("ba")]
+    assert ba and all(r.get("cc") for r in ba)
+    with open(DATA / "downloads" / "schools.csv", encoding="utf-8") as fh:
+        head = fh.readline()
+    assert all(c in head for c in ("childcare_at_address", "before_after_school_care_at_address", "earlyon_at_address"))

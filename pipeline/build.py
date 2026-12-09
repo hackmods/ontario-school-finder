@@ -132,6 +132,40 @@ def median(vals):
     return round(statistics.median(vals), 1) if vals else None
 
 
+def in_school_building(schools: list[dict], rows: list[dict]) -> dict[str, list[dict]]:
+    """Rows of another list (licensed child care, EarlyON) at a school's own street address, by school number.
+
+    Two ways count as the same address: the same postal code and street number, or the same street number,
+    street name and city (child care in a school often uses its own postal code, or the school's with a typo).
+    Both need the number, so "Elm St" never matches "Elm St" across town. Two schools sharing a building both
+    get the row."""
+    by_postal, by_street = defaultdict(set), defaultdict(set)
+    for s in schools:
+        k = parse.street_key(s.get("address"))
+        if not k:
+            continue
+        if s.get("postal_code"):
+            by_postal[(s["postal_code"].replace(" ", ""), k[0])].add(s["bsid"])
+        for place in {parse.place_key(s.get("city")), parse.place_key(s.get("municipality"))} - {None}:
+            by_street[(k, place)].add(s["bsid"])
+    out = defaultdict(list)
+    for r in rows:
+        k = parse.street_key(r.get("address"))
+        if not k:
+            continue
+        hit = set(by_postal.get((r.get("postal_code"), k[0]), ()))
+        if parse.place_key(r.get("city")):
+            hit |= by_street.get((k, parse.place_key(r.get("city"))), set())
+        for bsid in hit:
+            out[bsid].append(r)
+    return out
+
+
+def before_after_here(s: dict) -> bool:
+    """A licensed site at the school's address offers before- or after-school care (the Ministry's program options)."""
+    return any(re.search(r"\b(Before|After) school\b", c.get("options") or "") for c in (s.get("childcare") or {}).get("at_address", []))
+
+
 def board_student_experience(bn: str, language: str, eqao_sq: dict, sq_history: dict, sq_year: dict) -> list[dict]:
     """One block per assessment: the board's share who agreed for each question (EQAO's figure for every student in
     the board who answered), Ontario's for the same language, and earlier years where the question is unchanged."""
@@ -565,27 +599,25 @@ def _build(clean: bool = False) -> dict:
         s["context"] = {"year": latest_res["year"], "source_id": latest_res["id"], "items": items}
 
     # ---------------- child care ----------------
-    cc_by_key = defaultdict(list)
     cc_by_fsa = defaultdict(list)
     for cc in childcare["rows"]:
-        if cc["postal_code"] and cc["street_number"]:
-            cc_by_key[(cc["postal_code"], cc["street_number"])].append(cc)
         if cc["fsa"]:
             cc_by_fsa[cc["fsa"]].append(cc)
-    cc_at_school = 0
+    cc_here = in_school_building(schools, childcare["rows"])
+    eo_here = in_school_building(schools, earlyon["rows"])
     for s in schools:
-        num = re.match(r"\s*(\d+)", s["address"] or "")
-        key = (s["postal_code"].replace(" ", "") if s["postal_code"] else None, num.group(1) if num else None)
-        at = cc_by_key.get(key, []) if all(key) else []
-        if at:
-            cc_at_school += 1
+        at = cc_here.get(s["bsid"], [])
         s["childcare"] = {
             "at_address": [{k: cc[k] for k in ("name", "type", "options", "language", "address", "city", "postal_code", "licence")} for cc in at],
             "in_fsa_count": len(cc_by_fsa.get(s["fsa"], [])),
             "source_id": sources.CHILDCARE_RESOURCE["id"],
             "snapshot": childcare["snapshot"],
         }
-    rep.childcare_at_school = cc_at_school
+        s["earlyon_at_address"] = [{**{k: e[k] for k in ("name", "address", "city", "postal_code")}, "source_id": sources.EARLYON_RESOURCE["id"]}
+                                   for e in eo_here.get(s["bsid"], [])]
+    rep.childcare_at_school = sum(1 for s in schools if s["childcare"]["at_address"])
+    rep.childcare_before_after = sum(1 for s in schools if before_after_here(s))
+    rep.earlyon_at_school = sum(1 for s in schools if s["earlyon_at_address"])
 
     # ---------------- enrolment by grade ----------------
     for s in schools:
@@ -763,7 +795,7 @@ def _build(clean: bool = False) -> dict:
         used |= {b["source_id"] for b in s["student_experience"]} | {h for b in s["student_experience"] for h in b.get("history_sources", [])}
         if s["official_area"]:
             used.add(s["official_area"]["source_id"])
-        if s["earlyon_in_fsa"]:
+        if s["earlyon_in_fsa"] or s["earlyon_at_address"]:
             used.add(sources.EARLYON_RESOURCE["id"])
         used.discard("geocoder")
         s["sources"] = [src_table[i] for i in sorted(used) if i in src_ids]
@@ -1086,6 +1118,10 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         # authorized AP courses this school year; IB programmes offered ("MYP,DP")
         "ap": len(s["programs"]["ap"]["courses"]) if s["programs"]["ap"] else None,
         "ib": ",".join(s["programs"]["ib"]["programmes"]) if s["programs"]["ib"] else None,
+        # in the building: licensed child care at the school's address, before/after-school care among it, EarlyON
+        "cc": 1 if (s.get("childcare") or {}).get("at_address") else None,
+        "ba": 1 if before_after_here(s) else None,
+        "eo": 1 if s.get("earlyon_at_address") else None,
         # First Nation schools: other names to search by (Ministry and regulation names, community, sites), and
         # "c" when the point is a place inside the community rather than an agreed pin (never drawn as a pin)
         "a": " · ".join([*s.get("aliases", []), (s.get("first_nation") or {}).get("community") or "",
@@ -1093,7 +1129,7 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         "pk": "c" if s.get("point_kind") in ("community", "postal") else None,
     } for s in sorted(schools, key=lambda s: s["name"])]
     for r in idx:  # program flags only where true: most schools have none, so don't ship thousands of nulls
-        for k in ("fi", "ef", "sh", "ap", "ib", "a", "pk"):
+        for k in ("fi", "ef", "sh", "ap", "ib", "cc", "ba", "eo", "a", "pk"):
             if r[k] is None:
                 del r[k]
     dump(out / "schools-index.json", idx)
@@ -1161,7 +1197,9 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         # the 2017 nutrition list): see programs_source_ids
         extra = ["french_immersion", "extended_french", "core_french", "fsl_list_year", "shsm_sectors", "ap_courses", "ap_list_year",
                  "ib_programmes", "nutrition_program_historical", "class_size_status", "nearest_school_area"]
-        w.writerow(cols + ["source_id"] + extra + ["programs_source_ids"])
+        # in the building (licensed child care file, EarlyON list), matched by street address: names, "; "-separated
+        here = ["childcare_at_address", "before_after_school_care_at_address", "earlyon_at_address"]
+        w.writerow(cols + ["source_id"] + extra + ["programs_source_ids"] + here)
         yn = {True: "yes", False: "no", None: ""}
         for s in schools:
             if s["system"] == first_nation.SYSTEM:
@@ -1174,7 +1212,9 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
                 "; ".join(ap["courses"]) if ap else "", ap["year"] if ap else "", " ".join(ib["programmes"]) if ib else "",
                 f"historically listed ({nu['year']}): {', '.join(nu['meals'])}; current availability unverified" if nu else "",
                 s["class_size_status"]["status"], s["proximity_area"],
-                " ".join(p["source_id"] for p in s["programs"].values() if p)])
+                " ".join(p["source_id"] for p in s["programs"].values() if p),
+                "; ".join(c["name"] for c in s["childcare"]["at_address"]), yn[before_after_here(s)],
+                "; ".join(x["name"] for x in s["earlyon_at_address"])])
     with open(d / "first-nation-schools.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["id", "name", "other_names", "community", "operator", "operator_kind", "ministry_number", "regulation_items", "level", "grades",

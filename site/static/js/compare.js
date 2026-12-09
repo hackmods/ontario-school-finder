@@ -95,6 +95,8 @@ const badgeLabel = (b) => {
   return t(b.label);
 };
 const hasBadge = (s, key) => (s.family?.badges || []).some((b) => b.key === key);
+// a licensed site at the school's address offering care before or after the school day (the Ministry's program options)
+const baHere = (s) => (s.childcare?.at_address || []).some((c) => /(Before|After) school/.test(c.options || ""));
 const badgeList = (bs) => (bs?.length ? bs.map((b) => `<span class="badge badge-prog prog-${esc(b.key)}">${esc(badgeLabel(b))}</span>`).join(" ") : `<span class="muted">${t("None listed")}</span>`);
 
 // "Grade 1 to Grade 8", rebuilt from the Ministry's range ("1-8") the way site/family.py words it
@@ -508,6 +510,8 @@ function area(schools) {
 function nearby(schools) {
   const rows = [
     { label: t("Licensed child care at the school’s address"), cells: schools.map((s) => (s.childcare.at_address.length ? s.childcare.at_address.map((c) => esc(c.name)).join("<br>") : t("None listed"))), raw: schools.map((s) => s.childcare.at_address.map((c) => c.name).join("; ")) },
+    { label: t("Before- or after-school care at the school’s address"), sub: t("licensed sites only; ask about board-run programs"), cells: schools.map((s) => (baHere(s) ? t("Yes") : t("None listed"))), raw: schools.map((s) => (baHere(s) ? "yes" : "")) },
+    { label: t("EarlyON in the building"), sub: t("free drop-in programs for children up to 6"), cells: schools.map((s) => ((s.earlyon_at_address || []).length ? s.earlyon_at_address.map((e) => esc(e.name)).join("<br>") : t("None listed"))), raw: schools.map((s) => (s.earlyon_at_address || []).map((e) => e.name).join("; ")) },
     { label: t("Licensed child care sites in the postal area"), cells: schools.map((s) => num(s.childcare.in_fsa_count)), raw: schools.map((s) => s.childcare.in_fsa_count) },
     { label: t("Nearest other school of the same level"), cells: schools.map((s) => (s.nearby[0] ? `<a href="${u(`/school/${s.nearby[0].bsid}/`)}">${esc(s.nearby[0].name)}</a><div class="small muted">${t("{n} km", { n: locNum(s.nearby[0].km) })}</div>` : "—")), raw: schools.map((s) => (s.nearby[0] ? `${s.nearby[0].name} (${s.nearby[0].km} km)` : "")) },
   ];

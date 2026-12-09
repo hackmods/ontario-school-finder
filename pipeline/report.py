@@ -19,6 +19,8 @@ class Report:
         self.layers: dict = {}
         self.boards_without_area: list[str] = []
         self.childcare_at_school = 0
+        self.childcare_before_after = 0
+        self.earlyon_at_school = 0
         self.relocated: list[dict] = []
         self.class_size: dict = {}
         self.programs: dict = {}
@@ -202,6 +204,8 @@ class Report:
             L += [f"- Private schools with AP or IB: {self.ap_ib['private']}", ""]
         L += ["## Other gaps", "",
               f"- Schools with a licensed child care site at the same address: {self.childcare_at_school}",
+              f"- ... of which offer before- or after-school care there: {self.childcare_before_after}",
+              f"- Schools with an EarlyON centre at the same address: {self.earlyon_at_school}",
               f"- Schools not in the current contact list: {sum(1 for s in schools if s['status'] != 'open')}",
               f"- Schools with no EQAO rows at all: {sum(1 for s in schools if not s['eqao'])}",
               f"- FSAs without census figures: {sum(1 for f in fsas.values() if not f['census'])}",
