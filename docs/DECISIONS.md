@@ -226,3 +226,30 @@ Method, rules and how to refresh, correct, take down or add a school: [first-nat
   distances labelled by where they're measured from. 3 pins on 2026-12-03.
 - **Counts are split:** "<provincial> + <N> First Nation" everywhere; provincial numbers didn't change
   (`scripts/diff_provincial.py`).
+
+## Colleges and universities (2026-12-08)
+
+Method, files and the yearly refresh: [post-secondary.md](post-secondary.md).
+
+- **Worth adding, kept narrow.** Families of high school students ask "where does this lead, and what's near
+  us?". Open Ontario data gives an official list of every public college and university and its campuses and a
+  few honest figures for each; about 47 institutions, so under 100 new pages in both languages.
+- **Who (owner):** publicly assisted colleges and universities only. Indigenous Institutes, private career colleges
+  and boards' adult and continuing education are deferred; their public lists exist, so each is a ready next step.
+- **Figures (owner): the open files plus OSAP default rates.** Enrolment, college KPIs and graduation rate and the
+  Ontario University Graduate Survey are Open Government Licence – Ontario. OSAP's default rates are published with
+  no licence stated; they are shown with the owner's approval and labelled "no licence stated", like board finance.
+- **Not shown:** program lists (ontariocolleges.ca's terms forbid reuse; OUInfo refuses automated reading),
+  tuition, admission averages and university graduation rates (CUDO is "All Rights Reserved"; the Ministry's
+  graduation-rate dataset is empty), SMA3 metrics (Ontario.ca terms, frozen at 2021). Each page says what isn't
+  published openly.
+- **Never ranked, never in a school figure.** A to Z list, each figure beside the Ontario figure from the same file,
+  no Compare. The nearest campuses are kept in `post-secondary.json`, not on school records, so no provincial
+  number changed (`scripts/diff_provincial.py`).
+- **Bridges (owner): all four.** Nearest college and university campus on every high school page (First Nation
+  schools too, measured from the same point as their nearby list); adults' highest certificate on postal-area
+  pages; a question about dual credit, co-op, OYAP and SHSM sign-up for high schools; an "After high school"
+  guide.
+- **Addresses by hand.** No open file gives campus addresses for every campus. 34 came from named buildings in the
+  broader public sector energy file and 112 from institutions' own pages, each re-read by a second reader; 53
+  campuses (online, unclear, partner sites with no confirmed building) have none and no pin.

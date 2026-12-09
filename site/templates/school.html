@@ -180,6 +180,16 @@
         {% endif %}
       </div>
       {% endif %}
+{% if ps_near %}
+      <div class="card" id="after-high-school">
+        <h3>{{ icon("school", "card-ic") }}{{ _("Colleges and universities nearby") }}</h3>
+        <ul class="plain-list">
+          {% for key, label in (("college", _("Nearest college campus")), ("university", _("Nearest university campus"))) %}{% set n = ps_near.get(key) %}{% if n %}
+          <li>{{ label }}: <a href="{{ u(n.href) }}">{{ n.name }}</a>{% if not n.main %}, {{ n.campus }}{% endif %} <span class="muted">· {{ n.city }} · {{ _("about {km} km", km=n.km|num) if n.about else _("{km} km", km=n.km|num) }}</span></li>{% endif %}{% endfor %}
+        </ul>
+        <p class="small muted" style="margin:10px 0 0">{{ _("Straight-line distance from the school, not travel distance; main campuses and campuses only, not partner sites.") }}{% if ps_near.values()|selectattr("about")|list %} {{ _("“About”: that campus has no pin yet, so the distance is to a point inside its postal area.") }}{% endif %} <a href="{{ u('/colleges-universities/') }}">{{ _("All colleges and universities") }}</a></p>
+      </div>
+      {% endif %}
       {%- set ap = s.programs.ap %}{% set ap_board = fv.listed.get("ap") %}
       {% if ap or ap_board or s.level == "secondary" %}
       <div class="card" id="ap">

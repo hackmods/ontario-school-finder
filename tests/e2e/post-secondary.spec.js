@@ -1,0 +1,174 @@
+// Colleges and universities: a list of their own, apart from schools. A to Z, never ranked, each figure beside
+// Ontario's, and never part of a school's figures. Every high school page names the nearest campuses.
+const path = require("path");
+const { test, expect } = require("@playwright/test");
+
+const EVIDENCE = path.join(__dirname, "..", "..", "evidence");
+const COLLEGE = "/college/mohawk-college/";
+const UNIVERSITY = "/university/mcmaster-university/";
+const SECONDARY = "898848"; // Bernie Custis Secondary School, Hamilton
+const ELEMENTARY = "000078"; // A A Wright Public School, Wallaceburg
+const BROCK_TOWN = "935455"; // DSBN Academy, St. Catharines: Brock's own address has no pin, so it's measured to its postal area
+const FN_TOWN = "663921"; // Dennis Franklin Cromarty High School, Thunder Bay: no agreed pin, measured from its postal area
+
+function watch(page) {
+  const errors = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("pageerror", (e) => errors.push(String(e)));
+  return errors;
+}
+const noSpill = (page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+async function mapReady(page, sel) {
+  await page.locator(sel).scrollIntoViewIfNeeded();
+  await page.waitForFunction((s) => {
+    const m = document.querySelector(s)?._map;
+    return m && m.loaded();
+  }, sel, { timeout: 30_000 });
+}
+
+test.describe("Colleges and universities list", () => {
+  test("A to Z by kind, no figures in the list, and says what isn't listed yet", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto("/colleges-universities/");
+    await expect(page.locator("h1")).toHaveText("Colleges and universities in Ontario");
+    for (const id of ["#colleges", "#universities"]) {
+      const names = await page.locator(`${id} li .t`).allTextContents();
+      expect(names.length).toBeGreaterThan(15);
+      const sorted = [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+      expect(names).toEqual(sorted);
+      // a list, not a table of numbers: no figure in any row
+      for (const s of await page.locator(`${id} li`).allTextContents()) expect(s).not.toMatch(/\d/);
+    }
+    await expect(page.locator("main")).toContainText("never ranked");
+    await expect(page.locator("main")).toContainText("Indigenous Institutes");
+    await page.fill("[data-filter-input]", "mohawk");
+    await expect(page.locator('[data-filter-item]:visible a[href="/college/mohawk-college/"]')).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("An institution page", () => {
+  test("a college: campuses, students, outcomes and OSAP each beside Ontario, charts with tables, sources linked", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto(COLLEGE);
+    await expect(page.locator("h1")).toContainText("Mohawk College");
+    await expect(page.locator("#campuses table tbody tr").first()).toBeVisible();
+    await expect(page.locator("#students table")).toHaveCount(1);
+    await expect(page.locator("#outcomes")).toContainText("All Ontario colleges");
+    await expect(page.locator("#osap")).toContainText("no licence is stated");
+    await expect(page.locator("#not-published")).toContainText("Tuition");
+    await expect(page.locator('a[href*="ontariocolleges.ca"]').first()).toBeVisible();
+    const links = page.locator("#sources a[href^='http']");
+    expect(await links.count()).toBeGreaterThan(3);
+    const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)));
+    expect(ld.some((x) => x["@type"] === "CollegeOrUniversity")).toBe(true);
+    expect(errors).toEqual([]);
+  });
+
+  test("a university shows the graduate survey, not college measures", async ({ page }) => {
+    await page.goto(UNIVERSITY);
+    await expect(page.locator("#outcomes")).toContainText("Ontario University Graduate Survey");
+    await expect(page.locator("#outcomes")).not.toContainText("Key Performance Indicators");
+    await expect(page.locator('a[href*="ouac.on.ca"]').first()).toBeVisible();
+  });
+
+  test("the French page exists and is in French", async ({ page }) => {
+    await page.goto(`/fr${COLLEGE}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", /^fr/);
+    await expect(page.locator(".crumbs a").first()).toHaveText("Accueil");
+  });
+});
+
+test.describe("Campuses beside schools", () => {
+  test("a city page lists the campuses there, apart from its schools", async ({ page }) => {
+    await page.goto("/city/hamilton/");
+    const sec = page.locator("#post-secondary");
+    await expect(sec).toBeVisible();
+    await expect(sec.locator(`a[href="${COLLEGE}"]`).first()).toBeVisible();
+    await expect(sec.locator(`a[href="${UNIVERSITY}"]`).first()).toBeVisible();
+    await expect(sec).toContainText("not part of any school figure");
+  });
+
+  test("a high school names the nearest college and university campus, as the crow flies", async ({ page }) => {
+    await page.goto(`/school/${SECONDARY}/`);
+    const card = page.locator("#after-high-school");
+    await expect(card).toContainText("Nearest college campus");
+    await expect(card).toContainText("Nearest university campus");
+    await expect(card).toContainText("km");
+    await expect(card).toContainText("Straight-line distance");
+    await expect(card.locator('a[href^="/college/"]')).toHaveCount(1);
+    await expect(card.locator('a[href^="/university/"]')).toHaveCount(1);
+  });
+
+  test("a campus with no pin still counts, measured to its postal area and marked about", async ({ page }) => {
+    await page.goto(`/school/${BROCK_TOWN}/`);
+    const card = page.locator("#after-high-school");
+    const uni = card.locator("li", { hasText: "Nearest university campus" });
+    await expect(uni.locator('a[href="/university/brock-university/"]')).toHaveCount(1);
+    await expect(uni).toContainText(/about [\d.]+ km/);
+    await expect(card).toContainText("“About”: that campus has no pin yet");
+  });
+
+  test("an elementary school has no nearest-campus card", async ({ page }) => {
+    await page.goto(`/school/${ELEMENTARY}/`);
+    await expect(page.locator("#after-high-school")).toHaveCount(0);
+  });
+
+  test("a First Nation high school with no pin says where the distance is measured from", async ({ page }) => {
+    await page.goto(`/school/${FN_TOWN}/`);
+    const card = page.locator("#after-high-school");
+    await expect(card).toContainText("Nearest college campus");
+    await expect(card).toContainText("from a point inside postal area");
+  });
+
+  test("the Map leaves campuses off until ticked, then draws them as their own layer", async ({ page }) => {
+    await page.goto("/map/");
+    const box = page.locator("[data-campuses]");
+    await expect(box).not.toBeChecked();
+    await mapReady(page, '[data-map="explore"]');
+    const has = () => page.evaluate(() => !!document.querySelector('[data-map="explore"]')._map.getSource("campuses"));
+    await expect.poll(has).toBe(false);
+    await box.check();
+    await expect.poll(has, { timeout: 15_000 }).toBe(true);
+    await box.uncheck();
+    await expect.poll(has).toBe(false);
+  });
+
+  test("search suggests a college in its own group, never among schools", async ({ page }) => {
+    await page.goto("/");
+    await page.fill("#q", "Mohawk College");
+    const opt = page.locator("#q-list [role=option]", { hasText: "Mohawk College" }).first();
+    await expect(opt).toBeVisible({ timeout: 10_000 });
+    await expect(opt).toHaveAttribute("href", COLLEGE);
+    await expect(page.locator('#q-list .grp[data-g="Colleges and universities"]')).toHaveCount(1);
+    await page.fill("#q", "college");
+    await expect(page.locator("#q-list [role=option]", { hasText: "All colleges and universities" })).toBeVisible();
+  });
+});
+
+test.describe("Phones and evidence", () => {
+  test("phone: the new pages don't spill sideways", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const url of ["/colleges-universities/", COLLEGE, UNIVERSITY, `/fr${COLLEGE}`, `/school/${SECONDARY}/`]) {
+      await page.goto(url);
+      expect(await noSpill(page), url).toBe(true);
+    }
+  });
+
+  test("screenshots for the record", async ({ browser }) => {
+    const shot = async (opts, url, file, map) => {
+      const ctx = await browser.newContext(opts);
+      const page = await ctx.newPage();
+      await page.goto(url);
+      if (map) await mapReady(page, map);
+      await page.waitForTimeout(1500);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: path.join(EVIDENCE, file), fullPage: true });
+      await ctx.close();
+    };
+    const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+    await shot(phone, COLLEGE, "ps-college-390.png");
+    await shot({ viewport: { width: 1280, height: 900 } }, COLLEGE, "ps-college-1280.png");
+    await shot({ viewport: { width: 1280, height: 900 } }, "/colleges-universities/", "ps-list-1280.png");
+  });
+});

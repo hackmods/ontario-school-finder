@@ -20,7 +20,7 @@ test.describe("crawling", () => {
     const index = await (await page.request.get("/sitemap.xml")).text();
     expect(index).toContain("<sitemapindex");
     const files = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    const kinds = ["pages", "schools", "boards", "areas", "cities", "private-schools"];
+    const kinds = ["pages", "schools", "boards", "areas", "cities", "private-schools", "post-secondary"];
     expect(files.sort()).toEqual(kinds.flatMap((k) => [`${SITE}/sitemaps/${k}-en.xml`, `${SITE}/sitemaps/${k}-fr.xml`]).sort());
     const en = await (await page.request.get("/sitemaps/schools-en.xml")).text();
     const fr = await (await page.request.get("/sitemaps/schools-fr.xml")).text();

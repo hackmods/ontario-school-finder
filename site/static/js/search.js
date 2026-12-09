@@ -1,5 +1,5 @@
 // Search engine + accessible combobox. Auto-attaches to every [data-search] on the page.
-import { esc, norm, debounce, loadIndex, loadBoards, levelName, gradesText, SYSTEMS, icon, qsa, t, u, num } from "./lib.js";
+import { esc, norm, debounce, loadIndex, loadBoards, loadPostSecondary, levelName, gradesText, SYSTEMS, icon, qsa, t, u, num } from "./lib.js";
 
 // First Nation schools are left out of search unless asked for, as private schools are (they have their own
 // lists: /first-nation-schools/ and /private-schools/). A suggestion row and the results page offer them.
@@ -8,6 +8,21 @@ export const inDefaultSearch = (r) => r.sys !== "first-nation";
 const SOFT = new Set(["school", "schools", "ps", "public", "catholic", "elementary", "secondary", "high", "the", "of", "cs", "ss", "es", "css", "chs", "ces", "hs", "sch", "college", "academy", "ecole", "elementaire", "secondaire", "catholique", "publique", "intermediate", "middle", "senior", "junior", "and", "de", "du", "la", "le"]);
 const FSA_RE = /^[a-z]\d[a-z]$/;
 const POSTAL_RE = /^[a-z]\d[a-z]\d[a-z]\d$/;
+
+// Colleges and universities for the search box: every word typed starts a word of the name (or its French or legal
+// name), or the words name a place with a campus. Words like "college" alone match nothing (the list page is offered).
+const PS_GENERIC = new Set(["college", "colleges", "university", "universities", "universite", "of", "the", "de", "l", "campus", "polytechnic"]);
+export function searchPostSecondary(list, q) {
+  const words = norm(q).split(/[^a-z0-9]+/).filter(Boolean);
+  const real = words.filter((w) => !PS_GENERIC.has(w));
+  if (!words.length || norm(q).length < 3) return { names: [], places: [], generic: false };
+  if (!real.length) return { names: [], places: [], generic: true };
+  const starts = (text) => { const ws = norm(text).split(/[^a-z0-9]+/); return real.every((w) => ws.some((x) => x.startsWith(w))); };
+  const qn = real.join(" ");
+  const names = list.filter((r) => [r.n, r.nf, r.a].some((x) => x && (starts(x) || norm(x).includes(qn))));
+  const places = list.filter((r) => !names.includes(r) && (r.p || []).some((p) => norm(p).split(/[^a-z0-9]+/).filter(Boolean).join(" ") === qn));
+  return { names, places, generic: false };
+}
 
 export function acronym(name) {
   const words = name.split(/[\s-]+/).filter(Boolean);
@@ -149,7 +164,7 @@ class Combobox {
       this.open();
     }
     try {
-      [rows, boards] = await Promise.all([loadIndex(), loadBoards()]);
+      [rows, boards, this.ps] = await Promise.all([loadIndex(), loadBoards(), this.mode === "compare" ? [] : loadPostSecondary()]);
       this.loaded = true;
     } catch {
       this.list.innerHTML = `<div class="empty">${t("Search is unavailable right now. Check your connection and try again.")}</div>`;
@@ -177,9 +192,24 @@ class Combobox {
       for (const c of res.cities.slice(0, 2)) add("Cities", { href: u(`/search/?q=${encodeURIComponent(c.name)}`), icon: "city", t: t("Schools in {city}", { city: esc(c.name) }), s: c.count === 1 ? t("1 school") : t("{n} schools", { n: num(c.count) }) });
       for (const b of res.boards.slice(0, 2)) add("Boards", { href: u(`/board/${b.n}/`), icon: "board", t: highlight(b.name, res.qn), s: t("{system} · {n} schools", { system: t(SYSTEMS[b.sys] || ""), n: num(b.count) }) });
     }
+    // Colleges and universities, in their own group: above the schools when the words name one ("McMaster"),
+    // below them when they only match a town ("Kingston"), so the first schools stay where they were
+    const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length ? searchPostSecondary(this.ps, q) : null;
+    const addPs = () => {
+      const fr = document.documentElement.lang.startsWith("fr");
+      for (const r of [...ps.names, ...ps.places].slice(0, 3)) {
+        const name = fr && r.nf ? r.nf : r.n;
+        add("Colleges and universities", { href: u(`/${r.t === "c" ? "college" : "university"}/${r.id}/`), icon: "school", t: highlight(name, res.qn),
+          s: esc([r.t === "c" ? t("Public college") : t("Public university"), (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · ")) });
+      }
+      if (ps.generic) add("Colleges and universities", { href: u("/colleges-universities/"), icon: "school", t: t("All colleges and universities"), s: t("Ontario’s public colleges and universities, A to Z") });
+    };
+    const psFirst = ps && (ps.names.length || ps.generic);
+    if (psFirst) addPs();
     for (const r of res.schools.slice(0, res.kind === "text" ? 7 : 5)) {
       add("Schools", { href: u(`/school/${r.id}/`), icon: "school", t: highlight(r.n, res.qn), s: esc(schoolSub(r)), id: r.id, name: r.n });
     }
+    if (ps && !psFirst) addPs();
     if (this.mode !== "compare" && looksLikeAddress(q)) {
       add("Address", { href: u(`/search/?q=${encodeURIComponent(q)}&address=1`), icon: "search", t: t("Find schools near “{q}”", { q: esc(q) }), s: t("Address search by Natural Resources Canada") });
     }

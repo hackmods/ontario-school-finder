@@ -14,6 +14,24 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Colleges and universities (2026-12-08)
+
+A list of Ontario's public colleges and universities, one page each, campuses on city and postal-area pages and the
+Map, and the nearest campuses on every high school page. Method and yearly refresh:
+[post-secondary.md](post-secondary.md); decisions: [DECISIONS.md](DECISIONS.md#colleges-and-universities-2026-12-08).
+
+- **For a person to confirm:** the language of instruction is set only where a page we read states it (Boréal,
+  Hearst and Université de l'Ontario français: French; Laurentian: bilingual). La Cité (French) and the University
+  of Ottawa (bilingual) are still null until someone reads their own pages; set `language` and
+  `language_source` in `site/post-secondary/institutions.json`.
+- **For a person to confirm in a browser:** each institution page says "Ontario high school students apply to
+  colleges through ontariocolleges.ca and to universities through the Ontario Universities' Application Centre
+  (OUAC)". ontariocolleges.ca (a bot challenge), ouac.on.ca and ontario.ca's OSAP page (403) all refuse automated
+  reading, so the sentence rests on general knowledge, not a page read on 2026-12-08.
+- **Each spring** the enrolment files gain a year and the build stops until the records match (steps in
+  post-secondary.md). Campuses with no pin are listed in `pipeline/report.md`.
+- **OSAP default rates** have no licence stated (owner-approved 2026-12-08): recheck osap.gov.on.ca for terms each year.
+
 ## Special education classes and board-run before/after school (2026-12-08)
 
 Collected for 22 boards (319 schools) and 7 boards (112 schools); every board's outcome is in

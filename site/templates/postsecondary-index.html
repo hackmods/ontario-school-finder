@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Colleges and universities") }}</li></ol>
+  <h1>{{ _("Colleges and universities in Ontario") }}</h1>
+  <p class="lede" style="margin:0">{{ _("Ontario’s {c} public colleges and {u} public universities, with their campuses and the figures Ontario publishes openly for each: students each year, graduate outcomes and OSAP loan default rates.", c=n_college, u=n_univ) }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <div class="note" style="max-width:86ch">{{ icon("info") }}<div>
+    <p>{{ _h('<strong>Listed apart from schools, and never ranked.</strong> The list is A to Z; each page shows one institution’s figures beside the Ontario-wide figure, never a league table. Programs, admission requirements and costs are on each institution’s own website: this site links to them instead of copying them.') }}</p>
+    <p>{{ _h('Every Ontario high school page names the nearest college campus and the nearest university campus, as the crow flies. <a href="{url}">How this list is made</a>.', url=u('/methodology/') ~ '#post-secondary') }}</p>
+    <p>{{ _("Not listed yet: Indigenous Institutes, private career colleges and school boards’ adult and continuing education. They are separate kinds of institution with their own public lists.") }}</p>
+  </div></div>
+</div></section>
+<section class="block" data-filter><div class="wrap">
+  <div class="list-filter" style="margin-top:0">
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="psf">{{ _("Find a college, university or place") }}</label>
+      <input id="psf" type="search" placeholder="{{ _('Find a college, university or place') }}" autocomplete="off" data-filter-input>
+    </div></div>
+    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No college or university in the list matches that.') }}"></span>
+  </div>
+  {% for g in groups %}
+  <div class="city-group" data-filter-group id="{{ 'colleges' if g.type == 'college' else 'universities' }}">
+    <h2 style="font-size:1.2rem">{{ g.label }} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h2>
+    <ul class="tiles">{% for r in g.rows %}
+      <li data-filter-item="{{ r.name }} {{ r.city or '' }}"><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ r.city or "" }}{% if r.language == "French" %} · {{ _("in French") }}{% elif r.language == "bilingual" %} · {{ _("English and French") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+    {% endfor %}</ul>
+  </div>
+  {% endfor %}
+  <div data-filter-hide>
+    <h2 style="font-size:1.2rem;margin-top:28px">{{ _("By city or town") }}</h2>
+    <p class="small muted">{{ _("Every place with a campus whose address is confirmed, including partner campuses.") }}</p>
+    {% for p in places %}
+    <div class="city-group" id="ps-{{ p.slug }}">
+      <h3>{% if p.has_page %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}#post-secondary">{{ p.city }}</a>{% else %}{{ p.city }}{% endif %} <span class="muted small" style="font-weight:500">({{ p.rows|length }})</span></h3>
+      <ul class="tiles">{% for r in p.rows %}
+        <li><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ r.campus }} · {{ r.kind_label }}</span></span>{{ icon("chev", "chev") }}</a></li>
+      {% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="small muted" style="margin-top:20px">{{ _("Institutions and campuses as the Ministry of Colleges and Universities names them in its {year} enrolment files; campus addresses checked by hand on {date}.", year=ps_meta.latest_year, date=ps_meta.verified) }} <a href="{{ u('/data/') }}#post-secondary">{{ _("Download the list (CSV)") }}</a></p>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}

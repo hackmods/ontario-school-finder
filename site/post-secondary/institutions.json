@@ -1,0 +1,4001 @@
+{
+ "_about": "Ontario's publicly assisted colleges and universities and their campuses, as the Ministry's enrolment files name them. Researched by hand; every address has a source (an institution's page read on the date given, or a row of the Ontario energy-use file), and a second reader re-read each page. A campus with no confirmed address is listed with no map pin. Checked against the Ministry's files on every build (pipeline/postsecondary.py).",
+ "verified": "2026-12-08",
+ "ignore": {
+  "mcu": [
+   {
+    "name": "Dominican",
+    "why": "Dominican University College has no enrolment in the 2024-25 file."
+   }
+  ],
+  "osap": [
+   {
+    "name": "DOMINICAIN UNIVERSITY COLLEGE",
+    "why": "No enrolment in 2024-25, and its rates are suppressed."
+   },
+   {
+    "name": "ROYAL MILITARY COLLEGE OF CANADA",
+    "why": "A federal institution, not publicly assisted by Ontario."
+   },
+   {
+    "name": "SAINT PAUL UNIVERSITY",
+    "why": "Federated with the University of Ottawa; the Ministry counts its students under Ottawa, so it has no page of its own here."
+   },
+   {
+    "name": "SIX NATIONS POLYTECHNIC",
+    "why": "An Indigenous Institute; Indigenous Institutes are not listed yet."
+   }
+  ]
+ },
+ "institutions": [
+  {
+   "id": "algonquin-college",
+   "type": "college",
+   "name": "Algonquin College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Algonquin College",
+    "kpi": "Algonquin",
+    "osap": "ALGONQUIN COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.algonquincollege.com/",
+   "admissions_url": "https://www.algonquincollege.com/ro/applicants/",
+   "campuses": [
+    {
+     "mcu": "Ottawa Campus (main)",
+     "name": "Ottawa Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1385 Woodroffe Avenue",
+     "city": "Ottawa",
+     "postal_code": "K2G 1V8",
+     "source": {
+      "url": "https://www.algonquincollege.com/ro/applicants/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Algonquin College - Online",
+     "name": "Algonquin College - Online",
+     "kind": "online",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "CDI - Mississauga",
+     "name": "CDI - Mississauga",
+     "kind": "partner",
+     "partner_name": "CDI College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "280-33 City Centre Dr.",
+     "city": "Mississauga",
+     "postal_code": "L5B 2N5",
+     "source": {
+      "url": "https://www.cdicollege.ca/study-on-campus/ontario/programs-by-campus/mississauga/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "CDI - North York",
+     "name": "CDI - North York",
+     "kind": "partner",
+     "partner_name": "CDI College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "33-4950 Yonge St.",
+     "city": "North York",
+     "postal_code": "M2N 6K1",
+     "source": {
+      "url": "https://www.cdicollege.ca/study-on-campus/ontario/programs-by-campus/north-york/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Heritage Institute - Perth Campus",
+     "name": "Heritage Institute - Perth Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "7A Craig Street",
+     "city": "Perth",
+     "postal_code": "K7H 1X7",
+     "source": {
+      "energy": {
+       "organization": "Algonquin College",
+       "property": "Algonquin Heritage Institute - Perth Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Ottawa Valley - Pembroke Campus",
+     "name": "Ottawa Valley - Pembroke Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1 College Way",
+     "city": "Pembroke",
+     "postal_code": "K8A 0C8",
+     "source": {
+      "url": "https://www.algonquincollege.com/ro/applicants/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cambrian-college",
+   "type": "college",
+   "name": "Cambrian College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Cambrian College",
+    "kpi": "Cambrian",
+    "osap": "CAMBRIAN COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://cambriancollege.ca/",
+   "admissions_url": "https://cambriancollege.ca/admissions",
+   "campuses": [
+    {
+     "mcu": "Barrydowne Campus (main)",
+     "name": "Barrydowne Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1400 Barry Downe Road",
+     "city": "Sudbury",
+     "postal_code": "P3A 3V8",
+     "source": {
+      "url": "https://cambriancollege.ca/visit-cambrian/locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Hanson - Brampton Campus",
+     "name": "Hanson - Brampton Campus",
+     "kind": "partner",
+     "partner_name": "Hanson College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "44 Peel Centre Dr #111",
+     "city": "Brampton",
+     "postal_code": "L6T 4B5",
+     "source": {
+      "url": "https://hansoncollegeon.com/hanson-college-consolidates-cambrian-at-hanson-programming-to-brampton-campus/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Hanson - York Campus",
+     "name": "Hanson - York Campus",
+     "kind": "partner",
+     "partner_name": "Hanson College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "211 Consumers Rd, Unit 1000",
+     "city": "North York",
+     "postal_code": "M2J 4G8",
+     "source": {
+      "url": "https://hansoncollegeon.com/hanson-college-consolidates-cambrian-at-hanson-programming-to-brampton-campus/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "canadore-college",
+   "type": "college",
+   "name": "Canadore College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Canadore College",
+    "kpi": "Canadore",
+    "osap": "CANADORE COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.canadorecollege.ca/",
+   "admissions_url": null,
+   "campuses": [
+    {
+     "mcu": "College Drive (main)",
+     "name": "College Drive",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "100 College Drive",
+     "city": "North Bay",
+     "postal_code": "P1B 8K9",
+     "source": {
+      "energy": {
+       "organization": "Canadore College",
+       "property": "Canadore College"
+      }
+     }
+    },
+    {
+     "mcu": "AEI - Muncey",
+     "name": "AEI - Muncey",
+     "kind": "at-other-institution",
+     "partner_name": "unverified",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Aviation",
+     "name": "Aviation",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "55 Aviation Way",
+     "city": "North Bay",
+     "postal_code": "P1B 8K9",
+     "source": {
+      "energy": {
+       "organization": "Canadore College",
+       "property": "Aviation"
+      }
+     }
+    },
+    {
+     "mcu": "Commerce Court",
+     "name": "Commerce Court",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "60 Commerce Crescent",
+     "city": "North Bay",
+     "postal_code": "P1A 0B4",
+     "source": {
+      "energy": {
+       "organization": "Canadore College",
+       "property": "Commerce Court"
+      }
+     }
+    },
+    {
+     "mcu": "First Nations Technical Institute",
+     "name": "First Nations Technical Institute",
+     "kind": "at-other-institution",
+     "partner_name": "First Nations Technical Institute",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Fort Francis",
+     "name": "Fort Francis",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Kenjgewin Ted Education Institute",
+     "name": "Kenjgewin Ted Education Institute",
+     "kind": "at-other-institution",
+     "partner_name": "Kenjgewin Teg",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "On-line program Delivery",
+     "name": "On-line program Delivery",
+     "kind": "online",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Oshki-Pimache-O-Win Education and Training Institute",
+     "name": "Oshki-Pimache-O-Win Education and Training Institute",
+     "kind": "at-other-institution",
+     "partner_name": "Oshki-Pimache-O-Win Education and Training Institute",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Parry Sound",
+     "name": "Parry Sound",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1 College Drive",
+     "city": "Parry Sound",
+     "postal_code": "P2A 0A9",
+     "source": {
+      "energy": {
+       "organization": "Canadore College",
+       "property": "Parry Sound"
+      }
+     }
+    },
+    {
+     "mcu": "Stanford - Brampton",
+     "name": "Stanford - Brampton",
+     "kind": "partner",
+     "partner_name": "Stanford International College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Stanford - Mississauga",
+     "name": "Stanford - Mississauga",
+     "kind": "partner",
+     "partner_name": "Stanford International College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Stanford - Scarborough",
+     "name": "Stanford - Scarborough",
+     "kind": "partner",
+     "partner_name": "Stanford International College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "centennial-college",
+   "type": "college",
+   "name": "Centennial College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Centennial College",
+    "kpi": "Centennial",
+    "osap": "CENTENNIAL COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.centennialcollege.ca/",
+   "admissions_url": "https://www.centennialcollege.ca/admissions/",
+   "campuses": [
+    {
+     "mcu": "Progress Campus (main)",
+     "name": "Progress Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "941 Progress Ave.",
+     "city": "Scarborough",
+     "postal_code": "M1G 3T8",
+     "source": {
+      "url": "https://www.centennialcollege.ca/locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Ashtonbee Campus",
+     "name": "Ashtonbee Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "75 Ashtonbee Rd.",
+     "city": "Toronto",
+     "postal_code": "M1L 4N4",
+     "source": {
+      "url": "https://www.centennialcollege.ca/locations/ashtonbee-campus",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Distance Online Campus",
+     "name": "Distance Online Campus",
+     "kind": "online",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Downsview Park Aerospace Campus",
+     "name": "Downsview Park Aerospace Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "65 Carl Hall Rd.",
+     "city": "Toronto",
+     "postal_code": "M3K 2C1",
+     "source": {
+      "url": "https://www.centennialcollege.ca/locations/downsview-campus",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Morningside Campus",
+     "name": "Morningside Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "755 Morningside Avenue",
+     "city": "Toronto",
+     "postal_code": "M1C 5J9",
+     "source": {
+      "url": "https://www.centennialcollege.ca/locations/morningside-campus",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Story Arts Centre",
+     "name": "Story Arts Centre",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "951 Carlaw Avenue",
+     "city": "Toronto",
+     "postal_code": "M4K 3M2",
+     "source": {
+      "energy": {
+       "organization": "Centennial College",
+       "property": "Story Arts Centre Campus"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "college-boreal",
+   "type": "college",
+   "name": "Collège Boréal",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Collège Boréal",
+    "kpi": "Boréal",
+    "osap": "COLLEGE BOREAL"
+   },
+   "language": "French",
+   "language_source": {
+    "url": "https://collegeboreal.ca/",
+    "read": "2026-12-08"
+   },
+   "website": "https://collegeboreal.ca/",
+   "admissions_url": "https://collegeboreal.ca/etudiantes-et-etudiants-actuels-et-diplomes/processus-dadmission-et-dinscription/",
+   "campuses": [
+    {
+     "mcu": "Sudbury (Main)",
+     "name": "Sudbury",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "21, boulevard Lasalle",
+     "city": "Sudbury",
+     "postal_code": "P3A 6B1",
+     "source": {
+      "url": "https://collegeboreal.ca/emplacement/sudbury-4/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Centre Sud-Ouest - Windsor",
+     "name": "Centre Sud-Ouest - Windsor",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "7515, promenade Forest Glade",
+     "city": "Windsor",
+     "postal_code": "N8T 3P5",
+     "source": {
+      "url": "https://collegeboreal.ca/emplacement/windsor/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Hearst",
+     "name": "Hearst",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "64 9th St",
+     "city": "Hearst",
+     "postal_code": "P0L 1N0",
+     "source": {
+      "url": "https://collegeboreal.ca/a-propos/carte-de-nos-campus/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Kapuskasing",
+     "name": "Kapuskasing",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "3 Aurora Avenue",
+     "city": "Kapuskasing",
+     "postal_code": "P5N 1J6",
+     "source": {
+      "url": "https://collegeboreal.ca/emplacement/kapuskasing/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Nipissing",
+     "name": "Nipissing",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "96 Main Street",
+     "city": "Sturgeon Falls",
+     "postal_code": "P2B 1N3",
+     "source": {
+      "url": "https://collegeboreal.ca/a-propos/carte-de-nos-campus/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Ottawa",
+     "name": "Ottawa",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "233 Rue Main",
+     "city": "Ottawa",
+     "postal_code": "K1S 1C4",
+     "source": {
+      "url": "https://collegeboreal.ca/a-propos/carte-de-nos-campus/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Timmins",
+     "name": "Timmins",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "395 Theriault Boulevard",
+     "city": "Timmins",
+     "postal_code": "P4N 0A7",
+     "source": {
+      "url": "https://collegeboreal.ca/a-propos/carte-de-nos-campus/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Toronto",
+     "name": "Toronto",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "60 Distillery Lane",
+     "city": "Toronto",
+     "postal_code": "M5A 3C4",
+     "source": {
+      "url": "https://collegeboreal.ca/emplacement/toronto/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "conestoga-college",
+   "type": "college",
+   "name": "Conestoga College",
+   "legal_name": "Conestoga College Institute of Technology and Advanced Learning",
+   "name_fr": null,
+   "names": {
+    "mcu": "Conestoga College",
+    "kpi": "Conestoga",
+    "osap": "CONESTOGA COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.conestogac.on.ca/",
+   "admissions_url": "https://www.conestogac.on.ca/admissions/applying-to-conestoga",
+   "campuses": [
+    {
+     "mcu": "Doon (main)",
+     "name": "Doon",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "299 Doon Valley Drive",
+     "city": "Kitchener",
+     "postal_code": "N2G 4M4",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Brantford",
+     "name": "Brantford",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "220 Clarence Street",
+     "city": "Brantford",
+     "postal_code": "N3R 3T5",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations/brantford",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Cambridge",
+     "name": "Cambridge",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "850 Fountain Street South",
+     "city": "Cambridge",
+     "postal_code": "N3H 0A8",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Cambridge-Reuter Drive Campus",
+     "name": "Cambridge-Reuter Drive Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "25 Reuter Drive",
+     "city": "Cambridge",
+     "postal_code": "N3E 1A9",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Guelph",
+     "name": "Guelph",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "460 Speedvale Ave. West",
+     "city": "Guelph",
+     "postal_code": "N1H 0A8",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Ingersoll",
+     "name": "Ingersoll",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "420 Thomas Street",
+     "city": "Ingersoll",
+     "postal_code": "N5C 3J7",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Kitchener Downtown",
+     "name": "Kitchener Downtown",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Kitchener",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Parkhill Campus",
+     "name": "Parkhill Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "8160 Parkhill Drive",
+     "city": "Milton",
+     "postal_code": "L9T 5V7",
+     "source": {
+      "energy": {
+       "organization": "Conestoga College",
+       "property": "Milton Campus - 8160 Parkhill"
+      }
+     }
+    },
+    {
+     "mcu": "Steeles Campus",
+     "name": "Steeles Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "433 Steeles Avenue East",
+     "city": "Milton",
+     "postal_code": "L9T 1Y4",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations/milton",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Stratford",
+     "name": "Stratford",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "60 Erie Street",
+     "city": "Stratford",
+     "postal_code": "N5A 2M4",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Waterloo",
+     "name": "Waterloo",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "108 University Ave. East",
+     "city": "Waterloo",
+     "postal_code": "N2J 2W2",
+     "source": {
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations/waterloo",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "confederation-college",
+   "type": "college",
+   "name": "Confederation College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Confederation College",
+    "kpi": "Confederation",
+    "osap": "CONFEDERATION COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.confederationcollege.ca/",
+   "admissions_url": null,
+   "campuses": [
+    {
+     "mcu": "Thunder Bay (main)",
+     "name": "Thunder Bay",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1450 Nakina Drive",
+     "city": "Thunder Bay",
+     "postal_code": "P7C 4W1",
+     "source": {
+      "energy": {
+       "organization": "Confederation College",
+       "property": "Shuniah Building"
+      }
+     }
+    },
+    {
+     "mcu": "Distance Education",
+     "name": "Distance Education",
+     "kind": "online",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Dryden",
+     "name": "Dryden",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Dryden",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Lake of the Woods",
+     "name": "Lake of the Woods",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "900 Golf Course Road",
+     "city": "Kenora",
+     "postal_code": "P9N 3X7",
+     "source": {
+      "energy": {
+       "organization": "Confederation College",
+       "property": "Lake of the Woods"
+      }
+     }
+    },
+    {
+     "mcu": "Rainy River District",
+     "name": "Rainy River District",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "durham-college",
+   "type": "college",
+   "name": "Durham College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Durham College",
+    "kpi": "Durham",
+    "osap": "DURHAM COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://durhamcollege.ca/",
+   "admissions_url": "https://durhamcollege.ca/admissions",
+   "campuses": [
+    {
+     "mcu": "Durham College - Oshawa Campus (main)",
+     "name": "Durham College - Oshawa Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "2000 Simcoe Street North",
+     "city": "Oshawa",
+     "postal_code": "L1G 0C5",
+     "source": {
+      "url": "https://durhamcollege.ca/contact/locations",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Durham College - Whitby Campus",
+     "name": "Durham College - Whitby Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1610 Champlain Avenue",
+     "city": "Whitby",
+     "postal_code": "L1N 6A7",
+     "source": {
+      "url": "https://durhamcollege.ca/contact/locations",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fanshawe-college",
+   "type": "college",
+   "name": "Fanshawe College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Fanshawe College",
+    "kpi": "Fanshawe",
+    "osap": "FANSHAWE COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.fanshawec.ca/",
+   "admissions_url": "https://www.fanshawec.ca/admission-finance",
+   "campuses": [
+    {
+     "mcu": "Oxford Street Campus (main)",
+     "name": "Oxford Street Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1001 Fanshawe College Blvd.",
+     "city": "London",
+     "postal_code": "N5Y 5R6",
+     "source": {
+      "url": "https://www.fanshawec.ca/why-fanshawe/campuses/london",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Fanshawe College at ILAC International College",
+     "name": "Fanshawe College at ILAC International College",
+     "kind": "partner",
+     "partner_name": "ILAC International College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Toronto",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "James N. Allan Campus",
+     "name": "James N. Allan Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "634 Ireland Road",
+     "city": "Simcoe",
+     "postal_code": "N3Y 4K8",
+     "source": {
+      "url": "https://www.fanshawec.ca/why-fanshawe/campuses/simcoe-norfolk",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "London South Campus",
+     "name": "London South Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1060 Wellington Rd",
+     "city": "London",
+     "postal_code": "N6E 3W5",
+     "source": {
+      "energy": {
+       "organization": "Fanshawe College",
+       "property": "London South Campus - A Building"
+      }
+     }
+    },
+    {
+     "mcu": "Oxford County Campus",
+     "name": "Oxford County Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "369 Finkle Street",
+     "city": "Woodstock",
+     "postal_code": "N4V 1A3",
+     "source": {
+      "url": "https://www.fanshawec.ca/why-fanshawe/campuses/woodstock-oxford",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "St. Thomas/Elgin Campus",
+     "name": "St. Thomas/Elgin Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "120 Bill Martyn Parkway",
+     "city": "St. Thomas",
+     "postal_code": "N5R 6A7",
+     "source": {
+      "url": "https://www.fanshawec.ca/why-fanshawe/campuses/stthomas-elgin",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fleming-college",
+   "type": "college",
+   "name": "Fleming College",
+   "legal_name": "Sir Sandford Fleming College",
+   "name_fr": null,
+   "names": {
+    "mcu": "Sir Sandford Fleming College",
+    "kpi": "Sir Sandford Fleming",
+    "osap": "FLEMING COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://flemingcollege.ca/",
+   "admissions_url": "https://flemingcollege.ca/how-to-apply",
+   "campuses": [
+    {
+     "mcu": "Sutherland Campus",
+     "name": "Sutherland Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "599 Brealey Drive",
+     "city": "Peterborough",
+     "postal_code": "K9J 7B1",
+     "source": {
+      "url": "https://flemingcollege.ca/visitors",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Frost Campus",
+     "name": "Frost Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "200 Albert Street South",
+     "city": "Lindsay",
+     "postal_code": "K9V 5E6",
+     "source": {
+      "url": "https://flemingcollege.ca/visitors",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Haliburton Campus",
+     "name": "Haliburton Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "297 College Drive",
+     "city": "Haliburton",
+     "postal_code": "K0M 1S0",
+     "source": {
+      "url": "https://flemingcollege.ca/visitors",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Toronto - Trebas Campus",
+     "name": "Toronto - Trebas Campus",
+     "kind": "partner",
+     "partner_name": "Trebas Institute Ontario",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Toronto",
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "george-brown-college",
+   "type": "college",
+   "name": "George Brown College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "George Brown College",
+    "kpi": "George Brown",
+    "osap": "GEORGE BROWN COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.georgebrown.ca/",
+   "admissions_url": null,
+   "campuses": [
+    {
+     "mcu": "St. James (main)",
+     "name": "St. James",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "200 King",
+     "city": "Toronto",
+     "postal_code": "M5A 3W8",
+     "source": {
+      "energy": {
+       "organization": "George Brown College",
+       "property": "200 King - St. James Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Casa Loma",
+     "name": "Casa Loma",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1 Dartnell",
+     "city": "Toronto",
+     "postal_code": "M5R 3A3",
+     "source": {
+      "energy": {
+       "organization": "George Brown College",
+       "property": "1 Dartnell / 146 Kendal Ave - Casa Loma Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Hospitality and Tourism Centre",
+     "name": "Hospitality and Tourism Centre",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Toronto Metropolitan University",
+     "name": "Toronto Metropolitan University",
+     "kind": "at-other-institution",
+     "partner_name": "Toronto Metropolitan University",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Waterfront Campus",
+     "name": "Waterfront Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "51 Dockside",
+     "city": "Toronto",
+     "postal_code": "M5A 0B6",
+     "source": {
+      "energy": {
+       "organization": "George Brown College",
+       "property": "51 Dockside - Waterfront Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Young Centre for the Performing Arts",
+     "name": "Young Centre for the Performing Arts",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "georgian-college",
+   "type": "college",
+   "name": "Georgian College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Georgian College",
+    "kpi": "Georgian",
+    "osap": "GEORGIAN COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.georgiancollege.ca/",
+   "admissions_url": "https://www.georgiancollege.ca/admissions/apply/",
+   "campuses": [
+    {
+     "mcu": "Barrie Campus (main)",
+     "name": "Barrie Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "One Georgian Drive",
+     "city": "Barrie",
+     "postal_code": "L4M 3X9",
+     "source": {
+      "url": "https://www.georgiancollege.ca/why-georgian/campuses/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Barrie Downtown Campus",
+     "name": "Barrie Downtown Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "5 Ross St.",
+     "city": "Barrie",
+     "postal_code": "L4M 3A5",
+     "source": {
+      "url": "https://www.georgiancollege.ca/why-georgian/campuses/downtown-barrie-location/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Georgian College at ILAC International College",
+     "name": "Georgian College at ILAC International College",
+     "kind": "partner",
+     "partner_name": "ILAC International College",
+     "affiliated": false,
+     "status": "ended",
+     "status_source": {
+      "url": "https://www.georgiancollege.ca/blog/newsroom/georgian-partners-with-international-language-academy-of-canada/",
+      "read": "2026-12-08"
+     },
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Midland Campus",
+     "name": "Midland Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "649 Prospect Blvd.",
+     "city": "Midland",
+     "postal_code": "L4R 0G3",
+     "source": {
+      "url": "https://www.georgiancollege.ca/why-georgian/campuses/midland-campus/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Muskoka Campus",
+     "name": "Muskoka Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "111 Wellington Street",
+     "city": "Bracebridge",
+     "postal_code": "P1L 1E2",
+     "source": {
+      "energy": {
+       "organization": "Georgian College",
+       "property": "Muskoka Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Orangeville Campus",
+     "name": "Orangeville Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "22 Centennial Road",
+     "city": "Orangeville",
+     "postal_code": "L9W 1P8",
+     "source": {
+      "url": "https://www.georgiancollege.ca/why-georgian/campuses/orangeville-campus/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Orillia Campus",
+     "name": "Orillia Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "825 Memorial Ave",
+     "city": "Orillia",
+     "postal_code": "L3V 6S2",
+     "source": {
+      "energy": {
+       "organization": "Georgian College",
+       "property": "Orillia Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Owen Sound Campus",
+     "name": "Owen Sound Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1450 8th St. E.",
+     "city": "Owen Sound",
+     "postal_code": "N4K 5R4",
+     "source": {
+      "url": "https://www.georgiancollege.ca/why-georgian/campuses/owen-sound-campus/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "South Georgian Bay Campus",
+     "name": "South Georgian Bay Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "paused",
+     "status_source": {
+      "url": "https://www.georgiancollege.ca/why-georgian/campuses/south-georgian-bay-campus/",
+      "read": "2026-12-08"
+     },
+     "address": "499 Raglan St.",
+     "city": "Collingwood",
+     "postal_code": "L9Y 5P9",
+     "source": {
+      "url": "https://www.georgiancollege.ca/why-georgian/campuses/south-georgian-bay-campus/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "humber-college",
+   "type": "college",
+   "name": "Humber College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Humber College",
+    "kpi": "Humber",
+    "osap": "HUMBER COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.humber.ca/",
+   "admissions_url": null,
+   "campuses": [
+    {
+     "mcu": "North Campus (main)",
+     "name": "North Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "205 Humber College Blvd",
+     "city": "Toronto",
+     "postal_code": "M9W 5L7",
+     "source": {
+      "energy": {
+       "organization": "Humber College",
+       "property": "North Campus"
+      }
+     }
+    },
+    {
+     "mcu": "IGS",
+     "name": "IGS",
+     "kind": "partner",
+     "partner_name": "IGS",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Lakeshore",
+     "name": "Lakeshore",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "3199 Lakeshore Blvd W",
+     "city": "Toronto",
+     "postal_code": "M8V 1K8",
+     "source": {
+      "energy": {
+       "organization": "Humber College",
+       "property": "Lakeshore Campus West"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "la-cite-collegiale",
+   "type": "college",
+   "name": "La Cité collégiale",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "La Cité Collégiale",
+    "kpi": "La Cité",
+    "osap": "LA CITE COLLEGIALE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.collegelacite.ca/",
+   "admissions_url": null,
+   "campuses": [
+    {
+     "mcu": "Campus principal",
+     "name": "Campus principal",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "801 Aviation Parkway",
+     "city": "Ottawa",
+     "postal_code": "K1K 4R3",
+     "source": {
+      "energy": {
+       "organization": "La Cite Collegiale",
+       "property": "Main campus Ottawa"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lambton-college",
+   "type": "college",
+   "name": "Lambton College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Lambton College",
+    "kpi": "Lambton",
+    "osap": "LAMBTON COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.lambtoncollege.ca/",
+   "admissions_url": "https://lambtoncollege.ca/apply",
+   "campuses": [
+    {
+     "mcu": "Lambton College",
+     "name": "Lambton College",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1457 London Road",
+     "city": "Sarnia",
+     "postal_code": "N7S 6K4",
+     "source": {
+      "url": "https://lambtoncollege.ca/plan-a-visit/our-campus/about-lambton-college",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Lambton Mississauga",
+     "name": "Lambton Mississauga",
+     "kind": "partner",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Lambton Ottawa",
+     "name": "Lambton Ottawa",
+     "kind": "at-other-institution",
+     "partner_name": "Saint Paul University",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "233 Main Street",
+     "city": "Ottawa",
+     "postal_code": "K1S 1C4",
+     "source": {
+      "url": "https://lambtoncollege.ca/plan-a-visit/our-campus/about-lambton-college",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Lambton Toronto",
+     "name": "Lambton Toronto",
+     "kind": "partner",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "closing",
+     "status_source": {
+      "url": "https://www.lambtoncollege.ca/",
+      "read": "2026-12-08"
+     },
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "loyalist-college",
+   "type": "college",
+   "name": "Loyalist College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Loyalist College",
+    "kpi": "Loyalist",
+    "osap": "LOYALIST COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://loyalistcollege.com/",
+   "admissions_url": "https://loyalistcollege.com/admissions/how-to-apply/",
+   "campuses": [
+    {
+     "mcu": "Main Campus",
+     "name": "Main Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "376 Wallbridge-Loyalist Road",
+     "city": "Belleville",
+     "postal_code": "K8N 5B9",
+     "source": {
+      "url": "https://loyalistcollege.com/our-locations/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Loyalist College in Toronto – Toronto Campus",
+     "name": "Loyalist College in Toronto – Toronto Campus",
+     "kind": "partner",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Port Hope",
+     "name": "Port Hope",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "10 Pine Street South",
+     "city": "Port Hope",
+     "postal_code": "L1A 3E7",
+     "source": {
+      "url": "https://loyalistcollege.com/our-locations/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mohawk-college",
+   "type": "college",
+   "name": "Mohawk College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Mohawk College",
+    "kpi": "Mohawk",
+    "osap": "MOHAWK COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.mohawkcollege.ca/",
+   "admissions_url": "https://www.mohawkcollege.ca/apply",
+   "campuses": [
+    {
+     "mcu": "Fennell Campus (main)",
+     "name": "Fennell Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "135 Fennell Avenue West",
+     "city": "Hamilton",
+     "postal_code": "L9C 0E5",
+     "source": {
+      "url": "https://www.mohawkcollege.ca/campuses",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Centre for Aviation Technology at Hamilton International Airport",
+     "name": "Centre for Aviation Technology at Hamilton International Airport",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "9500 Airport Rd",
+     "city": "Mount Hope",
+     "postal_code": "L0R 1W0",
+     "source": {
+      "url": "https://www.mohawkcollege.ca/about/campuses/centre-for-aviation-technology-at-hamilton-international-airport-ha",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Institute for Applied Health Sciences at McMaster",
+     "name": "Institute for Applied Health Sciences at McMaster",
+     "kind": "at-other-institution",
+     "partner_name": "McMaster University",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1400 Main Street West",
+     "city": "Hamilton",
+     "postal_code": "L8S 1C7",
+     "source": {
+      "url": "https://www.mohawkcollege.ca/about/campuses/institute-for-applied-health-sciences-at-mcmaster-ih",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Mississauga Campus",
+     "name": "Mississauga Campus",
+     "kind": "partner",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "MOHAWK Wentworth Heights – Schlegel",
+     "name": "MOHAWK Wentworth Heights – Schlegel",
+     "kind": "partner",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1620 Upper Wentworth St",
+     "city": "Hamilton",
+     "postal_code": "L9B 2W3",
+     "source": {
+      "url": "https://www.mohawkcollege.ca/about/campuses/wentworth-heights-schlegel",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Six Nations Polytechnic - Brantford",
+     "name": "Six Nations Polytechnic - Brantford",
+     "kind": "at-other-institution",
+     "partner_name": "Six Nations Polytechnic",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "411 Elgin Street",
+     "city": "Brantford",
+     "postal_code": "N3S 7P5",
+     "source": {
+      "url": "https://www.mohawkcollege.ca/about/campuses/six-nations-polytechnic-brantford-sb",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Stoney Creek Campus for Skilled Trades",
+     "name": "Stoney Creek Campus for Skilled Trades",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "481 Barton Street",
+     "city": "Stoney Creek",
+     "postal_code": "L8E 2L7",
+     "source": {
+      "url": "https://www.mohawkcollege.ca/about/campuses/stoney-creek-campus-for-skilled-trades-sc",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "niagara-college",
+   "type": "college",
+   "name": "Niagara College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Niagara College",
+    "kpi": "Niagara",
+    "osap": "NIAGARA COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.niagaracollege.ca/",
+   "admissions_url": "https://www.niagaracollege.ca/apply",
+   "campuses": [
+    {
+     "mcu": "Welland Campus (main)",
+     "name": "Welland Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "100 Niagara College Boulevard",
+     "city": "Welland",
+     "postal_code": "L3C 7L3",
+     "source": {
+      "url": "https://www.niagaracollege.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Daniel J. Patterson",
+     "name": "Daniel J. Patterson",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "135 Taylor Road",
+     "city": "Niagara-on-the-Lake",
+     "postal_code": "L0S 1J0",
+     "source": {
+      "url": "https://www.niagaracollege.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Toronto School of Management",
+     "name": "Toronto School of Management",
+     "kind": "partner",
+     "partner_name": "Toronto School of Management (Global University Systems)",
+     "affiliated": false,
+     "status": "ended",
+     "status_source": {
+      "url": "https://www.niagaracollegetoronto.ca/",
+      "read": "2026-12-08"
+     },
+     "address": "740 Bathurst St",
+     "city": "Toronto",
+     "postal_code": "M5S 2R6",
+     "source": {
+      "url": "https://www.niagaracollegetoronto.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "northern-college",
+   "type": "college",
+   "name": "Northern College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Northern College",
+    "kpi": "Northern",
+    "osap": "NORTHERN COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.northerncollege.ca/",
+   "admissions_url": "https://www.northerncollege.ca/admissions/",
+   "campuses": [
+    {
+     "mcu": "Porcupine Site (main)",
+     "name": "Porcupine Site",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "4715 Highway 101 East",
+     "city": "Timmins",
+     "postal_code": "P0N 1H0",
+     "source": {
+      "energy": {
+       "organization": "Northern College",
+       "property": "Timmins Campus - Main Building"
+      }
+     }
+    },
+    {
+     "mcu": "Contact North Haileybury",
+     "name": "Contact North Haileybury",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Contact North Kirkland Lake",
+     "name": "Contact North Kirkland Lake",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Contact South",
+     "name": "Contact South",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Haileybury",
+     "name": "Haileybury",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "640 Latchford Street",
+     "city": "Haileybury",
+     "postal_code": "P0J 1K0",
+     "source": {
+      "url": "https://www.northerncollege.ca/campuses/haileybury/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "James Bay Education Centre Campus",
+     "name": "James Bay Education Centre Campus",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Kirkland Lake Campus",
+     "name": "Kirkland Lake Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "140 Government Road East",
+     "city": "Kirkland Lake",
+     "postal_code": "P2N 2E8",
+     "source": {
+      "url": "https://www.northerncollege.ca/contact/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Pures",
+     "name": "Pures",
+     "kind": "partner",
+     "partner_name": "Pures College of Technology",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1450 Midland Avenue",
+     "city": "Toronto",
+     "postal_code": "M1P 4Z8",
+     "source": {
+      "url": "https://www.northerncollege.ca/pures/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sault-college",
+   "type": "college",
+   "name": "Sault College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Sault College",
+    "kpi": "Sault",
+    "osap": "SAULT COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.saultcollege.ca/",
+   "admissions_url": "https://www.saultcollege.ca/admissions/apply/how-apply",
+   "campuses": [
+    {
+     "mcu": "Main Campus",
+     "name": "Main Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "443 Northern Avenue",
+     "city": "Sault Ste. Marie",
+     "postal_code": "P6B 4J3",
+     "source": {
+      "url": "https://www.saultcollege.ca/admissions/apply/how-apply",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Brampton",
+     "name": "Brampton",
+     "kind": "partner",
+     "partner_name": "triOS College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Brampton",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Fort Frances of Seven Generations Educational Institute",
+     "name": "Fort Frances of Seven Generations Educational Institute",
+     "kind": "at-other-institution",
+     "partner_name": "Seven Generations Educational Institute",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Fort Frances",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Kenora Campus of Seven Generations Educational Institute",
+     "name": "Kenora Campus of Seven Generations Educational Institute",
+     "kind": "at-other-institution",
+     "partner_name": "Seven Generations Educational Institute",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Kenora",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Online Program Delivery",
+     "name": "Online Program Delivery",
+     "kind": "online",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Thunder Bay",
+     "name": "Thunder Bay",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Thunder Bay",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Toronto",
+     "name": "Toronto",
+     "kind": "partner",
+     "partner_name": "triOS College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Toronto",
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "seneca-polytechnic",
+   "type": "college",
+   "name": "Seneca Polytechnic",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Seneca College",
+    "kpi": "Seneca",
+    "osap": "SENECA COLLEGE - all campuses"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.senecapolytechnic.ca/",
+   "admissions_url": "https://www.senecapolytechnic.ca/registrar/canadian-applicants.html",
+   "campuses": [
+    {
+     "mcu": "Newnham Campus (main)",
+     "name": "Newnham Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1750 Finch Avenue East",
+     "city": "Toronto",
+     "postal_code": "M2J 2X5",
+     "source": {
+      "url": "https://www.senecapolytechnic.ca/campuses.html",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "King Campus",
+     "name": "King Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "13990 Dufferin Street",
+     "city": "King City",
+     "postal_code": "L7B 1B3",
+     "source": {
+      "energy": {
+       "organization": "Seneca Polytechnic",
+       "property": "KG-King Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Markham Campus (Seneca International Academy)",
+     "name": "Markham Campus (Seneca International Academy)",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "ended",
+     "status_source": {
+      "url": "https://www.senecapolytechnic.ca/campuses/seneca-international-academy.html",
+      "read": "2026-12-08"
+     },
+     "address": "8 The Seneca Way",
+     "city": "Markham",
+     "postal_code": "L3R 5Y1",
+     "source": {
+      "url": "https://www.senecapolytechnic.ca/campuses/seneca-international-academy.html",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Peterborough Campus",
+     "name": "Peterborough Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "925 Airport Rd #580",
+     "city": "Peterborough",
+     "postal_code": "K9J 6X6",
+     "source": {
+      "energy": {
+       "organization": "Seneca Polytechnic",
+       "property": "YPQ-Peterborough Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Seneca @ York Campus",
+     "name": "Seneca @ York Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "70 The Pond Road",
+     "city": "Toronto",
+     "postal_code": "M3J 3M6",
+     "source": {
+      "energy": {
+       "organization": "Seneca Polytechnic",
+       "property": "SY-Seneca @ York-SEQ Building"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sheridan-college",
+   "type": "college",
+   "name": "Sheridan College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Sheridan College",
+    "kpi": "Sheridan",
+    "osap": "SHERIDAN COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.sheridancollege.ca/",
+   "admissions_url": "https://www.sheridancollege.ca/admissions/how-to-apply",
+   "campuses": [
+    {
+     "mcu": "Trafalgar Road Campus (main)",
+     "name": "Trafalgar Road Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1430 Trafalgar Road",
+     "city": "Oakville",
+     "postal_code": "L6H 2L1",
+     "source": {
+      "url": "https://www.sheridancollege.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Canadian College of Technology and Trades (CCTT)",
+     "name": "Canadian College of Technology and Trades (CCTT)",
+     "kind": "partner",
+     "partner_name": "Canadian College of Technology and Trades",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "7 Tait Avenue",
+     "city": "Fort Erie",
+     "postal_code": "L2A 0G1",
+     "source": {
+      "url": "https://www.sheridancollege.ca/about/administration-governance/institutional-plans/cctt-partnership",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Davis Campus",
+     "name": "Davis Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "7899 McLaughlin Road",
+     "city": "Brampton",
+     "postal_code": "L6Y 5H9",
+     "source": {
+      "url": "https://www.sheridancollege.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Hazel McCallion",
+     "name": "Hazel McCallion",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "4180 Duke of York Boulevard",
+     "city": "Mississauga",
+     "postal_code": "L5B 0G5",
+     "source": {
+      "url": "https://www.sheridancollege.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-clair-college",
+   "type": "college",
+   "name": "St. Clair College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "St. Clair College",
+    "kpi": "St. Clair",
+    "osap": "ST. CLAIR COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.stclaircollege.ca/",
+   "admissions_url": "https://www.stclaircollege.ca/future-students/apply",
+   "campuses": [
+    {
+     "mcu": "South Campus (main)",
+     "name": "South Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "2000 Talbot Street W.",
+     "city": "Windsor",
+     "postal_code": "N9A 6S4",
+     "source": {
+      "energy": {
+       "organization": "St. Clair College",
+       "property": "South Campus - Main"
+      }
+     }
+    },
+    {
+     "mcu": "ACE Acumen Academy - Brampton",
+     "name": "ACE Acumen Academy - Brampton",
+     "kind": "partner",
+     "partner_name": "ACE Acumen Academy",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Brampton",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "ACE Acumen Academy - Mississauga",
+     "name": "ACE Acumen Academy - Mississauga",
+     "kind": "partner",
+     "partner_name": "ACE Acumen Academy",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Mississauga",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "ACE Acumen Academy - Toronto",
+     "name": "ACE Acumen Academy - Toronto",
+     "kind": "partner",
+     "partner_name": "ACE Acumen Academy",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Toronto",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Centre for the Arts",
+     "name": "Centre for the Arts",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "201 Riverside Drive West",
+     "city": "Windsor",
+     "postal_code": "N9A 5K4",
+     "source": {
+      "url": "https://www.stclaircollege.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Mediaplex",
+     "name": "Mediaplex",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "275 Victoria Avenue",
+     "city": "Windsor",
+     "postal_code": "N9A 6Z8",
+     "source": {
+      "url": "https://www.stclaircollege.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Thames Campus",
+     "name": "Thames Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1001 Grand Ave. W.",
+     "city": "Chatham",
+     "postal_code": "N7M 5W4",
+     "source": {
+      "energy": {
+       "organization": "St. Clair College",
+       "property": "Thames Campus (Main)"
+      }
+     }
+    },
+    {
+     "mcu": "Zekelman School of Business",
+     "name": "Zekelman School of Business",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1 Riverside Drive West",
+     "city": "Windsor",
+     "postal_code": "N9A 5K3",
+     "source": {
+      "url": "https://www.stclaircollege.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-lawrence-college",
+   "type": "college",
+   "name": "St. Lawrence College",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "St. Lawrence College",
+    "kpi": "St. Lawrence",
+    "osap": "ST. LAWRENCE COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.stlawrencecollege.ca/",
+   "admissions_url": "https://www.stlawrencecollege.ca/apply/apply-with-your-transcript",
+   "campuses": [
+    {
+     "mcu": "Kingston Campus (main)",
+     "name": "Kingston Campus",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "100 Portsmouth Avenue",
+     "city": "Kingston",
+     "postal_code": "K7L 5A6",
+     "source": {
+      "url": "https://www.stlawrencecollege.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Alpha International Academy",
+     "name": "Alpha International Academy",
+     "kind": "partner",
+     "partner_name": "Alpha College",
+     "affiliated": false,
+     "status": "ended",
+     "status_source": {
+      "url": "https://www.stlawrencecollege.ca/programs-and-courses/full-time/programs/a_m/business-at-alpha-international-academy/alpha-toronto/",
+      "read": "2026-12-08"
+     },
+     "address": null,
+     "city": "Toronto",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Brockville Campus",
+     "name": "Brockville Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "2288 Parkedale Avenue",
+     "city": "Brockville",
+     "postal_code": "K6V 5X3",
+     "source": {
+      "url": "https://www.stlawrencecollege.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Cornwall Campus",
+     "name": "Cornwall Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "2 St. Lawrence Drive",
+     "city": "Cornwall",
+     "postal_code": "K6H 4Z1",
+     "source": {
+      "url": "https://www.stlawrencecollege.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "algoma-university",
+   "type": "university",
+   "name": "Algoma University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Algoma",
+    "ougs": "Algoma",
+    "osap": "ALGOMA UNIVERSITY COLLEGE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://algomau.ca/",
+   "admissions_url": "https://algomau.ca/admissions/",
+   "campuses": [
+    {
+     "mcu": "Algoma University",
+     "name": "Algoma University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1520 Queen Street East",
+     "city": "Sault Ste. Marie",
+     "postal_code": "P6A 2G4",
+     "source": {
+      "url": "https://algomau.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "ALGOMA - Brampton",
+     "name": "ALGOMA - Brampton",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "24 Queen St. East (A-101 Welcome Centre)",
+     "city": "Brampton",
+     "postal_code": "L6V 1A3",
+     "source": {
+      "url": "https://algomau.ca/about/our-campuses-overview/brampton/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "ALGOMA - Timmins",
+     "name": "ALGOMA - Timmins",
+     "kind": "at-other-institution",
+     "partner_name": "Northern College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Timmins",
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "brock-university",
+   "type": "university",
+   "name": "Brock University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Brock",
+    "ougs": "Brock",
+    "osap": "BROCK UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://brocku.ca/",
+   "admissions_url": null,
+   "campuses": [
+    {
+     "mcu": "Brock University",
+     "name": "Brock University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1812 Sir Isaac Brock Way",
+     "city": "St. Catharines",
+     "postal_code": "L2S 3A1",
+     "source": {
+      "energy": {
+       "organization": "Brock University",
+       "property": "Main Campus - Core Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Brock University - Burlington Campus",
+     "name": "Brock University - Burlington Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Burlington",
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "carleton-university",
+   "type": "university",
+   "name": "Carleton University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Carleton",
+    "ougs": "Carleton",
+    "osap": "CARLETON UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://carleton.ca/",
+   "admissions_url": "https://admissions.carleton.ca/",
+   "campuses": [
+    {
+     "mcu": "Carleton University",
+     "name": "Carleton University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1125 Colonel By Drive",
+     "city": "Ottawa",
+     "postal_code": "K1S 5B6",
+     "source": {
+      "url": "https://carleton.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lakehead-university",
+   "type": "university",
+   "name": "Lakehead University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Lakehead",
+    "ougs": "Lakehead",
+    "osap": "LAKEHEAD UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.lakeheadu.ca/",
+   "admissions_url": "https://www.lakeheadu.ca/admissions",
+   "campuses": [
+    {
+     "mcu": "Lakehead University",
+     "name": "Lakehead University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "955 Oliver Road",
+     "city": "Thunder Bay",
+     "postal_code": "P7B 5E1",
+     "source": {
+      "url": "https://www.lakeheadu.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Lakehead - Georgian",
+     "name": "Lakehead - Georgian",
+     "kind": "at-other-institution",
+     "partner_name": "Georgian College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Barrie",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Lakehead University - Orillia Campus",
+     "name": "Lakehead University - Orillia Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "500 University Avenue",
+     "city": "Orillia",
+     "postal_code": "L3V 0B9",
+     "source": {
+      "url": "https://www.lakeheadu.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laurentian-university",
+   "type": "university",
+   "name": "Laurentian University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Laurentian",
+    "ougs": "Laurentian",
+    "osap": "LAURENTIAN UNIVERSITY"
+   },
+   "language": "bilingual",
+   "language_source": {
+    "url": "https://laurentian.ca/academics/french-programs",
+    "read": "2026-12-08"
+   },
+   "website": "https://laurentian.ca/",
+   "admissions_url": "https://laurentian.ca/academics/admissions",
+   "campuses": [
+    {
+     "mcu": "Laurentian University",
+     "name": "Laurentian University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "935 Ramsey Lake Road",
+     "city": "Sudbury",
+     "postal_code": "P3E 2C6",
+     "source": {
+      "url": "https://laurentian.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Laurentian University - Off Campus Centres",
+     "name": "Laurentian University - Off Campus Centres",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "mcmaster-university",
+   "type": "university",
+   "name": "McMaster University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "McMaster",
+    "ougs": "McMaster",
+    "osap": "MCMASTER UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.mcmaster.ca/",
+   "admissions_url": "https://future.mcmaster.ca/admission/",
+   "campuses": [
+    {
+     "mcu": "McMaster University",
+     "name": "McMaster University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1280 Main Street West",
+     "city": "Hamilton",
+     "postal_code": "L8S 4M4",
+     "source": {
+      "url": "https://degroote.mcmaster.ca/contact/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "McMaster at Burlington",
+     "name": "McMaster at Burlington",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "4350 South Service Road",
+     "city": "Burlington",
+     "postal_code": "L7L 5R8",
+     "source": {
+      "url": "https://degroote.mcmaster.ca/contact/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "McMaster Nursing at Conestoga",
+     "name": "McMaster Nursing at Conestoga",
+     "kind": "at-other-institution",
+     "partner_name": "Conestoga College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Kitchener",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "McMaster Nursing at Mohawk",
+     "name": "McMaster Nursing at Mohawk",
+     "kind": "at-other-institution",
+     "partner_name": "Mohawk College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Hamilton",
+     "postal_code": null,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "nipissing-university",
+   "type": "university",
+   "name": "Nipissing University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Nipissing",
+    "ougs": "Nipissing",
+    "osap": "NIPISSING UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.nipissingu.ca/",
+   "admissions_url": "https://future.nipissingu.ca/requirements/apply-undergrad/",
+   "campuses": [
+    {
+     "mcu": "Nipissing University",
+     "name": "Nipissing University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "100 College Drive",
+     "city": "North Bay",
+     "postal_code": "P1B 8L7",
+     "source": {
+      "energy": {
+       "organization": "Nipissing University",
+       "property": "Nipissing University (TEC,Athl. Ctr,Harris Lib. Twnhs)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "nosm-university",
+   "type": "university",
+   "name": "NOSM University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "NOSMU",
+    "ougs": null,
+    "osap": "NORTHERN ONTARIO SCHOOL OF MEDICINE"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.nosm.ca/",
+   "admissions_url": "https://www.nosm.ca/nosm-university-admissions-learner-recruitment/",
+   "campuses": [
+    {
+     "mcu": "Northern Ontario School of Medicine University",
+     "name": "Northern Ontario School of Medicine University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "935 Ramsey Lake Rd",
+     "city": "Sudbury",
+     "postal_code": "P3E 2C6",
+     "source": {
+      "url": "https://www.nosm.ca/directory",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Northern Ontario School of Medicine, West",
+     "name": "Northern Ontario School of Medicine, West",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "955 Oliver Rd",
+     "city": "Thunder Bay",
+     "postal_code": "P7B 5E1",
+     "source": {
+      "url": "https://www.nosm.ca/directory",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ocad-university",
+   "type": "university",
+   "name": "OCAD University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "OCADU",
+    "ougs": "OCADU",
+    "osap": "ONTARIO COLLEGE OF ART AND DESIGN"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.ocadu.ca/",
+   "admissions_url": "https://ocadu.ca/admissions",
+   "campuses": [
+    {
+     "mcu": "Ontario College of Art & Design",
+     "name": "Ontario College of Art & Design",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "100 McCaul Street",
+     "city": "Toronto",
+     "postal_code": "M5T 1W1",
+     "source": {
+      "energy": {
+       "organization": "Ontario College of Art and Design University",
+       "property": "Main Building"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ontario-tech-university",
+   "type": "university",
+   "name": "Ontario Tech University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Ontario Tech",
+    "ougs": "Ontario Tech",
+    "osap": "ONTARIO TECH UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://ontariotechu.ca/",
+   "admissions_url": "https://ontariotechu.ca/apply/index.php",
+   "campuses": [
+    {
+     "mcu": "University of Ontario Institute of Technology",
+     "name": "University of Ontario Institute of Technology",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "2000 Simcoe Street North",
+     "city": "Oshawa",
+     "postal_code": "L1G 0C5",
+     "source": {
+      "url": "https://ontariotechu.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "queens-university",
+   "type": "university",
+   "name": "Queen’s University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Queen's",
+    "ougs": "Queens",
+    "osap": "QUEEN'S UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.queensu.ca/",
+   "admissions_url": "https://www.queensu.ca/admission/",
+   "campuses": [
+    {
+     "mcu": "Queen's University",
+     "name": "Queen's University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "207 Stuart Street",
+     "city": "Kingston",
+     "postal_code": "K7L 3N6",
+     "source": {
+      "energy": {
+       "organization": "Queen's University",
+       "property": "Campus Total"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "toronto-metropolitan-university",
+   "type": "university",
+   "name": "Toronto Metropolitan University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Metropolitan",
+    "ougs": "Toronto Metropolitan",
+    "osap": "TORONTO METROPOLITAN UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.torontomu.ca/",
+   "admissions_url": "https://www.torontomu.ca/admissions/",
+   "campuses": [
+    {
+     "mcu": "Toronto Metropolitan University",
+     "name": "Toronto Metropolitan University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "350 Victoria Street",
+     "city": "Toronto",
+     "postal_code": "M5B 2K3",
+     "source": {
+      "url": "https://www.torontomu.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "trent-university",
+   "type": "university",
+   "name": "Trent University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Trent",
+    "ougs": "Trent",
+    "osap": "TRENT UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.trentu.ca/",
+   "admissions_url": "https://www.trentu.ca/futurestudents/undergraduate/applications/thinking-applying",
+   "campuses": [
+    {
+     "mcu": "Trent University",
+     "name": "Trent University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1600 West Bank Drive",
+     "city": "Peterborough",
+     "postal_code": "K9L 0G2",
+     "source": {
+      "url": "https://www.trentu.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Trent University Durham GTA",
+     "name": "Trent University Durham GTA",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "55 Thornton Road South",
+     "city": "Oshawa",
+     "postal_code": "L1J 5Y1",
+     "source": {
+      "url": "https://www.trentu.ca/durham/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "universite-de-hearst",
+   "type": "university",
+   "name": "Université de Hearst",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Hearst",
+    "ougs": "Hearst",
+    "osap": null
+   },
+   "language": "French",
+   "language_source": {
+    "url": "https://www.uhearst.ca/",
+    "read": "2026-12-08"
+   },
+   "website": "https://uhearst.ca/",
+   "admissions_url": "https://uhearst.ca/processus-dadmission/",
+   "campuses": [
+    {
+     "mcu": "Université de Hearst",
+     "name": "Université de Hearst",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "60, 9e Rue",
+     "city": "Hearst",
+     "postal_code": "P0L 1N0",
+     "source": {
+      "url": "https://www.uhearst.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "universite-de-l-ontario-francais",
+   "type": "university",
+   "name": "Université de l’Ontario français",
+   "legal_name": null,
+   "name_fr": "Université de l'Ontario français",
+   "names": {
+    "mcu": "UOF",
+    "ougs": null,
+    "osap": null
+   },
+   "language": "French",
+   "language_source": {
+    "url": "https://uof.ca/",
+    "read": "2026-12-08"
+   },
+   "website": "https://uontario.ca/",
+   "admissions_url": "https://uontario.ca/admission-et-droits-de-scolarite/conditions-dadmission",
+   "campuses": [
+    {
+     "mcu": "Université de l'Ontario français",
+     "name": "Université de l'Ontario français",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "9, rue Lower Jarvis",
+     "city": "Toronto",
+     "postal_code": "M5E 0C3",
+     "source": {
+      "url": "https://uontario.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "university-of-guelph",
+   "type": "university",
+   "name": "University of Guelph",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Guelph",
+    "ougs": "Guelph",
+    "osap": "UNIVERSITY OF GUELPH"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.uoguelph.ca/",
+   "admissions_url": "https://www.uoguelph.ca/admission/undergraduate/apply",
+   "campuses": [
+    {
+     "mcu": "University of Guelph",
+     "name": "University of Guelph",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "50 Stone Road East",
+     "city": "Guelph",
+     "postal_code": "N1G 2W1",
+     "source": {
+      "energy": {
+       "organization": "Guelph University",
+       "property": "Guelph University"
+      }
+     }
+    },
+    {
+     "mcu": "Ridgetown College",
+     "name": "Ridgetown College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "120 Main St E",
+     "city": "Ridgetown",
+     "postal_code": null,
+     "source": {
+      "url": "https://www.ridgetownc.com/about/directions/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "University of Guelph - Humber Campus",
+     "name": "University of Guelph - Humber Campus",
+     "kind": "at-other-institution",
+     "partner_name": "Humber College",
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "207 Humber College Blvd.",
+     "city": "Toronto",
+     "postal_code": "M9W 5L7",
+     "source": {
+      "url": "https://www.guelphhumber.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "university-of-ottawa",
+   "type": "university",
+   "name": "University of Ottawa",
+   "legal_name": null,
+   "name_fr": "Université d'Ottawa",
+   "names": {
+    "mcu": "Ottawa",
+    "ougs": "Ottawa",
+    "osap": "UNIVERSITY OF OTTAWA"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.uottawa.ca/",
+   "admissions_url": null,
+   "campuses": [
+    {
+     "mcu": "Université d'Ottawa",
+     "name": "Université d'Ottawa",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "550 Cumberland",
+     "city": "Ottawa",
+     "postal_code": "K1N 6N5",
+     "source": {
+      "energy": {
+       "organization": "University of Ottawa",
+       "property": "Tabaret Hall"
+      }
+     }
+    },
+    {
+     "mcu": "Ottawa  - Toronto(Faculty of Education) campus",
+     "name": "Ottawa - Toronto(Faculty of Education) campus",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Ottawa -  Windsor campus",
+     "name": "Ottawa - Windsor campus",
+     "kind": "unclear",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Université Saint-Paul",
+     "name": "Université Saint-Paul",
+     "kind": "campus",
+     "partner_name": "Saint Paul University",
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "223 Main Street",
+     "city": "Ottawa",
+     "postal_code": "K1S 1C4",
+     "source": {
+      "url": "https://ustpaul.ca/en/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "university-of-toronto",
+   "type": "university",
+   "name": "University of Toronto",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Toronto",
+    "ougs": "Toronto",
+    "osap": "UNIVERSITY OF TORONTO"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.utoronto.ca/",
+   "admissions_url": "https://future.utoronto.ca/applying",
+   "campuses": [
+    {
+     "mcu": "University of Toronto  (includes federated Arts Colleges)",
+     "name": "University of Toronto (includes federated Arts Colleges)",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "27 King's College Circle",
+     "city": "Toronto",
+     "postal_code": "M5S 1A1",
+     "source": {
+      "energy": {
+       "organization": "University of Toronto",
+       "property": "University of Toronto St George Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Emmanuel College",
+     "name": "Emmanuel College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "75 Queen's Park Crescent",
+     "city": "Toronto",
+     "postal_code": "M5S 1K7",
+     "source": {
+      "url": "https://www.emmanuel.utoronto.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Knox College",
+     "name": "Knox College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "59 St. George Street",
+     "city": "Toronto",
+     "postal_code": "M5S 2E6",
+     "source": {
+      "url": "https://knox.utoronto.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Regis College",
+     "name": "Regis College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Toronto",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "St. Augustine's College",
+     "name": "St. Augustine's College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "2661 Kingston Road",
+     "city": "Toronto",
+     "postal_code": "M1M 1M3",
+     "source": {
+      "url": "https://www.staugustines.on.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "St. Michael's College (Theology only)",
+     "name": "St. Michael's College (Theology only)",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "81 St. Mary Street",
+     "city": "Toronto",
+     "postal_code": "M5S 1J4",
+     "source": {
+      "url": "https://www.stmikes.utoronto.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Trinity College (Theology only)",
+     "name": "Trinity College (Theology only)",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "Toronto",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "University of Toronto Mississauga (formerly Erindale College)",
+     "name": "University of Toronto Mississauga (formerly Erindale College)",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "3359 Mississauga Road",
+     "city": "Mississauga",
+     "postal_code": "L5L 1C6",
+     "source": {
+      "url": "https://www.utm.utoronto.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "University of Toronto Scarborough (formerly Scarborough College)",
+     "name": "University of Toronto Scarborough (formerly Scarborough College)",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1265 Military Trail",
+     "city": "Scarborough",
+     "postal_code": "M1C 1A4",
+     "source": {
+      "energy": {
+       "organization": "University of Toronto at Scarborough",
+       "property": "UTSC South Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Wycliffe College",
+     "name": "Wycliffe College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "5 Hoskin Avenue",
+     "city": "Toronto",
+     "postal_code": "M5S 1H7",
+     "source": {
+      "url": "https://www.wycliffecollege.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "university-of-waterloo",
+   "type": "university",
+   "name": "University of Waterloo",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Waterloo",
+    "ougs": "Waterloo",
+    "osap": "UNIVERSITY OF WATERLOO"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://uwaterloo.ca/",
+   "admissions_url": "https://uwaterloo.ca/future-students/admissions/how-to-apply",
+   "campuses": [
+    {
+     "mcu": "University of Waterloo",
+     "name": "University of Waterloo",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "200 University Avenue West",
+     "city": "Waterloo",
+     "postal_code": "N2L 3G1",
+     "source": {
+      "url": "https://uwaterloo.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Cambridge - School of Architecture",
+     "name": "Cambridge - School of Architecture",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "7 Melville Street South",
+     "city": "Cambridge",
+     "postal_code": "N1S 2H4",
+     "source": {
+      "url": "https://uwaterloo.ca/architecture/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Conrad Grebel University College",
+     "name": "Conrad Grebel University College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "140 Westmount Road North",
+     "city": "Waterloo",
+     "postal_code": "N2L 3G6",
+     "source": {
+      "url": "https://uwaterloo.ca/grebel/contact-us",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Kitchener - Pharmacy",
+     "name": "Kitchener - Pharmacy",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "10A Victoria St. S.",
+     "city": "Kitchener",
+     "postal_code": "N2G 1C5",
+     "source": {
+      "url": "https://uwaterloo.ca/pharmacy/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "St. Jerome's University",
+     "name": "St. Jerome's University",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "290 Westmount Road North",
+     "city": "Waterloo",
+     "postal_code": "N2L 3G3",
+     "source": {
+      "url": "https://uwaterloo.ca/st-jeromes/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Stratford - Digital Media",
+     "name": "Stratford - Digital Media",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "125 St. Patrick Street",
+     "city": "Stratford",
+     "postal_code": "N5A 0C1",
+     "source": {
+      "url": "https://uwaterloo.ca/stratford-campus/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "university-of-windsor",
+   "type": "university",
+   "name": "University of Windsor",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Windsor",
+    "ougs": "Windsor",
+    "osap": "UNIVERSITY OF WINDSOR"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.uwindsor.ca/",
+   "admissions_url": "https://future.uwindsor.ca/apply-now",
+   "campuses": [
+    {
+     "mcu": "University of Windsor",
+     "name": "University of Windsor",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "401 Sunset Avenue",
+     "city": "Windsor",
+     "postal_code": "N9B 3P4",
+     "source": {
+      "url": "https://www.uwindsor.ca/contact",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "western-university",
+   "type": "university",
+   "name": "Western University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Western",
+    "ougs": "Western",
+    "osap": "UNIVERSITY OF WESTERN ONTARIO"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.uwo.ca/",
+   "admissions_url": "https://www.uwo.ca/future_students/index.html",
+   "campuses": [
+    {
+     "mcu": "University of Western Ontario",
+     "name": "University of Western Ontario",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1151 Richmond Street",
+     "city": "London",
+     "postal_code": "N6A 3K7",
+     "source": {
+      "url": "https://www.uwo.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Brescia University College",
+     "name": "Brescia University College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": "London",
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Huron University College",
+     "name": "Huron University College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "1349 Western Road",
+     "city": "London",
+     "postal_code": "N6G 1H3",
+     "source": {
+      "url": "https://huronu.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "King's University College",
+     "name": "King's University College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": "266 Epworth Ave.",
+     "city": "London",
+     "postal_code": "N6A 2M3",
+     "source": {
+      "url": "https://www.kings.uwo.ca/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "wilfrid-laurier-university",
+   "type": "university",
+   "name": "Wilfrid Laurier University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "Wilfrid Laurier",
+    "ougs": "Wilfrid Laurier",
+    "osap": "WILFRID LAURIER UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.wlu.ca/",
+   "admissions_url": "https://www.wlu.ca/future-students/undergraduate/admissions/index.html",
+   "campuses": [
+    {
+     "mcu": "Wilfrid Laurier University",
+     "name": "Wilfrid Laurier University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "75 University Avenue West",
+     "city": "Waterloo",
+     "postal_code": "N2L 3C5",
+     "source": {
+      "url": "https://www.wlu.ca/about/contacts/index.html",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Waterloo Lutheran Seminary",
+     "name": "Waterloo Lutheran Seminary",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": true,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "Wilfrid Laurier University - Brantford Campus",
+     "name": "Wilfrid Laurier University - Brantford Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "73 George Street",
+     "city": "Brantford",
+     "postal_code": "N3T 2Y3",
+     "source": {
+      "energy": {
+       "organization": "Wilfrid Laurier University",
+       "property": "Laurier University - Brantford Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Wilfrid Laurier University - Kitchener Campus",
+     "name": "Wilfrid Laurier University - Kitchener Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "120 Duke Street West",
+     "city": "Kitchener",
+     "postal_code": "N2H 3W8",
+     "source": {
+      "energy": {
+       "organization": "Wilfrid Laurier University",
+       "property": "Laurier University - Kitchener Campus"
+      }
+     }
+    },
+    {
+     "mcu": "Wilfrid Laurier University - Milton Campus",
+     "name": "Wilfrid Laurier University - Milton Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "555 Industrial Drive",
+     "city": "Milton",
+     "postal_code": "L9T 5E1",
+     "source": {
+      "url": "https://www.wlu.ca/about/contacts/index.html",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  },
+  {
+   "id": "york-university",
+   "type": "university",
+   "name": "York University",
+   "legal_name": null,
+   "name_fr": null,
+   "names": {
+    "mcu": "York",
+    "ougs": "York",
+    "osap": "YORK UNIVERSITY"
+   },
+   "language": null,
+   "language_source": null,
+   "website": "https://www.yorku.ca/",
+   "admissions_url": "https://futurestudents.yorku.ca/requirements",
+   "campuses": [
+    {
+     "mcu": "York University",
+     "name": "York University",
+     "kind": "main",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "99 Ian Macdonald Blvd",
+     "city": "Toronto",
+     "postal_code": "M3J 1P3",
+     "source": {
+      "url": "https://futurestudents.yorku.ca/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "Glendon College",
+     "name": "Glendon College",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "2275 Bayview Avenue",
+     "city": "Toronto",
+     "postal_code": "M4N 3M6",
+     "source": {
+      "url": "https://www.yorku.ca/glendon/contact/",
+      "read": "2026-12-08"
+     }
+    },
+    {
+     "mcu": "York - India",
+     "name": "York - India",
+     "kind": "outside-ontario",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": null,
+     "city": null,
+     "postal_code": null,
+     "source": null
+    },
+    {
+     "mcu": "York Markham Campus",
+     "name": "York Markham Campus",
+     "kind": "campus",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "1 University Boulevard",
+     "city": "Markham",
+     "postal_code": "L6G 0H2",
+     "source": {
+      "url": "https://www.yorku.ca/markham/contact/",
+      "read": "2026-12-08"
+     }
+    }
+   ]
+  }
+ ]
+}

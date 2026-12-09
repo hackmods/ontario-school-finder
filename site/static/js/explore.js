@@ -1,6 +1,6 @@
 // /map/ — every school, with optional area layers. Each layer is labelled with exactly what it is.
 import { qs, qsa, loadIndex, dataUrl, num, t, levelMatches } from "./lib.js";
-import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, setSchoolFilter, addCommunities } from "./maps.js";
+import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, setSchoolFilter, addCommunities, addCampuses, removeCampuses } from "./maps.js";
 
 const container = qs('[data-map="explore"]');
 // First Nation schools start unticked, like private schools (which have their own list): the boxes say what shows
@@ -78,6 +78,18 @@ async function drawCommunities() {
   }
 }
 
+// colleges and universities: their own layer, off until ticked (never counted as schools)
+async function drawCampuses() {
+  const map = mapRef;
+  if (!map) return;
+  if (!qs("[data-campuses]")?.checked) return removeCampuses(map, "campuses");
+  try {
+    addCampuses(map, glRef, "campuses", await geo("post-secondary.geojson"));
+  } catch {
+    /* layer failed to load; schools still shown */
+  }
+}
+
 async function drawArea() {
   const map = mapRef;
   if (!map) return;
@@ -116,6 +128,7 @@ if (container) {
     map.setPaintProperty("schools", "circle-radius", ["interpolate", ["linear"], ["zoom"], 5, 2.2, 9, 4.5, 13, 7]);
     setSchoolFilter(map, "schools", schoolFilter());
     drawCommunities();
+    drawCampuses();
     if (info?.restyle || state.area !== "none") drawArea();
   });
 }
@@ -154,6 +167,7 @@ for (const r of qsa('input[name="area"]')) {
   });
 }
 qs("[data-area-system]")?.addEventListener("change", drawArea);
+qs("[data-campuses]")?.addEventListener("change", drawCampuses);
 qs("[data-area-level]")?.addEventListener("change", drawArea);
 
 // a link can open the map on one program (/map/?prog=ap, from the AP and IB guide)

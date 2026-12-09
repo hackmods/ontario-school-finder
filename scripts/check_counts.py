@@ -50,7 +50,15 @@ for label, n in [("private", len(list((dist / "private-school").glob("*/index.ht
     status = "ok" if n == len(priv) else "MISMATCH"
     ok &= status == "ok"
     print(f"{label:10s} pages {n:5d}  listed {len(priv):5d}  {status}")
-for must in ["index.html", "cities/index.html", "private-schools/index.html", "first-nation-schools/index.html", "for-first-nations/index.html", "redirects.map", "guides/index.html", "for-school-boards/index.html", "whats-new/index.html", "search/index.html", "map/index.html", "compare/index.html", "about/index.html", "methodology/index.html", "data/index.html", "404.html", "sitemap.xml"]:
+# colleges and universities: one page per institution in site/data/post-secondary.json, in both languages
+psj = root / "site" / "data" / "post-secondary.json"
+ps_n = len(json.loads(psj.read_text(encoding="utf-8"))["institutions"]) if psj.exists() else 0
+for label, sub in [("college+uni", ""), ("col+uni fr", "fr/")]:
+    n = sum(len(list((dist / f"{sub}{t}").glob("*/index.html"))) for t in ("college", "university"))
+    status = "ok" if n == ps_n else "MISMATCH"
+    ok &= status == "ok"
+    print(f"{label:10s} pages {n:5d}  listed {ps_n:5d}  {status}")
+for must in ["index.html", "cities/index.html", "private-schools/index.html", "colleges-universities/index.html", "fr/colleges-universities/index.html", "first-nation-schools/index.html", "for-first-nations/index.html", "redirects.map", "guides/index.html", "for-school-boards/index.html", "whats-new/index.html", "search/index.html", "map/index.html", "compare/index.html", "about/index.html", "methodology/index.html", "data/index.html", "404.html", "sitemap.xml"]:
     if not (dist / must).exists():
         print(f"missing {must}")
         ok = False
