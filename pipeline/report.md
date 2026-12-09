@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-04 04:33 UTC in 226 s.
+Generated 2026-12-09 02:18 UTC in 173 s.
 
 ## Output
 
@@ -628,7 +628,9 @@ settle each in pipeline/programs/overrides.json (a school number, "private:<numb
 
 ## Other gaps
 
-- Schools with a licensed child care site at the same address: 2786
+- Schools with a licensed child care site at the same address: 3147
+- ... of which offer before- or after-school care there: 2931
+- Schools with an EarlyON centre at the same address: 424
 - Schools not in the current contact list: 0
 - Schools with no EQAO rows at all: 311
 - FSAs without census figures: 2
