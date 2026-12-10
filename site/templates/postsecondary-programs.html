@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a></li><li aria-current="page">{{ _("Program search") }}</li></ol>
+  <h1>{{ _("Search college programs") }}</h1>
+  <p class="lede" style="margin:0">{{ _("The programs Ontario’s {c} public colleges are approved to offer: {n} programs in the Ministry’s list of {date}. Type a program or a field of study.", c=n_colleges, n=n_programs|num, date=date) }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <div class="note">{{ icon("info") }}<div>
+    <p>{{ _h('<strong>Approved is not the same as offered.</strong> The Ministry’s list says which programs a college may offer. It does not say which campus teaches a program this year, how it is delivered or whether it is taking students. Check the college’s own site. Listed apart from schools and never ranked: the only sorts are A to Z and nearest.') }}</p>
+  </div></div>
+  <noscript><p class="note-box">{{ _h('This search needs JavaScript. Each college’s page lists its approved programs: <a href="{url}">see the colleges</a>.', url=u('/colleges-universities/') ~ '#colleges') }}</p></noscript>
+  <form class="pg-form" data-pg-form role="search" onsubmit="return false">
+    <div class="pg-field pg-q">
+      <label for="pg-q">{{ _("Program or field of study") }}</label>
+      <input id="pg-q" type="search" placeholder="{{ _('Practical Nursing, welding, cybersecurity…') }}" autocomplete="off" data-pg-q>
+    </div>
+    <div class="pg-field">
+      <label for="pg-cred">{{ _("Credential") }}</label>
+      <select id="pg-cred" data-pg-cred><option value="">{{ _("Any credential") }}</option>{% for c in creds %}<option value="{{ c.i }}">{{ c.label }}</option>{% endfor %}</select>
+    </div>
+    <div class="pg-field">
+      <label for="pg-college">{{ _("College") }}</label>
+      <select id="pg-college" data-pg-college><option value="">{{ _("All {n} colleges", n=n_colleges) }}</option>{% for c in colleges %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+    </div>
+    <div class="pg-field">
+      <label for="pg-sort">{{ _("Sort") }}</label>
+      <select id="pg-sort" data-pg-sort><option value="az">{{ _("A to Z") }}</option><option value="near">{{ _("Nearest") }}</option></select>
+    </div>
+  </form>
+  <p class="small muted" style="margin:8px 0 0" role="status" data-pg-status>{{ _("Nearest asks your browser for your location. It stays in this tab and is never stored or sent anywhere.") }}</p>
+  <p role="status" aria-live="polite" class="pg-count" data-pg-count></p>
+  <ul class="tiles pg-results" data-pg-results></ul>
+  <p><button type="button" class="btn" data-pg-more hidden>{{ _("Show more") }}</button></p>
+  <p class="small muted pg-foot">{{ _("Program titles are the Ministry’s own (English only). The field is the program’s Classification of Instructional Programs title. Each result opens that college’s page at its list of programs.") }} <a href="{{ u('/data/') }}#post-secondary">{{ _("Download the list (CSV)") }}</a></p>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/programs.js') }}"></script>{% endblock %}

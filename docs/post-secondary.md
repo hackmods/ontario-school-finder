@@ -20,8 +20,10 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 - **Each name from its own file.** `names` holds each file's exact spelling (`mcu`, `kpi`, `ougs`, `osap`,
   `psis`, `ucass`; colleges also `pfos`, the College code in the Ministry's program list, pipeline/college_programs.py); `osap_also` holds earlier OSAP spellings (UOIT, Ryerson). A row that matches nothing stops
   the build. A legal name or former name is shown only with its source (`legal_name_source`, `aliases_source`).
-- **No copied programs.** ontariocolleges.ca's terms forbid reuse and OUInfo refuses automated reading, so each page
-  links to the institution's own pages, ontariocolleges.ca or OUAC, and OSAP instead.
+- **No copied programs from ontariocolleges.ca or OUInfo.** Their terms forbid reuse or they refuse automated reading, so
+  each page links to the institution's own pages, ontariocolleges.ca or OUAC, and OSAP. The one program list is the
+  Ministry's own open file of approved college programs (Open Government Licence – Ontario): "approved", never
+  "offered", with no program-level link to ontariocolleges.ca, and the field mix is a share of programs, not students.
 - **Suppressed is null, never 0.** The Ministry suppresses counts under 10 (`*`); a total with some suppressed parts
   is shown as "at least". KPI `*` and OUGS `x` become null with a reason.
 - **Never guess an address.** An address comes from the institution's own page (URL and date read) or a named
@@ -37,7 +39,7 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 | What | Where |
 |---|---|
 | Hand-kept records: names in every file, language, website, admissions page, each campus's kind, status, address and source | `site/post-secondary/institutions.json` |
-| Sources (`college_enrol` … `ps_pages`, briefs 27–34; Statistics Canada 36–38; SMA, skipped, 39) | `pipeline/sources.py` (`COLLEGE_ENROL_RESOURCE` … `PS_PAGES_RESOURCE`, `OSAP_RESOURCES`, `OSAP_PROGRAM_RESOURCES`, `STATCAN_PS_RESOURCES`) |
+| Sources (`college_enrol` … `ps_pages`, briefs 27–34; Statistics Canada 36–38; SMA, skipped, 39; college programs 40; CIP titles 41) | `pipeline/sources.py` (`COLLEGE_ENROL_RESOURCE` … `PS_PAGES_RESOURCE`, `OSAP_RESOURCES`, `OSAP_PROGRAM_RESOURCES`, `STATCAN_PS_RESOURCES`) |
 | What students study (university enrolment file's CIP, Status, Gender, Tongue and Country sheets) | `pipeline/ps_detail.py` |
 | Statistics Canada tables (full-time/part-time, credentials awarded, teaching staff) | `pipeline/ps_statcan.py` |
 | Loaders, checks, geocoding, nearest campuses, outputs | `pipeline/postsecondary.py`, called from `pipeline/build.py`; address matching in `pipeline/geocoding.py` |
@@ -45,6 +47,7 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 | Pages | `site/generate.py` (`load_postsecondary`, `ps_page`, `ps_index`, `ps_near_view`), `site/templates/postsecondary*.html`, sections in `city.html`, `fsa.html`, `school.html`, `school-fn.html` |
 | Map and search | `addCampuses` in `site/static/js/maps.js`, `drawCampuses` in `explore.js`, `searchPostSecondary` in `search.js` (`/data/post-secondary-index.json`) |
 | Report | `pipeline/report.md`, "## Colleges and universities" (campuses with no pin, and why) |
+| College programs: the Ministry's approved list (F2-F6): loader, field titles, the Programs section on college pages, the search page | `pipeline/college_programs.py` (`site/data/college-programs.json`, `downloads/college-programs.csv`); official CIP series titles `pipeline/cip_titles.py` (source `statcan-cip-2021`, Statistics Canada's classification CSVs); `ps_programs_view`, `ps_programs_index`, `ps_programs_page` in `site/generate.py`; `#programs` in `postsecondary.html`; `postsecondary-programs.html`, `static/js/programs.js`, `/data/college-programs-index.json` (written by generate.py, versioned `?v=`); French `site/i18n/fr/college-programs.json`, `js-programs.json` |
 | "After high school" guide: Ontario's transitions file (brief 35) | `pipeline/transitions.py`, `site/data/transitions.json`, `transitions_view` in `site/generate.py`, `site/templates/guide-after-high-school.html` |
 | Tests | `pipeline/tests/test_postsecondary.py`, `pipeline/tests/test_ps_more.py`, `pipeline/tests/test_transitions.py`, `tests/e2e/post-secondary.spec.js` |
 
@@ -100,6 +103,11 @@ Royal Military College in the OSAP workbook.
 5. **Energy file** (`BPS_ENERGY_RESOURCE`): a new reporting year may rename buildings; the build says which.
 6. **Transitions to postsecondary education** (`TRANSITIONS_RESOURCES`, each summer): the Ministry adds a Grade 9
    class; the file names carry the month. The build stops if a column, a measure or a region changes.
+6b. **College programs** (`COLLEGE_PROGRAMS_RESOURCE`, the Ministry adds a new sheet each month it republishes; the
+   build reads it through the CKAN API): the sheet is named for the month (`November_2026`) and that month is
+   printed on every college page. The build stops if the sheet, the twelve headers, a College code (`names.pfos`),
+   a credential label or a CIP series' official title (`CIP_TITLES_RESOURCE`: its two CSV files, English and French) changes. Check `python scripts/ps_inspect.py sources`
+   and clear the cache with `ps_clear_cache.py` if a new file does not arrive.
 7. **Addresses**: re-read each `{url, read}` source once a year (a researcher and a second reader, as in
    [board-info-briefs](board-info-briefs/)), and update `read` and `verified`.
 

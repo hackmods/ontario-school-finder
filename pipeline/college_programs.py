@@ -22,7 +22,7 @@ from pathlib import Path
 
 import openpyxl
 
-from . import config, fetch, postsecondary, sources
+from . import cip_titles, config, fetch, postsecondary, sources
 
 HEADERS = [
     "College", "MTCU Code", "MTCU Title English", "Titre du MFCU en français", "APS Code", "APS Title",
@@ -133,8 +133,9 @@ def code_map(records: dict) -> dict[str, str]:
     return out
 
 
-def assemble(year: str, rows: list[dict], records: dict, source: dict) -> dict:
-    """Group the rows by college through names.pfos. An unknown code, or a college with no rows, stops the build."""
+def assemble(year: str, rows: list[dict], records: dict, source: dict, titles: dict[str, dict[str, str]]) -> dict:
+    """Group the rows by college through names.pfos. An unknown code, or a college with no rows, stops the build.
+    ``titles`` is Statistics Canada's official title of each two-digit CIP series ({"46": {"en": ..., "fr": ...}})."""
     codes = code_map(records)
     unknown = sorted({r["college"] for r in rows} - set(codes))
     if unknown:
@@ -146,6 +147,10 @@ def assemble(year: str, rows: list[dict], records: dict, source: dict) -> dict:
     absent = sorted(i for i in codes.values() if i not in by)
     if absent:
         raise fetch.SchemaChanged(f"{source['id']}: expected programs for every college in the records, found none for {absent}")
+    # F5: every 2-digit CIP family in the list needs Statistics Canada's official title (CIP Canada 2021), or the build stops.
+    missing = sorted({r["cip"][:2] for r in rows if not r["non_credit"]} - set(titles))
+    if missing:
+        raise fetch.SchemaChanged(f"{source['id']}: CIP families {missing} have no CIP Canada 2021 title in Statistics Canada's classification file")
     order = {c: n for n, c in enumerate(CREDENTIAL_ORDER)}
     colleges = {}
     families: dict[str, dict[str, int]] = {}
@@ -157,7 +162,8 @@ def assemble(year: str, rows: list[dict], records: dict, source: dict) -> dict:
         families[iid] = dict(sorted(fam.items()))
     return {"source": {**source, "year": year, "credential_order": CREDENTIAL_ORDER,
                        "note": "Programs the Ministry has approved for each college; not what is offered this year, and not a count of students."},
-            "colleges": colleges, "cip_families": families}
+            "colleges": colleges, "cip_families": families,
+            "cip_titles": {k: titles[k] for k in sorted({k for f in families.values() for k in f})}}
 
 
 def load_workbook(path: Path):
@@ -189,7 +195,9 @@ def build(log=print) -> dict:
     res["year"] = year
     retrieved = (fetch.manifest_entry(res["id"]).get("retrieved") or "")[:10] or None
     source = {"id": res["id"], "title": sources.DATASETS["college_programs"]["title"], "year": year, "retrieved": retrieved, "url": res["url"]}
-    data = assemble(year, rows, postsecondary.load_records(), source)
+    titles = cip_titles.build(log=log)
+    source["cip_titles_source"] = sources.CIP_TITLES_RESOURCE["id"]
+    data = assemble(year, rows, postsecondary.load_records(), source, titles)
     log(f"  {len(rows)} program rows, {len(data['colleges'])} colleges, list of {year}")
     return data
 

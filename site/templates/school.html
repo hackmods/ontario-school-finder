@@ -185,7 +185,7 @@
         <h3>{{ icon("school", "card-ic") }}{{ _("Colleges and universities nearby") }}</h3>
         <ul class="plain-list">
           {% for key, label in (("college", _("Nearest college campus")), ("university", _("Nearest university campus"))) %}{% set n = ps_near.get(key) %}{% if n %}
-          <li>{{ label }}: <a href="{{ u(n.href) }}">{{ n.name }}</a>{% if not n.main %}, {{ n.campus }}{% endif %} <span class="muted">· {{ n.city }} · {{ _("about {km} km", km=n.km|num) if n.about else _("{km} km", km=n.km|num) }}</span></li>{% endif %}{% endfor %}
+          <li>{{ label }}: <a href="{{ u(n.href) }}">{{ n.name }}</a>{% if not n.main %}, {{ n.campus }}{% endif %} <span class="muted">· {{ n.city }} · {{ _("about {km} km", km=n.km|num) if n.about else _("{km} km", km=n.km|num) }}</span>{% if key == "college" and has_programs %}<br><a class="small" href="{{ u(n.href) }}#programs">{{ _("See programs at {college}", college=n.name) }}</a> <span class="muted small">·</span> <a class="small" href="{{ u('/colleges-universities/programs/') }}">{{ _("Search all college programs") }}</a>{% endif %}</li>{% endif %}{% endfor %}
         </ul>
         <p class="small muted" style="margin:10px 0 0">{{ _("Straight-line distance from the school, not travel distance; main campuses and campuses only, not partner sites.") }}{% if ps_near.values()|selectattr("about")|list %} {{ _("“About”: that campus has no pin yet, so the distance is to a point inside its postal area.") }}{% endif %} <a href="{{ u('/colleges-universities/') }}">{{ _("All colleges and universities") }}</a>{% if after_hs_guide %} · <a href="{{ u('/guides/after-high-school/') }}">{{ _("After high school: a guide") }}</a>{% endif %}</p>
       </div>

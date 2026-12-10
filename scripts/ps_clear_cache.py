@@ -32,7 +32,7 @@ GROUPS = {
     "enrolment": {"college_enrol", "univ_enrol"},
     "kpi": {"college_kpi", "college_grad_rate"},
     "ougs": {"ougs"},
-    "programs": {"college_programs"},
+    "programs": {"college_programs", "statcan_cip"},
     "energy": {"bps_energy"},
 }
 
@@ -47,7 +47,7 @@ def main() -> int:
     for r in ps_resources():
         if r["dataset"] not in want:
             continue
-        for p in sorted(config.RAW.glob(f"{r['id']}.*")):
+        for p in sorted([*config.RAW.glob(f"{r['id']}.*"), *config.RAW.glob(f"{r['id']}-fr.*")]):  # -fr: the French file read with it (CIP titles)
             print(("would delete " if a.dry_run else "deleted ") + str(p.relative_to(ROOT)))
             if not a.dry_run:
                 p.unlink()

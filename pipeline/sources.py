@@ -488,6 +488,17 @@ DATASETS: dict[str, dict] = {
         "licence_status": "open",
         "cadence": "Updated by the Ministry from time to time; the sheet is named for the month of the list",
     },
+    "statcan_cip": {
+        "brief_no": 41,
+        "title": "Classification of Instructional Programs (CIP) Canada 2021, Version 1.0: classification structure",
+        "publisher": "Statistics Canada",
+        "landing": "https://www.statcan.gc.ca/en/subjects/standard/cip/2021/index",
+        "licence": STATCAN,
+        "used_for": "Added for families: the official English and French titles of the two-digit CIP series (fields of study), which name the groups in a college's list of approved programs. Only the titles are used.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Statistics Canada revises the classification every few years; this is the 2021 version",
+    },
     "attendance": {
         "brief_no": 11,
         "title": "Board-published attendance boundaries",
@@ -706,6 +717,7 @@ def all_resources() -> list[dict]:
     for r in STATCAN_PS_RESOURCES:
         out.append({**r, "dataset": {"enrol": "statcan_psis_enrol", "grads": "statcan_psis_grads", "ucass": "statcan_ucass"}[r["key"]]})
     out.append({**COLLEGE_PROGRAMS_RESOURCE, "dataset": "college_programs"})
+    out.append({**CIP_TITLES_RESOURCE, "dataset": "statcan_cip"})
     out.append({**BPS_ENERGY_RESOURCE, "dataset": "bps_energy"})
     out.append({**PS_PAGES_RESOURCE, "dataset": "ps_pages"})
     return out
@@ -913,6 +925,14 @@ COLLEGE_PROGRAMS_RESOURCE = dict(
     ckan_resource="85feae9f-47d7-4ea4-8e30-445c401d7378",
     url="https://data.ontario.ca/dataset/7219841a-892c-4cbd-ad01-1c702af7cfc6/resource/85feae9f-47d7-4ea4-8e30-445c401d7378/download/ontario_public_college_programs_postsecondary_field_of_study_table_november.xlsx",
     note="A list of programs the Ministry has approved; one sheet, named for the month of the list.",
+)
+# Statistics Canada's CIP Canada 2021 classification structure (pipeline/cip_titles.py): the English file; the French one
+# (url_fr) is read with it and recorded in the manifest as "<id>-fr".
+CIP_TITLES_RESOURCE = dict(
+    id="statcan-cip-2021", year="2021",
+    url="https://www.statcan.gc.ca/en/statistical-programs/document/cip-cpe-2021-structure-v1-eng.csv",
+    url_fr="https://www.statcan.gc.ca/fr/programmes-statistiques/document/cip-cpe-2021-structure-v1-fra.csv",
+    note="Only the titles of the two-digit series are used, in English and French.",
 )
 BPS_ENERGY_RESOURCE = dict(
     id="bps-energy-2024", year="2024",

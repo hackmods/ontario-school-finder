@@ -23,6 +23,7 @@
 <nav class="subnav" aria-label="{{ _('On this page') }}">
   <div class="wrap">
     <a href="#campuses">{{ _("Campuses") }}</a>
+    {% if programs %}<a href="#programs">{{ _("Programs") }}</a>{% endif %}
     <a href="#students">{{ _("Students") }}</a>
     {% if study %}<a href="#study">{{ _("What students study") }}</a>{% endif %}
     <a href="#outcomes">{{ _("Graduates") }}</a>
@@ -105,6 +106,34 @@
     <p class="small muted" style="margin-top:10px">{{ _("“Fewer than 10” and “at least”: the Ministry suppresses counts under 10, so a total that includes a suppressed count is a minimum.") }} <a class="ref" href="#src-{{ inst.enrolment_source }}">{{ _("source") }}</a></p>
   </div>
 </section>
+
+{% if programs %}
+<section class="block" id="programs">
+  <div class="wrap">
+    <h2>{{ _("Programs") }} <span class="badge">{{ programs.total|num }}</span></h2>
+    <p class="block-intro">{{ _("Programs the Ministry has approved for this college (list of {date}). Check the college’s own site for current intakes, campus, delivery and admission requirements.", date=programs.date) }} <a href="{{ inst.website }}" rel="noopener">{{ _("{name} website", name=name) }}</a> <a class="ref" href="#src-{{ programs.source_id }}">{{ _("source") }}</a></p>
+    <div class="ps-programs">
+      <div class="card ps-fields" id="program-fields">
+        <h3 style="font-size:1rem">{{ _("What the programs cover") }}</h3>
+        <p class="small muted" style="margin:0 0 8px">{{ _("Share of approved programs, by field of study (the first two digits of each program’s Classification of Instructional Programs code). A count of programs, not of students; A to Z.") }} <a class="ref" href="#src-{{ programs.source_id }}">{{ _("source") }}</a> <a class="ref" href="#src-{{ programs.titles_source_id }}">{{ _("field titles") }}</a></p>
+        <ul class="ps-fieldmix">{% for f in programs.fields %}
+          <li><span class="l">{{ f.label }}</span>{{ bar(f.pct, none) }}<span class="n tnum"><span class="visually-hidden">{{ _("Programs") }}: </span>{{ f.n|num }} <span class="muted">· {{ sh(f.pct) }}<span class="visually-hidden"> {{ _("Share of approved programs") }}</span></span></span></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="ps-lists" id="program-list">
+        <h3 class="visually-hidden">{{ _("Approved programs by credential") }}</h3>
+        {% for g in programs.groups %}
+        <details class="card ps-cred"{{ " open" if loop.first }} id="programs-{{ g.slug }}">
+          <summary>{{ g.label }} · {{ _("1 program") if g.n == 1 else _("{n} programs", n=g.n|num) }}</summary>
+          <ul class="ps-prog-list">{% for p in g.programs %}<li><span class="t">{{ p.title }}</span> <span class="f muted">{{ p.field }}</span></li>{% endfor %}</ul>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="small muted" style="margin:10px 0 0">{{ _h('The title is the Ministry’s own program name (English only); the small label is the program’s field of study. Programs for credit only; basic-skills programs without a credential are left out. <a href="{url}">Search the programs of every college</a>.', url=u('/colleges-universities/programs/')) }}</p>
+  </div>
+</section>
+{% endif %}
 
 <section class="block" id="students">
   <div class="wrap">

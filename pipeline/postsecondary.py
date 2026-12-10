@@ -906,6 +906,9 @@ def finish(institutions: list[dict], src_table: dict) -> None:
                 used.add(inst[k]["source_id"])
         if any(c["pin"] for c in inst["campuses"]):
             used.add(sources.FSA_RESOURCE["id"])
+        if inst["type"] == "college":
+            # the Programs section (the Ministry's list) and the official CIP series titles (Statistics Canada's classification file)
+            used.update((sources.COLLEGE_PROGRAMS_RESOURCE["id"], sources.CIP_TITLES_RESOURCE["id"]))
         inst["sources"] = [src_table[i] for i in sorted(used) if i in src_table]
 
 
