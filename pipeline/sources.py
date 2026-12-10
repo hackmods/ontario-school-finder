@@ -521,6 +521,17 @@ DATASETS: dict[str, dict] = {
         "licence_status": "open",
         "cadence": "Yearly, each September",
     },
+    "statcan_rais": {
+        "brief_no": 44,
+        "title": "Registered Apprenticeship Information System (RAIS): apprenticeship registrations and certifications by major trade group, Ontario",
+        "publisher": "Statistics Canada",
+        "landing": "https://www150.statcan.gc.ca/n1/en/catalogue/37-10-0219-01",
+        "licence": STATCAN,
+        "used_for": "Added for families: how many apprenticeship registrations and certifications Ontario recorded in the latest year, in total and by major trade group, on the After high school guide. Counts of records, not people; the trade groups are Statistics Canada's own grouping of occupations, not the list of trades Skilled Trades Ontario names.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each December",
+    },
     "attendance": {
         "brief_no": 11,
         "title": "Board-published attendance boundaries",
@@ -742,6 +753,8 @@ def all_resources() -> list[dict]:
         out.append({**r, "dataset": "statcan_earnings"})
     for r in STATCAN_TUITION_RESOURCES:
         out.append({**r, "dataset": "statcan_tuition"})
+    for r in STATCAN_RAIS_RESOURCES:
+        out.append({**r, "dataset": "statcan_rais"})
     out.append({**COLLEGE_PROGRAMS_RESOURCE, "dataset": "college_programs"})
     out.append({**CIP_TITLES_RESOURCE, "dataset": "statcan_cip"})
     out.append({**BPS_ENERGY_RESOURCE, "dataset": "bps_energy"})
@@ -1128,6 +1141,34 @@ STATCAN_TUITION_RESOURCES = [
     dict(id="statcan-37100006", key="intl_grad", level=4, pid="3710000601", year="2026/2027", published="2026-09", label="table 37-10-0006-01, Ontario, international graduate, by field of study",
          url=statcan_url("3710000601", [[7], list(range(1, 24))], 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000601",
          dims=["Field of study"], members=_TUITION_FIELDS_GRAD, total=21, note=_TUITION_NOTE),
+]
+
+# Statistics Canada's Registered Apprenticeship Information System (pipeline/ps_apprenticeship.py): apprenticeship registrations (table
+# 37-10-0219-01) and certifications granted (37-10-0220-01) in Ontario, both sexes, all ages, by major trade group, for the latest
+# calendar year. The trade groups are a special grouping created by Statistics Canada from the 2021 National Occupational Classification
+# (the tables' footnote 5); the tables do not split Red Seal from other trades. A figure counts records, not individuals (footnote 3),
+# and is randomly rounded (base 3), so the groups may not add to the total (footnote 4). Member ids are Statistics Canada's own
+# (getCubeMetadata, read 2026-12-10); the build checks the name of every member it reads.
+RAIS_TRADES = {
+    1: "Total major trade groups", 2: "Automotive service", 3: "Carpenters", 4: "Early childhood educators and assistants",
+    5: "Community and social service workers", 6: "Electricians", 7: "Electronics and instrumentation", 8: "Exterior finishing",
+    9: "Food service", 10: "Hairstylists and estheticians", 11: "Heavy duty equipment mechanics", 12: "Heavy equipment and crane operators",
+    13: "Interior finishing", 14: "Landscape and horticulture technicians and specialists", 15: "Machinists", 16: "Metal workers (other)",
+    17: "Millwrights", 18: "Oil and gas well drillers, servicers, testers and related workers", 19: "Plumbers, pipefitters and steamfitters",
+    20: "Refrigeration and air conditioning mechanics", 21: "Sheet metal workers", 22: "User support technicians", 23: "Welders",
+    24: "Stationary engineers and power plant operators", 25: "Construction workers (other)", 26: "Other major trade groups",
+}
+STATCAN_RAIS_RESOURCES = [
+    dict(id="statcan-37100219", key="registrations", pid="3710021901", year="2024", published="2025-12", label="table 37-10-0219-01, Ontario, registrations by major trade group",
+         url=statcan_url("3710021901", [[7], [1], [1], list(range(1, 27)), [1], [1]], 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710021901",
+         dims=["Age groups", "Sex", "Major trade groups", "Registration status", "Statistics"], trade_dim=2, members=RAIS_TRADES,
+         fixed=["Total age groups", "Both sexes", None, "Total registration status", "Number of apprenticeship registrations"],
+         note="Apprenticeship registrations (records, not people) in Ontario in the latest calendar year: those already registered at the start of the year, new registrations and reinstatements. Only the latest year is read."),
+    dict(id="statcan-37100220", key="certifications", pid="3710022001", year="2024", published="2025-12", label="table 37-10-0220-01, Ontario, certifications by major trade group",
+         url=statcan_url("3710022001", [[7], [1], [1], list(range(1, 27)), [1]], 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710022001",
+         dims=["Age groups", "Sex", "Major trade groups", "Statistics"], trade_dim=2, members=RAIS_TRADES,
+         fixed=["Total age groups", "Both sexes", None, "Number of apprenticeship certifications granted"],
+         note="Apprenticeship certifications granted (records, not people) in Ontario in the latest calendar year. Only the latest year is read."),
 ]
 
 # Board columns of the EFIS financial-statement file, by name -> Ministry board number.

@@ -5,11 +5,13 @@
 {{ g.head(title, _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")) }}
 <div class="wrap doc"><div class="prose doc-main">
 
+<p class="small guide-jump">{{ _("On this page:") }} <a href="#how-many">{{ _("how many go on") }}</a>{% if ladder %} · <a href="#earnings">{{ _("what graduates earn") }}</a>{% endif %}{% if appr %} · <a href="#apprenticeships">{{ _("apprenticeships") }}</a>{% endif %}{% if tuition %} · <a href="#costs">{{ _("tuition") }}</a>{% endif %} · <a href="#transfer">{{ _("transferring") }}</a></p>
+
 <h2 id="paths">{{ _("The paths") }}</h2>
 <ul>
   <li>{{ _h('<strong>College.</strong> Ontario has {n} public colleges. <a href="{url}">Each one, with its campuses and the figures Ontario publishes for it</a>.', n=n_college, url=u('/colleges-universities/') ~ '#colleges') }}</li>
   <li>{{ _h('<strong>University.</strong> Ontario has {n} public universities. <a href="{url}">Each one, with its campuses</a>.', n=n_univ, url=u('/colleges-universities/') ~ '#universities') }}</li>
-  <li>{{ _h("<strong>An apprenticeship.</strong> Learning a skilled trade on the job with an employer.") }}</li>
+  <li>{% if appr %}{{ _h('<strong>An apprenticeship.</strong> Learning a skilled trade on the job with an employer. <a href="{url}">How many Ontario apprentices there are, and in which trades</a>.', url='#apprenticeships') }}{% else %}{{ _h("<strong>An apprenticeship.</strong> Learning a skilled trade on the job with an employer.") }}{% endif %}</li>
   <li>{{ _h("<strong>Other postsecondary education.</strong> A private career college, an Indigenous Institute, or a college or university outside Ontario. This site doesn’t list these yet.") }}</li>
   <li>{{ _h("<strong>Work, or going on later.</strong> {p} of the students who started Grade 9 in {cohort} weren’t recorded as entering any postsecondary education within 7 years (below).", p=pct(tr.latest.measures.none.pct), cohort=tr.latest.cohort) }}</li>
 </ul>
@@ -72,6 +74,26 @@
   <span class="period">{{ _("published {month}", month=ladder.two.published_label) }}</span> <a class="ref" href="#src-{{ ladder.two.id }}">{{ _("source") }}</a> <a class="ref" href="#src-{{ ladder.ten.id }}">{{ _("ten years") }}</a></p>
 {% endif %}
 
+{% if appr %}
+<h2 id="apprenticeships">{{ _("Apprenticeships in Ontario, {year}", year=appr.year) }}</h2>
+<p>{{ _("An apprenticeship is paid, on-the-job training in a skilled trade, with some classroom study, that ends in a certificate. The college and university figures above and below don’t cover it. Statistics Canada counts the apprenticeships Ontario registered, and the certificates it granted, in {year}.", year=appr.year) }}</p>
+<div class="table-wrap"><table class="ps-appr">
+  <caption class="visually-hidden">{{ _("Apprenticeship registrations and certifications in Ontario, {year}", year=appr.year) }}</caption>
+  <thead><tr><td></td><th scope="col" class="n">{{ _("Registrations") }}</th><th scope="col" class="n">{{ _("Certifications") }}</th></tr></thead>
+  <tbody><tr><th scope="row">{{ _("All trades, Ontario") }}</th><td class="n">{{ appr.total.registrations.value|num if appr.total.registrations.value is not none else appr.total.registrations.note }}</td><td class="n">{{ appr.total.certifications.value|num if appr.total.certifications.value is not none else appr.total.certifications.note }}</td></tr></tbody>
+</table></div>
+<p class="small muted">{{ _("These count records, not people: someone registered in two trades counts twice. Statistics Canada rounds each count at random, so the trades may not add up to the total. Statistics Canada groups trades from the National Occupational Classification, so its groups are not the same as the trades listed by Skilled Trades Ontario, and these tables don’t separate Red Seal trades from the others.") }}
+  <span class="period">{{ _("calendar year {year}", year=appr.year) }}</span> <span class="period">{{ _("published {month}", month=appr.published_label) }}</span> <a class="ref" href="#src-{{ appr.reg_source_id }}">{{ _("registrations") }}</a> <a class="ref" href="#src-{{ appr.cert_source_id }}">{{ _("certifications") }}</a></p>
+<details class="ps-field-details"><summary>{{ _("Apprenticeships by trade group") }}</summary><div class="table-wrap"><table class="ps-appr">
+  <caption class="visually-hidden">{{ _("Apprenticeship registrations and certifications granted in Ontario, {year}, by major trade group", year=appr.year) }}</caption>
+  <thead><tr><th scope="col">{{ _("Trade group") }}</th><th scope="col" class="n">{{ _("Registrations") }}</th><th scope="col" class="n">{{ _("Certifications") }}</th></tr></thead>
+  <tbody>{% for t in appr.trades %}
+    <tr><th scope="row">{{ t.name }}</th><td class="n">{{ t.registrations.value|num if t.registrations.value is not none else t.registrations.note }}</td><td class="n">{{ t.certifications.value|num if t.certifications.value is not none else t.certifications.note }}</td></tr>{% endfor %}
+  </tbody>
+</table></div></details>
+<p class="small">{{ _("The groups are in Statistics Canada’s order, not by size.") }} {{ _h('To see every trade, what it involves and how to start, use the <a href="{url}" rel="noopener">Skilled Trades Ontario trade list</a>.', url='https://www.skilledtradesontario.ca/about-trades/trades-information/') }}</p>
+{% endif %}
+
 {% if tuition %}
 <h2 id="costs">{{ _("What tuition averages") }}</h2>
 <p>{{ _("The average tuition Statistics Canada reports for degree programs at Ontario colleges and universities, for the {year} academic year. These are Ontario-wide averages, not any one institution’s fee, and they cover degree programs only: most college programs are diplomas and certificates, so a college’s own fee page is the place to check.", year=tuition.year) }}</p>
@@ -93,6 +115,9 @@
 <h2 id="applying">{{ _("Applying and paying") }}</h2>
 <p>{{ _("Each college and university page links to the application service for Ontario colleges (ontariocolleges.ca) or universities (OUAC), to OSAP, Ontario’s student financial aid, and, where we found it, to the institution’s own admissions page. Programs, admission requirements, costs and aid rules are on those sites; this site doesn’t copy them.") }}</p>
 
+<h2 id="transfer">{{ _("Can I transfer later?") }}</h2>
+<p>{{ _h('Many students move between colleges and universities, or between programs, after they start. <a href="{url}" rel="noopener">ONTransfer</a>, from the Ontario Council on Articulation and Transfer, shows how credits can move between Ontario institutions. This site links to it and copies nothing from it.', url='https://www.ontransfer.ca/') }}</p>
+
 <h2 id="sources">{{ _("Sources") }}</h2>
 <ul class="guide-sources">
   <li><a href="{{ tr.source.landing }}" rel="noopener">{{ _("Ontario Data Catalogue: Transitions to Postsecondary Education") }}</a> <span class="muted">· {{ _("Ministry of Colleges and Universities, Open Government Licence – Ontario, downloaded {date}", date=tr.source.retrieved|long_date) }}</span></li>
@@ -100,6 +125,8 @@
   <li id="src-{{ ladder.ten.id }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={{ ladder.ten.pid }}" rel="noopener">{{ _("Statistics Canada, table 37-10-0285-01: median employment income ten years after graduation") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=ladder.ten.published_label) }}</span></li>{% endif %}
   {% if tuition %}<li id="src-{{ tuition.source_id }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710004501" rel="noopener">{{ _("Statistics Canada, table 37-10-0045-01: average tuition fees by level of study, Ontario") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=tuition.published_label) }}</span></li>
   {% for key, sid in tuition.field_sources %}<li id="src-{{ sid }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={{ sid[-8:] }}01" rel="noopener">{{ _("Statistics Canada, table {table}: average tuition fees by field of study, Ontario", table="37-10-" ~ sid[-4:] ~ "-01") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=tuition.published_label) }}</span></li>{% endfor %}{% endif %}
+  {% if appr %}<li id="src-{{ appr.reg_source_id }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710021901" rel="noopener">{{ _("Statistics Canada, table 37-10-0219-01: apprenticeship programs by age groups, major trade groups, sex and registration status") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=appr.published_label) }}</span></li>
+  <li id="src-{{ appr.cert_source_id }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710022001" rel="noopener">{{ _("Statistics Canada, table 37-10-0220-01: apprenticeship certifications by age group, major trade group and sex") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=appr.published_label) }}</span></li>{% endif %}
   <li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities on this site, each with its own sources") }}</a></li>
   <li><a href="{{ u('/methodology/') }}#dataset-shsm">{{ _("The Ministry of Education’s Specialist High Skills Major list") }}</a></li>
 </ul>

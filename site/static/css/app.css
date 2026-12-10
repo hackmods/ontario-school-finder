@@ -1308,6 +1308,9 @@ details.ps-field-details.card:not([open]) { padding-block: 4px; }
 .ps-tuition-fields { font-size: .92rem; }
 .ps-tuition-fields th[scope=row] { font-weight: 500; text-align: left; }
 .ps-tuition-fields td.n, .ps-tuition-fields th.n { white-space: nowrap; }
+.ps-appr { font-size: .92rem; }
+.ps-appr th[scope=row] { font-weight: 500; text-align: left; }
+.ps-appr td.n, .ps-appr th.n { white-space: nowrap; }
 .ps-aid .chips { margin: 0; }
 /* H2: sort and filter chips on the colleges and universities index */
 .ps-controls { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; }

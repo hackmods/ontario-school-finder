@@ -411,3 +411,34 @@ Plan: [plans/audit-2026-12-10.md](plans/audit-2026-12-10.md) §G5, G6.
   build (`_campus_kpi_problems`, same rules as fees: URL, dates not in the future, read_by required, checked_by different from
   read_by, checked_on with checked_by; rates 0 to 100 or null). A campus record shows the line only once a second reader has
   checked it; a null rate reads "not published". All fields are absent today. Tested from a fixture, not real data.
+
+## Site-wide audit, step 9: guides (2026-12-10)
+
+Plan: [plans/audit-2026-12-10.md](plans/audit-2026-12-10.md) §G8, G9, H4. H3 (Applying guide) and H5 (K-12 family guides) stay held for a
+person to read ontario.ca (J5, J10); nothing was built for them.
+
+- **G8 apprenticeships: Statistics Canada RAIS, Ontario only, latest calendar year.** `pipeline/ps_apprenticeship.py` reads two current
+  tables, verified with getCubeMetadata on 2026-12-10: 37-10-0219-01 (registrations by age group, major trade group, sex and registration
+  status; read at Ontario, total age groups, both sexes, total registration status, "Number of apprenticeship registrations") and
+  37-10-0220-01 (certifications granted by age group, major trade group and sex; same cut, "Number of apprenticeship certifications
+  granted"). Both end at 2024 and were released 2025-12-11. The older tables the plan named are archived (37-10-0023, -0024 end in 2020;
+  37-10-0079 in 2007) and are not used; neither is Ontario's 2013 apprenticeship open file. Ontario 2024: 121,659 registrations and
+  8,499 certifications granted, across 25 major trade groups. Cells are read by coordinate, each member's name is checked against
+  `sources.RAIS_TRADES`, every fixed filter label (Ontario, all ages, both sexes, total registration status) is checked, the unit
+  must be Number, and the two tables must describe the same year; anything else is `SchemaChanged`. A suppressed or unpublished cell is
+  None with its reason (Oil and gas well drillers, certifications, is "not available" for Ontario), never 0.
+- **What the page says about the figures.** They count records, not people (table footnote 3), are randomly rounded so groups may not add
+  to the total (footnote 4), and the "major trade groups" are Statistics Canada's own grouping from the 2021 National Occupational
+  Classification (footnote 5): not the trade list of Skilled Trades Ontario and not Red Seal. **No Red Seal / non-Red Seal split is
+  shown: these two tables do not carry one**, and the page says so rather than inferring it. Groups are in Statistics Canada's order,
+  never by size; the by-trade table is inside a collapsed `<details>`. The trade list is linked, not copied:
+  https://www.skilledtradesontario.ca/about-trades/trades-information/ (read 2026-12-10: a searchable directory of 144 trades).
+- **G9 transfer pathways: link only.** A "Can I transfer later? ONTransfer" chip in the "How to apply" card of every college and
+  university page, and a short "Can I transfer later?" section on the guide, both pointing to https://www.ontransfer.ca/ (read 2026-12-10:
+  ONCAT's site, "ONTransfer: Home Page"). Its licence was not checked, so nothing from it is copied.
+- **H4 the guide.** Order is now paths, how many go on, in high school, campuses near a school, earnings by credential (step 6),
+  apprenticeships (new), tuition averages (step 7), applying and paying, transfer, sources. The earnings ladder and cost box were
+  already complete and coherent, so they were not rewritten or duplicated; a one-line "On this page" jump list at the top ties the
+  sections together. Statistics Canada is the licence (Open Licence) of all three; sources are listed with their published month.
+- **New source key `statcan_rais`** (brief 44) with `STATCAN_RAIS_RESOURCES`; French names of the trade groups are Statistics Canada's own
+  (`site/i18n/fr/apprenticeships.json`).
