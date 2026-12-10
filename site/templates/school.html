@@ -43,7 +43,7 @@
       {% if s.city and city_slug(s.city) %}<div><dt>{{ _("City or town") }}</dt><dd><a href="{{ u('/city/' ~ city_slug(s.city) ~ '/') }}">{{ _("Schools in {city}", city=s.city) }}</a></dd></div>{% endif %}
       <div><dt>{{ _("Postal area") }}</dt><dd><a href="{{ u('/fsa/' ~ s.fsa ~ '/') }}">{{ s.fsa }}</a>{% if s.postal_code %} · {{ s.postal_code }}{% endif %}</dd></div>
       {% if s.phone %}<div><dt>{{ _("Phone") }}</dt><dd><a href="tel:{{ s.phone|replace('-', '') }}">{{ s.phone }}</a></dd></div>{% endif %}
-      {% if s.email %}<div><dt>{{ _("Email") }}</dt><dd><a href="mailto:{{ s.email }}">{{ s.email }}</a></dd></div>{% endif %}
+      {% if s.email %}<div class="facts-wide"><dt>{{ _("Email") }}</dt><dd class="facts-email"><a href="mailto:{{ s.email }}">{{ s.email|wbr_at }}</a></dd></div>{% endif %}
       {% if fv.opened %}<div><dt>{{ _("Open at this school number since") }}</dt><dd title="{{ _('The date in the Ministry’s school contact list for this school number. 1969 is the earliest date the list uses, and a building can be older or newer.') }}">{{ fv.opened }}</dd></div>{% endif %}
       <div><dt>{{ _("School number (BSID)") }}</dt><dd class="tnum">{{ s.bsid }}</dd></div>
     </dl>
@@ -56,15 +56,15 @@
     <a href="#overview">{{ _("Map") }}</a>
     <a href="#programs">{{ _("Programs") }}</a>
     <a href="#results">{{ _("Results") }}</a>
-    {% if fv.sq %}<a href="#experience">{{ _("Student experience") }}</a>{% endif %}
+    {% if fv.sq %}<a href="#experience">{{ _("Experience") }}</a>{% endif %}
     {% if s.enrolment %}<a href="#enrolment">{{ _("Enrolment") }}</a>{% endif %}
-    {% if cs_view or s.level == "elementary" %}<a href="#class-sizes">{{ _("Class sizes") }}</a>{% endif %}
+    {% if cs_view or s.level == "elementary" %}<a href="#class-sizes">{{ _("Classes") }}</a>{% endif %}
     <a href="#students">{{ _("Students") }}</a>
-    {% if peers %}<a href="#similar">{{ _("Similar schools") }}</a>{% endif %}
+    {% if peers %}<a href="#similar">{{ _("Similar") }}</a>{% endif %}
     <a href="#supports">{{ _("Supports") }}</a>
-    <a href="#board-info">{{ _("Plans and involvement") }}</a>
+    <a href="#board-info">{{ _("Plans") }}</a>
     <a href="#nearby">{{ _("Child care") }}</a>
-    <a href="#questions">{{ _("Questions to ask") }}</a>
+    <a href="#questions">{{ _("Questions") }}</a>
     <a href="#sources">{{ _("Sources") }}</a>
   </div>
 </nav>

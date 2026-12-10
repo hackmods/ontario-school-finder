@@ -107,6 +107,7 @@ test.describe("pages", () => {
     await page.goto(`/school/${SCHOOL}/`);
     await expect(page.locator("h1")).toHaveText(/Anna McCrea/);
     await expect(page.locator("#results svg").filter({ visible: true }).first()).toBeVisible(); // one of each chart's two sizes
+    await page.locator("#sources summary").first().click(); // the list opens without scripts (a plain <details>)
     await expect(page.locator("#sources li").first()).toBeVisible();
     await ctx.close();
   });

@@ -14,7 +14,7 @@ and lists what waits for the owner. Update the status column as PRs land.
 
 | PR | Step | Items | Status |
 |---|---|---|---|
-| 1 | Layout and source boxes | A1 (steps 1–3), A2, A3, A4, A5, A6, A7, A8, A9, A12, B1, B2, B5; tests I1–I5 | in progress |
+| 1 | Layout and source boxes | A1 (steps 1–3), A2, A3, A4, A5, A6, A7, A8, A9, A12, B1, B2, B5; tests I1–I5 | PR #58 (draft) |
 | 2 | Data fixes | C1, C3 (wording), C4, C5, C6, C9; test I6 | planned |
 | 3 | Licence system | E2, E4 (About text), E5, E6; `docs/permissions.md`; test I7 | planned |
 | 4 | College programs: data and college pages | F1, F2, F3, F4, F5; test I10 | planned |

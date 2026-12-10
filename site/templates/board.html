@@ -60,7 +60,7 @@
   <div class="wrap">
     <h2>{{ _("Official board results") }}</h2>
     <p class="block-intro">{{ _("Reported by the Ministry for the whole board (all students, not a median of schools). Credit accumulation and graduation rates come from OnSIS; reading and literacy from EQAO.") }}</p>
-    <div class="card"><div class="table-wrap"><table>
+    <div class="card narrow-table"><div class="table-wrap"><table>
       <caption>{{ _("{board}: board achievement and progress", board=b.name) }}</caption>
       <thead><tr><th scope="col">{{ _("Indicator") }}</th>{% for r in indicator_releases %}<th scope="col" class="n">{{ r.label }}</th>{% endfor %}</tr></thead>
       <tbody>{% for row in indicators %}<tr><th scope="row" style="font-weight:550">{{ _(row.label) }}</th>{% for c in row.cells %}<td class="n">{% if c %}{% if c.value is not none %}{{ c.value }}{{ _("%") if not row.change else _(" pts") }}{% else %}<span class="code" title="{{ code_text(c.code) }}">{{ c.code }}</span>{% endif %}<div class="small muted">{{ c.year_label }}</div>{% else %}—{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>

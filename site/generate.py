@@ -30,6 +30,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -44,27 +45,70 @@ from i18n import _  # noqa: E402
 SERIES_RE = re.compile(r"^(.*?)\s*\(([^()]*)\)$")
 
 
+KM_RE = re.compile(r"(\d) km\b")
+SCHOOL_YEAR_RE = re.compile(r"^\d{4}-\d{2}$")
+GRID_LABEL_RE = re.compile(r"^(.+?), (\d{4}-\d{2})$")  # "Grade 3 questionnaire, 2022-23"
+# Licence labels too long for a group heading: the heading gets the short label, the rest goes in a small line under it
+LICENCE_SHORT = {
+    "No licence stated: facts read from each institution's own pages": (
+        "Facts from each institution’s own pages",
+        "No licence stated: only facts are taken (campus addresses, language of instruction, a campus that closed), each with the page and the date read."),
+}
+
+
+def short_year(label: str) -> str:
+    """"2011-12" -> "11–12" for the compact year links; anything else unchanged."""
+    return f"{label[2:4]}–{label[5:7]}" if SCHOOL_YEAR_RE.match(label) else label
+
+
 def source_series(sources: list[dict]) -> list[dict]:
     """Sources grouped by publisher, then by dataset. A dataset published once a year (enrolment
-    2011-12 ... 2024-25) becomes one row with a link per year instead of fourteen near-identical rows."""
+    2011-12 ... 2024-25) becomes one row with a link per year instead of fourteen near-identical rows;
+    a dataset split by grade and year (EQAO's questionnaires) becomes a small grade-by-year grid."""
     pubs: dict[str, dict] = {}
     for src in sources:
         m = SERIES_RE.match(src["title"])
         stem, label = (m.group(1), m.group(2)) if m else (src["title"], "")
         p = pubs.setdefault(src["publisher"], {"publisher": src["publisher"], "sets": {}, "licences": {}})
         p["licences"][src["licence"]] = src.get("licence_url")
-        p["sets"].setdefault(stem, []).append({**src, "label": label})
+        p["sets"].setdefault(stem, []).append({**src, "label": label, "short": short_year(label)})
     out = []
     for p in sorted(pubs.values(), key=lambda p: p["publisher"]):
         sets = []
         for stem, items in p["sets"].items():
             items = sorted(items, key=lambda x: x["label"])
             retrieved = {x.get("retrieved") for x in items}
-            sets.append({"stem": stem, "items": items, "retrieved": retrieved.pop() if len(retrieved) == 1 else None})
+            labels = [x["label"] for x in items]
+            period, grid = (labels[0] if len(items) == 1 else ""), None
+            if len(items) > 1 and all(SCHOOL_YEAR_RE.match(lb) for lb in labels):
+                period = f"{labels[0]} → {labels[-1]}"
+            elif len(items) > 1 and all(GRID_LABEL_RE.match(lb) for lb in labels):
+                cells = {GRID_LABEL_RE.match(x["label"]).groups(): x for x in items}
+                rows = sorted({r for r, _y in cells}, key=lambda r: [int(n) if n.isdigit() else n for n in re.split(r"(\d+)", r)])
+                years = sorted({y for _r, y in cells})
+                if len(rows) > 1:
+                    grid = {"years": years, "rows": [{"label": r, "cells": [cells.get((r, y)) for y in years]} for r in rows]}
+                period = years[0] if len(years) == 1 else f"{years[0]} → {years[-1]}"
+            sets.append({"stem": stem, "items": items, "period": period, "grid": grid,
+                         "retrieved": retrieved.pop() if len(retrieved) == 1 else None})
         sets.sort(key=lambda s: (len(s["items"]) > 1, s["stem"]))  # single files first, then yearly series
         lic = list(p["licences"].items())
-        out.append({"publisher": p["publisher"], "licence": lic[0] if len(lic) == 1 else None, "sets": sets})
+        licence, note = (lic[0] if len(lic) == 1 else None), ""
+        for long, (short, why) in LICENCE_SHORT.items():
+            if licence and licence[0].startswith(long):
+                licence, note = (short, licence[1]), why
+        dates = {x.get("retrieved") for s in sets for x in s["items"]}
+        out.append({"publisher": p["publisher"], "licence": licence, "licence_note": note, "sets": sets,
+                    "retrieved": dates.pop() if len(dates) == 1 else None, "files": sum(len(s["items"]) for s in sets)})
     return out
+
+
+def source_summary(groups: list[dict]) -> dict:
+    """The one line on the closed Sources box: how many files, from how many publishers, downloaded when."""
+    dates = sorted({x.get("retrieved") for g in groups for s in g["sets"] for x in s["items"] if x.get("retrieved")})
+    return {"files": sum(g["files"] for g in groups), "publishers": len(groups),
+            "first": dates[0] if dates else None, "last": dates[-1] if dates else None,
+            "has_sif": any(x["source_id"].startswith("sif-") for g in groups for s in g["sets"] for x in s["items"])}
 
 
 def plain(text: str) -> str:
@@ -286,7 +330,7 @@ class Site:
         codes = self.meta["codes"]
         loc = load(HERE / "locators.json")  # hand-checked links to each board's "which school serves my address" page
         self.env.globals.update(
-            asset=self.assets, meta=self.meta, site_url=SITE_URL, pct=pct, contact_email=CONTACT_EMAIL, source_series=source_series, repo_url=REPO_URL, support_url=SUPPORT_URL,
+            asset=self.assets, meta=self.meta, site_url=SITE_URL, pct=pct, contact_email=CONTACT_EMAIL, source_series=source_series, source_summary=source_summary, repo_url=REPO_URL, support_url=SUPPORT_URL,
             code_text=lambda c: i18n.CURRENT(codes.get(c, {}).get("explain", "")) if c else "",
             locators=loc["boards"], locators_checked=loc["checked"], maplibre_dir=maplibre_dir(), city_slug=cities.slug,
         )
@@ -294,6 +338,10 @@ class Site:
         self.env.filters["listing"] = listing
         self.env.filters["grades"] = grades_text
         self.env.filters["date_text"] = date_text
+        # an email may break after the @ and nowhere else (it was breaking mid-word: "...on.c" / "a")
+        self.env.filters["wbr_at"] = lambda v: Markup("<wbr>@").join(escape(p) for p in str(v or "").split("@"))
+        # a school year ("2024-25") or a span ("2011-12 to 2024-25") that never breaks at its hyphen (U+2011)
+        self.env.filters["nobreak_years"] = lambda v: re.sub(r"(\d{4})-(\d{2})\b", "\\1\u2011\\2", str(v or ""))
         # an ISO date as the site writes dates elsewhere ("December 3, 2026"); anything else passes through
         self.env.filters["long_date"] = lambda v: human_date(v) if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v) else (v or "")
         self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)
@@ -395,6 +443,8 @@ class Site:
         if "<pre" not in html:
             html = re.sub(r"\n[ \t]+", "\n", html)  # drop template indentation (≈30% smaller pages)
         html = re.sub(r"\n\s*\n+", "\n", html)
+        # a distance never splits from its unit at a line end ("3.2" / "km"): a no-break space works in text and attributes
+        html = KM_RE.sub("\\1\u00a0km", html)
         out = DIST / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -532,6 +582,12 @@ class Site:
         else:
             desc += _("Enrolment, student context, nearby schools and child care, with sources.")
         desc = clip(desc, 160)  # search results cut descriptions at about 160 characters
+        # the board's official result under each EQAO chart links to its file: list that file in Sources too
+        # (the school's own source list only holds files with a row for the school, so "#src-sbpr-…" led nowhere)
+        cited = {r["official"]["source_id"] for r in results if r.get("official")}
+        extra = [self.sources[i] for i in sorted(cited - {x["source_id"] for x in s["sources"]}) if i in self.sources]
+        if extra:
+            s = {**s, "sources": s["sources"] + extra}
         self.render(f"school/{s['bsid']}/index.html", "school.html",
                     title=f"{s['name']} — {s['city'] or s['board_name']}", description=desc, page_kind="school", map=True,
                     ps_near=self.ps_near_view(s), s=s, results=results, historical=historical, system_label=sys_label, address_line=addr, official_label=official_label,

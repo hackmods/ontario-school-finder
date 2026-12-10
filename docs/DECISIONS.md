@@ -296,3 +296,27 @@ Method, files and the yearly refresh: [post-secondary.md](post-secondary.md).
 - **Addresses by hand.** No open file gives campus addresses for every campus. 34 came from named buildings in the
   broader public sector energy file and 112 from institutions' own pages, each re-read by a second reader; 53
   campuses (online, unclear, partner sites with no confirmed building) have none and no pin.
+
+## Site-wide audit, step 1: large screens and source boxes (2026-12-10)
+
+Plan and item list: [plans/site-audit-2026-12.md](plans/site-audit-2026-12.md); the audit itself:
+[plans/audit-2026-12-10.md](plans/audit-2026-12-10.md).
+
+- **Section tabs fit or wrap, never hide.** Five school-page tabs got shorter names (Experience, Classes, Similar,
+  Plans, Questions; on How it works: Experience, Missing, Students). From 1,200 px the strip wraps instead of
+  scrolling with no scrollbar; below that it scrolls with fade edges and arrow buttons that show only while there
+  is more past an edge. The left-rail contents list for very wide screens waits for step 11 (with the wider grid).
+- **Sources sit in a closed box with a one-line summary** ("Sources: 44 public files from 3 publishers ·
+  downloaded …"). Inside: the publisher, licence and download date once per publisher; one line per dataset
+  (title, period, short year links such as 11–12); EQAO's grade-by-year files as a small grid. Any link to a row
+  (`#src-…`), or an address that already points at one, opens the box first (`revealHash` in `app.js`), so no
+  link lands on a hidden row. On the Prince Philip page the box is 385 px closed and 620 px open at 1,920 px
+  (it was 1,160–1,227 px); the audit's "about 450 px open" was not reached without dropping the year links,
+  which every chart's footnote relies on.
+- **The college and university licence heading is short** ("Facts from each institution’s own pages"), with
+  the long explanation on a small line under it (`LICENCE_SHORT` in `site/generate.py`).
+- **Maps show a spinner, not "Map loads with JavaScript."** The sentence is for browsers with scripts off
+  (`@media (scripting: enabled)`); an error message from `maps.js` (`.map-msg`) still shows.
+- **Text keeps to about 75 characters a line** in notes and footnotes (the box stays full width), and a distance
+  never splits from "km" (a no-break space added to every page at render time), a school year never at its hyphen.
+- Checks: `tests/e2e/large-screens.spec.js` (I1–I5) at 1,920 and 2,560 px.
