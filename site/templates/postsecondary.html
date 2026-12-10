@@ -2,6 +2,7 @@
 {%- from "_icons.html" import icon -%}
 {%- from "_sources.html" import source_groups -%}
 {%- from "_costs.html" import tuition_table, tuition_label -%}
+{%- from "_ps_trends.html" import trend_split, campus_kpi -%}
 {%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
 {%- macro sh(v) -%}{% if v is none %}—{% else %}{{ pct(v) }}{% endif %}{%- endmacro -%}
 {%- macro bar(v, o) -%}<span class="ps-bar" aria-hidden="true"><i style="width:{{ [v or 0, 100]|min }}%"></i>{% if o is not none %}<b style="left:{{ [o, 100]|min }}%"></b>{% endif %}</span>{%- endmacro -%}
@@ -92,6 +93,8 @@
             {% if c.language %}<span class="prog-badges"><span class="badge">{{ _("Teaches in French") if c.language == "French" else (_("Bilingual") if c.language == "bilingual" else _("Teaches in English")) }}</span></span>{% endif %}
             {% if c.note %}<span class="small muted" style="display:block;font-weight:400">{{ _(c.note) }}{% if c.note_source %} <a class="ref" href="{{ c.note_source.url }}" rel="noopener">{{ _("page") }}</a>{% endif %}</span>{% endif %}
             {% if c.status_label %}<span class="small" style="display:block;font-weight:500">{{ c.status_label }}{% if c.status_source %} · <a href="{{ c.status_source.url }}" rel="noopener">{{ _("checked {date}", date=c.status_source.read|long_date) }}</a>{% endif %}</span>{% endif %}
+          
+            {% if c.kpi %}{{ campus_kpi(c.kpi, name) }}{% endif %}
           </th>
           <td data-label="{{ _('Address') }}">{% if c.address %}{{ c.address }}, {{ c.city }}{% if c.postal_code %} {{ c.postal_code }}{% endif %}
             <span class="small muted" style="display:block">{% if c.source.energy %}{{ _("Address from Ontario’s energy-use file") }} <a class="ref" href="#src-bps-energy-2024">{{ _("source") }}</a>{% else %}{{ _("Address from {site}, read {date}", site=c.src_host, date=c.source.read|long_date) }} <a class="ref" href="{{ c.source.url }}" rel="noopener">{{ _("page") }}</a>{% endif %}{% if c.pin %} · {{ _("on the map") }}{% if c.pin_from == "osm" %} ({{ _("placed with OpenStreetMap") }}){% endif %}{% elif c.status == "open" %} · {{ _("not on the map yet") }}{% endif %}{% if c.city_slug %} · <a href="{{ u('/city/' ~ c.city_slug ~ '/') }}#post-secondary">{{ _("schools in {city}", city=c.city) }}</a>{% endif %}</span>
@@ -142,6 +145,12 @@
   <div class="wrap">
     <h2>{{ _("Students each year") }}</h2>
     <p class="block-intro">{% if college %}{{ _("Full-time students in the fall at all of {name}’s campuses, from 2012-13. International students are those who pay international fees.", name=name) }}{% else %}{{ _("Students at {name} (undergraduate and graduate, all campuses and affiliated colleges), from 2012-13.", name=name) }}{% endif %}</p>
+    {% if trend_view %}
+    <div class="card">
+      {{ trend_split(trend_view, name, inst.enrolment_source) }}
+      <p class="small muted" style="margin:8px 0 0">{{ _("Ministry of Colleges and Universities enrolment file.") }} <a class="ref" href="#src-{{ inst.enrolment_source }}">{{ _("source") }}</a></p>
+    </div>
+    {% else %}
     <div class="card">
       <div class="chart">{{ enrol_svg|safe }}</div>
       <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
@@ -150,6 +159,8 @@
       </table></div></details>
       <p class="small muted" style="margin:8px 0 0">{{ _("Ministry of Colleges and Universities enrolment file.") }} <a class="ref" href="#src-{{ inst.enrolment_source }}">{{ _("source") }}</a></p>
     </div>
+    {% endif %}
+    {% if college %}<p class="small muted" style="margin:10px 0 0">{{ _h('Context for all of Ontario, not this college: <a href="{url}" rel="noopener">Statistics Canada reported on 1 October 2026</a> that Ontario had the largest drops in international enrolment at both colleges and universities in 2024/2025.', url="https://www150.statcan.gc.ca/n1/daily-quotidien/261001/dq261001a-eng.htm") }}</p>{% endif %}
   </div>
 </section>
 
@@ -389,4 +400,4 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}{% if map %}<script type="module" src="{{ asset('js/area.js') }}"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if trend_view %}<script type="module" src="{{ asset('js/ps-trends.js') }}"></script>{% endif %}{% if map %}<script type="module" src="{{ asset('js/area.js') }}"></script>{% endif %}{% endblock %}

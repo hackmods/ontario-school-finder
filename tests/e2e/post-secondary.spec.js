@@ -55,7 +55,7 @@ test.describe("An institution page", () => {
     await page.goto(COLLEGE);
     await expect(page.locator("h1")).toContainText("Mohawk College");
     await expect(page.locator("#campuses table tbody tr").first()).toBeVisible();
-    await expect(page.locator("#students table")).toHaveCount(1);
+    await expect(page.locator("#students table")).toHaveCount(3); // Mohawk has partner campuses: all, domestic and international panels (ps-trends.spec.js)
     await expect(page.locator("#outcomes")).toContainText("All Ontario colleges");
     await expect(page.locator("#osap")).toContainText("no licence is stated");
     await expect(page.locator("#not-published")).toContainText("Tuition");

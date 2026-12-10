@@ -517,6 +517,60 @@ def _fees_view(inst: dict) -> dict | None:
     return {"url": inst.get("fees_url"), "intl_url": inst.get("fees_intl_url"), "read": inst.get("fees_read"), "checked_on": inst.get("fees_checked_on")}
 
 
+CAMPUS_KPI_KEYS = {"url", "read", "read_by", "checked_by", "checked_on", "period", "employment_rate", "satisfaction_rate", "graduation_rate"}
+CAMPUS_KPI_RATES = ("employment_rate", "satisfaction_rate", "graduation_rate")
+
+
+def _campus_kpi_problems(inst: dict, today: str) -> list[str]:
+    """A partner campus's own published KPIs (G5), read by hand from the college's page: {url, read, read_by, checked_by, checked_on, period,
+    employment_rate, satisfaction_rate, graduation_rate}. Optional and null until researched; each rate is the printed percent or null
+    (not published). The page shows it only once a second reader, who is not the first, has checked it."""
+    P = []
+    for c in inst.get("campuses") or []:
+        if "kpi" not in c or c["kpi"] is None:
+            continue
+        kp = c["kpi"]
+        where = f"institution {inst.get('id')} campus {c.get('mcu') or c.get('name')!r}: kpi"
+        if c.get("kind") != "partner":
+            P.append(f"{where} is only for a partner campus, found kind {c.get('kind')!r}")
+        if not isinstance(kp, dict):
+            P.append(f"{where}: expected {{url, read, read_by, checked_by, checked_on, period, employment_rate, satisfaction_rate, graduation_rate}}, found {kp!r}")
+            continue
+        extra = set(kp) - CAMPUS_KPI_KEYS
+        if extra:
+            P.append(f"{where}: unknown fields {sorted(extra)}")
+        if why := _source_ok({"url": kp.get("url"), "read": kp.get("read")}, today):
+            P.append(f"{where}: expected {why}")
+        for k in ("read_by", "checked_by"):
+            if kp.get(k) is not None and not (isinstance(kp[k], str) and kp[k].strip()):
+                P.append(f"{where}: expected {k} as a name or null, found {kp[k]!r}")
+        if not kp.get("read_by"):
+            P.append(f"{where}: expected read_by (who read the page)")
+        if kp.get("checked_by"):
+            if not _date_ok(kp.get("checked_on"), today):
+                P.append(f"{where}: expected checked_on as the date of the second reading (YYYY-MM-DD, not in the future), found {kp.get('checked_on')!r}")
+            if kp["checked_by"] == kp.get("read_by"):
+                P.append(f"{where}: expected checked_by to be a second reader, found the same person as read_by")
+        elif kp.get("checked_on"):
+            P.append(f"{where}: expected checked_by beside checked_on, found none")
+        if not (isinstance(kp.get("period"), str) and kp["period"].strip()):
+            P.append(f"{where}: expected period (the years the page says the figures describe, as printed), found {kp.get('period')!r}")
+        for k in CAMPUS_KPI_RATES:
+            v = kp.get(k)
+            if v is not None and (not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 100):
+                P.append(f"{where}: expected {k} as a printed percent from 0 to 100 or null (not published), found {v!r}")
+    return P
+
+
+def _campus_kpi_view(c: dict) -> dict | None:
+    """A partner campus's KPIs, only once a second reader has checked them (G5). Nothing otherwise."""
+    kp = c.get("kpi")
+    if not kp or not kp.get("checked_by") or kp["checked_by"] == kp.get("read_by"):
+        return None
+    return {"url": kp["url"], "read": kp["read"], "checked_on": kp.get("checked_on"), "period": kp["period"],
+            **{k: (None if kp.get(k) is None else round(float(kp[k]), 1)) for k in CAMPUS_KPI_RATES}}
+
+
 def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: dict, today: str | None = None) -> list[str]:
     """Every list accounted for and every record well formed; an empty list means all is well."""
     today = today or date.today().isoformat()
@@ -568,6 +622,7 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
             P.append(f"{where}: expected an admissions URL or null, found {inst.get('admissions_url')!r}")
         P.extend(_kpi_page_problems(inst, today))
         P.extend(_fees_problems(inst, today))
+        P.extend(_campus_kpi_problems(inst, today))
         if inst.get("language") not in LANGUAGES:
             P.append(f"{where}: expected language English, French, bilingual or null, found {inst.get('language')!r}")
         if inst.get("language") and (why := _source_ok(inst.get("language_source"), today)):
@@ -767,6 +822,43 @@ def _trend(status: dict, inst: str, origins: list[str]) -> list[dict]:
     return out
 
 
+PARTNER_SHARE_PCT = 25  # the plain sentence on a college page appears when partner campuses are more than this share of the latest year
+
+
+def campus_split(campus_rows: dict, trend: list[dict], partner_labels: set[str], own_labels: set[str]) -> dict | None:
+    """Each year's full-time students split into the college's own campuses and its partner campuses (G6), from the Ministry's Campus
+    sheet. The sheet gives a headcount per campus and year and no split by student origin, so none is made: domestic and international
+    stay at the whole-college level (the trend). A campus the file names that this site's campus list does not (one that closed before
+    the latest year) is counted apart as "other", never guessed to be own or partner. A year where the campus rows are missing, have a
+    suppressed count, or don't add up to the Status sheet's total gets the total only (``split`` False). None when the college has no
+    partner campus, so its page shows no split.
+
+    -> {"years": [{"year", "total": Count out, "split": bool, "own", "partner", "other"}], "share": {"year", "pct", "partner", "total"} | None}"""
+    if not partner_labels:
+        return None
+    years = []
+    for row in trend:
+        y, tot = row["year"], row["total"]
+        parts = {"own": 0, "partner": 0, "other": 0}
+        seen, suppressed = False, False
+        for label, by_year in campus_rows.items():
+            c = by_year.get(y)
+            if not c or not c.seen():
+                continue
+            seen = True
+            suppressed = suppressed or bool(c.suppressed)
+            key = "partner" if label in partner_labels else ("own" if label in own_labels else "other")
+            parts[key] += c.n
+        ok = seen and not suppressed and tot["n"] is not None and tot["note"] is None and sum(parts.values()) == tot["n"]
+        years.append({"year": y, "total": tot, "split": ok, **({k: v for k, v in parts.items()} if ok else {"own": None, "partner": None, "other": None})})
+    last = years[-1] if years else None
+    share = None
+    if last and last["split"] and last["total"]["n"]:
+        share = {"year": last["year"], "pct": round(100 * last["partner"] / last["total"]["n"]), "partner": last["partner"], "total": last["total"]["n"],
+                 "over": 100 * last["partner"] / last["total"]["n"] > PARTNER_SHARE_PCT}
+    return {"years": years, "share": share, "any_other": any(y["split"] and y["other"] for y in years), "all_split": all(y["split"] for y in years)}
+
+
 # ---------------- placing campuses ----------------
 # With pipeline/geocoding.py, as the schools are: the address written the way the geolocator reads it (query_forms),
 # every answer looked at, and an answer kept only when it is the street address itself, on the street asked, in the same
@@ -878,6 +970,7 @@ def build(fsa_gdf, log=print) -> dict:
             fsa = fsa_of(pc) if fsa_of(pc) in fsa_codes else None
             camp = {k: c.get(k) for k in ("mcu", "name", "kind", "partner_name", "affiliated", "status", "status_source", "address", "city", "postal_code", "source",
                                           "counted_with", "note", "note_source", "language", "language_source")}
+            camp["kpi"] = _campus_kpi_view(c)
             if c.get("counted_with"):
                 camp["counted_with"] = next(x["name"] for x in inst["campuses"] if x.get("mcu") == c["counted_with"])
             camp.update({"fsa": fsa, "headcount": hc.out() if hc else ({"n": None, "note": "counted_with"} if c.get("counted_with") else {"n": 0, "note": None}),
@@ -895,12 +988,15 @@ def build(fsa_gdf, log=print) -> dict:
                         unplaced.append({"id": inst["id"], "campus": c["name"], "why": why})
             campuses.append(camp)
         trend = _trend(m["status"], nm, m["origins"])
+        partners = {c["mcu"] for c in inst["campuses"] if c["kind"] == "partner" and c.get("mcu")}
+        own = {c["mcu"] for c in inst["campuses"] if c["kind"] != "partner" and c.get("mcu")}
+        split = campus_split(m["campus"].get(nm, {}), trend, partners, own) if t == "college" else None
         out.append({
             "id": inst["id"], "type": t, "name": inst["name"], "legal_name": inst.get("legal_name"), "legal_name_source": inst.get("legal_name_source"),
             "aliases": inst.get("aliases") or [], "aliases_source": inst.get("aliases_source"), "name_fr": inst.get("name_fr"),
             "mcu_name": nm, "language": inst.get("language"), "language_source": inst.get("language_source"),
             "website": inst["website"], "admissions_url": inst.get("admissions_url"),
-            "latest": trend[-1] if trend else None, "trend": trend, "enrolment_source": res["id"],
+            "latest": trend[-1] if trend else None, "trend": trend, "split": split, "enrolment_source": res["id"],
             "campuses": campuses,
             "kpi": _kpi_view(kpi, inst["names"].get("kpi")) if t == "college" else None,
             "ougs": _ougs_view(ougs, inst["names"].get("ougs")) if t == "university" else None,

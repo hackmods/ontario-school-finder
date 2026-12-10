@@ -21,7 +21,7 @@ and lists what waits for the owner. Update the status column as PRs land.
 | 5 | College program search | F6 and the high school bridge; test I9 | in PR #59 |
 | 6 | Earnings and data age | G2, G7, G1 (KPI page brief and record fields; the reading itself is a researcher + second reader job); test I8 | built, draft PR (feat/audit-earnings) |
 | 7 | Costs | G3 (StatCan tuition averages, fee page fields), H1, H2; the "What changed in 2026" box waits for J4, rent (G4) for J6 | built, draft PR (feat/audit-costs) |
-| 8 | Trends and partner campuses | G5, G6 | planned |
+| 8 | Trends and partner campuses | G5, G6 (split chart and table built; partner KPI field built, data waits for a two-reader research pass) | built, uncommitted (feat/audit-trends) |
 | 9 | Guides | H4, G8, G9; H3 and H5 stay held for a person (J5, J10) | planned |
 | 10 | Parent and administrator features | D1–D11, C7, C8 | planned |
 | 11 | Long pages and wide screens | A1 step 4, A10, A11, A13, A14, B3, B4 | planned |

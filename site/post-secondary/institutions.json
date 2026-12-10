@@ -229,6 +229,17 @@
      "source": {
       "url": "https://hansoncollegeon.com/hanson-college-consolidates-cambrian-at-hanson-programming-to-brampton-campus/",
       "read": "2026-12-08"
+     },
+     "kpi": {
+      "url": "https://cms.cambriancollege.ca/wp-content/uploads/2024/07/2022-2023-Cambrian-PCPP-KPIs.pdf",
+      "read": "2026-12-10",
+      "read_by": "agent (first reader, 2026-12-10)",
+      "checked_by": "agent (second reader, 2026-12-10)",
+      "checked_on": "2026-12-10",
+      "period": "2022-2023 KPI results reflect 2021-2022 graduates",
+      "employment_rate": 87.9,
+      "satisfaction_rate": 84.9,
+      "graduation_rate": 91.5
      }
     },
     {
@@ -245,6 +256,17 @@
      "source": {
       "url": "https://hansoncollegeon.com/hanson-college-consolidates-cambrian-at-hanson-programming-to-brampton-campus/",
       "read": "2026-12-08"
+     },
+     "kpi": {
+      "url": "https://cms.cambriancollege.ca/wp-content/uploads/2024/07/2022-2023-Cambrian-PCPP-KPIs.pdf",
+      "read": "2026-12-10",
+      "read_by": "agent (first reader, 2026-12-10)",
+      "checked_by": "agent (second reader, 2026-12-10)",
+      "checked_on": "2026-12-10",
+      "period": "2022-2023 KPI results reflect 2021-2022 graduates",
+      "employment_rate": 87.1,
+      "satisfaction_rate": 90.2,
+      "graduation_rate": 72.2
      }
     }
    ]
@@ -1507,7 +1529,18 @@
      "address": null,
      "city": null,
      "postal_code": null,
-     "source": null
+     "source": null,
+     "kpi": {
+      "url": "https://www.georgiancollege.ca/about-georgian/corporate-information/key-performance-indicators/",
+      "read": "2026-12-10",
+      "read_by": "agent (first reader, 2026-12-10)",
+      "checked_by": "agent (second reader, 2026-12-10)",
+      "checked_on": "2026-12-10",
+      "period": "2022-23; grads who completed programs in 2021-22",
+      "employment_rate": 88.9,
+      "satisfaction_rate": 76.9,
+      "graduation_rate": null
+     }
     },
     {
      "mcu": "Midland Campus",
@@ -1871,7 +1904,18 @@
      "address": null,
      "city": null,
      "postal_code": null,
-     "source": null
+     "source": null,
+     "kpi": {
+      "url": "https://loyalistcollege.com/about/publications-policies-and-procedures/",
+      "read": "2026-12-10",
+      "read_by": "agent (first reader, 2026-12-10)",
+      "checked_by": "agent (second reader, 2026-12-10)",
+      "checked_on": "2026-12-10",
+      "period": "2021 – 2022 Loyalist College in Toronto graduates",
+      "employment_rate": 88,
+      "satisfaction_rate": 83,
+      "graduation_rate": 97.14
+     }
     },
     {
      "mcu": "Port Hope",
@@ -2298,7 +2342,18 @@
      "address": null,
      "city": "Brampton",
      "postal_code": null,
-     "source": null
+     "source": null,
+     "kpi": {
+      "url": "https://www.saultcollege.ca/about/corporate/quality-assurance",
+      "read": "2026-12-10",
+      "read_by": "agent (first reader, 2026-12-10)",
+      "checked_by": "agent (second reader, 2026-12-10)",
+      "checked_on": "2026-12-10",
+      "period": "2022-2023",
+      "employment_rate": 88,
+      "satisfaction_rate": 86,
+      "graduation_rate": 99
+     }
     },
     {
      "mcu": "Fort Frances of Seven Generations Educational Institute",
@@ -2363,7 +2418,18 @@
      "address": null,
      "city": "Toronto",
      "postal_code": null,
-     "source": null
+     "source": null,
+     "kpi": {
+      "url": "https://www.saultcollege.ca/about/corporate/quality-assurance",
+      "read": "2026-12-10",
+      "read_by": "agent (first reader, 2026-12-10)",
+      "checked_by": "agent (second reader, 2026-12-10)",
+      "checked_on": "2026-12-10",
+      "period": "2022-2023",
+      "employment_rate": 83,
+      "satisfaction_rate": 83,
+      "graduation_rate": 100
+     }
     }
    ]
   },
@@ -2641,7 +2707,18 @@
      "address": null,
      "city": "Mississauga",
      "postal_code": null,
-     "source": null
+     "source": null,
+     "kpi": {
+      "url": "https://www.stclaircollege.ca/future-students/kpi",
+      "read": "2026-12-10",
+      "read_by": "agent (first reader, 2026-12-10)",
+      "checked_by": "agent (second reader, 2026-12-10)",
+      "checked_on": "2026-12-10",
+      "period": "2022-2023",
+      "employment_rate": 85.1,
+      "satisfaction_rate": 76.6,
+      "graduation_rate": null
+     }
     },
     {
      "mcu": "ACE Acumen Academy - Toronto",
@@ -2654,7 +2731,18 @@
      "address": null,
      "city": "Toronto",
      "postal_code": null,
-     "source": null
+     "source": null,
+     "kpi": {
+      "url": "https://www.stclaircollege.ca/future-students/kpi",
+      "read": "2026-12-10",
+      "read_by": "agent (first reader, 2026-12-10)",
+      "checked_by": "agent (second reader, 2026-12-10)",
+      "checked_on": "2026-12-10",
+      "period": "2022-2023",
+      "employment_rate": 84.5,
+      "satisfaction_rate": 84.7,
+      "graduation_rate": 86.5
+     }
     },
     {
      "mcu": "Centre for the Arts",

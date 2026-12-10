@@ -1404,6 +1404,24 @@ class Site:
             out.append({**r, "name": name, "kind_label": kind, "sub": " · ".join(x for x in (campus, kind) if x)})
         return out
 
+    def ps_trend_view(self, inst: dict, name: str) -> dict | None:
+        """G6: a college with partner campuses gets its students each year stacked as own and partner campuses, with a domestic and an
+        international view of the whole college (the Ministry's file gives no campus split by origin). Other pages keep the plain chart."""
+        sp = inst.get("split")
+        if not sp:
+            return None
+        labels = {"own": _("Own campuses"), "partner": _("Partner campuses"), "other": _("Other sites"), "total_only": _("total only: no campus detail for this year")}
+        all_pts = [{"year": y["year"], "total": y["total"]["n"], "split": y["split"], "own": y["own"], "partner": y["partner"], "other": y["other"],
+                    "code": _("fewer than 10") if y["total"]["note"] == "suppressed" else None} for y in sp["years"]]
+        panels = [{"key": "all", "label": _("All students"), "svg": charts.wide_stacked_bar_chart(all_pts, title=_("Students at {name} each year, own and partner campuses", name=name), labels=labels)}]
+        for key, label in (("domestic", _("Domestic students")), ("international", _("International students"))):
+            rows = [{"year": r["year"], "value": r[key]} for r in inst["trend"]]
+            pts = [{"year": r["year"], "value": r["value"]["n"], "code": _("fewer than 10") if r["value"]["note"] == "suppressed" else None} for r in rows]
+            panels.append({"key": key, "label": label, "rows": rows, "svg": charts.wide_bar_chart(pts, title=_("{kind} at {name} each year", kind=label, name=name))})
+        share = sp["share"]
+        return {"panels": panels, "years": sp["years"], "any_other": sp["any_other"], "all_split": sp["all_split"],
+                "sentence": share if share and share["over"] else None}
+
     def ps_page(self, inst: dict) -> None:
         t, name = inst["type"], self.ps_name(inst)
         href = self.ps_href(inst)
@@ -1411,6 +1429,7 @@ class Site:
         # enrolment by year: a bar per year, a suppressed year drawn as an empty outline (never a zero)
         pts = [{"year": r["year"], "value": r["total"]["n"], "code": _("fewer than 10") if r["total"]["note"] == "suppressed" else None} for r in inst["trend"]]
         enrol_svg = charts.wide_bar_chart(pts, title=_("Students at {name} each year", name=name))
+        trend_view = self.ps_trend_view(inst, name)
         kpis = []
         for key, label, explain in self.PS_KPI if inst["kpi"] else []:
             m = inst["kpi"][key]
@@ -1466,7 +1485,7 @@ class Site:
                                        name=name, type=_("college") if t == "college" else _("university")), 160),
                     crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
-                    inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, kpis=kpis, ougs=ougs,
+                    inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, trend_view=trend_view, kpis=kpis, ougs=ougs,
                     study=self.ps_study_view(inst), staff=self.ps_staff_view(inst), earn=self.ps_earnings_view(inst), tuition=self.tuition_view(), fees=inst.get("fees"),
                     kpi_published=self.ps_published(((inst.get("kpi") or {}).get("employment") or {}).get("source_id")),
                     ougs_published=self.ps_published((inst.get("ougs") or {}).get("source_id")),

@@ -148,6 +148,57 @@ def bar_chart(points: list[dict], *, title: str, w: int = 640, h: int = 190, cls
     return "".join(out)
 
 
+def stacked_bar_chart(points: list[dict], *, title: str, labels: dict[str, str], w: int = 640, h: int = 190, cls: str = "") -> str:
+    """Students each year stacked as own campuses, partner campuses and (where the file has them) other sites. A year with no campus
+    split (``split`` False) is one outlined bar for the total, so a missing split is never drawn as a zero or guessed."""
+    if not points:
+        return ""
+    pad_l, pad_r, pad_t, pad_b = 8, 8, 22, 30
+    vals = [p["total"] for p in points if p["total"] is not None]
+    vmax = max(vals) if vals else 1
+    n = len(points)
+    slot = (w - pad_l - pad_r) / n
+    bw = max(6.0, slot * 0.62)
+    out = [_svg_open(w, h, title, cls)]
+    base = h - pad_b
+    out.append(f'<line class="grid-line" x1="{pad_l}" x2="{w - pad_r}" y1="{base}" y2="{base}"/>')
+    every = label_every(n, w - pad_l - pad_r, 44)
+    for i, p in enumerate(points):
+        cx = pad_l + slot * i + slot / 2
+        x = cx - bw / 2
+        top = base
+        if p["total"] is None:
+            out.append(f'<rect class="bar-null" x="{x:.1f}" y="{base - 28}" width="{bw:.1f}" height="28" rx="3"><title>{escape(p["year"])}: {escape(p.get("code") or _("not available"))}</title></rect>')
+            top = base - 28
+        elif not p["split"]:
+            bh = max(2.0, (base - pad_t) * p["total"] / vmax)
+            out.append(f'<rect class="bar-total" x="{x:.1f}" y="{base - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="3"><title>{escape(p["year"])}: {p["total"]:,} ({escape(labels["total_only"])})</title></rect>')
+            top = base - bh
+        else:
+            y0 = base
+            for key, c in (("own", "bar"), ("partner", "bar-partner"), ("other", "bar-other")):
+                v = p[key]
+                if not v:
+                    continue
+                bh = max(2.0, (base - pad_t) * v / vmax)
+                y0 -= bh
+                out.append(f'<rect class="{c}" x="{x:.1f}" y="{y0:.1f}" width="{bw:.1f}" height="{bh:.1f}"><title>{escape(p["year"])}: {escape(labels[key])} {v:,}</title></rect>')
+            top = y0
+        if p["total"] is not None and (i == n - 1 or i % every == (n - 1) % every):
+            out.append(f'<text class="bar-label" x="{cx:.1f}" y="{top - 5:.1f}" text-anchor="middle">{p["total"]:,}</text>')
+        if i % every == (n - 1) % every:
+            out.append(f'<text class="axis-label" x="{cx:.1f}" y="{h - 10}" text-anchor="middle">{short_year(p["year"])}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def wide_stacked_bar_chart(points: list[dict], *, title: str, labels: dict[str, str]) -> str:
+    if not points:
+        return ""
+    return (stacked_bar_chart(points, title=title, labels=labels, w=360, h=190, cls="v-narrow")
+            + stacked_bar_chart(points, title=title, labels=labels, w=720, h=210, cls="v-wide"))
+
+
 def wide_line_chart(rows: list[dict], years: list[str], **kw) -> str:
     """A long time series drawn twice: a phone-sized copy and a wide copy. CSS shows the one
     that fits the chart's own width, so year labels stay readable instead of shrinking to 5px."""

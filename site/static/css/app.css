@@ -470,6 +470,9 @@ a.hero-art:hover .hero-go { text-decoration: underline; }
 .chart .v-label { fill: var(--c-school); font: 700 13px var(--font); }
 .chart .code-label { fill: var(--ink-3); font: 600 10px var(--font); }
 .chart .bar { fill: var(--brand); opacity: .85; }
+.chart .bar-partner { fill: var(--c-board); opacity: .9; }
+.chart .bar-other { fill: var(--c-prov); opacity: .8; }
+.chart .bar-total { fill: var(--surface-2); stroke: var(--ink-3); stroke-width: 1.5; }
 .chart .bar-null { fill: none; stroke: var(--line-2); stroke-dasharray: 3 3; }
 .chart .bar-label { fill: var(--ink-2); font: 600 11px var(--font); }
 .legend-inline { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin: 4px 0 10px; padding: 0; list-style: none; }
@@ -1032,6 +1035,8 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .ps-bar i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
 .ps-bar b { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink-3); transform: translateX(-1px); }
 .legend-inline .l-bar { width: 22px; height: 10px; border: 0; border-radius: 999px; background: var(--brand); }
+.legend-inline .l-partner { width: 22px; height: 10px; border: 0; border-radius: 999px; background: var(--c-board); }
+.legend-inline .l-other { width: 22px; height: 10px; border: 0; border-radius: 999px; background: var(--c-prov); }
 .legend-inline .l-tick { width: 2px; height: 16px; border: 0; background: var(--ink-3); }
 .ps-pair { display: grid; gap: 8px 40px; }
 .ps-pair > * { min-width: 0; }
@@ -1314,3 +1319,11 @@ details.ps-field-details.card:not([open]) { padding-block: 4px; }
 .ps-find .search-box input[type=search] { border: 0; background: transparent; box-shadow: none; padding: 10px 8px; min-height: 44px; border-radius: 0; }
 .ps-controls .chip svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; color: currentColor; }
 .ps-dist { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Students each year, own and partner campuses (college pages): the toggle, the panel headings (no JavaScript) and the one-line note */
+.ps-trend .chips { margin: 0 0 8px; }
+.ps-trend-panel[hidden], .ps-trend .chips[hidden] { display: none; }
+.ps-trend:not(.is-toggled) .ps-trend-panel + .ps-trend-panel { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ps-trend-h { font-size: 1rem; margin: 0 0 4px; }
+.ps-trend-note { margin: 12px 0 0; }
+.ps-campus-kpi { margin-top: 4px; }
