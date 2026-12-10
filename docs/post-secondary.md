@@ -18,7 +18,7 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
   high school was told its nearest university was in Hamilton, because Brock's own address can't be placed. A
   rural postal area (second character 0) is too large to stand in, so a campus there with no pin is left out.
 - **Each name from its own file.** `names` holds each file's exact spelling (`mcu`, `kpi`, `ougs`, `osap`,
-  `psis`, `ucass`); `osap_also` holds earlier OSAP spellings (UOIT, Ryerson). A row that matches nothing stops
+  `psis`, `ucass`; colleges also `pfos`, the College code in the Ministry's program list, pipeline/college_programs.py); `osap_also` holds earlier OSAP spellings (UOIT, Ryerson). A row that matches nothing stops
   the build. A legal name or former name is shown only with its source (`legal_name_source`, `aliases_source`).
 - **No copied programs.** ontariocolleges.ca's terms forbid reuse and OUInfo refuses automated reading, so each page
   links to the institution's own pages, ontariocolleges.ca or OUAC, and OSAP instead.

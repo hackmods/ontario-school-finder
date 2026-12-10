@@ -111,7 +111,7 @@ def _fixture():
     mcu_c = {"campus": camp, "status": status, "latest": "2024-25", "years": ["2024-25"], "origins": ["Domestic", "International"]}
     mcu_u = {"campus": defaultdict(dict), "status": defaultdict(dict), "latest": "2024-25", "years": ["2024-25"], "origins": ["Domestic", "International"]}
     records = {"verified": "2026-12-08", "ignore": {"osap": [{"name": "RMC", "why": "federal"}]}, "institutions": [{
-        "id": "test-college", "type": "college", "name": "Test College", "names": {"mcu": "Test College", "kpi": "Test", "osap": "TEST COLLEGE", "psis": "Test College of Applied Arts"},
+        "id": "test-college", "type": "college", "name": "Test College", "names": {"mcu": "Test College", "kpi": "Test", "osap": "TEST COLLEGE", "psis": "Test College of Applied Arts", "pfos": "TEST"},
         "osap_also": ["TEST COLL OF APPLIED ARTS"],
         "website": "https://test.example.ca/", "admissions_url": None, "language": None, "language_source": None,
         "campuses": [

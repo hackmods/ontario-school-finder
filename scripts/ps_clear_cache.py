@@ -32,6 +32,7 @@ GROUPS = {
     "enrolment": {"college_enrol", "univ_enrol"},
     "kpi": {"college_kpi", "college_grad_rate"},
     "ougs": {"ougs"},
+    "programs": {"college_programs"},
     "energy": {"bps_energy"},
 }
 

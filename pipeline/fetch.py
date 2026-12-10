@@ -199,3 +199,20 @@ def get_text(url: str, *, headers: dict | None = None, retries: int = 3) -> str:
             last = e
             time.sleep(2 * (attempt + 1))
     raise SourceUnavailable(f"Could not read {url}: {last}")
+
+
+CKAN_API = "https://data.ontario.ca/api/3/action/package_show"
+
+
+def ckan_resource_url(package_id: str, resource_id: str) -> str:
+    """The current download URL of one resource of a data.ontario.ca dataset, from the CKAN API. The publisher renames
+    files (and their URLs) each release, so a loader that wants "the current file" asks the dataset instead of keeping
+    a URL; the dataset and resource ids stay the same."""
+    body = get_json(CKAN_API, params={"id": package_id})
+    if not isinstance(body, dict) or not body.get("success"):
+        raise SourceUnavailable(f"data.ontario.ca package_show for {package_id} did not succeed.")
+    resources = body["result"].get("resources", [])
+    for r in resources:
+        if r.get("id") == resource_id and r.get("url"):
+            return r["url"]
+    raise SourceUnavailable(f"dataset {package_id} has no resource {resource_id}; it lists {[r.get('id') for r in resources]}.")

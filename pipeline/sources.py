@@ -476,6 +476,18 @@ DATASETS: dict[str, dict] = {
         "licence_status": "link-only",
         "cadence": "Not updated since May 2021",
     },
+    "college_programs": {
+        "brief_no": 40,
+        "title": "Ontario public college programs: postsecondary field of study table",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "ontario-public-college-programs-postsecondary-field-of-study-table",
+        "ckan_id": "ontario-public-college-programs-postsecondary-field-of-study-table",
+        "licence": OGL_ON,
+        "used_for": "Added for families: the programs each public college is approved to offer, with the Ministry's program code, credential and field of study (CIP), in English and French. It says what a college is approved to offer, not what it is offering this year or how many students are in it.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Updated by the Ministry from time to time; the sheet is named for the month of the list",
+    },
     "attendance": {
         "brief_no": 11,
         "title": "Board-published attendance boundaries",
@@ -693,6 +705,7 @@ def all_resources() -> list[dict]:
         out.append({**r, "dataset": "osap_default"})
     for r in STATCAN_PS_RESOURCES:
         out.append({**r, "dataset": {"enrol": "statcan_psis_enrol", "grads": "statcan_psis_grads", "ucass": "statcan_ucass"}[r["key"]]})
+    out.append({**COLLEGE_PROGRAMS_RESOURCE, "dataset": "college_programs"})
     out.append({**BPS_ENERGY_RESOURCE, "dataset": "bps_energy"})
     out.append({**PS_PAGES_RESOURCE, "dataset": "ps_pages"})
     return out
@@ -892,6 +905,15 @@ OSAP_PROGRAM_RESOURCES = [
     dict(id="osap-default-2023-colleges-programs", year="2023", type="college", label="2023, colleges by program", url=OSAP_URL.format("POCONT1_096680"), sheet="Colleges by Program"),
     dict(id="osap-default-2023-universities-programs", year="2023", type="university", label="2023, universities by program", url=OSAP_URL.format("POCONT1_096681"), sheet="Universities by Program"),
 ]
+# The Ministry's list of approved college programs (pipeline/college_programs.py). The file is found through the CKAN
+# API (the package and resource ids stay put when the Ministry renames the file); "url" is only the last one seen and
+# is replaced by the resolved one when the file is read. "year" is the month the sheet is named for, set when it is read.
+COLLEGE_PROGRAMS_RESOURCE = dict(
+    id="college-programs", year=None, ckan_package="7219841a-892c-4cbd-ad01-1c702af7cfc6",
+    ckan_resource="85feae9f-47d7-4ea4-8e30-445c401d7378",
+    url="https://data.ontario.ca/dataset/7219841a-892c-4cbd-ad01-1c702af7cfc6/resource/85feae9f-47d7-4ea4-8e30-445c401d7378/download/ontario_public_college_programs_postsecondary_field_of_study_table_november.xlsx",
+    note="A list of programs the Ministry has approved; one sheet, named for the month of the list.",
+)
 BPS_ENERGY_RESOURCE = dict(
     id="bps-energy-2024", year="2024",
     url="https://data.ontario.ca/dataset/5e976319-9769-4f77-aab9-d170e0131efe/resource/b6b569cf-5d3a-4b96-9972-ea428c316278/download/2024_final_data_set.xlsx",
