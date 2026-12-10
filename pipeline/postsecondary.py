@@ -41,7 +41,8 @@ PIN_KINDS = {"main", "campus", "partner", "at-other-institution"}  # a pin where
 NEAR_KINDS = {"main", "campus"}  # what "nearest campus" measures to (not partners, not affiliated colleges)
 STATUSES = {"open", "ended", "paused", "closing"}
 LANGUAGES = {None, "English", "French", "bilingual"}
-NAME_KEYS = {"college": {"mcu", "kpi", "osap"}, "university": {"mcu", "ougs", "osap"}}
+NAME_KEYS = {"college": {"mcu", "kpi", "osap", "psis"}, "university": {"mcu", "ougs", "osap", "psis", "ucass"}}
+NULLABLE_NAMES = {"psis", "ucass"}  # Statistics Canada tables: null where the institution is not in the table
 POSTAL_RE = re.compile(r"^[A-Z]\d[A-Z] \d[A-Z]\d$")
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 URL_RE = re.compile(r"^https?://[^\s/]+\.[^\s]+$")
@@ -268,43 +269,126 @@ def load_ougs() -> dict:
     return {**parse_ougs(rows, res["id"]), "source_id": res["id"], "survey": res["year"]}
 
 
-def parse_osap(rows: list[tuple], source_id: str) -> dict:
-    """An OSAP institution sheet -> {NAME: {"rate": pct|None, "why": .., "recipients": n|None}}."""
-    head_i = next((i for i, r in enumerate(rows[:5]) if r and str(r[0] or "").strip().startswith("Institution")), None)
+def _whole(v) -> int | None:
+    return int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def _osap_rates(r: tuple, at: int, where: str) -> dict:
+    """Default rate, RAP usage rate, combined rate and the number of borrowers, starting at column ``at``."""
+    rate, why = _pct(r[at], where, fraction=True)
+    rap, rap_why = _pct(r[at + 1], where, fraction=True)
+    combined, _ = _pct(r[at + 2], where, fraction=True)
+    return {"rate": rate, "why": why, "rap": rap, "rap_why": rap_why, "combined": combined, "recipients": _whole(r[at + 3])}
+
+
+def _osap_head(rows: list[tuple], source_id: str, first: str, at: int) -> int:
+    head_i = next((i for i, r in enumerate(rows[:5]) if r and str(r[0] or "").strip().casefold().startswith(first)), None)
     if head_i is None:
-        raise fetch.SchemaChanged(f"{source_id}: expected a header row starting 'Institution', found {rows[:3]}")
+        raise fetch.SchemaChanged(f"{source_id}: expected a header row starting {first!r}, found {rows[:3]}")
     head = [str(c or "").strip() for c in rows[head_i]]
-    if len(head) < 5 or "Default Rate" not in head[1] or "Recipients" not in head[4]:
-        raise fetch.SchemaChanged(f"{source_id}: expected the default rate in column 2 and the number of recipients in column 5, found {head[:5]}")
+    if (len(head) < at + 4 or "Default Rate" not in head[at] or "RAP Usage Rate" not in head[at + 1]
+            or "RAP Usage/" not in head[at + 2] or "Recipients" not in head[at + 3]):
+        raise fetch.SchemaChanged(f"{source_id}: expected the default rate, RAP usage rate, combined rate and number of recipients "
+                                  f"from column {at + 1}, found {head[at:at + 4]}")
+    return head_i
+
+
+def parse_osap(rows: list[tuple], source_id: str) -> dict:
+    """An OSAP institution sheet -> {NAME: {"rate", "why", "rap", "rap_why", "combined", "recipients"}}.
+
+    The default rate is the share of borrowers in default; the RAP usage rate the share who used the Repayment
+    Assistance Plan (reduced or no payments); the combined rate the share who did either (a few did both)."""
+    head_i = _osap_head(rows, source_id, "institution", 1)
     out = {}
     for r in rows[head_i + 1:]:
         name = str(r[0] or "").strip()
         if not name or name == "*" or name.startswith("Notes"):
             break
-        rate, why = _pct(r[1], f"{source_id} {name}", fraction=True)
-        n = r[4] if isinstance(r[4], (int, float)) and not isinstance(r[4], bool) else None
-        out[name] = {"rate": rate, "why": why, "recipients": int(n) if n is not None else None}
+        out[name] = _osap_rates(r, 1, f"{source_id} {name}")
     return out
 
 
+# The 2023 by-program sheets hold some names as UTF-8 bytes read as code page 850, with three of the box-drawing
+# characters that produces stored as C1 control characters ("Pr\x86\xaesciences", "Broadcasting \xd4\xc7\xf4 Radio").
+_CP850_BOX = {0x86: "\u251c", 0x88: "\u2524", 0x94: "\u2557"}
+_MANGLED = re.compile("[\x80-\x9f]|\xd4\xc7")
+
+
+def _unmangle(name: str, where: str) -> str:
+    """Undo the sheets' UTF-8-as-cp850 damage; a name that doesn't come back clean stops the build."""
+    if not _MANGLED.search(name):
+        return name
+    try:
+        fixed = name.translate(_CP850_BOX).encode("cp850").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        fixed = None
+    if fixed is None or re.search("[\x80-\x9f\u2500-\u257f]", fixed):
+        raise fetch.SchemaChanged(f"{where}: can't repair the characters in program name {name!r}")
+    return fixed
+
+
+def parse_osap_programs(rows: list[tuple], source_id: str) -> dict:
+    """An OSAP by-program sheet -> {INSTITUTION: [{"program", "rate", ..., "recipients"}]}. The institution's name is
+    on its first program row only ('*' below it), and its "<NAME> Total" row closes it."""
+    head_i = _osap_head(rows, source_id, "institution name", 2)
+    out: dict[str, list] = {}
+    current = None
+    for r in rows[head_i + 1:]:
+        first, prog = str(r[0] or "").strip(), str(r[1] or "").strip()
+        if first.startswith("Notes") or first.upper() in OSAP_TOTALS:  # "ONTARIO COLLEGES Total"
+            break
+        if first.endswith(" Total"):
+            if current is None or not first[: -len(" Total")].strip().startswith(current):  # "SENECA COLLEGE - all campuses Total"
+                raise fetch.SchemaChanged(f"{source_id}: expected {current!r} Total, found {first!r}")
+            current = None
+            continue
+        if not prog or prog == "*":
+            continue
+        if first and first != "*":
+            current = first
+            out[current] = []
+        if current is None:
+            raise fetch.SchemaChanged(f"{source_id}: program row {prog!r} comes before any institution")
+        out[current].append({"program": _unmangle(prog, source_id), **_osap_rates(r, 2, f"{source_id} {current} {prog}")})
+    if not out:
+        raise fetch.SchemaChanged(f"{source_id}: no institutions found")
+    return out
+
+
+def _sheet(res: dict) -> list[tuple]:
+    path = fetch.download(res["id"], res["url"], expect="xlsx")
+    wb = _workbook(path)
+    if res["sheet"] not in wb.sheetnames:
+        raise fetch.SchemaChanged(f"{res['id']}: expected a sheet named {res['sheet']!r}, found {wb.sheetnames}")
+    rows = list(wb[res["sheet"]].iter_rows(values_only=True))
+    wb.close()
+    return rows
+
+
 def load_osap() -> dict:
-    out = {"institutions": {}, "totals": {}}
+    """{"latest": "2023", "years": {year: {"institutions": {NAME: ...}, "totals": {type: ...}}}, "programs": {NAME: [...]}}."""
+    out = {"years": {}, "programs": {}, "program_source": {}}
     for res in sources.OSAP_RESOURCES:
-        path = fetch.download(res["id"], res["url"], expect="xlsx")
-        wb = _workbook(path)
-        if res["sheet"] not in wb.sheetnames:
-            raise fetch.SchemaChanged(f"{res['id']}: expected a sheet named {res['sheet']!r}, found {wb.sheetnames}")
-        rows = list(wb[res["sheet"]].iter_rows(values_only=True))
-        wb.close()
-        for name, v in parse_osap(rows, res["id"]).items():
+        y = out["years"].setdefault(res["year"], {"institutions": {}, "totals": {}})
+        for name, v in parse_osap(_sheet(res), res["id"]).items():
             v["source_id"] = res["id"]
             if name in OSAP_TOTALS:
-                out["totals"][OSAP_TOTALS[name]] = v
+                if OSAP_TOTALS[name] != res["type"]:
+                    raise fetch.SchemaChanged(f"{res['id']}: expected the {res['type']} total, found {name!r}")
+                y["totals"][res["type"]] = v
             else:
-                out["institutions"][name] = v
-    missing = set(OSAP_TOTALS.values()) - set(out["totals"])
-    if missing:
-        raise fetch.SchemaChanged(f"OSAP default rates: expected the all-Ontario rows {sorted(OSAP_TOTALS)}, found none for {sorted(missing)}")
+                y["institutions"][name] = v
+    for year, y in out["years"].items():
+        missing = set(OSAP_TOTALS.values()) - set(y["totals"])
+        if missing:
+            raise fetch.SchemaChanged(f"OSAP default rates {year}: expected the all-Ontario rows {sorted(OSAP_TOTALS)}, found none for {sorted(missing)}")
+    out["latest"] = max(out["years"])
+    for res in sources.OSAP_PROGRAM_RESOURCES:
+        if res["year"] != out["latest"]:
+            raise fetch.SchemaChanged(f"{res['id']}: expected the by-program file for {out['latest']}, found {res['year']}")
+        for name, progs in parse_osap_programs(_sheet(res), res["id"]).items():
+            out["programs"][name] = progs
+            out["program_source"][name] = res["id"]
     return out
 
 
@@ -382,6 +466,18 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
             P.append(f"{where}: expected names for {sorted(NAME_KEYS[t])}, found {sorted(names)}")
         if not names.get("mcu"):
             P.append(f"{where}: expected the Ministry enrolment file's name (names.mcu)")
+        for k in NAME_KEYS[t] - NULLABLE_NAMES - {"mcu"}:
+            if k in names and names[k] is not None and not isinstance(names[k], str):
+                P.append(f"{where}: expected names.{k} as text or null, found {names[k]!r}")
+        aliases = inst.get("aliases") or []
+        if not isinstance(aliases, list) or not all(isinstance(a, str) and a.strip() for a in aliases):
+            P.append(f"{where}: expected aliases as a list of names, found {aliases!r}")
+        elif aliases and (why := _source_ok(inst.get("aliases_source"), today)):
+            P.append(f"{where}: aliases need their source: expected {why}")
+        if inst.get("legal_name") and (why := _source_ok(inst.get("legal_name_source"), today)):
+            P.append(f"{where}: a legal name needs its source: expected {why}")
+        if not isinstance(inst.get("osap_also") or [], list):
+            P.append(f"{where}: expected osap_also as a list of earlier spellings")
         if not (isinstance(inst.get("website"), str) and URL_RE.match(inst["website"])):
             P.append(f"{where}: expected a website URL, found {inst.get('website')!r}")
         if inst.get("admissions_url") is not None and not URL_RE.match(str(inst["admissions_url"])):
@@ -393,7 +489,7 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
         camps = inst.get("campuses") or []
         if not any(c.get("kind") == "main" for c in camps):
             P.append(f"{where}: expected one campus of kind 'main', found none")
-        labels = Counter(c.get("mcu") for c in camps)
+        labels = Counter(c.get("mcu") for c in camps if c.get("mcu") is not None)
         for lab, n in labels.items():
             if n > 1:
                 P.append(f"{where}: campus {lab!r} listed {n} times")
@@ -407,6 +503,22 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
                 P.append(f"{cw}: a closed or paused campus needs its source: expected {why}")
             if not c.get("name"):
                 P.append(f"{cw}: expected a display name")
+            if c.get("mcu") is None:
+                cw = f"{where} campus {c.get('name')!r}"
+                # a teaching location the Ministry does not list apart: its students are counted with another campus
+                if c.get("counted_with") not in labels:
+                    P.append(f"{cw}: a campus with no Ministry row (mcu null) needs counted_with naming a campus of this institution, found {c.get('counted_with')!r}")
+                if not c.get("address") or c.get("kind") not in ("main", "campus"):
+                    P.append(f"{cw}: a campus with no Ministry row needs an address and kind main or campus")
+            elif c.get("counted_with") is not None:
+                P.append(f"{cw}: counted_with is only for a campus with no Ministry row of its own")
+            if c.get("language") is not None:
+                if c["language"] not in LANGUAGES:
+                    P.append(f"{cw}: expected language English, French, bilingual or null, found {c['language']!r}")
+                elif why := _source_ok(c.get("language_source"), today):
+                    P.append(f"{cw}: a campus language needs its source: expected {why}")
+            if c.get("note") is not None and (not isinstance(c["note"], str) or not c.get("source")):
+                P.append(f"{cw}: a note needs to be text from the campus's source page")
             if c.get("address"):
                 if not c.get("city"):
                     P.append(f"{cw}: an address needs its city")
@@ -440,7 +552,7 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
                 continue
             camp_rows = m["campus"].get(nm, {})
             live = {c for c, years in camp_rows.items() if latest in years and years[latest].seen()}
-            mine = {c.get("mcu") for c in inst.get("campuses") or []}
+            mine = {c.get("mcu") for c in inst.get("campuses") or [] if c.get("mcu") is not None}
             for c in sorted(live - mine):
                 P.append(f"institution {inst['id']}: the {latest} enrolment file has campus {c!r}, the records don't (add it)")
             for c in sorted(mine - set(camp_rows)):
@@ -462,14 +574,28 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
         for nm, iid in names.items():
             if nm not in table["rows"]:
                 P.append(f"{ougs['source_id']} ({key}): expected a row for {iid} ({nm!r}), found none")
-    osap_names = {i["names"]["osap"]: i["id"] for t in TYPES for i in by_type[t] if i["names"].get("osap")}
-    ignored = {x["name"] for x in ignore.get("osap", [])}
-    for row in osap["institutions"]:
-        if row not in osap_names and row not in ignored:
-            P.append(f"OSAP default rates: row {row!r} matches no institution's names.osap (add it, or list it in ignore.osap with a reason)")
-    for nm, iid in osap_names.items():
-        if nm not in osap["institutions"]:
-            P.append(f"OSAP default rates: expected a row for {iid} ({nm!r}), found none")
+    # OSAP: every row of every year names an institution (by names.osap, or an earlier spelling in osap_also) or is
+    # set aside in ignore.osap; every institution is in the latest year
+    osap_names = {}
+    for t in TYPES:
+        for i in by_type[t]:
+            for nm in [i["names"].get("osap")] + list(i.get("osap_also") or []):
+                if nm:
+                    osap_names[nm.strip()] = i["id"]
+    ignored = {x["name"].strip() for x in ignore.get("osap", [])}
+    for year, y in sorted(osap["years"].items()):
+        for row in y["institutions"]:
+            if row.strip() not in osap_names and row.strip() not in ignored:
+                P.append(f"OSAP default rates {year}: row {row!r} matches no institution's names.osap or osap_also (add it, or list it in ignore.osap with a reason)")
+    latest = osap["years"][osap["latest"]]["institutions"]
+    for t in TYPES:
+        for i in by_type[t]:
+            nm = i["names"].get("osap")
+            if nm and nm not in latest:
+                P.append(f"OSAP default rates {osap['latest']}: expected a row for {i['id']} ({nm!r}), found none")
+    for row in osap["programs"]:
+        if row.strip() not in osap_names and row.strip() not in ignored:
+            P.append(f"OSAP default rates by program: {row!r} matches no institution's names.osap (add it, or list it in ignore.osap with a reason)")
     return P
 
 
@@ -511,12 +637,33 @@ def _ougs_view(ougs: dict, name: str | None) -> dict | None:
     return out
 
 
-def _osap_view(osap: dict, name: str | None, t: str) -> dict | None:
-    if not name:
+def _osap_names(inst: dict) -> list[str]:
+    return [n for n in [inst["names"].get("osap")] + list(inst.get("osap_also") or []) if n]
+
+
+def _osap_view(osap: dict, inst: dict) -> dict | None:
+    """The latest year's default rate, RAP usage rate and combined rate beside all Ontario colleges or universities,
+    each year the files have, and the latest year by program area."""
+    names, t = _osap_names(inst), inst["type"]
+    if not names:
         return None
-    v, tot = osap["institutions"][name], osap["totals"][t]
-    return {"year": sources.OSAP_RESOURCES[0]["year"], "rate": v["rate"], "why": v["why"], "recipients": v["recipients"],
-            "ontario": tot["rate"], "source_id": v["source_id"]}
+    series = []
+    for year in sorted(osap["years"]):
+        y = osap["years"][year]
+        v = next((y["institutions"][n] for n in names if n in y["institutions"]), None)
+        if v is None:
+            continue
+        tot = y["totals"][t]
+        series.append({"year": year, "rate": v["rate"], "why": v["why"], "rap": v["rap"], "rap_why": v["rap_why"], "combined": v["combined"],
+                       "recipients": v["recipients"], "ontario": tot["rate"], "ontario_rap": tot["rap"], "ontario_combined": tot["combined"],
+                       "source_id": v["source_id"]})
+    if not series or series[-1]["year"] != osap["latest"]:
+        return None
+    last = series[-1]
+    progs = next((osap["programs"][n] for n in names if n in osap["programs"]), None)
+    return {**last, "series": series,
+            "programs": [{k: p[k] for k in ("program", "rate", "why", "rap", "combined", "recipients")} for p in progs] if progs else [],
+            "programs_source": next((osap["program_source"][n] for n in names if n in osap["programs"]), None)}
 
 
 def _trend(status: dict, inst: str, origins: list[str]) -> list[dict]:
@@ -616,10 +763,16 @@ def place_campus(address: str, city: str, fsa: str, fsa_proj, cache: dict, names
 def build(fsa_gdf, log=print) -> dict:
     """Load and check every file, then return the institutions (with campuses placed where the address is
     confirmed and the geocoder lands inside the campus's own postal area) and a report."""
+    from . import ps_detail, ps_statcan  # they use this module's helpers
     records = load_records()
     mcu = {"college": load_enrolment("college"), "university": load_enrolment("university")}
     kpi, ougs, osap, bps = load_kpi(), load_ougs(), load_osap(), load_bps()
-    problems = validate(records, mcu, kpi, ougs, osap, bps)
+    sc = ps_statcan.load()
+    detail = ps_detail.load()
+    problems = validate(records, mcu, kpi, ougs, osap, bps) + ps_statcan.validate(records, sc)
+    if detail["latest"] != mcu["university"]["latest"]:
+        problems.append(f"university enrolment: the detail sheets end in {detail['latest']}, the campus sheet in {mcu['university']['latest']}")
+    univ_names = [i["names"]["mcu"] for i in records["institutions"] if i["type"] == "university"]
     if problems:
         raise RecordsInvalid("College and university records don't match the Ministry's files:\n  " + "\n  ".join(problems[:40])
                              + (f"\n  ... and {len(problems) - 40} more" if len(problems) > 40 else ""))
@@ -634,11 +787,15 @@ def build(fsa_gdf, log=print) -> dict:
         res = sources.COLLEGE_ENROL_RESOURCE if t == "college" else sources.UNIV_ENROL_RESOURCE
         campuses = []
         for c in inst["campuses"]:
-            hc = m["campus"][nm].get(c["mcu"], {}).get(m["latest"])
+            hc = m["campus"][nm].get(c["mcu"], {}).get(m["latest"]) if c.get("mcu") else None
             pc = c.get("postal_code")
             fsa = fsa_of(pc) if fsa_of(pc) in fsa_codes else None
-            camp = {k: c.get(k) for k in ("mcu", "name", "kind", "partner_name", "affiliated", "status", "status_source", "address", "city", "postal_code", "source")}
-            camp.update({"fsa": fsa, "headcount": hc.out() if hc else {"n": 0, "note": None}, "lat": None, "lon": None, "pin": False, "pin_from": None})
+            camp = {k: c.get(k) for k in ("mcu", "name", "kind", "partner_name", "affiliated", "status", "status_source", "address", "city", "postal_code", "source",
+                                          "counted_with", "note", "note_source", "language", "language_source")}
+            if c.get("counted_with"):
+                camp["counted_with"] = next(x["name"] for x in inst["campuses"] if x.get("mcu") == c["counted_with"])
+            camp.update({"fsa": fsa, "headcount": hc.out() if hc else ({"n": None, "note": "counted_with"} if c.get("counted_with") else {"n": 0, "note": None}),
+                         "lat": None, "lon": None, "pin": False, "pin_from": None})
             if c.get("address") and c["kind"] in PIN_KINDS and c["status"] == "open":
                 if not fsa:
                     unplaced.append({"id": inst["id"], "campus": c["name"], "why": "no postal code, so the point can't be checked against its postal area"})
@@ -653,15 +810,18 @@ def build(fsa_gdf, log=print) -> dict:
             campuses.append(camp)
         trend = _trend(m["status"], nm, m["origins"])
         out.append({
-            "id": inst["id"], "type": t, "name": inst["name"], "legal_name": inst.get("legal_name"), "name_fr": inst.get("name_fr"),
+            "id": inst["id"], "type": t, "name": inst["name"], "legal_name": inst.get("legal_name"), "legal_name_source": inst.get("legal_name_source"),
+            "aliases": inst.get("aliases") or [], "aliases_source": inst.get("aliases_source"), "name_fr": inst.get("name_fr"),
             "mcu_name": nm, "language": inst.get("language"), "language_source": inst.get("language_source"),
             "website": inst["website"], "admissions_url": inst.get("admissions_url"),
             "latest": trend[-1] if trend else None, "trend": trend, "enrolment_source": res["id"],
             "campuses": campuses,
             "kpi": _kpi_view(kpi, inst["names"].get("kpi")) if t == "college" else None,
             "ougs": _ougs_view(ougs, inst["names"].get("ougs")) if t == "university" else None,
-            "osap": _osap_view(osap, inst["names"].get("osap"), t),
+            "osap": _osap_view(osap, inst),
+            "detail": ps_detail.view(detail, nm, univ_names) if t == "university" else None,
         })
+    ps_statcan.attach(sc, records, out)
     CAMPUS_CACHE.parent.mkdir(parents=True, exist_ok=True)
     CAMPUS_CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
     camps = [c for i in out for c in i["campuses"]]
@@ -736,7 +896,14 @@ def finish(institutions: list[dict], src_table: dict) -> None:
         if inst["ougs"]:
             used.add(inst["ougs"]["source_id"])
         if inst["osap"]:
-            used.add(inst["osap"]["source_id"])
+            used.update(r["source_id"] for r in inst["osap"]["series"])
+            if inst["osap"].get("programs_source"):
+                used.add(inst["osap"]["programs_source"])
+        if inst.get("detail"):
+            used.add(inst["detail"]["source_id"])
+        for k in ("psis_enrol", "psis_grads", "ucass"):
+            if inst.get(k):
+                used.add(inst[k]["source_id"])
         if any(c["pin"] for c in inst["campuses"]):
             used.add(sources.FSA_RESOURCE["id"])
         inst["sources"] = [src_table[i] for i in sorted(used) if i in src_table]
@@ -767,5 +934,6 @@ def write(out_dir, geo_dir, institutions: list[dict], near: dict, report: dict) 
                          else (f"{src['url']} (read {src['read']})" if src.get("url") else ""))
                 w.writerow([inst["name"], inst["type"], c["mcu"], c["name"], c["kind"], "yes" if c["affiliated"] else "", c["status"],
                             c["address"] or "", c["city"] or "", c["postal_code"] or "", c["lat"] if c["pin"] else "", c["lon"] if c["pin"] else "",
-                            "" if c["headcount"]["n"] is None else c["headcount"]["n"], c["headcount"]["note"] or "", where,
+                            "" if c["headcount"]["n"] is None else c["headcount"]["n"],
+                            (f"counted with {c['counted_with']}" if c["headcount"]["note"] == "counted_with" else c["headcount"]["note"] or ""), where,
                             {"locate": "NRCan geolocator", "osm": "OpenStreetMap via the NRCan geolocator search"}.get(c.get("pin_from"), "")])

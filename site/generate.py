@@ -1154,6 +1154,47 @@ class Site:
               ("employer_satisfaction", "Employers satisfied with graduates they hired", "Employers satisfied or very satisfied with the college graduates they hired."),
               ("graduation", "Graduation rate", "Students who finished their program within twice its length.")]
 
+    PS_LEVELS = {"certificate": "Certificates", "diploma": "Diplomas", "bachelor": "Bachelor’s degrees", "master": "Master’s degrees", "doctoral": "Doctorates"}
+    PS_GROUPS = [("science", "Science and science technology"), ("engineering", "Engineering and engineering technology"),
+                 ("math_cs", "Mathematics, computer and information sciences"), ("business", "Business and administration"),
+                 ("arts_humanities", "Arts and humanities"), ("social_behavioural", "Social and behavioural sciences"), ("legal", "Legal professions and studies"),
+                 ("health", "Health care"), ("education", "Education and teaching"), ("trades_services", "Trades, services, natural resources and conservation")]
+    PS_RANKS = [("full", "Full professors"), ("associate", "Associate professors"), ("assistant", "Assistant professors"),
+                ("below_assistant", "Below assistant professor"), ("other", "Other ranks")]
+    PS_GENDER = [("women", "Women"), ("men", "Men"), ("another", "Another gender or not reported")]
+    PS_TONGUE = [("english", "English"), ("french", "French"), ("other", "Another language")]
+    SMA_URL = "https://data.ontario.ca/dataset/college-and-university-strategic-mandate-agreements-historical-data-targets-and-results"
+    DLI_URL = "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html"
+
+    def ps_study_view(self, inst: dict) -> dict | None:
+        """What students study and who they are: the Ministry's detail sheets (universities) and Statistics Canada's
+        graduates table (colleges and universities). Shares beside all Ontario colleges or universities."""
+        fr = i18n.CURRENT.lang == "fr"
+        d, g = inst.get("detail"), inst.get("psis_grads")
+        if not d and not g:
+            return None
+        out = {"detail": d, "grads": g}
+        if d:
+            fields = [{**x, "label": x["fr"] if fr else x["en"]} for x in d["fields"]]
+            top = [x for x in fields if x["code"] != "89" and x["pct"] is not None and x["pct"] >= 1][:10]
+            out["fields_top"] = top
+            out["fields_all"] = fields
+            out["gender"] = [{"label": _(lab), **d["gender"][k], "ontario": d["gender_ontario"][k]} for k, lab in self.PS_GENDER]
+            out["tongue"] = [{"label": _(lab), **d["tongue"][k], "ontario": d["tongue_ontario"][k]} for k, lab in self.PS_TONGUE]
+            out["levels"] = [{"label": _(lab), **d["levels"][k], "ontario": d["levels_ontario"][k]} for k, lab in (("Undergraduate", "Undergraduate"), ("Graduate", "Graduate"))]
+            out["countries"] = [{"label": c["fr"] if fr else c["en"], "n": c["n"]} for c in d["countries"]]
+        if g:
+            out["grad_levels"] = [{"label": _(lab), "n": g["levels"][k]} for k, lab in self.PS_LEVELS.items() if g["levels"].get(k)]
+            out["grad_groups"] = [{"label": _(lab), "n": g["groups"][k], "pct": round(100 * g["groups"][k] / g["total"], 1) if g["groups"].get(k) and g["total"] else None}
+                                  for k, lab in self.PS_GROUPS if g["groups"].get(k)]
+        return out
+
+    def ps_staff_view(self, inst: dict) -> dict | None:
+        u = inst.get("ucass")
+        if not u:
+            return None
+        return {**u, "ranks": [{"label": _(lab), "n": u["staff"][k]} for k, lab in self.PS_RANKS if u["staff"].get(k)]}
+
     def load_postsecondary(self) -> None:
         self.ps, self.ps_near, self.ps_meta = {}, {}, {}
         self.ps_by_city, self.ps_by_fsa = defaultdict(list), defaultdict(list)
@@ -1234,6 +1275,7 @@ class Site:
         pins = []
         for ci, c in enumerate(inst["campuses"]):
             campuses.append({**c, "kind_label": _(self.PS_KIND[c["kind"]]), "status_label": _(self.PS_STATUS[c["status"]]) if c["status"] != "open" else None,
+                             "note_host": urlparse((c.get("note_source") or {}).get("url") or "").netloc.removeprefix("www."),
                              "city_slug": cities.slug(c["city"]) if c.get("city") and cities.slug(c["city"]) in self.cities else None,
                              "has_fsa": c.get("fsa") in self.fsas, "src_host": urlparse((c.get("source") or {}).get("url") or "").netloc.removeprefix("www.")})
             if c["pin"]:
@@ -1241,8 +1283,20 @@ class Site:
                              "ps": t[0], "c": _(self.PS_KIND[c["kind"]])})
         listed = [c for c in campuses if c["kind"] in self.PS_PIN_KINDS]
         other_sites = [c for c in campuses if c["kind"] not in self.PS_PIN_KINDS]
-        ld = {"@context": "https://schema.org", "@type": "CollegeOrUniversity", "name": name, "alternateName": inst.get("legal_name"),
-              "url": f"{SITE_URL}{i18n.CURRENT.url(href)}", "sameAs": [inst["website"]]}
+        alt = [a for a in (inst.get("aliases") or []) if a != name]
+        ld = {"@context": "https://schema.org", "@type": "CollegeOrUniversity", "name": name, "legalName": inst.get("legal_name"),
+              "alternateName": alt or None, "url": f"{SITE_URL}{i18n.CURRENT.url(href)}", "sameAs": [inst["website"]]}
+        # every open campus with a confirmed address, as a place of the institution (the main campus is also "address")
+        places = [{"@type": "Place", "name": c["name"], "address": {"@type": "PostalAddress", "streetAddress": c["address"], "addressLocality": c.get("city"),
+                                                                    "addressRegion": "ON", "postalCode": c.get("postal_code"), "addressCountry": "CA"},
+                   **({"geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}} if c.get("pin") else {})}
+                  for c in inst["campuses"] if c.get("address") and c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS]
+        if len(places) > 1:
+            ld["location"] = [{k: ({kk: vv for kk, vv in v.items() if vv} if isinstance(v, dict) else v) for k, v in p.items()} for p in places]
+        if inst.get("language") in ("English", "French"):
+            ld["knowsLanguage"] = "en" if inst["language"] == "English" else "fr"
+        elif inst.get("language") == "bilingual":
+            ld["knowsLanguage"] = ["en", "fr"]
         if main.get("address"):
             ld["address"] = {"@type": "PostalAddress", "streetAddress": main["address"], "addressLocality": main.get("city"), "addressRegion": "ON",
                              "postalCode": main.get("postal_code"), "addressCountry": "CA"}
@@ -1252,11 +1306,14 @@ class Site:
         where = main.get("city") or ""
         self.render(f"{t}/{inst['id']}/index.html", "postsecondary.html", page_kind="post-secondary", map=bool(pins),
                     title=_("{name} ({kind})", name=name, kind=kind_name.lower() if i18n.CURRENT.lang == "en" else kind_name),
-                    description=clip(_("{name}, a public {type} in Ontario: its campuses, students each year, graduate outcomes and OSAP loan default rate, each from Ontario’s published data.",
+                    description=clip(_("{name}, a public {type} in Ontario: its campuses, students and what they study, graduate outcomes and OSAP loan repayment, each from Ontario’s and Statistics Canada’s published data.",
                                        name=name, type=_("college") if t == "college" else _("university")), 160),
                     crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, kpis=kpis, ougs=ougs,
+                    study=self.ps_study_view(inst), staff=self.ps_staff_view(inst), sma_url=self.SMA_URL, dli_url=self.DLI_URL,
+                    osap_programs=[{**p, "label": _(p["program"]) if inst["type"] == "university" else p["program"]} for p in ((inst.get("osap") or {}).get("programs") or [])],
+                    aliases=[a for a in (inst.get("aliases") or []) if a not in (name, inst.get("legal_name"))],
                     campuses=listed, other_sites=other_sites, ps_meta=self.ps_meta, src=self.sources,
                     unpinned=[c for c in listed if c["status"] == "open" and not c["pin"]],
                     map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins, "maxZoom": 13}, separators=(",", ":")).replace("</", "<\\/"))
@@ -1292,7 +1349,7 @@ class Site:
         out = []
         for i in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
             places = sorted({c["city"] for c in i["campuses"] if c.get("city") and c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS})
-            out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": i.get("legal_name") or None, "p": places})
+            out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": " · ".join(x for x in [i.get("legal_name")] + list(i.get("aliases") or []) if x) or None, "p": places})
         for r in out:
             for k in ("nf", "a"):
                 if r[k] is None:

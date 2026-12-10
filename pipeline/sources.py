@@ -403,7 +403,7 @@ DATASETS: dict[str, dict] = {
         "publisher": "Ontario Ministry of Colleges and Universities (OSAP)",
         "landing": "https://osap.gov.on.ca/OSAPPortal/en/PlanYourEducation/ChooseaCareerSchoolProgram/POCONT1_096897",
         "licence": ("No licence stated (© King's Printer for Ontario). Published openly by OSAP for students choosing a school; used with the site owner's approval", "https://osap.gov.on.ca/OSAPPortal/en/PlanYourEducation/ChooseaCareerSchoolProgram/POCONT1_096897"),
-        "used_for": "Added for families: the share of each college's and university's former OSAP borrowers in default on their student loans, next to the rate for all Ontario colleges or universities (2023 rates).",
+        "used_for": "Added for families: the share of each college's and university's former OSAP borrowers in default on their student loans, and the share who used the Repayment Assistance Plan, next to the rates for all Ontario colleges or universities (2021 to 2023), and the 2023 rates by program (colleges) or program area (universities).",
         "status": "used",
         "licence_status": "no-licence-stated",
         "cadence": "Yearly",
@@ -430,6 +430,51 @@ DATASETS: dict[str, dict] = {
         "status": "used",
         "licence_status": "facts-only",
         "cadence": "Checked by hand each year",
+    },
+    "statcan_psis_enrol": {
+        "brief_no": 36,
+        "title": "Postsecondary enrolments by institution (PSIS)",
+        "publisher": "Statistics Canada",
+        "landing": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710027701",
+        "licence": STATCAN,
+        "used_for": "Added for families: full-time and part-time students at each public college and university, next to all Ontario colleges or universities (the Ministry's files count headcount without that split).",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each November",
+    },
+    "statcan_psis_grads": {
+        "brief_no": 37,
+        "title": "Postsecondary graduates by institution (PSIS)",
+        "publisher": "Statistics Canada",
+        "landing": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710023301",
+        "licence": STATCAN,
+        "used_for": "Added for families: credentials each college and university awarded in a year, by level (certificate, diploma, bachelor's, master's, doctoral) and by STEM and BHASE grouping, next to all Ontario colleges or universities.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each November",
+    },
+    "statcan_ucass": {
+        "brief_no": 38,
+        "title": "Full-time teaching staff at Canadian universities (FT-UCASS)",
+        "publisher": "Statistics Canada",
+        "landing": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710010801",
+        "licence": STATCAN,
+        "used_for": "Added for families: each university's full-time teaching staff by rank and their median salary, and full-time students per full-time teaching staff member (with the enrolment table), next to all Ontario universities.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each November",
+    },
+    "sma_university": {
+        "brief_no": 39,
+        "title": "College and University Strategic Mandate Agreements: historical data, targets and results",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "college-and-university-strategic-mandate-agreements-historical-data-targets-and-results",
+        "ckan_id": "college-and-university-strategic-mandate-agreements-historical-data-targets-and-results",
+        "licence": ("Ontario.ca terms of use (not an open licence)", "https://www.ontario.ca/page/terms-use"),
+        "used_for": "Skipped: the only per-university graduation rates (2016-17 to 2018-19, posted May 2021 and not updated) are published under Ontario.ca's terms of use, not the Open Government Licence, and its earnings and experiential-learning metrics have no values. University pages link to it instead of copying it.",
+        "status": "skipped",
+        "licence_status": "link-only",
+        "cadence": "Not updated since May 2021",
     },
     "attendance": {
         "brief_no": 11,
@@ -644,8 +689,10 @@ def all_resources() -> list[dict]:
         out.append({**r, "dataset": "college_kpi"})
     out.append({**COLLEGE_GRAD_RESOURCE, "dataset": "college_grad_rate"})
     out.append({**OUGS_RESOURCE, "dataset": "ougs"})
-    for r in OSAP_RESOURCES:
+    for r in OSAP_RESOURCES + OSAP_PROGRAM_RESOURCES:
         out.append({**r, "dataset": "osap_default"})
+    for r in STATCAN_PS_RESOURCES:
+        out.append({**r, "dataset": {"enrol": "statcan_psis_enrol", "grads": "statcan_psis_grads", "ucass": "statcan_ucass"}[r["key"]]})
     out.append({**BPS_ENERGY_RESOURCE, "dataset": "bps_energy"})
     out.append({**PS_PAGES_RESOURCE, "dataset": "ps_pages"})
     return out
@@ -826,9 +873,24 @@ OUGS_RESOURCE = dict(
     url="https://data.ontario.ca/dataset/c8835c55-47ad-46b7-ab82-2e64e05679ed/resource/34514ae3-927c-4510-a727-f18c4177f3d8/download/ontario_university_graduate_survey_en.xlsx",
     note="Where 10 or fewer graduates answered, the Ministry shows 'x'; shown here as not published.",
 )
+OSAP_URL = "https://osap.gov.on.ca/native/{}"
+# By institution, one workbook per sector and year (the latest year first: pipeline/postsecondary.py shows it, and the
+# earlier years as a trend). Names change between years (UOIT, Ryerson); each spelling is in institutions.json
+# (names.osap and osap_also). The 2021 page links the Open Government Licence – Ontario; 2022 and 2023 state none.
 OSAP_RESOURCES = [
-    dict(id="osap-default-2023-colleges", year="2023", label="2023, colleges", url="https://osap.gov.on.ca/native/POCONT1_096684", sheet="Colleges by Institution"),
-    dict(id="osap-default-2023-universities", year="2023", label="2023, universities", url="https://osap.gov.on.ca/native/POCONT1_096685", sheet="Universities by Institution"),
+    dict(id="osap-default-2023-colleges", year="2023", type="college", label="2023, colleges", url=OSAP_URL.format("POCONT1_096684"), sheet="Colleges by Institution"),
+    dict(id="osap-default-2023-universities", year="2023", type="university", label="2023, universities", url=OSAP_URL.format("POCONT1_096685"), sheet="Universities by Institution"),
+    dict(id="osap-default-2022-colleges", year="2022", type="college", label="2022, colleges", url=OSAP_URL.format("POCONT1_086430"), sheet="Colleges by Institution"),
+    dict(id="osap-default-2022-universities", year="2022", type="university", label="2022, universities", url=OSAP_URL.format("POCONT1_086428"), sheet="Universities by Institution"),
+    dict(id="osap-default-2021-colleges", year="2021", type="college", label="2021, colleges", url=OSAP_URL.format("POCONT1_075904"), sheet="Colleges by Institution",
+         note="The 2021 page links the Open Government Licence – Ontario."),
+    dict(id="osap-default-2021-universities", year="2021", type="university", label="2021, universities", url=OSAP_URL.format("POCONT1_075902"), sheet="Universities by Institution",
+         note="The 2021 page links the Open Government Licence – Ontario."),
+]
+# By program (colleges) or program area (universities) within each institution (latest year only)
+OSAP_PROGRAM_RESOURCES = [
+    dict(id="osap-default-2023-colleges-programs", year="2023", type="college", label="2023, colleges by program", url=OSAP_URL.format("POCONT1_096680"), sheet="Colleges by Program"),
+    dict(id="osap-default-2023-universities-programs", year="2023", type="university", label="2023, universities by program", url=OSAP_URL.format("POCONT1_096681"), sheet="Universities by Program"),
 ]
 BPS_ENERGY_RESOURCE = dict(
     id="bps-energy-2024", year="2024",
@@ -840,6 +902,41 @@ PS_PAGES_RESOURCE = dict(
     url="https://github.com/hackmods/ontario-school-finder/blob/main/site/post-secondary/institutions.json", retrieved="2026-12-08",
     note="Each campus address names the page it was read on and the date; a second reader re-read each page.",
 )
+
+# Statistics Canada tables for colleges and universities (pipeline/ps_statcan.py), read from the "download selected
+# data" CSV filtered to Ontario institutions. Member ids are Statistics Canada's own (from each table's metadata,
+# getCubeMetadata); they differ between tables (Hearst is 260 in one, 261 in another). The build checks each
+# institution's label, so a change of id or name stops it.
+STATCAN_DL = ("https://www150.statcan.gc.ca/t1/tbl1/en/dtl!downloadDbLoadingData-nonTraduit.action?pid={pid}&latestN={n}"
+              "&startDate=&endDate=&csvLocale=en&selectedMembers={members}&checkedLevels=")
+
+
+def statcan_url(pid: str, members: list[list[int]], latest_n: int) -> str:
+    import json as _json
+    from urllib.parse import quote as _quote
+    return STATCAN_DL.format(pid=pid, n=latest_n, members=_quote(_json.dumps(members, separators=(",", ":"))))
+
+
+_PSIS_ON = [125] + list(range(126, 147)) + list(range(147, 175))  # Ontario, then its universities and colleges
+STATCAN_PS_RESOURCES = [
+    dict(id="statcan-37100277", key="enrol", pid="3710027701", year="2024/2025", label="table 37-10-0277-01, Ontario institutions",
+         url=statcan_url("3710027701", [_PSIS_ON + [259, 260], [1], [1], [1], [1, 2, 3], [1, 2, 3], [1], [1]], 1),
+         landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710027701",
+         dims=["Field of study", "Program type", "Credential type", "Institution type", "Registration status", "Status of student in Canada", "Gender"],
+         label_dim=0, ontario=125,
+         note="Full-time and part-time students at each institution in the fall. Counts are randomly rounded to a multiple of 3."),
+    dict(id="statcan-37100233", key="grads", pid="3710023301", year="2024", label="table 37-10-0233-01, Ontario institutions",
+         url=statcan_url("3710023301", [_PSIS_ON + [260, 261], [1, 3, 4, 5, 6, 7], [1, 2, 3], list(range(1, 15)), [1], [1]], 1),
+         landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710023301",
+         dims=["International Standard Classification of Education (ISCED)", "Institution type", "Classification of Instructional Programs, STEM and BHASE groupings", "Status of student in Canada", "Gender"],
+         label_dim=0, ontario=125,
+         note="Credentials awarded in the calendar year, by level and by STEM and BHASE grouping. Counts are randomly rounded to a multiple of 3."),
+    dict(id="statcan-37100108", key="ucass", pid="3710010801", year="2024/2025 and 2025/2026", label="table 37-10-0108-01, Ontario universities",
+         url=statcan_url("3710010801", [[1], list(range(35, 60)), [2, 5, 8, 9, 10, 11], [1, 4]], 2),
+         landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710010801",
+         dims=["Institution", "Rank", "Statistics"], label_dim=1, ontario=None,
+         note="Full-time teaching staff by rank and their median salary. Universities with a medical school are read 'including medical and dental'."),
+]
 
 # Board columns of the EFIS financial-statement file, by name -> Ministry board number.
 # Checked by hand 2026-11-26 (65 names match the Ministry list exactly; the rest are abbreviations).

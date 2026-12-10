@@ -19,8 +19,12 @@ export function searchPostSecondary(list, q) {
   if (!real.length) return { names: [], places: [], generic: true };
   const starts = (text) => { const ws = norm(text).split(/[^a-z0-9]+/); return real.every((w) => ws.some((x) => x.startsWith(w))); };
   const qn = real.join(" ");
-  const names = list.filter((r) => [r.n, r.nf, r.a].some((x) => x && (starts(x) || norm(x).includes(qn))));
-  const places = list.filter((r) => !names.includes(r) && (r.p || []).some((p) => norm(p).split(/[^a-z0-9]+/).filter(Boolean).join(" ") === qn));
+  const hit = (x) => x && (starts(x) || norm(x).includes(qn));
+  const isPlace = (r) => (r.p || []).some((p) => norm(p).split(/[^a-z0-9]+/).filter(Boolean).join(" ") === qn);
+  // r.a holds legal and former names ("Queen's University at Kingston", "UOIT"): a match there that is only one of
+  // the institution's towns is a place match, so "Kingston" keeps the schools first
+  const names = list.filter((r) => [r.n, r.nf].some(hit) || (hit(r.a) && !isPlace(r)));
+  const places = list.filter((r) => !names.includes(r) && isPlace(r));
   return { names, places, generic: false };
 }
 

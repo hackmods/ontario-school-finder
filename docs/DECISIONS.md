@@ -227,6 +227,43 @@ Method, rules and how to refresh, correct, take down or add a school: [first-nat
 - **Counts are split:** "<provincial> + <N> First Nation" everywhere; provincial numbers didn't change
   (`scripts/diff_provincial.py`).
 
+## Colleges and universities: audit (2026-12-09)
+
+An outside audit of the Ontario Tech page proposed eight workstreams. Each claim was checked against the files and
+pages themselves before anything was built (owner's request: implement what checks out).
+
+- **Done.** Ontario Tech's downtown Oshawa location (its own pages, second-read; the Ministry counts its students
+  with the North Oshawa location, so it is marked "counted with" and never double-counted). Legal names that differ
+  from the brand (UOIT, Western, Queen's, OCAD U, NOSM U), each from the statute or the institution's page, and
+  former names in search (UOIT, Ryerson). Language of instruction for 13 more universities, each from a page that
+  states it. From files already read: field of study, level, gender, mother tongue and citizenship (university
+  enrolment file); Repayment Assistance Plan usage and 2021-2022 years, and rates by program or program area (OSAP; the college sheet's French names arrive as UTF-8 read as code page 850 and are repaired, or the build stops). New, all
+  Statistics Canada Open Licence: full-time and part-time students (37-10-0277-01), credentials awarded by level and
+  STEM/BHASE (37-10-0233-01), and universities' full-time teaching staff (37-10-0108-01), read as filtered CSVs (the
+  full enrolment table is 921 MB). The page now says where university graduation rates are, instead of "no data".
+- **Found on the way: the Ministry's university count is full-time.** Its file says "fall term headcount", but at 22
+  of 23 universities it is within 1% of Statistics Canada's full-time count (37-10-0277-01) and 7-40% below the
+  full-time and part-time total (NOSM is 1.3% off because its Ministry total is a minimum). The campus table already
+  said "full-time students"; methodology now says the count tracks the full-time figure, each page notes it where
+  the two agree, and a built-data test keeps the claim true. Asking the Ministry would settle the definition.
+- **Not done: the audit's claim was wrong or the source isn't open.**
+  - *SMA graduation rate, earnings, experiential learning:* the dataset is under Ontario.ca's terms of use, not the
+    Open Government Licence; it has graduation rates for 2016-17 to 2018-19 only, and no values for earnings or
+    experiential learning. Linked, not copied (same rule as before).
+  - *OUGS program-related employment and discipline rows:* the open workbook has them for Ontario as a whole only.
+  - *Average OSAP debt by institution:* the open file is by sector only (to 2012-13).
+  - *IRCC DLI numbers and PGWP eligibility:* a canada.ca web page under its terms (non-commercial reproduction), no
+    open dataset; linked from each page.
+  - *Ontario Tech's language of instruction:* none of its pages states it (see HANDOFF).
+  - *Facility data from the energy file:* Ontario Tech's buildings are filed under "Durham College & University of
+    Ontario Institute of Technology", so per-university floor area would mislead.
+  - *Operating and capital grants:* open files stop at 2012-13 and 2015-16.
+- **Ready next steps (not in this pass; probes in `scripts/ps_t3010.py` and `scripts/ps_orf.py`).** CRA T3010 charity returns (open, OGL – Canada; every university files one,
+  BNs found) need plausibility gates first: Algoma reports receipted gifts of about $259M against $304M revenue,
+  UOF's federal and provincial lines look swapped, and Windsor's 2024 and 2025 lines are identical. Ontario Research
+  Fund awards (OGL, per project, lead institution). K-12 items from the audit not yet on school pages: secondary
+  course enrolment, facility condition, Statistics Canada's Proximity Measures and deprivation index.
+
 ## Colleges and universities (2026-12-08)
 
 Method, files and the yearly refresh: [post-secondary.md](post-secondary.md).
