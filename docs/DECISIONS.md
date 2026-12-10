@@ -442,3 +442,16 @@ person to read ontario.ca (J5, J10); nothing was built for them.
   sections together. Statistics Canada is the licence (Open Licence) of all three; sources are listed with their published month.
 - **New source key `statcan_rais`** (brief 44) with `STATCAN_RAIS_RESOURCES`; French names of the trade groups are Statistics Canada's own
   (`site/i18n/fr/apprenticeships.json`).
+
+## Playbook, and missing French fails the gate (2026-12-10)
+
+- **docs/PLAYBOOK.md** collects what the December 2026 audit learnt: the standards every change keeps, the sources already
+  wired (tables, ids, licences, refresh dates), the two-reader workflow and its field shapes, the calculations this site
+  makes and how they are labelled, the traps that cost time, and the scripts worth knowing. Keep it current: a lesson
+  learnt the hard way goes there in the same PR.
+- **scripts/two-reader-merge.mjs** merges second-read fee links or partner-campus KPIs into `institutions.json`, with
+  reader and checker names and dates, refusing a campus name that does not match exactly and any write that would
+  reformat the file. It reproduces the audit's two merges exactly.
+- **check.sh now fails on missing French**: `scripts/i18n-coverage.mjs` (strings in templates, scripts and Python) and a
+  non-empty `site/i18n/missing-fr.txt` (strings a page fell back to English for). Before, both were read by hand and
+  three fee-link strings slipped through because no page rendered them until the data arrived.
