@@ -7,7 +7,7 @@ const UNIVERSITY = "/university/mcmaster-university/";
 const noSpill = (page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
 for (const [kind, url] of [["college", COLLEGE], ["university", UNIVERSITY]]) {
-  test(`${kind} page: What it costs gives the Ontario average, its source, and the OSAP estimator, and no fee link while unchecked`, async ({ page }) => {
+  test(`${kind} page: What it costs gives the Ontario average, its source, the OSAP estimator, and its own fee page once a second reader has checked it`, async ({ page }) => {
     await page.goto(url);
     const costs = page.locator("#costs");
     await expect(costs.locator("h2")).toHaveText("What it costs");
@@ -20,9 +20,10 @@ for (const [kind, url] of [["college", COLLEGE], ["university", UNIVERSITY]]) {
     await expect(page.locator("#src-statcan-37100045")).toHaveCount(1);
     await expect(costs.locator('a[href="https://osap.gov.on.ca/AidEstimator2627Web/"]')).toHaveCount(1);
     await expect(costs).toContainText("Ontario government’s own estimate of student aid for 2026-27");
-    // no fee page has been checked by a second reader: no fee link, and no empty card
-    await expect(costs.locator("#aid a")).toHaveCount(1);
-    await expect(costs).not.toContainText("Fees at ");
+    // both have a fee page read by one reader and checked by a second (institutions.json), so the link shows with its dates
+    await expect(costs.locator("#aid a", { hasText: "Fees at " })).toHaveCount(1);
+    await expect(costs.locator("#aid a", { hasText: "Fees at " })).toHaveAttribute("href", /^https:\/\//);
+    await expect(costs).toContainText("checked by a second reader on");
     if (kind === "college") await expect(costs).toContainText("Most college programs are diplomas and certificates");
     else await expect(costs).not.toContainText("Most college programs are diplomas");
     expect(await noSpill(page)).toBe(true);
@@ -114,4 +115,12 @@ test.describe("Colleges and universities index", () => {
       }
     });
   }
+});
+
+test("an institution whose fee page no one could read shows no fee link and no empty card", async ({ page }) => {
+  await page.goto("/university/brock-university/");
+  const costs = page.locator("#costs");
+  await expect(costs.locator('a[href="https://osap.gov.on.ca/AidEstimator2627Web/"]')).toHaveCount(1);
+  await expect(costs).not.toContainText("Fees at ");
+  await expect(costs).not.toContainText("checked by a second reader");
 });
