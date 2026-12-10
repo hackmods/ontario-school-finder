@@ -1099,7 +1099,9 @@ def build_sources_table(manifest: dict) -> dict:
             "source_id": res["id"], "dataset": res["dataset"], "brief_no": ds["brief_no"],
             "title": ds["title"] + (f" ({res.get('label') or res['year']})" if (res.get("label") or res.get("year")) else ""),
             "publisher": ds["publisher"], "url": url, "landing": ds["landing"],
-            "licence": ds["licence"][0], "licence_url": ds["licence"][1], "licence_status": ds["licence_status"], "retrieved": retrieved,
+            # a file can carry its own licence (the 2021 OSAP rates link the OGL; later years don't)
+            "licence": res.get("licence", ds["licence"])[0], "licence_url": res.get("licence", ds["licence"])[1],
+            "licence_status": res.get("licence_status", ds["licence_status"]), "retrieved": retrieved,
             # "year" is the period the file describes (reference period); "retrieved" is only when we downloaded it
             "year": res.get("year"), "release": res.get("release"), "historical": bool(ds.get("historical")),
             "note": res.get("note", "") + (f" {m['note']}" if m.get("note") else ""),

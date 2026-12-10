@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-10 18:47 UTC in 605 s.
+Generated 2026-12-10 19:27 UTC in 173 s.
 
 ## Output
 
@@ -220,6 +220,7 @@ Left out of the statcan file on purpose:
 | childcare-2026-09 | 6355 | active licensed sites (snapshot 2026-09-30) | 2026-12-04 | https://data.ontario.ca/dataset/7efd8b4b-cc63-4337-a551-c940a346605b/resource/2b81313c-9ada-4680-abba-4470ec386a2e/download/child_care_facilities_open_data_sep_2026.xlsx |
 | fsa-boundary-2021 | 520 | Ontario FSA polygons | 2026-12-04 | https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Forward_Sortation_Area_(FSA)_Boundaries_2021/FeatureServer/0 |
 | census-2021-fsa | 520 | FSAs with census figures (of 520) | 2026-12-04 | https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/dataflow/STC_CP/DF_FSA/1.0 |
+| fsa-boundary-2021 | 520 | FSAs with a density calculated from the boundary file's land area | 2026-12-04 | https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Forward_Sortation_Area_(FSA)_Boundaries_2021/FeatureServer/0 |
 | transitions-provincial-2026 | 7 | Grade 9 cohorts (Ontario) | 2026-12-10 | https://data.ontario.ca/dataset/66561997-d844-454d-bb0c-dbca0a8af7aa/resource/d3f40ea8-0823-4c58-8bed-46aa4585b832/download/open_data_-_prov_-_english_-_july_2026.txt |
 | transitions-regional-2026 | 5 | regions (latest cohort) | 2026-12-10 | https://data.ontario.ca/dataset/66561997-d844-454d-bb0c-dbca0a8af7aa/resource/f650b325-3eab-4349-80cb-8983ecd42a02/download/open_data_-_reg_-_english_-_july_2026.txt |
 | college-enrol-2024-25 | 24 | public colleges (campuses checked against the records) | 2026-12-10 | https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx |
@@ -241,7 +242,7 @@ Left out of the statcan file on purpose:
 ## Notes
 
 - FSA boundaries: Statistics Canada's download site blocked automated access (fsa-boundary-2021: https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip is blocked for automated downloads (HTTP 403, browser/security check). Not bypassing it.). Used Esri Canada's open republication of the same 2021 file: https://www.arcgis.com/home/item.html?id=aa8cbc1d6c0e47c7b08613d72c0c95b3
-- Population density: the Census Profile gives none for FSAs, so 520 FSAs show population ÷ the boundary file's land area (LANDAREA), labelled as calculated by this site.
+- Population density: the Census Profile gives none for FSAs, so postal-area pages show population ÷ the boundary file's land area (LANDAREA), labelled as calculated by this site.
 
 ## Coordinates
 
@@ -924,7 +925,7 @@ Drawn only for regular schools families attend by neighbourhood. Not drawn: imme
 
 ## Licences of the files used
 
-Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Published openly by the government, no licence stated: 9 files; Open licence: 84 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
+© King’s Printer for Ontario: reproduced for non-commercial use, as published: 6 files; Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Ontario law: reproduced accurately, © King’s Printer for Ontario: 1 files; Published openly by the government, no licence stated: 1 files; Open licence: 85 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
 
 ## Programs (French as a second language, SHSM)
 

@@ -55,7 +55,7 @@ or data change. Deploys go through `scripts/publish.sh` from a checkout level wi
 |---|---|---|
 | J1 | Register or fix `ontarioschoolfinder.com`, redirect to `.ca` | nothing in code |
 | J2 | Email Publications Ontario about non-commercial use and charts | relying on `crown-ontario-nc` long term |
-| J3 | Read the SMA dataset's catalogue record: which terms it names | E3 |
+| J3 | ~~Read the SMA dataset's catalogue record~~ done through the CKAN API on 2026-12-10: Ontario.ca Terms of Use | E3 (step 3) |
 | J4 | Read the ontario.ca release on 2026 tuition and OSAP changes, send the URL | "What changed in 2026" box (G3, H2) |
 | J5 | Read KPI pages that refuse automated reading; ontariocolleges.ca and OUAC dates | parts of G1, H3 |
 | J6 | Read the CMHC licence agreement in full | G4 rent |
