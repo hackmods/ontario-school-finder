@@ -65,16 +65,26 @@ satisfaction_rate, graduation_rate}`; university `kpi_page`.
 | PSIS enrolment / graduates, FT-UCASS staff | StatCan 37-10-0277-01, 37-10-0233-01, 37-10-0108-01 | `pipeline/ps_statcan.py` | Filtered "download selected data" CSV |
 | Earnings by field, 2 and 10 years after | StatCan 37-10-0281-01, 37-10-0285-01 | `pipeline/ps_earnings.py` | CIP 2-digit families; always "not this institution's" |
 | Tuition averages | StatCan 37-10-0045-01 (by level), 37-10-0003/-0004/-0005/-0006-01 (by field) | `pipeline/ps_tuition.py` | Degree programs only; 2026/2027 preliminary; totals must equal levels |
+| Apprenticeship registrations, certifications | StatCan RAIS 37-10-0219-01, 37-10-0220-01 | `pipeline/ps_apprenticeship.py` | Records, not people; random rounding; no Red Seal split; 37-10-0023/-0024/-0079 are archived |
 | College approved programs | Ministry program list | `pipeline/postsecondary.py`, `scripts/merge-program-lists.mjs` | "Approved is not offered" |
 | Fee pages | each institution's own site, two readers | `institutions.json` | 35 of 47 (2026-12-10) |
 | Partner-campus KPIs | each college's own KPI page, two readers | `institutions.json` campus `kpi` | 8 campuses at 5 colleges (2026-12-10) |
+| Credit transfer | ONTransfer (ONCAT) | `postsecondary.html`, guide | Link only; licence unchecked |
+| Skilled trades | Skilled Trades Ontario trade directory | guide | Link only |
 | OSAP aid estimator | https://osap.gov.on.ca/AidEstimator2627Web/ | `_costs.html` | Link only; the URL carries the year |
 | International enrolment context | StatCan The Daily, 2026-10-01 (dq261001a) | `_ps_trends.html` | Paraphrased with a link |
 
 Link-only, never copied: ontariocolleges.ca, OUAC, CUDO, ONTransfer, Job Bank (see plan §G12). Waiting on the owner:
 CMHC rent (licence, J6), the 2026 tuition and OSAP change (J4), OUGS form-only site (J5).
 
-Each September: re-run `scripts/ps_statcan_members.py` (tuition flips from preliminary; new earnings cohorts).
+Refresh calendar: each September re-run `scripts/ps_statcan_members.py` (tuition flips from preliminary; new earnings
+cohorts); each December update `year` in `STATCAN_RAIS_RESOURCES` when the next RAIS year is out (the build stops if the
+two tables disagree). `ps_statcan_members.py` does not check the RAIS tables yet.
+
+**Adding a Statistics Canada table:** confirm the id and dimensions with `getCubeMetadata` first (archived tables keep
+their pages), copy `ps_tuition.py` or `ps_apprenticeship.py`, pick each cell by member id and check the member's name,
+add a fixture pytest (changed columns → `SchemaChanged`; `x`/`..`/`F` → `None` with the reason), and give the source a
+`brief_no` no other branch uses (`grep brief_no pipeline/sources.py` on every open branch).
 
 ## 5. Calculations this site makes (and labels)
 
@@ -117,10 +127,16 @@ Each September: re-run `scripts/ps_statcan_members.py` (tuition flips from preli
   `scripts/serve.py` before chasing it.
 - `check.sh` rewrites `evidence/*.png`; commit them when the page changed on purpose, restore them otherwise.
 
+**Styling**
+- Give a new table or block its own class. Reusing a class another page's test selects (`.ps-ladder`) breaks that
+  test in strict mode, or quietly restyles both.
+
 **Data**
 - A record field that is null everywhere hides its own bugs (no French, untested display). Test the display from a
   fixture, and re-run the gate the day real values arrive.
 - When a worker builds and another agent researches in parallel, agree the field shape in both briefs up front.
+- Stacked branches that each add a dated section to `DECISIONS.md`, `HANDOFF.md`, `whats-new.json` and a plan row
+  conflict on every rebase: keep both sides, newest What's new entry first, and rewrite the plan rows by hand.
 
 ## 7. Scripts worth knowing
 
