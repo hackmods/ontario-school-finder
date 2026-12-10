@@ -1,0 +1,15 @@
+{#- Ontario's average tuition for degree programs (Statistics Canada), shown the same way on every college and university page and in the After high school guide.
+    Always labelled "Ontario average, degree programs, {year}": it is never one institution's fee. -#}
+{%- macro cell(c) %}{% if c.value is not none %}<strong class="tnum big">{{ c.value|money }}</strong>{% else %}<span class="muted small">{{ c.note }}</span>{% endif %}{% endmacro -%}
+{%- macro tuition_table(tu) -%}
+<table class="ps-tuition">
+  <caption class="visually-hidden">{{ _("Ontario average tuition for degree programs, {year}, by level of study and student status", year=tu.year) }}</caption>
+  <thead><tr><td></td><th scope="col" class="n">{{ _("Canadian students") }}</th><th scope="col" class="n">{{ _("International students") }}</th></tr></thead>
+  <tbody>{% for r in tu.rows %}
+    <tr><th scope="row">{{ r.label }}</th><td class="n" data-label="{{ _('Canadian students') }}">{{ cell(r.canadian) }}</td><td class="n" data-label="{{ _('International students') }}">{{ cell(r.international) }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{%- endmacro -%}
+{%- macro tuition_label(tu) -%}
+<span class="period">{{ _("Ontario average, degree programs, {year}", year=tu.year) }}</span>{% if tu.preliminary %} <span class="period">{{ _("preliminary") }}</span>{% endif %}
+{%- endmacro -%}

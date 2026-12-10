@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon -%}
 {%- from "_sources.html" import source_groups -%}
+{%- from "_costs.html" import tuition_table, tuition_label -%}
 {%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
 {%- macro sh(v) -%}{% if v is none %}—{% else %}{{ pct(v) }}{% endif %}{%- endmacro -%}
 {%- macro bar(v, o) -%}<span class="ps-bar" aria-hidden="true"><i style="width:{{ [v or 0, 100]|min }}%"></i>{% if o is not none %}<b style="left:{{ [o, 100]|min }}%"></b>{% endif %}</span>{%- endmacro -%}
@@ -28,6 +29,7 @@
     <a href="#students">{{ _("Students") }}</a>
     {% if study %}<a href="#study">{{ _("What students study") }}</a>{% endif %}
     <a href="#outcomes">{{ _("Graduates") }}</a>
+    <a href="#costs">{{ _("What it costs") }}</a>
     <a href="#osap">{{ _("Student loans") }}</a>
     {% if staff %}<a href="#staff">{{ _("Teaching staff") }}</a>{% endif %}
     <a href="#not-published">{{ _("Not published") }}</a>
@@ -280,6 +282,35 @@
     </ul>
     <p class="small muted">{{ _("Calculated by this site from Statistics Canada’s table of Ontario graduates’ earnings: the three fields with the most {things} here that the table reports separately, each matched to Statistics Canada’s category for {match}. The figure is the median employment income of Ontario graduates who reported employment income that year, in 2024 dollars rounded to the nearest $100, leaving out graduates who were full-time students that year. Many things besides the field and the credential shape what a graduate earns, and graduates of one institution may earn more or less than all Ontario graduates.", things=_("approved programs") if college else _("enrolled students"), match=_("the credential most common among this college’s approved programs in that field") if college else _("an undergraduate degree")) }} <a class="ref" href="#src-{{ earn.source_id }}">{{ _("source") }}</a></p>
     {% endif %}
+  </div>
+</section>
+
+<section class="block" id="costs">
+  <div class="wrap">
+    <h2>{{ _("What it costs") }}</h2>
+    <p class="block-intro">{{ _("Fees differ by program and by institution. This site shows the Ontario average that Statistics Canada publishes, and links to the aid estimator; for {name}’s own fees, use its fee page.", name=name) }}</p>
+    <div class="grid ps-kpis ps-costs">
+      {% if tuition %}
+      <div class="card" id="tuition" data-costs="tuition">
+        <h3 style="font-size:1rem">{{ _("Average tuition in Ontario") }}</h3>
+        <p style="margin:0 0 8px">{{ tuition_label(tuition) }}</p>
+        {{ tuition_table(tuition) }}
+        <p class="small muted" style="margin:8px 0 0">{{ _("The average fee for degree programs at Ontario’s colleges and universities, for the {year} academic year, in current dollars. It is not {name}’s fee. It is weighted by enrolment, before financial aid and tax credits, and the graduate averages leave out MBA programs.", year=tuition.year, name=name) }}{% if tuition.preliminary %} {{ _("Statistics Canada calls the {year} figures preliminary.", year=tuition.year) }}{% endif %}
+          <span class="period">{{ _("published {month}", month=tuition.published_label) }}</span> <a class="ref" href="#src-{{ tuition.source_id }}">{{ _("source") }}</a></p>
+        {% if college %}<p class="small" style="margin:8px 0 0">{{ _("These averages are for degree programs. Most college programs are diplomas and certificates, so the college’s own fee page is the place to check.") }}</p>{% endif %}
+      </div>
+      {% endif %}
+      <div class="card" id="aid" data-costs="aid">
+        <h3 style="font-size:1rem">{{ _("Fees and financial aid") }}</h3>
+        <div class="chips">
+          {% if fees and fees.url %}<a class="chip" href="{{ fees.url }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Fees at {name}", name=name) }}</a>{% endif %}
+          {% if fees and fees.intl_url %}<a class="chip" href="{{ fees.intl_url }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Fees for international students at {name}", name=name) }}</a>{% endif %}
+          <a class="chip" href="https://osap.gov.on.ca/AidEstimator2627Web/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("OSAP aid estimator, 2026-27") }}</a>
+        </div>
+        {% if fees %}<p class="small muted" style="margin:8px 0 0">{{ _("The institution’s own fee pages, read {read} and checked by a second reader on {checked}. Fees can change; the page itself is the source.", read=fees.read|long_date, checked=fees.checked_on|long_date) }}</p>{% endif %}
+        <p class="small muted" style="margin:8px 0 0">{{ _("The estimator is the Ontario government’s own estimate of student aid for 2026-27. This site links to it and does not copy it.") }}</p>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -1203,6 +1203,8 @@ class Site:
         self.cprog = load(cp) if cp.exists() else None  # the Ministry's approved college programs (pipeline/college_programs.py)
         ep = DATA / "earnings.json"
         self.earn = load(ep) if ep.exists() else None  # Statistics Canada's earnings of Ontario graduates (pipeline/ps_earnings.py)
+        tp = DATA / "tuition.json"
+        self.tuition = load(tp) if tp.exists() else None  # Statistics Canada's Ontario tuition averages, degree programs (pipeline/ps_tuition.py)
         p = DATA / "post-secondary.json"
         if not p.exists():
             return
@@ -1277,6 +1279,29 @@ class Site:
                 note = _("Statistics Canada does not publish this figure.")
             lines.append({**x, "field_label": x["field_fr"] if fr else x["field"], "credential_label": _(self.EARN_A[x["qual"]]), "note": note})
         return {**e, "lines": lines, "published_label": self.ps_published(e["source_id"]), "n_skipped": len(e["skipped"])}
+
+
+
+    def tuition_view(self) -> dict | None:
+        """Ontario's average tuition for degree programs (Statistics Canada), the latest academic year: undergraduate and graduate, Canadian
+        and international, and the same four by field of study. Always labelled an Ontario average for degree programs, never an institution's."""
+        t = self.tuition
+        if not t:
+            return None
+
+        by = {x["key"]: x for x in t["levels"]}
+
+        def cell(x):
+            return {"value": x["value"], "note": None if x["value"] is not None else _("Statistics Canada does not publish this figure.")}
+
+        rows = [{"label": _(label), "canadian": cell(by[f"can_{k}"]), "international": cell(by[f"intl_{k}"])} for k, label in (("ug", "Undergraduate"), ("grad", "Graduate"))]
+        names = {r["name"]: r for r in t["fields"]["can_ug"]}
+        intl = {r["name"]: r for r in t["fields"]["intl_ug"]}
+        fields = [{"name": _(n), "canadian": cell(names[n]), "international": cell(intl[n])} for n in names if n in intl]  # Statistics Canada's order, never by amount
+        y = t["year"]
+        return {"year": f"{y[:4]}-{y[-2:]}", "rows": rows, "fields": fields, "preliminary": t["preliminary"], "dollars": t["dollars"],
+                "source_id": t["levels"][0]["source_id"], "published_label": self.ps_published(t["levels"][0]["source_id"]),
+                "field_sources": [(x["key"], x["field_source_id"]) for x in t["levels"]]}
 
     def earnings_ladder(self) -> dict | None:
         """The After high school guide's credential ladder: Ontario median employment income two and ten years after graduating, by credential."""
@@ -1442,7 +1467,7 @@ class Site:
                     crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, kpis=kpis, ougs=ougs,
-                    study=self.ps_study_view(inst), staff=self.ps_staff_view(inst), earn=self.ps_earnings_view(inst),
+                    study=self.ps_study_view(inst), staff=self.ps_staff_view(inst), earn=self.ps_earnings_view(inst), tuition=self.tuition_view(), fees=inst.get("fees"),
                     kpi_published=self.ps_published(((inst.get("kpi") or {}).get("employment") or {}).get("source_id")),
                     ougs_published=self.ps_published((inst.get("ougs") or {}).get("source_id")),
                     kpi_page=inst.get("kpi_page"), osap_last=self.ps_osap_last(inst), osap_saved=month_year((self.sources.get(((inst.get("osap") or {}).get("source_id")) or "") or {}).get("saved")), sma_url=self.SMA_URL, dli_url=self.DLI_URL,
@@ -1456,9 +1481,13 @@ class Site:
         groups = []
         for t, label in (("college", _("Colleges")), ("university", _("Universities"))):
             items = sorted((i for i in self.ps.values() if i["type"] == t), key=lambda i: plain(self.ps_name(i)))
+            # pins: every open campus with a pin (the place its address was found), for the "Near me" sort; tags: the sourced language field only
             groups.append({"type": t, "label": label, "rows": [{"href": self.ps_href(i), "name": self.ps_name(i),
                                                                  "city": next((c["city"] for c in i["campuses"] if c["kind"] == "main"), None),
-                                                                 "language": i.get("language")} for i in items]})
+                                                                 "language": i.get("language"),
+                                                                 "tags": f"{t} {'french' if i.get('language') in ('French', 'bilingual') else ''}".strip(),
+                                                                 "pins": " ".join(f"{c['lon']:.4f},{c['lat']:.4f}" for c in i["campuses"]
+                                                                                  if c.get("pin") and c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS)} for i in items]})
         by_city = defaultdict(list)
         for slug, rows in self.ps_by_city.items():
             for r in rows:
@@ -1592,7 +1621,7 @@ class Site:
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
-                        tr=tr, ladder=self.earnings_ladder(), n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
+                        tr=tr, ladder=self.earnings_ladder(), tuition=self.tuition_view(), n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
                         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
                              "dateModified": (self.meta.get("data_updated") or "")[:10], "author": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
                              "mainEntityOfPage": SITE_URL + i18n.CURRENT.url(f"/guides/{slug}/")}])

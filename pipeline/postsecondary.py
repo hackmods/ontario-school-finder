@@ -475,6 +475,48 @@ def _kpi_page_view(inst: dict) -> dict | None:
     return {"url": kp["url"], "read": kp["read"], "cohort": kp["cohort"], "rate": round(float(kp["rate"]), 1), "years": kp.get("years", 7)}
 
 
+FEES_KEYS = ("fees_url", "fees_intl_url", "fees_read", "fees_read_by", "fees_checked_by", "fees_checked_on")
+
+
+def _fees_problems(inst: dict, today: str) -> list[str]:
+    """An institution's own tuition and fees pages (H1), read by hand: fees_url (and fees_intl_url for international students) with
+    fees_read (the date) and fees_read_by; fees_checked_by (a second reader) and fees_checked_on once re-read. All optional, null until
+    researched; the page shows the link only once a different person has checked it."""
+    where = f"institution {inst.get('id')}: fees"
+    P = []
+    for k in ("fees_url", "fees_intl_url"):
+        if inst.get(k) is not None and not (isinstance(inst[k], str) and URL_RE.match(inst[k])):
+            P.append(f"{where}: expected {k} as a page URL or null, found {inst[k]!r}")
+    for k in ("fees_read_by", "fees_checked_by"):
+        if inst.get(k) is not None and not (isinstance(inst[k], str) and inst[k].strip()):
+            P.append(f"{where}: expected {k} as a name or null, found {inst[k]!r}")
+    has_url = bool(inst.get("fees_url") or inst.get("fees_intl_url"))
+    if has_url:
+        if not _date_ok(inst.get("fees_read"), today):
+            P.append(f"{where}: expected fees_read as the date the page was read (YYYY-MM-DD, not in the future), found {inst.get('fees_read')!r}")
+        if not inst.get("fees_read_by"):
+            P.append(f"{where}: expected fees_read_by (who read the page)")
+    elif any(inst.get(k) for k in ("fees_read", "fees_read_by", "fees_checked_by", "fees_checked_on")):
+        P.append(f"{where}: expected a fees_url (or fees_intl_url) beside the reader and date, found none")
+    if inst.get("fees_checked_by"):
+        if not _date_ok(inst.get("fees_checked_on"), today):
+            P.append(f"{where}: expected fees_checked_on as the date of the second reading (YYYY-MM-DD, not in the future), found {inst.get('fees_checked_on')!r}")
+        if inst.get("fees_checked_by") == inst.get("fees_read_by"):
+            P.append(f"{where}: expected fees_checked_by to be a second reader, found the same person as fees_read_by")
+    elif inst.get("fees_checked_on"):
+        P.append(f"{where}: expected fees_checked_by beside fees_checked_on, found none")
+    return P
+
+
+def _fees_view(inst: dict) -> dict | None:
+    """The fee page links, only once a second reader has checked them (H1). Nothing otherwise: the page shows no card."""
+    if not inst.get("fees_checked_by") or inst["fees_checked_by"] == inst.get("fees_read_by"):
+        return None
+    if not (inst.get("fees_url") or inst.get("fees_intl_url")):
+        return None
+    return {"url": inst.get("fees_url"), "intl_url": inst.get("fees_intl_url"), "read": inst.get("fees_read"), "checked_on": inst.get("fees_checked_on")}
+
+
 def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: dict, today: str | None = None) -> list[str]:
     """Every list accounted for and every record well formed; an empty list means all is well."""
     today = today or date.today().isoformat()
@@ -525,6 +567,7 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
         if inst.get("admissions_url") is not None and not URL_RE.match(str(inst["admissions_url"])):
             P.append(f"{where}: expected an admissions URL or null, found {inst.get('admissions_url')!r}")
         P.extend(_kpi_page_problems(inst, today))
+        P.extend(_fees_problems(inst, today))
         if inst.get("language") not in LANGUAGES:
             P.append(f"{where}: expected language English, French, bilingual or null, found {inst.get('language')!r}")
         if inst.get("language") and (why := _source_ok(inst.get("language_source"), today)):
@@ -863,6 +906,7 @@ def build(fsa_gdf, log=print) -> dict:
             "ougs": _ougs_view(ougs, inst["names"].get("ougs")) if t == "university" else None,
             "osap": _osap_view(osap, inst),
             "kpi_page": _kpi_page_view(inst),
+            "fees": _fees_view(inst),
             "detail": ps_detail.view(detail, nm, univ_names) if t == "university" else None,
         })
     ps_statcan.attach(sc, records, out)
@@ -952,6 +996,7 @@ def finish(institutions: list[dict], src_table: dict) -> None:
             used.add(sources.FSA_RESOURCE["id"])
         if inst.get("earnings"):
             used.add(inst["earnings"]["source_id"])
+        used.add(sources.STATCAN_TUITION_RESOURCES[0]["id"])  # "What it costs": the Ontario tuition averages, on every page
         if inst["type"] == "college":
             # the Programs section (the Ministry's list) and the official CIP series titles (Statistics Canada's classification file)
             used.update((sources.COLLEGE_PROGRAMS_RESOURCE["id"], sources.CIP_TITLES_RESOURCE["id"]))

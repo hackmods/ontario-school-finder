@@ -441,3 +441,20 @@ Reviewed and not worth doing now (2026-11-26):
   are for a person to read (brief in docs/board-info-briefs/ps-kpi-pages.md); (3) the college credential pairing needs a
   second reader; (4) OSAP publishes no date for its default rates; (5) plan docs on feat/audit-licences, status rows 6 and 7
   here may conflict on merge.
+
+## Costs and the index (2026-12-10, audit step 7)
+
+- Built: `pipeline/ps_tuition.py` (source `statcan_tuition`, `site/data/tuition.json`), "What it costs" (`#costs`) on every
+  college and university page, tuition on the After high school guide, optional fee-page fields in `institutions.json`,
+  index search box, filter chips and Near me. Tests: `pipeline/tests/test_ps_tuition.py`, the fee tests in
+  `test_postsecondary.py`, `tests/e2e/ps-costs.spec.js`.
+- Fee pages: 35 of 47 are filled, read by one agent and checked by a second on 2026-12-10, so they show. Seneca's domestic link is
+  its ancillary-fee page (no tuition page was reachable); Niagara's only link is international; Georgian, Sault and St. Clair
+  link a fee-schedule PDF that will need a new URL each year. **A person to read (sites refuse automated reading or have no
+  general fee page):** Canadore, Conestoga, Confederation, George Brown, Humber, La Cité (bot walls or 403), Brock, Nipissing,
+  uOttawa (403/402), Fleming and Lambton (program pages only), and U of T (campus pages only, no tri-campus page). Also the
+  international pages for Mohawk (redirects to an apply page) and Trent (404).
+- Owner items: (1) the 12 fee pages above, then a second reader; links appear only after that; (2) the "What changed in 2026" box (J4) and rent
+  (G4, J6) are not built and have no placeholder; (3) a region filter on the index is deferred: there is no sourced region for
+  an institution; (4) only 4 of 47 institutions have a sourced `language`, so the French chip is short until the rest are read;
+  (5) the 2026/2027 tuition figures are preliminary: re-run `scripts/ps_statcan_members.py` each September.

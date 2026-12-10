@@ -107,6 +107,7 @@ def main() -> int:
             for m in dim["member"]:
                 print(f"     all: {m['memberId']:>4} parent={m.get('parentMemberId')} {m['memberNameEn']}")
     changed = earnings(args.fresh) or changed
+    changed = tuition(args.fresh) or changed
     print("\nNothing to change in sources.py." if not changed else
           "\nUpdate the member lists in sources.STATCAN_PS_RESOURCES, then delete the statcan-*.csv files"
           " (scripts/ps_clear_cache.py statcan) and rebuild.")
@@ -142,6 +143,34 @@ def earnings(fresh: bool) -> bool:
         for mid, m in fields.items():
             if m.get("parentMemberId") not in (None, 1) and mid not in known and str(m.get("classificationCode")).isdigit():
                 print(f"   (a CIP series this site does not read: {mid} {m['memberNameEn']!r}, code {m.get('classificationCode')})")
+    return bad
+
+
+def tuition(fresh: bool) -> bool:
+    """The tuition tables (sources.STATCAN_TUITION_RESOURCES): is a newer academic year out, is it still preliminary, and do the
+    member ids in sources.py still name the same levels and fields? True when sources.py needs a change."""
+    bad = False
+    for res in sources.STATCAN_TUITION_RESOURCES:
+        pid8 = res["pid"][:8]
+        meta = metadata(pid8, fresh)
+        dim = next(d for d in meta["dimension"] if d["dimensionNameEn"] == res["dims"][0])
+        members = {m["memberId"]: m["memberNameEn"].strip() for m in dim["member"]}
+        print(f"\n== {res['id']} (table {pid8}): {meta['cubeTitleEn'][:110]}")
+        print(f"   latest academic year starts {meta['cubeEndDate'][:4]}, released {meta['releaseTime']}; sources.py says {res['year']!r}, published {res['published']}")
+        for note in meta.get("footnote") or []:
+            if "preliminary" in note["footnotesEn"] or "weighted" in note["footnotesEn"]:
+                print(f"   note: {note['footnotesEn'][:230]}")
+        if str(int(meta["cubeEndDate"][:4])) != res["year"][:4]:
+            bad = True
+            print(f"   a newer academic year is out: check TUITION_PRELIMINARY and every `year` in STATCAN_TUITION_RESOURCES")
+        for mid, name in res["members"].items():
+            if members.get(mid) != name:
+                bad = True
+                print(f"   member {mid}: sources.py says {name!r}, the table has {members.get(mid)!r}")
+        for mid, name in members.items():
+            if mid not in res["members"]:
+                bad = True
+                print(f"   member {mid} ({name!r}) is new: add it to the member list in sources.py")
     return bad
 
 

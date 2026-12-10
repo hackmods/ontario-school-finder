@@ -9,9 +9,18 @@
 <div data-filter>
 <section class="block"><div class="wrap ps-top">
   <div>
-    <div class="note">{{ icon("info") }}<div>
+    {% if has_programs %}
+    <form class="ps-find" action="{{ u('/colleges-universities/programs/') }}" method="get" role="search">
+      <label class="pg-field-label" for="ps-q"><strong>{{ _("Looking for a program?") }}</strong> <span class="muted">{{ _("Search the programs Ontario’s public colleges are approved to offer, by name or field of study.") }}</span></label>
+      <div class="search-box">
+        {{ icon("search", "lead") }}
+        <input id="ps-q" name="q" type="search" placeholder="{{ _('Practical Nursing, welding, cybersecurity…') }}" autocomplete="off" spellcheck="false">
+        <button class="btn btn-primary" type="submit">{{ icon("search") }}<span>{{ _("Search programs") }}</span></button>
+      </div>
+    </form>
+    {% endif %}
+    <div class="note" style="margin-top:14px">{{ icon("info") }}<div>
       <p>{{ _h('<strong>Listed apart from schools, and never ranked.</strong> The list is A to Z; each page shows one institution’s figures beside the Ontario-wide figure, never a league table. Programs, admission requirements and costs are on each institution’s own website: this site links to them instead of copying them.') }}</p>
-      {% if has_programs %}<p>{{ _h('<strong>Looking for a program?</strong> <a href="{url}">Search the programs Ontario’s public colleges are approved to offer</a>, by name or field of study.', url=u('/colleges-universities/programs/')) }}</p>{% endif %}
       {% if after_hs_guide %}<p>{{ _h('How many Ontario students go on to college, university or an apprenticeship, and the high school programs that lead there: <a href="{url}">After high school, a guide</a>.', url=u('/guides/after-high-school/')) }}</p>{% endif %}
     </div></div>
     <ul class="jump" aria-label="{{ _('On this page') }}">
@@ -27,6 +36,22 @@
       </div></div>
       <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No college or university in the list matches that.') }}"></span>
     </div>
+    <div class="ps-controls" data-ps-controls hidden>
+      <div class="chips" role="group" aria-label="{{ _('Show') }}" data-filter-chips>
+        <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("All") }}</button>
+        <button class="chip" type="button" data-value="college" aria-pressed="false">{{ _("Colleges") }}</button>
+        <button class="chip" type="button" data-value="university" aria-pressed="false">{{ _("Universities") }}</button>
+      </div>
+      <div class="chips" role="group" aria-label="{{ _('Language') }}" data-filter-chips>
+        <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("Any language") }}</button>
+        <button class="chip" type="button" data-value="french" aria-pressed="false" title="{{ _('Only where the institution’s own pages say it teaches in French or in English and French') }}">{{ _("In French or bilingual") }}</button>
+      </div>
+      <div class="chips" role="group" aria-label="{{ _('Sort') }}" data-ps-sort>
+        <button class="chip on" type="button" data-sort="az" aria-pressed="true">{{ _("A to Z") }}</button>
+        <button class="chip" type="button" data-sort="near" aria-pressed="false">{{ icon("locate", "card-ic") }}{{ _("Near me") }}</button>
+      </div>
+    </div>
+    <p class="small muted" style="margin:8px 0 0" role="status" data-ps-status hidden>{{ _("Near me asks your browser for your location. It stays in this tab and is never stored or sent anywhere.") }}</p>
   </div>
   <div>
     <div class="map-shell">
@@ -41,7 +66,7 @@
   <div class="city-group" data-filter-group id="{{ 'colleges' if g.type == 'college' else 'universities' }}">
     <h2 style="font-size:1.2rem">{{ g.label }} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h2>
     <ul class="tiles">{% for r in g.rows %}
-      <li data-filter-item="{{ r.name }} {{ r.city or '' }}"><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ r.city or "" }}{% if r.language == "French" %} · {{ _("in French") }}{% elif r.language == "bilingual" %} · {{ _("English and French") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+      <li data-filter-item="{{ r.name }} {{ r.city or '' }}" data-filter-tags="{{ r.tags }}"{% if r.pins %} data-pins="{{ r.pins }}"{% endif %}><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ r.city or "" }}{% if r.language == "French" %} · {{ _("in French") }}{% elif r.language == "bilingual" %} · {{ _("English and French") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
     {% endfor %}</ul>
   </div>
   {% endfor %}
