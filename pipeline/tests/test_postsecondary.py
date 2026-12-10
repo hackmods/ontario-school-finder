@@ -69,14 +69,30 @@ def test_ougs_x_is_suppressed_and_fractions_become_percent():
         ps.parse_ougs([r for r in _ougs_rows() if not (r and str(r[0]).startswith(ps.OUGS_TITLES["two_years"]))], "ougs")
 
 
-def test_osap_rows_parse_and_a_moved_column_stops_the_build():
-    head = ("Institution ", " 2023 Canada-Ontario Integrated Student Loan Default Rate (2)/(1)", "RAP", "both", "(1) # of Canada-Ontario Integrated Student Loan Recipients in 2020-21")
-    rows = [("title",), head, ("ALGONQUIN COLLEGE", 0.0523, 0.15, 0.2, 4835), ("TINY COLLEGE", "*", "*", "*", "*"), ("*",), ("Notes for rates",)]
+OSAP_HEAD = ("Institution ", " 2023 Canada-Ontario Integrated Student Loan Default Rate (2)/(1)", "2023 RAP Usage Rate (3)/(1)",
+             "2023 RAP Usage/Canada-Ontario Integrated Student Loan Default Rate (4)/(1)", "(1) # of Canada-Ontario Integrated Student Loan Recipients in 2020-21")
+
+
+def test_osap_rows_parse_with_the_repayment_assistance_plan_and_a_moved_column_stops_the_build():
+    rows = [("title",), OSAP_HEAD, ("ALGONQUIN COLLEGE", 0.0523, 0.15, 0.2, 4835), ("TINY COLLEGE", "*", "*", "*", "*"), ("*",), ("Notes for rates",)]
     t = ps.parse_osap(rows, "osap")
-    assert t["ALGONQUIN COLLEGE"] == {"rate": 5.2, "why": None, "recipients": 4835}
-    assert t["TINY COLLEGE"] == {"rate": None, "why": "suppressed", "recipients": None}
+    assert t["ALGONQUIN COLLEGE"] == {"rate": 5.2, "why": None, "rap": 15.0, "rap_why": None, "combined": 20.0, "recipients": 4835}
+    assert t["TINY COLLEGE"] == {"rate": None, "why": "suppressed", "rap": None, "rap_why": "suppressed", "combined": None, "recipients": None}
     with pytest.raises(fetch.SchemaChanged):
-        ps.parse_osap([rows[0], (head[0], "RAP Usage Rate", *head[2:]), *rows[2:]], "osap")
+        ps.parse_osap([rows[0], (OSAP_HEAD[0], OSAP_HEAD[2], OSAP_HEAD[1], *OSAP_HEAD[3:]), *rows[2:]], "osap")
+
+
+def test_osap_by_program_carries_the_institution_down_and_closes_it_on_its_total():
+    head = ("INSTITUTION NAME", "PROGRAM NAME", *OSAP_HEAD[1:])
+    rows = [("title",), head, ("*",) * 6,
+            ("SENECA COLLEGE ", "Business", 0.05, 0.2, 0.25, 300), ("*", "Nursing", "*", "*", "*", "*"), ("SENECA COLLEGE - all campuses Total", "*", 0.05, 0.2, 0.25, 310),
+            ("*",) * 6, ("ONTARIO COLLEGES Total", "*", 0.05, 0.2, 0.25, 9999), ("Notes for rates",)]
+    t = ps.parse_osap_programs(rows, "p")
+    assert list(t) == ["SENECA COLLEGE"]
+    assert t["SENECA COLLEGE"][0] == {"program": "Business", "rate": 5.0, "why": None, "rap": 20.0, "rap_why": None, "combined": 25.0, "recipients": 300}
+    assert t["SENECA COLLEGE"][1]["rate"] is None and t["SENECA COLLEGE"][1]["why"] == "suppressed"
+    with pytest.raises(fetch.SchemaChanged):  # a total that closes another institution
+        ps.parse_osap_programs(rows[:5] + [("OTHER COLLEGE Total", "*", 0.05, 0.2, 0.25, 1)] + rows[6:], "p")
 
 
 # ---------------- validation against the lists ----------------
@@ -95,7 +111,8 @@ def _fixture():
     mcu_c = {"campus": camp, "status": status, "latest": "2024-25", "years": ["2024-25"], "origins": ["Domestic", "International"]}
     mcu_u = {"campus": defaultdict(dict), "status": defaultdict(dict), "latest": "2024-25", "years": ["2024-25"], "origins": ["Domestic", "International"]}
     records = {"verified": "2026-12-08", "ignore": {"osap": [{"name": "RMC", "why": "federal"}]}, "institutions": [{
-        "id": "test-college", "type": "college", "name": "Test College", "names": {"mcu": "Test College", "kpi": "Test", "osap": "TEST COLLEGE"},
+        "id": "test-college", "type": "college", "name": "Test College", "names": {"mcu": "Test College", "kpi": "Test", "osap": "TEST COLLEGE", "psis": "Test College of Applied Arts"},
+        "osap_also": ["TEST COLL OF APPLIED ARTS"],
         "website": "https://test.example.ca/", "admissions_url": None, "language": None, "language_source": None,
         "campuses": [
             {"mcu": "Main (main)", "name": "Main", "kind": "main", "status": "open", "address": "1 College Way", "city": "Town", "postal_code": "K1A 0B1",
@@ -105,7 +122,8 @@ def _fixture():
         ]}]}
     kpi = {"employment": {"source_id": "k", "years": [], "rows": {"Test": [], "Province": []}}}
     ougs = {"source_id": "o", "six_months": {"years": [], "rows": {"Province": []}}, "two_years": {"years": [], "rows": {"Province": []}}}
-    osap = {"institutions": {"TEST COLLEGE": {}, "RMC": {}}, "totals": {}}
+    osap = {"latest": "2023", "programs": {"TEST COLLEGE": []}, "years": {"2023": {"institutions": {"TEST COLLEGE": {}, "RMC": {}}, "totals": {}},
+                                                                     "2021": {"institutions": {"TEST COLL OF APPLIED ARTS": {}}, "totals": {}}}}
     bps = {("Test College", "Main building"): [("1 College Way", "Town", "K1A0B1")]}
     return records, {"college": mcu_c, "university": mcu_u}, kpi, ougs, osap, bps
 
@@ -125,7 +143,7 @@ def test_a_new_campus_in_the_enrolment_file_stops_the_build():
 
 def test_a_name_in_a_figures_file_that_matches_nothing_stops_the_build():
     records, mcu, kpi, ougs, osap, bps = _fixture()
-    osap["institutions"]["MYSTERY UNIVERSITY"] = {}
+    osap["years"]["2021"]["institutions"]["MYSTERY UNIVERSITY"] = {}
     kpi["employment"]["rows"]["Mystery"] = []
     problems = ps.validate(records, mcu, kpi, ougs, osap, bps, today="2026-12-08")
     assert any("MYSTERY UNIVERSITY" in p for p in problems) and any("'Mystery'" in p for p in problems), problems
@@ -214,7 +232,10 @@ def test_every_institution_names_only_sources_in_the_sources_table(built):
         if inst["ougs"]:
             used.add(inst["ougs"]["source_id"])
         if inst["osap"]:
-            used.add(inst["osap"]["source_id"])
+            used |= {r["source_id"] for r in inst["osap"]["series"]}
+        for k in ("detail", "psis_enrol", "psis_grads", "ucass"):
+            if inst.get(k):
+                used.add(inst[k]["source_id"])
         assert used <= ids and used <= set(src), (inst["id"], used - set(src))
         assert used <= {s["source_id"] for s in inst["sources"]}, inst["id"]
 

@@ -17,6 +17,9 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
   to a point inside its town postal area (`town_points`) and the page says "about": otherwise a St. Catharines
   high school was told its nearest university was in Hamilton, because Brock's own address can't be placed. A
   rural postal area (second character 0) is too large to stand in, so a campus there with no pin is left out.
+- **Each name from its own file.** `names` holds each file's exact spelling (`mcu`, `kpi`, `ougs`, `osap`,
+  `psis`, `ucass`); `osap_also` holds earlier OSAP spellings (UOIT, Ryerson). A row that matches nothing stops
+  the build. A legal name or former name is shown only with its source (`legal_name_source`, `aliases_source`).
 - **No copied programs.** ontariocolleges.ca's terms forbid reuse and OUInfo refuses automated reading, so each page
   links to the institution's own pages, ontariocolleges.ca or OUAC, and OSAP instead.
 - **Suppressed is null, never 0.** The Ministry suppresses counts under 10 (`*`); a total with some suppressed parts
@@ -34,14 +37,16 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 | What | Where |
 |---|---|
 | Hand-kept records: names in every file, language, website, admissions page, each campus's kind, status, address and source | `site/post-secondary/institutions.json` |
-| Sources (`college_enrol` … `ps_pages`, briefs 27–34) | `pipeline/sources.py` (`COLLEGE_ENROL_RESOURCE` … `PS_PAGES_RESOURCE`) |
+| Sources (`college_enrol` … `ps_pages`, briefs 27–34; Statistics Canada 36–38; SMA, skipped, 39) | `pipeline/sources.py` (`COLLEGE_ENROL_RESOURCE` … `PS_PAGES_RESOURCE`, `OSAP_RESOURCES`, `OSAP_PROGRAM_RESOURCES`, `STATCAN_PS_RESOURCES`) |
+| What students study (university enrolment file's CIP, Status, Gender, Tongue and Country sheets) | `pipeline/ps_detail.py` |
+| Statistics Canada tables (full-time/part-time, credentials awarded, teaching staff) | `pipeline/ps_statcan.py` |
 | Loaders, checks, geocoding, nearest campuses, outputs | `pipeline/postsecondary.py`, called from `pipeline/build.py`; address matching in `pipeline/geocoding.py` |
 | Built data | `site/data/post-secondary.json`, `site/data/geo/post-secondary.geojson`, `site/data/downloads/colleges-universities.csv` |
 | Pages | `site/generate.py` (`load_postsecondary`, `ps_page`, `ps_index`, `ps_near_view`), `site/templates/postsecondary*.html`, sections in `city.html`, `fsa.html`, `school.html`, `school-fn.html` |
 | Map and search | `addCampuses` in `site/static/js/maps.js`, `drawCampuses` in `explore.js`, `searchPostSecondary` in `search.js` (`/data/post-secondary-index.json`) |
 | Report | `pipeline/report.md`, "## Colleges and universities" (campuses with no pin, and why) |
 | "After high school" guide: Ontario's transitions file (brief 35) | `pipeline/transitions.py`, `site/data/transitions.json`, `transitions_view` in `site/generate.py`, `site/templates/guide-after-high-school.html` |
-| Tests | `pipeline/tests/test_postsecondary.py`, `pipeline/tests/test_transitions.py`, `tests/e2e/post-secondary.spec.js` |
+| Tests | `pipeline/tests/test_postsecondary.py`, `pipeline/tests/test_ps_more.py`, `pipeline/tests/test_transitions.py`, `tests/e2e/post-secondary.spec.js` |
 
 ### The records file
 
@@ -52,7 +57,9 @@ null (not stated on a page we read), with `language_source`.
 
 Each campus: `mcu` is the Ministry's campus label, exactly; `kind` is one of `main`, `campus`, `partner` (a campus run
 with a private college, with `partner_name`), `at-other-institution`, `online`, `outside-ontario` or `unclear`;
-`affiliated` marks a federated or affiliated college; `status` is `open`, `ended`, `paused` or `closing`, and
+`mcu: null` is a teaching location the Ministry doesn't list apart: it needs `counted_with` (the Ministry label of the
+campus whose count includes it), an address and a source, and may carry a `note` (faculties there) with
+`note_source`. A campus may have its own `language` with `language_source` (Glendon). `affiliated` marks a federated or affiliated college; `status` is `open`, `ended`, `paused` or `closing`, and
 anything but `open` needs `status_source`. `source` is `{url, read}` or `{energy: {organization, property}}`.
 
 `ignore` lists rows in a figures file that are not one of these institutions (with the reason): for example the
@@ -66,6 +73,8 @@ Royal Military College in the OSAP workbook.
 - A column or table title in any file changed (`SchemaChanged`, "expected … found …").
 - An energy-file building no longer gives the recorded address.
 - An address, language or status has no dated source, or a date in the future.
+- A Statistics Canada table's columns change, an institution's `names.psis`/`names.ucass` is not in it, or an
+  Ontario institution in it is in neither the records nor `ignore.statcan`; a CIP series has no official title.
 
 ## Yearly refresh
 
@@ -77,11 +86,41 @@ Royal Military College in the OSAP workbook.
 3. **Ontario University Graduate Survey** (`OUGS_RESOURCE`).
 4. **OSAP default rates** (`OSAP_RESOURCES`), published on osap.gov.on.ca each year with no licence stated. They are
    shown with the owner's approval of 2026-12-08; recheck the page for a licence or terms each year.
+4b. **Statistics Canada** (`STATCAN_PS_RESOURCES`, each November): run `python scripts/ps_statcan_members.py`
+   first. It reads each table's current metadata and says whether a new period is out, whether member ids moved
+   (they differ between tables: Hearst is 260 in 37-10-0277 and 261 in 37-10-0233), and whether an Ontario
+   institution is new; it prints the member list to paste into `sources.py`. Then
+   `python scripts/ps_clear_cache.py statcan` (the filtered download asks for "the latest year", so the cached copy
+   has to go) and rebuild. Update each resource's `year`.
+4c. **OSAP** adds a year each spring: put the new year first in `OSAP_RESOURCES` and move
+   `OSAP_PROGRAM_RESOURCES` to it; add any new spelling to `osap_also`. The by-program sheets have held French
+   program names as UTF-8 read as code page 850; `python scripts/ps_inspect.py chars` shows each damaged name and
+   its repair, and "CAN'T REPAIR" there means the build will stop on it (extend `_CP850_BOX` in
+   `pipeline/postsecondary.py` only after reading the original).
 5. **Energy file** (`BPS_ENERGY_RESOURCE`): a new reporting year may rename buildings; the build says which.
 6. **Transitions to postsecondary education** (`TRANSITIONS_RESOURCES`, each summer): the Ministry adds a Grade 9
    class; the file names carry the month. The build stops if a column, a measure or a region changes.
 7. **Addresses**: re-read each `{url, read}` source once a year (a researcher and a second reader, as in
    [board-info-briefs](board-info-briefs/)), and update `read` and `verified`.
+
+## Tools for reprocessing (`scripts/`, read-only unless said)
+
+| Script | Use it to |
+|---|---|
+| `ps_statcan_members.py [--fresh] [--all]` | check the three Statistics Canada tables against their metadata before a refresh; exit code 1 when `sources.py` needs new member ids |
+| `ps_clear_cache.py statcan|osap|enrolment|kpi|ougs|energy|all [--dry-run]` | delete those cached downloads (only those) so the next build reads the publisher's current file |
+| `ps_inspect.py sources` | list every post-secondary source, its cached file and URL |
+| `ps_inspect.py sheets FILE [-n N] [--grep TEXT]` | dump a workbook's sheets (opens the OSAP files openpyxl refuses), e.g. when the build says a column changed |
+| `ps_inspect.py chars [FILE ...]` | show damaged characters in the OSAP sheets and what the build's repair makes of them |
+| `ps_inspect.py inst ID [--json]` | print one institution's built record (names, campuses, each block with its Ontario figure) |
+| `ps_orf.py [--inst ID] [--unmatched]` | probe: Ontario Research Fund awards by lead institution (OGL – Ontario), matched to the records |
+| `ps_t3010.py [--release 2025|2024|all] [--bn BN]` | probe: universities' CRA charity returns (OGL – Canada), with the plausibility flags a source would need |
+
+The probes download into `pipeline/cache/explore/`, which the build never reads, and `ps_inspect.name_index()`
+matches a new file's institution names against every name the records hold (display, legal, aliases, each
+file's spelling). After any refresh: `python -m pipeline.build`, `python site/generate.py`, then
+`python -m pytest pipeline/tests/test_postsecondary.py pipeline/tests/test_ps_more.py` (the built-data gates
+need the fresh build).
 
 ## Not listed yet (ready next steps)
 

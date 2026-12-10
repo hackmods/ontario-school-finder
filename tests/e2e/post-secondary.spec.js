@@ -147,6 +147,16 @@ test.describe("Campuses beside schools", () => {
     await page.fill("#q", "college");
     await expect(page.locator("#q-list [role=option]", { hasText: "All colleges and universities" })).toBeVisible();
   });
+
+  test("a former name finds the university first; a town in a legal name does not", async ({ page }) => {
+    await page.goto("/");
+    await page.fill("#q", "UOIT");  // Ontario Tech's former name, from its aliases
+    const first = page.locator("#q-list [role=option]").first();
+    await expect(first).toHaveAttribute("href", "/university/ontario-tech-university/", { timeout: 10_000 });
+    // "Queen's University at Kingston" is a legal name: Kingston still lists its schools before the universities
+    await page.fill("#q", "Kingston");
+    await expect(page.locator("#q-list [role=option]").nth(1)).toHaveAttribute("href", /^\/school\//);
+  });
 });
 
 test.describe("After high school guide", () => {

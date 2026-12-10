@@ -2,6 +2,8 @@
 {%- from "_icons.html" import icon -%}
 {%- from "_sources.html" import source_groups -%}
 {%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
+{%- macro sh(v) -%}{% if v is none %}—{% else %}{{ pct(v) }}{% endif %}{%- endmacro -%}
+{%- macro bar(v, o) -%}<span class="ps-bar" aria-hidden="true"><i style="width:{{ [v or 0, 100]|min }}%"></i>{% if o is not none %}<b style="left:{{ [o, 100]|min }}%"></b>{% endif %}</span>{%- endmacro -%}
 {%- macro not_on_map() -%}
 {% if unpinned %}<p class="small ps-unpinned"><strong>{{ _("Not on the map:") }}</strong> {% for c in unpinned %}{{ c.name }} <span class="muted">({{ _("the address finder can’t place its address yet") if c.address else _("address not confirmed yet") }})</span>{{ "; " if not loop.last }}{% endfor %}</p>{% endif %}
 {%- endmacro -%}
@@ -13,6 +15,7 @@
     <div class="head-meta"><span class="badge">{{ kind_name }}</span>{% if inst.language %}<span class="badge">{{ _("Teaches in French") if inst.language == "French" else (_("Bilingual") if inst.language == "bilingual" else _("Teaches in English")) }}</span>{% endif %}</div>
     <h1>{{ name }}</h1>
     {% if inst.legal_name %}<p class="muted" style="margin:0">{{ _("Legal name: {name}", name=inst.legal_name) }}</p>{% endif %}
+    {% if aliases %}<p class="muted" style="margin:0">{{ _("Also known as: {names}", names=aliases|join(", ")) }}</p>{% endif %}
     {% if main.address %}<p class="muted" style="margin:0">{{ _("Main campus") }}: {{ main.address }}, {{ main.city }}{% if main.postal_code %}, ON {{ main.postal_code }}{% endif %}</p>{% endif %}
   </div>
 </div>
@@ -21,8 +24,10 @@
   <div class="wrap">
     <a href="#campuses">{{ _("Campuses") }}</a>
     <a href="#students">{{ _("Students") }}</a>
+    {% if study %}<a href="#study">{{ _("What students study") }}</a>{% endif %}
     <a href="#outcomes">{{ _("Graduates") }}</a>
     <a href="#osap">{{ _("Student loans") }}</a>
+    {% if staff %}<a href="#staff">{{ _("Teaching staff") }}</a>{% endif %}
     <a href="#not-published">{{ _("Not published") }}</a>
     <a href="#sources">{{ _("Sources") }}</a>
   </div>
@@ -36,8 +41,10 @@
         <h2 style="font-size:1.1rem;margin:0 0 8px">{{ _("At a glance") }}</h2>
         <dl class="facts facts-stack">
           <div><dt>{{ _("Type") }}</dt><dd>{{ _("Publicly assisted college of applied arts and technology") if college else _("Publicly assisted university") }}</dd></div>
+          {% if inst.legal_name and inst.legal_name != name %}<div><dt>{{ _("Legal name") }}</dt><dd>{{ inst.legal_name }} <span class="muted small">· {{ _("the name in law, on degrees and in some government files (OSAP, tax receipts, Statistics Canada)") }}</span>{% if inst.legal_name_source %} <a class="ref" href="{{ inst.legal_name_source.url }}" rel="noopener">{{ _("source") }}</a>{% endif %}</dd></div>{% endif %}
           <div><dt>{{ _("Language of instruction") }}</dt><dd>{% if inst.language == "French" %}{{ _("French") }}{% elif inst.language == "bilingual" %}{{ _("English and French") }}{% elif inst.language == "English" %}{{ _("English") }}{% else %}<span class="muted">{{ _("Not stated on the pages we read. Ask the institution which programs are offered in French.") }}</span>{% endif %}{% if inst.language_source %} <a class="ref" href="{{ inst.language_source.url }}" rel="noopener">{{ _("source") }}</a>{% endif %}</dd></div>
           {% if latest %}<div><dt>{{ _("Students, fall {year}", year=latest.year) }}</dt><dd>{{ count(latest.total) }}{% if latest.domestic.n is not none and latest.international.n is not none %} <span class="muted">· {{ _("domestic {d}, international {i}", d=latest.domestic.n|num, i=latest.international.n|num) }}</span>{% endif %} <a class="ref" href="#src-{{ inst.enrolment_source }}">{{ _("source") }}</a></dd></div>{% endif %}
+          {% set pe = inst.psis_enrol %}{% if pe and pe.full_time is not none and pe.part_time is not none %}<div><dt>{{ _("Full-time and part-time, fall {year}", year=pe.year|replace("/", "-")) }}</dt><dd>{{ _("{ft} full-time, {pt} part-time", ft=pe.full_time|num, pt=pe.part_time|num) }} <span class="muted">· {{ _("{p} part-time; all Ontario {type} {o}", p=pct(pe.part_time_pct), type=_("colleges") if college else _("universities"), o=pct(pe.ontario.part_time_pct)) }}</span> <a class="ref" href="#src-{{ pe.source_id }}">{{ _("source") }}</a>{% set mn = latest.total.n if latest and latest.total else none %}{% if mn and (mn - pe.full_time)|abs <= pe.full_time * 0.01 %}<br><span class="small muted">{{ _("The Ministry’s count above ({n}) is within 1% of Statistics Canada’s full-time count, so it counts full-time students; part-time students are in Statistics Canada’s figures only.", n=mn|num) }}</span>{% endif %}</dd></div>{% endif %}
           <div><dt>{{ _("Campuses") }}</dt><dd>{{ campuses|length }}{% if other_sites %} <span class="muted">· {{ _("plus {n} other teaching sites", n=other_sites|length) }}</span>{% endif %}</dd></div>
           <div><dt>{{ _("Website") }}</dt><dd><a href="{{ inst.website }}" rel="noopener">{{ inst.website|replace("https://", "")|replace("http://", "")|trim("/") }}</a></dd></div>
         </dl>
@@ -78,12 +85,14 @@
         <tr{% if c.status != "open" %} class="muted"{% endif %}>
           <th scope="row">{{ c.name }}
             <span class="prog-badges"><span class="badge">{{ c.kind_label }}</span>{% if c.affiliated %}<span class="badge">{{ _("Affiliated college") }}</span>{% endif %}{% if c.partner_name %}<span class="badge">{{ _("with {name}", name=c.partner_name) }}</span>{% endif %}</span>
+            {% if c.language %}<span class="prog-badges"><span class="badge">{{ _("Teaches in French") if c.language == "French" else (_("Bilingual") if c.language == "bilingual" else _("Teaches in English")) }}</span></span>{% endif %}
+            {% if c.note %}<span class="small muted" style="display:block;font-weight:400">{{ _(c.note) }}{% if c.note_source %} <a class="ref" href="{{ c.note_source.url }}" rel="noopener">{{ _("page") }}</a>{% endif %}</span>{% endif %}
             {% if c.status_label %}<span class="small" style="display:block;font-weight:500">{{ c.status_label }}{% if c.status_source %} · <a href="{{ c.status_source.url }}" rel="noopener">{{ _("checked {date}", date=c.status_source.read|long_date) }}</a>{% endif %}</span>{% endif %}
           </th>
           <td data-label="{{ _('Address') }}">{% if c.address %}{{ c.address }}, {{ c.city }}{% if c.postal_code %} {{ c.postal_code }}{% endif %}
             <span class="small muted" style="display:block">{% if c.source.energy %}{{ _("Address from Ontario’s energy-use file") }} <a class="ref" href="#src-bps-energy-2024">{{ _("source") }}</a>{% else %}{{ _("Address from {site}, read {date}", site=c.src_host, date=c.source.read|long_date) }} <a class="ref" href="{{ c.source.url }}" rel="noopener">{{ _("page") }}</a>{% endif %}{% if c.pin %} · {{ _("on the map") }}{% if c.pin_from == "osm" %} ({{ _("placed with OpenStreetMap") }}){% endif %}{% elif c.status == "open" %} · {{ _("not on the map yet") }}{% endif %}{% if c.city_slug %} · <a href="{{ u('/city/' ~ c.city_slug ~ '/') }}#post-secondary">{{ _("schools in {city}", city=c.city) }}</a>{% endif %}</span>
           {% else %}<span class="muted">{% if c.city %}{{ c.city }} · {% endif %}{{ _("Address not confirmed yet") }}</span>{% endif %}</td>
-          <td class="n" data-label="{{ _('Students, fall {year}', year=ps_meta.latest_year) }}">{{ count(c.headcount) }}</td>
+          <td class="n" data-label="{{ _('Students, fall {year}', year=ps_meta.latest_year) }}">{% if c.headcount.note == "counted_with" %}<span class="muted small">{{ _("Counted with {campus}", campus=c.counted_with) }}</span>{% else %}{{ count(c.headcount) }}{% endif %}</td>
         </tr>
       {% endfor %}
       </tbody>
@@ -92,6 +101,7 @@
     <h3 style="margin-top:18px">{{ _("Other teaching sites") }}</h3>
     <ul class="plain-list">{% for c in other_sites %}<li>{{ c.name }} <span class="badge">{{ c.kind_label }}</span>{% if c.status_label %} <span class="small">{{ c.status_label }}</span>{% endif %} <span class="muted small">· {{ count(c.headcount) }} {{ _("students") }}</span></li>{% endfor %}</ul>
     {% endif %}
+    {% if campuses|selectattr("counted_with")|list %}<p class="small muted" style="margin-top:10px">{{ _("“Counted with”: a teaching location the Ministry does not list on its own; its students are in the other campus’s count, so nothing is counted twice.") }}</p>{% endif %}
     <p class="small muted" style="margin-top:10px">{{ _("“Fewer than 10” and “at least”: the Ministry suppresses counts under 10, so a total that includes a suppressed count is a minimum.") }} <a class="ref" href="#src-{{ inst.enrolment_source }}">{{ _("source") }}</a></p>
   </div>
 </section>
@@ -110,6 +120,62 @@
     </div>
   </div>
 </section>
+
+{% if study %}
+<section class="block" id="study">
+  <div class="wrap">
+    <h2>{{ _("What students study") }}</h2>
+    {% set d = study.detail %}{% set g = study.grads %}
+    {% if d %}
+    <p class="block-intro">{{ _("Students at {name} in {year} by field of study (the first two digits of each program’s Classification of Instructional Programs code), beside the share for all Ontario universities. Each list is this university’s own; universities are never ranked against each other.", name=name, year=d.year) }}</p>
+    <div class="grid ps-kpis">
+      <div class="card">
+        <h3 style="font-size:1rem">{{ _("Largest fields of study") }}</h3>
+        <ul class="legend-inline"><li><i class="l-bar"></i>{{ name }}</li><li><i class="l-tick"></i>{{ _("All Ontario universities") }}</li></ul>
+        <table class="ps-share"><colgroup><col class="c-label"><col><col class="c-n"><col class="c-n"></colgroup><tbody>
+        {% for x in study.fields_top %}<tr><th scope="row">{{ x.label }}</th><td>{{ bar(x.pct, x.ontario_pct) }}</td><td class="n tnum">{{ sh(x.pct) }}</td><td class="n muted tnum">{{ sh(x.ontario_pct) }}</td></tr>{% endfor %}
+        </tbody></table>
+        <details class="data-table"><summary>{{ _("Every field, with the number of students") }}</summary><div class="table-wrap"><table>
+          <thead><tr><th scope="col">{{ _("Field of study") }}</th><th scope="col" class="n">{{ _("Students") }}</th><th scope="col" class="n">{{ _("Share") }}</th><th scope="col" class="n">{{ _("All Ontario universities") }}</th></tr></thead>
+          <tbody>{% for x in study.fields_all %}<tr><th scope="row">{{ x.label }}</th><td class="n">{{ count(x) }}</td><td class="n">{{ sh(x.pct) }}</td><td class="n">{{ sh(x.ontario_pct) }}</td></tr>{% endfor %}</tbody>
+        </table></div></details>
+        <p class="small muted" style="margin:6px 0 0">{{ _("Undergraduate and graduate students together. A field with fewer than 10 students is not published.") }} <a class="ref" href="#src-{{ d.source_id }}">{{ _("source") }}</a></p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1rem">{{ _("Who the students are") }}</h3>
+        <table class="ps-share"><colgroup><col class="c-label"><col><col class="c-n"><col class="c-n"></colgroup>
+          <tbody>
+          <tr><th colspan="4" scope="colgroup" class="ps-share-h">{{ _("Level of study") }}</th></tr>
+          {% for x in study.levels %}<tr><th scope="row">{{ x.label }}</th><td>{{ bar(x.pct, x.ontario) }}</td><td class="n tnum">{{ sh(x.pct) }}</td><td class="n muted tnum">{{ sh(x.ontario) }}</td></tr>{% endfor %}
+          <tr><th colspan="4" scope="colgroup" class="ps-share-h">{{ _("Gender") }}</th></tr>
+          {% for x in study.gender %}<tr><th scope="row">{{ x.label }}</th><td>{{ bar(x.pct, x.ontario) }}</td><td class="n tnum">{{ sh(x.pct) }}</td><td class="n muted tnum">{{ sh(x.ontario) }}</td></tr>{% endfor %}
+          <tr><th colspan="4" scope="colgroup" class="ps-share-h">{{ _("Mother tongue") }}</th></tr>
+          {% for x in study.tongue %}<tr><th scope="row">{{ x.label }}</th><td>{{ bar(x.pct, x.ontario) }}</td><td class="n tnum">{{ sh(x.pct) }}</td><td class="n muted tnum">{{ sh(x.ontario) }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        {% if study.countries %}<p class="small" style="margin:10px 0 0"><strong>{{ _("Most common citizenships other than Canadian:") }}</strong> {% for c in study.countries %}{{ c.label }} ({{ c.n|num }}){{ ", " if not loop.last }}{% endfor %}.</p>
+        <p class="small muted" style="margin:2px 0 0">{{ _("Counts students by citizenship, so permanent residents are included; countries with fewer than 10 students are not published.") }}</p>{% endif %}
+        <p class="small muted" style="margin:6px 0 0">{{ _("Grey figures and marks: all Ontario universities.") }} <a class="ref" href="#src-{{ d.source_id }}">{{ _("source") }}</a></p>
+      </div>
+    </div>
+    {% endif %}
+    {% if g %}
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:1rem">{{ _("Credentials awarded in {year}", year=g.year) }}</h3>
+      <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ g.total|num }}</strong> <span class="muted">{{ _("certificates, diplomas and degrees") }}</span></p>
+      {% if study.grad_levels %}<p style="margin:6px 0 0">{% for x in study.grad_levels %}{{ x.label }}: <strong class="tnum">{{ x.n|num }}</strong>{{ " · " if not loop.last }}{% endfor %}</p>{% endif %}
+      {% if g.stem_pct is not none %}<p style="margin:10px 0 0">{{ _("{p} in STEM fields (science, technology, engineering, mathematics and computer science) · all Ontario {type} {o}", p=pct(g.stem_pct), type=_("colleges") if college else _("universities"), o=pct(g.ontario.stem_pct)) }}</p>{% endif %}
+      {% if study.grad_groups %}<details class="data-table"><summary>{{ _("By field group") }}</summary><div class="table-wrap"><table>
+        <thead><tr><th scope="col">{{ _("Field group") }}</th><th scope="col" class="n">{{ _("Credentials") }}</th><th scope="col" class="n">{{ _("Share") }}</th></tr></thead>
+        <tbody>{% for x in study.grad_groups %}<tr><th scope="row">{{ x.label }}</th><td class="n">{{ x.n|num }}</td><td class="n">{{ sh(x.pct) }}</td></tr>{% endfor %}</tbody>
+      </table></div></details>{% endif %}
+      <p class="small muted" style="margin:6px 0 0">{{ _("Statistics Canada’s Postsecondary Student Information System. Counts are rounded at random to a multiple of 3, so the parts may not add up exactly to the total.") }} <a class="ref" href="#src-{{ g.source_id }}">{{ _("source") }}</a></p>
+    </div>
+    {% elif not college %}<p class="muted">{{ _("Statistics Canada’s graduates table has no credentials for {name} in its latest year.", name=name) }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
 
 <section class="block" id="outcomes">
   <div class="wrap">
@@ -154,7 +220,7 @@
     {% endfor %}
     </div>
     {% else %}<p class="muted">{{ _("{name} is not in the Ontario University Graduate Survey file (the latest covers people who graduated in 2020).", name=name) }}</p>{% endif %}
-    <p class="small muted">{{ _("Ontario publishes no open file of university graduation rates.") }}</p>
+    <p class="small muted">{{ _h('<strong>Graduation rates by university</strong> are not in any openly licensed file. Ontario’s <a href="{url}" rel="noopener">Strategic Mandate Agreement data</a> (posted in 2021) has each university’s graduation rate for 2016-17 to 2018-19, but under Ontario.ca’s terms of use rather than an open licence, so this site links to it instead of copying it.', url=sma_url) }}</p>
     {% endif %}
   </div>
 </section>
@@ -169,12 +235,39 @@
       <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ pct(o.rate) if o.rate is not none else "—" }}</strong> <span class="muted">{{ _("in {year} · all Ontario {type} {ontario}", year=o.year, type=_("colleges") if college else _("universities"), ontario=pct(o.ontario)) }}</span></p>
       {% if o.rate is none %}<p class="small muted" style="margin:4px 0 0">{{ _("Not published: fewer than 10 borrowers.") }}</p>{% endif %}
       <p style="margin:10px 0 0">{{ _("Of the students with an OSAP loan who left {name} after 2020-21 (their last year of OSAP), the share whose loan was in default by July 2023: they had missed payments under the loan’s terms. {n} former students are counted.", name=name, n=o.recipients|num if o.recipients is not none else "—") }}</p>
+      {% if o.rap is not none %}<p style="margin:12px 0 0"><strong class="tnum" style="font-size:1.2rem">{{ pct(o.rap) }}</strong> <span class="muted">{{ _("used the Repayment Assistance Plan · all Ontario {type} {ontario}", type=_("colleges") if college else _("universities"), ontario=pct(o.ontario_rap)) }}</span></p>
+      <p class="small" style="margin:4px 0 0">{{ _("The Repayment Assistance Plan lowers or pauses payments for borrowers whose income is too low to repay. Many borrowers who struggle use it before they could default, so it says more about repayment than the default rate alone. Default or the plan, either one: {c} (all Ontario {type} {o}).", c=pct(o.combined), type=_("colleges") if college else _("universities"), o=pct(o.ontario_combined)) }}</p>{% endif %}
+      {% if o.series|length > 1 %}<details class="data-table"><summary>{{ _("Each year") }}</summary><div class="table-wrap"><table>
+        <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Default") }}</th><th scope="col" class="n">{{ _("Repayment Assistance Plan") }}</th><th scope="col" class="n">{{ _("Either") }}</th><th scope="col" class="n">{{ _("Former students") }}</th><th scope="col" class="n">{{ _("All Ontario: default") }}</th><th scope="col" class="n">{{ _("All Ontario: plan") }}</th></tr></thead>
+        <tbody>{% for r in o.series|reverse %}<tr><th scope="row">{{ r.year }}</th><td class="n">{{ sh(r.rate) }}</td><td class="n">{{ sh(r.rap) }}</td><td class="n">{{ sh(r.combined) }}</td><td class="n">{{ r.recipients|num if r.recipients is not none else "—" }}</td><td class="n">{{ sh(r.ontario) }}</td><td class="n">{{ sh(r.ontario_rap) }}</td></tr>{% endfor %}</tbody>
+      </table></div><p class="small muted" style="margin:6px 0 0">{{ _("Each year counts the students whose last year of OSAP was three years earlier. The 2021 rates are published under the Open Government Licence – Ontario; 2022 and 2023 state no licence.") }}{% for r in o.series %} <a class="ref" href="#src-{{ r.source_id }}">{{ r.year }}</a>{% endfor %}</p></details>{% endif %}
+      {% if osap_programs %}<details class="data-table"><summary>{{ _("By program, {year}", year=o.year) if inst.type == "college" else _("By program area, {year}", year=o.year) }}</summary><div class="table-wrap"><table>
+        <thead><tr><th scope="col">{{ _("Program") if inst.type == "college" else _("Program area") }}</th><th scope="col" class="n">{{ _("Default") }}</th><th scope="col" class="n">{{ _("Repayment Assistance Plan") }}</th><th scope="col" class="n">{{ _("Former students") }}</th></tr></thead>
+        <tbody>{% for p in osap_programs %}<tr><th scope="row">{{ p.label }}</th><td class="n">{{ sh(p.rate) if p.why != "suppressed" else _("not published") }}</td><td class="n">{{ sh(p.rap) if p.why != "suppressed" else "" }}</td><td class="n">{{ p.recipients|num if p.recipients is not none else _("fewer than 10") }}</td></tr>{% endfor %}</tbody>
+      </table></div><p class="small muted" style="margin:6px 0 0">{{ _("OSAP hides a row with fewer than 10 former students, and sometimes the next smallest too, so the hidden ones can’t be worked out.") }}{% if inst.type == "college" %} {{ _("Program names are as the Ministry’s file gives them.") }}{% endif %} <a class="ref" href="#src-{{ o.programs_source }}">{{ _("source") }}</a></p></details>{% endif %}
       <p class="small muted" style="margin:8px 0 0">{{ _("A default rate reflects many things besides the institution, such as the programs it offers and the jobs where its graduates live. OSAP publishes these rates so students can see them when choosing a school; no licence is stated, and they are shown here with that label.") }} <a class="ref" href="#src-{{ o.source_id }}">{{ _("source") }}</a></p>
     </div>
     {% else %}
     <p class="muted">{{ _("{name} is not in OSAP’s default-rate list.", name=name) }}</p>
     {% endif %}
    </div>
+   {% if staff %}
+   <div id="staff">
+    <h2>{{ _("Full-time teaching staff") }}</h2>
+    <div class="card">
+      <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ staff.staff.all|num }}</strong> <span class="muted">{{ _("full-time teaching staff in {year}", year=staff.year|replace("/", "-")) }}</span></p>
+      <p style="margin:6px 0 0">{% for r in staff.ranks %}{{ r.label }}: <strong class="tnum">{{ r.n|num }}</strong>{{ " · " if not loop.last }}{% endfor %}</p>
+      {% if staff.ratio %}<p style="margin:10px 0 0">{{ _("{v} full-time students for each full-time teaching staff member in {year} ({students} students, {staff} staff) · all Ontario universities {o}", v=staff.ratio.value|num(1), year=staff.ratio.year|replace("/", "-"), students=staff.ratio.students|num, staff=staff.ratio.staff|num, o=staff.ratio.ontario.value|num(1) if staff.ratio.ontario else "—") }}</p>{% endif %}
+      {% if staff.median_salary %}<p class="small" style="margin:6px 0 0">{{ _("Median salary of full-time teaching staff: {m}", m=staff.median_salary|money) }}</p>{% endif %}
+      <p class="small muted" style="margin:8px 0 0">{{ _("Statistics Canada counts staff with a full-time teaching appointment, deans included, and not part-time or sessional instructors, who teach many courses. Students per staff member is not class size. Affiliated or federated colleges may be counted in the students but not the staff.") }} <a class="ref" href="#src-{{ staff.source_id }}">{{ _("source") }}</a>{% if staff.ratio %} <a class="ref" href="#src-{{ inst.psis_enrol.source_id }}">{{ _("students") }}</a>{% endif %}</p>
+    </div>
+   </div>
+   {% elif not college %}
+   <div id="staff">
+    <h2>{{ _("Full-time teaching staff") }}</h2>
+    <p class="muted">{{ _("{name} is not in Statistics Canada’s survey of full-time teaching staff at universities.", name=name) }}</p>
+   </div>
+   {% endif %}
    <div id="not-published">
     <h2>{{ _("Not published openly") }}</h2>
     <p class="block-intro">{{ _("Families often ask for these, but Ontario publishes no open file for them, so this site shows none:") }}</p>
@@ -182,7 +275,9 @@
       <li>{{ _h('<strong>Programs and admission requirements.</strong> On the {type}’s own website, and on <a href="{url}" rel="noopener">{site}</a>; their terms don’t allow copying, so this site links instead.', type=_("college") if college else _("university"), url="https://www.ontariocolleges.ca/" if college else "https://www.ouinfo.ca/", site="ontariocolleges.ca" if college else "OUInfo") }}</li>
       <li>{{ _("Tuition and fees: each institution publishes its own.") }}</li>
       <li>{{ _("Admission averages: universities publish some through the Common University Data Ontario project, which reserves all rights.") }}</li>
-      {% if not college %}<li>{{ _("University graduation rates: the Ministry’s dataset has no data in it.") }}</li>{% endif %}
+      {% if not college %}<li>{{ _h('University graduation rates: only in the <a href="{url}" rel="noopener">Strategic Mandate Agreement data</a> (to 2018-19), under Ontario.ca’s terms of use, not an open licence.', url=sma_url) }}</li>{% endif %}
+      <li>{{ _("Average OSAP debt by school: Ontario publishes averages for all colleges or all universities only.") }}</li>
+      <li>{{ _h('For international students, the designated learning institution number and which programs lead to a post-graduation work permit: on <a href="{url}" rel="noopener">Immigration, Refugees and Citizenship Canada’s list</a>, which is not open data.', url=dli_url) }}</li>
       <li>{{ _("Rankings: this site never ranks schools, colleges or universities.") }}</li>
     </ul>
    </div>

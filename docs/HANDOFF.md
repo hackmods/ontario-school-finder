@@ -21,9 +21,21 @@ Map, and the nearest campuses on every high school page. Method and yearly refre
 [post-secondary.md](post-secondary.md); decisions: [DECISIONS.md](DECISIONS.md#colleges-and-universities-2026-12-08).
 
 - **For a person to confirm:** the language of instruction is set only where a page we read states it (Boréal,
-  Hearst and Université de l'Ontario français: French; Laurentian: bilingual). La Cité (French) and the University
-  of Ottawa (bilingual) are still null until someone reads their own pages; set `language` and
-  `language_source` in `site/post-secondary/institutions.json`.
+  Hearst and Université de l'Ontario français: French; Laurentian: bilingual; 13 universities English since
+  2026-12-09, York's Glendon campus bilingual). Still null because no page we could read states it: La Cité and the
+  University of Ottawa (uottawa.ca refused automated reading), Brock (403), Algoma, Nipissing, Western, Windsor
+  (only Windsor Law states it) and **Ontario Tech** (its pages only speak of applicants' earlier schooling "where the
+  language of instruction ... was English"). Set `language` and `language_source` in
+  `site/post-secondary/institutions.json` when a person finds the sentence; the colleges are still all null.
+- **For a person to ask the Ministry:** whether the university enrolment file's "fall term headcount" is full-time
+  only (it matches Statistics Canada's full-time count; see DECISIONS, audit 2026-12-09). If so, say "full-time" in
+  the "Students, fall" label and the yearly chart for universities, as the campus table already does.
+- **Audit of 2026-12-09** (Ontario Tech page; decisions in
+  [DECISIONS.md](DECISIONS.md#colleges-and-universities-audit-2026-12-09)): done in this pass; ready next steps
+  are CRA charity returns (T3010) for universities, Ontario Research Fund awards, and the K-12 items the audit lists
+  (see DECISIONS). Each source has a probe in `scripts/` (`ps_t3010.py`, `ps_orf.py`); the refresh tools are listed in
+  [post-secondary.md](post-secondary.md#tools-for-reprocessing-scripts-read-only-unless-said). The research-fund file
+  calls Humber "Humber Polytechnic", a name the records don't hold yet (add it to `aliases` with a source).
 - **For a person to confirm in a browser:** each institution page says "Ontario high school students apply to
   colleges through ontariocolleges.ca and to universities through the Ontario Universities' Application Centre
   (OUAC)". ontariocolleges.ca (a bot challenge), ouac.on.ca and ontario.ca's OSAP page (403) all refuse automated

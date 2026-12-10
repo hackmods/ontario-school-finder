@@ -1,6 +1,6 @@
 {
- "_about": "Ontario's publicly assisted colleges and universities and their campuses, as the Ministry's enrolment files name them. Researched by hand; every address has a source (an institution's page read on the date given, or a row of the Ontario energy-use file), and a second reader re-read each page. A campus with no confirmed address is listed with no map pin. Checked against the Ministry's files on every build (pipeline/postsecondary.py).",
- "verified": "2026-12-08",
+ "_about": "Ontario's publicly assisted colleges and universities and their campuses, as the Ministry's enrolment files name them. Researched by hand; every address has a source (an institution's page read on the date given, or a row of the Ontario energy-use file), and a second reader re-read each page. A campus with no confirmed address is listed with no map pin. Checked against the Ministry's files on every build (pipeline/postsecondary.py). Each institution also names its row in Statistics Canada's tables (names.psis, names.ucass) and earlier spellings in OSAP's files (osap_also). A campus with no Ministry row of its own (mcu null) is a teaching location whose students the Ministry counts with another campus (counted_with).",
+ "verified": "2026-12-09",
  "ignore": {
   "mcu": [
    {
@@ -24,6 +24,32 @@
    {
     "name": "SIX NATIONS POLYTECHNIC",
     "why": "An Indigenous Institute; Indigenous Institutes are not listed yet."
+   },
+   {
+    "name": "COLLEGE DOMINICAIN PHILOSOPHIE",
+    "why": "Dominican University College under its 2021 and 2022 name; no enrolment in 2024-25."
+   }
+  ],
+  "statcan": [
+   {
+    "name": "Collège dominicain de philosophie et de théologie",
+    "why": "Dominican University College: no enrolment in the Ministry's 2024-25 file."
+   },
+   {
+    "name": "Kemptville College of Agricultural Technology",
+    "why": "A former University of Guelph campus with no students in the Ministry's 2024-25 file; Statistics Canada keeps it for earlier years."
+   },
+   {
+    "name": "Ridgetown College",
+    "why": "A University of Guelph campus that Statistics Canada reports on its own; Guelph's Statistics Canada figures leave it out."
+   },
+   {
+    "name": "Collège d'Alfred",
+    "why": "A former University of Guelph campus with no students in the Ministry's 2024-25 file; Statistics Canada keeps it for earlier years."
+   },
+   {
+    "name": "King's College",
+    "why": "King's University College, affiliated with Western University: Statistics Canada counts its full-time teaching staff apart from Western's, while Western's student counts include it."
    }
   ]
  },
@@ -37,7 +63,8 @@
    "names": {
     "mcu": "Algonquin College",
     "kpi": "Algonquin",
-    "osap": "ALGONQUIN COLLEGE"
+    "osap": "ALGONQUIN COLLEGE",
+    "psis": "Algonquin College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -150,7 +177,8 @@
    "names": {
     "mcu": "Cambrian College",
     "kpi": "Cambrian",
-    "osap": "CAMBRIAN COLLEGE"
+    "osap": "CAMBRIAN COLLEGE",
+    "psis": "Cambrian College"
    },
    "language": null,
    "language_source": null,
@@ -216,7 +244,8 @@
    "names": {
     "mcu": "Canadore College",
     "kpi": "Canadore",
-    "osap": "CANADORE COLLEGE"
+    "osap": "CANADORE COLLEGE",
+    "psis": "Canadore College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -423,7 +452,8 @@
    "names": {
     "mcu": "Centennial College",
     "kpi": "Centennial",
-    "osap": "CENTENNIAL COLLEGE"
+    "osap": "CENTENNIAL COLLEGE",
+    "psis": "Centennial College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -536,7 +566,8 @@
    "names": {
     "mcu": "Collège Boréal",
     "kpi": "Boréal",
-    "osap": "COLLEGE BOREAL"
+    "osap": "COLLEGE BOREAL",
+    "psis": "Collège Boréal d'arts appliqués et de technologie"
    },
    "language": "French",
    "language_source": {
@@ -681,11 +712,16 @@
    "type": "college",
    "name": "Conestoga College",
    "legal_name": "Conestoga College Institute of Technology and Advanced Learning",
+   "legal_name_source": {
+    "url": "https://www.conestogac.on.ca/about/corporate-information/board-of-governors",
+    "read": "2026-12-09"
+   },
    "name_fr": null,
    "names": {
     "mcu": "Conestoga College",
     "kpi": "Conestoga",
-    "osap": "CONESTOGA COLLEGE"
+    "osap": "CONESTOGA COLLEGE",
+    "psis": "Conestoga College Institute of Technology and Advanced Learning"
    },
    "language": null,
    "language_source": null,
@@ -878,7 +914,8 @@
    "names": {
     "mcu": "Confederation College",
     "kpi": "Confederation",
-    "osap": "CONFEDERATION COLLEGE"
+    "osap": "CONFEDERATION COLLEGE",
+    "psis": "Confederation College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -971,7 +1008,8 @@
    "names": {
     "mcu": "Durham College",
     "kpi": "Durham",
-    "osap": "DURHAM COLLEGE"
+    "osap": "DURHAM COLLEGE",
+    "psis": "Durham College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1021,7 +1059,8 @@
    "names": {
     "mcu": "Fanshawe College",
     "kpi": "Fanshawe",
-    "osap": "FANSHAWE COLLEGE"
+    "osap": "FANSHAWE COLLEGE",
+    "psis": "Fanshawe College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1129,12 +1168,17 @@
    "id": "fleming-college",
    "type": "college",
    "name": "Fleming College",
-   "legal_name": "Sir Sandford Fleming College",
+   "legal_name": "Sir Sandford Fleming College of Applied Arts and Technology",
+   "legal_name_source": {
+    "url": "https://flemingcollege.ca/about-fleming/board-of-governors",
+    "read": "2026-12-09"
+   },
    "name_fr": null,
    "names": {
     "mcu": "Sir Sandford Fleming College",
     "kpi": "Sir Sandford Fleming",
-    "osap": "FLEMING COLLEGE"
+    "osap": "FLEMING COLLEGE",
+    "psis": "Fleming College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1213,7 +1257,8 @@
    "names": {
     "mcu": "George Brown College",
     "kpi": "George Brown",
-    "osap": "GEORGE BROWN COLLEGE"
+    "osap": "GEORGE BROWN COLLEGE",
+    "psis": "George Brown College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1324,7 +1369,8 @@
    "names": {
     "mcu": "Georgian College",
     "kpi": "Georgian",
-    "osap": "GEORGIAN COLLEGE"
+    "osap": "GEORGIAN COLLEGE",
+    "psis": "Georgian College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1493,7 +1539,8 @@
    "names": {
     "mcu": "Humber College",
     "kpi": "Humber",
-    "osap": "HUMBER COLLEGE"
+    "osap": "HUMBER COLLEGE",
+    "psis": "Humber College Institute of Technology and Advanced Learning"
    },
    "language": null,
    "language_source": null,
@@ -1560,7 +1607,8 @@
    "names": {
     "mcu": "La Cité Collégiale",
     "kpi": "La Cité",
-    "osap": "LA CITE COLLEGIALE"
+    "osap": "LA CITE COLLEGIALE",
+    "psis": "La Cité collégiale d'arts appliqués et de technologie"
    },
    "language": null,
    "language_source": null,
@@ -1596,7 +1644,8 @@
    "names": {
     "mcu": "Lambton College",
     "kpi": "Lambton",
-    "osap": "LAMBTON COLLEGE"
+    "osap": "LAMBTON COLLEGE",
+    "psis": "Lambton College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1675,7 +1724,8 @@
    "names": {
     "mcu": "Loyalist College",
     "kpi": "Loyalist",
-    "osap": "LOYALIST COLLEGE"
+    "osap": "LOYALIST COLLEGE",
+    "psis": "Loyalist College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1738,7 +1788,8 @@
    "names": {
     "mcu": "Mohawk College",
     "kpi": "Mohawk",
-    "osap": "MOHAWK COLLEGE"
+    "osap": "MOHAWK COLLEGE",
+    "psis": "Mohawk College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1865,7 +1916,8 @@
    "names": {
     "mcu": "Niagara College",
     "kpi": "Niagara",
-    "osap": "NIAGARA COLLEGE"
+    "osap": "NIAGARA COLLEGE",
+    "psis": "Niagara College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -1934,7 +1986,8 @@
    "names": {
     "mcu": "Northern College",
     "kpi": "Northern",
-    "osap": "NORTHERN COLLEGE"
+    "osap": "NORTHERN COLLEGE",
+    "psis": "Northern College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -2070,7 +2123,8 @@
    "names": {
     "mcu": "Sault College",
     "kpi": "Sault",
-    "osap": "SAULT COLLEGE"
+    "osap": "SAULT COLLEGE",
+    "psis": "Sault College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -2182,7 +2236,8 @@
    "names": {
     "mcu": "Seneca College",
     "kpi": "Seneca",
-    "osap": "SENECA COLLEGE - all campuses"
+    "osap": "SENECA COLLEGE - all campuses",
+    "psis": "Seneca College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -2278,6 +2333,9 @@
       }
      }
     }
+   ],
+   "osap_also": [
+    "SENECA COLLEGE"
    ]
   },
   {
@@ -2289,7 +2347,8 @@
    "names": {
     "mcu": "Sheridan College",
     "kpi": "Sheridan",
-    "osap": "SHERIDAN COLLEGE"
+    "osap": "SHERIDAN COLLEGE",
+    "psis": "Sheridan College Institute of Technology and Advanced Learning"
    },
    "language": null,
    "language_source": null,
@@ -2371,7 +2430,8 @@
    "names": {
     "mcu": "St. Clair College",
     "kpi": "St. Clair",
-    "osap": "ST. CLAIR COLLEGE"
+    "osap": "ST. CLAIR COLLEGE",
+    "psis": "St. Clair College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -2512,7 +2572,8 @@
    "names": {
     "mcu": "St. Lawrence College",
     "kpi": "St. Lawrence",
-    "osap": "ST. LAWRENCE COLLEGE"
+    "osap": "ST. LAWRENCE COLLEGE",
+    "psis": "St. Lawrence College of Applied Arts and Technology"
    },
    "language": null,
    "language_source": null,
@@ -2594,7 +2655,9 @@
    "names": {
     "mcu": "Algoma",
     "ougs": "Algoma",
-    "osap": "ALGOMA UNIVERSITY COLLEGE"
+    "osap": "ALGOMA UNIVERSITY COLLEGE",
+    "psis": "Algoma University",
+    "ucass": null
    },
    "language": null,
    "language_source": null,
@@ -2646,6 +2709,9 @@
      "postal_code": null,
      "source": null
     }
+   ],
+   "osap_also": [
+    "ALGOMA UNIVERSITY"
    ]
   },
   {
@@ -2657,7 +2723,9 @@
    "names": {
     "mcu": "Brock",
     "ougs": "Brock",
-    "osap": "BROCK UNIVERSITY"
+    "osap": "BROCK UNIVERSITY",
+    "psis": "Brock University",
+    "ucass": "Brock University"
    },
    "language": null,
    "language_source": null,
@@ -2706,10 +2774,15 @@
    "names": {
     "mcu": "Carleton",
     "ougs": "Carleton",
-    "osap": "CARLETON UNIVERSITY"
+    "osap": "CARLETON UNIVERSITY",
+    "psis": "Carleton University",
+    "ucass": "Carleton University"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://admissions.carleton.ca/esl/",
+    "read": "2026-12-09"
+   },
    "website": "https://carleton.ca/",
    "admissions_url": "https://admissions.carleton.ca/",
    "campuses": [
@@ -2740,10 +2813,15 @@
    "names": {
     "mcu": "Lakehead",
     "ougs": "Lakehead",
-    "osap": "LAKEHEAD UNIVERSITY"
+    "osap": "LAKEHEAD UNIVERSITY",
+    "psis": "Lakehead University",
+    "ucass": "Lakehead University"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://www.lakeheadu.ca/programs/graduate/Graduate-english-requirements",
+    "read": "2026-12-09"
+   },
    "website": "https://www.lakeheadu.ca/",
    "admissions_url": "https://www.lakeheadu.ca/admissions",
    "campuses": [
@@ -2803,7 +2881,9 @@
    "names": {
     "mcu": "Laurentian",
     "ougs": "Laurentian",
-    "osap": "LAURENTIAN UNIVERSITY"
+    "osap": "LAURENTIAN UNIVERSITY",
+    "psis": "Laurentian University",
+    "ucass": "Laurentian University"
    },
    "language": "bilingual",
    "language_source": {
@@ -2853,10 +2933,15 @@
    "names": {
     "mcu": "McMaster",
     "ougs": "McMaster",
-    "osap": "MCMASTER UNIVERSITY"
+    "osap": "MCMASTER UNIVERSITY",
+    "psis": "McMaster University",
+    "ucass": "McMaster University - Including medical and dental"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://future.mcmaster.ca/apply/requirements/english-proficiency/",
+    "read": "2026-12-09"
+   },
    "website": "https://www.mcmaster.ca/",
    "admissions_url": "https://future.mcmaster.ca/admission/",
    "campuses": [
@@ -2929,7 +3014,9 @@
    "names": {
     "mcu": "Nipissing",
     "ougs": "Nipissing",
-    "osap": "NIPISSING UNIVERSITY"
+    "osap": "NIPISSING UNIVERSITY",
+    "psis": "Nipissing University",
+    "ucass": "Nipissing University"
    },
    "language": null,
    "language_source": null,
@@ -2960,15 +3047,20 @@
    "id": "nosm-university",
    "type": "university",
    "name": "NOSM University",
-   "legal_name": null,
+   "legal_name": "Northern Ontario School of Medicine University",
    "name_fr": null,
    "names": {
     "mcu": "NOSMU",
     "ougs": null,
-    "osap": "NORTHERN ONTARIO SCHOOL OF MEDICINE"
+    "osap": "NORTHERN ONTARIO SCHOOL OF MEDICINE",
+    "psis": "Northern Ontario School of Medicine University",
+    "ucass": null
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://www.nosm.ca/wp-content/uploads/2018/06/MD-Admissions-Brochure-EN.pdf",
+    "read": "2026-12-09"
+   },
    "website": "https://www.nosm.ca/",
    "admissions_url": "https://www.nosm.ca/nosm-university-admissions-learner-recruitment/",
    "campuses": [
@@ -3004,21 +3096,37 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "legal_name_source": {
+    "url": "https://www.nosm.ca/wp-content/uploads/2021/06/Schedule-16-NOSM-U-Act-Bill-276-Royal-Assent-June-3-2021.pdf",
+    "read": "2026-12-09"
+   },
+   "aliases": [
+    "Northern Ontario School of Medicine"
+   ],
+   "aliases_source": {
+    "url": "https://data.ontario.ca/dataset/university-enrolment",
+    "read": "2026-12-09"
+   }
   },
   {
    "id": "ocad-university",
    "type": "university",
    "name": "OCAD University",
-   "legal_name": null,
+   "legal_name": "Ontario College of Art & Design University",
    "name_fr": null,
    "names": {
     "mcu": "OCADU",
     "ougs": "OCADU",
-    "osap": "ONTARIO COLLEGE OF ART AND DESIGN"
+    "osap": "ONTARIO COLLEGE OF ART AND DESIGN",
+    "psis": "OCAD University",
+    "ucass": "Ontario College of Art and Design"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://admissions.ocadu.ca/apply/english-language-proficiency",
+    "read": "2026-12-09"
+   },
    "website": "https://www.ocadu.ca/",
    "admissions_url": "https://ocadu.ca/admissions",
    "campuses": [
@@ -3040,18 +3148,27 @@
       }
      }
     }
+   ],
+   "legal_name_source": {
+    "url": "https://www.ola.org/en/legislative-business/bills/parliament-39/session-2/bill-43",
+    "read": "2026-12-09"
+   },
+   "osap_also": [
+    "OCAD UNIVERSITY"
    ]
   },
   {
    "id": "ontario-tech-university",
    "type": "university",
    "name": "Ontario Tech University",
-   "legal_name": null,
+   "legal_name": "University of Ontario Institute of Technology",
    "name_fr": null,
    "names": {
     "mcu": "Ontario Tech",
     "ougs": "Ontario Tech",
-    "osap": "ONTARIO TECH UNIVERSITY"
+    "osap": "ONTARIO TECH UNIVERSITY",
+    "psis": "Ontario Tech University",
+    "ucass": "University of Ontario Institute of Technology"
    },
    "language": null,
    "language_source": null,
@@ -3060,7 +3177,7 @@
    "campuses": [
     {
      "mcu": "University of Ontario Institute of Technology",
-     "name": "University of Ontario Institute of Technology",
+     "name": "North Oshawa location",
      "kind": "main",
      "partner_name": null,
      "affiliated": false,
@@ -3070,25 +3187,67 @@
      "city": "Oshawa",
      "postal_code": "L1G 0C5",
      "source": {
-      "url": "https://ontariotechu.ca/",
-      "read": "2026-12-08"
+      "url": "https://campusservices.ontariotechu.ca/ancillary-services/filming/north-oshawa-location.php",
+      "read": "2026-12-09"
+     }
+    },
+    {
+     "mcu": null,
+     "name": "Downtown Oshawa location",
+     "kind": "campus",
+     "counted_with": "University of Ontario Institute of Technology",
+     "partner_name": null,
+     "affiliated": false,
+     "status": "open",
+     "status_source": null,
+     "address": "61 Charles Street",
+     "city": "Oshawa",
+     "postal_code": "L1H 4X8",
+     "source": {
+      "url": "https://education.ontariotechu.ca/contact/index.php",
+      "read": "2026-12-09"
+     },
+     "note": "Frazer Faculty of Education and Faculty of Social Science and Humanities, in Charles Hall (61 Charles Street), Bordessa Hall (55 Bond Street East) and other downtown buildings",
+     "note_source": {
+      "url": "https://ontariotechu.ca/about/campus-buildings/downtown-oshawa/index.php",
+      "read": "2026-12-09"
      }
     }
+   ],
+   "legal_name_source": {
+    "url": "https://www.ola.org/en/legislative-business/bills/parliament-37/session-3/bill-65",
+    "read": "2026-12-09"
+   },
+   "aliases": [
+    "UOIT",
+    "Ontario Tech"
+   ],
+   "aliases_source": {
+    "url": "https://data.ontario.ca/dataset/university-enrolment",
+    "read": "2026-12-09"
+   },
+   "osap_also": [
+    "UNIVERSITY OF ONTARIO INST OF TECHNOLOGY"
    ]
   },
   {
    "id": "queens-university",
    "type": "university",
    "name": "Queen’s University",
-   "legal_name": null,
+   "legal_name": "Queen's University at Kingston",
    "name_fr": null,
    "names": {
     "mcu": "Queen's",
     "ougs": "Queens",
-    "osap": "QUEEN'S UNIVERSITY"
+    "osap": "QUEEN'S UNIVERSITY",
+    "psis": "Queen's University",
+    "ucass": "Queen's University - Including medical and dental"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://www.queensu.ca/grad-postdoc/grad-studies/apply",
+    "read": "2026-12-09"
+   },
    "website": "https://www.queensu.ca/",
    "admissions_url": "https://www.queensu.ca/admission/",
    "campuses": [
@@ -3110,7 +3269,11 @@
       }
      }
     }
-   ]
+   ],
+   "legal_name_source": {
+    "url": "https://www.queensu.ca/secretariat/board-trustees/corporate-information",
+    "read": "2026-12-09"
+   }
   },
   {
    "id": "toronto-metropolitan-university",
@@ -3121,10 +3284,15 @@
    "names": {
     "mcu": "Metropolitan",
     "ougs": "Toronto Metropolitan",
-    "osap": "TORONTO METROPOLITAN UNIVERSITY"
+    "osap": "TORONTO METROPOLITAN UNIVERSITY",
+    "psis": "Toronto Metropolitan University",
+    "ucass": "Toronto Metropolitan University"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://www.torontomu.ca/admissions/undergraduate/requirements/english-language/",
+    "read": "2026-12-09"
+   },
    "website": "https://www.torontomu.ca/",
    "admissions_url": "https://www.torontomu.ca/admissions/",
    "campuses": [
@@ -3144,6 +3312,17 @@
       "read": "2026-12-08"
      }
     }
+   ],
+   "aliases": [
+    "Ryerson University",
+    "TMU"
+   ],
+   "aliases_source": {
+    "url": "https://data.ontario.ca/dataset/university-enrolment",
+    "read": "2026-12-09"
+   },
+   "osap_also": [
+    "RYERSON UNIVERSITY"
    ]
   },
   {
@@ -3155,10 +3334,15 @@
    "names": {
     "mcu": "Trent",
     "ougs": "Trent",
-    "osap": "TRENT UNIVERSITY"
+    "osap": "TRENT UNIVERSITY",
+    "psis": "Trent University",
+    "ucass": "Trent University"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://www.trentu.ca/futurestudents/admissions/admission-requirements/international-students/english-proficiency",
+    "read": "2026-12-09"
+   },
    "website": "https://www.trentu.ca/",
    "admissions_url": "https://www.trentu.ca/futurestudents/undergraduate/applications/thinking-applying",
    "campuses": [
@@ -3205,7 +3389,9 @@
    "names": {
     "mcu": "Hearst",
     "ougs": "Hearst",
-    "osap": null
+    "osap": null,
+    "psis": "Université de Hearst",
+    "ucass": null
    },
    "language": "French",
    "language_source": {
@@ -3242,7 +3428,9 @@
    "names": {
     "mcu": "UOF",
     "ougs": null,
-    "osap": null
+    "osap": null,
+    "psis": "Université de l'Ontario français",
+    "ucass": null
    },
    "language": "French",
    "language_source": {
@@ -3279,10 +3467,15 @@
    "names": {
     "mcu": "Guelph",
     "ougs": "Guelph",
-    "osap": "UNIVERSITY OF GUELPH"
+    "osap": "UNIVERSITY OF GUELPH",
+    "psis": "University of Guelph",
+    "ucass": "University of Guelph"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://calendar.uoguelph.ca/undergraduate-calendar/admission-information/english-proficiency/",
+    "read": "2026-12-09"
+   },
    "website": "https://www.uoguelph.ca/",
    "admissions_url": "https://www.uoguelph.ca/admission/undergraduate/apply",
    "campuses": [
@@ -3347,7 +3540,9 @@
    "names": {
     "mcu": "Ottawa",
     "ougs": "Ottawa",
-    "osap": "UNIVERSITY OF OTTAWA"
+    "osap": "UNIVERSITY OF OTTAWA",
+    "psis": "University of Ottawa-Université d'Ottawa",
+    "ucass": "University of Ottawa - Including medical and dental"
    },
    "language": null,
    "language_source": null,
@@ -3425,10 +3620,15 @@
    "names": {
     "mcu": "Toronto",
     "ougs": "Toronto",
-    "osap": "UNIVERSITY OF TORONTO"
+    "osap": "UNIVERSITY OF TORONTO",
+    "psis": "University of Toronto",
+    "ucass": "University of Toronto - Including medical and dental"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://future.utoronto.ca/english-language-requirements",
+    "read": "2026-12-09"
+   },
    "website": "https://www.utoronto.ca/",
    "admissions_url": "https://future.utoronto.ca/applying",
    "campuses": [
@@ -3601,10 +3801,15 @@
    "names": {
     "mcu": "Waterloo",
     "ougs": "Waterloo",
-    "osap": "UNIVERSITY OF WATERLOO"
+    "osap": "UNIVERSITY OF WATERLOO",
+    "psis": "University of Waterloo",
+    "ucass": "University of Waterloo"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://uwaterloo.ca/future-graduate-students/admissions/admission-and-english-language-proficiency-requirements",
+    "read": "2026-12-09"
+   },
    "website": "https://uwaterloo.ca/",
    "admissions_url": "https://uwaterloo.ca/future-students/admissions/how-to-apply",
    "campuses": [
@@ -3715,7 +3920,9 @@
    "names": {
     "mcu": "Windsor",
     "ougs": "Windsor",
-    "osap": "UNIVERSITY OF WINDSOR"
+    "osap": "UNIVERSITY OF WINDSOR",
+    "psis": "University of Windsor",
+    "ucass": "University of Windsor"
    },
    "language": null,
    "language_source": null,
@@ -3744,12 +3951,14 @@
    "id": "western-university",
    "type": "university",
    "name": "Western University",
-   "legal_name": null,
+   "legal_name": "The University of Western Ontario",
    "name_fr": null,
    "names": {
     "mcu": "Western",
     "ougs": "Western",
-    "osap": "UNIVERSITY OF WESTERN ONTARIO"
+    "osap": "UNIVERSITY OF WESTERN ONTARIO",
+    "psis": "Western University",
+    "ucass": "University of Western Ontario - Including medical and dental"
    },
    "language": null,
    "language_source": null,
@@ -3817,6 +4026,13 @@
       "read": "2026-12-08"
      }
     }
+   ],
+   "legal_name_source": {
+    "url": "https://www.communications.uwo.ca/western-news-style-guide/capitalization.html",
+    "read": "2026-12-09"
+   },
+   "osap_also": [
+    "WESTERN UNIVERSITY"
    ]
   },
   {
@@ -3828,10 +4044,15 @@
    "names": {
     "mcu": "Wilfrid Laurier",
     "ougs": "Wilfrid Laurier",
-    "osap": "WILFRID LAURIER UNIVERSITY"
+    "osap": "WILFRID LAURIER UNIVERSITY",
+    "psis": "Wilfrid Laurier University",
+    "ucass": "Wilfrid Laurier University"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://www.wlu.ca/future-students/undergraduate/admissions/requirements/english-proficiency.html",
+    "read": "2026-12-09"
+   },
    "website": "https://www.wlu.ca/",
    "admissions_url": "https://www.wlu.ca/future-students/undergraduate/admissions/index.html",
    "campuses": [
@@ -3927,10 +4148,15 @@
    "names": {
     "mcu": "York",
     "ougs": "York",
-    "osap": "YORK UNIVERSITY"
+    "osap": "YORK UNIVERSITY",
+    "psis": "York University",
+    "ucass": "York University"
    },
-   "language": null,
-   "language_source": null,
+   "language": "English",
+   "language_source": {
+    "url": "https://futurestudents.yorku.ca/requirements/language-tests",
+    "read": "2026-12-09"
+   },
    "website": "https://www.yorku.ca/",
    "admissions_url": "https://futurestudents.yorku.ca/requirements",
    "campuses": [
@@ -3964,6 +4190,11 @@
      "source": {
       "url": "https://www.yorku.ca/glendon/contact/",
       "read": "2026-12-08"
+     },
+     "language": "bilingual",
+     "language_source": {
+      "url": "https://futurestudents.yorku.ca/requirements/language-tests",
+      "read": "2026-12-09"
      }
     },
     {

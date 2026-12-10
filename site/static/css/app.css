@@ -1019,6 +1019,19 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
    default rate beside "Not published" on a wide screen; the campus table as one card per campus on a phone */
 .ps-kpis { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 760px) { .ps-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* a share beside all Ontario: the bar is this institution, the tick is Ontario */
+.ps-share { width: 100%; border-collapse: collapse; font-size: .9rem; table-layout: fixed; }  /* fixed: long field names wrap instead of widening a phone page */
+.ps-share th, .ps-share td { padding: 5px 6px 5px 0; vertical-align: middle; text-align: left; font-weight: 500; }
+.ps-share th[scope=row] { overflow-wrap: anywhere; }
+.ps-share col.c-label { width: 46%; }
+.ps-share col.c-n { width: 3.6em; }
+.ps-share td.n { text-align: right; white-space: nowrap; width: 3.6em; }
+.ps-share .ps-share-h { padding-top: 10px; font-weight: 650; color: var(--ink-2); font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; }
+.ps-bar { position: relative; display: block; height: 10px; border-radius: 999px; background: var(--surface-2); min-width: 0; }
+.ps-bar i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
+.ps-bar b { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink-3); transform: translateX(-1px); }
+.legend-inline .l-bar { width: 22px; height: 10px; border: 0; border-radius: 999px; background: var(--brand); }
+.legend-inline .l-tick { width: 2px; height: 16px; border: 0; background: var(--ink-3); }
 .ps-pair { display: grid; gap: 8px 40px; }
 .ps-pair > * { min-width: 0; }
 .ps-pair ul { padding-left: 1.2em; }

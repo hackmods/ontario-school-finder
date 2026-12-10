@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-09 17:49 UTC in 218 s.
+Generated 2026-12-10 05:15 UTC in 169 s.
 
 ## Output
 
@@ -42,10 +42,10 @@ Where a record differs from the Ministry's list (check whether the Ministry chan
 ## Colleges and universities (a directory; never in a school figure)
 
 - Institutions: **47** (24 colleges, 23 universities), enrolment year 2024-25
-- Campuses: **199**; placed on the map: **134**; addresses from the energy file: 34
-- By kind: at-other-institution 15, campus 97, main 47, online 5, outside-ontario 1, partner 25, unclear 9
+- Campuses: **200**; placed on the map: **135**; addresses from the energy file: 34
+- By kind: at-other-institution 15, campus 98, main 47, online 5, outside-ontario 1, partner 25, unclear 9
 - Secondary schools given a nearest college and university campus: 957; answers measured to a campus's postal area because it has no pin yet: 74
-- Records last checked: 2026-12-08
+- Records last checked: 2026-12-09
 
 Campuses with a confirmed address but no map pin:
 
@@ -136,6 +136,15 @@ Left out of the osap file on purpose:
 - ROYAL MILITARY COLLEGE OF CANADA: A federal institution, not publicly assisted by Ontario.
 - SAINT PAUL UNIVERSITY: Federated with the University of Ottawa; the Ministry counts its students under Ottawa, so it has no page of its own here.
 - SIX NATIONS POLYTECHNIC: An Indigenous Institute; Indigenous Institutes are not listed yet.
+- COLLEGE DOMINICAIN PHILOSOPHIE: Dominican University College under its 2021 and 2022 name; no enrolment in 2024-25.
+
+Left out of the statcan file on purpose:
+
+- Collège dominicain de philosophie et de théologie: Dominican University College: no enrolment in the Ministry's 2024-25 file.
+- Kemptville College of Agricultural Technology: A former University of Guelph campus with no students in the Ministry's 2024-25 file; Statistics Canada keeps it for earlier years.
+- Ridgetown College: A University of Guelph campus that Statistics Canada reports on its own; Guelph's Statistics Canada figures leave it out.
+- Collège d'Alfred: A former University of Guelph campus with no students in the Ministry's 2024-25 file; Statistics Canada keeps it for earlier years.
+- King's College: King's University College, affiliated with Western University: Statistics Canada counts its full-time teaching staff apart from Western's, while Western's student counts include it.
 
 ## Records per source
 
@@ -216,7 +225,7 @@ Left out of the osap file on purpose:
 | college-enrol-2024-25 | 24 | public colleges (campuses checked against the records) | 2026-12-09 | https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx |
 | univ-enrol-2024-25 | 23 | public universities (campuses checked against the records) | 2026-12-09 | https://data.ontario.ca/dataset/45ccffe6-4ef7-4e21-8206-ef430faf6092/resource/59b71ef5-e837-4dc7-a7f4-e4921815871c/download/university_enrolment_headcount_2024-25.xlsx |
 | bps-energy-2024 | 34 | campus addresses taken from a named building row | 2026-12-09 | https://data.ontario.ca/dataset/5e976319-9769-4f77-aab9-d170e0131efe/resource/b6b569cf-5d3a-4b96-9972-ea428c316278/download/2024_final_data_set.xlsx |
-| ps-records | 199 | campuses in the hand-kept records | 2026-12-08 | https://github.com/hackmods/ontario-school-finder/blob/main/site/post-secondary/institutions.json |
+| ps-records | 200 | campuses in the hand-kept records | 2026-12-08 | https://github.com/hackmods/ontario-school-finder/blob/main/site/post-secondary/institutions.json |
 | private-contact-2026-11 | 52 | First Nation schools on the Ministry's private school list | 2026-12-09 | https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx |
 | nrcan-reserves-on | 53 | reserves with a First Nation school on this site | 2026-12-09 | https://proxyinternet.nrcan-rncan.gc.ca/arcgis/rest/services/CLSS-SATC/CLSS_Administrative_Boundaries/MapServer/0 |
 | reg-261-19-table-1 | 63 | First Nation schools in Table 1 | 2026-12-03 | https://www.ontario.ca/laws/regulation/190261 |
@@ -227,6 +236,7 @@ Left out of the osap file on purpose:
 
 - **#6 Board service area** (skipped): Skipped: the dataset is listed as "under review" with no files to download. Approximate board areas are drawn from school locations instead.
 - **#8 2021 Census subdivision boundary file** (skipped): Not needed: it was only for joining the board service areas (#6), which are unavailable.
+- **#39 College and University Strategic Mandate Agreements: historical data, targets and results** (skipped): Skipped: the only per-university graduation rates (2016-17 to 2018-19, posted May 2021 and not updated) are published under Ontario.ca's terms of use, not the Open Government Licence, and its earnings and experiential-learning metrics have no values. University pages link to it instead of copying it.
 
 ## Notes
 
@@ -913,7 +923,7 @@ Drawn only for regular schools families attend by neighbourhood. Not drawn: imme
 
 ## Licences of the files used
 
-Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Published openly by the government, no licence stated: 3 files; Open licence: 81 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
+Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Published openly by the government, no licence stated: 9 files; Open licence: 84 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
 
 ## Programs (French as a second language, SHSM)
 
