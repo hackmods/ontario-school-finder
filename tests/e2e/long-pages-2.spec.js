@@ -56,3 +56,46 @@ test("A11: a board lists its schools once; the table opens from its link", async
   await expect(page.locator("details#table")).toHaveAttribute("open", "");
   await expect(page.locator("details#table table").first()).toBeVisible();
 });
+
+// UI review: the header never pushes the EN/FR switch off screen, in either language, with or without a saved school.
+for (const lang of ["", "/fr"]) {
+  for (const saved of [false, true]) {
+    test(`header fits from 821 to 2560 px (${lang || "en"}${saved ? ", shortlist shown" : ""})`, async ({ page }) => {
+      if (saved) await page.addInitScript((id) => localStorage.setItem("osf-shortlist", JSON.stringify([{ id, name: "Prince Philip Public School" }])), SCHOOL);
+      for (const w of [821, 860, 900, 960, 1000, 1100, 1200, 1280, 1440, 2560]) {
+        await page.setViewportSize({ width: w, height: 800 });
+        await page.goto(`${lang}/school/${SCHOOL}/`);
+        const m = await page.evaluate(() => {
+          const h = document.querySelector(".site-header");
+          const els = [...h.querySelectorAll("a, summary, button, input")].filter((e) => e.offsetParent && !e.closest(".nav-browse-panel"));
+          return {
+            right: Math.max(...els.map((e) => e.getBoundingClientRect().right)),
+            vw: document.documentElement.clientWidth,
+            tall: [...h.querySelectorAll(".nav a, .nav-browse > summary")].filter((e) => e.offsetParent && e.getBoundingClientRect().height > 46).length,
+            shortlist: !!h.querySelector(".nav [data-shortlist-link]")?.offsetParent,
+          };
+        });
+        expect(m.right, `${w}px`).toBeLessThanOrEqual(m.vw);
+        expect(m.tall, `${w}px: a nav label wrapped`).toBe(0);
+        if (!saved) expect(m.shortlist, `${w}px: empty shortlist link shown`).toBe(false);
+      }
+    });
+  }
+}
+
+test("the header Shortlist link appears with a count once a school is saved", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`/school/${SCHOOL}/`);
+  const link = page.locator(".nav [data-shortlist-link]");
+  await expect(link).toBeHidden();
+  await page.locator(`[data-shortlist-toggle="${SCHOOL}"]`).first().click();
+  await expect(link).toBeVisible();
+  await expect(link.locator("[data-shortlist-count]")).toHaveText("1");
+});
+
+test("the section tabs sit on one line at 1280 px", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`/school/${SCHOOL}/`);
+  const tops = await page.evaluate(() => [...new Set([...document.querySelectorAll(".subnav a")].map((a) => Math.round(a.getBoundingClientRect().top)))]);
+  expect(tops.length).toBe(1);
+});

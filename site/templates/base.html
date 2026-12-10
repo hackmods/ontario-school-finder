@@ -85,6 +85,8 @@
         </div>
       </details>
       <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }}<span class="badge-count" data-compare-count hidden>0</span></a>
+      {#- shown once a school is on the shortlist (app.js), so an empty list takes no room in the header -#}
+      <a href="{{ u('/shortlist/') }}" data-shortlist-link{% if page_kind == "shortlist" %} aria-current="page"{% else %} hidden{% endif %}>{{ _("Shortlist") }}<span class="badge-count" data-shortlist-count hidden>0</span></a>
       <a href="{{ u('/methodology/') }}"{% if page_kind == "methodology" %} aria-current="page"{% endif %}>{{ _("How it works") }}</a>
     </nav>
     {{ lang_toggle(" lang-toggle-header") }}
