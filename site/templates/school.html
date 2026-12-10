@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon, sysbadge -%}
 {%- from "_sources.html" import source_groups -%}
-{%- from "_records.html" import records, not_collected, key_dates -%}
+{%- from "_records.html" import records, not_collected, key_dates_card -%}
 {%- from "_sq.html" import sq_section, sq_method with context -%}
 {% block head %}
 <script type="application/ld+json">{{ jsonld|safe }}</script>
@@ -110,7 +110,7 @@
         {% if reg %}{{ records(reg) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
       </div>
     </div>
-    {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates(fv.key_dates, info.board_name) }}</div>{% endif %}
+    {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates_card(fv.key_dates, info.board_name) }}</div>{% endif %}
     {% if info.collected %}<p class="small muted" style="margin:12px 0 0">{{ _("Board information collected by hand from {board}’s own pages and checked {checked}. Dates and deadlines change every year; follow the links for the current ones.", board=info.board_name, checked=info.checked) }}</p>{% endif %}
   </div>
 </section>

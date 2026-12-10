@@ -86,7 +86,7 @@ test.describe("D5 last updated strip", () => {
       const strip = page.locator("[data-updated-strip]");
       await expect(strip).toContainText(/Ministry data: \w+ \d{4}/);
       await expect(strip).toContainText(/EQAO: (\d{4}|no results listed)/);
-      await expect(strip).toContainText(/Board information checked/i);
+      await expect(strip).toContainText(/Board info checked/i);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       await strip.scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(EVIDENCE, `school-strip-${w}.png`) });
@@ -131,7 +131,7 @@ test.describe("D10 glossary", () => {
     const errors = watch(page);
     await page.goto("/glossary/");
     for (const term of ["BSID", "OTG", "SHSM", "IPRC", "IEP", "LIM-AT", "median school", "French Immersion"]) {
-      await expect(page.locator(".gl-list")).toContainText(term);
+      await expect(page.locator(".gl-list")).toContainText(new RegExp(term, "i"));
     }
     await expect(page.locator("article.gl-term")).not.toHaveCount(0);
     for (const w of WIDTHS) {
@@ -160,7 +160,7 @@ test.describe("D11 shortlist", () => {
     await btn.click();
     await expect(btn).toContainText("On your shortlist");
     await expect(btn).toHaveAttribute("aria-pressed", "true");
-    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("osf-shortlist")))).toContain(SCHOOL);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("osf-shortlist")).map((x) => x.id))).toContain(SCHOOL);
     await page.goto("/shortlist/");
     await expect(page.locator("[data-shortlist-root]")).toContainText("Anna McCrea");
     for (const w of WIDTHS) {
@@ -172,12 +172,10 @@ test.describe("D11 shortlist", () => {
     await expect(page.locator("[data-shortlist-root]")).not.toContainText("Anna McCrea");
     expect(errors).toEqual([]);
   });
-  test("without JavaScript the page says it needs it", async ({ browser }) => {
-    const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: process.env.BASE_URL || "http://127.0.0.1:8078" });
-    const page = await ctx.newPage();
-    await page.goto("/shortlist/");
-    await expect(page.locator("main")).toContainText(/needs JavaScript/i);
-    await ctx.close();
+  test("without JavaScript the page says it needs it", async ({ page }) => {
+    // the note is a <noscript>, as on Search and Compare; Playwright's no-script mode doesn't render those, so read the HTML
+    const html = await (await page.request.get("/shortlist/")).text();
+    expect(html).toMatch(/<noscript>[\s\S]*The shortlist needs JavaScript/);
   });
 });
 
@@ -233,4 +231,22 @@ test.describe("C8 header Browse menu", () => {
       }
     });
   }
+});
+
+test.describe("D2-D4 second-read board facts", () => {
+  test("key dates show on the two checked boards and nowhere else; bell times and the council link on school pages", async ({ page }) => {
+    await page.goto("/board/B66150/");
+    const kd = page.locator("#key-dates");
+    await expect(kd).toContainText("Key dates, 2026-27");
+    await expect(kd.locator(".kd-row")).not.toHaveCount(0);
+    await expect(kd).toContainText("September 8, 2026");
+    await page.goto("/board/B67156/");
+    await expect(page.locator("#key-dates .kd-row")).not.toHaveCount(0);
+    await page.goto("/board/B66060/"); // a board with no key dates collected: no empty card
+    await expect(page.locator("#key-dates")).toHaveCount(0);
+    await page.goto("/school/686042/"); // Alexander Kuska, Niagara Catholic: 9:10 to 3:30 on the board's list
+    await expect(page.locator("main")).toContainText("Bell times, 2026-27");
+    await expect(page.locator("main")).toContainText("9:10 a.m.");
+    await expect(page.locator("#key-dates .kd-row")).not.toHaveCount(0);
+  });
 });

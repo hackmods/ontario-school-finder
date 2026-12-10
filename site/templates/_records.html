@@ -24,7 +24,7 @@
 </li>
 {%- endmacro %}
 {#- Key dates a board publishes, each with its page and the day we read it. Shown only after a second reader (family.BoardInfo.key_dates). -#}
-{% macro key_dates(kd, board_name) -%}
+{% macro key_dates_card(kd, board_name) -%}
 <div class="card key-dates" id="key-dates">
   <h3>{{ icon("info", "card-ic") }}{{ _("Key dates, {year}", year=kd.year) }}</h3>
   <dl class="kd-list">

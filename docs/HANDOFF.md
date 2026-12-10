@@ -193,9 +193,17 @@ with what each one unblocks in the plan's "Waiting for the owner" table.
 
 ### Step 10 (parent and administrator features): second readers and owner items
 
-1. **Second reader for key dates** in site/board-info/B66150.json and B67156.json (key_dates.items). Compare each with its url; fill second_reader and second_read to publish. Not found, shown nowhere: DSB Niagara course selection dates; Niagara Catholic kindergarten registration (page still says 2025-2026), course selection, secondary first and last day. DSBN calendar: April 30 is labelled Secondary PD Day in the elementary file and Elementary PD Day in the secondary file (labels crossed); the dates were taken from the files as given.
-2. **Second reader for the DSBN school council page** (school_council in B66150.json). Niagara Catholic has no board school council page; the Parent Involvement Committee page is not the same thing.
-3. **Second reader for Niagara Catholic bell times** (site/bell-times/B67156.json, checked_by): see docs/bell-times.md, including the one-row ordering question and the unmatched Pope Francis Centre row.
+1. **Key dates, the DSBN school council link and Niagara Catholic bell times: second-read 2026-12-10** (a separate
+   agent re-read every item against the board's own page, .ics file or PDF: 13 of 13 items and 59 of 59 bell-time rows
+   match; the bell-time row-order doubt was a text-extraction artifact). They now show on the two boards' pages. Not
+   found and shown nowhere: DSBN course selection dates; Niagara Catholic kindergarten (its page still says 2025-2026),
+   course selection and secondary first and last days. Re-read each September: the dates change every year.
+2. **Two older lines the second reader could not match** (live since #47/#48, not changed here): Niagara Catholic's
+   French Immersion record says the 2026-27 intake "ran January 12 to 30", but the page now gives only "mid-January
+   through early February"; DSBN's "Every school has a parent-led school council" is a little stronger than the board's
+   page (Ontario's regulation does require one per school). Owner: reword or confirm.
+3. **Pope Francis Centre** (Niagara Catholic bell times, 9:10 to 2:00) matches no single Ministry school: the list has
+   an elementary and a secondary Pope Francis in Thorold. Left out until the board says which.
 4. **D9 (role email for boards)** is not built: the owner picks and sets up the address.
 5. **Pages that refused automated reading:** only the StatCan LIM-AT dictionary page (www12.statcan.gc.ca, 403 security check). The glossary uses site wording; owner to confirm the definition against the page by hand. The ontario.ca e-Laws page for O. Reg. 612/00 was not fetched; it is cited by name without a link.
 6. **French** for the new strings and board summaries is machine translation, unreviewed (J-item: French review).

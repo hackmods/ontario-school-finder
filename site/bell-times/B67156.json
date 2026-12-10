@@ -9,12 +9,13 @@
   "read": "2026-12-10"
  },
  "read_by": "agent (first reader, 2026-12-10)",
- "checked_by": "",
- "checked_on": "",
+ "checked_by": "agent (second reader, 2026-12-10)",
+ "checked_on": "2026-12-10",
  "reader_notes": [
   "The PDF's text order and its page layout disagree by one row at the top. Read in the order the text is stored, every school has its own Bell In and Bell Out pair, which is what is transcribed here. Read by position on the page, the times column sits one row higher than the names (Alexander Kuska would start at 9:05, not 9:10) and St Teresa of Calcutta has no times. The second reader must look at the page as printed and settle which reading is right before any row is shown.",
   "The PDF lists \"Pope Francis Centre\" (9:10 AM to 2:00 PM as stored). The Ministry list has an elementary and a secondary school named Pope Francis in Thorold, so it was not matched to either. The online and virtual secondary schools are not in the PDF.",
-  "Evidence for the stored-order reading, for the second reader to confirm: it gives the two Orchard Hill schools and the Pope Francis Centre the short 2:00 PM day, as the secondary Saint Kateri Tekakwitha already has in both readings, while the positional reading would give 2:00 PM to Our Lady of Victory and Sacred Heart. The PDF gives one pair per school; any kindergarten or program differences are not on it."
+  "Evidence for the stored-order reading, for the second reader to confirm: it gives the two Orchard Hill schools and the Pope Francis Centre the short 2:00 PM day, as the secondary Saint Kateri Tekakwitha already has in both readings, while the positional reading would give 2:00 PM to Our Lady of Victory and Sacred Heart. The PDF gives one pair per school; any kindergarten or program differences are not on it.",
+  "Second reader (2026-12-10): all 59 rows compared with the rendered PDF, 0 differences. The doubt about row order came from text extraction (the page title is stored after the last row of page 1); on the page every school has its own times. Suffix rows checked against each school's town on the Ministry list."
  ],
  "unmatched_rows": [
   {

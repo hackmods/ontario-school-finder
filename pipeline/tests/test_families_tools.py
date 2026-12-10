@@ -41,12 +41,17 @@ def test_key_dates_show_after_a_second_reader(tmp_path):
     assert info.school_council("B99997")["url"] == "https://example.ca/council"
 
 
-def test_pilot_boards_ship_with_no_second_reader_so_nothing_shows():
-    """The two Niagara boards' hand-collected dates and bell times are data only until someone checks them."""
+def test_pilot_boards_show_only_what_a_second_reader_checked():
+    """The two Niagara boards' hand-collected dates were second-read on 2026-12-10: every shown item names its second
+    reader, and the bell times name who checked them."""
     info = family.BoardInfo(ROOT / "site" / "board-info", today=date(2026, 12, 10))
     for b in ("B66150", "B67156"):
-        assert info.key_dates(b) is None and info.school_council(b) is None
-    assert family.BellTimes(ROOT / "site" / "bell-times").checked("B67156") is None
+        raw = json.loads((ROOT / "site" / "board-info" / f"{b}.json").read_text(encoding="utf-8"))
+        kd = info.key_dates(b)
+        assert kd and kd["items"], b
+        assert all((i.get("second_reader") or "").strip() for i in raw["key_dates"]["items"]), b
+    assert info.school_council("B66150")["url"].startswith("https://www.dsbn.org/")
+    assert family.BellTimes(ROOT / "site" / "bell-times").checked("B67156") is not None
 
 
 def test_bell_times_need_checked_by(tmp_path):
@@ -65,7 +70,7 @@ def test_bell_time_file_shape():
     p = ROOT / "site" / "bell-times" / "B67156.json"
     b = json.loads(p.read_text(encoding="utf-8"))
     assert b["source"]["url"].startswith("https://") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", b["source"]["read"])
-    assert b["checked_by"] == ""
+    assert b["checked_by"].strip() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", b["checked_on"])
     for bsid, r in b["schools"].items():
         assert re.fullmatch(r"\d{6}", bsid) and re.fullmatch(r"\d\d:\d\d", r["start"]) and re.fullmatch(r"\d\d:\d\d", r["end"])
         assert r["start"] < r["end"]
