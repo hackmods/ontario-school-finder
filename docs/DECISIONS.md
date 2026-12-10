@@ -320,3 +320,34 @@ Plan and item list: [plans/site-audit-2026-12.md](plans/site-audit-2026-12.md); 
 - **Text keeps to about 75 characters a line** in notes and footnotes (the box stays full width), and a distance
   never splits from "km" (a no-break space added to every page at render time), a school year never at its hyphen.
 - Checks: `tests/e2e/large-screens.spec.js` (I1–I5) at 1,920 and 2,560 px.
+
+## Site-wide audit, step 2: data fixes (2026-12-10)
+
+- **Postal-area density is calculated, and says so.** Statistics Canada's Census Profile API returns no land area
+  or density for FSAs (characteristics 6 and 7 come back empty), which is why every FSA page showed "— per km²".
+  The land area comes from the 2021 FSA boundary file's `LANDAREA` field (the Esri mirror of `lfsa000b21a`,
+  attributes only, cached as `fsa-landarea-2021.mirror.json`); density is population ÷ that area, labelled
+  "calculated by this site" on the page and in the census table. A missing area hides the line instead of
+  showing a dash. A non-positive area stops the build (`SchemaChanged`).
+- **"Source match unresolved" is now plain words** (92 schools): "Not shown: two schools in this board share
+  this name in the Ministry’s class-size file, so their rows can’t be told apart." Nothing is guessed.
+- **Program schools are named as such.** The 106 English schools listed with French Immersion but neither Core
+  nor Extended French (the rule that already leaves them without a nearest-school area) are "Program school
+  (French Immersion), most likely" in Compare, and Schools like this one now matches them only with each other
+  (`site/similar.py` groups by level, language and this flag), with a note saying so.
+- **Two board figures, two names.** "Median school in the board" (the middle school among the board's schools
+  with a result) and "All students in the board (official)" (the board's own result, counting every student),
+  explained once under the chart legend. The paper-era table and chart titles use the same name.
+- **"In the Ministry’s list since"** replaces "Open at this school number since", and the year shows only when
+  the date is after 1969-09-01. About half of all schools carry that earliest date, which tells families
+  nothing; it now reads as no date, in Compare too (the row's note says a blank can mean 1969).
+- **Names typed in capitals.** 26 private school names on the Ministry's list are in capitals. They are shown in
+  title case (`site/display.py`), keeping short words that are likely acronyms (CLSF, CLCI, ILAC, GEN) and
+  leaving one-word names (ADRABA, CVS, OVS, TFS) alone because we can't tell; the school's page says how the
+  list spells it. Place names the source spells differently from the place itself are in
+  `site/place-overrides.json`, each with a reason (Niagara-on-the-Lake; "Huron Park, Ontario"). Display only:
+  data files and downloads keep the source's text.
+- **Phone fix to step 1.** The Sources box spilled 2 px past a 390 px screen (its grid column took the width of
+  the widest row); the column is now `minmax(0, 1fr)`. A state badge inside a note may wrap, since the class-size
+  one is now a short sentence.
+- Checks: `tests/e2e/data-fixes.spec.js` (I6 and one check per fix), `pipeline/tests/test_display.py`.

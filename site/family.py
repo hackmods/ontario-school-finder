@@ -85,7 +85,7 @@ COVERAGE = {
     "not_applicable": "Not applicable",
     "not_published": "Not published by the source",
     "not_collected": "Not yet collected for this board",
-    "match_unresolved": "Source match unresolved",
+    "match_unresolved": "Not shown: two schools share this name in the source",
     "historical": "Historical only",
     "held_by_community": "Held by the community",
 }
@@ -117,12 +117,11 @@ EARLIEST_OPEN_DATE = "1969-09-01"  # half of all schools carry this date: the li
 
 
 def opened_label(date_open: str | None) -> str | None:
-    """The contact list's "date open" for a school number. 1969-09-01 is the earliest date it uses (about half
-    of schools have it), so it means "1969 or earlier", never a building's age."""
-    if not date_open:
+    """The year a school number entered the Ministry's contact list. 1969-09-01 is the earliest date the list uses
+    (about half of schools have it): it tells families nothing, so it is not shown (None), like a missing date.
+    Never a building's age."""
+    if not date_open or date_open <= EARLIEST_OPEN_DATE:
         return None
-    if date_open == EARLIEST_OPEN_DATE:
-        return _("1969 or earlier")
     return date_open[:4]
 
 

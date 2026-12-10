@@ -769,7 +769,8 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 .src-list li { padding: 10px 14px; min-width: 0; break-inside: avoid; margin: 0 0 8px; }
 .src-list li > .t { font-weight: 650; overflow-wrap: anywhere; }
 .src-list li > .m { display: block; font-size: .8rem; color: var(--ink-3); margin-top: 2px; }
-.src-box .src-groups { display: grid; gap: 14px; padding: 4px 16px 16px; }
+.src-box .src-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 4px 16px 16px; }
+.src-box .src-group { min-width: 0; }
 .src-box .src-pub { font-size: .86rem; font-weight: 650; color: var(--ink-2); letter-spacing: 0; margin: 0 0 4px; text-wrap: balance; }
 .src-box .src-pub a { color: inherit; font-weight: 500; }
 .src-box .src-pub .src-dl { color: var(--ink-3); font-weight: 500; white-space: nowrap; }
@@ -1338,4 +1339,6 @@ a.ref:hover { color: var(--brand); border-color: var(--brand-soft); }
 /* below 900 px: two tiles a row, and an odd last tile takes the whole row instead of leaving half of it empty */
 @media (max-width: 899px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } .stat-strip > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 /* A8: a school year in a table's row heading never breaks at its hyphen ("2021-" / "22") */
-.data-table th[scope="row"], #context .table-wrap th[scope="row"] { white-space: nowrap; }
+th.yr { white-space: nowrap; }
+/* a state badge inside a note can be a short sentence ("Not shown: two schools share this name in the source"): let it wrap */
+.note .badge { white-space: normal; }

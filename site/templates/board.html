@@ -94,7 +94,7 @@
         <div class="chart">{{ safe_view.svg|safe }}</div>
         <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
           <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Students suspended") }}</th><th scope="col" class="n">{{ _("Rate") }}</th><th scope="col" class="n">{{ _("Students expelled") }}</th><th scope="col" class="n">{{ _("Ontario rate") }}</th></tr></thead>
-          <tbody>{% for r in safe_view.rows|reverse %}<tr><th scope="row">{{ r.year }}</th>
+          <tbody>{% for r in safe_view.rows|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th>
             <td class="n">{% if r.count is not none %}{{ (r.count)|num }}{% else %}<span class="code">{{ r.count_code }}</span>{% endif %}</td>
             <td class="n">{{ (r.rate|string ~ "%") if r.rate is not none else "—" }}</td>
             <td class="n">{% if r.expelled is not none %}{{ (r.expelled)|num }}{% elif r.expelled_code and r.expelled_code != "BLANK" %}<span class="code">{{ r.expelled_code }}</span>{% else %}—{% endif %}</td>
@@ -182,7 +182,7 @@
         <div class="chart">{{ r.svg|safe }}</div>
         <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
           <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Board median") }}</th><th scope="col" class="n">{{ _("Schools") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th></tr></thead>
-          <tbody>{% for row in r.rows %}<tr><th scope="row">{{ row.year }}</th><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ row.board_n }}</td><td class="n">{{ pct(row.province_median) }}</td></tr>{% endfor %}</tbody>
+          <tbody>{% for row in r.rows %}<tr><th scope="row" class="yr">{{ row.year }}</th><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ row.board_n }}</td><td class="n">{{ pct(row.province_median) }}</td></tr>{% endfor %}</tbody>
         </table></div></details>
       </figure>
       {% endfor %}
@@ -210,7 +210,7 @@
     <div class="card"><ul class="legend-inline"><li><i class="l-school"></i>{{ _("Board median") }}</li><li><i class="l-prov"></i>{{ _("Ontario median") }}</li></ul>
     <div class="chart">{{ cs_board.svg|safe }}</div>
     <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table><thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Board median") }}</th><th scope="col" class="n">{{ _("Schools") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th></tr></thead>
-    <tbody>{% for r in cs_board.rows|reverse %}<tr><th scope="row">{{ r.year }}</th><td class="n">{{ r.board_median }}</td><td class="n">{{ r.board_n }}</td><td class="n">{{ r.province_median if r.province_median is not none else "—" }}</td></tr>{% endfor %}</tbody></table></div></details></div>
+    <tbody>{% for r in cs_board.rows|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ r.board_median }}</td><td class="n">{{ r.board_n }}</td><td class="n">{{ r.province_median if r.province_median is not none else "—" }}</td></tr>{% endfor %}</tbody></table></div></details></div>
   </div>
 </section>
 {% endif %}
