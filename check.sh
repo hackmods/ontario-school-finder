@@ -32,7 +32,8 @@ node scripts/share-cards.mjs
 "$PY" scripts/check_counts.py
 # French: every string in templates, scripts and Python has a French entry, and no page fell back to English. A string
 # behind data that is still empty never renders, so missing-fr.txt alone misses it; i18n-coverage reads the sources.
-node scripts/i18n-coverage.mjs | tail -1
+if ! FR=$(node scripts/i18n-coverage.mjs); then echo "$FR"; exit 1; fi
+echo "$FR" | tail -1
 if [ -s site/i18n/missing-fr.txt ]; then echo "French missing for strings the build used:"; cat site/i18n/missing-fr.txt; exit 1; fi
 
 step "4/5 Serve site/dist on :$PORT and run Playwright"
