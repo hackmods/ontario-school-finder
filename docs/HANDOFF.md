@@ -432,3 +432,12 @@ Reviewed and not worth doing now (2026-11-26):
 - "Use my location" error 1 means the OS, browser or in-app browser blocked it as often as a real
   "no". The message offers the postal-code search instead.
 - Long chart series are drawn twice (phone and wide); exactly one is visible, picked by chart width.
+
+## Earnings and period badges (2026-12-10, audit step 6)
+
+- Built: StatCan earnings tables as source `statcan_earnings`, earnings block on college and university pages,
+  credential ladder in the After high school guide, period badges (I8 test), `kpi_page` record mechanism.
+- Owner items: (1) OUGS site needs a form POST plus session, not read; (2) J5: KPI pages for brocku.ca and uottawa.ca
+  are for a person to read (brief in docs/board-info-briefs/ps-kpi-pages.md); (3) the college credential pairing needs a
+  second reader; (4) OSAP publishes no date for its default rates; (5) plan docs on feat/audit-licences, status rows 6 and 7
+  here may conflict on merge.

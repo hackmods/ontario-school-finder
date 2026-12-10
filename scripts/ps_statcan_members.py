@@ -106,10 +106,43 @@ def main() -> int:
         if args.all:
             for m in dim["member"]:
                 print(f"     all: {m['memberId']:>4} parent={m.get('parentMemberId')} {m['memberNameEn']}")
+    changed = earnings(args.fresh) or changed
     print("\nNothing to change in sources.py." if not changed else
           "\nUpdate the member lists in sources.STATCAN_PS_RESOURCES, then delete the statcan-*.csv files"
           " (scripts/ps_clear_cache.py statcan) and rebuild.")
     return 1 if changed else 0
+
+
+def earnings(fresh: bool) -> bool:
+    """The earnings tables (sources.STATCAN_EARNINGS_RESOURCES): is a newer graduating class out, and do the qualification and
+    field-of-study member ids in sources.py (EARNINGS_QUALS, EARNINGS_FIELDS) still name the same things? True when sources.py needs a change."""
+    bad = False
+    for res in sources.STATCAN_EARNINGS_RESOURCES:
+        pid8 = res["pid"][:8]
+        meta = metadata(pid8, fresh)
+        dims = {d["dimensionNameEn"]: {m["memberId"]: m for m in d["member"]} for d in meta["dimension"]}
+        print(f"\n== {res['id']} (table {pid8}): {meta['cubeTitleEn'][:110]}")
+        print(f"   latest graduating class {meta['cubeEndDate'][:4]}, released {meta['releaseTime']}; sources.py says {res['year']!r}, published {res['published']}")
+        quals = dims["Educational qualification"]
+        for mid, name in sources.EARNINGS_QUALS.items():
+            if mid not in quals or quals[mid]["memberNameEn"] != name:
+                bad = True
+                print(f"   qualification {mid}: sources.py says {name!r}, the table has {quals.get(mid, {}).get('memberNameEn')!r}")
+        for mid in quals:
+            if mid != 1 and mid not in sources.EARNINGS_QUALS:
+                bad = True
+                print(f"   qualification {mid} ({quals[mid]['memberNameEn']!r}) is new: add it to EARNINGS_QUALS")
+        fields = dims["Field of study"]
+        for code, (mid, name) in sources.EARNINGS_FIELDS.items():
+            m = fields.get(mid)
+            if not m or m["memberNameEn"] != name or str(m.get("classificationCode")).zfill(2) != code or m.get("parentMemberId") == 1:
+                bad = True
+                print(f"   CIP series {code}: sources.py says member {mid} {name!r}, the table has {m and (m['memberNameEn'], m.get('classificationCode'))}")
+        known = {mid for mid, _n in sources.EARNINGS_FIELDS.values()}
+        for mid, m in fields.items():
+            if m.get("parentMemberId") not in (None, 1) and mid not in known and str(m.get("classificationCode")).isdigit():
+                print(f"   (a CIP series this site does not read: {mid} {m['memberNameEn']!r}, code {m.get('classificationCode')})")
+    return bad
 
 
 def _requested(url: str) -> list[list[int]]:

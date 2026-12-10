@@ -1201,6 +1201,8 @@ class Site:
         self.ps_by_city, self.ps_by_fsa = defaultdict(list), defaultdict(list)
         cp = DATA / "college-programs.json"
         self.cprog = load(cp) if cp.exists() else None  # the Ministry's approved college programs (pipeline/college_programs.py)
+        ep = DATA / "earnings.json"
+        self.earn = load(ep) if ep.exists() else None  # Statistics Canada's earnings of Ontario graduates (pipeline/ps_earnings.py)
         p = DATA / "post-secondary.json"
         if not p.exists():
             return
@@ -1244,6 +1246,63 @@ class Site:
     # F3/F5: the Ministry's approved programs on a college page. Approved is not offered: the page says so and links the college.
     PS_CRED = {"Certificate": "Certificate", "Diploma": "Diploma", "Advanced Diploma": "Advanced Diploma", "Graduate Certificate": "Graduate Certificate",
                "Bachelor's degree (Baccalaureate)": "Bachelor’s degree (Baccalaureate)", "Master's degree": "Master’s degree"}
+
+    # G2/G7: what Ontario graduates earned, and the period every outcome figure describes
+    EARN_A = {2: "a career, technical or professional training short credential", 3: "a career, technical or professional training certificate",
+              4: "a career, technical or professional training diploma",
+              5: "a post career, technical or professional training program certificate", 6: "an undergraduate certificate",
+              7: "an undergraduate degree", 8: "a post-baccalaureate non-graduate diploma", 9: "a professional degree",
+              10: "a master’s diploma", 11: "a master’s degree", 12: "a doctoral degree"}
+    EARN_LABEL = {2: "Career, technical or professional training short credential", 3: "Career, technical or professional training certificate",
+                  4: "Career, technical or professional training diploma", 5: "Post career, technical or professional training program certificate",
+                  6: "Undergraduate certificate", 7: "Undergraduate degree", 8: "Post-baccalaureate non-graduate diploma", 9: "Professional degree",
+                  10: "Master’s diploma", 11: "Master’s degree", 12: "Doctoral degree"}
+
+    def ps_published(self, source_id: str | None) -> str:
+        """'February 2024': the month the publisher put the file out (sources.py `published`), in the page's language."""
+        return month_year((self.sources.get(source_id or "") or {}).get("published"))
+
+    def ps_earnings_view(self, inst: dict) -> dict | None:
+        e = inst.get("earnings")
+        if not e or not e["lines"]:
+            return None
+        fr = i18n.CURRENT.lang == "fr"
+        lines = []
+        for x in e["lines"]:
+            if x["median"] is not None:
+                note = None
+            elif x["why"] == "suppressed":
+                note = _("Statistics Canada does not publish this figure: too few graduates.")
+            else:
+                note = _("Statistics Canada does not publish this figure.")
+            lines.append({**x, "field_label": x["field_fr"] if fr else x["field"], "credential_label": _(self.EARN_A[x["qual"]]), "note": note})
+        return {**e, "lines": lines, "published_label": self.ps_published(e["source_id"]), "n_skipped": len(e["skipped"])}
+
+    def earnings_ladder(self) -> dict | None:
+        """The After high school guide's credential ladder: Ontario median employment income two and ten years after graduating, by credential."""
+        if not self.earn:
+            return None
+        two, ten = self.earn["tables"]["two"], self.earn["tables"]["ten"]
+
+        def med(t, q):
+            c = (t["cells"].get(str(q)) or {}).get("total") or {}
+            return c.get("median"), c.get("n")
+
+        rows = []
+        for q in sorted(self.EARN_A):
+            m2, n2 = med(two, q)
+            m10, n10 = med(ten, q)
+            if m2 is None and m10 is None:
+                continue
+            rows.append({"qual": q, "label": _(self.EARN_LABEL[q]), "two": m2, "ten": m10, "n_two": n2, "n_ten": n10})
+        return {"rows": rows, "two": {**two, "published_label": self.ps_published(two["id"])}, "ten": {**ten, "published_label": self.ps_published(ten["id"])},
+                "dollars": self.earn["dollars"]}
+
+    @staticmethod
+    def ps_osap_last(inst: dict) -> str:
+        """The OSAP year the default rate counts: students whose last year of OSAP was three years before the file's year (2023 -> 2020-21)."""
+        o = inst.get("osap")
+        return f"{int(o['year']) - 3}-{str(int(o['year']) - 2)[2:]}" if o else ""
 
     def ps_programs_date(self) -> str:
         """The month of the Ministry's list ('November 2026') in the page's language."""
@@ -1383,7 +1442,10 @@ class Site:
                     crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, kpis=kpis, ougs=ougs,
-                    study=self.ps_study_view(inst), staff=self.ps_staff_view(inst), sma_url=self.SMA_URL, dli_url=self.DLI_URL,
+                    study=self.ps_study_view(inst), staff=self.ps_staff_view(inst), earn=self.ps_earnings_view(inst),
+                    kpi_published=self.ps_published(((inst.get("kpi") or {}).get("employment") or {}).get("source_id")),
+                    ougs_published=self.ps_published((inst.get("ougs") or {}).get("source_id")),
+                    kpi_page=inst.get("kpi_page"), osap_last=self.ps_osap_last(inst), osap_saved=month_year((self.sources.get(((inst.get("osap") or {}).get("source_id")) or "") or {}).get("saved")), sma_url=self.SMA_URL, dli_url=self.DLI_URL,
                     osap_programs=[{**p, "label": _(p["program"]) if inst["type"] == "university" else p["program"]} for p in ((inst.get("osap") or {}).get("programs") or [])],
                     aliases=[a for a in (inst.get("aliases") or []) if a not in (name, inst.get("legal_name"))],
                     campuses=listed, other_sites=other_sites, ps_meta=self.ps_meta, src=self.sources,
@@ -1530,7 +1592,7 @@ class Site:
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
-                        tr=tr, n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
+                        tr=tr, ladder=self.earnings_ladder(), n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
                         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
                              "dateModified": (self.meta.get("data_updated") or "")[:10], "author": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
                              "mainEntityOfPage": SITE_URL + i18n.CURRENT.url(f"/guides/{slug}/")}])

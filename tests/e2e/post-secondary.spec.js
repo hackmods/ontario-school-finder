@@ -403,5 +403,71 @@ test.describe("Phones and evidence", () => {
     }
     await shot(phone, GUIDE, "guide-after-high-school-390.png");
     await shot({ viewport: { width: 1280, height: 900 } }, GUIDE, "guide-after-high-school-1280.png");
+    // audit step 6: the earnings block and the period badges
+    await shot(phone, COLLEGE + "#outcomes", "ps-earnings-college-390.png");
+    for (const [w, h] of [[390, 844], [1280, 900]]) {
+      for (const [url, name] of [[COLLEGE, "college"], [UNIVERSITY, "university"]]) {
+        const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: w < 500 ? 2 : 1 });
+        const pg = await ctx.newPage();
+        await pg.goto(url);
+        await pg.locator("#outcomes").screenshot({ path: path.join(EVIDENCE, `ps-outcomes-${name}-${w}.png`) });
+        await ctx.close();
+      }
+    }
+  });
+});
+
+// I8 (audit): every outcome figure on a college or university page says which graduates it describes and when it was published.
+test.describe("Outcome figures carry a period badge", () => {
+  const SAMPLE = ["/college/mohawk-college/", "/college/algonquin-college/", "/college/niagara-college/", "/university/mcmaster-university/", "/university/algoma-university/", "/university/york-university/"];
+  for (const url of SAMPLE) {
+    test(`${url}: every figure has a badge, and earnings say whose they are`, async ({ page }) => {
+      const errors = watch(page);
+      await page.goto(url);
+      const figures = page.locator("main [data-outcome]");
+      const n = await figures.count();
+      expect(n, "expected outcome figures on the page").toBeGreaterThanOrEqual(3);
+      for (let i = 0; i < n; i++) {
+        const f = figures.nth(i);
+        const kind = await f.getAttribute("data-outcome");
+        const badge = f.locator(".period").first();
+        await expect(badge, `a ${kind} figure with no period badge`).toHaveCount(1);
+        const text = (await badge.textContent()).trim();
+        expect(text, `${kind} badge says nothing about the period`).toMatch(/graduates of|graduating class|students who started|students whose last year/);
+        if (kind !== "osap" && kind !== "grad-rate") expect(text, `${kind} badge has no publication date`).toMatch(/published (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/);
+      }
+      // no number in the Graduates section sits outside a block that carries a badge
+      const bare = await page.evaluate(() => {
+        const sec = document.querySelector("#outcomes");
+        return [...sec.querySelectorAll(".card strong.tnum, .ps-earn strong.tnum")].filter((el) => !el.closest("[data-outcome]")).length;
+      });
+      expect(bare).toBe(0);
+      // the earnings lines are labelled as all Ontario graduates and link to a source row that exists
+      expect(await page.locator("#earnings").count()).toBe(1);
+      await expect(page.locator("#earnings + p .badge")).toContainText("All Ontario graduates in this field, not this institution");
+      for (const href of await page.locator("#outcomes .ps-earn a.ref").evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
+        expect(await page.locator(href).count(), `${href} resolves`).toBe(1);
+      }
+      // the OUGS note says so when the graduates left school in the pandemic
+      if (url.startsWith("/university/")) await expect(page.locator("#outcomes")).toContainText(/during the COVID-19 pandemic/);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test("the After high school guide has the credential ladder with its sources", async ({ page }) => {
+    await page.goto(GUIDE);
+    await expect(page.locator("#earnings")).toContainText("What graduates earn, by credential");
+    expect(await page.locator(".ps-ladder tbody tr").count()).toBeGreaterThanOrEqual(6);
+    expect(await page.locator(".ps-ladder").innerText()).toMatch(/\$\d{2},\d00/);
+    for (const href of await page.locator("#earnings ~ p a.ref").evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
+      expect(await page.locator(href).count(), `${href} resolves`).toBe(1);
+    }
+  });
+
+  test("a graduation rate shows only with a second reader, and says where it was read", async ({ page }) => {
+    const ps = JSON.parse(require("fs").readFileSync(path.join(__dirname, "..", "..", "site", "data", "post-secondary.json"), "utf8"));
+    for (const i of ps.institutions) if (i.kpi_page) expect(i.kpi_page.url).toMatch(/^https:/);
+    await page.goto(UNIVERSITY);
+    expect(await page.locator("#grad-rate").count()).toBe(ps.institutions.some((i) => i.id === "mcmaster-university" && i.kpi_page) ? 1 : 0);
   });
 });

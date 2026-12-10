@@ -1271,3 +1271,10 @@ a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; co
 .pg-field input, .pg-field select { width: 100%; }
 .pg-count { font-weight: 650; margin: 14px 0 4px; }
 .pg-foot { max-width: 86ch; }
+/* G7: the period every college and university outcome figure describes, and when it was published */
+.period { display: inline-block; font-size: .78rem; line-height: 1.45; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 1px 10px; }
+.ps-earn { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.ps-earn li { padding: 10px 0 0; border-top: 1px solid var(--line); }
+.ps-earn li:first-child { border-top: 0; padding-top: 0; }
+.ps-earn .big { font-size: 1.3rem; }
+.ps-ladder td.n, .ps-ladder th.n { white-space: nowrap; }

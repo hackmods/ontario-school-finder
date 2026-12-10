@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, report, sources, transitions
+from . import boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_earnings, report, sources, transitions
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -778,6 +778,8 @@ def _build(clean: bool = False) -> dict:
     log("transitions to postsecondary education")
     tr = transitions.build(log=log)
     cprog = college_programs.build(log=log)
+    earn = ps_earnings.build(log=log)
+    ps_earnings.attach(earn, ps["institutions"], cprog)
     rep.count(sources.TRANSITIONS_RESOURCES[0]["id"], len(tr["cohorts"]), "Grade 9 cohorts (Ontario)")
     rep.count(sources.TRANSITIONS_RESOURCES[1]["id"], len(tr["regions"]), "regions (latest cohort)")
 
@@ -956,6 +958,7 @@ def _build(clean: bool = False) -> dict:
     postsecondary.write(config.OUT, geo_dir, ps["institutions"], ps_near, ps["report"])
     transitions.write(config.OUT, tr)
     college_programs.write(config.OUT, cprog)
+    ps_earnings.write(config.OUT, earn)
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
     priv = config.ROOT / "site" / "private-schools.json"
@@ -1100,7 +1103,7 @@ def build_sources_table(manifest: dict) -> dict:
             "publisher": ds["publisher"], "url": url, "landing": ds["landing"],
             "licence": ds["licence"][0], "licence_url": ds["licence"][1], "licence_status": ds["licence_status"], "retrieved": retrieved,
             # "year" is the period the file describes (reference period); "retrieved" is only when we downloaded it
-            "year": res.get("year"), "release": res.get("release"), "historical": bool(ds.get("historical")),
+            "year": res.get("year"), "release": res.get("release"), "published": res.get("published"), "saved": res.get("saved"), "historical": bool(ds.get("historical")),
             "note": res.get("note", "") + (f" {m['note']}" if m.get("note") else ""),
             "downloaded": bool(m) or bool(res.get("retrieved")),
         }
