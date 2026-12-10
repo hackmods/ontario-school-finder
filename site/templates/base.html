@@ -73,8 +73,17 @@
       <a class="nav-search" href="{{ u('/search/') }}" aria-label="{{ _('Search') }}"{% if page_kind == "search" %} aria-current="page"{% endif %}>{{ icon("search") }}</a>
       {%- endif %}
       <a href="{{ u('/map/') }}"{% if page_kind == "map" %} aria-current="page"{% endif %}>{{ _("Map") }}</a>
-      <a href="{{ u('/boards/') }}"{% if page_kind in ("boards", "board") %} aria-current="page"{% endif %}>{{ _("Boards") }}</a>
-      <a href="{{ u('/areas/') }}"{% if page_kind in ("areas", "fsa", "cities", "city") %} aria-current="page"{% endif %}>{{ _("Areas") }}</a>
+      {#- Boards, Cities, Areas and Guides share one "Browse" menu: parents think by town and by question, and four more links
+          would not fit beside the search box at 1100 to 1280 px. A <details>, so it opens without JavaScript. -#}
+      <details class="nav-browse" data-nav-browse>
+        <summary{% if page_kind in ("boards", "board", "areas", "fsa", "cities", "city", "guides", "guide") %} class="current"{% endif %}>{{ _("Browse") }}{{ icon("chev", "nav-chev") }}</summary>
+        <div class="nav-browse-panel">
+          <a href="{{ u('/boards/') }}"{% if page_kind in ("boards", "board") %} aria-current="page"{% endif %}>{{ _("School boards") }}</a>
+          <a href="{{ u('/cities/') }}"{% if page_kind in ("cities", "city") %} aria-current="page"{% endif %}>{{ _("Cities and towns") }}</a>
+          <a href="{{ u('/areas/') }}"{% if page_kind in ("areas", "fsa") %} aria-current="page"{% endif %}>{{ _("Postal areas") }}</a>
+          <a href="{{ u('/guides/') }}"{% if page_kind in ("guides", "guide") %} aria-current="page"{% endif %}>{{ _("Guides") }}</a>
+        </div>
+      </details>
       <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }}<span class="badge-count" data-compare-count hidden>0</span></a>
       <a href="{{ u('/methodology/') }}"{% if page_kind == "methodology" %} aria-current="page"{% endif %}>{{ _("How it works") }}</a>
     </nav>
@@ -95,6 +104,7 @@
       <a href="{{ u('/areas/') }}"{% if page_kind in ("areas", "fsa") %} aria-current="page"{% endif %}>{{ _("Postal areas") }}</a>
       <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }} <span class="badge-count" data-compare-count hidden>0</span></a>
       <a href="{{ u('/guides/') }}"{% if page_kind in ("guides", "guide") %} aria-current="page"{% endif %}>{{ _("Guides") }}</a>
+      <a href="{{ u('/shortlist/') }}"{% if page_kind == "shortlist" %} aria-current="page"{% endif %}>{{ _("Your shortlist") }}</a>
       <a href="{{ u('/methodology/') }}"{% if page_kind == "methodology" %} aria-current="page"{% endif %}>{{ _("How it works") }}</a>
       <a href="{{ u('/about/') }}"{% if page_kind == "about" %} aria-current="page"{% endif %}>{{ _("About") }}</a>
     </nav>
@@ -128,11 +138,11 @@
       </div>
       <div>
         <h2>{{ _("Explore") }}</h2>
-        <ul><li><a href="{{ u('/search/') }}">{{ _("Search") }}</a></li><li><a href="{{ u('/map/') }}">{{ _("Map") }}</a></li><li><a href="{{ u('/boards/') }}">{{ _("School boards") }}</a></li><li><a href="{{ u('/cities/') }}">{{ _("Cities and towns") }}</a></li><li><a href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a></li><li><a href="{{ u('/compare/') }}">{{ _("Compare") }}</a></li><li><a href="{{ u('/guides/') }}">{{ _("Guides") }}</a></li><li><a href="{{ u('/first-nation-schools/') }}">{{ _("First Nation schools") }}</a></li><li><a href="{{ u('/private-schools/') }}">{{ _("Private schools") }}</a></li><li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a></li></ul>
+        <ul><li><a href="{{ u('/search/') }}">{{ _("Search") }}</a></li><li><a href="{{ u('/map/') }}">{{ _("Map") }}</a></li><li><a href="{{ u('/boards/') }}">{{ _("School boards") }}</a></li><li><a href="{{ u('/cities/') }}">{{ _("Cities and towns") }}</a></li><li><a href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a></li><li><a href="{{ u('/compare/') }}">{{ _("Compare") }}</a></li><li><a href="{{ u('/guides/') }}">{{ _("Guides") }}</a></li><li><a href="{{ u('/shortlist/') }}">{{ _("Your shortlist") }}</a></li><li><a href="{{ u('/first-nation-schools/') }}">{{ _("First Nation schools") }}</a></li><li><a href="{{ u('/private-schools/') }}">{{ _("Private schools") }}</a></li><li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a></li></ul>
       </div>
       <div>
         <h2>{{ _("Trust") }}</h2>
-        <ul><li><a href="{{ u('/methodology/') }}">{{ _("How it works") }}</a></li><li><a href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a></li><li><a href="/data/">{{ _("Download the data") }}</a></li><li><a href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></li><li><a href="{{ u('/for-school-boards/') }}">{{ _("For school boards") }}</a></li><li><a href="{{ u('/for-first-nations/') }}">{{ _("For First Nations") }}</a></li><li><a href="{{ u('/whats-new/') }}">{{ _("What’s new") }}</a></li></ul>
+        <ul><li><a href="{{ u('/methodology/') }}">{{ _("How it works") }}</a></li><li><a href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a></li><li><a href="{{ u('/glossary/') }}">{{ _("Glossary") }}</a></li><li><a href="/data/">{{ _("Download the data") }}</a></li><li><a href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></li><li><a href="{{ u('/for-school-boards/') }}">{{ _("For school boards") }}</a></li><li><a href="{{ u('/for-first-nations/') }}">{{ _("For First Nations") }}</a></li><li><a href="{{ u('/whats-new/') }}">{{ _("What’s new") }}</a></li></ul>
       </div>
       <div>
         <h2>{{ _("About") }}</h2>

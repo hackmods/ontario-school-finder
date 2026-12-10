@@ -1,10 +1,11 @@
 {#- Sourced board records (site/board-info/<board>.json). Every record says what kind of fact it is, where it came from and when we checked it. -#}
+{%- from "_icons.html" import icon -%}
 {%- set KIND = {"rule": "Published rule", "process": "How to ask: decided case by case", "decision": "Approved by the board",
                 "proposal": "Proposal, not decided", "projection": "From a published plan (includes forecasts)", "plan": "Board plan",
                 "not_found": "Not published"} -%}
 {% macro record(r) -%}
 <li class="rec rec-{{ r.kind }}">
-  <div class="rec-head"><a class="t" href="{{ r.url }}" rel="noopener">{{ r.title }}</a><span class="badge rec-kind">{{ _("Couldn’t check: ask the board") if r.unchecked else _(KIND.get(r.kind, r.kind)) }}</span>{% if r.scope == "school" %}<span class="badge">{{ _("This school") }}</span>{% endif %}</div>
+  <div class="rec-head"><a class="t" href="{{ r.url }}" rel="noopener">{{ r.title }}</a>{% if r.source_kind == "board" %}<span class="badge badge-board">{{ _("Sent by the board") }}</span>{% endif %}<span class="badge rec-kind">{{ _("Couldn’t check: ask the board") if r.unchecked else _(KIND.get(r.kind, r.kind)) }}</span>{% if r.scope == "school" %}<span class="badge">{{ _("This school") }}</span>{% endif %}</div>
   <p>{{ r.summary }}</p>
   {%- if r.facts and r.facts.walk_km %}
   <table class="mini"><caption class="visually-hidden">{{ _("Walking distance for transportation") }}</caption><thead><tr><th scope="col">{{ _("Grades") }}</th><th scope="col" class="n">{{ _("Walk distance") }}</th></tr></thead>
@@ -21,6 +22,16 @@
   {%- if r.related %}<ul class="rec-links">{% for x in r.related %}<li><a href="{{ x.url }}" rel="noopener">{{ x.title }}</a></li>{% endfor %}</ul>{% endif %}
   <p class="rec-meta">{% if r.source_date %}{{ _(r.source_date) }} · {% endif %}{% if r.decided %}{{ _("Decided {date}", date=r.decided) }} · {% endif %}{{ _("Checked {date}", date=r.verified) }}{% if r.stale %} · <strong>{{ _("may be out of date: check the board’s page") }}</strong>{% endif %}</p>
 </li>
+{%- endmacro %}
+{#- Key dates a board publishes, each with its page and the day we read it. Shown only after a second reader (family.BoardInfo.key_dates). -#}
+{% macro key_dates(kd, board_name) -%}
+<div class="card key-dates" id="key-dates">
+  <h3>{{ icon("info", "card-ic") }}{{ _("Key dates, {year}", year=kd.year) }}</h3>
+  <dl class="kd-list">
+    {% for i in kd["items"] %}<div class="kd-row"><dt>{{ i.label }}{% if not i.all_levels %}<span class="muted small"> · {{ _(i.levels[0]|capitalize) }}</span>{% endif %}</dt><dd>{{ i.summary }} <span class="rec-meta">{{ _("Checked {date}", date=i.read|long_date) }} · <a href="{{ i.url }}" rel="noopener">{{ _("{board}’s page", board=board_name) }}</a>{% if i.stale %} · <strong>{{ _("may be out of date: check the board’s page") }}</strong>{% endif %}</span></dd></div>{% endfor %}
+  </dl>
+  <p class="small muted" style="margin:10px 0 0">{{ _("Read by hand from {board}’s own pages and checked by a second reader. Dates change every year; follow the links for the current ones.", board=board_name) }}</p>
+</div>
 {%- endmacro %}
 {% macro records(list) -%}<ul class="recs">{% for r in list %}{{ record(r) }}{% endfor %}</ul>{%- endmacro %}
 {% macro not_collected(board_name, website) -%}

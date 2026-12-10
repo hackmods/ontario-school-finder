@@ -121,7 +121,7 @@
 {% endif %}
 
 {% if board_info and board_info.topics %}
-{%- from "_records.html" import records -%}
+{%- from "_records.html" import records, key_dates -%}
 {%- set T = board_info.topics %}
 <section class="block" id="families">
   <div class="wrap">
@@ -152,8 +152,10 @@
         {% for e in building.sources %}<p class="small muted" style="margin:4px 0 0">{% if e.source_date %}{{ _h('Source: {board}, <a href="{url}" rel="noopener">{title}</a> ({year}), checked {checked}.', board=b.name, url=e.url, title=e.title, year=e.source_date, checked=e.verified) }}{% else %}{{ _h('Source: {board}, <a href="{url}" rel="noopener">{title}</a>, checked {checked}.', board=b.name, url=e.url, title=e.title, checked=e.verified) }}{% endif %}{% if e.stale %} <strong>{{ _("may be out of date: check the board’s page") }}</strong>{% endif %}</p>{% endfor %}
       </div>
       {% endif %}
-      <div class="card"><h3>{{ icon("map", "card-ic") }}{{ _("Plans, priorities and getting involved") }}</h3>{{ records(T.get("planning", []) + T.get("achievement_plan", []) + T.get("involvement", []) + T.get("concerns", [])) }}</div>
+      <div class="card"><h3>{{ icon("map", "card-ic") }}{{ _("Plans, priorities and getting involved") }}</h3>{{ records(T.get("planning", []) + T.get("achievement_plan", []) + T.get("involvement", []) + T.get("concerns", [])) }}
+        {% if school_council %}<p class="small" style="margin:10px 0 0"><a href="{{ school_council.url }}" rel="noopener">{{ _(school_council.title) }}</a> <span class="muted">· {{ _("checked {date}", date=school_council.read|long_date) }}</span></p><p class="small muted" style="margin:4px 0 0">{{ _("School councils are set out in Ontario Regulation 612/00 (School Councils). Ontario law, © King’s Printer for Ontario.") }}</p>{% endif %}</div>
     </div>
+    {% if key_dates %}<div style="margin-top:16px">{{ key_dates(key_dates, b.name) }}</div>{% endif %}
   </div>
 </section>
 {% endif %}

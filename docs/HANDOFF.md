@@ -191,6 +191,15 @@ deleted, or GitHub closes it. Step 3 (licences, `feat/audit-licences`) is stacke
 (J1-J10: the .com domain, permission emails, pages that refuse automated reading, the French review) are listed
 with what each one unblocks in the plan's "Waiting for the owner" table.
 
+### Step 10 (parent and administrator features): second readers and owner items
+
+1. **Second reader for key dates** in site/board-info/B66150.json and B67156.json (key_dates.items). Compare each with its url; fill second_reader and second_read to publish. Not found, shown nowhere: DSB Niagara course selection dates; Niagara Catholic kindergarten registration (page still says 2025-2026), course selection, secondary first and last day. DSBN calendar: April 30 is labelled Secondary PD Day in the elementary file and Elementary PD Day in the secondary file (labels crossed); the dates were taken from the files as given.
+2. **Second reader for the DSBN school council page** (school_council in B66150.json). Niagara Catholic has no board school council page; the Parent Involvement Committee page is not the same thing.
+3. **Second reader for Niagara Catholic bell times** (site/bell-times/B67156.json, checked_by): see docs/bell-times.md, including the one-row ordering question and the unmatched Pope Francis Centre row.
+4. **D9 (role email for boards)** is not built: the owner picks and sets up the address.
+5. **Pages that refused automated reading:** only the StatCan LIM-AT dictionary page (www12.statcan.gc.ca, 403 security check). The glossary uses site wording; owner to confirm the definition against the page by hand. The ontario.ca e-Laws page for O. Reg. 612/00 was not fetched; it is cited by name without a link.
+6. **French** for the new strings and board summaries is machine translation, unreviewed (J-item: French review).
+
 ## Open items for the owner
 
 1. **Ask the 7 boards for permission to show their boundaries.** They are live, labelled as shown

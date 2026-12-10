@@ -376,3 +376,15 @@ Full rules and the permission log: [permissions.md](permissions.md).
   Ontario drafted in permissions.md (owner item J2). **Not a lawyer:** this reads the publishers' terms as of
   10 December 2026; the written reply is what to rely on.
 - Checks: `tests/e2e/licences.spec.js`, `test_no_non_commercial_figure_in_an_open_download`.
+
+## Parent and administrator features (2026-12-10, audit step 10)
+
+- **Hand-collected facts stay hidden until a second reader.** Key dates, the school council link and bell times are data files with the second_reader / checked_by field empty; the generator shows them only once it is filled. Pytest covers the gate (test_families_tools.py). No Playwright test can see them, by design.
+- **Postal code search.** A full code (A1A 1A1, any case) offers Search near; only after the click is the typed code sent to the NRCan geolocator already disclosed on About. The service puts a postal code at the centre of its postal area, so the page says distances are approximate. Board-published areas are tested in the browser against /data/official-areas.json (rounded to 5 decimals, about 1 MB); the card is marked approximate for a postal code and keeps the pending-permission wording. Sort is distance only.
+- **No rankings anywhere in the new pages.** Shortlist is in the order added (or A to Z), Compare empty state lists near schools by distance, similar schools reuse the page's own peer list (three or more).
+- **Glossary wording is the site's own.** Definitions were taken from existing pages, nothing invented. The StatCan LIM-AT dictionary page refused automated reading (403 security check), so it was not used and not worked around. Abbreviations are linked by a post-process of the rendered school page (first plain-text mention only), so catalogue strings and French stay untouched.
+- **Header.** Boards, Cities, Areas and Guides moved under one Browse menu (a details element, works without JavaScript). Compare stays a top-level link.
+- **Corrections.** The form builds a mailto in the browser with a structured body (English field names so one inbox reads alike); GitHub stays an option. Nothing is stored.
+- **Shortlist and viewed schools** live in localStorage only (osf-shortlist up to 50, osf-viewed up to 8). About lists them.
+- **Tests changed because wording changed:** see the PR body.
+

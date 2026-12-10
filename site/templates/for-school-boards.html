@@ -47,6 +47,12 @@
 </ul>
 <p>{{ _("Each item is shown with a link to your page and the date it was read. The site summarises; it does not copy your text.") }}</p>
 
+<h2 id="template">{{ _("Send it as a spreadsheet") }}</h2>
+<p>{{ _("If it is easier to send everything at once, fill in this template and send it to us: registration windows, French Immersion and other program lists, bell times, calendar dates, the page for school councils and the link to your boundary file. Leave a row empty when you do not publish that item. One row per item, and one per school where it differs by school.") }}</p>
+<p><a class="btn btn-primary" href="/static/files/board-information-template.csv" download>{{ icon("download") }}{{ _("Download the CSV template") }}</a> <span class="small muted">{{ _("A plain CSV file: it opens in Excel, Google Sheets or any text editor.") }}</span></p>
+{% if contact_email %}<p>{{ _h('Send the finished file to <a href="mailto:{email}?subject=Board%20information">{email}</a>.', email=contact_email) }}</p>{% endif %}
+<p>{{ _h('Facts that come from you are shown with a <span class="badge badge-board">Sent by the board</span> badge and the date they were recorded, so families can tell them from what we read on your pages.') }}</p>
+
 <h2 id="similar">{{ _("Schools like this one") }}</h2>
 <p>{{ _h('Most school pages list up to five schools of the same level and language with a similar size and student background, anywhere in Ontario. Results are not used to choose them and no score is shown. It is meant as a fairer starting point than comparing a school with its neighbours. <a href="{url}">How they are chosen</a>.', url=u('/methodology/') ~ '#similar') }}</p>
 
