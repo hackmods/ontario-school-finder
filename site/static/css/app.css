@@ -1397,3 +1397,32 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .cmp-start li > span { min-width: 0; overflow-wrap: anywhere; }
 .cmp-start .search-box-sm { display: flex; gap: 8px; }
 .cmp-start .search-box-sm input { flex: 1; min-width: 0; }
+
+/* ---------- Step 11 part 2: folded school sections, board table box, wide screens (audit A1 step 4, A10, A11, D8) ---------- */
+/* a section that opens on demand: heading and a one-line summary, the content behind it (ids kept for links) */
+.sec-fold-block { padding-top: 12px; padding-bottom: 12px; }
+.sec-fold > summary { flex-wrap: wrap; row-gap: 2px; padding: 6px 0; }
+.sec-fold > summary h2 { font-size: 1.35rem; }
+.sec-fold > summary .sec-sum { flex-basis: 100%; padding-left: 34px; color: var(--ink-2); font-size: .92rem; max-width: 80ch; }
+.sec-fold[open] > summary { margin-bottom: 10px; }
+.sec-fold { scroll-margin-top: calc(var(--header-h) + 68px); }
+/* board page: one list of schools; the sortable table waits behind "Show the table" */
+.table-box { padding: 0; margin-top: 16px; }
+.table-box > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 52px; }
+.table-box > summary::-webkit-details-marker { display: none; }
+.table-box > summary::before { content: "+"; flex: none; align-self: center; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); font-weight: 700; }
+.table-box[open] > summary::before { content: "−"; }
+.table-box-body { padding: 0 16px 16px; }
+.table-box { scroll-margin-top: calc(var(--header-h) + 68px); }
+/* data pages use more of a very wide screen (A10); the margin left over holds the contents rail */
+@media (min-width: 1760px) {
+  .page-school, .page-board, .page-compare, .page-methodology, .page-post-secondary { --wrap: min(1480px, calc(100vw - 440px)); }
+  /* the tab strip becomes a sticky contents list in the left margin (A1 step 4) */
+  .subnav, .subnav.is-static { position: fixed; top: calc(var(--header-h) + 24px); left: 0; width: calc((100vw - var(--wrap)) / 2); max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; z-index: 20; }
+  .subnav .wrap { max-width: none; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; overflow: visible; gap: 0; padding: 0 20px 0 12px; }
+  .subnav a { min-height: 34px; padding: 0 12px; border-bottom: 0; border-right: 3px solid transparent; text-align: right; font-size: .86rem; white-space: normal; }
+  .subnav a.active { border-right-color: var(--brand); }
+  .subnav-arrow { display: none !important; }
+  .subnav ~ .doc .doc-aside { top: calc(var(--header-h) + 24px); }
+  .sec-fold, .table-box, .doc-sec { scroll-margin-top: calc(var(--header-h) + 16px); }
+}

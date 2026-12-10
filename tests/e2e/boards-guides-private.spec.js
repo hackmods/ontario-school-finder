@@ -12,7 +12,7 @@ const noSpill = (page) => page.evaluate(() => document.documentElement.scrollWid
 test.describe("board page: schools in a table", () => {
   test("opens A to Z, sorts by a column with missing figures last, and offers the same rows as a CSV", async ({ page }) => {
     const errors = watch(page);
-    await page.goto("/board/B66036/");
+    await page.goto("/board/B66036/#table"); // the table sits behind "Show the table" (audit A11); its link opens it
     const table = page.locator("#table table").first();
     const names = () => table.locator("tbody th").allTextContents();
     const first = await names();
@@ -185,7 +185,7 @@ test.describe("for school boards, what's new", () => {
     await page.goto("/");
     await expect(page.locator('.site-footer a[href="/for-school-boards/"]')).toBeVisible();
     await expect(page.locator('.site-footer a[href="/whats-new/"]')).toBeVisible();
-    await page.goto("/board/B66036/");
+    await page.goto("/board/B66036/#table");
     await expect(page.locator('#table a[href="/for-school-boards/"]')).toBeVisible();
   });
 });

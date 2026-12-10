@@ -246,10 +246,9 @@
   </div>
 </section>
 
-<section class="block" id="table">
+<section class="block" id="table-sec">
   <div class="wrap">
     <h2>{{ _("Schools in a table") }}</h2>
-    <p class="block-intro">{{ _("The latest published figure of each kind for every school in {board}. Select a column heading to sort by it. The table opens A to Z: it is not a ranking, and small schools’ results swing a lot from year to year.", board=b.name) }}</p>
     {% if table.roll %}
     <div class="card roll" id="space">
       <h3>{{ _("Space in the board’s buildings") }}</h3>
@@ -258,6 +257,10 @@
       <p class="small muted" style="margin:0">{{ _("Capacity is the building’s space as the board’s long-term plan counts it, usually without portables, and the plan may be older than the enrolment year. It is not the number of open seats in a grade or program. Each school’s page links to the plan it came from.") }}</p>
     </div>
     {% endif %}
+    <details class="table-box card" id="table">
+      <summary><strong>{{ _("Show the table") }}</strong> <span class="muted small">{{ _("{n} schools: students, EQAO results and class sizes, sortable, with a CSV download", n=b.schools|length) }}</span></summary>
+      <div class="table-box-body">
+    <p class="block-intro">{{ _("The latest published figure of each kind for every school in {board}. Select a column heading to sort by it. The table opens A to Z: it is not a ranking, and small schools’ results swing a lot from year to year.", board=b.name) }}</p>
     <div class="toolbar">
       <span class="small muted">{{ _("EQAO: share of students at or above the provincial standard, {year}. A code such as N/R means no figure was published.", year=table.year) }} <a href="{{ u('/methodology/') }}#codes">{{ _("What the codes mean") }}</a> · <a href="{{ u('/guides/comparing-schools-without-rankings/') }}">{{ _("Guide: comparing schools without rankings") }}</a></span>
       <a class="btn btn-sm" href="{{ table.csv }}?v={{ data_v }}" download data-board-csv>{{ icon("download") }}{{ _("Download as CSV") }}</a>
@@ -292,6 +295,8 @@
     </table></div>
     {% endfor %}
     <p class="small muted" style="margin-top:12px">{{ _h('Board staff: see <a href="{url}">For school boards</a> for where each figure comes from and how to correct one.', url=u('/for-school-boards/')) }}</p>
+      </div>
+    </details>
   </div>
 </section>
 
