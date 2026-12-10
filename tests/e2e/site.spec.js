@@ -380,11 +380,13 @@ test.describe("pages", () => {
   test("methodology lists every source with licence and retrieval date", async ({ page }) => {
     await page.goto("/methodology/");
     const meta = await (await page.request.get("/data/meta.json")).json();
+    // datasets sit in one closed box per licence status (audit B3): open them all, as a reader would
+    await page.evaluate(() => document.querySelectorAll("#sources details.lic-group").forEach((d) => (d.open = true)));
     for (const [key, d] of Object.entries(meta.datasets)) {
-      const row = page.locator(`tr#dataset-${key}`);
-      await expect(row.first()).toBeVisible();
-      await expect(row.first()).toContainText(d.licence.split(" (")[0]);
-      if (d.status === "used") await expect(row.first().locator("td").last()).toHaveText(/\d{4}-\d{2}-\d{2}/);
+      const card = page.locator(`li#dataset-${key}`);
+      await expect(card.first()).toBeVisible();
+      await expect(card.first()).toContainText(d.licence.split(" (")[0]);
+      if (d.status === "used") await expect(card.first().locator(".small.muted").first()).toContainText(/retrieved \d{4}-\d{2}-\d{2}/);
     }
   });
 });

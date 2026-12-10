@@ -376,3 +376,23 @@ Full rules and the permission log: [permissions.md](permissions.md).
   Ontario drafted in permissions.md (owner item J2). **Not a lawyer:** this reads the publishers' terms as of
   10 December 2026; the written reply is what to rely on.
 - Checks: `tests/e2e/licences.spec.js`, `test_no_non_commercial_figure_in_an_open_download`.
+
+## Site-wide audit, step 11 (part 1): How it works, notes, wide tables (2026-12-10)
+
+- **How it works is one closed section per topic** (Principles stays open). Each section is a `<details>` with the
+  heading in its summary and the old anchor on the box, so the tab strip and any `#eqao`-style link open it
+  (`revealHash` in `app.js`); without JavaScript a reader opens it by hand. At 1,920 px the page went from 21,067 px
+  to about 5,300 px closed (about 15,900 px with everything open); the audit's target was under 9,000.
+- **Sources and licences are cards grouped by licence status**, one closed box per status with the "At a glance"
+  counts as chips that link to each box (no script needed). Each card keeps its `#dataset-<key>` anchor; the long
+  description and file list sit behind "Details".
+- **EQAO's own statements** are a bulleted list, not a run of links in a sentence.
+- **The private and First Nation notes** are three labelled lines (What's here / What's not / Why). The private
+  note's AP and IB paragraph became a link inside "What's here" (the AP/IB guide already has the private list).
+  Heights at 1,920 px: 325 → 224 px and 250 → under 240 px.
+- **Student-experience rows** get a wider label column once the card is 540 px or wider (A13), and an opened
+  "Show the numbers" table on a college or university page takes the full row (A14).
+- **Still to do in step 11** (after step 10, which edits the same school and board templates): the wider grid and
+  left-rail contents list from 1,800 px (A1 step 4, A10), one list instead of two on board pages and the collapsed
+  school-page sections (A11, D8).
+- Checks: `tests/e2e/long-pages.spec.js`.

@@ -318,8 +318,8 @@ test.describe("methodology for families", () => {
     await expect(glance).toContainText("Open licence");
     await expect(glance).toContainText("no licence stated");
     await expect(glance).not.toContainText("all on open licences");
-    await expect(page.locator("#coverage ~ ul").first()).toContainText("Not shown: two schools");
-    await expect(page.locator("#eqao ~ ul").first()).toContainText("new trend lines");
+    await expect(page.locator("#coverage ul").first()).toContainText("Not shown: two schools");
+    await expect(page.locator("#eqao ul").first()).toContainText("new trend lines");
     await expect(page.locator(".prose")).not.toContainText("not used yet");
   });
 });
