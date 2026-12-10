@@ -15,10 +15,10 @@ and lists what waits for the owner. Update the status column as PRs land.
 | PR | Step | Items | Status |
 |---|---|---|---|
 | 1 | Layout and source boxes | A1 (steps 1–3), A2, A3, A4, A5, A6, A7, A8, A9, A12, B1, B2, B5; tests I1–I5 | PR #58 (draft) |
-| 2 | Data fixes | C1, C3 (wording), C4, C5, C6, C9; test I6 | planned |
+| 2 | Data fixes | C1, C3 (wording), C4, C5, C6, C9; test I6 | PR #60 (draft, stacked on #58) |
 | 3 | Licence system | E2, E4 (About text), E5, E6; `docs/permissions.md`; test I7 | planned |
-| 4 | College programs: data and college pages | F1, F2, F3, F4, F5; test I10 | planned |
-| 5 | College program search | F6 and the high school bridge; test I9 | planned |
+| 4 | College programs: data and college pages | F1, F2, F3, F4, F5; test I10 | PR #59 (draft; with step 5) |
+| 5 | College program search | F6 and the high school bridge; test I9 | in PR #59 |
 | 6 | Earnings and data age | G2, G7, G1 (KPI page brief and record fields; the reading itself is a researcher + second reader job); test I8 | planned |
 | 7 | Costs | G3 (StatCan tuition averages, fee page fields), H1, H2; the "What changed in 2026" box waits for J4, rent (G4) for J6 | planned |
 | 8 | Trends and partner campuses | G5, G6 | planned |
