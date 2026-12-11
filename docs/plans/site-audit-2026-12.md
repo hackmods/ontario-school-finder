@@ -23,8 +23,8 @@ and lists what waits for the owner. Update the status column as PRs land.
 | 7 | Costs | G3 (StatCan tuition averages, fee page fields), H1, H2; the "What changed in 2026" box waits for J4, rent (G4) for J6 | planned |
 | 8 | Trends and partner campuses | G5, G6 | planned |
 | 9 | Guides | H4, G8, G9; H3 and H5 stay held for a person (J5, J10) | planned |
-| 10 | Parent and administrator features | D1–D11, C7, C8 | planned |
-| 11 | Long pages and wide screens | A1 step 4, A10, A11, A13, A14, B3, B4 | planned |
+| 10 | Parent and administrator features | D1–D7, D10, D11, C7, C8 (D8 is step 11; D9 is a HANDOFF item) | draft PR, stacked on #61 (feat/audit-families) |
+| 11 | Long pages and wide screens | A1 step 4, A10, A11, A13, A14, B3, B4 | part 1 #62 (B3, B4, A13, A14); part 2 (A1 step 4, A10, A11, D8) stacked on #63 |
 
 Each PR ends with `./check.sh` (and the post-secondary pytest files for 4–9), a dated section in
 `docs/DECISIONS.md`, open items in `docs/HANDOFF.md`, and a `site/whats-new.json` entry (with French) when pages

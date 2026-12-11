@@ -297,6 +297,135 @@ Method, files and the yearly refresh: [post-secondary.md](post-secondary.md).
   broader public sector energy file and 112 from institutions' own pages, each re-read by a second reader; 53
   campuses (online, unclear, partner sites with no confirmed building) have none and no pin.
 
+## Site-wide audit, step 1: large screens and source boxes (2026-12-10)
+
+Plan and item list: [plans/site-audit-2026-12.md](plans/site-audit-2026-12.md); the audit itself:
+[plans/audit-2026-12-10.md](plans/audit-2026-12-10.md).
+
+- **Section tabs fit or wrap, never hide.** Five school-page tabs got shorter names (Experience, Classes, Similar,
+  Plans, Questions; on How it works: Experience, Missing, Students). From 1,200 px the strip wraps instead of
+  scrolling with no scrollbar; below that it scrolls with fade edges and arrow buttons that show only while there
+  is more past an edge. The left-rail contents list for very wide screens waits for step 11 (with the wider grid).
+- **Sources sit in a closed box with a one-line summary** ("Sources: 44 public files from 3 publishers ·
+  downloaded …"). Inside: the publisher, licence and download date once per publisher; one line per dataset
+  (title, period, short year links such as 11–12); EQAO's grade-by-year files as a small grid. Any link to a row
+  (`#src-…`), or an address that already points at one, opens the box first (`revealHash` in `app.js`), so no
+  link lands on a hidden row. On the Prince Philip page the box is 385 px closed and 620 px open at 1,920 px
+  (it was 1,160–1,227 px); the audit's "about 450 px open" was not reached without dropping the year links,
+  which every chart's footnote relies on.
+- **The college and university licence heading is short** ("Facts from each institution’s own pages"), with
+  the long explanation on a small line under it (`LICENCE_SHORT` in `site/generate.py`).
+- **Maps show a spinner, not "Map loads with JavaScript."** The sentence is for browsers with scripts off
+  (`@media (scripting: enabled)`); an error message from `maps.js` (`.map-msg`) still shows.
+- **Text keeps to about 75 characters a line** in notes and footnotes (the box stays full width), and a distance
+  never splits from "km" (a no-break space added to every page at render time), a school year never at its hyphen.
+- Checks: `tests/e2e/large-screens.spec.js` (I1–I5) at 1,920 and 2,560 px.
+
+## Site-wide audit, step 2: data fixes (2026-12-10)
+
+- **Postal-area density is calculated, and says so.** Statistics Canada's Census Profile API returns no land area
+  or density for FSAs (characteristics 6 and 7 come back empty), which is why every FSA page showed "— per km²".
+  The land area comes from the 2021 FSA boundary file's `LANDAREA` field (the Esri mirror of `lfsa000b21a`,
+  attributes only, cached as `fsa-landarea-2021.mirror.json`); density is population ÷ that area, labelled
+  "calculated by this site" on the page and in the census table. A missing area hides the line instead of
+  showing a dash. A non-positive area stops the build (`SchemaChanged`).
+- **"Source match unresolved" is now plain words** (92 schools): "Not shown: two schools in this board share
+  this name in the Ministry’s class-size file, so their rows can’t be told apart." Nothing is guessed.
+- **Program schools are named as such.** The 106 English schools listed with French Immersion but neither Core
+  nor Extended French (the rule that already leaves them without a nearest-school area) are "Program school
+  (French Immersion), most likely" in Compare, and Schools like this one now matches them only with each other
+  (`site/similar.py` groups by level, language and this flag), with a note saying so.
+- **Two board figures, two names.** "Median school in the board" (the middle school among the board's schools
+  with a result) and "All students in the board (official)" (the board's own result, counting every student),
+  explained once under the chart legend. The paper-era table and chart titles use the same name.
+- **"In the Ministry’s list since"** replaces "Open at this school number since", and the year shows only when
+  the date is after 1969-09-01. About half of all schools carry that earliest date, which tells families
+  nothing; it now reads as no date, in Compare too (the row's note says a blank can mean 1969).
+- **Names typed in capitals.** 26 private school names on the Ministry's list are in capitals. They are shown in
+  title case (`site/display.py`), keeping short words that are likely acronyms (CLSF, CLCI, ILAC, GEN) and
+  leaving one-word names (ADRABA, CVS, OVS, TFS) alone because we can't tell; the school's page says how the
+  list spells it. Place names the source spells differently from the place itself are in
+  `site/place-overrides.json`, each with a reason (Niagara-on-the-Lake; "Huron Park, Ontario"). Display only:
+  data files and downloads keep the source's text.
+- **Phone fix to step 1.** The Sources box spilled 2 px past a 390 px screen (its grid column took the width of
+  the widest row); the column is now `minmax(0, 1fr)`. A state badge inside a note may wrap, since the class-size
+  one is now a short sentence.
+- Checks: `tests/e2e/data-fixes.spec.js` (I6 and one check per fix), `pipeline/tests/test_display.py`.
+
+## Site-wide audit, step 3: licences (2026-12-10)
+
+Full rules and the permission log: [permissions.md](permissions.md).
+
+- **New licence statuses** (`LICENCE_STATUS` in `pipeline/sources.py`): `crown-ontario-nc`, `crown-canada-nc`,
+  `legal-material`, `licensed-agreement`, `permission-granted`. A file can carry its own licence, over its dataset's.
+- **OSAP rates are Crown material for non-commercial use**, not "no licence stated, used with the owner's approval":
+  ontario.ca's copyright terms let anyone reproduce them for non-commercial purposes, unchanged and credited. The 2021
+  files link the OGL and stay open. The "default or the plan, either one" rate was checked: it is OSAP's own published
+  column, not calculated here, so it needs no "calculated by this site" label. The credit line reads "© King's
+  Printer for Ontario" without a year, because the files don't state their publication year and the site doesn't
+  guess one.
+- **No non-commercial figure in a download.** None was there; now the generator refuses to build if a crown-* or
+  licensed-agreement source reaches a CSV (`download_licences`), a test checks the same (I7), and the Data page says
+  what each file is made from.
+- **SMA dataset (E3, owner item J3 done):** its catalogue record names "Ontario.ca Terms of Use" (`ontario.ca-tou`,
+  read through the data.ontario.ca CKAN API, not a page that refuses automated reading), not the permissive Ontario
+  Open Data Terms of Use v1.0. It stays linked, not used, now marked `crown-ontario-nc`.
+- **O. Reg. 261/19** is `legal-material` (it was marked open).
+- **The site says it is non-commercial** on About. Whether a free site with an optional donation link counts as
+  non-commercial, and whether showing a figure beside the Ontario figure is "no change", is the email to Publications
+  Ontario drafted in permissions.md (owner item J2). **Not a lawyer:** this reads the publishers' terms as of
+  10 December 2026; the written reply is what to rely on.
+- Checks: `tests/e2e/licences.spec.js`, `test_no_non_commercial_figure_in_an_open_download`.
+
+## Parent and administrator features (2026-12-10, audit step 10)
+
+- **Hand-collected facts stay hidden until a second reader.** Key dates, the school council link and bell times are data files with the second_reader / checked_by field empty; the generator shows them only once it is filled. Pytest covers the gate (test_families_tools.py). The first set (DSBN and Niagara Catholic key dates, the DSBN school council link, Niagara Catholic bell times) was second-read on 2026-12-10 by a separate agent against the boards' own pages, .ics files and PDF (13 of 13 items, 59 of 59 rows) and now shows.
+- **Postal code search.** A full code (A1A 1A1, any case) offers Search near; only after the click is the typed code sent to the NRCan geolocator already disclosed on About. The service puts a postal code at the centre of its postal area, so the page says distances are approximate. Board-published areas are tested in the browser against /data/official-areas.json (rounded to 5 decimals, about 1 MB); the card is marked approximate for a postal code and keeps the pending-permission wording. Sort is distance only.
+- **No rankings anywhere in the new pages.** Shortlist is in the order added (or A to Z), Compare empty state lists near schools by distance, similar schools reuse the page's own peer list (three or more).
+- **Glossary wording is the site's own.** Definitions were taken from existing pages, nothing invented. The StatCan LIM-AT dictionary page refused automated reading (403 security check), so it was not used and not worked around. Abbreviations are linked by a post-process of the rendered school page (first plain-text mention only), so catalogue strings and French stay untouched.
+- **Header.** Boards, Cities, Areas and Guides moved under one Browse menu (a details element, works without JavaScript). Compare stays a top-level link.
+- **Corrections.** The form builds a mailto in the browser with a structured body (English field names so one inbox reads alike); GitHub stays an option. Nothing is stored.
+- **Shortlist and viewed schools** live in localStorage only (osf-shortlist up to 50, osf-viewed up to 8). About lists them.
+- **Tests changed because wording changed:** see the PR body.
+
+## Site-wide audit, step 11 (part 1): How it works, notes, wide tables (2026-12-10)
+
+- **How it works is one closed section per topic** (Principles stays open). Each section is a `<details>` with the
+  heading in its summary and the old anchor on the box, so the tab strip and any `#eqao`-style link open it
+  (`revealHash` in `app.js`); without JavaScript a reader opens it by hand. At 1,920 px the page went from 21,067 px
+  to about 5,300 px closed (about 15,900 px with everything open); the audit's target was under 9,000.
+- **Sources and licences are cards grouped by licence status**, one closed box per status with the "At a glance"
+  counts as chips that link to each box (no script needed). Each card keeps its `#dataset-<key>` anchor; the long
+  description and file list sit behind "Details".
+- **EQAO's own statements** are a bulleted list, not a run of links in a sentence.
+- **The private and First Nation notes** are three labelled lines (What's here / What's not / Why). The private
+  note's AP and IB paragraph became a link inside "What's here" (the AP/IB guide already has the private list).
+  Heights at 1,920 px: 325 → 224 px and 250 → under 240 px.
+- **Student-experience rows** get a wider label column once the card is 540 px or wider (A13), and an opened
+  "Show the numbers" table on a college or university page takes the full row (A14).
+- **Still to do in step 11** (after step 10, which edits the same school and board templates): the wider grid and
+  left-rail contents list from 1,800 px (A1 step 4, A10), one list instead of two on board pages and the collapsed
+  school-page sections (A11, D8).
+- Checks: `tests/e2e/long-pages.spec.js`.
+
+
+## Site-wide audit, step 11 (part 2): school and board pages, very wide screens (2026-12-10)
+
+- **School pages: About the students, Learning supports and Plans are closed `<details>`** with a one-line summary
+  each; the box keeps the section's id, so the tab strip and `#students`-style links open it (`revealHash`). About the
+  students leads with its caveat in the summary ("context, not a measure of quality"), so the special education,
+  gifted and low-income figures are one click away rather than the first thing on the screen (D8). Prince Philip at
+  1,920 px: 12,442 → about 10,200 px.
+- **Board pages list their schools once.** The A to Z list stays; the sortable table, its CSV and the board-staff
+  note sit behind "Show the table" (`details#table`, so the tab and old `#table` links open it). The "Space in the
+  board's buildings" summary stays visible.
+- **From 1,760 px the tab strip becomes a contents rail** in the left margin (fixed, right-aligned to the content,
+  active section marked), and data pages (school, board, Compare, How it works, colleges and universities) widen to
+  `min(1,480 px, 100vw − 440 px)` so the rail always has 220 px (A1 step 4, A10). Prose keeps its measure. Chosen over
+  1,600 px because at 1,600 the margin beside a 1,320 px page is 140 px, too narrow for the labels.
+- Checks: `tests/e2e/long-pages-2.spec.js` (rail clear of content and unclipped at 1,760, 1,920 and 2,560 px; folded
+  sections open from links; table box opens from its tab).
+
 ## Site-wide audit, step 4: college programs (2026-12-10)
 
 Plan: [plans/audit-2026-12-10.md](plans/audit-2026-12-10.md) §F (F3, F5, F6 and the bridge). Data half (F2) landed

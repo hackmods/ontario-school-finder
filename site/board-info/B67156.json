@@ -336,5 +336,92 @@
       "match": "Names in the approved motion matched by hand to this site's schools in Niagara Falls (Our Lady of Mount Carmel, Sacred Heart, Loretto, Father Hennepin, St. John Henry Newman, St. Patrick, St. Mary, St. Gabriel Lalemant, St. Vincent de Paul, Mary Ward, Notre Dame, Saint Michael CHS, Saint Paul CHS).",
       "verified": "2026-11-26"
     }
-  ]
+  ],
+  "key_dates": {
+    "school_year": "2026-27",
+    "_about": "Read 2026-12-10 from the board's 2026-27 calendar PDF (updated November 2026), its PA Days page, and its French Immersion and kindergarten pages. The PDF marks PA days by colour, so the PA day list comes from the PA Days page. Items show on the site only once second_reader is filled in by someone who has compared them with the pages.",
+    "items": [
+      {
+        "id": "ncdsb-kd-first-last",
+        "kind": "first_day",
+        "levels": [
+          "elementary"
+        ],
+        "summary": "The first day of school for elementary students is September 8, 2026.",
+        "url": "https://www.niagaracatholic.ca/parents/2026_2027_school_year_calendar",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "ncdsb-kd-last-day",
+        "kind": "last_day",
+        "levels": [
+          "elementary"
+        ],
+        "summary": "The last day of school for elementary students is June 30, 2027.",
+        "url": "https://www.niagaracatholic.ca/parents/2026_2027_school_year_calendar",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "ncdsb-kd-pa-el",
+        "kind": "pa_days",
+        "levels": [
+          "elementary"
+        ],
+        "summary": "PA days for elementary students: September 2 and 3, October 26 and November 27, 2026; January 15, April 30 and June 4, 2027.",
+        "url": "https://www.niagaracatholic.ca/parents/pa_days",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "ncdsb-kd-pa-sec",
+        "kind": "pa_days",
+        "levels": [
+          "secondary"
+        ],
+        "summary": "PA days for secondary students: September 2 and 3, October 26 and November 27, 2026; January 29, April 30 and June 30, 2027.",
+        "url": "https://www.niagaracatholic.ca/parents/pa_days",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "ncdsb-kd-fi",
+        "kind": "french_immersion_intake",
+        "levels": [
+          "elementary"
+        ],
+        "summary": "French Immersion begins in Grade 1. Open registration runs each year from mid-January through early February, and the board publishes the dates each year. Brothers and sisters of students already in French Immersion register first, and the board contacts those families in late fall.",
+        "url": "https://www.niagaracatholic.ca/programs/french_immersion",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      }
+    ],
+    "not_found": [
+      {
+        "kind": "kindergarten_registration",
+        "note": "The kindergarten page (https://www.niagaracatholic.ca/programs/kindergarten) still says \"to register your child for the 2025-2026 school year\" and gives no 2026-27 window; the registration instructions page explains how to make an online account but gives no dates. Not shown on the site."
+      },
+      {
+        "kind": "course_selection",
+        "note": "The secondary course calendar page (https://www.niagaracatholic.ca/students/secondary_course_calendar) lists the courses each school offers and gives no selection dates. Not shown on the site."
+      },
+      {
+        "kind": "first_day",
+        "levels": [
+          "secondary"
+        ],
+        "note": "The calendar PDF states the elementary first and last days only; the secondary dates are not in its text. Not shown on the site."
+      },
+      {
+        "kind": "school_council",
+        "note": "No board page for school councils was found; the Niagara Catholic Parent Involvement Committee page mentions Catholic School Councils but is the PIC page. Not shown on the site."
+      }
+    ]
+  }
 }

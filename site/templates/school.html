@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon, sysbadge -%}
 {%- from "_sources.html" import source_groups -%}
-{%- from "_records.html" import records, not_collected -%}
+{%- from "_records.html" import records, not_collected, key_dates_card -%}
 {%- from "_sq.html" import sq_section, sq_method with context -%}
 {% block head %}
 <script type="application/ld+json">{{ jsonld|safe }}</script>
@@ -31,9 +31,11 @@
         </div>
         <h1>{{ s.name }}</h1>
         <p class="muted" style="margin:0">{{ address_line }}</p>
+        <p class="strip" data-updated-strip>{% for x in fv.strip %}<span class="strip-item"><span class="strip-label">{{ x.label }}:</span> <a href="{{ x.href }}">{{ x.text }}</a></span>{% endfor %}</p>
       </div>
       <div class="head-actions">
         <button class="btn" type="button" data-compare-toggle="{{ s.bsid }}" data-compare-name="{{ s.name }}" aria-pressed="false">{{ icon("plus") }}<span>{{ _("Compare") }}</span></button>
+        <button class="btn" type="button" data-shortlist-toggle="{{ s.bsid }}" data-shortlist-name="{{ s.name }}" aria-pressed="false">{{ icon("heart") }}<span>{{ _("Add to shortlist") }}</span></button>
         {% if s.website %}<a class="btn btn-primary" href="{{ s.website }}" rel="noopener">{{ icon("globe") }}{{ _("School website") }}</a>{% endif %}
       </div>
     </div>
@@ -43,8 +45,9 @@
       {% if s.city and city_slug(s.city) %}<div><dt>{{ _("City or town") }}</dt><dd><a href="{{ u('/city/' ~ city_slug(s.city) ~ '/') }}">{{ _("Schools in {city}", city=s.city) }}</a></dd></div>{% endif %}
       <div><dt>{{ _("Postal area") }}</dt><dd><a href="{{ u('/fsa/' ~ s.fsa ~ '/') }}">{{ s.fsa }}</a>{% if s.postal_code %} · {{ s.postal_code }}{% endif %}</dd></div>
       {% if s.phone %}<div><dt>{{ _("Phone") }}</dt><dd><a href="tel:{{ s.phone|replace('-', '') }}">{{ s.phone }}</a></dd></div>{% endif %}
-      {% if s.email %}<div><dt>{{ _("Email") }}</dt><dd><a href="mailto:{{ s.email }}">{{ s.email }}</a></dd></div>{% endif %}
-      {% if fv.opened %}<div><dt>{{ _("Open at this school number since") }}</dt><dd title="{{ _('The date in the Ministry’s school contact list for this school number. 1969 is the earliest date the list uses, and a building can be older or newer.') }}">{{ fv.opened }}</dd></div>{% endif %}
+      {% if s.email %}<div class="facts-wide"><dt>{{ _("Email") }}</dt><dd class="facts-email"><a href="mailto:{{ s.email }}">{{ s.email|wbr_at }}</a></dd></div>{% endif %}
+      {% if fv.opened %}<div><dt>{{ _("In the Ministry’s list since") }}</dt><dd title="{{ _('The year this school number first appears in the Ministry’s school contact list. It is not the age of the building.') }}">{{ fv.opened }}</dd></div>{% endif %}
+      {% if fv.bell %}<div class="facts-wide"><dt>{{ _("Bell times, {year}", year=fv.bell.year) }}</dt><dd>{% if fv.bell.listed %}{{ _("{start} to {end}", start=fv.bell.start, end=fv.bell.end) }}{% if fv.bell.label %} ({{ fv.bell.label }}){% endif %} <span class="muted small">· <a href="{{ fv.bell.url }}" rel="noopener">{{ _("the board’s list") }}</a>, {{ _("checked {date}", date=fv.bell.read|long_date) }}</span>{% else %}<span class="muted">{{ _("Not on the board’s list.") }}</span> {% if s.website %}<a href="{{ s.website }}" rel="noopener">{{ _("Ask the school") }}</a>{% else %}<a href="{{ fv.bell.url }}" rel="noopener">{{ _("the board’s list") }}</a>{% endif %}{% endif %}</dd></div>{% endif %}
       <div><dt>{{ _("School number (BSID)") }}</dt><dd class="tnum">{{ s.bsid }}</dd></div>
     </dl>
   </div>
@@ -56,15 +59,15 @@
     <a href="#overview">{{ _("Map") }}</a>
     <a href="#programs">{{ _("Programs") }}</a>
     <a href="#results">{{ _("Results") }}</a>
-    {% if fv.sq %}<a href="#experience">{{ _("Student experience") }}</a>{% endif %}
+    {% if fv.sq %}<a href="#experience">{{ _("Experience") }}</a>{% endif %}
     {% if s.enrolment %}<a href="#enrolment">{{ _("Enrolment") }}</a>{% endif %}
-    {% if cs_view or s.level == "elementary" %}<a href="#class-sizes">{{ _("Class sizes") }}</a>{% endif %}
+    {% if cs_view or s.level == "elementary" %}<a href="#class-sizes">{{ _("Classes") }}</a>{% endif %}
     <a href="#students">{{ _("Students") }}</a>
-    {% if peers %}<a href="#similar">{{ _("Similar schools") }}</a>{% endif %}
+    {% if peers %}<a href="#similar">{{ _("Similar") }}</a>{% endif %}
     <a href="#supports">{{ _("Supports") }}</a>
-    <a href="#board-info">{{ _("Plans and involvement") }}</a>
+    <a href="#board-info">{{ _("Plans") }}</a>
     <a href="#nearby">{{ _("Child care") }}</a>
-    <a href="#questions">{{ _("Questions to ask") }}</a>
+    <a href="#questions">{{ _("Questions") }}</a>
     <a href="#sources">{{ _("Sources") }}</a>
   </div>
 </nav>
@@ -107,6 +110,7 @@
         {% if reg %}{{ records(reg) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
       </div>
     </div>
+    {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates_card(fv.key_dates, info.board_name) }}</div>{% endif %}
     {% if info.collected %}<p class="small muted" style="margin:12px 0 0">{{ _("Board information collected by hand from {board}’s own pages and checked {checked}. Dates and deadlines change every year; follow the links for the current ones.", board=info.board_name, checked=info.checked) }}</p>{% endif %}
   </div>
 </section>
@@ -264,9 +268,10 @@
     {% if results %}
     <ul class="legend-inline" aria-label="{{ _('Chart legend') }}">
       <li><i class="l-school"></i>{{ _("This school") }}</li>
-      <li><i class="l-board"></i>{{ _("Board median") }}</li>
+      <li><i class="l-board"></i>{{ _("Median school in the board") }}</li>
       <li><i class="l-prov"></i>{{ _("Ontario median") }}</li>
     </ul>
+    {% if results|selectattr("official")|list %}<p class="small muted legend-note">{{ _("“Median school in the board” is the middle school among the board’s schools with a result. “All students in the board (official)”, under a chart, counts every student in the board together, so the two numbers can differ.") }}</p>{% endif %}
     <div class="charts">
       {% for r in results %}
       <figure class="chart-card" style="margin:0" id="eqao-{{ r.id }}">
@@ -279,17 +284,17 @@
         {% elif r.detail and r.detail.participation is not none %}
         <p class="levels-text"><b>{{ r.detail.year }}</b> · {{ _("{p}% of eligible students wrote the test", p=r.detail.participation) }}</p>
         {% endif %}
-        {% if r.official %}<p class="small muted" style="margin:6px 0 0">{{ _h('Board’s official result (all students), {year}: <b>{value}%</b>', year=r.official.year, value=r.official.value) }} <a class="ref" href="#src-{{ r.official.source_id }}">{{ _("source") }}</a></p>{% endif %}
+        {% if r.official %}<p class="small muted" style="margin:6px 0 0">{{ _h('All students in the board (official), {year}: <b>{value}%</b>', year=r.official.year, value=r.official.value) }} <a class="ref" href="#src-{{ r.official.source_id }}">{{ _("source") }}</a></p>{% endif %}
         <details class="data-table">
           <summary>{{ _("Show the numbers") }}</summary>
           <div class="table-wrap">
           <table>
             <caption>{{ _("{assessment}: share meeting the standard, current assessments", assessment=_(r.grade) ~ " " ~ _(r.subject)) }}</caption>
-            <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("School") }}</th><th scope="col" class="n">{{ _("Board median") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
+            <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("School") }}</th><th scope="col" class="n">{{ _("Median school in the board") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
             <tbody>
             {% for row in r.rows %}
               <tr>
-                <th scope="row">{{ row.year }}</th>
+                <th scope="row" class="yr">{{ row.year }}</th>
                 <td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td>
                 <td class="n">{{ pct(row.board_median) }}{% if row.board_n %} <span class="muted small">({{ row.board_n }})</span>{% endif %}</td>
                 <td class="n">{{ pct(row.province_median) }}</td>
@@ -313,7 +318,7 @@
       <p class="small muted">{{ _(meta.eqao_eras.eras.paper.explain) }} {{ _("Grade 9 academic and applied mathematics were separate courses that no longer exist. No change is calculated between these years and {from_year} or later.", from_year=meta.eqao_eras.current_from) }}</p>
       <div class="table-wrap"><table>
         <caption>{{ _("Paper-based EQAO results at {name}", name=s.name) }}</caption>
-        <thead><tr><th scope="col">{{ _("Assessment") }}</th><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("School") }}</th><th scope="col" class="n">{{ _("Board median") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
+        <thead><tr><th scope="col">{{ _("Assessment") }}</th><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("School") }}</th><th scope="col" class="n">{{ _("Median school in the board") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
         <tbody>{% for h in historical %}{% for row in h.rows %}<tr><th scope="row">{{ _(h.grade) }} {{ _(h.subject) }}</th><td>{{ row.year }}</td><td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ pct(row.province_median) }}</td><td><a class="ref" href="#src-{{ row.source_id }}">{{ row.source_id }}</a></td></tr>{% endfor %}{% endfor %}</tbody>
       </table></div>
     </details>
@@ -353,7 +358,7 @@
         <div class="table-wrap"><table>
           <caption>{{ _("Enrolment by school year") }}</caption>
           <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Students") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
-          <tbody>{% for e in s.enrolment|reverse %}<tr><th scope="row">{{ e.year }}</th><td class="n">{% if e.value is not none %}{{ (e.value)|num }}{% else %}<span class="code" title="{{ _(code_text(e.code)) }}">{{ e.code }}</span>{% endif %}</td><td><a class="ref" href="#src-{{ e.source_id }}">{{ e.source_id }}</a></td></tr>{% endfor %}</tbody>
+          <tbody>{% for e in s.enrolment|reverse %}<tr><th scope="row" class="yr">{{ e.year }}</th><td class="n">{% if e.value is not none %}{{ (e.value)|num }}{% else %}<span class="code" title="{{ _(code_text(e.code)) }}">{{ e.code }}</span>{% endif %}</td><td><a class="ref" href="#src-{{ e.source_id }}">{{ e.source_id }}</a></td></tr>{% endfor %}</tbody>
         </table></div>
       </details>
       <p class="small muted" style="margin:8px 0 0">{{ _("Headcount reported by the board. Since 2018-19 the Ministry rounds school enrolment to the nearest 5. Years missing from the chart are years the school was not in the file.") }}</p>
@@ -401,7 +406,7 @@
       <div class="chart">{{ cs_view.svg|safe }}</div>
       <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
         <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("All classes") }}</th><th scope="col" class="n">{{ _("Grades 1–3") }}</th><th scope="col" class="n">{{ _("≤ 20") }}</th><th scope="col" class="n">{{ _("Kindergarten") }}</th><th scope="col" class="n">{{ _("Grades 4–8") }}</th><th scope="col" class="n">{{ _("Board median (1–3)") }}</th><th scope="col" class="n">{{ _("Ontario median (1–3)") }}</th></tr></thead>
-        <tbody>{% for r in s.class_size|reverse %}<tr><th scope="row">{{ r.year }}</th><td class="n">{{ r.avg_all if r.avg_all is not none else "—" }}</td><td class="n">{{ r.primary_avg if r.primary_avg is not none else "—" }}</td><td class="n">{{ (r.primary_le20_pct|string ~ "%") if r.primary_le20_pct is not none else "—" }}</td><td class="n">{{ r.kinder_avg if r.kinder_avg is not none else "—" }}</td><td class="n">{{ r.junior_avg if r.junior_avg is not none else "—" }}</td><td class="n">{{ r.primary_board_median if r.primary_board_median is not none else "—" }}</td><td class="n">{{ r.primary_province_median if r.primary_province_median is not none else "—" }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for r in s.class_size|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ r.avg_all if r.avg_all is not none else "—" }}</td><td class="n">{{ r.primary_avg if r.primary_avg is not none else "—" }}</td><td class="n">{{ (r.primary_le20_pct|string ~ "%") if r.primary_le20_pct is not none else "—" }}</td><td class="n">{{ r.kinder_avg if r.kinder_avg is not none else "—" }}</td><td class="n">{{ r.junior_avg if r.junior_avg is not none else "—" }}</td><td class="n">{{ r.primary_board_median if r.primary_board_median is not none else "—" }}</td><td class="n">{{ r.primary_province_median if r.primary_province_median is not none else "—" }}</td></tr>{% endfor %}</tbody>
       </table></div></details>
       <p class="small muted" style="margin:8px 0 0">{{ _("Averages are computed by this site from the class list ({source}). Before 2014-15 the list only covers primary classes, so “All classes” starts then. Classes are matched to this school by name.", source=cs_view.latest.source_id) }}{% if fv.cs_status.unresolved_years %} {{ _("Years with no figure ({years}) are years a same-named school in the board made the list ambiguous.", years=fv.cs_status.unresolved_years|join(", ")) }}{% endif %}</p>
     </div>
@@ -416,9 +421,9 @@
 </section>
 {% endif %}
 
-<section class="block" id="students">
+<section class="block sec-fold-block">
   <div class="wrap">
-    <h2>{{ _("About the students") }} <span class="badge">{{ s.context.year }}</span></h2>
+  <details class="sec-fold" id="students"><summary><h2>{{ _("About the students") }} <span class="badge">{{ s.context.year }}</span></h2><span class="sec-sum">{{ _("Who the school serves: context, not a measure of quality. Special education, gifted, low income, language and more, beside board and Ontario medians.") }}</span></summary>
     <p class="block-intro">{{ _("Context the Ministry publishes for every school. It describes who the school serves — it is not a measure of quality. A higher share of students receiving special education says nothing about the quality or availability of support.") }}</p>
     <div class="card">
       <div class="table-wrap"><table class="ctx-table">
@@ -434,6 +439,7 @@
       </table></div>
       <p class="small muted" style="margin:8px 0 0">{{ _h('Source: <a href="#src-{id}">{id}</a>. Medians are computed by this site from the same file. Values under 10 students are withheld (<span class="code">SP</span>). The Ministry rounds these to whole percentages, so 0% can still mean a few students. How many students are identified as gifted also depends on each board’s identification practice, so compare it within a board.', id=s.context.source_id) }}</p>
     </div>
+  </details>
   </div>
 </section>
 
@@ -442,6 +448,7 @@
   <div class="wrap">
     <h2>{{ _("Schools like this one") }}</h2>
     <p class="block-intro">{{ _h('Schools of the same level and language, anywhere in Ontario, with a similar number of students and a similar student background. Listed A to Z: this is not a ranking, and results play no part in choosing them. <a href="{url}">How they are chosen</a>.', url=u('/methodology/') ~ '#similar') }}</p>
+    {% if s.immersion_only %}<p class="small muted">{{ _("Program schools are matched with other program schools: this school is most likely one families choose for French Immersion, so it is compared with schools like that.") }}</p>{% endif %}
     <ul class="tiles">{% for p in peers.schools %}
       <li><a class="row-link" href="{{ u('/school/' ~ p.bsid ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ p.city }} · {{ p.board_name }}{% if p.enrol %} · {{ _("{n} students", n=p.enrol|num) }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
     {% endfor %}</ul>
@@ -450,9 +457,9 @@
 </section>
 {% endif %}
 
-<section class="block" id="supports">
+<section class="block sec-fold-block">
   <div class="wrap">
-    <h2>{{ _("Learning supports") }}</h2>
+  <details class="sec-fold" id="supports"><summary><h2>{{ _("Learning supports") }}</h2><span class="sec-sum">{{ _("Where {board} explains special education, accessibility and language support.", board=info.board_name) }}</span></summary>
     <p class="block-intro">{{ _("Where to find how {board} arranges special education, accessibility and language support. These are board-wide documents: they don’t tell you what support a particular child will get, whether there is a wait, or what this school building has. Ask the school about specific needs.", board=info.board_name) }}</p>
     <div class="cards">
       <div class="card">
@@ -468,12 +475,13 @@
         {% if ac %}{{ records(ac) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
       </div>
     </div>
+  </details>
   </div>
 </section>
 
-<section class="block" id="board-info">
+<section class="block sec-fold-block">
   <div class="wrap">
-    <h2>{{ _("Plans, priorities and getting involved") }}</h2>
+  <details class="sec-fold" id="board-info"><summary><h2>{{ _("Plans, priorities and getting involved") }}</h2><span class="sec-sum">{{ _("Planned changes and school space, the board’s priorities, and how to have a say.") }}</span></summary>
     <div class="cards">
       <div class="card">
         <h3>{{ icon("map", "card-ic") }}{{ _("Planned changes and school space") }}</h3>
@@ -492,8 +500,10 @@
         <h3>{{ icon("child", "card-ic") }}{{ _("Have a say, or raise a concern") }}</h3>
         {% set inv = T.get("involvement", []) + T.get("concerns", []) %}
         {% if inv %}{{ records(inv) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
+        {% if fv.council %}<p class="small" style="margin:10px 0 0"><a href="{{ fv.council.url }}" rel="noopener">{{ _(fv.council.title) }}</a> <span class="muted">· {{ _("checked {date}", date=fv.council.read|long_date) }}</span></p><p class="small muted" style="margin:4px 0 0">{{ _("School councils are set out in Ontario Regulation 612/00 (School Councils). Ontario law, © King’s Printer for Ontario.") }}</p>{% endif %}
       </div>
     </div>
+  </details>
   </div>
 </section>
 

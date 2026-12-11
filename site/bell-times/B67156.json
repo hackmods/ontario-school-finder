@@ -1,0 +1,334 @@
+{
+ "_about": "Bell times from the board's own list, transcribed by hand. Shown on a school page only when checked_by is filled in by a second reader who compared every row with the PDF (docs/bell-times.md). start and end are 24-hour local times. A school not listed has no entry: its page says the time was not collected.",
+ "board": "B67156",
+ "board_name": "Niagara Catholic District School Board",
+ "school_year": "2026-27",
+ "source": {
+  "title": "Niagara Catholic school bell times 2026-2027 (PDF)",
+  "url": "https://docushare.ncdsb.com/dsweb/Get/Document-2178462/School%20Bell%20Times%202026-2027.pdf",
+  "read": "2026-12-10"
+ },
+ "read_by": "agent (first reader, 2026-12-10)",
+ "checked_by": "agent (second reader, 2026-12-10)",
+ "checked_on": "2026-12-10",
+ "reader_notes": [
+  "The PDF's text order and its page layout disagree by one row at the top. Read in the order the text is stored, every school has its own Bell In and Bell Out pair, which is what is transcribed here. Read by position on the page, the times column sits one row higher than the names (Alexander Kuska would start at 9:05, not 9:10) and St Teresa of Calcutta has no times. The second reader must look at the page as printed and settle which reading is right before any row is shown.",
+  "The PDF lists \"Pope Francis Centre\" (9:10 AM to 2:00 PM as stored). The Ministry list has an elementary and a secondary school named Pope Francis in Thorold, so it was not matched to either. The online and virtual secondary schools are not in the PDF.",
+  "Evidence for the stored-order reading, for the second reader to confirm: it gives the two Orchard Hill schools and the Pope Francis Centre the short 2:00 PM day, as the secondary Saint Kateri Tekakwitha already has in both readings, while the positional reading would give 2:00 PM to Our Lady of Victory and Sacred Heart. The PDF gives one pair per school; any kindergarten or program differences are not on it.",
+  "Second reader (2026-12-10): all 59 rows compared with the rendered PDF, 0 differences. The doubt about row order came from text extraction (the page title is stored after the last row of page 1); on the page every school has its own times. Suffix rows checked against each school's town on the Ministry list."
+ ],
+ "unmatched_rows": [
+  {
+   "name_on_list": "Pope Francis Centre",
+   "start": "09:10",
+   "end": "14:00",
+   "why": "Ministry list has an elementary and a secondary school with this name in Thorold; not guessed"
+  }
+ ],
+ "schools": {
+  "686042": {
+   "name_on_list": "Alexander Kuska Catholic Elementary School",
+   "start": "09:10",
+   "end": "15:30",
+   "match_note": "Ministry name has \"KSG\" after Kuska"
+  },
+  "688320": {
+   "name_on_list": "Assumption Catholic Elementary School",
+   "start": "09:05",
+   "end": "15:25"
+  },
+  "688784": {
+   "name_on_list": "St Teresa of Calcutta Catholic Elementary School",
+   "start": "08:25",
+   "end": "14:45"
+  },
+  "690791": {
+   "name_on_list": "Blessed Trinity Catholic Secondary School",
+   "start": "08:05",
+   "end": "14:10"
+  },
+  "693910": {
+   "name_on_list": "Canadian Martyrs Catholic Elementary School",
+   "start": "08:30",
+   "end": "14:50"
+  },
+  "694177": {
+   "name_on_list": "St John Henry Newman Catholic Elementary School",
+   "start": "08:40",
+   "end": "15:00"
+  },
+  "694304": {
+   "name_on_list": "Our Lady of Mount Carmel Catholic Elementary School",
+   "start": "09:10",
+   "end": "15:30"
+  },
+  "703796": {
+   "name_on_list": "Denis Morris Catholic High School",
+   "start": "08:05",
+   "end": "14:10"
+  },
+  "706655": {
+   "name_on_list": "Father Hennepin Catholic Elementary School",
+   "start": "08:10",
+   "end": "14:30"
+  },
+  "715166": {
+   "name_on_list": "St John Bosco Catholic Elementary School",
+   "start": "08:35",
+   "end": "14:55"
+  },
+  "715247": {
+   "name_on_list": "Holy Cross Catholic Secondary School",
+   "start": "08:05",
+   "end": "14:10"
+  },
+  "718092": {
+   "name_on_list": "Holy Name Catholic Elementary School",
+   "start": "08:05",
+   "end": "14:25"
+  },
+  "726087": {
+   "name_on_list": "Lakeshore Catholic High School",
+   "start": "08:05",
+   "end": "14:10"
+  },
+  "728098": {
+   "name_on_list": "Loretto Catholic Elementary School",
+   "start": "08:45",
+   "end": "15:05"
+  },
+  "730831": {
+   "name_on_list": "Mary Ward Catholic Elementary School",
+   "start": "08:35",
+   "end": "14:55"
+  },
+  "736465": {
+   "name_on_list": "St Vincent de Paul Catholic Elementary School",
+   "start": "08:30",
+   "end": "14:50"
+  },
+  "737720": {
+   "name_on_list": "Notre Dame Catholic Elementary School (NF)",
+   "start": "08:10",
+   "end": "14:30",
+   "match_note": "the PDF suffix (NF) read as Niagara Falls"
+  },
+  "740195": {
+   "name_on_list": "Notre Dame College School",
+   "start": "08:05",
+   "end": "14:10"
+  },
+  "742155": {
+   "name_on_list": "Our Lady of Fatima Catholic Elementary School (GR)",
+   "start": "08:25",
+   "end": "14:45",
+   "match_note": "the PDF suffix (GR) read as Grimsby"
+  },
+  "743577": {
+   "name_on_list": "Our Lady of Fatima Catholic Elementary School (SC)",
+   "start": "09:10",
+   "end": "15:30",
+   "match_note": "the PDF suffix (SC) read as St. Catharines"
+  },
+  "744352": {
+   "name_on_list": "St Therese Catholic Elementary School (PC)",
+   "start": "09:05",
+   "end": "15:25",
+   "match_note": "the PDF suffix (PC) read as Port Colborne"
+  },
+  "744743": {
+   "name_on_list": "St George Catholic Elementary School",
+   "start": "09:10",
+   "end": "15:30"
+  },
+  "749427": {
+   "name_on_list": "Our Lady of Victory Catholic Elementary School",
+   "start": "08:55",
+   "end": "15:15"
+  },
+  "758264": {
+   "name_on_list": "Sacred Heart Catholic Elementary School",
+   "start": "08:45",
+   "end": "15:05"
+  },
+  "761710": {
+   "name_on_list": "Saint Paul Catholic High School",
+   "start": "08:05",
+   "end": "14:10"
+  },
+  "766453": {
+   "name_on_list": "St Alexander Catholic Elementary School",
+   "start": "08:30",
+   "end": "14:50"
+  },
+  "766712": {
+   "name_on_list": "St Alfred Catholic Elementary School",
+   "start": "08:30",
+   "end": "14:50"
+  },
+  "768928": {
+   "name_on_list": "St Andrew Catholic Elementary School",
+   "start": "09:15",
+   "end": "15:35"
+  },
+  "770353": {
+   "name_on_list": "St Ann Catholic Elementary School (SC)",
+   "start": "08:35",
+   "end": "14:55",
+   "match_note": "the PDF suffix (SC) read as St. Catharines"
+  },
+  "770612": {
+   "name_on_list": "St Ann Catholic Elementary School, Fenwick",
+   "start": "09:05",
+   "end": "15:25"
+  },
+  "773344": {
+   "name_on_list": "St Anthony Catholic Elementary School",
+   "start": "08:30",
+   "end": "14:50"
+  },
+  "773662": {
+   "name_on_list": "Saint Michael Catholic High School",
+   "start": "08:05",
+   "end": "14:10"
+  },
+  "775550": {
+   "name_on_list": "St Augustine Catholic Elementary School",
+   "start": "08:35",
+   "end": "14:55"
+  },
+  "782831": {
+   "name_on_list": "Our Lady of the Holy Rosary Catholic Elementary School",
+   "start": "09:10",
+   "end": "15:30"
+  },
+  "783749": {
+   "name_on_list": "St Christopher Catholic Elementary School",
+   "start": "08:35",
+   "end": "14:55"
+  },
+  "786349": {
+   "name_on_list": "St Denis Catholic Elementary School",
+   "start": "09:10",
+   "end": "15:30"
+  },
+  "787906": {
+   "name_on_list": "St Edward Catholic Elementary School",
+   "start": "09:10",
+   "end": "15:30"
+  },
+  "789330": {
+   "name_on_list": "St Elizabeth Catholic Elementary School",
+   "start": "09:10",
+   "end": "15:30"
+  },
+  "790818": {
+   "name_on_list": "Saint Francis Catholic Secondary School",
+   "start": "08:05",
+   "end": "14:10"
+  },
+  "793752": {
+   "name_on_list": "St Gabriel Lalemant Catholic Elementary School",
+   "start": "08:25",
+   "end": "14:45"
+  },
+  "799211": {
+   "name_on_list": "St James Catholic Elementary School",
+   "start": "09:05",
+   "end": "15:25"
+  },
+  "802740": {
+   "name_on_list": "Saint Kateri Tekakwitha Secondary (3054 Orchard Hill)",
+   "start": "09:00",
+   "end": "14:00",
+   "match_note": "Ministry name is \"Saint Kateri Tekakwitha Catholic Secondary School\"; the PDF adds the street number 3054 Orchard Hill"
+  },
+  "803766": {
+   "name_on_list": "St John Catholic Elementary School",
+   "start": "09:20",
+   "end": "15:40"
+  },
+  "808709": {
+   "name_on_list": "St Joseph Catholic Elementary School (GR)",
+   "start": "09:00",
+   "end": "15:20",
+   "match_note": "the PDF suffix (GR) read as Grimsby"
+  },
+  "809098": {
+   "name_on_list": "St Joseph Catholic Elementary School (FE)",
+   "start": "09:15",
+   "end": "15:35",
+   "match_note": "the PDF suffix (FE) read as Fort Erie; Stevensville is in the Town of Fort Erie"
+  },
+  "815222": {
+   "name_on_list": "Saint Kateri Tekakwitha Elementary (3024 Orchard Hill)",
+   "start": "09:00",
+   "end": "14:00",
+   "match_note": "Ministry name is \"St Kateri Tekakwitha Catholic Elementary School\"; the PDF adds the street number 3024 Orchard Hill"
+  },
+  "816892": {
+   "name_on_list": "St Kevin Catholic Elementary School",
+   "start": "08:30",
+   "end": "14:50"
+  },
+  "823112": {
+   "name_on_list": "St Mark Catholic Elementary School",
+   "start": "08:40",
+   "end": "15:00"
+  },
+  "823783": {
+   "name_on_list": "St Martin Catholic Elementary School",
+   "start": "09:00",
+   "end": "15:20"
+  },
+  "826120": {
+   "name_on_list": "St Mary Catholic Elementary School (NF)",
+   "start": "08:40",
+   "end": "15:00",
+   "match_note": "the PDF suffix (NF) read as Niagara Falls"
+  },
+  "827819": {
+   "name_on_list": "St Mary Catholic Elementary School",
+   "start": "08:35",
+   "end": "14:55",
+   "match_note": "the PDF gives \"St Mary Catholic Elementary School\" without a suffix and another one marked (NF): read as the Welland school"
+  },
+  "832880": {
+   "name_on_list": "St Michael Catholic Elementary School",
+   "start": "08:20",
+   "end": "14:40"
+  },
+  "836001": {
+   "name_on_list": "St Nicholas Catholic Elementary School",
+   "start": "08:25",
+   "end": "14:45"
+  },
+  "837563": {
+   "name_on_list": "St Patrick Catholic Elementary School (NF)",
+   "start": "09:05",
+   "end": "15:25",
+   "match_note": "the PDF suffix (NF) read as Niagara Falls"
+  },
+  "838993": {
+   "name_on_list": "St Patrick Catholic Elementary School (PC)",
+   "start": "08:25",
+   "end": "14:45",
+   "match_note": "the PDF suffix (PC) read as Port Colborne"
+  },
+  "844322": {
+   "name_on_list": "St Peter Catholic Elementary School",
+   "start": "08:30",
+   "end": "14:50"
+  },
+  "846147": {
+   "name_on_list": "St Philomena Catholic Elementary School",
+   "start": "09:15",
+   "end": "15:35"
+  },
+  "852910": {
+   "name_on_list": "St Theresa Catholic Elementary School",
+   "start": "08:30",
+   "end": "14:50"
+  }
+ }
+}

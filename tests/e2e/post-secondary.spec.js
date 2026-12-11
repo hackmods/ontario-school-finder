@@ -57,7 +57,7 @@ test.describe("An institution page", () => {
     await expect(page.locator("#campuses table tbody tr").first()).toBeVisible();
     await expect(page.locator("#students table")).toHaveCount(1);
     await expect(page.locator("#outcomes")).toContainText("All Ontario colleges");
-    await expect(page.locator("#osap")).toContainText("no licence is stated");
+    await expect(page.locator("#osap")).toContainText("© King’s Printer for Ontario. Reproduced for non-commercial use");
     await expect(page.locator("#not-published")).toContainText("Tuition");
     await expect(page.locator('a[href*="ontariocolleges.ca"]').first()).toBeVisible();
     const links = page.locator("#sources a[href^='http']");
@@ -110,7 +110,7 @@ test.describe("Campuses beside schools", () => {
     const card = page.locator("#after-high-school");
     const col = card.locator("li", { hasText: "Nearest college campus" });
     await expect(col.locator('a[href="/college/fanshawe-college/"]')).toHaveCount(1);
-    await expect(col).toContainText(/about [\d.]+ km/);
+    await expect(col).toContainText(/about [\d.]+[  ]km/); // a no-break space keeps the distance with its unit
     await expect(card).toContainText("“About”: that campus has no pin yet");
   });
 

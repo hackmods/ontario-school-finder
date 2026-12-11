@@ -32,7 +32,7 @@
   <div class="table-wrap"><table>
     <caption class="visually-hidden">{{ _("Students entering postsecondary education within 7 years of starting Grade 9, by the year they started") }}</caption>
     <thead><tr><th scope="col">{{ _("Started Grade 9") }}</th><th scope="col" class="n">{{ _("Any postsecondary") }}</th><th scope="col" class="n">{{ _("University") }}</th><th scope="col" class="n">{{ _("College") }}</th></tr></thead>
-    <tbody>{% for r in tr.rows %}<tr><th scope="row">{{ r.year }}</th><td class="n">{{ pct(r.total) if r.total is not none else "—" }}</td><td class="n">{{ pct(r.university) if r.university is not none else "—" }}</td><td class="n">{{ pct(r.college) if r.college is not none else "—" }}</td></tr>{% endfor %}</tbody>
+    <tbody>{% for r in tr.rows %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ pct(r.total) if r.total is not none else "—" }}</td><td class="n">{{ pct(r.university) if r.university is not none else "—" }}</td><td class="n">{{ pct(r.college) if r.college is not none else "—" }}</td></tr>{% endfor %}</tbody>
   </table></div>
 </details>
 
