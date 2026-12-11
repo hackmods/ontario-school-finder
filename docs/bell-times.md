@@ -1,6 +1,6 @@
 # Bell times and other school-level data families ask for (research, 2026-12-08)
 
-A visitor asked for each school's bell times. Nothing is built yet. This note records what was found, so the work can
+A visitor asked for each school's bell times. **Pilot built 2026-12-10 (step 10):** Niagara Catholic only, in site/bell-times/B67156.json, hidden until a second reader fills checked_by (see below). This note records what was found, so the work can
 start without redoing the research. Sources were read on 2026-12-08.
 
 ## Where bell times are published
@@ -57,3 +57,10 @@ Ontario has no provincial dataset of bell times: each board sets its own.
 
 Already on the site, so not part of this: child care, EarlyON and before/after care in the building, board-listed
 special education classes, SHSM, AP, IB, French Immersion and Extended French (see [DECISIONS.md](DECISIONS.md)).
+
+## Pilot: Niagara Catholic (2026-12-10)
+
+- File: site/bell-times/B67156.json. 58 schools matched to Ministry school numbers; each has start, end, the name as the board lists it, and a match_note where the match relied on a suffix such as (NF) or (GR). Source: the board PDF above, read 2026-12-10. checked_by and checked_on are empty on purpose.
+- **The generator shows nothing from a board file until checked_by is filled in** (family.BellTimes). Then the school page shows a Bell times row with the source and read date; a school the list does not name says so.
+- **Second reader, please:** open the PDF and compare every row. One known question: the PDF text order and its on-page layout disagree by one row near the middle of the list; the transcription follows the stored text order and the file's reader_notes give the evidence. Also settle the unmatched row (Pope Francis Centre, 09:10 to 14:00): the Ministry list has an elementary and a secondary Pope Francis school in Thorold.
+- Waterloo Catholic is the next board with a full list; use the same file shape.

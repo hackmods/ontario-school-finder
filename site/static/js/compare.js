@@ -1,6 +1,9 @@
 // /compare/?ids=a,b,c — up to six schools side by side: every published measure, same school years.
-import { qs, qsa, esc, SYSTEMS, km, fmtKm, dataUrl, t as tr, u, num as locNum, gradesOffered, gradesText, IB_NAMES, AP_YEAR } from "./lib.js";
+import { qs, qsa, esc, norm, loadIndex, SYSTEMS, km, fmtKm, dataUrl, t as tr, u, num as locNum, gradesOffered, gradesText, IB_NAMES, AP_YEAR } from "./lib.js";
 import { getCompare, setCompare, MAX_COMPARE } from "./compare-store.js";
+import { getViewed } from "./shortlist-store.js";
+import { nearest, locate } from "./near.js";
+import { schoolSub } from "./search.js";
 import { lineChart, shortYear } from "./linechart.js";
 
 const root = qs("[data-compare-root]");
@@ -119,14 +122,17 @@ function practical(schools) {
     if (st === "held_by_community") return held();
     if (s.level !== "elementary") return `<span class="muted">${t("Not applicable (high school)")}</span>`;
     if (st === "reported") { const r = s.class_size?.[s.class_size.length - 1]; return r ? t("Reported to {year}", { year: esc(r.year) }) : t("Reported"); }
-    if (st === "match_unresolved") return `<span class="muted">${t("Source match unresolved")}</span>`;
+    if (st === "match_unresolved") return `<span class="muted">${t("Not shown: two schools in this board share this name in the Ministry’s class-size file, so their rows can’t be told apart.")}</span>`;
     return `<span class="muted">${t("Not in the class lists")}</span>`;
   };
+  // an English school listed with French Immersion but neither Core nor Extended French is most likely a school
+  // families choose for the program (the same rule that leaves it without a nearest-school area)
+  const schoolType = (s) => (isFN(s) ? "First Nation school" : s.special || (s.immersion_only ? "Program school (French Immersion), most likely" : "Regular school"));
   const link = (x, fallback) => (x ? `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>` : `<span class="muted">${fallback}</span>`);
   const rows = [
     { label: t("Grades offered"), sub: t("Ministry school list"), cells: schools.map((s) => esc(gradeSpan(s))), raw: schools.map((s) => s.grades) },
     { label: t("Programs"), sub: t("French Immersion, Extended French, SHSM, AP, IB; French-language schools teach in French all day"), cells: schools.map((s) => badgeList(fam(s).badges)), raw: schools.map((s) => (fam(s).badges || []).map((b) => b.label).join("; ")) },
-    { label: t("School type"), cells: schools.map((s) => esc(t(isFN(s) ? "First Nation school" : s.special || "Regular school"))), raw: schools.map((s) => (isFN(s) ? "First Nation school" : s.special || "Regular school")) },
+    { label: t("School type"), cells: schools.map((s) => esc(t(schoolType(s)))), raw: schools.map(schoolType) },
     {
       label: t("French Immersion: how to get in"), sub: t("from the board's own page"),
       cells: schools.map((s) => {
@@ -215,7 +221,7 @@ function overview(schools) {
     { label: t("Language"), cells: schools.map((s) => (s.language ? esc(t(s.language)) : "—")), raw: schools.map((s) => s.language) },
     { label: t("Address"), cells: schools.map((s) => esc([s.address, s.city].filter(Boolean).join(", "))), raw: schools.map((s) => [s.address, s.city].filter(Boolean).join(", ")) },
     { label: t("Postal area"), cells: schools.map((s) => `<a href="${u(`/fsa/${s.fsa}/`)}">${esc(s.fsa)}</a>`), raw: schools.map((s) => s.fsa) },
-    { label: t("Open at this school number since"), sub: t("1969 is the earliest date the Ministry's list uses; not the building's age"), cells: schools.map((s) => esc(s.family?.opened || "—")), raw: schools.map((s) => s.family?.opened || "") },
+    { label: t("In the Ministry’s list since"), sub: t("Blank when the list gives its earliest date (1969); not the building’s age"), cells: schools.map((s) => esc(s.family?.opened || "—")), raw: schools.map((s) => s.family?.opened || "") },
     { label: t("Students (latest)"), cells: schools.map((s) => { if (isFN(s)) return held(); const e = latestEnrol(s); return e ? `${num(e.value)}<div class="small muted">${esc(e.year)}</div>` : "—"; }), raw: schools.map((s) => (isFN(s) ? HELD : latestEnrol(s)?.value)) },
     { label: t("Enrolment change (5 years)"), cells: schools.map((s) => { if (isFN(s)) return held(); const c = change(s); return c ? `${c.d >= 0 ? "+" : "−"}${num(Math.abs(c.d))}<div class="small muted">${t("since {year}", { year: esc(c.since) })}</div>` : "—"; }), raw: schools.map((s) => (isFN(s) ? HELD : change(s)?.d)) },
     {
@@ -421,7 +427,7 @@ function classSizes(schools) {
     const st = s.class_size_status?.status;
     if (st === "held_by_community") return t("{name}: a First Nation school. Ontario publishes no class sizes for First Nation schools; that information belongs to the community.", { name: esc(s.name) });
     if (s.level !== "elementary") return t("{name}: not applicable (the Ministry publishes class sizes for elementary schools only).", { name: esc(s.name) });
-    if (st === "match_unresolved") return t("{name}: source match unresolved. The class lists name schools without a number, and another school in its board has the same name, so neither can be shown.", { name: esc(s.name) });
+    if (st === "match_unresolved") return t("{name}: not shown. The class lists name schools without a number, and another school in its board has the same name, so neither can be shown.", { name: esc(s.name) });
     if (st === "not_listed") return t("{name}: not in the Ministry’s class lists.", { name: esc(s.name) });
     return "";
   };
@@ -563,13 +569,67 @@ function renderChips(schools) {
   ul.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => go((state.ids || state.schools.map((s) => s.bsid)).filter((id) => id !== b.dataset.remove))));
 }
 
+// ---------------------------------------------------------------- empty state
+// Nothing chosen yet: three ways to start (near me, schools you have viewed, a school's similar schools) and one line on
+// what the comparison shows. Location stays in this tab; the viewed list is this browser's local storage.
+const startRow = (r) => `<li><span>${esc(r.n)}<span class="small muted"> · ${esc(schoolSub(r))}${r.d != null ? ` · ${esc(fmtKm(r.d))}` : ""}</span></span><button type="button" class="btn btn-sm" data-add="${esc(r.id)}">${t("Add")}</button></li>`;
+const addId = (id) => go([...(state.ids || state.schools.map((s) => s.bsid)), id]);
+
+function startState() {
+  const viewed = getViewed();
+  root.innerHTML = `<div class="note"><div><p>${t("Pick schools with the box above, or press {compare} on any school page or search result, or start from one of these. Compare never ranks schools.", { compare: `<strong>${t("Compare")}</strong>` })}</p></div></div>
+    <div class="cmp-start">
+      <div class="card" data-start="near"><h3>${t("Schools near me")}</h3><p>${t("Lists the closest schools using your browser’s location. Your position stays in this tab: it is not sent anywhere or saved.")}</p><button type="button" class="btn btn-sm" data-start-near>${t("Use my location")}</button> <span class="small muted" data-start-status role="status" aria-live="polite"></span><ul data-start-near-list style="margin-top:10px"></ul></div>
+      <div class="card" data-start="viewed"><h3>${t("Schools you’ve viewed")}</h3>${viewed.length ? `<p class="small muted">${t("The last schools whose pages you opened in this browser.")}</p><ul data-start-viewed-list>${viewed.map((v) => `<li><span><a href="${u(`/school/${encodeURIComponent(v.id)}/`)}">${esc(v.name)}</a></span><button type="button" class="btn btn-sm" data-add="${esc(v.id)}">${t("Add")}</button></li>`).join("")}</ul>${viewed.length > 1 ? `<button type="button" class="btn btn-sm" data-start-viewed>${t("Compare these {n}", { n: Math.min(viewed.length, MAX_COMPARE) })}</button>` : ""}` : `<p class="muted">${t("None yet. Schools you open are listed here, on this device only.")}</p>`}</div>
+      <div class="card" data-start="similar"><h3>${t("Start from a school’s similar schools")}</h3><p>${t("Type a school’s name to compare it with up to five schools of the same level and language that have a similar size and student background.")}</p><div class="search-box-sm"><label class="visually-hidden" for="cmp-sim-q">${t("School name")}</label><input id="cmp-sim-q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t("School name"))}" data-start-sim-q></div><ul data-start-sim-list style="margin-top:10px" aria-live="polite"></ul></div>
+    </div>`;
+  root.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addId(b.dataset.add)));
+  root.querySelector("[data-start-viewed]")?.addEventListener("click", () => go(viewed.slice(0, MAX_COMPARE).map((v) => v.id)));
+  const status = root.querySelector("[data-start-status]");
+  const nearBtn = root.querySelector("[data-start-near]");
+  nearBtn.addEventListener("click", async () => {
+    nearBtn.disabled = true;
+    try {
+      const { at, rows } = await locate(status);
+      const near = nearest(rows.filter((r) => r.sys !== "first-nation"), at, { limit: MAX_COMPARE });
+      const list = root.querySelector("[data-start-near-list]");
+      list.innerHTML = near.map(startRow).join("") + `<li><button type="button" class="btn btn-sm btn-primary" data-start-near-all>${t("Compare the nearest {n}", { n: Math.min(3, near.length) })}</button></li>`;
+      list.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addId(b.dataset.add)));
+      list.querySelector("[data-start-near-all]").addEventListener("click", () => go(near.slice(0, 3).map((r) => r.id)));
+    } catch {
+      /* the message is in the status line */
+    } finally {
+      nearBtn.disabled = false;
+    }
+  });
+  const q = root.querySelector("[data-start-sim-q]");
+  const out = root.querySelector("[data-start-sim-list]");
+  let peersP;
+  q.addEventListener("input", async () => {
+    const words = norm(q.value).split(" ").filter(Boolean);
+    if (!words.length || norm(q.value).length < 3) { out.innerHTML = ""; return; }
+    const rows = await loadIndex();
+    const hits = rows.filter((r) => r.sys !== "first-nation" && words.every((w) => r._n.split(" ").some((x) => x.startsWith(w)))).slice(0, 6);
+    out.innerHTML = hits.length ? hits.map((r) => `<li><span>${esc(r.n)}<span class="small muted"> · ${esc(schoolSub(r))}</span></span><button type="button" class="btn btn-sm" data-sim="${esc(r.id)}">${t("Use")}</button></li>`).join("") : `<li class="muted small">${t("No school matches that name.")}</li>`;
+    out.querySelectorAll("[data-sim]").forEach((b) => b.addEventListener("click", async () => {
+      peersP ||= getJSON("/data/peers.json").catch(() => ({}));
+      const ids = (await peersP)[b.dataset.sim];
+      if (!ids || !ids.length) {
+        out.innerHTML = `<li class="small">${t("No similar schools are listed for this one: a school needs at least three to be listed. Add it with the box above instead.")}</li>`;
+        return;
+      }
+      go([b.dataset.sim, ...ids]);
+    }));
+  });
+}
+
 function render() {
   const schools = state.schools;
   renderChips(schools);
   const has = schools.length > 0;
   for (const sel of ["[data-cmp-actions]", "[data-cmp-options]", "[data-cmp-nav]"]) qs(sel).hidden = !has;
   if (!has) {
-    root.innerHTML = `<div class="note"><div><p>${t("Pick schools with the box above, or press {compare} on any school page or search result. You can compare up to {max}.", { compare: `<strong>${t("Compare")}</strong>`, max: MAX_COMPARE })}</p></div></div>`;
+    startState();
     return;
   }
   charts.length = 0;

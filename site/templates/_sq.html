@@ -45,9 +45,9 @@
             <caption class="visually-hidden">{{ _("{grade}, {year}: share of students who agreed", grade=_(b.grade), year=b.year) }}</caption>
             <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ own }}</th>{% if mode == "school" %}<th scope="col" class="n">{{ _("Whole board") }}</th>{% endif %}<th scope="col" class="n">{{ _("Ontario") }}</th></tr></thead>
             <tbody>
-              <tr><th scope="row">{{ b.year }}</th><td class="n"><b>{{ sq_value(it.agree_pct, it.code, _(code_text(it.code))) }}</b>{% if it.n and it.agree_pct is not none %} <span class="muted">{{ _("of {n}", n=(it.n)|num) }}</span>{% endif %}</td>{% if mode == "school" %}<td class="n">{{ sq_value(it.board_pct, none, "") }}</td>{% endif %}<td class="n">{{ sq_value(it.province_pct, none, "") }}</td></tr>
+              <tr><th scope="row" class="yr">{{ b.year }}</th><td class="n"><b>{{ sq_value(it.agree_pct, it.code, _(code_text(it.code))) }}</b>{% if it.n and it.agree_pct is not none %} <span class="muted">{{ _("of {n}", n=(it.n)|num) }}</span>{% endif %}</td>{% if mode == "school" %}<td class="n">{{ sq_value(it.board_pct, none, "") }}</td>{% endif %}<td class="n">{{ sq_value(it.province_pct, none, "") }}</td></tr>
               {% for h in it.history or [] %}
-              <tr><th scope="row">{{ h.year }}</th><td class="n">{{ sq_value(h.agree_pct, h.code, _(code_text(h.code))) }}{% if h.n and h.agree_pct is not none %} <span class="muted">{{ _("of {n}", n=(h.n)|num) }}</span>{% endif %}</td>{% if mode == "school" %}<td class="n">{{ sq_value(h.board_pct, none, "") }}</td>{% endif %}<td class="n">{{ sq_value(h.province_pct, none, "") }}</td></tr>
+              <tr><th scope="row" class="yr">{{ h.year }}</th><td class="n">{{ sq_value(h.agree_pct, h.code, _(code_text(h.code))) }}{% if h.n and h.agree_pct is not none %} <span class="muted">{{ _("of {n}", n=(h.n)|num) }}</span>{% endif %}</td>{% if mode == "school" %}<td class="n">{{ sq_value(h.board_pct, none, "") }}</td>{% endif %}<td class="n">{{ sq_value(h.province_pct, none, "") }}</td></tr>
               {% endfor %}
             </tbody>
           </table></div>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Glossary") }}</li></ol>
+  <h1>{{ _("Glossary") }}</h1>
+  <p class="lede" style="margin:0">{{ _("The short forms and terms used on school, board and comparison pages. Each definition is the wording the site already uses where the term appears, or a link to the page that explains it.") }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <nav class="gl-index" aria-label="{{ _('Terms') }}"><ul class="chips">{% for g in terms %}<li><a class="chip" href="#{{ g.key }}">{{ g.abbr or _(g.term) }}</a></li>{% endfor %}</ul></nav>
+  <div class="gl-list">
+    {% for g in terms %}
+    <article class="card gl-term" id="{{ g.key }}">
+      <h2 class="card-title">{{ _(g.term) }}</h2>
+      <p>{{ _(g["def"]) }}</p>
+      <p class="small muted" style="margin:0">{{ _("Wording from: {place}.", place=_(g["from"])) }}{% for label, url, ext in g.see %} {% if loop.first %}{{ _("See also:") }}{% endif %} <a href="{{ url if ext else u(url) }}"{% if ext %} rel="noopener"{% endif %}>{{ _(label) }}</a>{{ "," if not loop.last }}{% endfor %}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="small muted" style="margin:20px 0 0;max-width:70ch">{{ _("Something missing or unclear? Tell us on the correction page; terms are added in the words the site already uses, never invented.") }} <a href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></p>
+</div></section>
+{% endblock %}
