@@ -1,6 +1,7 @@
 // Runs on every page: menu, theme, compare tray, and search boxes.
 import { store, qs, qsa, t, u } from "./lib.js";
 import { getCompare, setCompare, toggleCompare } from "./compare-store.js";
+import { getShortlist, toggleShortlist, recordViewed } from "./shortlist-store.js";
 
 // ---- mobile menu --------------------------------------------------------
 // Drops over the page; the page behind is dimmed and held still while it is open. Closes on a second tap of
@@ -26,6 +27,16 @@ document.addEventListener("keydown", (e) => {
 matchMedia("(min-width: 821px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 // back/forward cache: a page restored with the menu open would come back dimmed and stuck
 addEventListener("pageshow", () => setMenu(false));
+
+// ---- header "Browse" menu: closes on Escape (focus back to its button) and on a tap or click outside it
+const browse = qs("[data-nav-browse]");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && browse?.open) {
+    browse.open = false;
+    qs("summary", browse).focus();
+  }
+});
+document.addEventListener("click", (e) => { if (browse?.open && !browse.contains(e.target)) browse.open = false; });
 
 // ---- theme --------------------------------------------------------------
 const themeBtn = qs("[data-theme-toggle]");
@@ -82,6 +93,34 @@ document.addEventListener("click", (e) => {
 window.addEventListener("storage", (e) => e.key === "osf-compare" && renderCompare());
 document.addEventListener("osf:compare", renderCompare);
 renderCompare();
+
+// ---- shortlist (saved only in this browser) and recently viewed schools -----
+function renderShortlist() {
+  const list = getShortlist();
+  for (const c of qsa("[data-shortlist-count]")) {
+    c.textContent = String(list.length);
+    c.hidden = list.length === 0;
+  }
+  for (const l of qsa("[data-shortlist-link]")) if (!l.hasAttribute("aria-current")) l.hidden = list.length === 0;
+  for (const btn of qsa("[data-shortlist-toggle]")) {
+    const on = list.some((x) => x.id === btn.dataset.shortlistToggle);
+    btn.setAttribute("aria-pressed", String(on));
+    const label = btn.querySelector("span:not(.visually-hidden)");
+    if (label) label.textContent = on ? t("On your shortlist") : t("Add to shortlist");
+    btn.title = on ? t("Remove from shortlist") : t("Add to shortlist");
+  }
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-shortlist-toggle]");
+  if (btn) toggleShortlist(btn.dataset.shortlistToggle, btn.dataset.shortlistName || btn.dataset.shortlistToggle);
+});
+window.addEventListener("storage", (e) => e.key === "osf-shortlist" && renderShortlist());
+document.addEventListener("osf:shortlist", renderShortlist);
+renderShortlist();
+{
+  const here = qs("[data-shortlist-toggle]");
+  if (here && document.body.classList.contains("page-school")) recordViewed(here.dataset.shortlistToggle, here.dataset.shortlistName || here.dataset.shortlistToggle);
+}
 
 // ---- search boxes: load the search module only when a page has one -------
 if (qs("[data-search]")) import("./search.js");
@@ -172,3 +211,57 @@ document.addEventListener("click", async (e) => {
   }
   setTimeout(() => label && (label.textContent = t("Copy the text")), 2500);
 });
+
+// ---- section tabs: arrow buttons when the strip still runs past an edge ------------------
+// Wide screens wrap the tabs (CSS); narrower ones scroll sideways. Without a cue, desktop visitors never
+// found the tabs past the edge ("Questions" and "Sources" were hidden at 1,920 px), so show arrows.
+const CHEVRON = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+qsa(".subnav").forEach((nav) => {
+  const strip = qs(".wrap", nav);
+  if (!strip) return;
+  const mk = (cls, label, d, dir) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `subnav-arrow ${cls}`;
+    b.setAttribute("aria-label", label);
+    b.tabIndex = -1; // keyboard users already move through the tabs with Tab
+    b.innerHTML = CHEVRON(d);
+    b.addEventListener("click", () => strip.scrollBy({ left: dir * strip.clientWidth * 0.7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    nav.append(b);
+  };
+  mk("prev", t("Earlier sections"), "M15 18l-6-6 6-6", -1);
+  mk("next", t("More sections"), "M9 18l6-6-6-6", 1);
+  const update = () => {
+    const max = strip.scrollWidth - strip.clientWidth;
+    nav.classList.toggle("is-overflowing", max > 2);
+    nav.classList.toggle("can-prev", strip.scrollLeft > 2);
+    nav.classList.toggle("can-next", strip.scrollLeft < max - 2);
+  };
+  strip.addEventListener("scroll", update, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(strip);
+  update();
+});
+
+// ---- closed boxes open themselves when a link points inside them ------------------------
+// The Sources list sits in a closed <details>; tables and notes link to its rows (#src-<id>). When the address
+// (on load, on a hash change, or a click on a link to the hash already in the address) targets something
+// inside a closed box, open every box around it and bring it into view.
+function revealHash(hash = location.hash) {
+  if (!hash || hash.length < 2) return;
+  let el;
+  try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
+  if (!el) return;
+  let d = el.parentElement?.closest("details:not([open])");
+  if (!d && !(el.tagName === "DETAILS" && !el.open)) return;
+  if (el.tagName === "DETAILS") el.open = true;
+  for (; d; d = d.parentElement?.closest("details:not([open])")) d.open = true;
+  requestAnimationFrame(() => el.scrollIntoView({ block: "center" }));
+}
+revealHash();
+window.addEventListener("hashchange", () => revealHash());
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute("href") === location.hash) revealHash(location.hash);
+});
+// every link to a source row says which file it is when hovered (the chip itself just says "source")
+qsa('a[href^="#src-"]:not([title])').forEach((a) => a.setAttribute("title", a.getAttribute("href").slice(5)));

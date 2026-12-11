@@ -1,7 +1,8 @@
 """Schools like this one: a short list of schools of similar size and student background.
 
 Not a ranking and not a score. Schools are compared only with schools of the same level (elementary or
-secondary) and the same language of instruction, on what the Ministry publishes about who attends:
+secondary), the same language of instruction and the same kind (a French Immersion program school with other
+program schools), on what the Ministry publishes about who attends:
 enrolment and the "About the students" measures. Results are never used, so a school's peers are the
 schools that serve similar families, not the schools that score like it. The list is shown A to Z.
 
@@ -55,7 +56,9 @@ def build(schools: dict[str, dict]) -> dict[str, list[str]]:
         f = _features(s)
         if f[0] is None or sum(v is not None for v in f[1:]) < 3:
             continue
-        groups[(s["level"], s.get("language"))].append((s["bsid"], f))
+        # a school families choose for French Immersion (no Core or Extended French) is matched with other such
+        # schools, not with neighbourhood schools: the same rule that leaves it without a nearest-school area
+        groups[(s["level"], s.get("language"), bool(s.get("immersion_only")))].append((s["bsid"], f))
     out: dict[str, list[str]] = {}
     for members in groups.values():
         if len(members) < PEERS + 1:
