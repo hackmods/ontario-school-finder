@@ -451,7 +451,7 @@ a.hero-art:hover .hero-go { text-decoration: underline; }
 }
 /* charts in a card: the card-sized copy from 460px wide, the phone copy below */
 .chart svg.v-sm { display: none; }
-@container (max-width: 600px) {
+@container (max-width: 460px) {
   .chart svg.v-md { display: none; }
   .chart svg.v-sm { display: block; }
 }
@@ -1605,6 +1605,8 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .board-table thead button:hover { background: var(--surface-3); }
 /* a table in a narrow card (EQAO charts sit three across, college charts two) tightens its cells before it has to scroll */
 .table-wrap { container-type: inline-size; }
+/* a narrow table lets a source pill wrap after its prefix (the year stays whole: the id_years filter); seen in the three-column cards from 1,800 px */
+@container (max-width: 440px) { .table-wrap > table:not(.mini) td > a.ref { white-space: normal; padding: 0 4px; text-align: center; } }
 @container (max-width: 600px) {
   .table-wrap > table:not(.mini) { font-size: .83rem; }
   .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > * { padding-left: 5px; padding-right: 5px; }
@@ -1620,3 +1622,5 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .filter-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 6px 12px; align-items: start; }
 .filter-row > .filter-label { padding-top: 10px; font-size: .85rem; font-weight: 600; color: var(--ink-3); }
 @media (max-width: 640px) { .filter-row { grid-template-columns: minmax(0, 1fr); } .filter-row > .filter-label { padding-top: 0; } }
+/* the three-column cards from 1,800 px are about 306 px: a little smaller type and padding keeps a five-column table inside */
+@container (max-width: 340px) { .table-wrap > table:not(.mini) { font-size: .78rem; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > * { padding-left: 4px; padding-right: 4px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :first-child { padding-left: 8px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :last-child { padding-right: 8px; } }

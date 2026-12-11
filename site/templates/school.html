@@ -298,7 +298,7 @@
                 <td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td>
                 <td class="n">{{ pct(row.board_median) }}{% if row.board_n %} <span class="muted small">({{ row.board_n }})</span>{% endif %}</td>
                 <td class="n">{{ pct(row.province_median) }}</td>
-                <td><a class="ref" href="#src-{{ row.source_id }}">{{ row.source_id }}</a></td>
+                <td><a class="ref" href="#src-{{ row.source_id }}">{{ row.source_id|id_years }}</a></td>
               </tr>
             {% endfor %}
             </tbody>
@@ -319,7 +319,7 @@
       <div class="table-wrap"><table>
         <caption>{{ _("Paper-based EQAO results at {name}", name=s.name) }}</caption>
         <thead><tr><th scope="col">{{ _("Assessment") }}</th><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("School") }}</th><th scope="col" class="n">{{ _("Median school in the board") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
-        <tbody>{% for h in historical %}{% for row in h.rows %}<tr><th scope="row">{{ _(h.grade) }} {{ _(h.subject) }}</th><td>{{ row.year }}</td><td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ pct(row.province_median) }}</td><td><a class="ref" href="#src-{{ row.source_id }}">{{ row.source_id }}</a></td></tr>{% endfor %}{% endfor %}</tbody>
+        <tbody>{% for h in historical %}{% for row in h.rows %}<tr><th scope="row">{{ _(h.grade) }} {{ _(h.subject) }}</th><td>{{ row.year }}</td><td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ pct(row.province_median) }}</td><td><a class="ref" href="#src-{{ row.source_id }}">{{ row.source_id|id_years }}</a></td></tr>{% endfor %}{% endfor %}</tbody>
       </table></div>
     </details>
     {% endif %}
@@ -358,7 +358,7 @@
         <div class="table-wrap"><table>
           <caption>{{ _("Enrolment by school year") }}</caption>
           <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Students") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
-          <tbody>{% for e in s.enrolment|reverse %}<tr><th scope="row" class="yr">{{ e.year }}</th><td class="n">{% if e.value is not none %}{{ (e.value)|num }}{% else %}<span class="code" title="{{ _(code_text(e.code)) }}">{{ e.code }}</span>{% endif %}</td><td><a class="ref" href="#src-{{ e.source_id }}">{{ e.source_id }}</a></td></tr>{% endfor %}</tbody>
+          <tbody>{% for e in s.enrolment|reverse %}<tr><th scope="row" class="yr">{{ e.year }}</th><td class="n">{% if e.value is not none %}{{ (e.value)|num }}{% else %}<span class="code" title="{{ _(code_text(e.code)) }}">{{ e.code }}</span>{% endif %}</td><td><a class="ref" href="#src-{{ e.source_id }}">{{ e.source_id|id_years }}</a></td></tr>{% endfor %}</tbody>
         </table></div>
       </details>
       <p class="small muted" style="margin:8px 0 0">{{ _("Headcount reported by the board. Since 2018-19 the Ministry rounds school enrolment to the nearest 5. Years missing from the chart are years the school was not in the file.") }}</p>

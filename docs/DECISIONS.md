@@ -600,3 +600,14 @@ person to read ontario.ca (J5, J10); nothing was built for them.
   above it on a phone. The chip group keeps the label as its accessible name; the visible copy is `aria-hidden`.
 - Not done here, because draft #58 and #64 already do it: the home page's number strip leaving an empty block at 1440 px,
   and years such as "2021-22" breaking at the hyphen in row headings.
+- **Fixes found when both audit stacks met (merging #58–#70 into main).** The combined check failed in nine browser
+  tests, none of which either stack failed alone:
+  - The College programs download (#59) had no licence line, which #61 requires. It is declared open in
+    `DOWNLOAD_EXTRA` (the Ministry list is under the Open Government Licence – Ontario).
+  - Board indicator labels such as "cohort 2019-2020" broke at the hyphen. `nobreak_years` now also takes a four-digit end
+    year and is applied to them.
+  - EQAO tables in the three-column cards from 1,800 px (#64) were up to 64 px wider than their card. The widest cell
+    was a source pill that never wraps ("eqao-g3-2025-26"). In a table narrower than 440 px a pill may now wrap after its
+    prefix. The new `id_years` filter keeps the year in one piece, because Chrome will break inside "2021-22".
+  - The UI pass had moved the chart size switch from 460 px to 600 px by mistake, so a 360-wide chart was drawn at 1.5×
+    in a 600 px card. It is back at 460 px.
