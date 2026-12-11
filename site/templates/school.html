@@ -381,7 +381,7 @@
     <h2>{{ _("Students by grade") }} <span class="badge">{{ _("{start} to {end}", start=grade_view.years[0], end=grade_view.years[-1]) }}</span></h2>
     <div class="card"><div class="table-wrap"><table>
       <caption>{{ _("Students enrolled in each grade (October count)") }}</caption>
-      <thead><tr><th scope="col">{{ _("Grade") }}</th>{% for y in grade_view.years %}<th scope="col" class="n">{{ y }}</th>{% endfor %}</tr></thead>
+      <thead><tr><th scope="col">{{ _("Grade") }}</th>{% for y in grade_view.years %}<th scope="col" class="n yr">{{ y }}</th>{% endfor %}</tr></thead>
       <tbody>{% for r in grade_view.rows %}<tr><th scope="row">{{ _(r.label) }}</th>{% for c in r.cells %}<td class="n">{% if c.v is not none %}{{ (c.v)|num }}{% elif c.code %}<span class="code" title="{{ _(code_text(c.code)) }}">{{ c.code }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table></div>
     <p class="small muted" style="margin:8px 0 0">{{ _h('Source: <a href="#src-{id}">School enrolment by grade</a>. Counts under 10 are withheld (<span class="code">&lt;10</span>).', id=grade_view.latest.source_id) }}</p></div>

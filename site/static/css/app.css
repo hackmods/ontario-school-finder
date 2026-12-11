@@ -230,7 +230,8 @@ a > .badge-count { margin-left: 8px; } /* the header nav and the phone menu (fle
 .mobile-menu.open { display: block; }
 .mobile-menu nav { display: grid; padding: 8px var(--gutter) 16px; }
 html.menu-open { overflow: hidden; }
-html.menu-open body { overflow: hidden; }
+/* only the root is locked: overflow on body would make it the sticky header's scroll container, and a menu opened
+   after scrolling down would open with the header, far above the screen */
 .menu-scrim { position: fixed; inset: 0; z-index: 39; background: rgb(0 0 0 / .32); border: 0; padding: 0; margin: 0; cursor: pointer; }
 .menu-scrim[hidden] { display: none; }
 html.menu-open .compare-tray { visibility: hidden; } /* it sits above the header layer and would float over the menu */
@@ -1299,7 +1300,7 @@ a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; co
 /* A1: the section tabs wrap onto a second line on wide screens instead of hiding "Questions" and "Sources" past
    an edge with no scrollbar; narrower screens keep the sideways strip, with fade edges and arrow buttons */
 @media (min-width: 1200px) { .subnav .wrap { flex-wrap: wrap; overflow: visible; } }
-.subnav.is-static { position: relative; }
+.subnav.is-static { position: relative; top: auto; }  /* relative only anchors the arrows */
 .subnav-arrow { display: none; position: absolute; top: 0; bottom: 0; z-index: 2; width: 44px; border: 0; padding: 0; background: none; color: var(--ink-2); cursor: pointer; }
 .subnav-arrow svg { width: 18px; height: 18px; }
 .subnav-arrow:hover { color: var(--brand); }

@@ -622,3 +622,16 @@ person to read ontario.ca (J5, J10); nothing was built for them.
   - Checked by the phone test in `tests/e2e/ui-tables.spec.js`.
   - Not changed: wide tables still scroll inside their box on a phone (by design), and dates in running text may
     still wrap.
+- **Phone menus (2026-12-11, owner: "glitchy and broken").** A phone audit of 18 page types found three faults on
+  every page type that has them:
+  - The menu opened after scrolling down showed only a grey screen. `html.menu-open body { overflow: hidden }` (#46)
+    made `<body>` a scroll container, so the sticky header, and the menu hanging from it, stuck to `<body>` and went
+    back to the top of the page. Only the root is locked now, which still holds the page still. Real taps keep the
+    page where it was. Focus moves back to the button without scrolling (`preventScroll`).
+  - On board and city pages, the "On this page" bar sat 76 px low, over the first cards. #58 made
+    `.subnav.is-static` `position: relative` (for its arrows), and the sticky `top` then shifted it; it is `top: auto`
+    now.
+  - On How it works, `revealHash` centred a section it had just opened. A section taller than half the screen now
+    scrolls to its start, so the heading lands under the header and bar (`scroll-padding-top`).
+  - Checked by `tests/e2e/phone-menus.spec.js`. iPhone Safari is a person's check: older versions ignore a
+    root-only scroll lock, so the page may move behind the menu there, but the menu itself now always shows.

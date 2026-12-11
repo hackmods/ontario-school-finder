@@ -16,7 +16,7 @@ function setMenu(open, { focus = false } = {}) {
   document.documentElement.classList.toggle("menu-open", open);
   if (scrim) scrim.hidden = !open;
   if (open) menu.scrollTop = 0;
-  if (focus) (open ? qs("a", menu) : toggle)?.focus();
+  if (focus) (open ? qs("a", menu) : toggle)?.focus({ preventScroll: true });
 }
 toggle?.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
 scrim?.addEventListener("click", () => setMenu(false));
@@ -255,7 +255,7 @@ function revealHash(hash = location.hash) {
   if (!d && !(el.tagName === "DETAILS" && !el.open)) return;
   if (el.tagName === "DETAILS") el.open = true;
   for (; d; d = d.parentElement?.closest("details:not([open])")) d.open = true;
-  requestAnimationFrame(() => el.scrollIntoView({ block: "center" }));
+  requestAnimationFrame(() => el.scrollIntoView({ block: el.getBoundingClientRect().height > innerHeight / 2 ? "start" : "center" }));
 }
 revealHash();
 window.addEventListener("hashchange", () => revealHash());
