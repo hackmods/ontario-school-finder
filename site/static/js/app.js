@@ -97,6 +97,11 @@ renderCompare();
 // ---- shortlist (saved only in this browser) and recently viewed schools -----
 function renderShortlist() {
   const list = getShortlist();
+  for (const c of qsa("[data-shortlist-count]")) {
+    c.textContent = String(list.length);
+    c.hidden = list.length === 0;
+  }
+  for (const l of qsa("[data-shortlist-link]")) if (!l.hasAttribute("aria-current")) l.hidden = list.length === 0;
   for (const btn of qsa("[data-shortlist-toggle]")) {
     const on = list.some((x) => x.id === btn.dataset.shortlistToggle);
     btn.setAttribute("aria-pressed", String(on));

@@ -407,3 +407,21 @@ Full rules and the permission log: [permissions.md](permissions.md).
   left-rail contents list from 1,800 px (A1 step 4, A10), one list instead of two on board pages and the collapsed
   school-page sections (A11, D8).
 - Checks: `tests/e2e/long-pages.spec.js`.
+
+
+## Site-wide audit, step 11 (part 2): school and board pages, very wide screens (2026-12-10)
+
+- **School pages: About the students, Learning supports and Plans are closed `<details>`** with a one-line summary
+  each; the box keeps the section's id, so the tab strip and `#students`-style links open it (`revealHash`). About the
+  students leads with its caveat in the summary ("context, not a measure of quality"), so the special education,
+  gifted and low-income figures are one click away rather than the first thing on the screen (D8). Prince Philip at
+  1,920 px: 12,442 → about 10,200 px.
+- **Board pages list their schools once.** The A to Z list stays; the sortable table, its CSV and the board-staff
+  note sit behind "Show the table" (`details#table`, so the tab and old `#table` links open it). The "Space in the
+  board's buildings" summary stays visible.
+- **From 1,760 px the tab strip becomes a contents rail** in the left margin (fixed, right-aligned to the content,
+  active section marked), and data pages (school, board, Compare, How it works, colleges and universities) widen to
+  `min(1,480 px, 100vw − 440 px)` so the rail always has 220 px (A1 step 4, A10). Prose keeps its measure. Chosen over
+  1,600 px because at 1,600 the margin beside a 1,320 px page is 140 px, too narrow for the labels.
+- Checks: `tests/e2e/long-pages-2.spec.js` (rail clear of content and unclipped at 1,760, 1,920 and 2,560 px; folded
+  sections open from links; table box opens from its tab).

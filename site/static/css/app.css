@@ -214,12 +214,10 @@ a > .badge-count { margin-left: 8px; } /* the header nav and the phone menu (fle
 .lang-toggle-footer { margin-top: 14px; }
 @media (pointer: coarse) { .lang-toggle a { min-height: 44px; } }
 @media (max-width: 820px) { .lang-toggle-header { display: none; } }
-.lang-switch { display: none; }
-@media (max-width: 820px) and (min-width: 360px) {
-  .lang-switch { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; margin-left: auto; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font-weight: 650; font-size: .85rem; letter-spacing: .02em; text-decoration: none; flex: none; }
-  .lang-switch:hover { background: var(--surface-2); color: var(--ink); }
-  .lang-switch + .menu-toggle { margin-left: 0; }
-}
+.lang-switch { display: none; place-items: center; min-width: 44px; min-height: 44px; margin-left: auto; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font-weight: 650; font-size: .85rem; letter-spacing: .02em; text-decoration: none; flex: none; }
+.lang-switch:hover { background: var(--surface-2); color: var(--ink); }
+.site-header .lang-switch + .menu-toggle { margin-left: 0; }
+@media (max-width: 820px) and (min-width: 360px) { .lang-switch { display: inline-grid; } }
 /* French pages: machine translation, not reviewed */
 .mt-notice { background: var(--surface-2); border-bottom: 1px solid var(--line); }
 .mt-notice p { margin: 0; padding: 8px 0; font-size: .88rem; color: var(--ink-2); max-width: 90ch; }
@@ -1433,3 +1431,63 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 /* college and university pages: an opened "Show the numbers" table takes the full row instead of scrolling inside a
    half-width card (audit A14) */
 .ps-pair > *:has(details.data-table[open]), .ps-kpis > *:has(details.data-table[open]) { grid-column: 1 / -1; }
+
+/* ---------- Step 11 part 2: folded school sections, board table box, wide screens (audit A1 step 4, A10, A11, D8) ---------- */
+/* a section that opens on demand: heading and a one-line summary, the content behind it (ids kept for links) */
+.sec-fold-block { padding-top: 12px; padding-bottom: 12px; }
+.sec-fold > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-height: 52px; padding: 6px 0; }
+.sec-fold > summary::-webkit-details-marker { display: none; }
+.sec-fold > summary::before { content: "+"; flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--surface-2); font-weight: 700; color: var(--ink-2); }
+.sec-fold[open] > summary::before { content: "−"; }
+.sec-fold > summary:hover h2 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.sec-fold > summary h2 { margin: 0; flex: 1 1 0; min-width: 0; }
+.sec-fold > summary h2 { font-size: 1.35rem; }
+.sec-fold > summary .sec-sum { flex: 0 0 100%; padding-left: 34px; color: var(--ink-2); font-size: .92rem; }
+.sec-fold[open] > summary .sec-sum { display: none; } /* the open section's own intro says it */
+.sec-fold[open] > summary { margin-bottom: 10px; }
+.sec-fold { scroll-margin-top: calc(var(--header-h) + 68px); }
+/* board page: one list of schools; the sortable table waits behind "Show the table" */
+.table-box { padding: 0; margin-top: 16px; }
+.table-box > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 52px; }
+.table-box > summary::-webkit-details-marker { display: none; }
+.table-box > summary::before { content: "+"; flex: none; align-self: center; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); font-weight: 700; }
+.table-box[open] > summary::before { content: "−"; }
+.table-box-body { padding: 0 16px 16px; }
+.table-box { scroll-margin-top: calc(var(--header-h) + 68px); }
+/* data pages use more of a very wide screen (A10); the margin left over holds the contents rail */
+@media (min-width: 1760px) {
+  .page-school, .page-board, .page-compare, .page-methodology, .page-post-secondary { --wrap: min(1480px, calc(100vw - 440px)); }
+  /* the tab strip becomes a sticky contents list in the left margin (A1 step 4) */
+  .subnav, .subnav.is-static { position: fixed; top: calc(var(--header-h) + 24px); left: 0; width: calc((100vw - var(--wrap)) / 2); max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; z-index: 20; }
+  .subnav .wrap { max-width: none; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; overflow: visible; gap: 0; padding: 0 20px 0 12px; }
+  .subnav a { min-height: 34px; padding: 0 12px; border-bottom: 0; border-right: 3px solid transparent; text-align: right; font-size: .86rem; white-space: normal; }
+  .subnav a.active { border-right-color: var(--brand); }
+  .subnav-arrow { display: none !important; }
+  .subnav ~ .doc .doc-aside { top: calc(var(--header-h) + 24px); }
+  .sec-fold, .table-box { scroll-margin-top: calc(var(--header-h) + 16px); }
+}
+/* 14 section tabs fit on one line from 1,200 px instead of leaving the last one alone on a second line */
+@media (min-width: 1200px) and (max-width: 1759.98px) { .subnav a { padding: 0 10px; } }
+/* Header labels stay on one line. The French labels and the Shortlist link (shown once a school is saved) make the
+   nav wider, so those headers give way a little sooner instead of pushing the EN/FR switch off the right edge: the
+   search box becomes the search icon below 1,280 px, and the menu button takes over below 870 px (French), 930 px
+   (Shortlist shown) or 1,010 px (both). Widths measured with a 15 px scrollbar to spare. */
+.nav a, .nav-browse > summary { white-space: nowrap; }
+.nav a[hidden] { display: none; }
+.header-search { min-width: 0; }
+@media (min-width: 821px) and (max-width: 1279.98px) {
+  html:lang(fr) .site-header .header-search, .site-header:has([data-shortlist-link]:not([hidden])) .header-search { display: none; }
+  html:lang(fr) .site-header .nav .nav-search, .site-header:has([data-shortlist-link]:not([hidden])) .nav .nav-search { display: inline-flex; }
+}
+@media (min-width: 821px) and (max-width: 869.98px) {
+  html:lang(fr) .site-header .nav, html:lang(fr) .site-header .lang-toggle-header { display: none; }
+  html:lang(fr) .site-header .menu-toggle, html:lang(fr) .site-header .lang-switch { display: inline-grid; }
+}
+@media (min-width: 821px) and (max-width: 929.98px) {
+  .site-header:has([data-shortlist-link]:not([hidden])) .nav, .site-header:has([data-shortlist-link]:not([hidden])) .lang-toggle-header { display: none; }
+  .site-header:has([data-shortlist-link]:not([hidden])) .menu-toggle, .site-header:has([data-shortlist-link]:not([hidden])) .lang-switch { display: inline-grid; }
+}
+@media (min-width: 821px) and (max-width: 1009.98px) {
+  html:lang(fr) .site-header:has([data-shortlist-link]:not([hidden])) .nav, html:lang(fr) .site-header:has([data-shortlist-link]:not([hidden])) .lang-toggle-header { display: none; }
+  html:lang(fr) .site-header:has([data-shortlist-link]:not([hidden])) .menu-toggle, html:lang(fr) .site-header:has([data-shortlist-link]:not([hidden])) .lang-switch { display: inline-grid; }
+}

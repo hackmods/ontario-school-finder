@@ -373,6 +373,7 @@ test.describe("school page layout", () => {
     const space = page.locator("#enrolment .card", { hasText: "Space in the building" });
     await expect(space).toContainText("on-the-ground capacity of 322");
     await expect(page.locator("#board-info")).not.toContainText("on-the-ground capacity of 322");
+    await page.locator("#board-info > summary").click(); // the section opens on demand (audit A11)
     await expect(page.locator("#board-info a[href='#enrolment']")).toBeVisible();
   });
 });
