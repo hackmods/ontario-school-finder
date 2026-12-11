@@ -70,3 +70,19 @@ test("the guide is in French", async ({ page }) => {
   await expect(page.locator("#transfer")).not.toHaveText("Can I transfer later?");
   await expect(page.locator("main " + ONTRANSFER)).toHaveCount(1);
 });
+
+// A table wider than its box scrolls inside .table-wrap, so the page-level spill check above misses it. The audit's
+// tables (earnings ladder, apprenticeships, tuition) must fit; the older many-column tables scroll by design.
+for (const lang of ["", "/fr"]) {
+  test(`375px${lang || " (en)"}: the audit's tables on the guide fit their column, with the folds open`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(lang + GUIDE);
+    const wide = await page.evaluate(() => {
+      document.querySelectorAll("details").forEach((d) => (d.open = true));
+      return [...document.querySelectorAll("main .ps-ladder, main .ps-appr, main .ps-tuition, main .ps-tuition-fields")]
+        .filter((t) => t.scrollWidth > t.parentElement.clientWidth + 1)
+        .map((t) => `${t.className}: ${t.scrollWidth} > ${t.parentElement.clientWidth}`);
+    });
+    expect(wide).toEqual([]);
+  });
+}

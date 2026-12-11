@@ -1288,7 +1288,7 @@ a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; co
   .ps-earn li, .ps-earn li:first-child { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); box-shadow: var(--shadow-1); }
 }
 .ps-earn .big { font-size: 1.3rem; }
-.ps-ladder td.n, .ps-ladder th.n { white-space: nowrap; }
+.ps-ladder td.n { white-space: nowrap; }  /* headings wrap; amounts never split */
 .pg-results .row-link .t, .pg-results .row-link .s { display: block; } /* title, then college · credential · field on its own line */
 /* H1: Ontario average tuition (degree programs): level of study down, student status across */
 .ps-tuition { width: 100%; border-collapse: collapse; }
@@ -1310,7 +1310,14 @@ details.ps-field-details.card:not([open]) { padding-block: 4px; }
 .ps-tuition-fields td.n, .ps-tuition-fields th.n { white-space: nowrap; }
 .ps-appr { font-size: .92rem; }
 .ps-appr th[scope=row] { font-weight: 500; text-align: left; }
-.ps-appr td.n, .ps-appr th.n { white-space: nowrap; }
+.ps-appr td.n { white-space: nowrap; }
+.ps-ladder thead th, .ps-appr thead th, .ps-tuition thead th, .ps-tuition-fields thead th { white-space: normal; }  /* long (French) headings wrap instead of pushing the table wider than a phone */
+td.n .cell-note { white-space: normal; display: inline-block; min-width: 7em; text-align: right; }  /* "not published" reasons wrap in a number column */
+@media (max-width: 640px) {  /* by-trade and by-field tables: one block per row on a phone (stack-table) */
+  .ps-appr.stack-table th[scope=row], .ps-tuition-fields.stack-table th[scope=row] { display: block; border: 0; padding: 0 0 4px; }
+  .ps-appr.stack-table td.n, .ps-tuition-fields.stack-table td.n { text-align: left; }
+  .stack-table td.n .cell-note { display: inline; text-align: left; }
+}
 .ps-aid .chips { margin: 0; }
 /* H2: sort and filter chips on the colleges and universities index */
 .ps-controls { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; }

@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {%- import "_guide.html" as g with context -%}
 {%- from "_costs.html" import tuition_table, tuition_label -%}
+{#- a count, or Statistics Canada's reason it is not published (never 0); the reason wraps in a number column -#}
+{%- macro note_cell(c, money=false) %}{% if c.value is not none %}{{ c.value|money if money else c.value|num }}{% else %}<span class="muted small cell-note">{{ c.note }}</span>{% endif %}{% endmacro -%}
 {% block main %}
 {{ g.head(title, _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")) }}
 <div class="wrap doc"><div class="prose doc-main">
@@ -79,16 +81,16 @@
 <p>{{ _("An apprenticeship is paid, on-the-job training in a skilled trade, with some classroom study, that ends in a certificate. The college and university figures above and below don’t cover it. Statistics Canada counts the apprenticeships Ontario registered, and the certificates it granted, in {year}.", year=appr.year) }}</p>
 <div class="table-wrap"><table class="ps-appr">
   <caption class="visually-hidden">{{ _("Apprenticeship registrations and certifications in Ontario, {year}", year=appr.year) }}</caption>
-  <thead><tr><td></td><th scope="col" class="n">{{ _("Registrations") }}</th><th scope="col" class="n">{{ _("Certifications") }}</th></tr></thead>
-  <tbody><tr><th scope="row">{{ _("All trades, Ontario") }}</th><td class="n">{{ appr.total.registrations.value|num if appr.total.registrations.value is not none else appr.total.registrations.note }}</td><td class="n">{{ appr.total.certifications.value|num if appr.total.certifications.value is not none else appr.total.certifications.note }}</td></tr></tbody>
+  <thead><tr><th scope="col">{{ _("Trade group") }}</th><th scope="col" class="n">{{ _("Registrations") }}</th><th scope="col" class="n">{{ _("Certifications") }}</th></tr></thead>
+  <tbody><tr><th scope="row">{{ _("All trades, Ontario") }}</th><td class="n">{{ note_cell(appr.total.registrations) }}</td><td class="n">{{ note_cell(appr.total.certifications) }}</td></tr></tbody>
 </table></div>
 <p class="small muted">{{ _("These count records, not people: someone registered in two trades counts twice. Statistics Canada rounds each count at random, so the trades may not add up to the total. Statistics Canada groups trades from the National Occupational Classification, so its groups are not the same as the trades listed by Skilled Trades Ontario, and these tables don’t separate Red Seal trades from the others.") }}
   <span class="period">{{ _("calendar year {year}", year=appr.year) }}</span> <span class="period">{{ _("published {month}", month=appr.published_label) }}</span> <a class="ref" href="#src-{{ appr.reg_source_id }}">{{ _("registrations") }}</a> <a class="ref" href="#src-{{ appr.cert_source_id }}">{{ _("certifications") }}</a></p>
-<details class="ps-field-details"><summary>{{ _("Apprenticeships by trade group") }}</summary><div class="table-wrap"><table class="ps-appr">
+<details class="ps-field-details"><summary>{{ _("Apprenticeships by trade group") }}</summary><div class="table-wrap"><table class="ps-appr stack-table">
   <caption class="visually-hidden">{{ _("Apprenticeship registrations and certifications granted in Ontario, {year}, by major trade group", year=appr.year) }}</caption>
   <thead><tr><th scope="col">{{ _("Trade group") }}</th><th scope="col" class="n">{{ _("Registrations") }}</th><th scope="col" class="n">{{ _("Certifications") }}</th></tr></thead>
   <tbody>{% for t in appr.trades %}
-    <tr><th scope="row">{{ t.name }}</th><td class="n">{{ t.registrations.value|num if t.registrations.value is not none else t.registrations.note }}</td><td class="n">{{ t.certifications.value|num if t.certifications.value is not none else t.certifications.note }}</td></tr>{% endfor %}
+    <tr><th scope="row">{{ t.name }}</th><td class="n" data-label="{{ _('Registrations') }}">{{ note_cell(t.registrations) }}</td><td class="n" data-label="{{ _('Certifications') }}">{{ note_cell(t.certifications) }}</td></tr>{% endfor %}
   </tbody>
 </table></div></details>
 <p class="small">{{ _("The groups are in Statistics Canada’s order, not by size.") }} {{ _h('To see every trade, what it involves and how to start, use the <a href="{url}" rel="noopener">Skilled Trades Ontario trade list</a>.', url='https://www.skilledtradesontario.ca/about-trades/trades-information/') }}</p>
@@ -101,11 +103,11 @@
 {{ tuition_table(tuition) }}
 <p class="small muted">{{ _("Current dollars, weighted by enrolment, before financial aid and tax credits; the graduate averages leave out MBA programs.") }}{% if tuition.preliminary %} {{ _("Statistics Canada calls the {year} figures preliminary.", year=tuition.year) }}{% endif %}
   <span class="period">{{ _("published {month}", month=tuition.published_label) }}</span> <a class="ref" href="#src-{{ tuition.source_id }}">{{ _("source") }}</a></p>
-<details class="ps-field-details"><summary>{{ _("Undergraduate tuition by field of study") }}</summary><div class="table-wrap"><table class="ps-tuition-fields">
+<details class="ps-field-details"><summary>{{ _("Undergraduate tuition by field of study") }}</summary><div class="table-wrap"><table class="stack-table ps-tuition-fields">
   <caption class="visually-hidden">{{ _("Ontario average undergraduate tuition for degree programs, {year}, by field of study", year=tuition.year) }}</caption>
   <thead><tr><th scope="col">{{ _("Field of study") }}</th><th scope="col" class="n">{{ _("Canadian students") }}</th><th scope="col" class="n">{{ _("International students") }}</th></tr></thead>
   <tbody>{% for f in tuition.fields %}
-    <tr><th scope="row">{{ f.name }}</th><td class="n">{{ f.canadian.value|money if f.canadian.value is not none else f.canadian.note }}</td><td class="n">{{ f.international.value|money if f.international.value is not none else f.international.note }}</td></tr>{% endfor %}
+    <tr><th scope="row">{{ f.name }}</th><td class="n" data-label="{{ _('Canadian students') }}">{{ note_cell(f.canadian, true) }}</td><td class="n" data-label="{{ _('International students') }}">{{ note_cell(f.international, true) }}</td></tr>{% endfor %}
   </tbody>
 </table></div></details>
 <p class="small muted">{{ _("The fields are Statistics Canada’s own, in its order (not by amount), and are not matched to the programs of any college or university here. Each college and university page has a “What it costs” section, with a link to the Ontario government’s OSAP aid estimator.") }}
