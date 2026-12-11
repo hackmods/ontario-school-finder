@@ -20,12 +20,19 @@ const settle = async (page) => {
   return last;
 };
 
+// Tap where a finger would, by screen position. locator.tap()/click() first scroll the target "into view", and for the
+// sticky header that jumps the page about 450 px, which is the test moving the page, not the site.
+const fingerTap = async (page, selector) => {
+  const box = await page.locator(selector).boundingBox();
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+};
+
 for (const path of ["/school/000078/", "/board/B66150/", "/college/niagara-college/", "/methodology/", "/fr/city/acton/"]) {
   test(`the menu opened after scrolling sits under the header on ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
     const before = await settle(page);
-    await page.locator("[data-menu-toggle]").tap();
+    await fingerTap(page, "[data-menu-toggle]");
     await expect(page.locator("[data-menu-toggle]")).toHaveAttribute("aria-expanded", "true");
     const m = await page.evaluate(() => {
       const h = document.querySelector(".site-header").getBoundingClientRect();
@@ -38,7 +45,7 @@ for (const path of ["/school/000078/", "/board/B66150/", "/college/niagara-colle
     expect(Math.round(m.headerTop)).toBe(0);
     expect(Math.abs(m.menuTop - m.headerBottom)).toBeLessThanOrEqual(2);
     expect(m.lastBottom).toBeLessThanOrEqual(m.vh + 1); // every link can be reached, even on a short screen
-    await page.locator("[data-menu-scrim]").tap({ position: { x: 200, y: 820 } });
+    await page.touchscreen.tap(200, 820); // the dimmed page below the menu
     await expect(page.locator("[data-menu-toggle]")).toHaveAttribute("aria-expanded", "false");
     expect(Math.abs((await settle(page)) - before)).toBeLessThanOrEqual(2); // closing keeps your place
   });
@@ -47,7 +54,7 @@ for (const path of ["/school/000078/", "/board/B66150/", "/college/niagara-colle
 test("the menu fits a short phone: every link can be reached", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 600 });
   await page.goto("/board/B66150/");
-  await page.locator("[data-menu-toggle]").tap();
+  await fingerTap(page, "[data-menu-toggle]");
   const ok = await page.evaluate(() => {
     const menu = document.querySelector("#mobile-menu");
     menu.scrollTop = 1e6;
