@@ -4420,5 +4420,105 @@
         "094978": "Central French Immersion Public School (Grimsby)"
       }
     }
-  ]
+  ],
+  "school_council": {
+    "title": "School councils",
+    "url": "https://www.dsbn.org/students-families/engagement/school-council/",
+    "read": "2026-12-10",
+    "second_reader": "agent (second reader, 2026-12-10)",
+    "second_read": "2026-12-10"
+  },
+  "key_dates": {
+    "school_year": "2026-27",
+    "_about": "Read 2026-12-10 from the board's school year calendar page and its two calendar files (the PDFs are colour-coded graphics, so the dates were read from the .ics files the same page offers), and from its kindergarten and French Immersion pages. Items show on the site only once second_reader is filled in by someone who has compared them with the pages.",
+    "items": [
+      {
+        "id": "dsbn-kd-first-day",
+        "kind": "first_day",
+        "summary": "The first day of school is September 8, 2026, for elementary and secondary students.",
+        "url": "https://www.dsbn.org/schools/school-year-calendar/",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "dsbn-kd-last-day-el",
+        "kind": "last_day",
+        "levels": [
+          "elementary"
+        ],
+        "summary": "The last day of school for elementary students is June 30, 2027.",
+        "url": "https://www.dsbn.org/schools/school-year-calendar/",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "dsbn-kd-last-day-sec",
+        "kind": "last_day",
+        "levels": [
+          "secondary"
+        ],
+        "summary": "The last day of school for secondary students is June 29, 2027.",
+        "url": "https://www.dsbn.org/schools/school-year-calendar/",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "dsbn-kd-pa-el",
+        "kind": "pa_days",
+        "levels": [
+          "elementary"
+        ],
+        "summary": "PA days for elementary students: September 2 and 3, October 26 and November 27, 2026; January 15, April 30 and June 4, 2027. The board's calendar file marks April 30 as a PD day in both the elementary and the secondary file.",
+        "url": "https://www.dsbn.org/schools/school-year-calendar/",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "dsbn-kd-pa-sec",
+        "kind": "pa_days",
+        "levels": [
+          "secondary"
+        ],
+        "summary": "PA days for secondary students: September 2 and 3, October 26 and November 27, 2026; January 29, April 30 and June 30, 2027. Culminating activities and exams are listed for January 22 to 28 and June 23 to 29, 2027.",
+        "url": "https://www.dsbn.org/schools/school-year-calendar/",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "dsbn-kd-kindergarten",
+        "kind": "kindergarten_registration",
+        "levels": [
+          "elementary"
+        ],
+        "summary": "Online kindergarten registration begins January 1. The page gives no closing date and does not say which school year it is for.",
+        "url": "https://www.dsbn.org/learning-programs/kindergarten/register-for-kindergarten/",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      },
+      {
+        "id": "dsbn-kd-fi",
+        "kind": "french_immersion_intake",
+        "levels": [
+          "elementary"
+        ],
+        "summary": "French Immersion starts in Grade 1. Registration happens in a set period each year; the page says the dates will be posted when available, and had not posted them when we read it.",
+        "url": "https://www.dsbn.org/learning-programs/french-immersion/",
+        "read": "2026-12-10",
+        "second_reader": "agent (second reader, 2026-12-10)",
+        "second_read": "2026-12-10"
+      }
+    ],
+    "not_found": [
+      {
+        "kind": "course_selection",
+        "note": "The secondary programs page (https://www.dsbn.org/learning-programs/secondary/) gives no course selection dates. Not shown on the site."
+      }
+    ]
+  }
 }

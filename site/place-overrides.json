@@ -1,0 +1,17 @@
+{
+  "_why": "Place names as the source files spell them, shown the way the place spells itself. Display only: the data files and downloads keep the source's spelling. Add a place only with a reason.",
+  "places": {
+    "Niagara On The Lake": {
+      "to": "Niagara-on-the-Lake",
+      "_why": "The town's own spelling (Town of Niagara-on-the-Lake); the Ministry's school list capitalises every word."
+    },
+    "Niagara-On-The-Lake": {
+      "to": "Niagara-on-the-Lake",
+      "_why": "The same town, as another row of the Ministry's list spells it."
+    },
+    "Huron Park, Ontario": {
+      "to": "Huron Park",
+      "_why": "The private school list adds the province to this one place only; every other place is the name alone."
+    }
+  }
+}

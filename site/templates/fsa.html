@@ -83,7 +83,7 @@
     </div>
     <details class="data-table" style="margin-top:8px"><summary>{{ _("All census figures for {fsa}", fsa=f.fsa) }}</summary><div class="table-wrap"><table>
       <thead><tr><th scope="col">{{ _("Measure") }}</th><th scope="col" class="n">{{ f.fsa }}</th></tr></thead>
-      <tbody>{% for r in census_rows %}<tr><th scope="row" style="font-weight:550">{{ _(r.label) }}</th><td class="n">{{ r.value }}</td></tr>{% endfor %}</tbody>
+      <tbody>{% for r in census_rows %}<tr><th scope="row" style="font-weight:550">{{ _(r.label) }}{% if r.calculated %} <span class="muted small">{{ _("(calculated by this site: population ÷ land area in the boundary file)") }}</span>{% endif %}</th><td class="n">{{ r.value }}</td></tr>{% endfor %}</tbody>
     </table></div></details>
     <p class="small muted">{{ _h("Source: <a href=\"#src-census-2021-fsa\">census-2021-fsa</a>. Income figures are for 2020, the year before the census.") }} {{ _("Highest-diploma figures are estimates from the census long form (a 25% sample) for adults aged 25 to 64; postsecondary includes apprenticeship and trades certificates.") }}</p>
   </div>

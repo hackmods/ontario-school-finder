@@ -38,7 +38,7 @@ def test_unknown_grades_are_unknown_not_none(rng):
 
 
 def test_opened_label_does_not_pretend_1969_is_an_opening_date():
-    assert family.opened_label("1969-09-01") == "1969 or earlier"
+    assert family.opened_label("1969-09-01") is None
     assert family.opened_label("2016-09-06") == "2016"
     assert family.opened_label(None) is None
 

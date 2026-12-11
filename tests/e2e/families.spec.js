@@ -35,7 +35,7 @@ test.describe("school page for families", () => {
     await paper.locator("summary").click();
     await expect(paper.locator("tbody")).toContainText("2016-17");
     // class sizes: the source has the school, but under a name shared with another DSBN school
-    await expect(page.locator("#class-sizes")).toContainText("Source match unresolved");
+    await expect(page.locator("#class-sizes")).toContainText("Not shown: two schools");
     await expect(page.locator("#class-sizes")).toContainText("St Catharines");
     // no nearest-school area for an Immersion school, and the page says why
     await expect(page.locator("#overview .note").first()).toContainText("No nearest-school area is drawn");
@@ -235,16 +235,18 @@ test.describe("compare for families", () => {
     const glance = page.locator("#cmp-practical");
     await expect(glance).toContainText("Grade 1 to Grade 8");
     await expect(glance).toContainText("Junior kindergarten to Grade 8");
-    await expect(glance.locator("tr", { hasText: "Class sizes" })).toContainText("Source match unresolved");
+    await expect(glance.locator("tr", { hasText: "Class sizes" })).toContainText("Not shown: two schools");
     await expect(page.locator("#cmp-eqao")).toContainText("Change since 2021-22");
     await expect(page.locator("#cmp-eqao")).not.toContainText("Change over the period");
     await expect(page.locator("#cmp-experience")).toContainText("I like to read");
-    // both are regular schools: that row hides with "only rows that differ"; grades differ and stay
-    const typeRow = glance.locator("tr", { hasText: "School type" });
-    await expect(typeRow).toBeVisible();
+    // both have no class sizes shown, for the same reason: that row hides with "only rows that differ"; grades and
+    // school type differ (Niagara Falls is a program school, St Catharines a regular one) and stay
+    const sameRow = glance.locator("tr", { hasText: "Class sizes" });
+    await expect(sameRow).toBeVisible();
     await page.locator('[data-opt="diff"]').check();
-    await expect(typeRow).toBeHidden();
+    await expect(sameRow).toBeHidden();
     await expect(glance.locator("tr", { hasText: "Grades offered" })).toBeVisible();
+    await expect(glance.locator("tr", { hasText: "School type" })).toContainText("Program school (French Immersion)");
     // the toggle doesn't print, so a printed copy says rows are left out (and the screen doesn't need to)
     const note = page.locator(".cmp-diff-note");
     await expect(note).toBeHidden();
@@ -316,8 +318,8 @@ test.describe("methodology for families", () => {
     await expect(glance).toContainText("Open licence");
     await expect(glance).toContainText("no licence stated");
     await expect(glance).not.toContainText("all on open licences");
-    await expect(page.locator("#coverage ~ ul").first()).toContainText("Source match unresolved");
-    await expect(page.locator("#eqao ~ ul").first()).toContainText("new trend lines");
+    await expect(page.locator("#coverage ul").first()).toContainText("Not shown: two schools");
+    await expect(page.locator("#eqao ul").first()).toContainText("new trend lines");
     await expect(page.locator(".prose")).not.toContainText("not used yet");
   });
 });
@@ -371,6 +373,7 @@ test.describe("school page layout", () => {
     const space = page.locator("#enrolment .card", { hasText: "Space in the building" });
     await expect(space).toContainText("on-the-ground capacity of 322");
     await expect(page.locator("#board-info")).not.toContainText("on-the-ground capacity of 322");
+    await page.locator("#board-info > summary").click(); // the section opens on demand (audit A11)
     await expect(page.locator("#board-info a[href='#enrolment']")).toBeVisible();
   });
 });

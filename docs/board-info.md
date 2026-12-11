@@ -136,3 +136,10 @@ The 2026-11-26 collection used one researcher per two boards and a separate veri
 4. `pytest pipeline/tests/test_family.py` (schema, one id prefix per board, every topic for district boards, named
    schools belong to the board) and `node scripts/check-board-links.mjs` (every link; lists pages that refuse
    automated checks so you can open them in a browser).
+
+## Key dates, school council and the board-sent badge (step 10, 2026-12-10)
+
+- **key_dates** in a board file: { school_year, items[], not_found[] }. Each item has id, kind (kindergarten_registration, french_immersion_intake, course_selection, first_day, last_day, pa_days), optional levels, a plain summary, url, read (date), and second_reader / second_read. The French summary goes in fr/<board>.json under the item id. **An item shows only when second_reader is filled in.** Shown as Checked {date} with a link; older than 90 days it is marked out of date.
+- **school_council**: { title, url, read, second_reader }, same rule. The page adds one line citing O. Reg. 612/00 (Ontario law, legal-material).
+- **source_kind: "board"** on a record marks a fact the board itself sent us; the page shows a Sent by the board badge. The CSV template boards fill in is /static/files/board-information-template.csv.
+- Pilot boards: DSB Niagara (B66150) and Niagara Catholic (B67156). Nothing is second-read yet.
