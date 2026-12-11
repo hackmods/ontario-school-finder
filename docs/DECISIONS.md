@@ -455,3 +455,19 @@ person to read ontario.ca (J5, J10); nothing was built for them.
 - **check.sh now fails on missing French**: `scripts/i18n-coverage.mjs` (strings in templates, scripts and Python) and a
   non-empty `site/i18n/missing-fr.txt` (strings a page fell back to English for). Before, both were read by hand and
   three fee-link strings slipped through because no page rendered them until the data arrived.
+
+## UI pass: one table style, labelled search filters (2026-12-10)
+
+- **Tables follow the board table.** A framed white box (`.table-wrap`), a tinted heading row in sentence case that
+  wraps, bold row headings, light banding and a hover that tracks the row. Small capitals that never wrapped were the
+  main cause of tables wider than their card: at 1440 px, 6 of 11 tables on a school page and 6 of 10 on a college page
+  hid their last column; now none do from 1280 to 2560 px, in English and French (`tests/e2e/ui-tables.spec.js`).
+- **A table adapts to its card, not the window**: `.table-wrap` is a size container, and a table in a box narrower than
+  600 px tightens its cells (EQAO charts sit three across, college charts two). Many-column year and region tables still
+  scroll sideways on a phone, as before, with the fade that shows there is more.
+- Source codes in tables ("sif-2021-22") never split and are set smaller; licence notes in the sources table wrap.
+- The survey's small answer tables (`table.mini`) stay light, without a frame or banding.
+- **Search filters show their labels** (Level, Language, System, Programs) beside each row of chips on a computer and
+  above it on a phone. The chip group keeps the label as its accessible name; the visible copy is `aria-hidden`.
+- Not done here, because draft #58 and #64 already do it: the home page's number strip leaving an empty block at 1440 px,
+  and years such as "2021-22" breaking at the hyphen in row headings.

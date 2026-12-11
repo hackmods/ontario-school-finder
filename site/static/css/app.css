@@ -453,7 +453,7 @@ a.hero-art:hover .hero-go { text-decoration: underline; }
 }
 /* charts in a card: the card-sized copy from 460px wide, the phone copy below */
 .chart svg.v-sm { display: none; }
-@container (max-width: 460px) {
+@container (max-width: 600px) {
   .chart svg.v-md { display: none; }
   .chart svg.v-sm { display: block; }
 }
@@ -1337,3 +1337,43 @@ td.n .cell-note { white-space: normal; display: inline-block; min-width: 7em; te
 .ps-trend-h { font-size: 1rem; margin: 0 0 4px; }
 .ps-trend-note { margin: 12px 0 0; }
 .ps-campus-kpi { margin-top: 4px; }
+
+/* ---------- Tables and filters: one data style (UI pass, 2026-12-10) ----------
+   Every table follows the board table: a framed white box, a tinted heading row in sentence case that wraps (French
+   headings run 15-30% longer; capitals that never wrap pushed columns out of their cards), bold row headings, light
+   banding to follow a row across, and a hover that tracks it. The survey's small answer tables stay light. */
+:root { --row-alt: color-mix(in srgb, var(--surface-2) 55%, var(--surface)); --row-hover: color-mix(in srgb, var(--brand-tint) 60%, var(--surface)); }
+.table-wrap { border: 1px solid var(--line); background: var(--surface); }
+.table-wrap:has(> table.mini) { border: 0; background: none; border-radius: 0; }
+thead th { text-transform: none; letter-spacing: 0; font-size: .8rem; font-weight: 650; color: var(--ink-2); background: var(--surface-2); white-space: normal; vertical-align: bottom; line-height: 1.3; }
+table.mini thead th { background: none; font-weight: 600; color: var(--ink-3); }
+tbody th[scope=row] { font-weight: 600; color: var(--ink); }
+td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-2021-22") never splits at its hyphens; it is a reference, so smaller */
+.src-table td { overflow-wrap: anywhere; }  /* a licence URL breaks rather than widen the sources table */
+.src-table td > a.ref { white-space: normal; font-size: inherit; }  /* licence names are links, not codes */
+.src-table .badge { white-space: normal; border-radius: 12px; }  /* French licence notes run to 670 px on one line */
+.table-wrap > table > tbody > tr:nth-child(even) > * { background: var(--row-alt); }
+.table-wrap > table > tbody > tr:hover > * { background: var(--row-hover); }
+.table-wrap > table.mini > tbody > tr > * { background: none; }
+.table-wrap > table > tbody > tr:last-child > * { border-bottom: 0; }
+.table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :first-child { padding-left: 14px; }
+.table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :last-child { padding-right: 14px; }
+.table-wrap > table > caption:not(.visually-hidden) { padding: 11px 14px 9px; color: var(--ink); font-weight: 600; font-size: .86rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+.board-table thead button:hover { background: var(--surface-3); }
+/* a table in a narrow card (EQAO charts sit three across, college charts two) tightens its cells before it has to scroll */
+.table-wrap { container-type: inline-size; }
+@container (max-width: 600px) {
+  .table-wrap > table:not(.mini) { font-size: .83rem; }
+  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > * { padding-left: 5px; padding-right: 5px; }
+  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :first-child { padding-left: 9px; }
+  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :last-child { padding-right: 9px; }
+}
+@media (max-width: 640px) {  /* stacked rows: one block per row, no banding (it would stripe the cells, not the row) */
+  .table-wrap > .stack-table > tbody > tr { padding: 12px 14px; }
+  .table-wrap > .stack-table > tbody > tr > * { padding-left: 0; padding-right: 0; background: none; }
+  .table-wrap > .stack-table > tbody > tr:last-child { border-bottom: 0; }
+}
+/* search: each row of filter chips says what it filters, like the Grade and Order boxes below them */
+.filter-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 6px 12px; align-items: start; }
+.filter-row > .filter-label { padding-top: 10px; font-size: .85rem; font-weight: 600; color: var(--ink-3); }
+@media (max-width: 640px) { .filter-row { grid-template-columns: minmax(0, 1fr); } .filter-row > .filter-label { padding-top: 0; } }
