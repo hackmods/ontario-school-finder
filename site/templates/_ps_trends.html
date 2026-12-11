@@ -1,0 +1,45 @@
+{#- College pages: students each year split into own and partner campuses (audit step 8, G6), and a partner campus's own published KPIs (G5).
+    Both are macros so a test can render them with a fixture. Nothing here is a ranking. -#}
+{%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
+
+{#- One panel per view (All / Domestic / International). Without JavaScript every panel shows, each under its own heading; ps-trends.js shows one at a time. -#}
+{%- macro trend_split(tv, name, source_id) -%}
+<div class="ps-trend" data-ps-trend>
+  <div class="chips" data-ps-trend-toggle role="group" aria-label="{{ _('Which students to show') }}" hidden>
+    {% for p in tv.panels %}<button type="button" class="chip" data-view="{{ p.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ p.label }}</button>{% endfor %}
+  </div>
+  {% for p in tv.panels %}
+  <div class="ps-trend-panel" data-view="{{ p.key }}">
+    <h3 class="ps-trend-h">{{ p.label }}</h3>
+    {% if p.key == "all" %}
+    <ul class="legend-inline"><li><i class="l-bar"></i>{{ _("{name}’s own campuses", name=name) }}</li><li><i class="l-partner"></i>{{ _("Partner campuses") }}</li>{% if tv.any_other %}<li><i class="l-other"></i>{{ _("Other sites not in this page’s campus list") }}</li>{% endif %}</ul>
+    {% endif %}
+    <div class="chart">{{ p.svg|safe }}</div>
+    <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
+      {% if p.key == "all" %}
+      <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Own campuses") }}</th><th scope="col" class="n">{{ _("Partner campuses") }}</th>{% if tv.any_other %}<th scope="col" class="n">{{ _("Other sites") }}</th>{% endif %}<th scope="col" class="n">{{ _("Students") }}</th></tr></thead>
+      <tbody>{% for r in tv.years|reverse %}<tr><th scope="row">{{ r.year }}</th>
+        {% if r.split %}<td class="n" data-label="{{ _('Own campuses') }}">{{ r.own|num }}</td><td class="n" data-label="{{ _('Partner campuses') }}">{{ r.partner|num }}</td>{% if tv.any_other %}<td class="n" data-label="{{ _('Other sites') }}">{{ r.other|num }}</td>{% endif %}
+        {% else %}<td class="n muted" data-label="{{ _('Own campuses') }}">—</td><td class="n muted" data-label="{{ _('Partner campuses') }}">—</td>{% if tv.any_other %}<td class="n muted" data-label="{{ _('Other sites') }}">—</td>{% endif %}{% endif %}
+        <td class="n" data-label="{{ _('Students') }}">{{ count(r.total) }}</td></tr>{% endfor %}</tbody>
+      {% else %}
+      <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ p.label }}</th></tr></thead>
+      <tbody>{% for r in p.rows|reverse %}<tr><th scope="row">{{ r.year }}</th><td class="n" data-label="{{ p.label }}">{{ count(r.value) }}</td></tr>{% endfor %}</tbody>
+      {% endif %}
+    </table></div></details>
+    {% if p.key == "all" and not tv.all_split %}<p class="small muted" style="margin:6px 0 0">{{ _("A dash means the Ministry’s file has no usable campus detail for that year (a count under 10, or campus counts that don’t add up to the college’s total), so only the total is shown.") }}</p>{% endif %}
+    {% if p.key == "all" and tv.any_other %}<p class="small muted" style="margin:6px 0 0">{{ _("“Other sites” are campuses the Ministry’s file names in earlier years that this page’s campus list does not (they closed or were renamed). This site does not guess whether they were the college’s own or a partner’s.") }}</p>{% endif %}
+    {% if p.key != "all" %}<p class="small muted" style="margin:6px 0 0">{{ _("The Ministry’s file does not split campuses by whether students are domestic or international, so this shows the whole college.") }}</p>{% endif %}
+  </div>
+  {% endfor %}
+  {% if tv.sentence %}
+  <p class="ps-trend-note" data-ps-partner-share>{{ _("In {year}, {pct} of {name}’s students were at partner campuses run with private colleges.", year=tv.sentence.year, pct=pct(tv.sentence.pct), name=name) }} <span class="small muted">{{ _("Calculated by this site from the Ministry’s enrolment file.") }} <a class="ref" href="#src-{{ source_id }}">{{ _("source") }}</a></span></p>
+  {% endif %}
+</div>
+{%- endmacro -%}
+
+{#- A partner campus's own KPIs. Only called with a record a second reader has checked (the build drops it otherwise). A rate the page doesn't publish says so. -#}
+{%- macro campus_kpi(k, name) -%}
+{%- macro rate(label, v) %}{{ label }} {% if v is none %}<span class="muted">{{ _("not published") }}</span>{% else %}<strong class="tnum">{{ pct(v) }}</strong>{% endif %}{% endmacro -%}
+<span class="small ps-campus-kpi" data-ps-campus-kpi style="display:block;font-weight:400">{{ rate(_("Graduate employment"), k.employment_rate) }} · {{ rate(_("satisfaction"), k.satisfaction_rate) }} · {{ rate(_("graduation rate"), k.graduation_rate) }} ({{ k.period }}), {{ _("from {name}’s own KPI page, read {date}", name=name, date=k.read|long_date) }} <a class="ref" href="{{ k.url }}" rel="noopener">{{ _("page") }}</a></span>
+{%- endmacro -%}

@@ -486,3 +486,21 @@ Reviewed and not worth doing now (2026-11-26):
   (G4, J6) are not built and have no placeholder; (3) a region filter on the index is deferred: there is no sourced region for
   an institution; (4) only 4 of 47 institutions have a sourced `language`, so the French chip is short until the rest are read;
   (5) the 2026/2027 tuition figures are preliminary: re-run `scripts/ps_statcan_members.py` each September.
+
+## Enrolment trends and partner campuses (2026-12-10, audit step 8)
+
+- Built: `campus_split`, `_campus_kpi_problems` and `_campus_kpi_view` in `pipeline/postsecondary.py`; `site/templates/_ps_trends.html`
+  (macros), `site/static/js/ps-trends.js`, `charts.stacked_bar_chart`; each institution in `post-secondary.json` now has a `split`
+  and each campus a `kpi` (null). Tests: the split and KPI tests in `pipeline/tests/test_postsecondary.py`, `tests/e2e/ps-trends.spec.js`.
+- **Partner-campus KPIs (G5): 8 campuses at 5 colleges filled, read by one agent and checked by a second on 2026-12-10** (Cambrian
+  York and Brampton, Georgian at ILAC, Loyalist in Toronto, Sault Brampton and Toronto, St. Clair's ACE Acumen Toronto and
+  Mississauga). **Open for a person:** Canadore (the results page does not load for automated reading), Fanshawe and Humber
+  (403; Humber's pages say it has no public-private partnership, so check whether IGS belongs in the list at all); Northern's
+  Pures page exists but its table only renders in a browser; Niagara has a PCPP graduate page
+  (https://www.niagaracollege.ca/pair/kpi-graduate-survey-nct/) not yet read. Algonquin, Fleming, Lambton, Mohawk and Sheridan
+  publish college-wide figures only. St. Lawrence prints "Alpha College of Business & Technology" and "Canadian College", which
+  do not match the Ministry's campus name ("Alpha International Academy"): a person to confirm before filling.
+- Colleges with at least one year that is total only (Canadore, Northern, Georgian, St. Clair, Sault, Cambrian, Fleming, Humber, Mohawk, Sheridan) show
+  the stacked chart where the file allows and "total only" elsewhere; the cause is a suppressed or non-adding campus count in the Ministry's file or
+  a campus the records don't list. Not guessed.
+- The Statistics Canada context line was fetched and confirmed (The Daily, 2026-10-01); nothing omitted.

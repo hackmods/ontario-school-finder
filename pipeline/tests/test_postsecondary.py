@@ -394,3 +394,142 @@ def test_a_fee_page_is_shown_only_once_a_different_person_has_checked_it():
 def test_a_bad_fee_record_stops_the_build(change, word):
     problems, _inst = _fees(**{**GOOD_FEES, **change})
     assert any(word in p for p in problems), problems
+
+
+# ---------------- enrolment split (G6): own and partner campuses, from the Campus sheet only ----------------
+
+def _cnt(n):
+    c = ps.Count()
+    c.add(n, "t")
+    return c
+
+
+def _rows(**by_label):
+    return {label: {y: _cnt(v) for y, v in years.items()} for label, years in by_label.items()}
+
+
+def _trend(**totals):
+    return [{"year": y, "total": {"n": n, "note": None}, "domestic": {"n": None, "note": None}, "international": {"n": None, "note": None}} for y, n in totals.items()]
+
+
+def test_a_college_with_no_partner_campus_gets_no_split():
+    assert ps.campus_split(_rows(M={"2024-25": 10}), _trend(**{"2024-25": 10}), set(), {"M"}) is None
+
+
+def test_students_split_into_own_and_partner_campuses_and_the_share_is_calculated():
+    rows = _rows(M={"2023-24": 600, "2024-25": 500}, P={"2023-24": 100, "2024-25": 250}, Old={"2023-24": 50})
+    sp = ps.campus_split(rows, _trend(**{"2023-24": 750, "2024-25": 750}), {"P"}, {"M"})
+    a, b = sp["years"]
+    assert (a["own"], a["partner"], a["other"], a["split"]) == (600, 100, 50, True)  # a campus the records don't list is "other", never guessed
+    assert (b["own"], b["partner"], b["other"]) == (500, 250, 0)
+    assert sp["share"] == {"year": "2024-25", "pct": 33, "partner": 250, "total": 750, "over": True}
+    assert sp["any_other"] is True and sp["all_split"] is True
+
+
+def test_the_share_sentence_needs_more_than_a_quarter():
+    sp = ps.campus_split(_rows(M={"2024-25": 75}, P={"2024-25": 25}), _trend(**{"2024-25": 100}), {"P"}, {"M"})
+    assert sp["share"]["pct"] == 25 and sp["share"]["over"] is False  # exactly 25% is not more than 25%
+    sp = ps.campus_split(_rows(M={"2024-25": 74}, P={"2024-25": 26}), _trend(**{"2024-25": 100}), {"P"}, {"M"})
+    assert sp["share"]["over"] is True
+
+
+def test_a_year_without_usable_campus_detail_shows_the_total_only():
+    rows = _rows(M={"2023-24": 90, "2024-25": 80}, P={"2024-25": 20})
+    rows["M"]["2022-23"] = _cnt(5)  # campus rows that don't add up to the Status total
+    s = ps.Count()
+    s.add("*", "t")
+    rows["P"]["2022-23"] = s  # a suppressed count
+    sp = ps.campus_split(rows, _trend(**{"2021-22": 40, "2022-23": 40, "2023-24": 100, "2024-25": 100}), {"P"}, {"M"})
+    by = {y["year"]: y for y in sp["years"]}
+    assert not by["2021-22"]["split"] and by["2021-22"]["own"] is None  # no campus rows at all
+    assert not by["2022-23"]["split"]
+    assert not by["2023-24"]["split"]  # 90 != 100
+    assert by["2024-25"]["split"] and sp["all_split"] is False
+
+
+# ---------------- partner-campus KPIs (G5): optional, shown only once a second reader has checked them ----------------
+
+GOOD_CKPI = dict(url="https://test.example.ca/kpi", read="2026-12-08", read_by="Ana", checked_by="Ben", checked_on="2026-12-08", period="2023-24",
+                 employment_rate=81, satisfaction_rate=None, graduation_rate=72.4)
+
+
+def _ckpi(change=None, kind="partner"):
+    records, *rest = _fixture()
+    c = records["institutions"][0]["campuses"][1]
+    c["kind"] = kind
+    if change is not None:
+        c["kpi"] = {**GOOD_CKPI, **change} if isinstance(change, dict) else change
+    return ps.validate(records, *rest, today="2026-12-08"), c
+
+
+def test_campus_kpis_are_optional_and_absent_by_default():
+    problems, c = _ckpi()
+    assert problems == [] and ps._campus_kpi_view(c) is None
+    assert _ckpi(None)[0] == []
+
+
+def test_a_campus_kpi_record_is_shown_only_once_a_different_person_has_checked_it():
+    problems, c = _ckpi({})
+    assert problems == []
+    assert ps._campus_kpi_view(c) == {"url": "https://test.example.ca/kpi", "read": "2026-12-08", "checked_on": "2026-12-08", "period": "2023-24",
+                                      "employment_rate": 81.0, "satisfaction_rate": None, "graduation_rate": 72.4}
+    assert ps._campus_kpi_view({"kpi": {**GOOD_CKPI, "checked_by": None, "checked_on": None}}) is None
+    assert ps._campus_kpi_view({"kpi": {**GOOD_CKPI, "checked_by": "Ana"}}) is None
+
+
+@pytest.mark.parametrize("change, word", [
+    ({"url": "nope"}, "page URL"),
+    ({"read": "2099-01-01"}, "read"),
+    ({"read_by": None}, "read_by"),
+    ({"checked_by": "Ana"}, "second reader"),
+    ({"checked_on": None}, "checked_on"),
+    ({"checked_on": "2099-01-01"}, "checked_on"),
+    ({"checked_by": None}, "checked_by"),
+    ({"period": ""}, "period"),
+    ({"employment_rate": 101}, "employment_rate"),
+    ({"graduation_rate": "81%"}, "graduation_rate"),
+    ({"extra": 1}, "unknown"),
+])
+def test_a_bad_campus_kpi_record_stops_the_build(change, word):
+    problems, _c = _ckpi(change)
+    assert any(word in p for p in problems), problems
+
+
+def test_a_campus_kpi_record_is_only_for_a_partner_campus():
+    problems, _c = _ckpi({}, kind="campus")
+    assert any("only for a partner campus" in p for p in problems), problems
+
+
+# ---------------- the page pieces: rendered from a fixture, not real data ----------------
+
+def _render(macro_call, **ctx):
+    import sys
+    sys.path.insert(0, str(ROOT / "site"))
+    import i18n
+    from jinja2 import Environment, FileSystemLoader, select_autoescape
+    i18n.use("en")
+    env = Environment(loader=FileSystemLoader(ROOT / "site" / "templates"), autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
+    env.globals.update(pct=i18n.pct, _=i18n._, _h=i18n._h)
+    env.filters["num"] = i18n.num
+    env.filters["long_date"] = lambda v: v
+    return env.from_string('{% from "_ps_trends.html" import trend_split, campus_kpi %}' + macro_call).render(**ctx)
+
+
+def test_a_checked_campus_kpi_line_says_not_published_for_a_null_rate_and_links_the_page():
+    html = _render("{{ campus_kpi(k, 'Test College') }}", k=ps._campus_kpi_view({"kpi": GOOD_CKPI}))
+    assert "Graduate employment" in html and "81%" in html and "72.4%" in html
+    assert "satisfaction <span class=\"muted\">not published</span>" in html
+    assert "(2023-24)" in html and "Test College’s own KPI page, read 2026-12-08" in html and 'href="https://test.example.ca/kpi"' in html
+
+
+def test_the_trend_component_shows_the_split_table_and_the_sentence_only_when_given():
+    sp = ps.campus_split(_rows(M={"2024-25": 500}, P={"2024-25": 250}), _trend(**{"2024-25": 750}), {"P"}, {"M"})
+    tv = {"panels": [{"key": "all", "label": "All students", "svg": "<svg></svg>"},
+                     {"key": "domestic", "label": "Domestic students", "svg": "<svg></svg>", "rows": [{"year": "2024-25", "value": {"n": 600, "note": None}}]}],
+          "years": sp["years"], "any_other": False, "all_split": True, "sentence": sp["share"]}
+    html = _render("{{ trend_split(tv, 'Test College', 'src-x') }}", tv=tv)
+    assert "Own campuses" in html and "Partner campuses" in html and "data-ps-partner-share" in html
+    assert "In 2024-25, 33% of Test College’s students were at partner campuses run with private colleges." in html
+    assert "Calculated by this site from the Ministry’s enrolment file." in html
+    html = _render("{{ trend_split(tv, 'Test College', 'src-x') }}", tv={**tv, "sentence": None})
+    assert "data-ps-partner-share" not in html

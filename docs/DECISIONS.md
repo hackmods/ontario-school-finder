@@ -513,3 +513,30 @@ owner (J4, J6) and have no placeholder on any page.
   from the browser's own location (this tab only, never stored or sent) to the institution's closest campus pin; an
   institution with no pin yet comes last. Sorts: A to Z and nearest only. Chips and Near me appear only with JavaScript; the A to Z
   list is unchanged without it.
+
+## Site-wide audit, step 8: enrolment trends and partner campuses (2026-12-10)
+
+Plan: [plans/audit-2026-12-10.md](plans/audit-2026-12-10.md) §G5, G6.
+
+- **G6 split uses only the Campus sheet, and only one split.** The Ministry's enrolment file has a headcount per campus and year
+  (Campus sheet) and, separately, per student origin (Status sheet: Domestic, International). It has **no campus-by-origin cut**,
+  so none is made. The "All students" view stacks own campuses, partner campuses (campus `kind` partner in `institutions.json`)
+  and, where needed, "other sites"; the Domestic and International views show the whole college from the Status sheet, with a
+  line saying why.
+- **"Other sites".** Older years name campuses that the records don't list (closed or renamed, such as Niagara's Niagara Falls
+  Campus to 2017-18). They are counted apart and labelled, never guessed to be own or partner.
+- **Total only when the detail isn't usable.** A year with no campus rows, a suppressed campus count, or campus rows that don't add up
+  to the Status total gets the total only (a dash in the table and an outlined bar), and the page says so. The share sentence uses
+  the latest year only if it is fully split.
+- **Share sentence** ("In {year}, {pct} of {name}'s students were at partner campuses run with private colleges.") appears when
+  partner campuses are more than 25% (exactly 25% does not count), computed in `pipeline/postsecondary.py` (`campus_split`) and
+  labelled "Calculated by this site from the Ministry's enrolment file".
+- **Colleges with no partner campus keep the single chart and table.** Universities are unchanged: their Campus sheet has no partner concept.
+- **Context line** (every college page): Statistics Canada, The Daily, 1 October 2026 ("Canadian postsecondary enrolments and
+  graduates, 2024/2025"), fetched and confirmed: Ontario recorded the largest declines in international enrolments at both
+  colleges and universities. The page says it is Ontario-wide, not this college, and links the release.
+- **G5 partner-campus KPIs: 8 campuses at 5 colleges filled and second-read on 2026-12-10; the rest are owner items (HANDOFF).** Optional `kpi` on a partner campus in `institutions.json`
+  (`url, read, read_by, checked_by, checked_on, period, employment_rate, satisfaction_rate, graduation_rate`), validated on every
+  build (`_campus_kpi_problems`, same rules as fees: URL, dates not in the future, read_by required, checked_by different from
+  read_by, checked_on with checked_by; rates 0 to 100 or null). A campus record shows the line only once a second reader has
+  checked it; a null rate reads "not published". All fields are absent today. Tested from a fixture, not real data.
