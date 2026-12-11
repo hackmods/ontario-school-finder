@@ -336,6 +336,9 @@ def _build(clean: bool = False) -> dict:
     log("loading census profile (Statistics Canada API)")
     census = loaders.load_census(fsa_codes)
     rep.count(sources.CENSUS_RESOURCE["id"], census["stats"]["fsas_with_census"], f"FSAs with census figures (of {len(fsa_codes)})")
+    n_density = loaders.add_density(census["rows"], loaders.load_fsa_land_area())
+    rep.count(sources.FSA_RESOURCE["id"], n_density, "FSAs with a density calculated from the boundary file's land area")
+    rep.note("Population density: the Census Profile gives none for FSAs, so postal-area pages show population ÷ the boundary file's land area (LANDAREA), labelled as calculated by this site.")
 
     for key, ds in sources.DATASETS.items():
         if ds["status"] != "used":

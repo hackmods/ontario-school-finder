@@ -35,6 +35,7 @@ from markupsafe import Markup, escape
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
+import display  # noqa: E402
 import cities  # noqa: E402
 import similar  # noqa: E402
 import family  # noqa: E402
@@ -315,6 +316,9 @@ class Site:
             if s and s.get("website") == bad["url"]:
                 s["website"] = None
                 s["website_note"] = {**bad, "checked": links["checked"]}
+        # place names shown the way the place spells itself (site/place-overrides.json); data files keep the source's
+        for s in self.schools.values():
+            s["city"] = display.place(s.get("city"))
         self.boards = {p.stem: load(p) for p in (DATA / "boards").glob("*.json")}
         self.fsas = {p.stem: load(p) for p in (DATA / "fsa").glob("*.json")}
         self.cities = cities.build(self.schools)
@@ -491,7 +495,7 @@ class Site:
             results.append({
                 "id": aid, "grade": a["grade"], "subject": a["subject"], "rows": rows, "summary": summary, "official": off, "detail": detail,
                 "svg": charts.card_line_chart(rows, yrs, gap=False,
-                                         title=_("{grade} {subject}: this school, board median and Ontario median by year, {first} to {last}",
+                                         title=_("{grade} {subject}: this school, median school in the board and Ontario median by year, {first} to {last}",
                                                  grade=_(a["grade"]), subject=_(a["subject"]), first=yrs[0], last=yrs[-1])),
                 "codes": sorted({r["code"] for r in rows if r.get("code")}),
                 "paper_years": [r["year"] for r in paper],
@@ -811,6 +815,7 @@ class Site:
         idx = load(p)
         n = 0
         for r in idx:
+            r["c"] = display.place(r.get("c"))
             s = self.schools.get(r["id"])
             flags = {**self.board_flags(self.info.board_listed(s)), **self.building_flags(s)} if s else {}
             if flags:
@@ -856,9 +861,9 @@ class Site:
                        year=yr, v=f"{v:g}", grade=_(a["grade"]), subject=_(a["subject"]).lower())]
         bm, pm = last.get("board_median"), last.get("province_median")
         if bm is not None and pm is not None:
-            parts.append(" " + _("Board median {board}%, Ontario median {ontario}%.", board=f"{bm:g}", ontario=f"{pm:g}"))
+            parts.append(" " + _("Median school in the board {board}%, Ontario median {ontario}%.", board=f"{bm:g}", ontario=f"{pm:g}"))
         elif bm is not None:
-            parts.append(" " + _("Board median {board}%.", board=f"{bm:g}"))
+            parts.append(" " + _("Median school in the board {board}%.", board=f"{bm:g}"))
         elif pm is not None:
             parts.append(" " + _("Ontario median {ontario}%.", ontario=f"{pm:g}"))
         # A change is only stated within one assessment era (EQAO's current trend line starts in 2021-22),
@@ -1023,9 +1028,14 @@ class Site:
                 return i18n.num(v)
             return i18n.num(v, 1)
         kpis = []
+        # the Census Profile gives no density for FSAs: the pipeline divides population by the boundary file's land area
+        density_line = None
+        if c and c.get("density_per_km2") is not None:
+            density_line = (_("{density} per km², calculated by this site", density=fmt("density_per_km2"))
+                            if c.get("density_calculated") else _("{density} per km²", density=fmt("density_per_km2")))
         if c:
             kpis = [
-                {"label": _("Population, 2021"), "value": fmt("population"), "d": _("{density} per km²", density=fmt("density_per_km2"))},
+                {"label": _("Population, 2021"), "value": fmt("population"), "d": density_line},
                 {"label": _("Children 0–14"), "value": fmt("children_0_14"), "d": _("{pct} of residents", pct=fmt("children_0_14_pct"))},
                 {"label": _("Households: couples with children"), "value": fmt("couple_hh_children_pct"), "d": _("One-parent: {pct}", pct=fmt("one_parent_hh_pct"))},
                 {"label": _("Median household income (2020)"), "value": fmt("median_household_income"), "d": _("Before tax")},
@@ -1035,7 +1045,8 @@ class Site:
             if c.get("edu_postsecondary_pct") is not None:
                 kpis.append({"label": _("Adults 25–64 with a postsecondary credential"), "value": fmt("edu_postsecondary_pct"),
                              "d": _("College: {college} · Bachelor’s or higher: {degree}", college=fmt("edu_college_pct"), degree=fmt("edu_bachelor_plus_pct"))})
-        census_rows = [{"label": x["label"], "value": fmt(x["key"])} for x in self.meta["census_fields"]] if c else []
+        census_rows = [{"label": x["label"], "value": fmt(x["key"]), "calculated": x["key"] == "density_per_km2" and bool(c.get("density_calculated"))}
+                       for x in self.meta["census_fields"]] if c else []
         pts = []
         for bsid, inside in ids:
             if bsid in self.schools:
@@ -1135,6 +1146,13 @@ class Site:
             j = json.loads(p.read_text(encoding="utf-8"))
             self.private = {s["number"]: s for s in j["schools"]}
             self.private_source = j["source"]
+            # names typed in capitals on the Ministry's list are shown in title case, and place names as the place
+            # spells itself (site/display.py); the page says how the list spells a changed name
+            for s in self.private.values():
+                shown = display.display_name(s["name"])
+                if shown != s["name"]:
+                    s["name_listed"], s["name"] = s["name"], shown
+                s["city"] = display.place(s.get("city"))
         links = HERE / "private-links.json"  # website check (scripts/check-school-links.mjs --private): hide links that no longer work
         if links.exists():
             j = json.loads(links.read_text(encoding="utf-8"))

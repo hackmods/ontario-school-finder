@@ -119,14 +119,17 @@ function practical(schools) {
     if (st === "held_by_community") return held();
     if (s.level !== "elementary") return `<span class="muted">${t("Not applicable (high school)")}</span>`;
     if (st === "reported") { const r = s.class_size?.[s.class_size.length - 1]; return r ? t("Reported to {year}", { year: esc(r.year) }) : t("Reported"); }
-    if (st === "match_unresolved") return `<span class="muted">${t("Source match unresolved")}</span>`;
+    if (st === "match_unresolved") return `<span class="muted">${t("Not shown: two schools in this board share this name in the Ministry’s class-size file, so their rows can’t be told apart.")}</span>`;
     return `<span class="muted">${t("Not in the class lists")}</span>`;
   };
+  // an English school listed with French Immersion but neither Core nor Extended French is most likely a school
+  // families choose for the program (the same rule that leaves it without a nearest-school area)
+  const schoolType = (s) => (isFN(s) ? "First Nation school" : s.special || (s.immersion_only ? "Program school (French Immersion), most likely" : "Regular school"));
   const link = (x, fallback) => (x ? `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>` : `<span class="muted">${fallback}</span>`);
   const rows = [
     { label: t("Grades offered"), sub: t("Ministry school list"), cells: schools.map((s) => esc(gradeSpan(s))), raw: schools.map((s) => s.grades) },
     { label: t("Programs"), sub: t("French Immersion, Extended French, SHSM, AP, IB; French-language schools teach in French all day"), cells: schools.map((s) => badgeList(fam(s).badges)), raw: schools.map((s) => (fam(s).badges || []).map((b) => b.label).join("; ")) },
-    { label: t("School type"), cells: schools.map((s) => esc(t(isFN(s) ? "First Nation school" : s.special || "Regular school"))), raw: schools.map((s) => (isFN(s) ? "First Nation school" : s.special || "Regular school")) },
+    { label: t("School type"), cells: schools.map((s) => esc(t(schoolType(s)))), raw: schools.map(schoolType) },
     {
       label: t("French Immersion: how to get in"), sub: t("from the board's own page"),
       cells: schools.map((s) => {
@@ -215,7 +218,7 @@ function overview(schools) {
     { label: t("Language"), cells: schools.map((s) => (s.language ? esc(t(s.language)) : "—")), raw: schools.map((s) => s.language) },
     { label: t("Address"), cells: schools.map((s) => esc([s.address, s.city].filter(Boolean).join(", "))), raw: schools.map((s) => [s.address, s.city].filter(Boolean).join(", ")) },
     { label: t("Postal area"), cells: schools.map((s) => `<a href="${u(`/fsa/${s.fsa}/`)}">${esc(s.fsa)}</a>`), raw: schools.map((s) => s.fsa) },
-    { label: t("Open at this school number since"), sub: t("1969 is the earliest date the Ministry's list uses; not the building's age"), cells: schools.map((s) => esc(s.family?.opened || "—")), raw: schools.map((s) => s.family?.opened || "") },
+    { label: t("In the Ministry’s list since"), sub: t("Blank when the list gives its earliest date (1969); not the building’s age"), cells: schools.map((s) => esc(s.family?.opened || "—")), raw: schools.map((s) => s.family?.opened || "") },
     { label: t("Students (latest)"), cells: schools.map((s) => { if (isFN(s)) return held(); const e = latestEnrol(s); return e ? `${num(e.value)}<div class="small muted">${esc(e.year)}</div>` : "—"; }), raw: schools.map((s) => (isFN(s) ? HELD : latestEnrol(s)?.value)) },
     { label: t("Enrolment change (5 years)"), cells: schools.map((s) => { if (isFN(s)) return held(); const c = change(s); return c ? `${c.d >= 0 ? "+" : "−"}${num(Math.abs(c.d))}<div class="small muted">${t("since {year}", { year: esc(c.since) })}</div>` : "—"; }), raw: schools.map((s) => (isFN(s) ? HELD : change(s)?.d)) },
     {
@@ -421,7 +424,7 @@ function classSizes(schools) {
     const st = s.class_size_status?.status;
     if (st === "held_by_community") return t("{name}: a First Nation school. Ontario publishes no class sizes for First Nation schools; that information belongs to the community.", { name: esc(s.name) });
     if (s.level !== "elementary") return t("{name}: not applicable (the Ministry publishes class sizes for elementary schools only).", { name: esc(s.name) });
-    if (st === "match_unresolved") return t("{name}: source match unresolved. The class lists name schools without a number, and another school in its board has the same name, so neither can be shown.", { name: esc(s.name) });
+    if (st === "match_unresolved") return t("{name}: not shown. The class lists name schools without a number, and another school in its board has the same name, so neither can be shown.", { name: esc(s.name) });
     if (st === "not_listed") return t("{name}: not in the Ministry’s class lists.", { name: esc(s.name) });
     return "";
   };

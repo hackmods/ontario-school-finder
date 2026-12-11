@@ -7,6 +7,7 @@
     <div class="head-meta"><span class="badge badge-warn">{{ _("Private school") }}</span><span class="badge">{{ _(level) }}</span>{% if s.special %}<span class="badge">{{ _(s.special) }}</span>{% endif %}</div>
     <h1>{{ s.name }}</h1>
     {% if addr %}<p class="muted" style="margin:0">{{ addr }}</p>{% endif %}
+    {% if s.name_listed %}<p class="muted small" style="margin:0">{{ _("The Ministry’s list writes the name in capitals: {name}", name=s.name_listed) }}</p>{% endif %}
   </div>
 </div>
 

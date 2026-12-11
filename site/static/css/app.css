@@ -1339,4 +1339,6 @@ a.ref:hover { color: var(--brand); border-color: var(--brand-soft); }
 /* below 900 px: two tiles a row, and an odd last tile takes the whole row instead of leaving half of it empty */
 @media (max-width: 899px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } .stat-strip > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 /* A8: a school year in a table's row heading never breaks at its hyphen ("2021-" / "22") */
-.data-table th[scope="row"], #context .table-wrap th[scope="row"] { white-space: nowrap; }
+th.yr { white-space: nowrap; }
+/* a state badge inside a note can be a short sentence ("Not shown: two schools share this name in the source"): let it wrap */
+.note .badge { white-space: normal; }

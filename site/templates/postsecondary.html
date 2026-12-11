@@ -114,7 +114,7 @@
       <div class="chart">{{ enrol_svg|safe }}</div>
       <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
         <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Students") }}</th><th scope="col" class="n">{{ _("Domestic") }}</th><th scope="col" class="n">{{ _("International") }}</th></tr></thead>
-        <tbody>{% for r in inst.trend|reverse %}<tr><th scope="row">{{ r.year }}</th><td class="n">{{ count(r.total) }}</td><td class="n">{{ count(r.domestic) }}</td><td class="n">{{ count(r.international) }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for r in inst.trend|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ count(r.total) }}</td><td class="n">{{ count(r.domestic) }}</td><td class="n">{{ count(r.international) }}</td></tr>{% endfor %}</tbody>
       </table></div></details>
       <p class="small muted" style="margin:8px 0 0">{{ _("Ministry of Colleges and Universities enrolment file.") }} <a class="ref" href="#src-{{ inst.enrolment_source }}">{{ _("source") }}</a></p>
     </div>
@@ -193,7 +193,7 @@
         <div class="chart">{{ k.svg|safe }}</div>
         <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
           <thead><tr><th scope="col">{{ _("Reporting year") }}</th><th scope="col">{{ _("Graduates of") }}</th><th scope="col" class="n">{{ name }}</th><th scope="col" class="n">{{ _("All Ontario colleges") }}</th></tr></thead>
-          <tbody>{% for r in k.m.series|reverse %}<tr><th scope="row">{{ r.year }}</th><td>{{ r.grads }}</td><td class="n">{{ pct(r.value) if r.value is not none else (_("not published") if r.why == "suppressed" else "—") }}</td><td class="n">{{ pct(r.ontario) }}</td></tr>{% endfor %}</tbody>
+          <tbody>{% for r in k.m.series|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td>{{ r.grads }}</td><td class="n">{{ pct(r.value) if r.value is not none else (_("not published") if r.why == "suppressed" else "—") }}</td><td class="n">{{ pct(r.ontario) }}</td></tr>{% endfor %}</tbody>
         </table></div></details>
         <p class="small muted" style="margin:6px 0 0"><a class="ref" href="#src-{{ k.m.source_id }}">{{ _("source") }}</a></p>
       </div>
@@ -213,7 +213,7 @@
         <div class="chart">{{ k.svg|safe }}</div>
         <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
           <thead><tr><th scope="col">{{ _("Graduating year") }}</th><th scope="col" class="n">{{ name }}</th><th scope="col" class="n">{{ _("All Ontario universities") }}</th></tr></thead>
-          <tbody>{% for r in k.m.series|reverse %}<tr><th scope="row">{{ r.year }}</th><td class="n">{{ pct(r.value) if r.value is not none else (_("not published") if r.why == "suppressed" else "—") }}</td><td class="n">{{ pct(r.ontario) }}</td></tr>{% endfor %}</tbody>
+          <tbody>{% for r in k.m.series|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ pct(r.value) if r.value is not none else (_("not published") if r.why == "suppressed" else "—") }}</td><td class="n">{{ pct(r.ontario) }}</td></tr>{% endfor %}</tbody>
         </table></div></details>
         <p class="small muted" style="margin:6px 0 0"><a class="ref" href="#src-{{ inst.ougs.source_id }}">{{ _("source") }}</a></p>
       </div>
@@ -239,7 +239,7 @@
       <p class="small" style="margin:4px 0 0">{{ _("The Repayment Assistance Plan lowers or pauses payments for borrowers whose income is too low to repay. Many borrowers who struggle use it before they could default, so it says more about repayment than the default rate alone. Default or the plan, either one: {c} (all Ontario {type} {o}).", c=pct(o.combined), type=_("colleges") if college else _("universities"), o=pct(o.ontario_combined)) }}</p>{% endif %}
       {% if o.series|length > 1 %}<details class="data-table"><summary>{{ _("Each year") }}</summary><div class="table-wrap"><table>
         <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Default") }}</th><th scope="col" class="n">{{ _("Repayment Assistance Plan") }}</th><th scope="col" class="n">{{ _("Either") }}</th><th scope="col" class="n">{{ _("Former students") }}</th><th scope="col" class="n">{{ _("All Ontario: default") }}</th><th scope="col" class="n">{{ _("All Ontario: plan") }}</th></tr></thead>
-        <tbody>{% for r in o.series|reverse %}<tr><th scope="row">{{ r.year }}</th><td class="n">{{ sh(r.rate) }}</td><td class="n">{{ sh(r.rap) }}</td><td class="n">{{ sh(r.combined) }}</td><td class="n">{{ r.recipients|num if r.recipients is not none else "—" }}</td><td class="n">{{ sh(r.ontario) }}</td><td class="n">{{ sh(r.ontario_rap) }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for r in o.series|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ sh(r.rate) }}</td><td class="n">{{ sh(r.rap) }}</td><td class="n">{{ sh(r.combined) }}</td><td class="n">{{ r.recipients|num if r.recipients is not none else "—" }}</td><td class="n">{{ sh(r.ontario) }}</td><td class="n">{{ sh(r.ontario_rap) }}</td></tr>{% endfor %}</tbody>
       </table></div><p class="small muted" style="margin:6px 0 0">{{ _("Each year counts the students whose last year of OSAP was three years earlier. The 2021 rates are published under the Open Government Licence – Ontario; 2022 and 2023 state no licence.") }}{% for r in o.series %} <a class="ref" href="#src-{{ r.source_id }}">{{ r.year }}</a>{% endfor %}</p></details>{% endif %}
       {% if osap_programs %}<details class="data-table"><summary>{{ _("By program, {year}", year=o.year) if inst.type == "college" else _("By program area, {year}", year=o.year) }}</summary><div class="table-wrap"><table>
         <thead><tr><th scope="col">{{ _("Program") if inst.type == "college" else _("Program area") }}</th><th scope="col" class="n">{{ _("Default") }}</th><th scope="col" class="n">{{ _("Repayment Assistance Plan") }}</th><th scope="col" class="n">{{ _("Former students") }}</th></tr></thead>
