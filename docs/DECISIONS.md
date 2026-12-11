@@ -351,3 +351,28 @@ Plan and item list: [plans/site-audit-2026-12.md](plans/site-audit-2026-12.md); 
   the widest row); the column is now `minmax(0, 1fr)`. A state badge inside a note may wrap, since the class-size
   one is now a short sentence.
 - Checks: `tests/e2e/data-fixes.spec.js` (I6 and one check per fix), `pipeline/tests/test_display.py`.
+
+## Site-wide audit, step 3: licences (2026-12-10)
+
+Full rules and the permission log: [permissions.md](permissions.md).
+
+- **New licence statuses** (`LICENCE_STATUS` in `pipeline/sources.py`): `crown-ontario-nc`, `crown-canada-nc`,
+  `legal-material`, `licensed-agreement`, `permission-granted`. A file can carry its own licence, over its dataset's.
+- **OSAP rates are Crown material for non-commercial use**, not "no licence stated, used with the owner's approval":
+  ontario.ca's copyright terms let anyone reproduce them for non-commercial purposes, unchanged and credited. The 2021
+  files link the OGL and stay open. The "default or the plan, either one" rate was checked: it is OSAP's own published
+  column, not calculated here, so it needs no "calculated by this site" label. The credit line reads "© King's
+  Printer for Ontario" without a year, because the files don't state their publication year and the site doesn't
+  guess one.
+- **No non-commercial figure in a download.** None was there; now the generator refuses to build if a crown-* or
+  licensed-agreement source reaches a CSV (`download_licences`), a test checks the same (I7), and the Data page says
+  what each file is made from.
+- **SMA dataset (E3, owner item J3 done):** its catalogue record names "Ontario.ca Terms of Use" (`ontario.ca-tou`,
+  read through the data.ontario.ca CKAN API, not a page that refuses automated reading), not the permissive Ontario
+  Open Data Terms of Use v1.0. It stays linked, not used, now marked `crown-ontario-nc`.
+- **O. Reg. 261/19** is `legal-material` (it was marked open).
+- **The site says it is non-commercial** on About. Whether a free site with an optional donation link counts as
+  non-commercial, and whether showing a figure beside the Ontario figure is "no change", is the email to Publications
+  Ontario drafted in permissions.md (owner item J2). **Not a lawyer:** this reads the publishers' terms as of
+  10 December 2026; the written reply is what to rely on.
+- Checks: `tests/e2e/licences.spec.js`, `test_no_non_commercial_figure_in_an_open_download`.

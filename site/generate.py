@@ -1138,6 +1138,29 @@ class Site:
         return n
 
     # ------------------------------------------------------------------
+    # files whose rows cite no source id: what they are made from, by licence status (checked against the files' notes)
+    DOWNLOAD_EXTRA = {"colleges-universities.csv": ("open", "facts-only"), "first-nation-schools.csv": ("open", "legal-material", "facts-only"),
+                      "fsa-census.csv": ("open",)}
+    DOWNLOAD_LICENCE_LABEL = {"open": "Open licences", "facts-only": "Facts read from public pages and lists", "legal-material": "Ontario law (© King’s Printer for Ontario)",
+                              "no-licence-stated": "Published openly, no licence stated", "pending-permission": "Shown pending the publisher’s permission"}
+
+    def download_licences(self, p: Path) -> list[str]:
+        """What a download is made from, by licence status: every source id its rows cite (source_id, *_source_ids),
+        plus DOWNLOAD_EXTRA for files without ids. A non-commercial source here stops the build (audit I7)."""
+        if p.name == "sources.csv":
+            return []  # the list of sources itself: titles, URLs and licences, no figures
+        statuses = set(self.DOWNLOAD_EXTRA.get(p.name, ()))
+        with p.open(encoding="utf-8") as fh:
+            r = csv.DictReader(fh)
+            cols = [c for c in r.fieldnames or [] if c == "source_id" or c.endswith("_source_ids")]
+            for row in r:
+                for c in cols:
+                    statuses.update(self.sources[i]["licence_status"] for i in (row[c] or "").split() if i in self.sources)
+        nc = statuses & {"crown-ontario-nc", "crown-canada-nc", "licensed-agreement"}
+        if nc:
+            raise SystemExit(f"{p.name} carries non-commercial or licensed figures ({', '.join(sorted(nc))}): keep them out of the open downloads")
+        return [self.DOWNLOAD_LICENCE_LABEL.get(s, s) for s in sorted(statuses, key=lambda s: (s != "open", s))]
+
     # Private schools: a directory only (pipeline/private.py). Never in search, Compare, medians or any figure.
     def load_private(self) -> None:
         self.private, self.private_source = {}, None
@@ -1672,7 +1695,7 @@ class Site:
             p = DATA / "downloads" / name
             if not p.exists():
                 continue
-            downloads.append({"href": f"/data/downloads/{name}", "title": title, "desc": desc, "size": _("{n} MB", n=f"{p.stat().st_size / 1e6:.1f}") if p.stat().st_size > 1e5 else _("{n} KB", n=p.stat().st_size // 1024)})
+            downloads.append({"href": f"/data/downloads/{name}", "title": title, "desc": desc, "licences": self.download_licences(p), "size": _("{n} MB", n=f"{p.stat().st_size / 1e6:.1f}") if p.stat().st_size > 1e5 else _("{n} KB", n=p.stat().st_size // 1024)})
         self.render("data/index.html", "data.html", title=_("Download the data"), page_kind="data", downloads=downloads, crumbs=[(_("Data"), None)],
                     ld=[{"@context": "https://schema.org", "@type": "Dataset", "name": str(_("Ontario School Finder data downloads")),
                          "description": str(_("Download Ontario school data as CSV and JSON with a source id on every row.")),

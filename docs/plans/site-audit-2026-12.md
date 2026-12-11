@@ -16,7 +16,7 @@ and lists what waits for the owner. Update the status column as PRs land.
 |---|---|---|---|
 | 1 | Layout and source boxes | A1 (steps 1–3), A2, A3, A4, A5, A6, A7, A8, A9, A12, B1, B2, B5; tests I1–I5 | PR #58 (draft) |
 | 2 | Data fixes | C1, C3 (wording), C4, C5, C6, C9; test I6 | PR #60 (draft, stacked on #58) |
-| 3 | Licence system | E2, E4 (About text), E5, E6; `docs/permissions.md`; test I7 | planned |
+| 3 | Licence system | E2, E4 (About text), E5, E6; `docs/permissions.md`; test I7 | PR #61 (draft, stacked on #60) |
 | 4 | College programs: data and college pages | F1, F2, F3, F4, F5; test I10 | PR #59 (draft; with step 5) |
 | 5 | College program search | F6 and the high school bridge; test I9 | in PR #59 |
 | 6 | Earnings and data age | G2, G7, G1 (KPI page brief and record fields; the reading itself is a researcher + second reader job); test I8 | planned |
@@ -55,7 +55,7 @@ or data change. Deploys go through `scripts/publish.sh` from a checkout level wi
 |---|---|---|
 | J1 | Register or fix `ontarioschoolfinder.com`, redirect to `.ca` | nothing in code |
 | J2 | Email Publications Ontario about non-commercial use and charts | relying on `crown-ontario-nc` long term |
-| J3 | Read the SMA dataset's catalogue record: which terms it names | E3 |
+| J3 | ~~Read the SMA dataset's catalogue record~~ done through the CKAN API on 2026-12-10: Ontario.ca Terms of Use | E3 (step 3) |
 | J4 | Read the ontario.ca release on 2026 tuition and OSAP changes, send the URL | "What changed in 2026" box (G3, H2) |
 | J5 | Read KPI pages that refuse automated reading; ontariocolleges.ca and OUAC dates | parts of G1, H3 |
 | J6 | Read the CMHC licence agreement in full | G4 rent |

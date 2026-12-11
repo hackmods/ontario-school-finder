@@ -57,7 +57,7 @@ test.describe("An institution page", () => {
     await expect(page.locator("#campuses table tbody tr").first()).toBeVisible();
     await expect(page.locator("#students table")).toHaveCount(1);
     await expect(page.locator("#outcomes")).toContainText("All Ontario colleges");
-    await expect(page.locator("#osap")).toContainText("no licence is stated");
+    await expect(page.locator("#osap")).toContainText("© King’s Printer for Ontario. Reproduced for non-commercial use");
     await expect(page.locator("#not-published")).toContainText("Tuition");
     await expect(page.locator('a[href*="ontariocolleges.ca"]').first()).toBeVisible();
     const links = page.locator("#sources a[href^='http']");

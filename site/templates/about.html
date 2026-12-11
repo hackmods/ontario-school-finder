@@ -24,6 +24,7 @@
 
 <h2 id="free">{{ _("Why it’s free") }}</h2>
 <p>{{ _h("It is built on open data that taxpayers already paid for, and it costs very little to run: there is no server-side database and no accounts. There are no ads and there never will be. The cleaned data is <a href=\"{url}\">free to download</a> under the same open licences.", url=u("/data/")) }}</p>
+<p id="non-commercial">{{ _("This site is non-commercial: no ads, no sales, no paid tier.") }}{% if support_url %} {{ _("The optional “buy me a coffee” link changes nothing on the site.") }}{% endif %} {{ _h("That matters for a few sources: some Ontario government figures, such as OSAP loan default rates, may be reproduced only for non-commercial use, unchanged and with credit. They are shown as published, credited where they appear, and left out of the <a href=\"{url}\">downloads</a>.", url=u("/data/#licence")) }}</p>
 {% if support_url %}
 
 <h2 id="support">{{ _("Support the site") }}</h2>

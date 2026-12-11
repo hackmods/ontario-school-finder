@@ -13,7 +13,7 @@
     {% for d in downloads %}
     <li><a href="{{ d.href }}"{% if d.href.endswith("colleges-universities.csv") %} id="post-secondary"{% endif %} download>
       {{ icon("download", "card-ic") }}<b>{{ _(d.title) }}</b><span class="badge">{{ d.size }}</span>
-      <span class="d">{{ _(d.desc) }}</span>
+      <span class="d">{{ _(d.desc) }}{% if d.licences %} <span class="muted">· {% for l in d.licences %}{{ _(l) }}{{ "; " if not loop.last }}{% endfor %}</span>{% endif %}</span>
     </a></li>
     {% endfor %}
   </ul>
@@ -22,6 +22,7 @@
     <div class="prose doc-main">
       <h2 id="licence">{{ _("Licence and attribution") }}</h2>
       <p>{{ _h("The CSV downloads come from data published under the <a href=\"https://www.ontario.ca/page/open-government-licence-ontario\" rel=\"noopener\">Open Government Licence – Ontario</a> (including EQAO’s open data, used under licence) and the <a href=\"https://www.statcan.gc.ca/en/reference/licence\" rel=\"noopener\">Statistics Canada Open Licence</a>. If you reuse these files, please keep the source ids and include the attribution text in the box.") }}</p>
+      <p id="non-commercial">{{ _h("<strong>Not in any download:</strong> figures that may be reproduced only for non-commercial use. The OSAP loan default rates on college and university pages (2022 and 2023) are © King’s Printer for Ontario and are shown on those pages only, as published and credited. Each file above lists what it is made from; the build stops if a non-commercial source ever reaches one.") }}</p>
       <p>{{ _h("The per-school and per-board JSON files also carry two things without an open licence: official attendance boundaries from seven boards’ public map layers (no licence stated; shown while we ask each board for permission) and board spending from the Ministry’s financial statements (published without a licence). The attribution doesn’t cover those; the licence of every source is on <a href=\"{url}\">How it works</a>. Information we summarise from boards’ own web pages is linked, not copied.", url=u("/methodology/#sources")) }}</p>
       <p>{{ _h("Each row’s <code>source_id</code> matches a line in <code>sources.csv</code>, which lists the original URL, licence and retrieval date. Coded values (suppressed, not reported, not applicable) are empty with a <code>code</code> column — never 0. See <a href=\"{url}\">How it works</a>.", url=u("/methodology/")) }}</p>
       <p>{{ _h("Per-school JSON files are at <code>/data/schools/&lt;BSID&gt;.json</code>, and the full pipeline report is at <a href=\"/data/report.md\">/data/report.md</a>.") }}</p>
