@@ -2,7 +2,7 @@
 # The definition of done: rebuild everything from a clean download cache and prove it works.
 #   1. pipeline end to end from a clean cache -> site/data + pipeline/report.md
 #   2. pytest -q pipeline/tests
-#   3. generate site/dist and confirm page counts match school, board and FSA counts
+#   3. generate site/dist, confirm page counts match school, board and FSA counts, and that no string lacks French
 #   4. serve site/dist on port 8078, run Playwright tests + screenshots, confirm all 11 exist
 #   5. confirm /methodology/ lists every used source with licence and retrieval date
 # Options: SKIP_PIPELINE=1 reuses site/data (for quick UI iterations). SLOW=1 also checks source links.
@@ -30,6 +30,11 @@ step "3/5 Generate the site"
 "$PY" site/generate.py
 node scripts/share-cards.mjs
 "$PY" scripts/check_counts.py
+# French: every string in templates, scripts and Python has a French entry, and no page fell back to English. A string
+# behind data that is still empty never renders, so missing-fr.txt alone misses it; i18n-coverage reads the sources.
+if ! FR=$(node scripts/i18n-coverage.mjs); then echo "$FR"; exit 1; fi
+echo "$FR" | tail -1
+if [ -s site/i18n/missing-fr.txt ]; then echo "French missing for strings the build used:"; cat site/i18n/missing-fr.txt; exit 1; fi
 
 step "4/5 Serve site/dist on :$PORT and run Playwright"
 SERVER_PID=""

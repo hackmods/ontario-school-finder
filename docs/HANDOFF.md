@@ -1,5 +1,8 @@
 # Handoff: open items and lessons
 
+Start with [PLAYBOOK.md](PLAYBOOK.md): the standards, the sources already wired, the two-reader workflow for hand-read
+facts, the calculations this site makes, the traps that cost time, and the scripts worth knowing.
+
 State at the end of 2026-11-27: PRs #1–#30 merged. To deploy from the main checkout:
 
 1. `caprover list` should show `captain-01`; if not, `caprover login -u https://captain.behind7proxies.com -n captain-01`

@@ -27,7 +27,8 @@ before sending a pull request**. Unrequested pull requests may be closed.
 
 If you are working on it:
 
-- Read [docs/HANDOFF.md](docs/HANDOFF.md) (lessons and traps) and [docs/DECISIONS.md](docs/DECISIONS.md) first.
+- Read [docs/PLAYBOOK.md](docs/PLAYBOOK.md) (standards, sources already wired, calculations, traps, useful scripts),
+  [docs/HANDOFF.md](docs/HANDOFF.md) (open items) and [docs/DECISIONS.md](docs/DECISIONS.md) first.
 - `./check.sh` is the definition of done: a clean rebuild from the original sources plus every test.
 - Never commit downloaded data, generated data, `.env` files or addresses: `pipeline/cache/`,
   `site/data/` and `site/dist/` are ignored on purpose, and `CONTACT_EMAIL` comes from your environment.
