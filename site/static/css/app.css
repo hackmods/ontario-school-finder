@@ -1491,3 +1491,26 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
   html:lang(fr) .site-header:has([data-shortlist-link]:not([hidden])) .nav, html:lang(fr) .site-header:has([data-shortlist-link]:not([hidden])) .lang-toggle-header { display: none; }
   html:lang(fr) .site-header:has([data-shortlist-link]:not([hidden])) .menu-toggle, html:lang(fr) .site-header:has([data-shortlist-link]:not([hidden])) .lang-switch { display: inline-grid; }
 }
+
+/* college programs: the Ministry's approved list on a college page (field mix beside the credential lists), and the program search */
+.ps-programs { display: grid; gap: 16px; margin-top: 14px; align-items: start; }
+.ps-programs > * { min-width: 0; }
+.ps-fieldmix { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); column-gap: 28px; font-size: .9rem; }
+.ps-fieldmix li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line-2); }
+.ps-fieldmix .l { overflow-wrap: anywhere; line-height: 1.3; }
+.ps-fieldmix .l { grid-area: 1 / 1; } .ps-fieldmix .n { grid-area: 1 / 2; } .ps-fieldmix .ps-bar { grid-area: 2 / 1 / 3 / 3; height: 8px; }
+.ps-fieldmix .n { text-align: right; white-space: nowrap; }
+.ps-fields, .ps-lists .card { margin: 0; }
+.ps-lists { display: grid; gap: 10px; }
+.ps-cred > summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+.ps-prog-list { list-style: none; margin: 6px 0 0; padding: 0; columns: 20rem; column-gap: 28px; }
+.ps-prog-list li { break-inside: avoid; padding: 6px 0; border-top: 1px solid var(--line-2); line-height: 1.35; overflow-wrap: anywhere; }
+.ps-prog-list .t { display: block; font-weight: 600; }
+.ps-prog-list .f { display: block; font-size: .84rem; }
+.pg-form { display: grid; gap: 12px; margin-top: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .pg-form { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pg-form .pg-q { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .pg-form { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); } .pg-form .pg-q { grid-column: auto; } }
+.pg-field label { display: block; font-weight: 600; font-size: .86rem; margin-bottom: 4px; }
+.pg-field input, .pg-field select { width: 100%; }
+.pg-count { font-weight: 650; margin: 14px 0 4px; }
+.pg-foot { max-width: 86ch; }

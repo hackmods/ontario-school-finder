@@ -111,7 +111,7 @@ def cmd_sources(a) -> None:
 
 # The datasets behind the college and university pages (keys of sources.DATASETS).
 PS_DATASETS = {"college_enrol", "univ_enrol", "college_kpi", "college_grad_rate", "ougs", "osap_default",
-               "statcan_psis_enrol", "statcan_psis_grads", "statcan_ucass", "bps_energy"}  # ps_pages is the records file itself
+               "statcan_psis_enrol", "statcan_psis_grads", "statcan_ucass", "bps_energy", "college_programs", "statcan_cip"}  # ps_pages is the records file itself
 
 
 def ps_resources() -> list[dict]:

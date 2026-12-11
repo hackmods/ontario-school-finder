@@ -1,0 +1,9 @@
+{
+  "_about": "Fragment for the program search script (programs.js). Machine translation, unreviewed.",
+  "The program list didn’t load. Try again in a moment.": "La liste des programmes ne s’est pas chargée. Réessayez dans un instant.",
+  "No approved program matches that.": "Aucun programme approuvé ne correspond à cette recherche.",
+  "1 approved program": "1 programme approuvé",
+  "{n} approved programs": "{n} programmes approuvés",
+  "Colleges nearest first, measured in a straight line to each college’s closest campus pin. A college with no campus pin yet comes last.": "Collèges les plus proches en premier, mesurés en ligne droite jusqu’au point de campus le plus proche de chaque collège. Un collège sans point de campus vient en dernier.",
+  "Showing A to Z.": "Affichage de A à Z."
+}

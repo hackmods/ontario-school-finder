@@ -50,6 +50,19 @@ Map, and the nearest campuses on every high school page. Method and yearly refre
   names ontariocolleges.ca, OUAC and OSAP, which refuse automated reading (as above); its dual credit, co-op and
   OYAP line only asks questions and states nothing about them.
 
+## College programs (2026-12-10, step 4 of 11 in plans/audit-2026-12-10.md)
+
+Programs section on each college page (`#programs`), field mix ("What the programs cover", share of approved programs),
+the program search page `/colleges-universities/programs/`, and "See programs at ..." on high school pages. Decisions:
+[DECISIONS.md](DECISIONS.md#site-wide-audit-step-4-college-programs-2026-12-10); refresh: post-secondary.md step 6b.
+
+- **Open:** the French strings are machine translated (`site/i18n/fr/college-programs.json`, `js-programs.json`).
+- **Open:** "Nearest" measures from the browser's location only; nearest to a chosen high school is not built. The region
+  filter is the college (a program row has no campus).
+- **Open (spec F4):** no program-standards link-outs (ontario.ca refuses automated reading) and no OSAP join (the by-program
+  sheets have no MTCU code); nothing for a person unless OSAP starts publishing codes.
+- **Open:** earnings by field (G2) at the 2-digit CIP level could sit in the field-mix card once its source is chosen.
+
 ## Child care and EarlyON in the building (2026-12-08, PR #47)
 
 `pipeline/build.in_school_building` places a licensed child care site or EarlyON centre in a school when it has the

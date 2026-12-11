@@ -98,7 +98,9 @@ test.describe("Campuses beside schools", () => {
     await expect(card).toContainText("Nearest university campus");
     await expect(card).toContainText("km");
     await expect(card).toContainText("Straight-line distance");
-    await expect(card.locator('a[href^="/college/"]')).toHaveCount(1);
+    await expect(card.locator('a[href^="/college/"]')).toHaveCount(2); // the college, and "See programs at …" (its #programs)
+    await expect(card.locator('a[href^="/college/"][href$="#programs"]')).toContainText("See programs at");
+    await expect(card.locator('a[href="/colleges-universities/programs/"]')).toContainText("Search all college programs");
     await expect(card.locator('a[href^="/university/"]')).toHaveCount(1);
     await expect(card.locator('a[href="/guides/after-high-school/"]')).toHaveCount(1);
   });
@@ -242,6 +244,130 @@ test.describe("Campus pins and layout", () => {
   });
 });
 
+test.describe("College programs", () => {
+  test("a college page lists the Ministry's approved programs by credential, with the required wording and no ontariocolleges.ca link", async ({ page }) => {
+    const errors = watch(page);
+    await page.goto(COLLEGE);
+    await expect(page.locator('.subnav a[href="#programs"]')).toHaveText("Programs");
+    const sec = page.locator("#programs");
+    await expect(sec).toContainText("Programs the Ministry has approved for this college (list of November 2026). Check the college’s own site for current intakes, campus, delivery and admission requirements.");
+    await expect(sec.locator('a[href^="http"]:not([href*="ontariocolleges.ca"])').first()).toBeVisible(); // the college's own site
+    await expect(sec.locator('a[href*="ontariocolleges.ca"]')).toHaveCount(0);
+    const heads = await sec.locator(".ps-cred > summary").allTextContents();
+    expect(heads.map((h) => h.split(" · ")[0].trim())).toEqual(expect.arrayContaining(["Certificate", "Diploma", "Advanced Diploma"]));
+    expect(heads.every((h) => /· (1 program|[\d,]+ programs)$/.test(h.trim()))).toBe(true);
+    // A to Z within a group
+    const titles = await sec.locator(".ps-cred").first().locator("li .t").allTextContents();
+    const key = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    expect(titles.length).toBeGreaterThan(5);
+    expect(titles).toEqual([...titles].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)));
+    // field mix: a share of approved programs, never of students, never ranked
+    const mix = sec.locator("#program-fields");
+    await expect(mix).toContainText("Share of approved programs");
+    await expect(mix).not.toContainText(/share of students|top /i);
+    expect(await mix.locator(".ps-fieldmix li").count()).toBeGreaterThan(3);
+    // every #src- link on the page has its row
+    const missing = await page.evaluate(() => [...document.querySelectorAll('a[href^="#src-"]')].map((a) => a.getAttribute("href").slice(1)).filter((id) => !document.getElementById(id)));
+    expect(missing).toEqual([]);
+    await expect(page.locator("#src-college-programs")).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+
+  test("a university has no Programs section", async ({ page }) => {
+    await page.goto(UNIVERSITY);
+    await expect(page.locator("#programs")).toHaveCount(0);
+    await expect(page.locator('.subnav a[href="#programs"]')).toHaveCount(0);
+  });
+
+  test("the French college page uses the French columns and still shows the Ministry's English titles", async ({ page }) => {
+    await page.goto(`/fr${COLLEGE}`);
+    const sec = page.locator("#programs");
+    await expect(sec).toContainText("Programmes que le ministère a approuvés pour ce collège");
+    await expect(sec.locator("#program-fields")).toContainText("Part des programmes approuvés");
+    await expect(sec.locator(".ps-cred > summary").first()).toContainText("programmes");
+    await expect(sec.locator('a[href*="ontariocolleges.ca"]')).toHaveCount(0);
+  });
+
+  test("the search finds Practical Nursing at several colleges, and offers only A to Z and nearest", async ({ page }) => {
+    const errors = watch(page);
+    const unversioned = [];
+    page.on("request", (r) => /\/data\/college-programs-index\.json/.test(r.url()) && !/[?&]v=/.test(r.url()) && unversioned.push(r.url()));
+    await page.goto("/colleges-universities/programs/");
+    await expect(page.locator("h1")).toHaveText("Search college programs");
+    // I9: no sort but A to Z and nearest
+    expect(await page.locator("[data-pg-sort] option").allTextContents()).toEqual(["A to Z", "Nearest"]);
+    await expect(page.locator("select option")).not.toContainText(["EQAO", "rank", "best", "highest", "salary", "earnings"]);
+    await page.fill("#pg-q", "Practical Nursing");
+    const results = page.locator("[data-pg-results] li");
+    await expect(results.first()).toBeVisible();
+    await expect(page.locator("[data-pg-count]")).toContainText("approved programs");
+    const colleges = new Set();
+    for (const a of await results.locator("a").all()) colleges.add((await a.getAttribute("href")).split("#")[0]);
+    expect(colleges.size).toBeGreaterThan(4);
+    expect(await results.first().locator("a").getAttribute("href")).toMatch(/^\/college\/[a-z-]+\/#programs$/);
+    for (const t of (await results.allTextContents()).slice(0, 30)) expect(t).toMatch(/practical.*nursing|nursing.*practical/i);
+    const exact = new Set();
+    for (const li of await results.all()) if ((await li.locator(".t").textContent()).trim() === "Practical Nursing") exact.add((await li.locator("a").getAttribute("href")).split("#")[0]);
+    expect(exact.size).toBeGreaterThan(4); // the program itself, at several colleges
+    // accent- and case-insensitive; the credential and college filters narrow it
+    await page.fill("#pg-q", "PRACTICAL   nursing");
+    await expect(page.locator("[data-pg-count]")).toContainText("approved programs");
+    await page.selectOption("[data-pg-college]", "mohawk-college");
+    for (const a of await results.locator("a").all()) expect(await a.getAttribute("href")).toContain("/college/mohawk-college/");
+    await page.fill("#pg-q", "zzzzqq");
+    await expect(page.locator("[data-pg-count]")).toHaveText("No approved program matches that.");
+    expect(unversioned).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test("Nearest sorts by distance from the browser's location, in this tab only", async ({ browser }) => {
+    const ctx = await browser.newContext({ geolocation: { latitude: 43.2557, longitude: -79.8711 }, permissions: ["geolocation"] }); // Hamilton
+    const page = await ctx.newPage();
+    await page.goto("/colleges-universities/programs/");
+    await page.fill("#pg-q", "Practical Nursing");
+    await page.selectOption("[data-pg-sort]", "near");
+    const first = page.locator("[data-pg-results] li").first();
+    await expect(first.locator(".side")).toBeVisible();
+    await expect(first.locator("a")).toHaveAttribute("href", /\/college\/(mohawk|mohawk-college)\//);
+    const km = (await page.locator("[data-pg-results] .side").allTextContents()).map((t) => parseFloat(t));
+    expect(km).toEqual([...km].sort((a, b) => a - b));
+    await ctx.close();
+  });
+
+  test("a refused location falls back to A to Z and says so", async ({ browser }) => {
+    const ctx = await browser.newContext(); // no geolocation permission
+    const page = await ctx.newPage();
+    await page.goto("/colleges-universities/programs/");
+    await page.selectOption("[data-pg-sort]", "near");
+    await expect(page.locator("[data-pg-status]")).toContainText("Showing A to Z.");
+    await expect(page.locator("[data-pg-sort]")).toHaveValue("az");
+    await ctx.close();
+  });
+
+  test("the French search page is in French and is in the sitemap; the list links to it", async ({ page, request }) => {
+    await page.goto("/fr/colleges-universities/programs/");
+    await expect(page.locator("h1")).toHaveText("Rechercher des programmes collégiaux");
+    expect(await page.locator("[data-pg-sort] option").allTextContents()).toEqual(["De A à Z", "Le plus proche"]);
+    await page.fill("#pg-q", "soins infirmiers auxiliaires");
+    await expect(page.locator("[data-pg-results] li").first()).toBeVisible();
+    await expect(page.locator("[data-pg-count]")).toContainText("programmes approuvés");
+    const sm = await (await request.get("/sitemaps/post-secondary-en.xml")).text();
+    expect(sm).toContain("/colleges-universities/programs/");
+    await page.goto("/colleges-universities/");
+    await expect(page.locator('a[href="/colleges-universities/programs/"]').first()).toBeVisible();
+  });
+
+  test("no sideways scroll on a phone, and the page uses the width at 1920", async ({ page }) => {
+    for (const [w, h] of [[390, 844], [1280, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const url of [`${COLLEGE}#programs`, "/colleges-universities/programs/", "/fr/colleges-universities/programs/"]) {
+        await page.goto(url);
+        expect(await noSpill(page), `${url} at ${w}`).toBe(true);
+      }
+    }
+  });
+});
+
 test.describe("Phones and evidence", () => {
   test("phone: the new pages don't spill sideways", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -266,6 +392,15 @@ test.describe("Phones and evidence", () => {
     await shot(phone, COLLEGE, "ps-college-390.png");
     await shot({ viewport: { width: 1280, height: 900 } }, COLLEGE, "ps-college-1280.png");
     await shot({ viewport: { width: 1280, height: 900 } }, "/colleges-universities/", "ps-list-1280.png");
+    await shot(phone, "/colleges-universities/programs/", "ps-programs-search-390.png");
+    await shot({ viewport: { width: 1280, height: 900 } }, "/colleges-universities/programs/", "ps-programs-search-1280.png");
+    for (const [w, h] of [[390, 844], [1280, 900], [1920, 1080]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: w < 500 ? 2 : 1 });
+      const pg = await ctx.newPage();
+      await pg.goto(COLLEGE);
+      await pg.locator("#programs").screenshot({ path: path.join(EVIDENCE, `ps-programs-${w}.png`) });
+      await ctx.close();
+    }
     await shot(phone, GUIDE, "guide-after-high-school-390.png");
     await shot({ viewport: { width: 1280, height: 900 } }, GUIDE, "guide-after-high-school-1280.png");
   });

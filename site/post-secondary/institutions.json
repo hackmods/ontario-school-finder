@@ -64,7 +64,8 @@
     "mcu": "Algonquin College",
     "kpi": "Algonquin",
     "osap": "ALGONQUIN COLLEGE",
-    "psis": "Algonquin College of Applied Arts and Technology"
+    "psis": "Algonquin College of Applied Arts and Technology",
+    "pfos": "ALGO"
    },
    "language": null,
    "language_source": null,
@@ -178,7 +179,8 @@
     "mcu": "Cambrian College",
     "kpi": "Cambrian",
     "osap": "CAMBRIAN COLLEGE",
-    "psis": "Cambrian College"
+    "psis": "Cambrian College",
+    "pfos": "CAMB"
    },
    "language": null,
    "language_source": null,
@@ -245,7 +247,8 @@
     "mcu": "Canadore College",
     "kpi": "Canadore",
     "osap": "CANADORE COLLEGE",
-    "psis": "Canadore College of Applied Arts and Technology"
+    "psis": "Canadore College of Applied Arts and Technology",
+    "pfos": "CANA"
    },
    "language": null,
    "language_source": null,
@@ -453,7 +456,8 @@
     "mcu": "Centennial College",
     "kpi": "Centennial",
     "osap": "CENTENNIAL COLLEGE",
-    "psis": "Centennial College of Applied Arts and Technology"
+    "psis": "Centennial College of Applied Arts and Technology",
+    "pfos": "CENT"
    },
    "language": null,
    "language_source": null,
@@ -567,7 +571,8 @@
     "mcu": "Collège Boréal",
     "kpi": "Boréal",
     "osap": "COLLEGE BOREAL",
-    "psis": "Collège Boréal d'arts appliqués et de technologie"
+    "psis": "Collège Boréal d'arts appliqués et de technologie",
+    "pfos": "BORE"
    },
    "language": "French",
    "language_source": {
@@ -721,7 +726,8 @@
     "mcu": "Conestoga College",
     "kpi": "Conestoga",
     "osap": "CONESTOGA COLLEGE",
-    "psis": "Conestoga College Institute of Technology and Advanced Learning"
+    "psis": "Conestoga College Institute of Technology and Advanced Learning",
+    "pfos": "CONS"
    },
    "language": null,
    "language_source": null,
@@ -915,7 +921,8 @@
     "mcu": "Confederation College",
     "kpi": "Confederation",
     "osap": "CONFEDERATION COLLEGE",
-    "psis": "Confederation College of Applied Arts and Technology"
+    "psis": "Confederation College of Applied Arts and Technology",
+    "pfos": "CONF"
    },
    "language": null,
    "language_source": null,
@@ -1009,7 +1016,8 @@
     "mcu": "Durham College",
     "kpi": "Durham",
     "osap": "DURHAM COLLEGE",
-    "psis": "Durham College of Applied Arts and Technology"
+    "psis": "Durham College of Applied Arts and Technology",
+    "pfos": "DURH"
    },
    "language": null,
    "language_source": null,
@@ -1060,7 +1068,8 @@
     "mcu": "Fanshawe College",
     "kpi": "Fanshawe",
     "osap": "FANSHAWE COLLEGE",
-    "psis": "Fanshawe College of Applied Arts and Technology"
+    "psis": "Fanshawe College of Applied Arts and Technology",
+    "pfos": "FANS"
    },
    "language": null,
    "language_source": null,
@@ -1178,7 +1187,8 @@
     "mcu": "Sir Sandford Fleming College",
     "kpi": "Sir Sandford Fleming",
     "osap": "FLEMING COLLEGE",
-    "psis": "Fleming College of Applied Arts and Technology"
+    "psis": "Fleming College of Applied Arts and Technology",
+    "pfos": "SSFL"
    },
    "language": null,
    "language_source": null,
@@ -1258,7 +1268,8 @@
     "mcu": "George Brown College",
     "kpi": "George Brown",
     "osap": "GEORGE BROWN COLLEGE",
-    "psis": "George Brown College of Applied Arts and Technology"
+    "psis": "George Brown College of Applied Arts and Technology",
+    "pfos": "GRBR"
    },
    "language": null,
    "language_source": null,
@@ -1370,7 +1381,8 @@
     "mcu": "Georgian College",
     "kpi": "Georgian",
     "osap": "GEORGIAN COLLEGE",
-    "psis": "Georgian College of Applied Arts and Technology"
+    "psis": "Georgian College of Applied Arts and Technology",
+    "pfos": "GEOR"
    },
    "language": null,
    "language_source": null,
@@ -1540,7 +1552,8 @@
     "mcu": "Humber College",
     "kpi": "Humber",
     "osap": "HUMBER COLLEGE",
-    "psis": "Humber College Institute of Technology and Advanced Learning"
+    "psis": "Humber College Institute of Technology and Advanced Learning",
+    "pfos": "HUMB"
    },
    "language": null,
    "language_source": null,
@@ -1608,7 +1621,8 @@
     "mcu": "La Cité Collégiale",
     "kpi": "La Cité",
     "osap": "LA CITE COLLEGIALE",
-    "psis": "La Cité collégiale d'arts appliqués et de technologie"
+    "psis": "La Cité collégiale d'arts appliqués et de technologie",
+    "pfos": "LACI"
    },
    "language": null,
    "language_source": null,
@@ -1645,7 +1659,8 @@
     "mcu": "Lambton College",
     "kpi": "Lambton",
     "osap": "LAMBTON COLLEGE",
-    "psis": "Lambton College of Applied Arts and Technology"
+    "psis": "Lambton College of Applied Arts and Technology",
+    "pfos": "LAMB"
    },
    "language": null,
    "language_source": null,
@@ -1725,7 +1740,8 @@
     "mcu": "Loyalist College",
     "kpi": "Loyalist",
     "osap": "LOYALIST COLLEGE",
-    "psis": "Loyalist College of Applied Arts and Technology"
+    "psis": "Loyalist College of Applied Arts and Technology",
+    "pfos": "LOYT"
    },
    "language": null,
    "language_source": null,
@@ -1789,7 +1805,8 @@
     "mcu": "Mohawk College",
     "kpi": "Mohawk",
     "osap": "MOHAWK COLLEGE",
-    "psis": "Mohawk College of Applied Arts and Technology"
+    "psis": "Mohawk College of Applied Arts and Technology",
+    "pfos": "MOHA"
    },
    "language": null,
    "language_source": null,
@@ -1917,7 +1934,8 @@
     "mcu": "Niagara College",
     "kpi": "Niagara",
     "osap": "NIAGARA COLLEGE",
-    "psis": "Niagara College of Applied Arts and Technology"
+    "psis": "Niagara College of Applied Arts and Technology",
+    "pfos": "NIAG"
    },
    "language": null,
    "language_source": null,
@@ -1987,7 +2005,8 @@
     "mcu": "Northern College",
     "kpi": "Northern",
     "osap": "NORTHERN COLLEGE",
-    "psis": "Northern College of Applied Arts and Technology"
+    "psis": "Northern College of Applied Arts and Technology",
+    "pfos": "NORT"
    },
    "language": null,
    "language_source": null,
@@ -2124,7 +2143,8 @@
     "mcu": "Sault College",
     "kpi": "Sault",
     "osap": "SAULT COLLEGE",
-    "psis": "Sault College of Applied Arts and Technology"
+    "psis": "Sault College of Applied Arts and Technology",
+    "pfos": "SAUL"
    },
    "language": null,
    "language_source": null,
@@ -2237,7 +2257,8 @@
     "mcu": "Seneca College",
     "kpi": "Seneca",
     "osap": "SENECA COLLEGE - all campuses",
-    "psis": "Seneca College of Applied Arts and Technology"
+    "psis": "Seneca College of Applied Arts and Technology",
+    "pfos": "SENE"
    },
    "language": null,
    "language_source": null,
@@ -2348,7 +2369,8 @@
     "mcu": "Sheridan College",
     "kpi": "Sheridan",
     "osap": "SHERIDAN COLLEGE",
-    "psis": "Sheridan College Institute of Technology and Advanced Learning"
+    "psis": "Sheridan College Institute of Technology and Advanced Learning",
+    "pfos": "SHER"
    },
    "language": null,
    "language_source": null,
@@ -2431,7 +2453,8 @@
     "mcu": "St. Clair College",
     "kpi": "St. Clair",
     "osap": "ST. CLAIR COLLEGE",
-    "psis": "St. Clair College of Applied Arts and Technology"
+    "psis": "St. Clair College of Applied Arts and Technology",
+    "pfos": "STCL"
    },
    "language": null,
    "language_source": null,
@@ -2573,7 +2596,8 @@
     "mcu": "St. Lawrence College",
     "kpi": "St. Lawrence",
     "osap": "ST. LAWRENCE COLLEGE",
-    "psis": "St. Lawrence College of Applied Arts and Technology"
+    "psis": "St. Lawrence College of Applied Arts and Technology",
+    "pfos": "SLAW"
    },
    "language": null,
    "language_source": null,

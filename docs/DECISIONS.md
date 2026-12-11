@@ -425,3 +425,39 @@ Full rules and the permission log: [permissions.md](permissions.md).
   1,600 px because at 1,600 the margin beside a 1,320 px page is 140 px, too narrow for the labels.
 - Checks: `tests/e2e/long-pages-2.spec.js` (rail clear of content and unclipped at 1,760, 1,920 and 2,560 px; folded
   sections open from links; table box opens from its tab).
+
+## Site-wide audit, step 4: college programs (2026-12-10)
+
+Plan: [plans/audit-2026-12-10.md](plans/audit-2026-12-10.md) §F (F3, F5, F6 and the bridge). Data half (F2) landed
+earlier: `pipeline/college_programs.py`, `site/data/college-programs.json`.
+
+- **Approved is not offered.** The Ministry's file lists what each college may offer. It has no campus, intake,
+  delivery or student count, so each college page and the search page say so, in fixed wording ("Programs the
+  Ministry has approved for this college (list of November 2026). Check the college's own site for current intakes,
+  campus, delivery and admission requirements."), and link the college's own site. Nothing is said to be "offered".
+- **The seven programs with MTCU code NA are kept.** They are real credit programs the Ministry has not given a
+  code yet; only rows with no credential (basic skills, non-credit) are left out of every student-facing list.
+  Nothing is joined on the missing code.
+- **No join to OSAP by program (spec F4).** The OSAP by-program sheets carry program names, not MTCU codes, so a
+  join would be a match on names: inference. Not built. Program standards link-outs (ontario.ca refuses automated
+  reading) are not built either.
+- **No program-level links to ontariocolleges.ca.** Its terms forbid reuse. The Programs section links only the
+  college's own website (a test asserts no `ontariocolleges.ca` link inside it).
+- **Field mix is a share of approved programs, never of students.** Counts and percent of the college's approved
+  credit programs by 2-digit CIP family, listed A to Z by family title (never by size, so it can't read as a
+  ranking). The official series titles are Statistics Canada's CIP Canada 2021, Version 1.0 classification structure
+  (the CSV files on statcan.gc.ca, English and French, Statistics Canada Open Licence), a source of its own
+  (`statcan-cip-2021`, `pipeline/cip_titles.py`); no title is inferred from the programs. The Ministry's file uses
+  series (46 Construction trades, 47 Mechanic and repair technologies, 48 Precision production, 21, 28) that the
+  table-metadata titles already in `ps_detail.CIP_SERIES` (universities) do not have, so the college block reads
+  the classification file instead. A series in the program list with no official title stops the build (the first
+  build did stop, on 21, 28, 46, 47 and 48). The page links both sources (`#src-college-programs`, `#src-statcan-cip-2021`).
+- **Program search: region filter is by college.** A program row has no campus, so filtering by city or region
+  would imply where it is taught. The filter is the college (24 of them); credential is the other filter.
+  Sorts: A to Z and Nearest only (a test asserts the option list exactly). Nearest measures a straight line from
+  the browser's own location (never stored or sent) to the college's closest campus pin; a college with no
+  pin yet comes last. "Nearest to a chosen high school" is not built.
+- **Programs show in each credential group, collapsed.** A `<details>` per credential with a count in its summary;
+  the first is open. The titles stay in the page for search engines and Ctrl-F.
+- **French:** credential and field labels use the Ministry's French columns; the program title (APS Title) is English
+  only and shown as published. Strings are machine translated and unreviewed.
