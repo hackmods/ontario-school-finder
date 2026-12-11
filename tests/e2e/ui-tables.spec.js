@@ -58,3 +58,34 @@ test("search filter rows show what they filter, in both languages", async ({ pag
   await page.goto("/fr/search/?q=Toronto");
   await expect(page.locator(".filter-row > .filter-label").first()).toHaveText("Niveau");
 });
+
+// Flush after the audit merge: on a phone, opening every box (Sources included) never widens the page, and a school
+// year in a table cell, a heading or a source label stays on one line. The Sources box on college and university pages
+// pushed the page 16 px wide, and year cells in three tables broke at the hyphen.
+test("phones: opened boxes keep the page width, and years in tables never split", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const lang of ["", "/fr"]) {
+    for (const p of ["/college/niagara-college/", "/university/algoma-university/", "/board/B66150/", "/school/000078/"]) {
+      await page.goto(lang + p);
+      const res = await page.evaluate(() => {
+        document.querySelectorAll("details").forEach((d) => (d.open = true));
+        const split = [];
+        document.querySelectorAll("main th, main td, main .src-row .p").forEach((el) => {
+          if (!el.offsetParent) return;
+          const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            for (const m of n.data.matchAll(/(?:19|20)\d{2}[-‑]\d{2}/g)) {
+              const r = document.createRange();
+              r.setStart(n, m.index);
+              r.setEnd(n, m.index + m[0].length);
+              if (new Set([...r.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top))).size > 1) split.push(m[0]);
+            }
+          }
+        });
+        return { spill: document.documentElement.scrollWidth - document.documentElement.clientWidth, split };
+      });
+      expect(res.spill, lang + p).toBeLessThanOrEqual(1);
+      expect(res.split, lang + p).toEqual([]);
+    }
+  }
+});

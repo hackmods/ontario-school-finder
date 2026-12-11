@@ -1343,7 +1343,7 @@ a.ref:hover { color: var(--brand); border-color: var(--brand-soft); }
 /* below 900 px: two tiles a row, and an odd last tile takes the whole row instead of leaving half of it empty */
 @media (max-width: 899px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } .stat-strip > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 /* A8: a school year in a table's row heading never breaks at its hyphen ("2021-" / "22") */
-th.yr { white-space: nowrap; }
+th.yr, td.yr { white-space: nowrap; }
 /* a state badge inside a note can be a short sentence ("Not shown: two schools share this name in the source"): let it wrap */
 .note .badge { white-space: normal; }
 
@@ -1624,3 +1624,6 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 @media (max-width: 640px) { .filter-row { grid-template-columns: minmax(0, 1fr); } .filter-row > .filter-label { padding-top: 0; } }
 /* the three-column cards from 1,800 px are about 306 px: a little smaller type and padding keeps a five-column table inside */
 @container (max-width: 340px) { .table-wrap > table:not(.mini) { font-size: .78rem; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > * { padding-left: 4px; padding-right: 4px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :first-child { padding-left: 8px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :last-child { padding-right: 8px; } }
+/* a source label such as "table 37-10-0281-01, Ontario, two years after graduation" wraps at its spaces on a phone
+   (its years are non-breaking already: nobreak_years); kept on one line it pushed the page 16 px wide */
+@media (max-width: 640px) { .src-row .p.nowrap { white-space: normal; } }

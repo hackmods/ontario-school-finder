@@ -382,10 +382,11 @@ class Site:
         self.env.filters["date_text"] = date_text
         # an email may break after the @ and nowhere else (it was breaking mid-word: "...on.c" / "a")
         # a source id in a pill may wrap in a narrow table, but never inside its year ("sif-2021-22", "eqao-g3-2025-26")
-        self.env.filters["id_years"] = lambda v: Markup(re.sub(r"(\d{4}-\d{2}(?:\d{2})?)\b", r'<span class="nowrap">\1</span>', str(escape(v or ""))))
+        self.env.filters["id_years"] = lambda v: Markup(re.sub(r"\b((?:19|20)\d{2}-\d{2}(?:\d{2})?)\b", r'<span class="nowrap">\1</span>', str(escape(v or ""))))
         self.env.filters["wbr_at"] = lambda v: Markup("<wbr>@").join(escape(p) for p in str(v or "").split("@"))
-        # a school year ("2024-25") or a span ("2011-12 to 2024-25") that never breaks at its hyphen (U+2011)
-        self.env.filters["nobreak_years"] = lambda v: re.sub(r"(\d{4})-(\d{2}(?:\d{2})?)\b", "\\1\u2011\\2", str(v or ""))
+        # a school year ("2024-25", "2019-2020") or a span ("2011-12 to 2024-25") that never breaks at its hyphen
+        # (U+2011); 19xx/20xx only, so a StatCan table number such as 37-10-0281-01 keeps its plain hyphens
+        self.env.filters["nobreak_years"] = lambda v: re.sub(r"\b((?:19|20)\d{2})-(\d{2}(?:\d{2})?)\b", "\\1\u2011\\2", str(v or ""))
         # an ISO date as the site writes dates elsewhere ("December 3, 2026"); anything else passes through
         self.env.filters["long_date"] = lambda v: human_date(v) if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v) else (v or "")
         self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)

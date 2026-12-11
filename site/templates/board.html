@@ -196,7 +196,7 @@
       <div class="table-wrap"><table>
         <caption>{{ _("Paper-based EQAO results: board median and Ontario median") }}</caption>
         <thead><tr><th scope="col">{{ _("Assessment") }}</th><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Board median") }}</th><th scope="col" class="n">{{ _("Schools") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th></tr></thead>
-        <tbody>{% for r in medians_paper %}{% for row in r.rows %}<tr><th scope="row">{{ _(r.grade) }} {{ _(r.subject) }}</th><td>{{ row.year }}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ row.board_n }}</td><td class="n">{{ pct(row.province_median) }}</td></tr>{% endfor %}{% endfor %}</tbody>
+        <tbody>{% for r in medians_paper %}{% for row in r.rows %}<tr><th scope="row">{{ _(r.grade) }} {{ _(r.subject) }}</th><td class="yr">{{ row.year }}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ row.board_n }}</td><td class="n">{{ pct(row.province_median) }}</td></tr>{% endfor %}{% endfor %}</tbody>
       </table></div>
     </details>
     {% endif %}

@@ -18,13 +18,13 @@
     <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
       {% if p.key == "all" %}
       <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Own campuses") }}</th><th scope="col" class="n">{{ _("Partner campuses") }}</th>{% if tv.any_other %}<th scope="col" class="n">{{ _("Other sites") }}</th>{% endif %}<th scope="col" class="n">{{ _("Students") }}</th></tr></thead>
-      <tbody>{% for r in tv.years|reverse %}<tr><th scope="row">{{ r.year }}</th>
+      <tbody>{% for r in tv.years|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th>
         {% if r.split %}<td class="n" data-label="{{ _('Own campuses') }}">{{ r.own|num }}</td><td class="n" data-label="{{ _('Partner campuses') }}">{{ r.partner|num }}</td>{% if tv.any_other %}<td class="n" data-label="{{ _('Other sites') }}">{{ r.other|num }}</td>{% endif %}
         {% else %}<td class="n muted" data-label="{{ _('Own campuses') }}">—</td><td class="n muted" data-label="{{ _('Partner campuses') }}">—</td>{% if tv.any_other %}<td class="n muted" data-label="{{ _('Other sites') }}">—</td>{% endif %}{% endif %}
         <td class="n" data-label="{{ _('Students') }}">{{ count(r.total) }}</td></tr>{% endfor %}</tbody>
       {% else %}
       <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ p.label }}</th></tr></thead>
-      <tbody>{% for r in p.rows|reverse %}<tr><th scope="row">{{ r.year }}</th><td class="n" data-label="{{ p.label }}">{{ count(r.value) }}</td></tr>{% endfor %}</tbody>
+      <tbody>{% for r in p.rows|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n" data-label="{{ p.label }}">{{ count(r.value) }}</td></tr>{% endfor %}</tbody>
       {% endif %}
     </table></div></details>
     {% if p.key == "all" and not tv.all_split %}<p class="small muted" style="margin:6px 0 0">{{ _("A dash means the Ministry’s file has no usable campus detail for that year (a count under 10, or campus counts that don’t add up to the college’s total), so only the total is shown.") }}</p>{% endif %}

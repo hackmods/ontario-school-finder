@@ -611,3 +611,14 @@ person to read ontario.ca (J5, J10); nothing was built for them.
     prefix. The new `id_years` filter keeps the year in one piece, because Chrome will break inside "2021-22".
   - The UI pass had moved the chart size switch from 460 px to 600 px by mistake, so a 360-wide chart was drawn at 1.5×
     in a 600 px card. It is back at 460 px.
+- **Flush after the merge (phones).** A sweep of 18 page types at five widths, in English and French, found two more
+  places where the stacks met badly:
+  - On a phone, opening Sources on a college or university page pushed the page 16 px wide. A long label such as
+    "table 37-10-0281-01, Ontario, two years after graduation" was kept on one line; it now wraps at its spaces below
+    640 px.
+  - Years in three tables (college enrolment by year, paper-era EQAO on school and board pages) and the "Students,
+    fall 2024-25" heading broke at the hyphen. They now use the `yr` class and `nobreak_years`.
+  - The year helpers now match only 19xx/20xx years, so StatCan table numbers keep their plain hyphens.
+  - Checked by the phone test in `tests/e2e/ui-tables.spec.js`.
+  - Not changed: wide tables still scroll inside their box on a phone (by design), and dates in running text may
+    still wrap.
