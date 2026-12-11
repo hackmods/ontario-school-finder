@@ -236,7 +236,7 @@ test.describe("private schools: a directory, kept apart", () => {
 
   test("the directory lists places first and finds a school by name; search and Compare never include private schools", async ({ page }) => {
     await page.goto("/private-schools/");
-    await expect(page.locator(".note").first()).toContainText("No test results");
+    await expect(page.locator(".note").first()).toContainText("Test results, enrolment, class sizes");
     await expect(page.locator('.note a[href="/guides/ap-ib-schools/#private"]')).toHaveCount(1);
     await expect(page.locator("[data-filter-reveal]")).toBeHidden();
     await page.fill("[data-filter-input]", "3sixty");
