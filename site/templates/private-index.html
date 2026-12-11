@@ -7,11 +7,10 @@
   <p class="lede" style="margin:0">{{ _("A plain directory of the {n} private schools in the Ministry of Education’s list, so you can see what else is near you. It is separate from the rest of this site on purpose.", n=total|num) }}</p>
 </div></div>
 <section class="block"><div class="wrap">
-  <div class="note" style="max-width:86ch">{{ icon("info") }}<div>
-    <p>{{ _h('<strong>What you will and won’t find here.</strong> Name, place, level, whether the school offers credits toward the Ontario Secondary School Diploma ({n} do), and its website. No test results, enrolment, class sizes or student background: the Ministry publishes none of these for private schools, and private schools don’t have to write the Grade 3, 6 and 9 EQAO assessments.', n=n_ossd|num) }}</p>
-    <p>{{ _h('The Ministry does not fund, license, accredit or oversee the operation of private schools, and inspects only private high schools that offer, or have applied to offer, diploma credits. <a href="{url}" rel="noopener">What the Ministry says about private schools</a>.', url="https://www.ontario.ca/page/private-schools") }}</p>
-    <p>{{ _h('The Ministry’s list also includes First Nation schools that grant diploma credits. They are not private schools, so they are not in this directory: <a href="{url}">First Nation schools</a> have pages of their own.', url=u('/first-nation-schools/')) }}</p>
-    <p>{{ _h('Where a private school is on the College Board’s AP Course Ledger or the IB Schools of Ontario member list, its page names its AP courses or IB programmes. <a href="{url}">Private schools with AP or IB</a>.', url=u('/guides/ap-ib-schools/') ~ '#private') }}</p>
+  <div class="note note-lines" style="max-width:86ch">{{ icon("info") }}<div>
+    <p>{{ _h('<strong>What’s here.</strong> Name, place, level, whether the school offers credits toward the Ontario Secondary School Diploma ({n} do), its website, and <a href="{apib}">AP or IB</a> where a public list names them.', n=n_ossd|num, apib=u('/guides/ap-ib-schools/') ~ '#private') }}</p>
+    <p>{{ _h('<strong>What’s not.</strong> Test results, enrolment, class sizes or student background: the Ministry publishes none for private schools, which don’t have to write the Grade 3, 6 and 9 EQAO assessments. First Nation schools on the Ministry’s list are not private schools: <a href="{url}">they have pages of their own</a>.', url=u('/first-nation-schools/')) }}</p>
+    <p>{{ _h('<strong>Why.</strong> The Ministry doesn’t fund, license, accredit or oversee private schools, and inspects only high schools that offer, or have applied to offer, diploma credits. <a href="{url}" rel="noopener">What the Ministry says about private schools</a>.', url="https://www.ontario.ca/page/private-schools") }}</p>
   </div></div>
 </div></section>
 <section class="block" data-filter><div class="wrap">
