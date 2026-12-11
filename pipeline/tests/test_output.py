@@ -10,6 +10,8 @@ from shapely.geometry import Point, shape
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "site" / "data"
 
+from pipeline import sources as sources_mod  # noqa: E402
+
 pytestmark = pytest.mark.skipif(not (DATA / "meta.json").exists(), reason="site/data not built yet")
 
 # The brief hoped for 98%. The measured agreement between Ministry postal codes and Statistics
@@ -209,7 +211,7 @@ def test_student_experience_keeps_withheld_and_levels_apart(schools):
 
 def test_sources_record_licence_status_period_and_retrieval_separately(sources):
     for sid, x in sources.items():
-        assert x["licence_status"] in ("open", "no-licence-stated", "pending-permission", "link-only", "facts-only", "unavailable"), sid
+        assert x["licence_status"] in sources_mod.LICENCE_STATUS, sid
         assert "year" in x and "retrieved" in x and "release" in x
     assert sources["nutrition-2017-12"]["historical"] is True
     assert sources["sif-2024-25"]["release"] == "preliminary"
@@ -218,6 +220,27 @@ def test_sources_record_licence_status_period_and_retrieval_separately(sources):
     # AP and IB lists: only which schools offer the program is copied (no licence stated)
     assert sources["ap-ledger-2026-27"]["licence_status"] == "facts-only"
     assert sources["ibso-schools"]["licence_status"] == "facts-only"
+    # audit of 2026-12-10 (E2): OSAP rates are Crown material for non-commercial use, except the 2021 files, which link
+    # the OGL; the regulation is legal material
+    assert sources["osap-default-2023-colleges"]["licence_status"] == "crown-ontario-nc"
+    assert sources["osap-default-2021-colleges"]["licence_status"] == "open"
+    assert sources["reg-261-19-table-1"]["licence_status"] == "legal-material"
+
+
+def test_no_non_commercial_figure_in_an_open_download(sources):
+    """I7: no crown-* or licensed-agreement source feeds a CSV in /data/downloads/ (all are offered under open licences).
+    Every source id a download cites (source_id, *_source_ids, sources columns) is checked."""
+    import csv
+    bad = []
+    for p in sorted((DATA / "downloads").glob("*.csv")):
+        if p.name == "sources.csv":
+            continue
+        with p.open(encoding="utf-8") as fh:
+            r = csv.DictReader(fh)
+            cols = [c for c in r.fieldnames if c == "source_id" or c.endswith("_source_ids")]
+            ids = {i for row in r for c in cols for i in (row[c] or "").split() if i in sources}
+        bad += [(p.name, i) for i in sorted(ids) if sources[i]["licence_status"] in sources_mod.NON_COMMERCIAL]
+    assert not bad, bad
 
 
 def test_ap_and_ib_reach_school_records_the_index_and_the_csv(schools):

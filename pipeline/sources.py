@@ -12,6 +12,10 @@ STATCAN = ("Statistics Canada Open Licence", "https://www.statcan.gc.ca/en/refer
 OGL_CA = ("Open Government Licence – Canada", "https://open.canada.ca/en/open-government-licence-canada")
 KINGS_PRINTER = ("Reproduced under the King's Printer for Ontario's permission (© King's Printer for Ontario, 2019; not an official version)",
                  "https://www.ontario.ca/page/copyright-information")
+# ontario.ca's copyright terms: materials may be reproduced for non-commercial purposes, unchanged, with credit and the
+# Crown copyright acknowledged (docs/permissions.md). Not an open licence.
+CROWN_ON_NC = ("© King's Printer for Ontario. Reproduced for non-commercial use, unchanged, under ontario.ca's copyright terms (not an open licence)",
+               "https://www.ontario.ca/page/copyright-information")
 
 # What a source's terms let us do. Public availability alone is not permission to republish.
 LICENCE_STATUS = {
@@ -21,7 +25,17 @@ LICENCE_STATUS = {
     "link-only": "Linked, not copied (no licence to republish)",
     "facts-only": "Facts from a public list, no licence stated: only which schools offer the program is copied",
     "unavailable": "Not available to download",
+    # Crown material that is not open data (audit of 2026-12-10, docs/permissions.md). Figures are shown as published, with
+    # the credit line, never in a download labelled with an open licence (pipeline/tests/test_output.py, I7).
+    "crown-ontario-nc": "© King’s Printer for Ontario: reproduced for non-commercial use, as published",
+    "crown-canada-nc": "© Government of Canada: reproduced for non-commercial use, as published",
+    "legal-material": "Ontario law: reproduced accurately, © King’s Printer for Ontario",
+    "licensed-agreement": "Used under the publisher’s licence agreement",
+    "permission-granted": "Used with the publisher’s written permission (docs/permissions.md)",
 }
+
+# statuses whose figures never go in a download labelled with an open licence
+NON_COMMERCIAL = {"crown-ontario-nc", "crown-canada-nc", "licensed-agreement"}
 
 DATA_ON = "https://data.ontario.ca/dataset/"
 
@@ -298,7 +312,7 @@ DATASETS: dict[str, dict] = {
         "licence": KINGS_PRINTER,
         "used_for": "The First Nation schools a student can attend under the Reciprocal Education Approach, with the community each is listed for. Transcribed by hand (e-Laws refuses automated reading); not an official version.",
         "status": "used",
-        "licence_status": "open",
+        "licence_status": "legal-material",
         "cadence": "When the regulation is amended",
     },
     "ap_ledger": {
@@ -402,10 +416,10 @@ DATASETS: dict[str, dict] = {
         "title": "OSAP default rates and Repayment Assistance Plan usage rates",
         "publisher": "Ontario Ministry of Colleges and Universities (OSAP)",
         "landing": "https://osap.gov.on.ca/OSAPPortal/en/PlanYourEducation/ChooseaCareerSchoolProgram/POCONT1_096897",
-        "licence": ("No licence stated (© King's Printer for Ontario). Published openly by OSAP for students choosing a school; used with the site owner's approval", "https://osap.gov.on.ca/OSAPPortal/en/PlanYourEducation/ChooseaCareerSchoolProgram/POCONT1_096897"),
+        "licence": CROWN_ON_NC,
         "used_for": "Added for families: the share of each college's and university's former OSAP borrowers in default on their student loans, and the share who used the Repayment Assistance Plan, next to the rates for all Ontario colleges or universities (2021 to 2023), and the 2023 rates by program (colleges) or program area (universities).",
         "status": "used",
-        "licence_status": "no-licence-stated",
+        "licence_status": "crown-ontario-nc",
         "cadence": "Yearly",
     },
     "bps_energy": {
@@ -473,7 +487,7 @@ DATASETS: dict[str, dict] = {
         "licence": ("Ontario.ca terms of use (not an open licence)", "https://www.ontario.ca/page/terms-use"),
         "used_for": "Skipped: the only per-university graduation rates (2016-17 to 2018-19, posted May 2021 and not updated) are published under Ontario.ca's terms of use, not the Open Government Licence, and its earnings and experiential-learning metrics have no values. University pages link to it instead of copying it.",
         "status": "skipped",
-        "licence_status": "link-only",
+        "licence_status": "crown-ontario-nc",  # the catalogue record's licence is "ontario.ca-tou" (CKAN package_show, 2026-12-10)
         "cadence": "Not updated since May 2021",
     },
     "college_programs": {
@@ -947,9 +961,9 @@ OSAP_RESOURCES = [
     dict(id="osap-default-2022-colleges", year="2022", type="college", label="2022, colleges", url=OSAP_URL.format("POCONT1_086430"), sheet="Colleges by Institution"),
     dict(id="osap-default-2022-universities", year="2022", type="university", label="2022, universities", url=OSAP_URL.format("POCONT1_086428"), sheet="Universities by Institution"),
     dict(id="osap-default-2021-colleges", year="2021", type="college", label="2021, colleges", url=OSAP_URL.format("POCONT1_075904"), sheet="Colleges by Institution",
-         note="The 2021 page links the Open Government Licence – Ontario."),
+         note="The 2021 page links the Open Government Licence – Ontario.", licence=OGL_ON, licence_status="open"),
     dict(id="osap-default-2021-universities", year="2021", type="university", label="2021, universities", url=OSAP_URL.format("POCONT1_075902"), sheet="Universities by Institution",
-         note="The 2021 page links the Open Government Licence – Ontario."),
+         note="The 2021 page links the Open Government Licence – Ontario.", licence=OGL_ON, licence_status="open"),
 ]
 # By program (colleges) or program area (universities) within each institution (latest year only)
 OSAP_PROGRAM_RESOURCES = [
