@@ -230,7 +230,8 @@ a > .badge-count { margin-left: 8px; } /* the header nav and the phone menu (fle
 .mobile-menu.open { display: block; }
 .mobile-menu nav { display: grid; padding: 8px var(--gutter) 16px; }
 html.menu-open { overflow: hidden; }
-html.menu-open body { overflow: hidden; }
+/* only the root is locked: overflow on body would make it the sticky header's scroll container, and a menu opened
+   after scrolling down would open with the header, far above the screen */
 .menu-scrim { position: fixed; inset: 0; z-index: 39; background: rgb(0 0 0 / .32); border: 0; padding: 0; margin: 0; cursor: pointer; }
 .menu-scrim[hidden] { display: none; }
 html.menu-open .compare-tray { visibility: hidden; } /* it sits above the header layer and would float over the menu */
@@ -1299,7 +1300,7 @@ a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; co
 /* A1: the section tabs wrap onto a second line on wide screens instead of hiding "Questions" and "Sources" past
    an edge with no scrollbar; narrower screens keep the sideways strip, with fade edges and arrow buttons */
 @media (min-width: 1200px) { .subnav .wrap { flex-wrap: wrap; overflow: visible; } }
-.subnav.is-static { position: relative; }
+.subnav.is-static { position: relative; top: auto; }  /* relative only anchors the arrows */
 .subnav-arrow { display: none; position: absolute; top: 0; bottom: 0; z-index: 2; width: 44px; border: 0; padding: 0; background: none; color: var(--ink-2); cursor: pointer; }
 .subnav-arrow svg { width: 18px; height: 18px; }
 .subnav-arrow:hover { color: var(--brand); }
@@ -1343,7 +1344,7 @@ a.ref:hover { color: var(--brand); border-color: var(--brand-soft); }
 /* below 900 px: two tiles a row, and an odd last tile takes the whole row instead of leaving half of it empty */
 @media (max-width: 899px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } .stat-strip > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 /* A8: a school year in a table's row heading never breaks at its hyphen ("2021-" / "22") */
-th.yr { white-space: nowrap; }
+th.yr, td.yr { white-space: nowrap; }
 /* a state badge inside a note can be a short sentence ("Not shown: two schools share this name in the source"): let it wrap */
 .note .badge { white-space: normal; }
 
@@ -1624,3 +1625,6 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 @media (max-width: 640px) { .filter-row { grid-template-columns: minmax(0, 1fr); } .filter-row > .filter-label { padding-top: 0; } }
 /* the three-column cards from 1,800 px are about 306 px: a little smaller type and padding keeps a five-column table inside */
 @container (max-width: 340px) { .table-wrap > table:not(.mini) { font-size: .78rem; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > * { padding-left: 4px; padding-right: 4px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :first-child { padding-left: 8px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :last-child { padding-right: 8px; } }
+/* a source label such as "table 37-10-0281-01, Ontario, two years after graduation" wraps at its spaces on a phone
+   (its years are non-breaking already: nobreak_years); kept on one line it pushed the page 16 px wide */
+@media (max-width: 640px) { .src-row .p.nowrap { white-space: normal; } }

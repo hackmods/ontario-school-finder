@@ -85,7 +85,7 @@
     <h2>{{ _("Campuses") }} <span class="badge">{{ campuses|length }}</span></h2>
     <p class="block-intro">{{ _("As the Ministry of Colleges and Universities names them in its enrolment file, with each campus’s full-time students in fall {year}. Partner campuses are run with a private college that teaches the {type}’s programs; affiliated colleges are separate institutions whose students the Ministry counts here.", year=ps_meta.latest_year, type=_("college") if college else _("university")) }}</p>
     <div class="table-wrap"><table class="ps-campuses">
-      <thead><tr><th scope="col">{{ _("Campus") }}</th><th scope="col">{{ _("Address") }}</th><th scope="col" class="n">{{ _("Students, fall {year}", year=ps_meta.latest_year) }}</th></tr></thead>
+      <thead><tr><th scope="col">{{ _("Campus") }}</th><th scope="col">{{ _("Address") }}</th><th scope="col" class="n">{{ _("Students, fall {year}", year=ps_meta.latest_year)|nobreak_years }}</th></tr></thead>
       <tbody>
       {% for c in campuses %}
         <tr{% if c.status != "open" %} class="muted"{% endif %}>

@@ -611,3 +611,27 @@ person to read ontario.ca (J5, J10); nothing was built for them.
     prefix. The new `id_years` filter keeps the year in one piece, because Chrome will break inside "2021-22".
   - The UI pass had moved the chart size switch from 460 px to 600 px by mistake, so a 360-wide chart was drawn at 1.5×
     in a 600 px card. It is back at 460 px.
+- **Flush after the merge (phones).** A sweep of 18 page types at five widths, in English and French, found two more
+  places where the stacks met badly:
+  - On a phone, opening Sources on a college or university page pushed the page 16 px wide. A long label such as
+    "table 37-10-0281-01, Ontario, two years after graduation" was kept on one line; it now wraps at its spaces below
+    640 px.
+  - Years in three tables (college enrolment by year, paper-era EQAO on school and board pages) and the "Students,
+    fall 2024-25" heading broke at the hyphen. They now use the `yr` class and `nobreak_years`.
+  - The year helpers now match only 19xx/20xx years, so StatCan table numbers keep their plain hyphens.
+  - Checked by the phone test in `tests/e2e/ui-tables.spec.js`.
+  - Not changed: wide tables still scroll inside their box on a phone (by design), and dates in running text may
+    still wrap.
+- **Phone menus (2026-12-11, owner: "glitchy and broken").** A phone audit of 18 page types found three faults on
+  every page type that has them:
+  - The menu opened after scrolling down showed only a grey screen. `html.menu-open body { overflow: hidden }` (#46)
+    made `<body>` a scroll container, so the sticky header, and the menu hanging from it, stuck to `<body>` and went
+    back to the top of the page. Only the root is locked now, which still holds the page still. Real taps keep the
+    page where it was. Focus moves back to the button without scrolling (`preventScroll`).
+  - On board and city pages, the "On this page" bar sat 76 px low, over the first cards. #58 made
+    `.subnav.is-static` `position: relative` (for its arrows), and the sticky `top` then shifted it; it is `top: auto`
+    now.
+  - On How it works, `revealHash` centred a section it had just opened. A section taller than half the screen now
+    scrolls to its start, so the heading lands under the header and bar (`scroll-padding-top`).
+  - Checked by `tests/e2e/phone-menus.spec.js`. iPhone Safari is a person's check: older versions ignore a
+    root-only scroll lock, so the page may move behind the menu there, but the menu itself now always shows.

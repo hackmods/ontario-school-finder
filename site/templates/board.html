@@ -196,7 +196,7 @@
       <div class="table-wrap"><table>
         <caption>{{ _("Paper-based EQAO results: board median and Ontario median") }}</caption>
         <thead><tr><th scope="col">{{ _("Assessment") }}</th><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Board median") }}</th><th scope="col" class="n">{{ _("Schools") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th></tr></thead>
-        <tbody>{% for r in medians_paper %}{% for row in r.rows %}<tr><th scope="row">{{ _(r.grade) }} {{ _(r.subject) }}</th><td>{{ row.year }}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ row.board_n }}</td><td class="n">{{ pct(row.province_median) }}</td></tr>{% endfor %}{% endfor %}</tbody>
+        <tbody>{% for r in medians_paper %}{% for row in r.rows %}<tr><th scope="row">{{ _(r.grade) }} {{ _(r.subject) }}</th><td class="yr">{{ row.year }}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ row.board_n }}</td><td class="n">{{ pct(row.province_median) }}</td></tr>{% endfor %}{% endfor %}</tbody>
       </table></div>
     </details>
     {% endif %}
@@ -273,9 +273,9 @@
         <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School") }}</button></th>
         <th scope="col" data-sort="text"><button type="button">{{ _("City or town") }}</button></th>
         <th scope="col">{{ _("Grades") }}</th>
-        <th scope="col" class="n" data-sort="num"><button type="button">{{ _("Students") }}{% if table.enrol_year %}<small>{{ table.enrol_year }}</small>{% endif %}</button></th>
+        <th scope="col" class="n" data-sort="num"><button type="button">{{ _("Students") }}{% if table.enrol_year %}<small>{{ table.enrol_year|nobreak_years }}</small>{% endif %}</button></th>
         {% for a in lv.cols %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _(table.labels[a][0]) }}<small>{{ _(table.labels[a][1]) }}</small></button></th>{% endfor %}
-        {% if lv.key == "elementary" %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _("Primary class size") }}{% if table.class_year %}<small>{{ table.class_year }}</small>{% endif %}</button></th>{% endif %}
+        {% if lv.key == "elementary" %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _("Primary class size") }}{% if table.class_year %}<small>{{ table.class_year|nobreak_years }}</small>{% endif %}</button></th>{% endif %}
         {% if table.has_capacity %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _("Capacity") }}<small>{{ _("board plan") }}</small></button></th>
         <th scope="col" class="n" data-sort="num"><button type="button">{{ _("Full") }}</button></th>{% endif %}
       </tr></thead>
