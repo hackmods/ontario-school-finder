@@ -401,6 +401,52 @@ def _fsa_from_mirror(res: dict):
     return gdf.set_crs(config.GEO_CRS, allow_override=True)
 
 
+def load_fsa_land_area() -> dict[str, float]:
+    """Land area (km²) of each Ontario FSA, from the boundary file's own LANDAREA attribute.
+
+    The Census Profile API leaves land area and density blank for FSAs (every FSA page showed "— per km²"), but
+    Statistics Canada's boundary file carries LANDAREA for each one. The official zip is blocked for automated
+    download, so this asks the same mirror for the attribute alone (no geometry: one small request)."""
+    res = sources.FSA_RESOURCE
+    raw = config.RAW / "fsa-landarea-2021.mirror.json"
+    if not raw.exists():
+        meta = fetch.get_json(res["mirror"], params={"f": "json"})
+        require_columns(res["id"] + " (mirror)", [f["name"] for f in meta.get("fields", [])], ["CFSAUID", "PRUID", "LANDAREA"])
+        js = fetch.get_json(res["mirror"] + "/query", params={
+            "where": "PRUID='35'", "outFields": "CFSAUID,LANDAREA", "returnGeometry": "false", "f": "json",
+            "orderByFields": "CFSAUID", "resultRecordCount": 2000,
+        })
+        if "error" in js:
+            raise SourceUnavailable(f"fsa-boundary-2021 mirror land area query failed: {js['error']}")
+        table = {f["attributes"]["CFSAUID"]: f["attributes"]["LANDAREA"] for f in js.get("features", [])}
+        if len(table) < 500:
+            raise SourceUnavailable(f"fsa-boundary-2021 mirror returned land area for only {len(table)} Ontario FSAs")
+        raw.write_text(json.dumps(table), encoding="utf-8")
+    table = json.loads(raw.read_text(encoding="utf-8"))
+    bad = sorted(f for f, v in table.items() if not isinstance(v, (int, float)) or v <= 0)
+    if bad:
+        raise SchemaChanged(f"fsa-boundary-2021: LANDAREA is not a positive number of km² for {bad[:5]}")
+    return {str(f).upper(): float(v) for f, v in table.items()}
+
+
+def add_density(census_rows: dict, land: dict[str, float]) -> int:
+    """Fill land area and population density where the Census Profile leaves them blank. Density is then
+    population ÷ the boundary file's land area, marked density_calculated so the page says this site worked it out.
+    Returns how many FSAs got a calculated density."""
+    n = 0
+    for f, rec in census_rows.items():
+        la = land.get(f)
+        if not la:
+            continue
+        if rec.get("land_area_km2") is None:
+            rec["land_area_km2"] = round(la, 1)
+        if rec.get("density_per_km2") is None and rec.get("population") is not None:
+            rec["density_per_km2"] = round(rec["population"] / la, 1)
+            rec["density_calculated"] = True
+            n += 1
+    return n
+
+
 # ---------------------------------------------------------------------------
 # 9. Census profile by FSA (Statistics Canada Census Profile SDMX API)
 # ---------------------------------------------------------------------------

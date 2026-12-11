@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Your shortlist") }}</li></ol>
+  <div class="head-row">
+    <div style="min-width:0">
+      <h1>{{ _("Your shortlist") }}</h1>
+      <p class="lede" style="margin:0">{{ _("Schools you are thinking about, kept only in this browser: no account, nothing sent to us. Compare is for side by side; a shortlist is for “maybe”.") }}</p>
+    </div>
+    <div class="head-actions" data-sl-actions hidden>
+      <button class="btn" type="button" data-sl-compare>{{ icon("compare") }}<span>{{ _("Compare these") }}</span></button>
+      <button class="btn btn-ghost" type="button" data-sl-clear>{{ _("Clear the list") }}</button>
+    </div>
+  </div>
+</div></div>
+<section class="block"><div class="wrap">
+  <noscript><div class="note">{{ icon("info") }}<div><p>{{ _("The shortlist needs JavaScript, because it is saved in your browser. Without it you can still open any school page, or write down the school numbers you want to come back to.") }}</p></div></div></noscript>
+  <div data-shortlist-root aria-live="polite"><p class="loading">{{ _("Loading…") }}</p></div>
+  <p class="small muted" style="margin:16px 0 0;max-width:70ch">{{ _("The list is stored in this browser on this device. Clearing your browser data, or using another device, starts a new list.") }}</p>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/shortlist.js') }}"></script>{% endblock %}

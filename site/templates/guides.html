@@ -7,7 +7,7 @@
   <p class="lede" style="margin:0">{{ _("Short answers to the questions the numbers raise, each with its sources.") }}</p>
 </div></div>
 <section class="block"><div class="wrap">
-  <div class="around">
+  <div class="around around-3">
     {% for g in guides %}
     <a class="card guide-card" href="{{ u('/guides/' ~ g.slug ~ '/') }}"><h2>{{ g.title }}</h2><p>{{ g.desc }}</p><span class="guide-go">{{ _("Read the guide") }} {{ icon("chev", "chev") }}</span></a>
     {% endfor %}

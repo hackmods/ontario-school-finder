@@ -178,5 +178,10 @@
   "Couldn’t find school number {list}.": "Impossible de trouver le numéro d’école {list}.",
   "Link copied": "Lien copié",
   "Copy the address bar": "Copiez la barre d’adresse",
-  "Copy link": "Copier le lien"
+  "Copy link": "Copier le lien",
+  "Not shown: two schools in this board share this name in the Ministry’s class-size file, so their rows can’t be told apart.": "Non affiché : deux écoles de ce conseil portent ce nom dans le fichier des effectifs des classes du Ministère, on ne peut donc pas distinguer leurs lignes.",
+  "Program school (French Immersion), most likely": "École de programme (immersion française), très probablement",
+  "In the Ministry’s list since": "Dans la liste du Ministère depuis",
+  "Blank when the list gives its earliest date (1969); not the building’s age": "Vide quand la liste donne sa date la plus ancienne (1969) ; ce n’est pas l’âge du bâtiment",
+  "{name}: not shown. The class lists name schools without a number, and another school in its board has the same name, so neither can be shown.": "{name} : non affiché. Les listes des classes nomment les écoles sans numéro, et une autre école de son conseil porte le même nom : aucune des deux ne peut donc être affichée."
 }

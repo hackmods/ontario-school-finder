@@ -1,21 +1,43 @@
-{#- Sources grouped by publisher and dataset, so the publisher and licence are said once and a yearly
-    dataset is one row with a link per year. Every file keeps its #src-<id> anchor (on the row, or on its
-    year link), which tables and notes on the page link to. -#}
+{#- Sources grouped by publisher and dataset, so the publisher, licence and download date are said once and a
+    yearly dataset is one line with a short link per year (a grade-by-year dataset is a small grid). The whole list
+    sits in a closed box with a one-line summary; app.js opens it when the address points inside it, so every
+    #src-<id> anchor (on the row, or on its year link) that tables and notes link to still lands on a visible row. -#}
 {%- macro source_groups(sources) -%}
+{%- set groups = source_series(sources) %}
+{%- set sm = source_summary(groups) %}
+{%- set has_sif = sm.has_sif %}
+<details class="src-box" data-src-box>
+  <summary>
+    <span class="src-sum"><span class="src-sum-t">{% if sm.files == 1 %}{{ _("Sources: 1 public file") }}{% elif sm.publishers == 1 %}{{ _("Sources: {n} public files from 1 publisher", n=sm.files) }}{% else %}{{ _("Sources: {n} public files from {p} publishers", n=sm.files, p=sm.publishers) }}{% endif %}</span>
+    {%- if sm.first %}<span class="src-sum-d"> · {% if sm.first == sm.last %}{{ _("downloaded {date}", date=sm.first|long_date) }}{% else %}{{ _("downloaded {first} to {last}", first=sm.first|long_date, last=sm.last|long_date) }}{% endif %}</span>{% endif %}</span>
+    <span class="src-sum-more" aria-hidden="true">{{ _("Show") }}</span>
+  </summary>
 <div class="src-groups">
-{%- for g in source_series(sources) %}
+{%- for g in groups %}
   <div class="src-group">
-    <h3 class="src-pub">{{ _(g.publisher) }}{% if g.licence %} · <a href="{{ g.licence[1] }}" rel="noopener">{{ _(g.licence[0]) }}</a>{% endif %}</h3>
+    <h3 class="src-pub">{{ _(g.publisher) }}{% if g.licence %} · <a href="{{ g.licence[1] }}" rel="noopener">{{ _(g.licence[0]) }}</a>{% endif %}{% if g.retrieved %} <span class="src-dl">· {{ _("downloaded {date}", date=g.retrieved|long_date) }}</span>{% endif %}</h3>
+    {%- if g.licence_note %}<p class="small muted src-note">{{ _(g.licence_note) }}</p>{% endif %}
     <ul class="src-list">
     {%- for set in g.sets %}
       {%- if set["items"]|length == 1 %}{% set src = set["items"][0] %}
-      <li id="src-{{ src.source_id }}"><a class="t" href="{{ src.url }}" rel="noopener" data-source-link>{{ src.title }}</a><span class="m">{% if not g.licence %}<a href="{{ src.licence_url }}" rel="noopener">{{ _(src.licence) }}</a> · {% endif %}{% if src.retrieved %}{{ _("retrieved {date}", date=src.retrieved) }} · {% endif %}<span class="tnum">{{ src.source_id }}</span></span></li>
+      <li class="src-row" id="src-{{ src.source_id }}"><a class="t" href="{{ src.url }}" rel="noopener" data-source-link>{{ set.stem }}</a>{% if set.period %}<span class="p nowrap">{{ set.period|nobreak_years }}</span>{% endif %}<span class="m">{% if not g.licence %}<a href="{{ src.licence_url }}" rel="noopener">{{ _(src.licence) }}</a> · {% endif %}{% if src.retrieved and not g.retrieved %}{{ _("downloaded {date}", date=src.retrieved|long_date) }} · {% endif %}<span class="tnum">{{ src.source_id }}</span></span>
+        {%- if has_sif and set.stem.startswith("EQAO Open Data: achievement results") %}<span class="src-why small">{{ _("Earlier years in the charts come from the Ministry’s School information and student demographics files (listed below).") }}</span>{% endif %}</li>
+      {%- elif set.grid %}
+      <li class="src-row src-set src-grid-row"><span class="t">{{ set.stem }}</span><span class="p nowrap">{{ set.period|nobreak_years }}</span>
+        <table class="src-grid">
+          <caption class="visually-hidden">{{ set.stem }}</caption>
+          <thead><tr><td></td>{% for y in set.grid.years %}<th scope="col" class="tnum">{{ y|nobreak_years }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for r in set.grid.rows %}<tr><th scope="row">{{ _(r.label) }}</th>{% for src in r.cells %}<td>{% if src %}<a id="src-{{ src.source_id }}" href="{{ src.url }}" rel="noopener" data-source-link title="{{ src.title }} · {{ src.source_id }}">{{ _("file") }}</a>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table>
+        <span class="m">{{ _("{n} files", n=set["items"]|length) }}{% if set.retrieved and not g.retrieved %} · {{ _("downloaded {date}", date=set.retrieved|long_date) }}{% endif %}</span>
+        {%- if has_sif and set.stem.startswith("EQAO Open Data: achievement results") %}<span class="src-why small">{{ _("Earlier years in the charts come from the Ministry’s School information and student demographics files (listed below).") }}</span>{% endif %}</li>
       {%- else %}
-      <li class="src-set"><span class="t">{{ set.stem }}</span><span class="yrs">{% for src in set["items"] %}<a id="src-{{ src.source_id }}" href="{{ src.url }}" rel="noopener" data-source-link title="{{ src.title }} · {{ src.source_id }}">{{ src.label }}</a>{% endfor %}</span><span class="m">{{ _("{n} files", n=set["items"]|length) }}{% if set.retrieved %} · {{ _("retrieved {date}", date=set.retrieved) }}{% endif %}</span></li>
+      <li class="src-row src-set"><span class="t">{{ set.stem }}</span>{% if set.period %}<span class="p nowrap">{{ set.period|nobreak_years }}</span>{% endif %}<span class="yrs">{% for src in set["items"] %}<a id="src-{{ src.source_id }}" href="{{ src.url }}" rel="noopener" data-source-link title="{{ src.title }} · {{ src.source_id }}">{{ src.short }}</a>{% endfor %}</span><span class="m">{{ _("{n} files", n=set["items"]|length) }}{% if set.retrieved and not g.retrieved %} · {{ _("downloaded {date}", date=set.retrieved|long_date) }}{% endif %}</span></li>
       {%- endif %}
     {%- endfor %}
     </ul>
   </div>
 {%- endfor %}
 </div>
+</details>
 {%- endmacro %}
