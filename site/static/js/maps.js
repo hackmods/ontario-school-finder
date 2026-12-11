@@ -52,14 +52,14 @@ export function lazyMap(container, opts, onReady) {
   const fallback = container.parentElement.querySelector("[data-map-fallback]");
   const start = async () => {
     if (!webglOK()) {
-      if (fallback) fallback.innerHTML = `<div>${t("This browser can’t draw the interactive map (WebGL is off). Everything else on the page still works.")}</div>`;
+      if (fallback) fallback.innerHTML = `<div class="map-msg">${t("This browser can’t draw the interactive map (WebGL is off). Everything else on the page still works.")}</div>`;
       return;
     }
     let gl;
     try {
       gl = await loadMapLib();
     } catch {
-      if (fallback) fallback.innerHTML = `<div>${t("The map couldn’t load. Check your connection and refresh.")}</div>`;
+      if (fallback) fallback.innerHTML = `<div class="map-msg">${t("The map couldn’t load. Check your connection and refresh.")}</div>`;
       return;
     }
     const map = new gl.Map({

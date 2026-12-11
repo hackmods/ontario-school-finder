@@ -679,7 +679,7 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 @media (max-width: 600px) { .crumbs li[aria-current="page"] { display: none; } }
 .site-footer li a { min-height: 44px; }
 .search-sm .search-box input { min-height: 44px; }
-.facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px 20px; }
+.facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px 20px; }
 @media (max-width: 640px) {
   .stack-table thead { display: none; }
   .stack-table tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -750,19 +750,60 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
   .ctx-table tbody td::before { content: attr(data-label); display: block; font-size: .74rem; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; }
 }
 
-/* sources: grouped by publisher, compact cards in a grid */
+/* sources: a closed box with a one-line summary; inside, grouped by publisher (licence and download date said
+   once), one line per dataset (title, period, short year links), a grade-by-year grid for EQAO's questionnaires */
+.src-box { border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); }
+.src-box > summary { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; min-height: 48px; padding: 10px 16px; cursor: pointer; list-style: none; font-weight: 600; }
+.src-box > summary::-webkit-details-marker { display: none; }
+.src-box > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(-45deg); transition: transform .15s; }
+.src-box[open] > summary::before { transform: rotate(45deg); }
+.src-box > summary .src-sum-d { color: var(--ink-3); font-weight: 500; }
+.src-box > summary .src-sum-more { color: var(--brand); font-size: .86rem; }
+.src-box[open] > summary .src-sum-more { display: none; }
+.src-box > summary:hover .src-sum-t { text-decoration: underline; text-underline-offset: 3px; }
+/* sources elsewhere (Compare, First Nation records, EarlyON list): compact tiles in columns */
 .src-groups { display: grid; gap: 20px; }
 .src-pub { font-size: .86rem; font-weight: 650; color: var(--ink-2); letter-spacing: 0; margin: 0 0 8px; }
 .src-pub a { color: inherit; font-weight: 500; }
-/* source tiles flow in columns at their own height (a 2-file tile isn't stretched to match an 8-file one) */
 .src-list { display: block; columns: 340px; column-gap: 8px; }
 .src-list li { padding: 10px 14px; min-width: 0; break-inside: avoid; margin: 0 0 8px; }
 .src-list li > .t { font-weight: 650; overflow-wrap: anywhere; }
 .src-list li > .m { display: block; font-size: .8rem; color: var(--ink-3); margin-top: 2px; }
-.src-set .yrs { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 4px; }
-.src-set .yrs a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--brand); font-size: .8rem; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
-.src-set .yrs a:hover { border-color: var(--brand-soft); background: var(--brand-tint); }
-.src-list li:target, .src-set .yrs a:target { outline: 2px solid var(--brand); outline-offset: 2px; background: var(--brand-tint); }
+.src-box .src-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 4px 16px 16px; }
+.src-box .src-group { min-width: 0; }
+.src-box .src-pub { font-size: .86rem; font-weight: 650; color: var(--ink-2); letter-spacing: 0; margin: 0 0 4px; text-wrap: balance; }
+.src-box .src-pub a { color: inherit; font-weight: 500; }
+.src-box .src-pub .src-dl { color: var(--ink-3); font-weight: 500; white-space: nowrap; }
+.src-box .src-note { margin: 0 0 4px; max-width: 75ch; }
+.src-box .src-list { display: block; columns: auto; margin: 0; padding: 0; list-style: none; }
+.src-box .src-list li { margin: 0; padding: 6px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; font-size: .88rem; min-width: 0; }
+.src-box .src-list li:first-child { border-top: 0; }
+.src-box .src-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.src-box .src-row > .t { font-weight: 650; overflow-wrap: anywhere; }
+.src-box .src-row > .p { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: .84rem; }
+.src-box .src-row > .m { font-size: .78rem; color: var(--ink-3); }
+.src-box .src-row > .src-why { flex-basis: 100%; color: var(--ink-3); }
+.src-box .src-set .yrs { display: inline-flex; flex-wrap: wrap; gap: 0 8px; }
+.src-box .src-set .yrs a, .src-grid a { display: inline-flex; align-items: center; min-height: 32px; color: var(--brand); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; text-underline-offset: 3px; }
+.src-box .src-grid { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .8rem; margin: 2px 0; }
+.src-box .src-row > * { min-width: 0; }
+.src-box .src-grid th, .src-grid td { padding: 0 8px 0 0; text-align: left; font-weight: 500; color: var(--ink-3); border: 0; }
+.src-box .src-grid tbody th { color: var(--ink-2); padding-right: 12px; }
+.src-box .src-grid-row { align-items: flex-start; }
+.src-box .src-list li:target, .src-set .yrs a:target, .src-grid a:target { outline: 2px solid var(--brand); outline-offset: 2px; background: var(--brand-tint); border-radius: 4px; }
+/* wide screens: one line per dataset, the columns lined up (dataset · period · files · downloaded/id) */
+@media (min-width: 1100px) {
+  .src-box .src-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(150px, .9fr) minmax(0, 2fr) minmax(120px, .8fr); gap: 0 16px; align-items: baseline; }
+  .src-box .src-row > .t { grid-column: 1; }
+  .src-box .src-row > .p { grid-column: 2; }
+  .src-box .src-row > .yrs, .src-row > .src-grid { grid-column: 3; }
+  .src-box .src-row > .m { grid-column: 4; text-align: right; }
+  .src-box .src-row:not(.src-set) > .m { grid-column: 3 / 5; text-align: left; }
+  .src-box .src-row > .src-why { grid-column: 1 / -1; }
+  /* a mouse needs no 32 px rows here: the list stays short enough to scan in one view */
+  .src-box .src-set .yrs a, .src-box .src-grid a { min-height: 22px; }
+  .src-box .src-list li { padding: 4px 0; }
+}
 
 /* board school list: A-Z groups flowing into columns on wide screens */
 .az { position: sticky; top: var(--header-h); z-index: 20; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 0 12px; padding: 4px 0; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -1249,3 +1290,53 @@ a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; co
 }
 /* phones: a tall map of First Nation communities left little of the screen for scrolling past it to the list */
 @media (max-width: 640px) { .page-first-nation-index .map-tall { height: clamp(300px, 52vh, 440px); } }
+
+/* ---- audit of 2026-12-10 (docs/plans/site-audit-2026-12.md): large screens ---------------------------- */
+/* A1: the section tabs wrap onto a second line on wide screens instead of hiding "Questions" and "Sources" past
+   an edge with no scrollbar; narrower screens keep the sideways strip, with fade edges and arrow buttons */
+@media (min-width: 1200px) { .subnav .wrap { flex-wrap: wrap; overflow: visible; } }
+.subnav.is-static { position: relative; }
+.subnav-arrow { display: none; position: absolute; top: 0; bottom: 0; z-index: 2; width: 44px; border: 0; padding: 0; background: none; color: var(--ink-2); cursor: pointer; }
+.subnav-arrow svg { width: 18px; height: 18px; }
+.subnav-arrow:hover { color: var(--brand); }
+.subnav-arrow.prev { left: 0; background: linear-gradient(to right, var(--bg) 55%, transparent); }
+.subnav-arrow.next { right: 0; background: linear-gradient(to left, var(--bg) 55%, transparent); }
+.subnav.is-overflowing.can-prev .subnav-arrow.prev, .subnav.is-overflowing.can-next .subnav-arrow.next { display: grid; place-items: center; }
+@media (pointer: coarse) { .subnav-arrow { width: 36px; } }
+/* A2: the email gets two columns and may break only after the @ */
+.facts .facts-email { overflow-wrap: normal; word-break: normal; }
+@media (min-width: 640px) { .facts .facts-wide { grid-column: span 2; } }
+/* A3: every stat tile on one row from 900 px, whatever the count (the fifth tile sat alone on a second row) */
+@media (min-width: 900px) { .stat-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; } }
+/* A4: the guides index fills rows of three (3 + 2 now, 4 + 4 once the held guides ship) */
+@media (min-width: 1100px) { .around.around-3 { grid-template-columns: repeat(3, 1fr); } }
+/* A5: data downloads as a two-column list of rows (name, one line of description, size) */
+.dl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 24px; }
+@media (min-width: 900px) { .dl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dl-list a { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 10px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface); color: inherit; text-decoration: none; height: 100%; }
+.dl-list a:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-1); }
+.dl-list .card-ic { margin: 2px 0 0; }
+.dl-list b { font-weight: 650; }
+.dl-list .d { grid-column: 2; color: var(--ink-3); font-size: .86rem; }
+.dl-list .badge { grid-column: 3; grid-row: 1; }
+/* A6: a short table keeps its values near their labels */
+.card.narrow-table { max-width: 760px; }
+/* A7: notes and caveats read at about 75 characters a line; the box stays full width, only its text is capped */
+main p.small, main .note p, .block > .wrap > p:not(.lede), main .block-intro { max-width: 75ch; }
+/* A9: no single word left on a line by itself */
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3, .src-pub { text-wrap: balance; }
+/* A12: with scripts on, a map shows a quiet placeholder while it loads, not "Map loads with JavaScript."
+   (that sentence stays for browsers with scripts off; an error message from maps.js has .map-msg and shows) */
+@media (scripting: enabled) {
+  .map-fallback > div:not(.map-msg) { display: none; }
+  .map-fallback:not(:has(.map-msg))::after { content: ""; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: var(--brand); animation: spin .9s linear infinite; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+/* B5: an inline link to a source row is one small chip everywhere (app.js gives it the source id as its title) */
+a.ref { display: inline-block; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink-3); font-size: .74rem; font-weight: 600; line-height: 1.6; text-decoration: none; white-space: nowrap; vertical-align: 1px; }
+a.ref:hover { color: var(--brand); border-color: var(--brand-soft); }
+/* below 900 px: two tiles a row, and an odd last tile takes the whole row instead of leaving half of it empty */
+@media (max-width: 899px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } .stat-strip > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* A8: a school year in a table's row heading never breaks at its hyphen ("2021-" / "22") */
+.data-table th[scope="row"], #context .table-wrap th[scope="row"] { white-space: nowrap; }

@@ -9,15 +9,14 @@
 <section class="block"><div class="wrap">
   <h2 class="visually-hidden">{{ _("Data files") }}</h2>
   <p class="small" style="margin:0 0 14px">{{ _h('Looking for one board? Every <a href="{url}">board page</a> has a table of its schools with its own CSV download.', url=u('/boards/')) }}</p>
-  <div class="grid grid-4">
+  <ul class="dl-list">
     {% for d in downloads %}
-    <a class="card download-card" href="{{ d.href }}"{% if d.href.endswith("colleges-universities.csv") %} id="post-secondary"{% endif %} download style="text-decoration:none;color:inherit">
-      <h3>{{ icon("download", "card-ic") }}{{ _(d.title) }}</h3>
-      <p class="muted" style="margin:0 0 10px">{{ _(d.desc) }}</p>
-      <span class="badge">{{ d.size }}</span>
-    </a>
+    <li><a href="{{ d.href }}"{% if d.href.endswith("colleges-universities.csv") %} id="post-secondary"{% endif %} download>
+      {{ icon("download", "card-ic") }}<b>{{ _(d.title) }}</b><span class="badge">{{ d.size }}</span>
+      <span class="d">{{ _(d.desc) }}</span>
+    </a></li>
     {% endfor %}
-  </div>
+  </ul>
 
   <div class="doc" style="margin-top:40px">
     <div class="prose doc-main">
