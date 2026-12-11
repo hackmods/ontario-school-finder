@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from html import escape
 
-from i18n import _
+from i18n import _, num
 
 EQAO_GAP = ("2018-19", "2021-22")  # no EQAO assessments in 2019-20 and 2020-21
 
@@ -139,9 +139,9 @@ def bar_chart(points: list[dict], *, title: str, w: int = 640, h: int = 190, cls
             out.append(f'<rect class="bar-null" x="{cx - bw / 2:.1f}" y="{base - 28}" width="{bw:.1f}" height="28" rx="3"><title>{escape(p["year"])}: {escape(p.get("code") or _("not available"))}</title></rect>')
         else:
             bh = max(2.0, (base - pad_t) * p["value"] / vmax)
-            out.append(f'<rect class="bar" x="{cx - bw / 2:.1f}" y="{base - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="3"><title>{escape(p["year"])}: {p["value"]:,}</title></rect>')
+            out.append(f'<rect class="bar" x="{cx - bw / 2:.1f}" y="{base - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="3"><title>{escape(p["year"])}: {num(p["value"])}</title></rect>')
             if i == n - 1 or i % every == (n - 1) % every:
-                out.append(f'<text class="bar-label" x="{cx:.1f}" y="{base - bh - 5:.1f}" text-anchor="middle">{p["value"]:,}</text>')
+                out.append(f'<text class="bar-label" x="{cx:.1f}" y="{base - bh - 5:.1f}" text-anchor="middle">{num(p["value"])}</text>')
         if i % every == (n - 1) % every:
             out.append(f'<text class="axis-label" x="{cx:.1f}" y="{h - 10}" text-anchor="middle">{short_year(p["year"])}</text>')
     out.append("</svg>")
@@ -172,7 +172,7 @@ def stacked_bar_chart(points: list[dict], *, title: str, labels: dict[str, str],
             top = base - 28
         elif not p["split"]:
             bh = max(2.0, (base - pad_t) * p["total"] / vmax)
-            out.append(f'<rect class="bar-total" x="{x:.1f}" y="{base - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="3"><title>{escape(p["year"])}: {p["total"]:,} ({escape(labels["total_only"])})</title></rect>')
+            out.append(f'<rect class="bar-total" x="{x:.1f}" y="{base - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="3"><title>{escape(p["year"])}: {num(p["total"])} ({escape(labels["total_only"])})</title></rect>')
             top = base - bh
         else:
             y0 = base
@@ -182,10 +182,10 @@ def stacked_bar_chart(points: list[dict], *, title: str, labels: dict[str, str],
                     continue
                 bh = max(2.0, (base - pad_t) * v / vmax)
                 y0 -= bh
-                out.append(f'<rect class="{c}" x="{x:.1f}" y="{y0:.1f}" width="{bw:.1f}" height="{bh:.1f}"><title>{escape(p["year"])}: {escape(labels[key])} {v:,}</title></rect>')
+                out.append(f'<rect class="{c}" x="{x:.1f}" y="{y0:.1f}" width="{bw:.1f}" height="{bh:.1f}"><title>{escape(p["year"])}: {escape(labels[key])} {num(v)}</title></rect>')
             top = y0
         if p["total"] is not None and (i == n - 1 or i % every == (n - 1) % every):
-            out.append(f'<text class="bar-label" x="{cx:.1f}" y="{top - 5:.1f}" text-anchor="middle">{p["total"]:,}</text>')
+            out.append(f'<text class="bar-label" x="{cx:.1f}" y="{top - 5:.1f}" text-anchor="middle">{num(p["total"])}</text>')
         if i % every == (n - 1) % every:
             out.append(f'<text class="axis-label" x="{cx:.1f}" y="{h - 10}" text-anchor="middle">{short_year(p["year"])}</text>')
     out.append("</svg>")
