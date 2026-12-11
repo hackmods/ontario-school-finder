@@ -1528,3 +1528,32 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .ps-earn .big { font-size: 1.3rem; }
 .ps-ladder td.n, .ps-ladder th.n { white-space: nowrap; }
 .pg-results .row-link .t, .pg-results .row-link .s { display: block; } /* title, then college · credential · field on its own line */
+/* H1: Ontario average tuition (degree programs): level of study down, student status across */
+.ps-tuition { width: 100%; border-collapse: collapse; }
+.ps-tuition th, .ps-tuition td { padding: 8px 0 8px 10px; border-top: 1px solid var(--line); vertical-align: baseline; font-weight: 500; }
+.ps-tuition thead th, .ps-tuition thead td { border-top: 0; font-size: .82rem; color: var(--ink-2); padding-top: 0; text-transform: none; letter-spacing: 0; white-space: normal; font-weight: 600; }
+.ps-tuition th[scope=row] { padding-left: 0; text-align: left; font-weight: 650; }
+.ps-tuition .big { font-size: 1.15rem; white-space: nowrap; }
+.ps-tuition thead td { border-bottom: 1px solid var(--line-2); }
+.ps-costs { align-items: start; }
+@media (min-width: 760px) { .ps-costs { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+details.ps-field-details { margin-top: 8px; }
+details.ps-field-details summary { cursor: pointer; color: var(--ink-2); font-weight: 600; font-size: .86rem; min-height: 44px; display: flex; align-items: center; list-style: none; }
+details.ps-field-details summary::-webkit-details-marker { display: none; }
+details.ps-field-details summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 6px; background: var(--surface-2); font-weight: 700; }
+details.ps-field-details[open] summary::before { content: "–"; }
+details.ps-field-details.card:not([open]) { padding-block: 4px; }
+.ps-tuition-fields { font-size: .92rem; }
+.ps-tuition-fields th[scope=row] { font-weight: 500; text-align: left; }
+.ps-tuition-fields td.n, .ps-tuition-fields th.n { white-space: nowrap; }
+.ps-aid .chips { margin: 0; }
+/* H2: sort and filter chips on the colleges and universities index */
+.ps-controls { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; }
+.ps-controls .chips { gap: 6px; align-items: center; }
+.ps-controls .chips-label { font-size: .82rem; font-weight: 650; color: var(--ink-3); margin-right: 2px; }
+.ps-find { margin: 0; }
+.ps-find label { display: block; margin-bottom: 8px; font-size: .92rem; line-height: 1.4; }
+.ps-find .search-box { box-shadow: none; }
+.ps-find .search-box input[type=search] { border: 0; background: transparent; box-shadow: none; padding: 10px 8px; min-height: 44px; border-radius: 0; }
+.ps-controls .chip svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; color: currentColor; }
+.ps-dist { color: var(--ink-2); font-variant-numeric: tabular-nums; }

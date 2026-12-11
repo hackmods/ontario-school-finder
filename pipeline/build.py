@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_earnings, report, sources, transitions
+from . import boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_earnings, ps_tuition, report, sources, transitions
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -783,6 +783,7 @@ def _build(clean: bool = False) -> dict:
     cprog = college_programs.build(log=log)
     earn = ps_earnings.build(log=log)
     ps_earnings.attach(earn, ps["institutions"], cprog)
+    tuition = ps_tuition.build(log=log)
     rep.count(sources.TRANSITIONS_RESOURCES[0]["id"], len(tr["cohorts"]), "Grade 9 cohorts (Ontario)")
     rep.count(sources.TRANSITIONS_RESOURCES[1]["id"], len(tr["regions"]), "regions (latest cohort)")
 
@@ -962,6 +963,7 @@ def _build(clean: bool = False) -> dict:
     transitions.write(config.OUT, tr)
     college_programs.write(config.OUT, cprog)
     ps_earnings.write(config.OUT, earn)
+    ps_tuition.write(config.OUT, tuition)
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
     priv = config.ROOT / "site" / "private-schools.json"

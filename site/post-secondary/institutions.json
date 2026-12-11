@@ -1,5 +1,5 @@
 {
- "_about": "Ontario's publicly assisted colleges and universities and their campuses, as the Ministry's enrolment files name them. Researched by hand; every address has a source (an institution's page read on the date given, or a row of the Ontario energy-use file), and a second reader re-read each page. A campus with no confirmed address is listed with no map pin. Checked against the Ministry's files on every build (pipeline/postsecondary.py). Each institution also names its row in Statistics Canada's tables (names.psis, names.ucass) and earlier spellings in OSAP's files (osap_also). A campus with no Ministry row of its own (mcu null) is a teaching location whose students the Ministry counts with another campus (counted_with).",
+ "_about": "Ontario's publicly assisted colleges and universities and their campuses, as the Ministry's enrolment files name them. Researched by hand; every address has a source (an institution's page read on the date given, or a row of the Ontario energy-use file), and a second reader re-read each page. A campus with no confirmed address is listed with no map pin. Checked against the Ministry's files on every build (pipeline/postsecondary.py). Each institution also names its row in Statistics Canada's tables (names.psis, names.ucass) and earlier spellings in OSAP's files (osap_also). A campus with no Ministry row of its own (mcu null) is a teaching location whose students the Ministry counts with another campus (counted_with). Optional fees_url and fees_intl_url (the institution's own tuition and fees pages, for Canadian and for international students) carry fees_read (the date read), fees_read_by and fees_checked_by (a second reader) with fees_checked_on; a page shows the link only once a second reader, who is not the first, has checked it.",
  "verified": "2026-12-09",
  "ignore": {
   "mcu": [
@@ -71,6 +71,12 @@
    "language_source": null,
    "website": "https://www.algonquincollege.com/",
    "admissions_url": "https://www.algonquincollege.com/ro/applicants/",
+   "fees_url": "https://www.algonquincollege.com/fees/",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Ottawa Campus (main)",
@@ -186,6 +192,12 @@
    "language_source": null,
    "website": "https://cambriancollege.ca/",
    "admissions_url": "https://cambriancollege.ca/admissions",
+   "fees_url": "https://cambriancollege.ca/admissions/tuition-and-fees/2026-27-tuition-fees",
+   "fees_intl_url": "https://cambriancollege.ca/admissions/international-admissions/tuition-payments",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Barrydowne Campus (main)",
@@ -254,6 +266,12 @@
    "language_source": null,
    "website": "https://www.canadorecollege.ca/",
    "admissions_url": null,
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "College Drive (main)",
@@ -463,6 +481,12 @@
    "language_source": null,
    "website": "https://www.centennialcollege.ca/",
    "admissions_url": "https://www.centennialcollege.ca/admissions/",
+   "fees_url": "https://www.centennialcollege.ca/admissions/tuition-and-fees/tuition-information",
+   "fees_intl_url": "https://www.centennialcollege.ca/international-education/tuition-and-fees/international-vs-domestic-tuition",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Progress Campus (main)",
@@ -581,6 +605,12 @@
    },
    "website": "https://collegeboreal.ca/",
    "admissions_url": "https://collegeboreal.ca/etudiantes-et-etudiants-actuels-et-diplomes/processus-dadmission-et-dinscription/",
+   "fees_url": "https://collegeboreal.ca/etudiants-diplomes/droits-frais/",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Sudbury (Main)",
@@ -733,6 +763,12 @@
    "language_source": null,
    "website": "https://www.conestogac.on.ca/",
    "admissions_url": "https://www.conestogac.on.ca/admissions/applying-to-conestoga",
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "Doon (main)",
@@ -928,6 +964,12 @@
    "language_source": null,
    "website": "https://www.confederationcollege.ca/",
    "admissions_url": null,
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "Thunder Bay (main)",
@@ -1023,6 +1065,12 @@
    "language_source": null,
    "website": "https://durhamcollege.ca/",
    "admissions_url": "https://durhamcollege.ca/admissions",
+   "fees_url": "https://durhamcollege.ca/info-for/students/tuition-and-fees",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Durham College - Oshawa Campus (main)",
@@ -1075,6 +1123,12 @@
    "language_source": null,
    "website": "https://www.fanshawec.ca/",
    "admissions_url": "https://www.fanshawec.ca/admission-finance",
+   "fees_url": "https://www.fanshawec.ca/admission-finance/tuition/fees",
+   "fees_intl_url": "https://www.fanshawec.ca/international/applicants/international-tuition-fees",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Oxford Street Campus (main)",
@@ -1194,6 +1248,12 @@
    "language_source": null,
    "website": "https://flemingcollege.ca/",
    "admissions_url": "https://flemingcollege.ca/how-to-apply",
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "Sutherland Campus",
@@ -1275,6 +1335,12 @@
    "language_source": null,
    "website": "https://www.georgebrown.ca/",
    "admissions_url": null,
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "St. James (main)",
@@ -1388,6 +1454,12 @@
    "language_source": null,
    "website": "https://www.georgiancollege.ca/",
    "admissions_url": "https://www.georgiancollege.ca/admissions/apply/",
+   "fees_url": "https://content.georgiancollege.ca/wp-content/uploads/GC-Fee-Schedule-Web-View-Aug-31.pdf",
+   "fees_intl_url": "https://www.georgiancollege.ca/international/finance-and-fees/",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Barrie Campus (main)",
@@ -1559,6 +1631,12 @@
    "language_source": null,
    "website": "https://www.humber.ca/",
    "admissions_url": null,
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "North Campus (main)",
@@ -1628,6 +1706,12 @@
    "language_source": null,
    "website": "https://www.collegelacite.ca/",
    "admissions_url": null,
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "Campus principal",
@@ -1666,6 +1750,12 @@
    "language_source": null,
    "website": "https://www.lambtoncollege.ca/",
    "admissions_url": "https://lambtoncollege.ca/apply",
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "Lambton College",
@@ -1747,6 +1837,12 @@
    "language_source": null,
    "website": "https://loyalistcollege.com/",
    "admissions_url": "https://loyalistcollege.com/admissions/how-to-apply/",
+   "fees_url": "https://loyalistcollege.com/admissions/paying-for-college/tuition-and-fees/tuition-and-fee-schedule-2026-27/",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Main Campus",
@@ -1812,6 +1908,12 @@
    "language_source": null,
    "website": "https://www.mohawkcollege.ca/",
    "admissions_url": "https://www.mohawkcollege.ca/apply",
+   "fees_url": "https://www.mohawkcollege.ca/tuition-and-fees/2026-2027-annual-fees",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Fennell Campus (main)",
@@ -1941,6 +2043,12 @@
    "language_source": null,
    "website": "https://www.niagaracollege.ca/",
    "admissions_url": "https://www.niagaracollege.ca/apply",
+   "fees_url": null,
+   "fees_intl_url": "https://international.niagaracollege.ca/fees-and-financial-aid/program-fees-and-dates",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Welland Campus (main)",
@@ -2012,6 +2120,12 @@
    "language_source": null,
    "website": "https://www.northerncollege.ca/",
    "admissions_url": "https://www.northerncollege.ca/admissions/",
+   "fees_url": "https://www.northerncollege.ca/admissions/tuition/",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Porcupine Site (main)",
@@ -2150,6 +2264,12 @@
    "language_source": null,
    "website": "https://www.saultcollege.ca/",
    "admissions_url": "https://www.saultcollege.ca/admissions/apply/how-apply",
+   "fees_url": "https://www3.saultcollege.ca/AcademicCalendar/OtherPDF/Fees%20and%20Expenses.pdf",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Main Campus",
@@ -2264,6 +2384,12 @@
    "language_source": null,
    "website": "https://www.senecapolytechnic.ca/",
    "admissions_url": "https://www.senecapolytechnic.ca/registrar/canadian-applicants.html",
+   "fees_url": "https://www.senecapolytechnic.ca/registrar/fees/ancillaryfees.html",
+   "fees_intl_url": "https://www.senecapolytechnic.ca/international/fees/tuition.html",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Newnham Campus (main)",
@@ -2376,6 +2502,12 @@
    "language_source": null,
    "website": "https://www.sheridancollege.ca/",
    "admissions_url": "https://www.sheridancollege.ca/admissions/how-to-apply",
+   "fees_url": "https://www.sheridancollege.ca/admissions/fees-and-finances/academic-fees/full-time-fees",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Trafalgar Road Campus (main)",
@@ -2460,6 +2592,12 @@
    "language_source": null,
    "website": "https://www.stclaircollege.ca/",
    "admissions_url": "https://www.stclaircollege.ca/future-students/apply",
+   "fees_url": "https://www.stclaircollege.ca/sites/default/files/inline-files/Tuition-Fee-Sheet-2026-27.pdf",
+   "fees_intl_url": "https://www.stclaircollege.ca/international/tuition-fees",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "South Campus (main)",
@@ -2603,6 +2741,12 @@
    "language_source": null,
    "website": "https://www.stlawrencecollege.ca/",
    "admissions_url": "https://www.stlawrencecollege.ca/apply/apply-with-your-transcript",
+   "fees_url": "https://www.stlawrencecollege.ca/fees/paying-fees",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Kingston Campus (main)",
@@ -2687,6 +2831,12 @@
    "language_source": null,
    "website": "https://algomau.ca/",
    "admissions_url": "https://algomau.ca/admissions/",
+   "fees_url": "https://algomau.ca/students/student-accounts/tuition-residence-fees/",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Algoma University",
@@ -2755,6 +2905,12 @@
    "language_source": null,
    "website": "https://brocku.ca/",
    "admissions_url": null,
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "Brock University",
@@ -2809,6 +2965,12 @@
    },
    "website": "https://carleton.ca/",
    "admissions_url": "https://admissions.carleton.ca/",
+   "fees_url": "https://carleton.ca/studentaccounts/tuition-fees/fw-ug/f26w27-ug-ontario/",
+   "fees_intl_url": "https://carleton.ca/studentaccounts/tuition-fees/fw-ug/f26w27-ug-international/",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Carleton University",
@@ -2848,6 +3010,12 @@
    },
    "website": "https://www.lakeheadu.ca/",
    "admissions_url": "https://www.lakeheadu.ca/admissions",
+   "fees_url": "https://www.lakeheadu.ca/students/finances/student-fees/fees/undergraduate-fees/2026-2027",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Lakehead University",
@@ -2916,6 +3084,12 @@
    },
    "website": "https://laurentian.ca/",
    "admissions_url": "https://laurentian.ca/academics/admissions",
+   "fees_url": "https://laurentian.ca/academics/fees-financing/undergraduate-tuition",
+   "fees_intl_url": "https://laurentian.ca/academics/fees-financing/international",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Laurentian University",
@@ -2968,6 +3142,12 @@
    },
    "website": "https://www.mcmaster.ca/",
    "admissions_url": "https://future.mcmaster.ca/admission/",
+   "fees_url": "https://registrar.mcmaster.ca/fees/undergraduate/",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "McMaster University",
@@ -3046,6 +3226,12 @@
    "language_source": null,
    "website": "https://www.nipissingu.ca/",
    "admissions_url": "https://future.nipissingu.ca/requirements/apply-undergrad/",
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "Nipissing University",
@@ -3087,6 +3273,12 @@
    },
    "website": "https://www.nosm.ca/",
    "admissions_url": "https://www.nosm.ca/nosm-university-admissions-learner-recruitment/",
+   "fees_url": "https://www.nosm.ca/education/current-learners/student-accounts/tuition-fees/",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Northern Ontario School of Medicine University",
@@ -3153,6 +3345,12 @@
    },
    "website": "https://www.ocadu.ca/",
    "admissions_url": "https://ocadu.ca/admissions",
+   "fees_url": "https://admissions.ocadu.ca/afford/tuition-fees",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Ontario College of Art & Design",
@@ -3198,6 +3396,12 @@
    "language_source": null,
    "website": "https://ontariotechu.ca/",
    "admissions_url": "https://ontariotechu.ca/apply/index.php",
+   "fees_url": "https://registrar.ontariotechu.ca/fees-and-payment/domestic-student-tuition/undergraduate-domestic-tuition-2026-2027.php",
+   "fees_intl_url": "https://registrar.ontariotechu.ca/fees-and-payment/international-student-tuition/undergraduate-international-tuition-2026-2027.php",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "University of Ontario Institute of Technology",
@@ -3274,6 +3478,12 @@
    },
    "website": "https://www.queensu.ca/",
    "admissions_url": "https://www.queensu.ca/admission/",
+   "fees_url": "https://www.queensu.ca/registrar/tuition-fees",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Queen's University",
@@ -3319,6 +3529,12 @@
    },
    "website": "https://www.torontomu.ca/",
    "admissions_url": "https://www.torontomu.ca/admissions/",
+   "fees_url": "https://www.torontomu.ca/current-students/tuition-fees/undergraduate/",
+   "fees_intl_url": "https://www.torontomu.ca/international/admissions/paying-for-your-education/tuition-fees/",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Toronto Metropolitan University",
@@ -3369,6 +3585,12 @@
    },
    "website": "https://www.trentu.ca/",
    "admissions_url": "https://www.trentu.ca/futurestudents/undergraduate/applications/thinking-applying",
+   "fees_url": "https://www.trentu.ca/futurestudents/scholarships-tuition/domestic-tuition",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Trent University",
@@ -3424,6 +3646,12 @@
    },
    "website": "https://uhearst.ca/",
    "admissions_url": "https://uhearst.ca/processus-dadmission/",
+   "fees_url": "https://uhearst.ca/droits-de-scolarite/etudiants-canadiens-1er-cycle/",
+   "fees_intl_url": "https://uhearst.ca/droits-de-scolarite/etudiants-internationaux-1er-cycle/",
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Université de Hearst",
@@ -3463,6 +3691,12 @@
    },
    "website": "https://uontario.ca/",
    "admissions_url": "https://uontario.ca/admission-et-droits-de-scolarite/conditions-dadmission",
+   "fees_url": "https://uof.ca/admission-et-droits-de-scolarite/droits-de-scolarite-et-frais-afferents",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Université de l'Ontario français",
@@ -3502,6 +3736,12 @@
    },
    "website": "https://www.uoguelph.ca/",
    "admissions_url": "https://www.uoguelph.ca/admission/undergraduate/apply",
+   "fees_url": "https://www.uoguelph.ca/registrar/finances-fees/tuition-fees",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "University of Guelph",
@@ -3572,6 +3812,12 @@
    "language_source": null,
    "website": "https://www.uottawa.ca/",
    "admissions_url": null,
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "Université d'Ottawa",
@@ -3655,6 +3901,12 @@
    },
    "website": "https://www.utoronto.ca/",
    "admissions_url": "https://future.utoronto.ca/applying",
+   "fees_url": null,
+   "fees_intl_url": null,
+   "fees_read": null,
+   "fees_read_by": null,
+   "fees_checked_by": null,
+   "fees_checked_on": null,
    "campuses": [
     {
      "mcu": "University of Toronto  (includes federated Arts Colleges)",
@@ -3836,6 +4088,12 @@
    },
    "website": "https://uwaterloo.ca/",
    "admissions_url": "https://uwaterloo.ca/future-students/admissions/how-to-apply",
+   "fees_url": "https://uwaterloo.ca/future-students/financing/tuition",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "University of Waterloo",
@@ -3952,6 +4210,12 @@
    "language_source": null,
    "website": "https://www.uwindsor.ca/",
    "admissions_url": "https://future.uwindsor.ca/apply-now",
+   "fees_url": "https://www.uwindsor.ca/finance/788/fees-and-charges",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "University of Windsor",
@@ -3988,6 +4252,12 @@
    "language_source": null,
    "website": "https://www.uwo.ca/",
    "admissions_url": "https://www.uwo.ca/future_students/index.html",
+   "fees_url": "https://welcome.uwo.ca/next-steps/finances/index.html",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "University of Western Ontario",
@@ -4079,6 +4349,12 @@
    },
    "website": "https://www.wlu.ca/",
    "admissions_url": "https://www.wlu.ca/future-students/undergraduate/admissions/index.html",
+   "fees_url": "https://students.wlu.ca/finances/tuition-and-fees/fees-breakdown/tuition-fees.html",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "Wilfrid Laurier University",
@@ -4183,6 +4459,12 @@
    },
    "website": "https://www.yorku.ca/",
    "admissions_url": "https://futurestudents.yorku.ca/requirements",
+   "fees_url": "https://futurestudents.yorku.ca/financing-your-degree/tuition-fees",
+   "fees_intl_url": null,
+   "fees_read": "2026-12-10",
+   "fees_read_by": "agent (first reader, 2026-12-10)",
+   "fees_checked_by": "agent (second reader, 2026-12-10)",
+   "fees_checked_on": "2026-12-10",
    "campuses": [
     {
      "mcu": "York University",

@@ -355,3 +355,42 @@ def test_where_several_features_share_the_address_the_one_naming_the_institution
 def test_a_features_own_address_is_read_from_the_end_of_its_name(name, title):
     m = ps.geocoding.OSM_ADDRESS.search(name)
     assert (f"{m[1]} {m[2]}" if m else None) == title
+
+
+# ---------------- fee pages (H1): optional, shown only once a second reader has checked them ----------------
+
+def _fees(**kw):
+    records, *rest = _fixture()
+    records["institutions"][0].update(kw)
+    return ps.validate(records, *rest, today="2026-12-08"), records["institutions"][0]
+
+
+GOOD_FEES = dict(fees_url="https://test.example.ca/fees", fees_read="2026-12-08", fees_read_by="Ana", fees_checked_by="Ben", fees_checked_on="2026-12-08")
+
+
+def test_fee_fields_are_optional_and_null_by_default():
+    problems, inst = _fees()
+    assert problems == [] and ps._fees_view(inst) is None
+    assert ps._fees_view({**inst, "fees_url": None, "fees_read": None}) is None
+
+
+def test_a_fee_page_is_shown_only_once_a_different_person_has_checked_it():
+    problems, inst = _fees(**GOOD_FEES)
+    assert problems == []
+    assert ps._fees_view(inst) == {"url": "https://test.example.ca/fees", "intl_url": None, "read": "2026-12-08", "checked_on": "2026-12-08"}
+    assert ps._fees_view({**inst, "fees_checked_by": None}) is None  # read but not yet checked
+    assert ps._fees_view({**inst, "fees_checked_by": "Ana"}) is None  # the same reader is not a second reader
+
+
+@pytest.mark.parametrize("change, word", [
+    ({"fees_url": "not a url"}, "fees_url"),
+    ({"fees_read": None}, "fees_read"),
+    ({"fees_read_by": None}, "fees_read_by"),
+    ({"fees_checked_by": "Ana"}, "second reader"),
+    ({"fees_checked_on": None}, "fees_checked_on"),
+    ({"fees_url": None, "fees_intl_url": None}, "fees_url"),
+    ({"fees_intl_url": "ftp://x"}, "fees_intl_url"),
+])
+def test_a_bad_fee_record_stops_the_build(change, word):
+    problems, _inst = _fees(**{**GOOD_FEES, **change})
+    assert any(word in p for p in problems), problems

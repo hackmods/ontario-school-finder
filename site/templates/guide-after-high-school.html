@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {%- import "_guide.html" as g with context -%}
+{%- from "_costs.html" import tuition_table, tuition_label -%}
 {% block main %}
 {{ g.head(title, _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")) }}
 <div class="wrap doc"><div class="prose doc-main">
@@ -71,6 +72,24 @@
   <span class="period">{{ _("published {month}", month=ladder.two.published_label) }}</span> <a class="ref" href="#src-{{ ladder.two.id }}">{{ _("source") }}</a> <a class="ref" href="#src-{{ ladder.ten.id }}">{{ _("ten years") }}</a></p>
 {% endif %}
 
+{% if tuition %}
+<h2 id="costs">{{ _("What tuition averages") }}</h2>
+<p>{{ _("The average tuition Statistics Canada reports for degree programs at Ontario colleges and universities, for the {year} academic year. These are Ontario-wide averages, not any one institution’s fee, and they cover degree programs only: most college programs are diplomas and certificates, so a college’s own fee page is the place to check.", year=tuition.year) }}</p>
+<p>{{ tuition_label(tuition) }}</p>
+{{ tuition_table(tuition) }}
+<p class="small muted">{{ _("Current dollars, weighted by enrolment, before financial aid and tax credits; the graduate averages leave out MBA programs.") }}{% if tuition.preliminary %} {{ _("Statistics Canada calls the {year} figures preliminary.", year=tuition.year) }}{% endif %}
+  <span class="period">{{ _("published {month}", month=tuition.published_label) }}</span> <a class="ref" href="#src-{{ tuition.source_id }}">{{ _("source") }}</a></p>
+<details class="ps-field-details"><summary>{{ _("Undergraduate tuition by field of study") }}</summary><div class="table-wrap"><table class="ps-tuition-fields">
+  <caption class="visually-hidden">{{ _("Ontario average undergraduate tuition for degree programs, {year}, by field of study", year=tuition.year) }}</caption>
+  <thead><tr><th scope="col">{{ _("Field of study") }}</th><th scope="col" class="n">{{ _("Canadian students") }}</th><th scope="col" class="n">{{ _("International students") }}</th></tr></thead>
+  <tbody>{% for f in tuition.fields %}
+    <tr><th scope="row">{{ f.name }}</th><td class="n">{{ f.canadian.value|money if f.canadian.value is not none else f.canadian.note }}</td><td class="n">{{ f.international.value|money if f.international.value is not none else f.international.note }}</td></tr>{% endfor %}
+  </tbody>
+</table></div></details>
+<p class="small muted">{{ _("The fields are Statistics Canada’s own, in its order (not by amount), and are not matched to the programs of any college or university here. Each college and university page has a “What it costs” section, with a link to the Ontario government’s OSAP aid estimator.") }}
+  {% for key, sid in tuition.field_sources %}<a class="ref" href="#src-{{ sid }}">{{ "37-10-" ~ sid[-4:] }}</a> {% endfor %}</p>
+{% endif %}
+
 <h2 id="applying">{{ _("Applying and paying") }}</h2>
 <p>{{ _("Each college and university page links to the application service for Ontario colleges (ontariocolleges.ca) or universities (OUAC), to OSAP, Ontario’s student financial aid, and, where we found it, to the institution’s own admissions page. Programs, admission requirements, costs and aid rules are on those sites; this site doesn’t copy them.") }}</p>
 
@@ -79,6 +98,8 @@
   <li><a href="{{ tr.source.landing }}" rel="noopener">{{ _("Ontario Data Catalogue: Transitions to Postsecondary Education") }}</a> <span class="muted">· {{ _("Ministry of Colleges and Universities, Open Government Licence – Ontario, downloaded {date}", date=tr.source.retrieved|long_date) }}</span></li>
   {% if ladder %}<li id="src-{{ ladder.two.id }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={{ ladder.two.pid }}" rel="noopener">{{ _("Statistics Canada, table 37-10-0281-01: median employment income two years after graduation") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=ladder.two.published_label) }}</span></li>
   <li id="src-{{ ladder.ten.id }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={{ ladder.ten.pid }}" rel="noopener">{{ _("Statistics Canada, table 37-10-0285-01: median employment income ten years after graduation") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=ladder.ten.published_label) }}</span></li>{% endif %}
+  {% if tuition %}<li id="src-{{ tuition.source_id }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710004501" rel="noopener">{{ _("Statistics Canada, table 37-10-0045-01: average tuition fees by level of study, Ontario") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=tuition.published_label) }}</span></li>
+  {% for key, sid in tuition.field_sources %}<li id="src-{{ sid }}"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={{ sid[-8:] }}01" rel="noopener">{{ _("Statistics Canada, table {table}: average tuition fees by field of study, Ontario", table="37-10-" ~ sid[-4:] ~ "-01") }}</a> <span class="muted">· {{ _("Statistics Canada Open Licence, published {month}", month=tuition.published_label) }}</span></li>{% endfor %}{% endif %}
   <li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities on this site, each with its own sources") }}</a></li>
   <li><a href="{{ u('/methodology/') }}#dataset-shsm">{{ _("The Ministry of Education’s Specialist High Skills Major list") }}</a></li>
 </ul>

@@ -480,3 +480,36 @@ earlier: `pipeline/college_programs.py`, `site/data/college-programs.json`.
 - **G1: graduation rate only from a record with a second reader** (`kpi_page`, checked_by different from read_by).
   None exist yet. The OUGS site answers a plain request but needs a JSF form POST and a session to reach data: not
   scraped, recorded as an owner item. Brief: docs/board-info-briefs/ps-kpi-pages.md.
+
+## Site-wide audit, step 7: costs and the colleges and universities index (2026-12-10)
+
+Plan: [plans/audit-2026-12-10.md](plans/audit-2026-12-10.md) §G3, H1, H2. Rent (G4) and the "What changed in 2026" box wait for the
+owner (J4, J6) and have no placeholder on any page.
+
+- **G3 tuition: Ontario averages only, never mapped onto an institution.** `pipeline/ps_tuition.py` reads Statistics Canada's
+  Tuition and Living Accommodation Costs tables for Ontario, latest academic year, current dollars as published: 37-10-0045-01
+  (the four overall averages) and 37-10-0003-01 to -0006-01 (the same four by field of study). Checked in each table's
+  getCubeMetadata: dimensions are Geography and Field of study (or Level of study) only; the by-field tables carry no
+  program-level or institution-level cut. The "Total, field of study" row of each by-field table must equal the matching level
+  in -0045 (the build stops, `SchemaChanged`, when they disagree), every member's name is checked, and the unit must be current
+  dollars. Suppressed or unpublished cells are None with the reason (Medicine, graduate, is one), never 0.
+- **Always "Ontario average, degree programs, {year}".** The 2026/2027 figures are Statistics Canada's own "preliminary"
+  (table footnote), weighted with 2023/24 enrolment, before financial aid and tax credits, and the graduate averages leave out
+  regular and executive MBA programs: all said on the page. `sources.TUITION_PRELIMINARY` names the preliminary year, so the
+  label drops by itself when the table moves on; `scripts/ps_statcan_members.py` now checks the tuition tables too.
+- **Colleges get one plain sentence**: these averages are for degree programs, most college programs are diplomas and
+  certificates, so the college's own fee page is the place to check. No tuition field is matched to a college's programs
+  (that would be inference). The by-field table (undergraduate, Canadian and international) is on the After high school guide
+  only, in Statistics Canada's order and never by amount, inside a collapsed table.
+- **Fee page links (H1): 35 of 47 filled and second-read on 2026-12-10; the other 12 wait for a person (HANDOFF).** `fees_url`, `fees_intl_url`, `fees_read`, `fees_read_by`,
+  `fees_checked_by`, `fees_checked_on` in `site/post-secondary/institutions.json`, validated on every build. `fees_read_by` is
+  an addition to the planned fields: "checked by someone other than the reader" needs to know the reader. The page shows the
+  link only when `fees_checked_by` is set and differs from `fees_read_by`; nothing (no empty card) otherwise. The OSAP aid
+  estimator (https://osap.gov.on.ca/AidEstimator2627Web/) is a link only, labelled the Ontario government's estimate for 2026-27.
+- **H2 index.** Program search box (a plain GET form to the programs page, `?q=`, which already read it; works without
+  JavaScript). Filter chips use `filter.js`: All / Colleges / Universities, and "In French or bilingual", from the sourced
+  `language` field only (4 of 47 institutions have one: the rest are "not stated", not guessed). **No region filter**: no
+  sourced region exists for an institution; deferred. "Near me" sorts each list (colleges, universities) by the straight line
+  from the browser's own location (this tab only, never stored or sent) to the institution's closest campus pin; an
+  institution with no pin yet comes last. Sorts: A to Z and nearest only. Chips and Near me appear only with JavaScript; the A to Z
+  list is unchanged without it.

@@ -524,6 +524,17 @@ DATASETS: dict[str, dict] = {
         "licence_status": "open",
         "cadence": "Yearly, each June",
     },
+    "statcan_tuition": {
+        "brief_no": 43,
+        "title": "Tuition and Living Accommodation Costs: average tuition fees for degree programs, Ontario",
+        "publisher": "Statistics Canada",
+        "landing": "https://www150.statcan.gc.ca/n1/en/catalogue/37-10-0003-01",
+        "licence": STATCAN,
+        "used_for": "Added for families: the average tuition fee for Ontario degree programs (Canadian and international students, undergraduate and graduate), as Statistics Canada publishes it. Degree programs only (most college programs are diplomas and certificates), before financial aid, and an Ontario average, never an institution's fee.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each September",
+    },
     "attendance": {
         "brief_no": 11,
         "title": "Board-published attendance boundaries",
@@ -743,6 +754,8 @@ def all_resources() -> list[dict]:
         out.append({**r, "dataset": {"enrol": "statcan_psis_enrol", "grads": "statcan_psis_grads", "ucass": "statcan_ucass"}[r["key"]]})
     for r in STATCAN_EARNINGS_RESOURCES:
         out.append({**r, "dataset": "statcan_earnings"})
+    for r in STATCAN_TUITION_RESOURCES:
+        out.append({**r, "dataset": "statcan_tuition"})
     out.append({**COLLEGE_PROGRAMS_RESOURCE, "dataset": "college_programs"})
     out.append({**CIP_TITLES_RESOURCE, "dataset": "statcan_cip"})
     out.append({**BPS_ENERGY_RESOURCE, "dataset": "bps_energy"})
@@ -1084,6 +1097,51 @@ STATCAN_EARNINGS_RESOURCES = [
     dict(id="statcan-37100285", key="ten", pid="3710028501", years_after=10, published="2026-06", year="graduating classes 2010 to 2014", label="table 37-10-0285-01, Ontario, ten years after graduation",
          url=statcan_url("3710028501", _EARN_MEMBERS, 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710028501",
          note="The same measure ten years after graduating (the latest graduating class with a ten-year figure is 2014), in 2024 constant dollars. Only the latest graduating class is read."),
+]
+
+# Statistics Canada's Tuition and Living Accommodation Costs survey (pipeline/ps_tuition.py): the average tuition fee for degree programs,
+# Ontario, in current dollars, for the latest academic year (the 2026/2027 fees are preliminary). Table 37-10-0045-01 gives the four
+# overall averages (Canadian and international, undergraduate and graduate); tables 37-10-0003 to -0006 give the same four by field of
+# study, and the "Total, field of study" row of each must equal the matching level (the build stops when it doesn't). The averages are
+# weighted by 2023/24 enrolment, cover degree programs only, and are before financial aid and tax credits (Statistics Canada's table
+# notes, read 2026-12-10). Member ids are Statistics Canada's own (getCubeMetadata, read 2026-12-10); the build checks the name of
+# every member it reads, so a moved id or a renamed member stops it instead of showing another figure under our label.
+TUITION_LEVELS = {1: "Canadian undergraduate", 2: "Canadian graduate", 3: "International undergraduate", 4: "International graduate"}
+_TUITION_FIELDS_UG = {
+    1: "Education", 2: "Visual and performing arts, and communications technologies", 3: "Humanities",
+    4: "Social and behavioural sciences, and legal studies", 5: "Law", 6: "Business, management and public administration",
+    7: "Physical and life sciences and technologies", 8: "Mathematics, computer and information sciences", 9: "Engineering",
+    10: "Architecture", 11: "Agriculture, natural resources and conservation", 12: "Dentistry", 13: "Medicine", 14: "Nursing",
+    15: "Pharmacy", 16: "Veterinary medicine", 17: "Other health, parks, recreation and fitness",
+    18: "Personal, protective and transportation services", 19: "Total, field of study", 20: "Optometry", 21: "Other, field of study",
+}
+_TUITION_FIELDS_GRAD = {
+    1: "Education", 2: "Visual and performing arts, and communications technologies", 3: "Humanities",
+    4: "Social and behavioural sciences, and legal studies", 5: "Law", 6: "Business, management and public administration",
+    7: "Executive MBA", 8: "Regular MBA", 9: "Physical and life sciences and technologies", 10: "Mathematics, computer and information sciences",
+    11: "Engineering", 12: "Architecture", 13: "Agriculture, natural resources and conservation", 14: "Dentistry", 15: "Medicine",
+    16: "Nursing", 17: "Pharmacy", 18: "Veterinary medicine", 19: "Other health, parks, recreation and fitness",
+    20: "Personal, protective and transportation services", 21: "Total, field of study", 22: "Optometry", 23: "Other, field of study",
+}
+TUITION_PRELIMINARY = "2026/2027"  # Statistics Canada's footnote: "Data for 2026/2027 are preliminary." (read 2026-12-10)
+_TUITION_NOTE = ("Average tuition fee for degree programs in Ontario, in current dollars, weighted by 2023/24 enrolment, before financial aid and tax credits; the graduate averages leave out "
+                 "regular and executive MBA programs. Only the latest academic year is read.")
+STATCAN_TUITION_RESOURCES = [
+    dict(id="statcan-37100045", key="levels", level=None, pid="3710004501", year="2026/2027", published="2026-09", label="table 37-10-0045-01, Ontario, by level of study",
+         url=statcan_url("3710004501", [[7], [1, 2, 3, 4]], 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710004501",
+         dims=["Level of study"], members=TUITION_LEVELS, total=None, note=_TUITION_NOTE),
+    dict(id="statcan-37100003", key="can_ug", level=1, pid="3710000301", year="2026/2027", published="2026-09", label="table 37-10-0003-01, Ontario, Canadian undergraduate, by field of study",
+         url=statcan_url("3710000301", [[7], list(range(1, 22))], 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
+         dims=["Field of study"], members=_TUITION_FIELDS_UG, total=19, note=_TUITION_NOTE),
+    dict(id="statcan-37100004", key="can_grad", level=2, pid="3710000401", year="2026/2027", published="2026-09", label="table 37-10-0004-01, Ontario, Canadian graduate, by field of study",
+         url=statcan_url("3710000401", [[7], list(range(1, 24))], 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000401",
+         dims=["Field of study"], members=_TUITION_FIELDS_GRAD, total=21, note=_TUITION_NOTE),
+    dict(id="statcan-37100005", key="intl_ug", level=3, pid="3710000501", year="2026/2027", published="2026-09", label="table 37-10-0005-01, Ontario, international undergraduate, by field of study",
+         url=statcan_url("3710000501", [[7], list(range(1, 22))], 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000501",
+         dims=["Field of study"], members=_TUITION_FIELDS_UG, total=19, note=_TUITION_NOTE),
+    dict(id="statcan-37100006", key="intl_grad", level=4, pid="3710000601", year="2026/2027", published="2026-09", label="table 37-10-0006-01, Ontario, international graduate, by field of study",
+         url=statcan_url("3710000601", [[7], list(range(1, 24))], 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000601",
+         dims=["Field of study"], members=_TUITION_FIELDS_GRAD, total=21, note=_TUITION_NOTE),
 ]
 
 # Board columns of the EFIS financial-statement file, by name -> Ministry board number.
