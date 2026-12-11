@@ -128,6 +128,14 @@ add a fixture pytest (changed columns → `SchemaChanged`; `x`/`..`/`F` → `Non
 - `check.sh` rewrites `evidence/*.png`; commit them when the page changed on purpose, restore them otherwise.
 
 **Styling**
+- `thead th` is `nowrap` site-wide, and a rule like `.x th.n { white-space: nowrap }` outranks `.x thead th`: limit
+  nowrap to `td.n` (amounts) and let headings wrap, or French headings push a table past a phone column.
+- A table wider than its box scrolls inside `.table-wrap`, so a page-level "no sideways scroll" test passes anyway.
+  Measure `table.scrollWidth` against its parent at 375 px with the folds open (`tests/e2e/guides-step9.spec.js`).
+  Many-column year or region tables scroll by design; a two- or three-column table must fit.
+- Long row labels (trade or field names): add `stack-table` and `data-label` on each `td` so rows become blocks
+  under 640 px. A "not published" reason goes in `<span class="cell-note">` so it wraps inside a number column.
+- An empty corner cell (`<td></td>` in a `thead`) looks unstyled beside the headings: give it a real `th`.
 - Give a new table or block its own class. Reusing a class another page's test selects (`.ps-ladder`) breaks that
   test in strict mode, or quietly restyles both.
 
