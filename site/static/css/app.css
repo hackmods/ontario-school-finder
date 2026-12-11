@@ -1397,3 +1397,39 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .cmp-start li > span { min-width: 0; overflow-wrap: anywhere; }
 .cmp-start .search-box-sm { display: flex; gap: 8px; }
 .cmp-start .search-box-sm input { flex: 1; min-width: 0; }
+
+/* ---------- How it works: one closed section per topic, sources grouped by licence (audit B3) ---------- */
+.doc-sec { border-top: 1px solid var(--line); }
+.doc-sec:last-of-type { border-bottom: 1px solid var(--line); }
+.doc-sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 52px; }
+.doc-sec > summary::-webkit-details-marker { display: none; }
+.doc-sec > summary::before { content: "+"; flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--surface-2); font-weight: 700; color: var(--ink-2); }
+.doc-sec[open] > summary::before { content: "−"; }
+.doc-sec > summary h2 { margin: 0; font-size: 1.2rem; }
+.doc-sec[open] { padding-bottom: 12px; }
+.prose .doc-sec + h2, .prose h2 + .doc-sec { margin-top: 1.4em; }
+.lic-chips { margin: 0 0 14px; }
+.lic-group { padding: 0; margin: 0 0 12px; }
+.lic-group > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+.lic-group > summary::-webkit-details-marker { display: none; }
+.lic-group > summary::before { content: "+"; flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); font-weight: 700; }
+.lic-group[open] > summary::before { content: "−"; }
+.lic-group > summary h3 { margin: 0; font-size: 1rem; }
+.ds-list { list-style: none; margin: 0; padding: 0 16px 12px; display: grid; gap: 0; }
+.ds { padding: 10px 0; border-top: 1px solid var(--line); min-width: 0; }
+.ds-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ds .small.muted { margin-top: 2px; overflow-wrap: anywhere; }
+.ds-more > summary { cursor: pointer; font-size: .82rem; color: var(--ink-2); font-weight: 600; margin-top: 4px; }
+.ds-more p, .ds-more ul { max-width: 75ch; }
+@media (min-width: 1100px) { .ds-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; } }
+/* a note of short labelled lines (What's here / What's not / Why), audit B4 */
+.note-lines p { margin: 0; }
+.note-lines p + p { margin-top: 6px; }
+/* student-experience rows: a wider label track once the card has room (audit A13) */
+@container (min-width: 540px) {
+  .sq-head, .sq-q > summary { grid-template-columns: minmax(0, 2fr) minmax(110px, 1fr) repeat(3, 3.6em); }
+  .sq-list-2 .sq-q > summary, .sq-head:has(> :nth-child(4):last-child) { grid-template-columns: minmax(0, 2fr) minmax(110px, 1fr) repeat(2, 4.4em); }
+}
+/* college and university pages: an opened "Show the numbers" table takes the full row instead of scrolling inside a
+   half-width card (audit A14) */
+.ps-pair > *:has(details.data-table[open]), .ps-kpis > *:has(details.data-table[open]) { grid-column: 1 / -1; }

@@ -35,17 +35,20 @@
   <li>{{ _h("<strong>Free and private.</strong> No accounts, ads, tracking cookies or third-party scripts.") }}</li>
 </ol>
 
-<h2 id="eqao">{{ _("EQAO results") }}</h2>
+<details class="doc-sec" id="eqao"><summary><h2>{{ _("EQAO results") }}</h2></summary>
 <p>{{ _h("The Education Quality and Accountability Office (EQAO) assesses every student in Grade 3 and Grade 6 (reading, writing, mathematics), Grade 9 (mathematics) and Grade 10 (the Ontario Secondary School Literacy Test, OSSLT). For each school we show the <strong>percentage of students who met the provincial standard</strong> (level 3 or 4; for the OSSLT, students who passed on their first attempt), exactly as published in the Ministry’s <em>School information and student demographics</em> files.") }}</p>
 <ul>
   <li>{{ _("Years shown: {years}. The latest year, {latest}, comes from EQAO’s own open data (used under licence) because the Ministry’s school file for that year is not out yet. We checked the two sources against each other for 2024-25: they give the same percentage for every school. EQAO’s files also give the share of students at each level and how many took part, shown under each chart. EQAO did not assess students in 2019-20 or 2020-21. The Ministry’s files for those two years repeat 2018-19 results, so we use them only for school details and student context, never as new results.", years=meta.eqao_years|join(", "), latest=meta.latest_eqao_year) }}</li>
-  <li>{{ _h("<strong>Two eras that are never joined.</strong> In {cur} EQAO moved every assessment online, changed how the tests are built (and, in mathematics, set new standards for the 2020 curriculum), began reporting results for fully participating students only, and <strong>started new trend lines</strong>. It gives earlier results only as reference points. So charts, “change since” sentences and Compare’s change rows use {cur} onward only; the {paper} results are kept, listed separately as “earlier results”, and no change is ever calculated across the two. The downloads carry an <code>era</code> column.", cur=meta.eqao_eras.current_from, paper=_(meta.eqao_eras.eras.paper.label)) }} {{ _("EQAO’s statements:") }} {% for e in meta.eqao_eras.evidence %}<a href="{{ e.url }}" rel="noopener">{{ e.title }}</a>{{ "; " if not loop.last else "." }}{% endfor %}</li>
+  <li>{{ _h("<strong>Two eras that are never joined.</strong> In {cur} EQAO moved every assessment online, changed how the tests are built (and, in mathematics, set new standards for the 2020 curriculum), began reporting results for fully participating students only, and <strong>started new trend lines</strong>. It gives earlier results only as reference points. So charts, “change since” sentences and Compare’s change rows use {cur} onward only; the {paper} results are kept, listed separately as “earlier results”, and no change is ever calculated across the two. The downloads carry an <code>era</code> column.", cur=meta.eqao_eras.current_from, paper=_(meta.eqao_eras.eras.paper.label)) }} 
+    <p style="margin:8px 0 2px"><strong>{{ _("EQAO’s own statements") }}</strong></p>
+    <ul class="small">{% for e in meta.eqao_eras.evidence %}<li><a href="{{ e.url }}" rel="noopener">{{ e.title }}</a></li>{% endfor %}</ul></li>
   <li>{{ _("Grade 9 math was split into “academic” and “applied” courses until 2018-19. Since 2021-22 there is one de-streamed course. We show them as separate measures and never join them into one trend line.") }}</li>
   <li>{{ _h("<strong>Each year is a different group of students.</strong> A school’s Grade 6 result this year and last year describe two different classes, so a change is not the progress of the same children.") }}</li>
   <li>{{ _("The Ministry randomly rounds some school percentages up or down to protect privacy, so 0% and 100% may not be exact.") }}</li>
 </ul>
 
-<h2 id="experience">{{ _("Student experience (EQAO questionnaire)") }}</h2>
+</details>
+<details class="doc-sec" id="experience"><summary><h2>{{ _("Student experience (EQAO questionnaire)") }}</h2></summary>
 {%- set qlist %}{% for k, m in meta.student_questionnaire.items() %}{{ _("Grade 10 (OSSLT)") if m.grade == "10" else _("Grade {g}", g=m.grade) }} {{ m.year }}{{ ", " if not loop.last else "" }}{% endfor %}{% endset %}
 <p>{{ _("When students write an EQAO assessment they also answer a short questionnaire. EQAO publishes the answers for each school, board and the province as open data, separately from the results. We show a few questions a family might care about (liking to read and to do math, seeing themselves as good at it, keeping at something difficult, feeling prepared for next year, working well in a group), with EQAO’s exact wording, for the latest year ({list}).", list=qlist) }}</p>
 <ul>
@@ -56,7 +59,8 @@
   <li>{{ _("Only one year is shown, so there is no trend to misread. EQAO notes that its open data doesn’t include every figure in its interactive dashboards, and that some 2021-22 files differ from the dashboards because of how they were calculated; earlier years will be added only where the question wording and answer scale are unchanged.") }}</li>
 </ul>
 
-<h2 id="medians">{{ _("Board and Ontario comparisons") }}</h2>
+</details>
+<details class="doc-sec" id="medians"><summary><h2>{{ _("Board and Ontario comparisons") }}</h2></summary>
 <p>{{ _("Next to each school we show two comparison lines, computed by this site from the same Ministry file and year:") }}</p>
 <ul>
   <li>{{ _h("<strong>Board median</strong>: the middle value among the board’s schools that have a result for that assessment and year (shown only when at least 3 schools have one; the number of schools is in each table).") }}</li>
@@ -64,13 +68,15 @@
 </ul>
 <p>{{ _h("A median of schools is not the same as the official percentage of all students in a board or the province — a large school and a small school count the same. Where the Ministry publishes an <em>official</em> board result (Grade 6 reading and the OSSLT, from <em>School board achievements and progress</em>), we show it separately and label it “official”.") }}</p>
 
-<h2 id="coverage">{{ _("When something is missing") }}</h2>
+</details>
+<details class="doc-sec" id="coverage"><summary><h2>{{ _("When something is missing") }}</h2></summary>
 <p>{{ _("A blank isn’t a “no”. Pages say which of these applies:") }}</p>
 <ul>
   {% for k, v in coverage.items() %}<li><strong>{{ _(v) }}</strong> — {{ _({"reported": "the source publishes a value for this school.", "suppressed": "the source withholds it because so few students are involved that someone could be identified.", "not_applicable": "it doesn’t apply (for example Grade 9 math at an elementary school, or class sizes at a high school).", "not_published": "the source doesn’t publish it for this school.", "not_collected": "we haven’t yet gathered it for this board (registration rules, supports and plans are collected board by board).", "match_unresolved": "the source has it, but we can’t tell which school it belongs to, so we show nothing rather than guess (class lists name schools without numbers; two schools with the same name in one board can’t be told apart).", "historical": "the latest source is old (the Student Nutrition Program list is from December 2017), so it is labelled “historically listed; current availability unverified”. Missing from an old list doesn’t mean a school has no program.", "held_by_community": "a First Nation school: Ontario publishes no results, enrolment, class sizes or student figures for First Nation schools, and this site never estimates them. That information belongs to each First Nation."}[k]) }}</li>{% endfor %}
 </ul>
 
-<h2 id="board-info">{{ _("Attendance, programs, supports and plans (board information)") }}</h2>
+</details>
+<details class="doc-sec" id="board-info"><summary><h2>{{ _("Attendance, programs, supports and plans (board information)") }}</h2></summary>
 {%- set cov = board_info_coverage %}
 {%- set covwhen = cov.first if cov.first == cov.last else _("between {a} and {b}", a=cov.first, b=cov.last) %}
 <p>{{ _("For each board we cover, we read the board’s own pages and documents by hand and record, in plain words, how families register, how program entry and out-of-area requests work, the transportation rules, special education, accessibility and newcomer support, the board’s plans and how to take part. Each item links to the board’s page, says what kind of fact it is (a published rule, a process decided case by case, an approved decision, a proposal or a forecast) and when we checked it, and is shown on every school page of that board it applies to. Deadlines are marked as possibly out of date after {days} days. Where a board doesn’t publish something, the page says so. We never fill in forms, use sign-in systems, or claim a school has space.", days=90) }} {{ _("Boards and school authorities covered: {n} (checked {when}); any other shows “not yet collected” and a link to the board. Board pages are written in English or French; we summarise them in English.", n=cov.boards, when=covwhen) }}</p>
@@ -78,12 +84,14 @@
 <p>{{ _h("Two more lists come only from boards: the <strong>special education classes</strong> a board says are in each school (from its Special Education Plan or class-location page) and the <strong>before- and after-school programs a board runs itself</strong>. Each list is matched to schools by hand, by name, city and grades, and every row is checked a second time against the board’s document. A school page shows them with the board’s document and the date checked, and says that a child is placed in a special education class by the board’s Identification, Placement and Review Committee (IPRC), not by choosing a school. Many boards describe their classes only board-wide, and some refuse automated reading, so a school with no list may still have a class or program: ask the board.") }}</p>
 <p>{{ _h("<strong>Nearest-school areas</strong> are drawn only for regular schools families attend by neighbourhood. They are not drawn for special-purpose schools, or for English-language elementary schools the Ministry lists as offering French Immersion but neither Core nor Extended French (Core French is required in Grades 4 to 8 of the regular English program, so these are almost certainly Immersion schools families choose for the program).") }}</p>
 
-<h2 id="programs">{{ _("Advanced Placement and International Baccalaureate") }}</h2>
+</details>
+<details class="doc-sec" id="programs"><summary><h2>{{ _("Advanced Placement and International Baccalaureate") }}</h2></summary>
 <p>{{ _("A school is tagged for Advanced Placement (AP) when the College Board’s AP Course Ledger lists at least one authorized AP course there for the current school year, and for the International Baccalaureate (IB) when it is on the IB Schools of Ontario member list. A tag says the school offers the program. It is not a results measure: no AP or IB exam result is shown.") }}</p>
 <p>{{ _("The Ledger has no download for the public, so it is read in a browser, like a person would, once a year and again later in the year. Only facts are kept: which school has which authorized course. It fills in through the school year, so courses a school had last year but has not yet renewed are listed apart on its page. The IB list is read on every update. Neither list carries a reuse licence.") }}</p>
 <p>{{ _("Neither list uses Ministry school numbers, so each row is matched by street address first, then postal code, then name in the same city. A row that could be two schools, or none, is left out and listed in the build report, never guessed, and settled by hand. A board’s own AP or IB list, where we have one, is shown next to these, and the school page says when they disagree. Private schools on either list are tagged on their own pages.") }}</p>
 
-<h2 id="codes">{{ _("Codes for missing or withheld values") }}</h2>
+</details>
+<details class="doc-sec" id="codes"><summary><h2>{{ _("Codes for missing or withheld values") }}</h2></summary>
 <p>{{ _h("We never turn a code into a number. A coded value is stored as empty (<code>null</code>) with a flag, and the page shows the code.") }}</p>
 <div class="card card-table"><div class="table-wrap"><table>
   <thead><tr><th scope="col">{{ _("Code") }}</th><th scope="col">{{ _("Meaning") }}</th><th scope="col">{{ _("Shown as") }}</th></tr></thead>
@@ -91,14 +99,16 @@
 </table></div></div>
 <p class="small muted">{{ _h("Definitions from the Ministry’s dataset notes and <a href=\"https://www.eqao.com/explanation-of-terms/\" rel=\"noopener\">EQAO’s explanation of terms</a>. Assessments a school doesn’t offer (code NA, for example Grade 9 math at an elementary school) are left out of that school’s page. Older files use the French forms <span class=\"code\">S. R.</span> and <span class=\"code\">A/D</span> for French-language schools; they mean N/R and N/D and are shown that way.") }}</p>
 
-<h2 id="context">{{ _("Student population and enrolment") }}</h2>
+</details>
+<details class="doc-sec" id="context"><summary><h2>{{ _("Student population and enrolment") }}</h2></summary>
 <p>{{ _h("The “About the students” figures (first language, newcomers, special education, gifted, low-income households and parents’ education) come from the latest Ministry file ({sif}). The last two are estimates the Ministry builds by matching student postal codes to Statistics Canada census data. Values are suppressed (<span class=\"code\">SP</span>) when fewer than 10 students are represented. The Ministry publishes whole percentages, so 0% can mean a few students rather than none; a missing value is shown as its code (such as <span class=\"code\">NA</span>), never as 0. The share identified as gifted also reflects each board’s identification practice: some boards identify few or no students as gifted, so compare it within a board.", sif=meta.latest_sif) }}</p>
 <p>{{ _h("Enrolment comes from the Ministry’s <em>Ontario public schools enrolment</em> files (2011-12 onward). Since 2018-19 the Ministry rounds school enrolment to the nearest 5; schools with fewer than 10 students show <span class=\"code\">&lt;10</span>.") }}</p>
 <p>{{ _h("<strong>“In the Ministry’s list since”</strong> is the year in the Ministry’s contact list for the school number. About half of all schools carry 1969-09-01, the earliest date the list uses, which tells families nothing, so it is shown only for later dates. It is not the age of a building: schools move, are rebuilt and are renumbered.") }}</p>
 <p>{{ _h("<strong>Class sizes</strong> come from lists that name schools rather than numbering them. A class list row is matched to a school when the board and a name the school has used agree, and exactly one of the board’s schools with elementary grades fits. When two schools in one board share a name, the row can’t be split and neither school gets class sizes; their pages say “source match unresolved” rather than guess.") }}</p>
 <p>{{ _("School names are the Ministry’s, with one tidy-up: a few names in its files repeat a phrase (for example “Glenwood School School” or “B Davison Secondary School Secondary School”), and we show it once. Names with different words are kept as published; “Trenton High School Elementary School”, for example, is the elementary part of a secondary school, with its own school number.") }}</p>
 
-<h2 id="boundaries">{{ _("Map areas") }}</h2>
+</details>
+<details class="doc-sec" id="boundaries"><summary><h2>{{ _("Map areas") }}</h2></summary>
 <ol>
   <li>{{ _h("<strong>Postal code area (first 3 characters)</strong> — Statistics Canada’s 2021 forward sortation area (FSA) outlines. We check every school: the postal-code FSA matches the outline that contains the school’s point for <strong>{rate}</strong> of {n} schools ({mm} mismatches, listed in the pipeline report). Pages group schools by their postal code.", rate=fsa_check_rate, n=(meta.fsa_check.checked)|num, mm=meta.fsa_check.mismatches) }}</li>
   <li>{{ _h("<strong>Approximate school board area</strong> — the Ministry’s <em>Board service area</em> file is listed as “under review” with nothing to download, so we cannot use it. Instead, for each of the four systems, we merge the nearest-school areas (below) of all of a board’s regular schools. This shows roughly where a board’s schools are; it is <em>not</em> its legal jurisdiction.") }}</li>
@@ -114,11 +124,13 @@
 </ol>
 <p>{{ _("Distances (“nearest other school”) are straight-line distances between published school coordinates. Schools with no coordinates in any source year were placed by matching their address with the Natural Resources Canada Geolocation Service; those pages say so.") }}</p>
 
-<h2 id="private">{{ _("Private schools") }}</h2>
+</details>
+<details class="doc-sec" id="private"><summary><h2>{{ _("Private schools") }}</h2></summary>
 <p>{{ _h('Private schools are listed in a <a href="{url}">separate directory</a> from the Ministry of Education’s <a href="{src}" rel="noopener">Private school contact information</a> list (Open Government Licence – Ontario, published monthly). Shown: name, address, level, whether the school offers credits toward the Ontario Secondary School Diploma, how it teaches, association and website. Not shown: the principal’s name, email and fax.', url=u('/private-schools/'), src="https://data.ontario.ca/dataset/private-school-contact-information") }}</p>
 <p>{{ _("The Ministry publishes no results, enrolment or class sizes for private schools, so they are not in search, Compare, the medians or any figure on this site. The list has no coordinates: an address is placed on a map with the Natural Resources Canada geolocator and kept only when the answer is the street address itself (same number, street and direction) and falls inside the postal area in the school’s own postal code; otherwise the school is listed without a map point. Website links that no longer work are hidden.") }}</p>
 
-<h2 id="first-nation">{{ _("First Nation schools") }}</h2>
+</details>
+<details class="doc-sec" id="first-nation"><summary><h2>{{ _("First Nation schools") }}</h2></summary>
 <p>{{ _h('First Nation schools are a school system of their own on this site, beside the four publicly funded systems: same kind of page, same place in city and board lists. Search and the map leave them out until a visitor asks for them, as they do private schools. They are run by First Nations, their education authorities or the federal government. <a href="{list}">Every First Nation school</a> · <a href="{ffn}">For First Nations and education authorities</a>.', list=u('/first-nation-schools/'), ffn=u('/for-first-nations/')) }}</p>
 <ul>
   <li>{{ _h('<strong>Which schools.</strong> Every school the Ministry of Education’s school list marks as a First Nation school, and every school in Table 1 of <a href="{reg}" rel="noopener">Ontario Regulation 261/19</a> (the Reciprocal Education Approach). A school on no public list is added only when its First Nation or education authority says yes. One school the Ministry marks as a First Nation school stays in the private school directory, because no public source shows that a First Nation or its education authority runs it; it moves if the community tells us otherwise.', reg="https://www.ontario.ca/laws/regulation/190261") }}</li>
@@ -130,7 +142,8 @@
   <li>{{ _h("<strong>Corrections and removal.</strong> A First Nation or education authority can correct anything about its schools, or have a school or any part of its page taken down the same day, no reason needed.") }}</li>
 </ul>
 
-<h2 id="post-secondary">{{ _("Colleges and universities") }}</h2>
+</details>
+<details class="doc-sec" id="post-secondary"><summary><h2>{{ _("Colleges and universities") }}</h2></summary>
 <p>{{ _h('Ontario’s publicly assisted colleges and universities have a <a href="{url}">list of their own</a>, apart from schools: same kind of sources table, no rankings, and never part of a school’s figures, a median, search results for schools or Compare. Indigenous Institutes, private career colleges and boards’ adult and continuing education are not listed yet.', url=u('/colleges-universities/')) }}</p>
 <ul>
   <li>{{ _h("<strong>Which institutions and campuses.</strong> Every college and university, and every campus, with students in the latest year of the Ministry of Colleges and Universities’ enrolment files, by the Ministry’s own names. The build stops when a new institution or campus appears, or one disappears, until the records are updated.") }}</li>
@@ -144,14 +157,17 @@
   <li>{{ _h("<strong>Not shown.</strong> Program lists (ontariocolleges.ca and OUInfo don’t allow copying), tuition and admission averages: Ontario publishes no open file for them. University graduation rates are only in the Strategic Mandate Agreement data (2016-17 to 2018-19), which is under Ontario.ca’s terms of use, not an open licence, so each university page links to it instead. Designated learning institution numbers and post-graduation work permit eligibility are on Immigration, Refugees and Citizenship Canada’s web list, which is not open data.") }}</li>
 </ul>
 
-<h2 id="similar">{{ _("Schools like this one") }}</h2>
+</details>
+<details class="doc-sec" id="similar"><summary><h2>{{ _("Schools like this one") }}</h2></summary>
 <p>{{ _("Most school pages list up to five schools like this one. They are schools of the same level (elementary or secondary) and the same language of instruction, anywhere in Ontario, that are closest to the school on what the Ministry publishes about who attends: enrolment, children in lower-income households, parents without a degree or diploma, students receiving special education, newcomers to Canada, and first language.") }}</p>
 <p>{{ _("Each measure is put on a common scale (how far a school is from the average of its group), enrolment on a ratio scale so 200 against 300 students counts like 400 against 600. The gap between two schools is the average squared difference over the measures both publish. A school needs enrolment and at least three other measures, a match must share at least four, and only close matches are kept, so some schools show fewer than five or none.") }}</p>
 <p>{{ _("Results are never used to pick them, the list is shown A to Z, and no score is published. It is a starting point for a fair comparison between schools that serve similar families, not a judgment of any of them. Alternative, hospital and adult programs are left out.") }}</p>
 
-<h2 id="updates">{{ _("Updates") }}</h2>
+</details>
+<details class="doc-sec" id="updates"><summary><h2>{{ _("Updates") }}</h2></summary>
 <p><a href="{{ u('/whats-new/') }}">{{ _("What’s new: a dated list of changes") }}</a></p>
 <p>{{ _h("Data last updated <strong>{date}</strong>. The pipeline re-downloads every source, checks every column it reads, and stops with a clear message if a file’s layout changes — it never guesses. A full report of record counts, mismatches and suppressed values is published with the <a href=\"{url}\">downloads</a>.", date=meta.data_updated_human, url=u("/data/")) }}</p>
+</details>
 </div>
 
 <aside class="doc-aside" aria-label="{{ _("At a glance") }}">
@@ -176,21 +192,25 @@
   <div class="wrap">
     <h2>{{ _("Sources and licences") }}</h2>
     <p class="block-intro">{{ _h("Retrieved automatically by the data pipeline. Each school page lists only the files its numbers come from. <strong>“Retrieved” is when we downloaded a file, not how current it is</strong>: each file’s period is next to its name, and “preliminary” marks figures the Ministry may still revise. Being public on the web is not, by itself, permission to republish: the licence column says what each publisher allows.") }}</p>
-    <div class="card card-table">
-    <div class="table-wrap"><table class="stack-table src-table">
-      <thead><tr><th scope="col">#</th><th scope="col">{{ _("Dataset") }}</th><th scope="col">{{ _("Status") }}</th><th scope="col">{{ _("Licence") }}</th><th scope="col">{{ _("Retrieved") }}</th></tr></thead>
-      <tbody>
-      {% for d in datasets %}
-        <tr id="dataset-{{ d.key }}"><td class="tnum">{{ d.brief_no }}</td>
-          <td><strong>{% if d.landing %}<a href="{{ d.landing }}" rel="noopener">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</strong>{% if d.historical %} <span class="badge badge-warn">{{ _("Historical only") }}</span>{% endif %}<div class="small muted">{{ _(d.publisher) }}. {{ _(d.used_for) }}{% if d.cadence %} <span>{{ _("Published: {cadence}.", cadence=_(d.cadence)|lower) }}</span>{% endif %}</div>
-            {% if d.files %}<details class="data-table"><summary>{{ _("1 file") if d.files|length == 1 else _("{n} files", n=d.files|length) }}</summary><ul class="small">{% for f in d.files %}<li><a href="{{ f.url }}" rel="noopener">{{ f.source_id }}</a>{% if f.year %} — {{ _("covers {year}", year=f.year) }}{% endif %}{% if f.release %} ({{ f.release }}){% endif %}{% if f.retrieved %}, {{ _("retrieved {date}", date=f.retrieved) }}{% endif %}{% if f.note %}. {{ _(f.note) }}{% endif %}</li>{% endfor %}</ul></details>{% endif %}</td>
-          <td data-label="{{ _("Status") }}">{% if d.status == "used" %}<span class="badge badge-brand">{{ _("Used") }}</span>{% elif d.status == "skipped" %}<span class="badge badge-warn">{{ _("Skipped") }}</span>{% else %}<span class="badge">{{ _("Later") }}</span>{% endif %}</td>
-          <td data-label="{{ _("Licence") }}"><span class="badge{{ ' badge-warn' if d.licence_status != 'open' else '' }}">{{ _(meta.licence_status.get(d.licence_status, d.licence_status)) }}</span><div class="small">{% if d.licence_url %}<a href="{{ d.licence_url }}" rel="noopener">{{ _(d.licence) }}</a>{% else %}{{ _(d.licence) }}{% endif %}</div></td>
-          <td class="tnum nowrap" data-label="{{ _("Retrieved") }}">{{ d.retrieved or "—" }}</td></tr>
+    <ul class="chips lic-chips" aria-label="{{ _('Jump to a licence group') }}">{% for g in licence_groups %}<li><a class="chip" href="#lic-{{ g.status }}">{{ _(meta.licence_status.get(g.status, g.status)) }} · {{ g.rows|length }}</a></li>{% endfor %}</ul>
+    {% for g in licence_groups %}
+    <details class="lic-group card" id="lic-{{ g.status }}"{{ " open" if loop.first }}>
+      <summary><h3>{{ _(meta.licence_status.get(g.status, g.status)) }} <span class="badge">{{ g.rows|length }}</span></h3></summary>
+      <ul class="ds-list">
+      {% for d in g.rows %}
+        <li class="ds" id="dataset-{{ d.key }}">
+          <div class="ds-head"><strong>{% if d.landing %}<a href="{{ d.landing }}" rel="noopener">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</strong>
+            {% if d.status == "used" %}<span class="badge badge-brand">{{ _("Used") }}</span>{% elif d.status == "skipped" %}<span class="badge badge-warn">{{ _("Skipped") }}</span>{% else %}<span class="badge">{{ _("Later") }}</span>{% endif %}{% if d.historical %} <span class="badge badge-warn">{{ _("Historical only") }}</span>{% endif %}</div>
+          <div class="small muted">{{ _(d.publisher) }} · {% if d.licence_url %}<a href="{{ d.licence_url }}" rel="noopener">{{ _(d.licence) }}</a>{% else %}{{ _(d.licence) }}{% endif %} · {{ _("retrieved {date}", date=d.retrieved) if d.retrieved else _("not downloaded") }}</div>
+          <details class="ds-more"><summary>{{ _("Details") }}{% if d.files %} · {{ _("1 file") if d.files|length == 1 else _("{n} files", n=d.files|length) }}{% endif %}</summary>
+            <p class="small">{{ _(d.used_for) }}{% if d.cadence %} {{ _("Published: {cadence}.", cadence=_(d.cadence)|lower) }}{% endif %}</p>
+            {% if d.files %}<ul class="small">{% for f in d.files %}<li><a href="{{ f.url }}" rel="noopener">{{ f.source_id }}</a>{% if f.year %} — {{ _("covers {year}", year=f.year) }}{% endif %}{% if f.release %} ({{ f.release }}){% endif %}{% if f.retrieved %}, {{ _("retrieved {date}", date=f.retrieved) }}{% endif %}{% if f.note %}. {{ _(f.note) }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+          </details>
+        </li>
       {% endfor %}
-      </tbody>
-    </table></div>
-    </div>
+      </ul>
+    </details>
+    {% endfor %}
     {% if meta.notes %}<div class="note" style="margin-top:16px">{{ icon("info") }}<div>{% for n in meta.notes %}<p>{{ _(n) }}</p>{% endfor %}</div></div>{% endif %}
     <div class="grid grid-2" style="margin-top:20px">
       <div class="card">

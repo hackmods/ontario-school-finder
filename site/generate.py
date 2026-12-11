@@ -1759,7 +1759,7 @@ class Site:
             ds.append({**d, "key": key, "files": fl, "retrieved": retrieved[-1] if retrieved else None})
         rate = 100 * (self.meta["fsa_check"]["checked"] - self.meta["fsa_check"]["mismatches"]) / max(1, self.meta["fsa_check"]["checked"])
         self.render("methodology/index.html", "methodology.html", title=_("How it works"), page_kind="methodology",
-                    datasets=ds, licence_counts=sorted(Counter(d["licence_status"] for d in ds if d["status"] == "used").items(), key=lambda kv: (kv[0] != "open", kv[0])), codes=[(k, v) for k, v in self.meta["codes"].items() if k != "BLANK"], fsa_check_rate=i18n.pct(round(rate, 1)),
+                    datasets=ds, licence_groups=[{"status": k, "rows": [d for d in ds if d["licence_status"] == k]} for k in sorted({d["licence_status"] for d in ds}, key=lambda k: (k != "open", k))], licence_counts=sorted(Counter(d["licence_status"] for d in ds if d["status"] == "used").items(), key=lambda kv: (kv[0] != "open", kv[0])), codes=[(k, v) for k, v in self.meta["codes"].items() if k != "BLANK"], fsa_check_rate=i18n.pct(round(rate, 1)),
                     description=_("Sources, licences, definitions, how withheld values are handled and how map areas are drawn."))
         self.render("about/index.html", "about.html", title=_("About"), page_kind="about", operator=_(OPERATOR), contact_email=CONTACT_EMAIL,
                     description=_("Why Ontario School Finder exists, who runs it, why it's free and how it protects your privacy."))
