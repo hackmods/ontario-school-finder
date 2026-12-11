@@ -1386,6 +1386,8 @@ class Site:
         self.earn = load(ep) if ep.exists() else None  # Statistics Canada's earnings of Ontario graduates (pipeline/ps_earnings.py)
         tp = DATA / "tuition.json"
         self.tuition = load(tp) if tp.exists() else None  # Statistics Canada's Ontario tuition averages, degree programs (pipeline/ps_tuition.py)
+        ap = DATA / "apprenticeships.json"
+        self.apprenticeships = load(ap) if ap.exists() else None  # Statistics Canada RAIS: Ontario apprenticeship registrations and certifications (pipeline/ps_apprenticeship.py)
         p = DATA / "post-secondary.json"
         if not p.exists():
             return
@@ -1483,6 +1485,24 @@ class Site:
         return {"year": f"{y[:4]}-{y[-2:]}", "rows": rows, "fields": fields, "preliminary": t["preliminary"], "dollars": t["dollars"],
                 "source_id": t["levels"][0]["source_id"], "published_label": self.ps_published(t["levels"][0]["source_id"]),
                 "field_sources": [(x["key"], x["field_source_id"]) for x in t["levels"]]}
+
+    def apprenticeship_view(self) -> dict | None:
+        """Ontario apprenticeship registrations and certifications in the latest calendar year (Statistics Canada RAIS), in total and by major trade
+        group, in Statistics Canada's own order (never by size). Counts of records, not people."""
+        a = self.apprenticeships
+        if not a:
+            return None
+
+        def cell(v, why):
+            return {"value": v, "note": None if v is not None else _("Statistics Canada does not publish this figure.")}
+
+        def line(t):
+            return {"name": _(t["name"]), "registrations": cell(t["registrations"], t["registrations_why"]), "certifications": cell(t["certifications"], t["certifications_why"])}
+
+        sid = a["source_ids"]
+        return {"year": a["year"], "total": line(a["total"]), "trades": [line(t) for t in a["trades"]],
+                "reg_source_id": sid["registrations"], "cert_source_id": sid["certifications"],
+                "published_label": self.ps_published(sid["registrations"])}
 
     def earnings_ladder(self) -> dict | None:
         """The After high school guide's credential ladder: Ontario median employment income two and ten years after graduating, by credential."""
@@ -1821,7 +1841,7 @@ class Site:
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
-                        tr=tr, ladder=self.earnings_ladder(), tuition=self.tuition_view(), n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
+                        tr=tr, ladder=self.earnings_ladder(), tuition=self.tuition_view(), appr=self.apprenticeship_view(), n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
                         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": str(title), "description": str(desc), "inLanguage": "fr-CA" if i18n.CURRENT.lang == "fr" else "en-CA",
                              "dateModified": (self.meta.get("data_updated") or "")[:10], "author": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
                              "mainEntityOfPage": SITE_URL + i18n.CURRENT.url(f"/guides/{slug}/")}])

@@ -4,7 +4,7 @@
 {%- macro tuition_table(tu) -%}
 <table class="ps-tuition">
   <caption class="visually-hidden">{{ _("Ontario average tuition for degree programs, {year}, by level of study and student status", year=tu.year) }}</caption>
-  <thead><tr><td></td><th scope="col" class="n">{{ _("Canadian students") }}</th><th scope="col" class="n">{{ _("International students") }}</th></tr></thead>
+  <thead><tr><th scope="col">{{ _("Level of study") }}</th><th scope="col" class="n">{{ _("Canadian students") }}</th><th scope="col" class="n">{{ _("International students") }}</th></tr></thead>
   <tbody>{% for r in tu.rows %}
     <tr><th scope="row">{{ r.label }}</th><td class="n" data-label="{{ _('Canadian students') }}">{{ cell(r.canadian) }}</td><td class="n" data-label="{{ _('International students') }}">{{ cell(r.international) }}</td></tr>{% endfor %}
   </tbody>

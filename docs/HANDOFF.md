@@ -504,3 +504,13 @@ Reviewed and not worth doing now (2026-11-26):
   the stacked chart where the file allows and "total only" elsewhere; the cause is a suppressed or non-adding campus count in the Ministry's file or
   a campus the records don't list. Not guessed.
 - The Statistics Canada context line was fetched and confirmed (The Daily, 2026-10-01); nothing omitted.
+
+## Guides (2026-12-10, audit step 9)
+
+- Built: `pipeline/ps_apprenticeship.py` (source `statcan_rais`, tables 37-10-0219-01 and 37-10-0220-01, `site/data/apprenticeships.json`),
+  "Apprenticeships in Ontario, 2024" (`#apprenticeships`) on the After high school guide, an ONTransfer link on every college and
+  university page and the guide, a jump list on the guide. Tests: `pipeline/tests/test_ps_apprenticeship.py`,
+  `tests/e2e/guides-step9.spec.js`.
+- Open: (1) re-run the build each December when Statistics Canada releases the next RAIS year (the build stops if the two tables
+  disagree on the year; update `year` in `STATCAN_RAIS_RESOURCES`); (2) the tables give no Red Seal split, so none is shown; (3) ONTransfer's
+  licence is unchecked: link only; (4) H3 (Applying) and H5 (K-12 family guides) still wait for a person to read ontario.ca (J5, J10).
