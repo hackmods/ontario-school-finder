@@ -584,3 +584,30 @@ person to read ontario.ca (J5, J10); nothing was built for them.
 - **check.sh now fails on missing French**: `scripts/i18n-coverage.mjs` (strings in templates, scripts and Python) and a
   non-empty `site/i18n/missing-fr.txt` (strings a page fell back to English for). Before, both were read by hand and
   three fee-link strings slipped through because no page rendered them until the data arrived.
+
+## UI pass: one table style, labelled search filters (2026-12-10)
+
+- **Tables follow the board table.** A framed white box (`.table-wrap`), a tinted heading row in sentence case that
+  wraps, bold row headings, light banding and a hover that tracks the row. Small capitals that never wrapped were the
+  main cause of tables wider than their card: at 1440 px, 6 of 11 tables on a school page and 6 of 10 on a college page
+  hid their last column; now none do from 1280 to 2560 px, in English and French (`tests/e2e/ui-tables.spec.js`).
+- **A table adapts to its card, not the window**: `.table-wrap` is a size container, and a table in a box narrower than
+  600 px tightens its cells (EQAO charts sit three across, college charts two). Many-column year and region tables still
+  scroll sideways on a phone, as before, with the fade that shows there is more.
+- Source codes in tables ("sif-2021-22") never split and are set smaller; licence notes in the sources table wrap.
+- The survey's small answer tables (`table.mini`) stay light, without a frame or banding.
+- **Search filters show their labels** (Level, Language, System, Programs) beside each row of chips on a computer and
+  above it on a phone. The chip group keeps the label as its accessible name; the visible copy is `aria-hidden`.
+- Not done here, because draft #58 and #64 already do it: the home page's number strip leaving an empty block at 1440 px,
+  and years such as "2021-22" breaking at the hyphen in row headings.
+- **Fixes found when both audit stacks met (merging #58–#70 into main).** The combined check failed in nine browser
+  tests, none of which either stack failed alone:
+  - The College programs download (#59) had no licence line, which #61 requires. It is declared open in
+    `DOWNLOAD_EXTRA` (the Ministry list is under the Open Government Licence – Ontario).
+  - Board indicator labels such as "cohort 2019-2020" broke at the hyphen. `nobreak_years` now also takes a four-digit end
+    year and is applied to them.
+  - EQAO tables in the three-column cards from 1,800 px (#64) were up to 64 px wider than their card. The widest cell
+    was a source pill that never wraps ("eqao-g3-2025-26"). In a table narrower than 440 px a pill may now wrap after its
+    prefix. The new `id_years` filter keeps the year in one piece, because Chrome will break inside "2021-22".
+  - The UI pass had moved the chart size switch from 460 px to 600 px by mistake, so a 360-wide chart was drawn at 1.5×
+    in a 600 px card. It is back at 460 px.

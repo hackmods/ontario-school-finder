@@ -14,17 +14,17 @@ and lists what waits for the owner. Update the status column as PRs land.
 
 | PR | Step | Items | Status |
 |---|---|---|---|
-| 1 | Layout and source boxes | A1 (steps 1–3), A2, A3, A4, A5, A6, A7, A8, A9, A12, B1, B2, B5; tests I1–I5 | PR #58 (draft) |
-| 2 | Data fixes | C1, C3 (wording), C4, C5, C6, C9; test I6 | PR #60 (draft, stacked on #58) |
-| 3 | Licence system | E2, E4 (About text), E5, E6; `docs/permissions.md`; test I7 | PR #61 (draft, stacked on #60) |
-| 4 | College programs: data and college pages | F1, F2, F3, F4, F5; test I10 | PR #59 (draft; with step 5) |
-| 5 | College program search | F6 and the high school bridge; test I9 | in PR #59 |
-| 6 | Earnings and data age | G2, G7, G1 (KPI page brief and record fields; the reading itself is a researcher + second reader job); test I8 | built, draft PR (feat/audit-earnings) |
-| 7 | Costs | G3 (StatCan tuition averages, fee page fields), H1, H2; the "What changed in 2026" box waits for J4, rent (G4) for J6 | built, draft PR (feat/audit-costs) |
-| 8 | Trends and partner campuses | G5, G6 (split chart and table; partner-campus KPIs for 8 campuses, rest in HANDOFF) | draft PR #67 (feat/audit-trends) |
-| 9 | Guides | H4, G8, G9; H3 and H5 stay held for a person (J5, J10) | draft PR (feat/audit-guides) |
-| 10 | Parent and administrator features | D1–D7, D10, D11, C7, C8 (D8 is step 11; D9 is a HANDOFF item) | draft PR, stacked on #61 (feat/audit-families) |
-| 11 | Long pages and wide screens | A1 step 4, A10, A11, A13, A14, B3, B4 | part 1 #62 (B3, B4, A13, A14); part 2 (A1 step 4, A10, A11, D8) stacked on #63 |
+| 1 | Layout and source boxes | A1 (steps 1–3), A2, A3, A4, A5, A6, A7, A8, A9, A12, B1, B2, B5; tests I1–I5 | merged #58 (2026-12-10) |
+| 2 | Data fixes | C1, C3 (wording), C4, C5, C6, C9; test I6 | merged #60 (2026-12-10) |
+| 3 | Licence system | E2, E4 (About text), E5, E6; `docs/permissions.md`; test I7 | merged #61 (2026-12-10) |
+| 4 | College programs: data and college pages | F1, F2, F3, F4, F5; test I10 | merged #59 (2026-12-10) |
+| 5 | College program search | F6 and the high school bridge; test I9 | merged #59 (2026-12-10) |
+| 6 | Earnings and data age | G2, G7, G1 (KPI page brief and record fields; the reading itself is a researcher + second reader job); test I8 | merged #65 (2026-12-10) |
+| 7 | Costs | G3 (StatCan tuition averages, fee page fields), H1, H2; the "What changed in 2026" box waits for J4, rent (G4) for J6 | merged #66 (2026-12-10) |
+| 8 | Trends and partner campuses | G5, G6 (split chart and table; partner-campus KPIs for 8 campuses, rest in HANDOFF) | merged #67 (2026-12-10) |
+| 9 | Guides | H4, G8, G9; H3 and H5 stay held for a person (J5, J10) | merged #68 (2026-12-10) |
+| 10 | Parent and administrator features | D1–D7, D10, D11, C7, C8 (D8 is step 11; D9 is a HANDOFF item) | merged #63 (2026-12-10) |
+| 11 | Long pages and wide screens | A1 step 4, A10, A11, A13, A14, B3, B4 | merged #62 (part 1), #64 (part 2) (2026-12-10) |
 
 Each PR ends with `./check.sh` (and the post-secondary pytest files for 4–9), a dated section in
 `docs/DECISIONS.md`, open items in `docs/HANDOFF.md`, and a `site/whats-new.json` entry (with French) when pages

@@ -27,6 +27,9 @@ way. Written after the December 2026 site audit (plan: `plans/site-audit-2026-12
 
 - **No dead space, no sideways scroll.** Measure every new block at 375, 768, 1280, 1920 and 2560 px, in English and
   French (French labels run 15-30% longer). The header is measured from 821 to 2560 px (`tests/e2e/long-pages-2.spec.js`).
+- **Tables:** put every data table in `.table-wrap` and it gets the house style (frame, tinted sentence-case headings that
+  wrap, banding, tight cells in a narrow card). Use `table.mini` for small inline tables that should stay light, `th.n` /
+  `td.n` for amounts, `<a class="ref">` for a source code, and `stack-table` + `data-label` when row labels are long.
 - **Long sentences need a measure.** From 900 px, repeated items sit as cards in a grid
   (`repeat(auto-fit, minmax(260px, 1fr))`) rather than 1,300 px lines (`.ps-earn`).
 - **Reuse the components:** `.card`, `.note`, `.chips`/`.chip`, `.badge` (`.badge-wrap` when a label can be long),

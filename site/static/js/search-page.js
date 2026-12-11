@@ -73,9 +73,10 @@ function sortSelect() {
 }
 
 function chipGroup(name, label, opts) {
-  return `<div class="chips" role="group" aria-label="${label}">${opts
+  // the label shows beside the chips (the group keeps it as its accessible name, so it is not read twice)
+  return `<div class="filter-row"><span class="filter-label" aria-hidden="true">${label}</span><div class="chips" role="group" aria-label="${label}">${opts
     .map(([v, text]) => `<button class="chip${filters[name] === v ? " on" : ""}" type="button" data-f="${name}" data-v="${v}" aria-pressed="${filters[name] === v}">${text}</button>`)
-    .join("")}</div>`;
+    .join("")}</div></div>`;
 }
 
 function unknownNote(n) {

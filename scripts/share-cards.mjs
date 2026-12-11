@@ -81,7 +81,7 @@ if (todo.length) {
   }));
   await browser.close();
   // a browser screenshot is a full-colour PNG of about 55 KB; scripts/shrink_cards.py makes it a 32-colour one
-  const python = [join(root, ".venv/Scripts/python.exe"), join(root, ".venv/bin/python")].find(existsSync) || "python";
+  const python = [process.env.PY, join(root, ".venv/Scripts/python.exe"), join(root, ".venv/bin/python")].find((p) => p && existsSync(p)) || "python";
   const list = join(cache, "to-shrink.txt");
   writeFileSync(list, todo.map((j) => j.src + ".raw").join("\n"));
   const r = spawnSync(python, [join(root, "scripts/shrink_cards.py"), list], { stdio: "inherit" });
