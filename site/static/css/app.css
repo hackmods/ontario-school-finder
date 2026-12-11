@@ -274,6 +274,7 @@ html.menu-open .compare-tray { visibility: hidden; } /* it sits above the header
   white-space: nowrap;
 }
 .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.badge-wrap { white-space: normal; border-radius: 12px; } /* a long label (French) wraps inside its pill instead of widening the page */
 .badge-brand { background: var(--brand-tint); color: var(--brand); border-color: var(--brand-soft); }
 .badge-warn { background: var(--warn-tint); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 .badge-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); font: 700 .75rem/22px var(--font); text-align: center; }
@@ -1514,3 +1515,16 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .pg-field input, .pg-field select { width: 100%; }
 .pg-count { font-weight: 650; margin: 14px 0 4px; }
 .pg-foot { max-width: 86ch; }
+/* G7: the period every college and university outcome figure describes, and when it was published */
+.period { display: inline-block; font-size: .78rem; line-height: 1.45; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 1px 10px; }
+.ps-earn { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.ps-earn li { padding: 10px 0 0; border-top: 1px solid var(--line); }
+.ps-earn li:first-child { border-top: 0; padding-top: 0; }
+/* from 900 px the three fields sit side by side as cards, so each sentence keeps a readable line length */
+@media (min-width: 900px) {
+  .ps-earn { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .ps-earn li, .ps-earn li:first-child { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); box-shadow: var(--shadow-1); }
+}
+.ps-earn .big { font-size: 1.3rem; }
+.ps-ladder td.n, .ps-ladder th.n { white-space: nowrap; }
+.pg-results .row-link .t, .pg-results .row-link .s { display: block; } /* title, then college · credential · field on its own line */

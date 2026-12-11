@@ -42,6 +42,7 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 | Sources (`college_enrol` … `ps_pages`, briefs 27–34; Statistics Canada 36–38; SMA, skipped, 39; college programs 40; CIP titles 41) | `pipeline/sources.py` (`COLLEGE_ENROL_RESOURCE` … `PS_PAGES_RESOURCE`, `OSAP_RESOURCES`, `OSAP_PROGRAM_RESOURCES`, `STATCAN_PS_RESOURCES`) |
 | What students study (university enrolment file's CIP, Status, Gender, Tongue and Country sheets) | `pipeline/ps_detail.py` |
 | Statistics Canada tables (full-time/part-time, credentials awarded, teaching staff) | `pipeline/ps_statcan.py` |
+| Statistics Canada earnings of graduates, 2 and 10 years after (37-10-0281-01, -0285-01) | `pipeline/ps_earnings.py` (refresh each June; `ps_statcan_members.py` checks its member ids) |
 | Loaders, checks, geocoding, nearest campuses, outputs | `pipeline/postsecondary.py`, called from `pipeline/build.py`; address matching in `pipeline/geocoding.py` |
 | Built data | `site/data/post-secondary.json`, `site/data/geo/post-secondary.geojson`, `site/data/downloads/colleges-universities.csv` |
 | Pages | `site/generate.py` (`load_postsecondary`, `ps_page`, `ps_index`, `ps_near_view`), `site/templates/postsecondary*.html`, sections in `city.html`, `fsa.html`, `school.html`, `school-fn.html` |

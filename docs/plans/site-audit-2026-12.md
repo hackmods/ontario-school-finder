@@ -19,7 +19,7 @@ and lists what waits for the owner. Update the status column as PRs land.
 | 3 | Licence system | E2, E4 (About text), E5, E6; `docs/permissions.md`; test I7 | PR #61 (draft, stacked on #60) |
 | 4 | College programs: data and college pages | F1, F2, F3, F4, F5; test I10 | PR #59 (draft; with step 5) |
 | 5 | College program search | F6 and the high school bridge; test I9 | in PR #59 |
-| 6 | Earnings and data age | G2, G7, G1 (KPI page brief and record fields; the reading itself is a researcher + second reader job); test I8 | planned |
+| 6 | Earnings and data age | G2, G7, G1 (KPI page brief and record fields; the reading itself is a researcher + second reader job); test I8 | built, draft PR (feat/audit-earnings) |
 | 7 | Costs | G3 (StatCan tuition averages, fee page fields), H1, H2; the "What changed in 2026" box waits for J4, rent (G4) for J6 | planned |
 | 8 | Trends and partner campuses | G5, G6 | planned |
 | 9 | Guides | H4, G8, G9; H3 and H5 stay held for a person (J5, J10) | planned |

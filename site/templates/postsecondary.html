@@ -4,6 +4,7 @@
 {%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
 {%- macro sh(v) -%}{% if v is none %}—{% else %}{{ pct(v) }}{% endif %}{%- endmacro -%}
 {%- macro bar(v, o) -%}<span class="ps-bar" aria-hidden="true"><i style="width:{{ [v or 0, 100]|min }}%"></i>{% if o is not none %}<b style="left:{{ [o, 100]|min }}%"></b>{% endif %}</span>{%- endmacro -%}
+{%- macro period(text) -%}<span class="period">{{ text }}</span>{%- endmacro -%}
 {%- macro not_on_map() -%}
 {% if unpinned %}<p class="small ps-unpinned"><strong>{{ _("Not on the map:") }}</strong> {% for c in unpinned %}{{ c.name }} <span class="muted">({{ _("the address finder can’t place its address yet") if c.address else _("address not confirmed yet") }})</span>{{ "; " if not loop.last }}{% endfor %}</p>{% endif %}
 {%- endmacro -%}
@@ -214,8 +215,9 @@
     <p class="block-intro">{{ _("Ontario’s Key Performance Indicators for colleges, beside the result for all Ontario colleges. Each year is the reporting year; it describes students who graduated the year before. These are the latest the Ministry has published ({year}).", year=kpis[0].m.year) }}</p>
     <div class="grid ps-kpis">
     {% for k in kpis %}
-      <div class="card" id="kpi-{{ k.key }}">
+      <div class="card" id="kpi-{{ k.key }}" data-outcome="kpi">
         <h3 style="font-size:1rem">{{ k.label }}</h3>
+        <p style="margin:0 0 6px">{{ period(_("graduates of {year}, published {month}", year=k.m.grads, month=kpi_published)) }}</p>
         <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ pct(k.m.value) if k.m.value is not none else "—" }}</strong> <span class="muted">{{ _("in {year} · all Ontario colleges {ontario}", year=k.m.year, ontario=pct(k.m.ontario)) }}</span></p>
         <p class="small muted" style="margin:4px 0 8px">{{ k.explain }}</p>
         <ul class="legend-inline"><li><i class="l-school"></i>{{ name }}</li><li><i class="l-prov"></i>{{ _("All Ontario colleges") }}</li></ul>
@@ -231,11 +233,12 @@
     {% else %}<p class="muted">{{ _("This college is not in the Key Performance Indicator files.") }}</p>{% endif %}
     {% else %}
     {% if ougs %}
-    <p class="block-intro">{{ _("From the Ontario University Graduate Survey: the share of graduates in the labour force who had a job, six months and two years after graduating, beside all Ontario universities. The latest survey ({survey}) asked people who graduated in {year}.", survey=inst.ougs.survey, year=ougs[0].m.year) }}</p>
+    <p class="block-intro">{{ _("From the Ontario University Graduate Survey: the share of graduates in the labour force who had a job, six months and two years after graduating, beside all Ontario universities. The latest survey ({survey}) asked people who graduated in {year}.", survey=inst.ougs.survey, year=ougs[0].m.year) }}{% if ougs[0].m.year|int in (2020, 2021) %} {{ _("They graduated during the COVID-19 pandemic.") }}{% endif %}</p>
     <div class="grid ps-kpis">
     {% for k in ougs %}
-      <div class="card" id="ougs-{{ k.key }}">
+      <div class="card" id="ougs-{{ k.key }}" data-outcome="ougs">
         <h3 style="font-size:1rem">{{ k.label }}</h3>
+        <p style="margin:0 0 6px">{{ period(_("graduates of {year}, published {month}", year=k.m.year, month=ougs_published)) }}</p>
         <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ pct(k.m.value) if k.m.value is not none else "—" }}</strong> <span class="muted">{{ _("graduates of {year} · all Ontario universities {ontario}", year=k.m.year, ontario=pct(k.m.ontario)) }}</span></p>
         {% if k.m.value is none and k.m.why == "suppressed" %}<p class="small muted" style="margin:4px 0 0">{{ _("Not published: 10 or fewer graduates answered.") }}</p>{% endif %}
         <ul class="legend-inline" style="margin-top:8px"><li><i class="l-school"></i>{{ name }}</li><li><i class="l-prov"></i>{{ _("All Ontario universities") }}</li></ul>
@@ -249,7 +252,33 @@
     {% endfor %}
     </div>
     {% else %}<p class="muted">{{ _("{name} is not in the Ontario University Graduate Survey file (the latest covers people who graduated in 2020).", name=name) }}</p>{% endif %}
+    {% if kpi_page %}
+    <div class="card" id="grad-rate" data-outcome="grad-rate" style="margin-top:16px">
+      <h3 style="font-size:1rem">{{ _("Graduation rate") }}</h3>
+      <p style="margin:0 0 6px">{{ period(_("students who started in fall {year}, published by the university", year=kpi_page.cohort)) }}</p>
+      <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ pct(kpi_page.rate) }}</strong> <span class="muted">{{ _("of full-time students who started in fall {year} graduated within {n} years", year=kpi_page.cohort, n=kpi_page.years) }}</span></p>
+      <p class="small muted" style="margin:6px 0 0">{{ _h('<a class="ref" href="{url}" rel="noopener">source</a> (the university’s own page, read {date}), <a class="ref" href="#src-ps-records">our records</a>', url=kpi_page.url, date=kpi_page.read|long_date) }}</p>
+    </div>
+    {% endif %}
     <p class="small muted">{{ _h('<strong>Graduation rates by university</strong> are not in any openly licensed file. Ontario’s <a href="{url}" rel="noopener">Strategic Mandate Agreement data</a> (posted in 2021) has each university’s graduation rate for 2016-17 to 2018-19, but under Ontario.ca’s terms of use rather than an open licence, so this site links to it instead of copying it.', url=sma_url) }}</p>
+    {% endif %}
+    {% if earn %}
+    <h3 id="earnings" style="margin-top:28px">{{ _("What graduates in these fields earn") }}</h3>
+    <p class="block-intro"><span class="badge badge-wrap">{{ _("All Ontario graduates in this field, not this institution’s") }}</span></p>
+    <ul class="ps-earn">
+    {% for x in earn.lines %}
+      <li data-outcome="earnings">
+        <p style="margin:0 0 6px">{{ period(_("graduating class of {y}, published {month}", y=earn.cohort, month=earn.published_label)) }}</p>
+        {% if x.median is not none %}
+        <p style="margin:0">{{ _h('Ontario graduates with {credential} in {field} earned a median of <strong class="tnum big">{amount}</strong> two years after graduating ({cohort}).', credential=x.credential_label, field=x.field_label, amount=x.median|money, cohort=_("class of {y}, income in {m}, in 2024 dollars", y=earn.cohort, m=earn.measured)) }} <a class="ref" href="#src-{{ earn.source_id }}">{{ _("source") }}</a></p>
+        {% else %}
+        <p style="margin:0">{{ _("Ontario graduates with {credential} in {field}:", credential=x.credential_label, field=x.field_label) }} <strong>{{ x.note }}</strong> <a class="ref" href="#src-{{ earn.source_id }}">{{ _("source") }}</a></p>
+        {% endif %}
+        <p class="small muted" style="margin:4px 0 0">{% if earn.basis == "programs" %}{{ _("{n} of this college’s {total} approved programs are in this field.", n=x.programs, total=x.of_programs) }}{% else %}{{ _("{p} of this university’s students are in this field.", p=pct(x.share_pct)) }}{% endif %}</p>
+      </li>
+    {% endfor %}
+    </ul>
+    <p class="small muted">{{ _("Calculated by this site from Statistics Canada’s table of Ontario graduates’ earnings: the three fields with the most {things} here that the table reports separately, each matched to Statistics Canada’s category for {match}. The figure is the median employment income of Ontario graduates who reported employment income that year, in 2024 dollars rounded to the nearest $100, leaving out graduates who were full-time students that year. Many things besides the field and the credential shape what a graduate earns, and graduates of one institution may earn more or less than all Ontario graduates.", things=_("approved programs") if college else _("enrolled students"), match=_("the credential most common among this college’s approved programs in that field") if college else _("an undergraduate degree")) }} <a class="ref" href="#src-{{ earn.source_id }}">{{ _("source") }}</a></p>
     {% endif %}
   </div>
 </section>
@@ -260,7 +289,8 @@
     <h2>{{ _("Student loan default rate (OSAP)") }}</h2>
     {% set o = inst.osap %}
     {% if o %}
-    <div class="card">
+    <div class="card" data-outcome="osap">
+      <p style="margin:0 0 6px">{{ period(_("students whose last year of OSAP was {y}, loans checked in July {o}; OSAP states no publication date (file saved {month})", y=osap_last, o=o.year, month=osap_saved)) }}</p>
       <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ pct(o.rate) if o.rate is not none else "—" }}</strong> <span class="muted">{{ _("in {year} · all Ontario {type} {ontario}", year=o.year, type=_("colleges") if college else _("universities"), ontario=pct(o.ontario)) }}</span></p>
       {% if o.rate is none %}<p class="small muted" style="margin:4px 0 0">{{ _("Not published: fewer than 10 borrowers.") }}</p>{% endif %}
       <p style="margin:10px 0 0">{{ _("Of the students with an OSAP loan who left {name} after 2020-21 (their last year of OSAP), the share whose loan was in default by July 2023: they had missed payments under the loan’s terms. {n} former students are counted.", name=name, n=o.recipients|num if o.recipients is not none else "—") }}</p>

@@ -461,3 +461,22 @@ earlier: `pipeline/college_programs.py`, `site/data/college-programs.json`.
   the first is open. The titles stay in the page for search engines and Ctrl-F.
 - **French:** credential and field labels use the Ministry's French columns; the program title (APS Title) is English
   only and shown as published. Strings are machine translated and unreviewed.
+
+## Site-wide audit, step 6: earnings and period badges (2026-12-10)
+
+- **G2 table: StatCan 37-10-0281-01 (2 years after) and 37-10-0285-01 (10 years after).** They carry the CIP series
+  (the 2-digit field families the college program list already uses), so a college's three largest families join
+  without inference on names, and each gives the latest graduating class at its follow-up (2022 and 2014). The STEM/BHASE
+  tables don't join to the program list. Ontario, all genders, ages 15-64, Canadian and international students,
+  graduates reporting employment income, median, 2024 constant dollars.
+- **Always labelled "All Ontario graduates in this field, not this institution's".** One line per family, three per
+  page. A suppressed cell (x, .., F) shows "Statistics Canada does not publish this figure", never a guess.
+- **Credential pairing for colleges is this site's inference** (certificate to 3, diploma and advanced diploma to 4,
+  graduate certificate to 5, bachelor's to 7, master's to 11), so the block says "Calculated by this site" and the
+  pairing is a HANDOFF item for a second reader. Universities use qualification 7 (undergraduate degree).
+- **Period badge on every outcome figure** ("graduates of {year}, published {month year}"), tested (I8) by a
+  `data-outcome` attribute. OUGS adds "graduated during the pandemic" for the 2020/2021 classes. OSAP states no
+  publication date, so its badge says that and gives the date the file was saved. College enrolment has no 2025-26 on CKAN.
+- **G1: graduation rate only from a record with a second reader** (`kpi_page`, checked_by different from read_by).
+  None exist yet. The OUGS site answers a plain request but needs a JSF form POST and a session to reach data: not
+  scraped, recorded as an owner item. Brief: docs/board-info-briefs/ps-kpi-pages.md.

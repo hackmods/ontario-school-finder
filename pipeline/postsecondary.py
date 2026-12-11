@@ -433,6 +433,48 @@ def _source_ok(src, today: str) -> str | None:
     return None
 
 
+def _kpi_page_problems(inst: dict, today: str) -> list[str]:
+    """A university's own graduation-rate page (G1), read by hand: {url, read, cohort, rate, read_by, checked_by}. Optional; checked_by
+    stays null until a second reader has re-read the page, and the page shows the rate only then."""
+    kp = inst.get("kpi_page")
+    where = f"institution {inst.get('id')}: kpi_page"
+    if kp is None:
+        return []
+    if inst.get("type") != "university":
+        return [f"{where} is only for universities"]
+    if not isinstance(kp, dict):
+        return [f"{where}: expected {{url, read, cohort, rate, read_by, checked_by}}, found {kp!r}"]
+    P = []
+    extra = set(kp) - {"url", "read", "cohort", "rate", "years", "read_by", "checked_by", "note"}
+    if extra:
+        P.append(f"{where}: unknown fields {sorted(extra)}")
+    if why := _source_ok({"url": kp.get("url"), "read": kp.get("read")}, today):
+        P.append(f"{where}: expected {why}")
+    if not re.fullmatch(r"\d{4}", str(kp.get("cohort") or "")):
+        P.append(f"{where}: expected cohort as the fall year the students started (like '2016'), found {kp.get('cohort')!r}")
+    rate = kp.get("rate")
+    if not isinstance(rate, (int, float)) or isinstance(rate, bool) or not 0 <= rate <= 100:
+        P.append(f"{where}: expected rate as a percent from 0 to 100 (null is not allowed: leave the record out instead), found {rate!r}")
+    if kp.get("years", 7) not in (4, 5, 6, 7, 8, 9, 10):
+        P.append(f"{where}: expected years (how long students had to graduate) between 4 and 10, found {kp.get('years')!r}")
+    for k in ("read_by", "checked_by"):
+        if kp.get(k) is not None and not (isinstance(kp[k], str) and kp[k].strip()):
+            P.append(f"{where}: expected {k} as a name or null, found {kp[k]!r}")
+    if not kp.get("read_by"):
+        P.append(f"{where}: expected read_by (who read the page)")
+    if kp.get("checked_by") and kp.get("checked_by") == kp.get("read_by"):
+        P.append(f"{where}: expected checked_by to be a second reader, found the same person as read_by")
+    return P
+
+
+def _kpi_page_view(inst: dict) -> dict | None:
+    """The page's record, only once a second reader has checked it (spec G1)."""
+    kp = inst.get("kpi_page")
+    if not kp or not kp.get("checked_by"):
+        return None
+    return {"url": kp["url"], "read": kp["read"], "cohort": kp["cohort"], "rate": round(float(kp["rate"]), 1), "years": kp.get("years", 7)}
+
+
 def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: dict, today: str | None = None) -> list[str]:
     """Every list accounted for and every record well formed; an empty list means all is well."""
     today = today or date.today().isoformat()
@@ -482,6 +524,7 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
             P.append(f"{where}: expected a website URL, found {inst.get('website')!r}")
         if inst.get("admissions_url") is not None and not URL_RE.match(str(inst["admissions_url"])):
             P.append(f"{where}: expected an admissions URL or null, found {inst.get('admissions_url')!r}")
+        P.extend(_kpi_page_problems(inst, today))
         if inst.get("language") not in LANGUAGES:
             P.append(f"{where}: expected language English, French, bilingual or null, found {inst.get('language')!r}")
         if inst.get("language") and (why := _source_ok(inst.get("language_source"), today)):
@@ -819,6 +862,7 @@ def build(fsa_gdf, log=print) -> dict:
             "kpi": _kpi_view(kpi, inst["names"].get("kpi")) if t == "college" else None,
             "ougs": _ougs_view(ougs, inst["names"].get("ougs")) if t == "university" else None,
             "osap": _osap_view(osap, inst),
+            "kpi_page": _kpi_page_view(inst),
             "detail": ps_detail.view(detail, nm, univ_names) if t == "university" else None,
         })
     ps_statcan.attach(sc, records, out)
@@ -906,6 +950,8 @@ def finish(institutions: list[dict], src_table: dict) -> None:
                 used.add(inst[k]["source_id"])
         if any(c["pin"] for c in inst["campuses"]):
             used.add(sources.FSA_RESOURCE["id"])
+        if inst.get("earnings"):
+            used.add(inst["earnings"]["source_id"])
         if inst["type"] == "college":
             # the Programs section (the Ministry's list) and the official CIP series titles (Statistics Canada's classification file)
             used.update((sources.COLLEGE_PROGRAMS_RESOURCE["id"], sources.CIP_TITLES_RESOURCE["id"]))

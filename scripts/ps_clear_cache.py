@@ -27,7 +27,7 @@ from pipeline import config  # noqa: E402
 from ps_inspect import ps_resources  # noqa: E402
 
 GROUPS = {
-    "statcan": {"statcan_psis_enrol", "statcan_psis_grads", "statcan_ucass"},
+    "statcan": {"statcan_psis_enrol", "statcan_psis_grads", "statcan_ucass", "statcan_earnings"},
     "osap": {"osap_default"},
     "enrolment": {"college_enrol", "univ_enrol"},
     "kpi": {"college_kpi", "college_grad_rate"},

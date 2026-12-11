@@ -513,6 +513,17 @@ DATASETS: dict[str, dict] = {
         "licence_status": "open",
         "cadence": "Statistics Canada revises the classification every few years; this is the 2021 version",
     },
+    "statcan_earnings": {
+        "brief_no": 42,
+        "title": "Median employment income of postsecondary graduates, by educational qualification and field of study (Education and Labour Market Longitudinal Platform)",
+        "publisher": "Statistics Canada",
+        "landing": "https://www150.statcan.gc.ca/n1/pub/37-20-0001/372000012026001-eng.htm",
+        "licence": STATCAN,
+        "used_for": "Added for families: what graduates earned two and ten years after graduating, for Ontario as a whole, by credential and by field of study (CIP series). It describes all Ontario graduates in a field, never one institution's.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Yearly, each June",
+    },
     "attendance": {
         "brief_no": 11,
         "title": "Board-published attendance boundaries",
@@ -730,6 +741,8 @@ def all_resources() -> list[dict]:
         out.append({**r, "dataset": "osap_default"})
     for r in STATCAN_PS_RESOURCES:
         out.append({**r, "dataset": {"enrol": "statcan_psis_enrol", "grads": "statcan_psis_grads", "ucass": "statcan_ucass"}[r["key"]]})
+    for r in STATCAN_EARNINGS_RESOURCES:
+        out.append({**r, "dataset": "statcan_earnings"})
     out.append({**COLLEGE_PROGRAMS_RESOURCE, "dataset": "college_programs"})
     out.append({**CIP_TITLES_RESOURCE, "dataset": "statcan_cip"})
     out.append({**BPS_ENERGY_RESOURCE, "dataset": "bps_energy"})
@@ -889,26 +902,26 @@ TRANSITIONS_RESOURCES = [
          note="The Ministry of Education's five regions. Rounded to the nearest 5; counts under 10 suppressed."),
 ]
 COLLEGE_ENROL_RESOURCE = dict(
-    id="college-enrol-2024-25", year="2012-13 to 2024-25", label="headcount, 2012-13 to 2024-25",
+    id="college-enrol-2024-25", year="2012-13 to 2024-25", published="2026-03", label="headcount, 2012-13 to 2024-25",
     url="https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx",
     note="Full-time fall headcount. Counts below 10 are suppressed ('*') and shown as not published.",
 )
 UNIV_ENROL_RESOURCE = dict(
-    id="univ-enrol-2024-25", year="2012-13 to 2024-25", label="headcount, 2012-13 to 2024-25",
+    id="univ-enrol-2024-25", year="2012-13 to 2024-25", published="2026-03", label="headcount, 2012-13 to 2024-25",
     url="https://data.ontario.ca/dataset/45ccffe6-4ef7-4e21-8206-ef430faf6092/resource/59b71ef5-e837-4dc7-a7f4-e4921815871c/download/university_enrolment_headcount_2024-25.xlsx",
     note="Headcount, undergraduate and graduate. Small counts are suppressed ('*') and shown as not published.",
 )
 KPI_URL = "https://files.ontario.ca/mcu_2/mcu-caat-kpi-data-2022-23-{}-en-2024-02-22.csv"
 COLLEGE_KPI_RESOURCES = [
-    dict(id="college-kpi-employment", label="graduate employment rate, 2015-16 to 2022-23", year="2015-16 to 2022-23", url=KPI_URL.format("grad-employment-rate-table-2"), measure="employment"),
-    dict(id="college-kpi-grad-satisfaction", label="graduate satisfaction, 2015-16 to 2022-23", year="2015-16 to 2022-23", url=KPI_URL.format("graduate-satisfaction-table-3"), measure="graduate_satisfaction"),
-    dict(id="college-kpi-employer-satisfaction", label="employer satisfaction, 2015-16 to 2022-23", year="2015-16 to 2022-23", url=KPI_URL.format("employer-satisfaction-table-4"), measure="employer_satisfaction"),
+    dict(id="college-kpi-employment", label="graduate employment rate, 2015-16 to 2022-23", year="2015-16 to 2022-23", published="2024-02", url=KPI_URL.format("grad-employment-rate-table-2"), measure="employment"),
+    dict(id="college-kpi-grad-satisfaction", label="graduate satisfaction, 2015-16 to 2022-23", year="2015-16 to 2022-23", published="2024-02", url=KPI_URL.format("graduate-satisfaction-table-3"), measure="graduate_satisfaction"),
+    dict(id="college-kpi-employer-satisfaction", label="employer satisfaction, 2015-16 to 2022-23", year="2015-16 to 2022-23", published="2024-02", url=KPI_URL.format("employer-satisfaction-table-4"), measure="employer_satisfaction"),
 ]
 COLLEGE_GRAD_RESOURCE = dict(
-    id="college-kpi-graduation", label="graduation rate, 2015-16 to 2022-23", year="2015-16 to 2022-23", url=KPI_URL.format("graduation-rate-table-5"), measure="graduation",
+    id="college-kpi-graduation", label="graduation rate, 2015-16 to 2022-23", year="2015-16 to 2022-23", published="2024-02", url=KPI_URL.format("graduation-rate-table-5"), measure="graduation",
 )
 OUGS_RESOURCE = dict(
-    id="ougs-2022-23", year="2022-23 survey", label="2022-23 survey, graduates of 2010 to 2020",
+    id="ougs-2022-23", year="2022-23 survey", published="2024-12", label="2022-23 survey, graduates of 2010 to 2020",
     url="https://data.ontario.ca/dataset/c8835c55-47ad-46b7-ab82-2e64e05679ed/resource/34514ae3-927c-4510-a727-f18c4177f3d8/download/ontario_university_graduate_survey_en.xlsx",
     note="Where 10 or fewer graduates answered, the Ministry shows 'x'; shown here as not published.",
 )
@@ -917,8 +930,8 @@ OSAP_URL = "https://osap.gov.on.ca/native/{}"
 # earlier years as a trend). Names change between years (UOIT, Ryerson); each spelling is in institutions.json
 # (names.osap and osap_also). The 2021 page links the Open Government Licence – Ontario; 2022 and 2023 state none.
 OSAP_RESOURCES = [
-    dict(id="osap-default-2023-colleges", year="2023", type="college", label="2023, colleges", url=OSAP_URL.format("POCONT1_096684"), sheet="Colleges by Institution"),
-    dict(id="osap-default-2023-universities", year="2023", type="university", label="2023, universities", url=OSAP_URL.format("POCONT1_096685"), sheet="Universities by Institution"),
+    dict(id="osap-default-2023-colleges", year="2023", saved="2025-04", type="college", label="2023, colleges", url=OSAP_URL.format("POCONT1_096684"), sheet="Colleges by Institution"),
+    dict(id="osap-default-2023-universities", year="2023", saved="2025-04", type="university", label="2023, universities", url=OSAP_URL.format("POCONT1_096685"), sheet="Universities by Institution"),
     dict(id="osap-default-2022-colleges", year="2022", type="college", label="2022, colleges", url=OSAP_URL.format("POCONT1_086430"), sheet="Colleges by Institution"),
     dict(id="osap-default-2022-universities", year="2022", type="university", label="2022, universities", url=OSAP_URL.format("POCONT1_086428"), sheet="Universities by Institution"),
     dict(id="osap-default-2021-colleges", year="2021", type="college", label="2021, colleges", url=OSAP_URL.format("POCONT1_075904"), sheet="Colleges by Institution",
@@ -928,8 +941,8 @@ OSAP_RESOURCES = [
 ]
 # By program (colleges) or program area (universities) within each institution (latest year only)
 OSAP_PROGRAM_RESOURCES = [
-    dict(id="osap-default-2023-colleges-programs", year="2023", type="college", label="2023, colleges by program", url=OSAP_URL.format("POCONT1_096680"), sheet="Colleges by Program"),
-    dict(id="osap-default-2023-universities-programs", year="2023", type="university", label="2023, universities by program", url=OSAP_URL.format("POCONT1_096681"), sheet="Universities by Program"),
+    dict(id="osap-default-2023-colleges-programs", year="2023", saved="2025-04", type="college", label="2023, colleges by program", url=OSAP_URL.format("POCONT1_096680"), sheet="Colleges by Program"),
+    dict(id="osap-default-2023-universities-programs", year="2023", saved="2025-04", type="university", label="2023, universities by program", url=OSAP_URL.format("POCONT1_096681"), sheet="Universities by Program"),
 ]
 # The Ministry's list of approved college programs (pipeline/college_programs.py). The file is found through the CKAN
 # API (the package and resource ids stay put when the Ministry renames the file); "url" is only the last one seen and
@@ -992,6 +1005,85 @@ STATCAN_PS_RESOURCES = [
          landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710010801",
          dims=["Institution", "Rank", "Statistics"], label_dim=1, ontario=None,
          note="Full-time teaching staff by rank and their median salary. Universities with a medical school are read 'including medical and dental'."),
+]
+
+
+# Statistics Canada's Education and Labour Market Longitudinal Platform (pipeline/ps_earnings.py): median employment income of
+# graduates, Ontario, by educational qualification and field of study (CIP Canada 2021 two-digit series, from the "alternative
+# primary groupings" variant, which carries the series under each primary grouping). Read from the filtered CSV like the tables
+# above. Member ids are Statistics Canada's own (getCubeMetadata, read 2026-12-10); the build checks the label of every cell it
+# reads against the names below, so a moved id or a renamed member stops it instead of showing another figure under our label.
+EARNINGS_QUALS = {
+    2: 'Career, technical or professional training short credential',
+    1: 'Total, educational qualification',
+    3: 'Career, technical or professional training certificate',
+    4: 'Career, technical or professional training diploma',
+    5: 'Post career, technical or professional training program certificate',
+    6: 'Undergraduate certificate',
+    7: 'Undergraduate degree',
+    8: 'Post-baccalaureate non-graduate diploma',
+    9: 'Professional degree',
+    10: "Master's diploma",
+    11: "Master's degree",
+    12: 'Doctoral degree',
+    13: 'Other educational qualifications',
+}
+# CIP series (two digits) -> (member id of the field of study, its name in the table)
+EARNINGS_FIELDS = {
+    '01': (48, 'Agricultural and veterinary sciences/services/operations and related fields'),
+    '03': (49, 'Natural resources and conservation'),
+    '04': (40, 'Architecture and related services'),
+    '05': (17, 'Area, ethnic, cultural, gender, and group studies'),
+    '09': (18, 'Communication, journalism and related programs'),
+    '10': (5, 'Communications technologies/technicians and support services'),
+    '11': (35, 'Computer and information sciences and support services'),
+    '12': (57, 'Culinary, entertainment, and personal services'),
+    '13': (3, 'Education'),
+    '14': (41, 'Engineering'),
+    '15': (42, 'Engineering/engineering-related technologies/technicians'),
+    '16': (8, 'Indigenous and foreign languages, literatures, and linguistics'),
+    '19': (19, 'Family and consumer sciences/human sciences'),
+    '22': (20, 'Legal professions and studies'),
+    '23': (9, 'English language and literature/letters'),
+    '24': (10, 'Liberal arts and sciences, general studies and humanities'),
+    '25': (36, 'Library science'),
+    '26': (29, 'Biological and biomedical sciences'),
+    '27': (37, 'Mathematics and statistics'),
+    '28': (58, 'Military science, leadership and operational art'),
+    '31': (52, 'Parks, recreation, leisure, fitness, and kinesiology'),
+    '38': (12, 'Philosophy and religious studies'),
+    '39': (13, 'Theology and religious vocations'),
+    '40': (32, 'Physical sciences'),
+    '41': (33, 'Science technologies/technicians'),
+    '42': (22, 'Psychology'),
+    '43': (60, 'Security and protective services'),
+    '44': (26, 'Public administration and social service professions'),
+    '45': (23, 'Social sciences'),
+    '46': (44, 'Construction trades'),
+    '47': (45, 'Mechanic and repair technologies/technicians'),
+    '48': (46, 'Precision production'),
+    '49': (61, 'Transportation and materials moving'),
+    '50': (6, 'Visual and performing arts'),
+    '51': (53, 'Health professions and related programs'),
+    '52': (27, 'Business, management, marketing and related support services'),
+    '54': (14, 'History'),
+    '55': (15, 'French language and literature/letters'),
+    '60': (54, 'Health professions residency/fellowship programs'),
+    '61': (55, 'Medical residency/fellowship programs'),
+}
+EARNINGS_DIMS = ["Educational qualification", "Field of study", "Gender", "Age group", "Status of student in Canada",
+                 "Characteristics after graduation", "Graduate statistics"]
+# the one population shown: all genders, ages 15 to 64, Canadian and international students; graduates reporting employment income
+EARNINGS_CELL = dict(gender=(1, "Total, gender"), age=(1, "15 to 64 years"), status=(1, "Canadian and international students"),
+                     characteristic=(4, "Graduates reporting employment income"), number=(1, "Number of graduates"), median=(2, "Median employment income"))
+_EARN_MEMBERS = [[7], list(range(1, 14)), list(range(1, 65)), [1], [1], [1], [4], [1, 2]]  # Ontario; every qualification and field
+STATCAN_EARNINGS_RESOURCES = [
+    dict(id="statcan-37100281", key="two", pid="3710028101", years_after=2, published="2026-06", year="graduating classes 2010 to 2022", label="table 37-10-0281-01, Ontario, two years after graduation",
+         url=statcan_url("3710028101", _EARN_MEMBERS, 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710028101",
+         note="Median employment income of graduates reporting employment income two years after graduating, Ontario, in 2024 constant dollars (rounded to the nearest $100). Only the latest graduating class is read."),
+    dict(id="statcan-37100285", key="ten", pid="3710028501", years_after=10, published="2026-06", year="graduating classes 2010 to 2014", label="table 37-10-0285-01, Ontario, ten years after graduation",
+         url=statcan_url("3710028501", _EARN_MEMBERS, 1), landing="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710028501",
+         note="The same measure ten years after graduating (the latest graduating class with a ten-year figure is 2014), in 2024 constant dollars. Only the latest graduating class is read."),
 ]
 
 # Board columns of the EFIS financial-statement file, by name -> Ministry board number.
