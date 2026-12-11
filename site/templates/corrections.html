@@ -36,6 +36,43 @@
       <p class="fix-who">{{ _h('<span class="muted">Who fixes it:</span> <strong>us</strong>, quickly.') }}</p>
     </div>
   </div>
+  <noscript><div class="note" style="margin-top:20px"><div><p>{{ _("The correction form needs JavaScript. You can still write to us or open a report as described above.") }}</p></div></div></noscript>
+  <div class="card" id="correction-form" data-correction-form-card hidden style="margin:20px 0 0;max-width:900px">
+    <h2 class="card-title">{{ icon("flag", "card-ic") }}{{ _("Send a correction with the details filled in") }}</h2>
+    <p style="margin:0">{{ _("Fill in what you know. The message is put together in your browser and goes nowhere until you send it: by email, or as a GitHub report that is public. Nothing is stored here.") }}</p>
+    <form class="corr-form" data-correction-form novalidate>
+      <div class="f"><label for="cf-bsid">{{ _("School number (BSID)") }}</label><input id="cf-bsid" name="bsid" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="cf-bsid-note"><span class="f-hint" id="cf-bsid-note" data-cf-school role="status">{{ _("It is on every school page, under the name.") }}</span></div>
+      <div class="f"><label for="cf-field">{{ _("What needs correcting") }}</label>
+        <select id="cf-field" name="field">
+          <option value="School name">{{ _("School name") }}</option>
+          <option value="Address">{{ _("Address") }}</option>
+          <option value="Phone number or email">{{ _("Phone number or email") }}</option>
+          <option value="Website">{{ _("Website") }}</option>
+          <option value="Grades">{{ _("Grades") }}</option>
+          <option value="Programs (French Immersion, Extended French, AP, IB, SHSM)">{{ _("Programs (French Immersion, Extended French, AP, IB, SHSM)") }}</option>
+          <option value="EQAO result">{{ _("EQAO result") }}</option>
+          <option value="Enrolment or class size">{{ _("Enrolment or class size") }}</option>
+          <option value="Board information (registration, transfers, buses)">{{ _("Board information (registration, transfers, buses)") }}</option>
+          <option value="Key dates or bell times">{{ _("Key dates or bell times") }}</option>
+          <option value="Map pin or attendance boundary">{{ _("Map pin or attendance boundary") }}</option>
+          <option value="Something else">{{ _("Something else") }}</option>
+        </select></div>
+      <div class="f f-wide"><label for="cf-current">{{ _("What this site shows now") }} <span class="f-hint">{{ _("(optional)") }}</span></label><input id="cf-current" name="current" type="text" autocomplete="off"></div>
+      <div class="f f-wide"><label for="cf-value">{{ _("The correct value") }}</label><input id="cf-value" name="value" type="text" autocomplete="off" required aria-describedby="cf-value-err"><span class="f-hint" id="cf-value-err" data-cf-error="value" hidden></span></div>
+      <div class="f f-wide"><label for="cf-source">{{ _("Where to check it (a web address)") }} <span class="f-hint">{{ _("(optional, but it makes the fix quicker)") }}</span></label><input id="cf-source" name="source" type="url" inputmode="url" autocomplete="off" placeholder="https://" aria-describedby="cf-source-err"><span class="f-hint" id="cf-source-err" data-cf-error="source" hidden></span></div>
+      <div class="f f-wide"><label for="cf-notes">{{ _("Anything else") }} <span class="f-hint">{{ _("(optional)") }}</span></label><textarea id="cf-notes" name="notes"></textarea></div>
+      <div class="f f-wide">
+        <label for="cf-preview">{{ _("The message") }}</label>
+        <textarea id="cf-preview" data-cf-preview readonly rows="8" aria-live="polite"></textarea>
+      </div>
+      <div class="f f-wide doc-actions">
+        {% if contact_email %}<a class="btn btn-primary" href="mailto:{{ contact_email }}" data-cf-mail>{{ icon("mail") }}{{ _("Email this correction") }}</a>{% endif %}
+        <button class="btn" type="button" data-cf-copy>{{ icon("link") }}<span>{{ _("Copy the message") }}</span></button>
+        {% if corrections_url %}<a class="btn" href="{{ corrections_url }}" rel="noopener" data-cf-github>{{ icon("flag") }}{{ _("Report it on GitHub") }}</a>{% endif %}
+      </div>
+    </form>
+    <p class="small muted" style="margin:10px 0 0">{{ _("For a public bug (a page that breaks, a wrong map), the GitHub report is the right place. For a school’s details, email keeps your name out of public view.") }}</p>
+  </div>
   <p id="programs" style="margin:20px 0 0;max-width:760px">{{ _h('<strong>Advanced Placement (AP) and International Baccalaureate (IB) tags.</strong> AP follows the College Board’s AP Course Ledger, which schools renew through the school year: a school whose authorized courses are missing there renews them with the College Board, and the tag follows at our next reading. IB follows the IB Schools of Ontario member list and boards’ own lists. If a tag is on the wrong school, or a board’s list has changed, tell us as above.') }}</p>
 </div></section>
 {% endblock %}
