@@ -215,6 +215,44 @@ def month_year(ym: str | None) -> str:
     return _("{month} {year}", month=_(d.strftime("%B")), year=d.year)
 
 
+_TAG = re.compile(r"""(<(?:[^>"']|"[^"]*"|'[^']*')*>)""")
+_NO_TERMS_IN = {"a", "abbr", "script", "style", "button", "h1", "textarea", "option", "svg", "title"}
+
+
+def link_terms(html: str) -> str:
+    """A school page's first plain-text mention of a glossary abbreviation (BSID, IPRC, SHSM, OTG, IEP, LIM-AT) becomes
+    <abbr title="its definition"> linking to /glossary/#term. One per term per page, in the page's main text only,
+    never inside a link, heading 1, button or script. The English catalogue strings stay untouched, so the French
+    page gets the same treatment from the same abbreviations."""
+    start = html.find('<main id="main">')
+    end = html.find("</main>", start)
+    if start < 0 or end < 0:
+        return html
+    terms = {g["abbr"]: g for g in family.GLOSSARY if g["abbr"]}
+    pattern = re.compile(r"(?<![\w-])(" + "|".join(re.escape(t) for t in terms) + r")(?![\w-])")
+    seen: set[str] = set()
+    depth: Counter = Counter()
+    out = []
+    for tok in _TAG.split(html[start:end]):
+        if tok.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", tok)
+            if m and m.group(2).lower() in _NO_TERMS_IN and not tok.endswith("/>"):
+                depth[m.group(2).lower()] += -1 if m.group(1) else 1
+            out.append(tok)
+        elif not any(v > 0 for v in depth.values()) and len(seen) < len(terms):
+            def sub(m):
+                t = m.group(1)
+                if t in seen:
+                    return t
+                seen.add(t)
+                g = terms[t]
+                return f'<abbr class="gl" title="{escape(_(g["def"]))}"><a href="{i18n.CURRENT.url("/glossary/")}#{g["key"]}">{t}</a></abbr>'
+            out.append(pattern.sub(sub, tok))
+        else:
+            out.append(tok)
+    return html[:start] + "".join(out) + html[end:]
+
+
 def clip(text: str, limit: int) -> str:
     """Shorten to at most `limit` characters at a word boundary, ending with an ellipsis."""
     if len(text) <= limit:
@@ -372,6 +410,8 @@ class Site:
         self.official_by_board = self._official()
         # hand-checked board records (registration, programs, transfers, supports, planning), inherited by schools
         self.info = family.BoardInfo(HERE / "board-info")
+        # a board's own bell-time list, shown only once a second reader has checked it (site/bell-times/)
+        self.bells = family.BellTimes(HERE / "bell-times")
         # each school's building capacity where its board's plan gives one (hand-transcribed records)
         self.capacity = {}
         for bsid, rec in self.info.schools.items():
@@ -444,6 +484,8 @@ class Site:
         ctx["ld"] = [json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") for x in ld]
         ctx.setdefault("description", _("Find Ontario public schools by name, city or postal code. EQAO results in context, with a source for every number."))
         html = self.env.get_template(template).render(**ctx)
+        if ctx.get("page_kind") == "school":
+            html = link_terms(html)
         if "<pre" not in html:
             html = re.sub(r"\n[ \t]+", "\n", html)  # drop template indentation (≈30% smaller pages)
         html = re.sub(r"\n\s*\n+", "\n", html)
@@ -753,10 +795,24 @@ class Site:
         questions = family.visit_questions(s, info=info, badges=badges, offered=offered, class_status=cs,
                                            has_childcare_here=bool(s["childcare"]["at_address"]), sq=s.get("student_experience") or [])
         return {"offered": offered, "grade_span": family.grade_span_label(s.get("grades")), "badges": badges, "listed": listed,
+                "strip": self.freshness_strip(s, info), "key_dates": self.info.key_dates(s["board_number"], s["level"]),
+                "council": self.info.school_council(s["board_number"]), "bell": self.bells.for_school(s),
                 "in_building": self.info.in_building(s),
                 "opened": family.opened_label(s.get("date_open")),
                 "info": info, "sq": sq, "cs_status": cs, "cs_text": cs_text, "prox_text": prox_text, "questions": questions,
                 "locator": self.env.globals["locators"].get(s["board_number"])}
+
+    def freshness_strip(self, s: dict, info: dict) -> list[dict]:
+        """"Last updated" under a school's name, built only from fields the page already cites: the Ministry list's
+        month, the latest EQAO school year, and the date the board's information was checked."""
+        contact = self.sources.get("contact-2026-11") or {}
+        years = sorted({e["year"] for e in s["eqao"]})
+        out = []
+        if contact.get("year"):
+            out.append({"label": _("Ministry data"), "text": date_text(contact["year"]), "href": "#src-contact-2026-11"})
+        out.append({"label": _("EQAO"), "text": years[-1] if years else _("no results listed"), "href": "#results"})
+        out.append({"label": _("Board info checked"), "text": human_date(info["checked"]) if info.get("checked") else _("not collected"), "href": "#board-info"})
+        return out
 
     def sq_view(self, s: dict) -> list[dict]:
         out = []
@@ -803,6 +859,33 @@ class Site:
         board-before-after), so the before/after filter finds it next to licensed sites (ba). Special education classes
         get no flag: a child is placed in one by the board's IPRC, not by choosing a school."""
         return {"bab": 1} if self.info.in_building(s)["before_after"] else {}
+
+    def official_areas_file(self) -> int:
+        """/data/official-areas.json: the attendance areas boards publish themselves (the geometry each school page already
+        draws), in one file for the "Search near {postal code}" result to test a point against in the browser. Fetched only
+        when someone searches near a postal code. Coordinates are rounded to 5 decimals (about a metre)."""
+        def rnd(c):
+            return [round(x, 5) for x in c] if isinstance(c[0], (int, float)) else [rnd(i) for i in c]
+        areas = []
+        for s in sorted(self.schools.values(), key=lambda s: s["bsid"]):
+            oa = s.get("official_area")
+            if oa and oa.get("geometry"):
+                g = oa["geometry"]
+                areas.append({"id": s["bsid"], "n": s["name"], "b": s["board_name"], "l": s["level"], "e": oa.get("edited"),
+                              "g": {"type": g["type"], "coordinates": rnd(g["coordinates"])}})
+        (DIST / "data" / "official-areas.json").write_text(json.dumps({"areas": areas}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        return len(areas)
+
+    def peers_file(self) -> int:
+        """/data/peers.json: each school's "schools like this one" (up to five school numbers, as its page lists them), for
+        Compare's "Start from a school's similar schools". Only schools whose page lists them (three or more)."""
+        out = {}
+        for bsid, ids in self.peers.items():
+            ok = [i for i in ids if i in self.schools]
+            if bsid in self.schools and len(ok) >= 3:
+                out[bsid] = ok
+        (DIST / "data" / "peers.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+        return len(out)
 
     def board_records(self, board: str) -> dict:
         return self.info.for_board(board)
@@ -992,6 +1075,7 @@ class Site:
                     description=_("{name}: {n} schools, official board results, EQAO medians across its schools and a map, with sources.", name=b["name"], n=len(schools)),
                     safe_view=safe_view, spend_view=spend_view, fsl_enrol=ctx.get("fsl_enrolment"),
                     b=b, schools=rows, school_groups=school_groups, cs_board=cs_board, indicators=indicators, indicator_releases=releases, headline=headline, medians=medians, medians_paper=medians_paper, board_info=self.board_records(b["number"]), board_sq=self.sq_view(b),
+                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]),
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"))
 
     # ------------------------------------------------------------------
@@ -1712,6 +1796,11 @@ class Site:
                     contact_email=CONTACT_EMAIL, corrections_url=CORRECTIONS_URL, n_boundary_boards=len({x["board"] for x in self.meta.get("official_boundaries", [])}),
                     n_capacity=len(self.capacity), today=human_date(date.today().isoformat()),
                     description=_("For school board staff, principals and trustees: where each figure comes from, how to correct it, how to send boundary files or registration information, and how to cite a page."))
+        self.render("glossary/index.html", "glossary.html", title=_("Glossary"), page_kind="glossary", crumbs=[(_("Glossary"), None)],
+                    terms=family.GLOSSARY,
+                    description=_("What BSID, OTG, SHSM, IPRC, IEP, LIM-AT, “median school”, credential types and the three kinds of French program mean on Ontario School Finder, in the site’s own words."))
+        self.render("shortlist/index.html", "shortlist.html", title=_("Your shortlist"), page_kind="shortlist", crumbs=[(_("Your shortlist"), None)],
+                    description=_("Schools you saved on this device. The list stays in your browser: no account, nothing sent to us."))
         self.private_index()
         if self.ps:
             self.ps_index()
@@ -1722,7 +1811,7 @@ class Site:
     # ------------------------------------------------------------------
     def extras(self) -> None:
         sections = {
-            "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
+            "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/glossary/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
                       "/first-nation-schools/", "/for-first-nations/"] + [f"/guides/{slug}/" for slug in getattr(self, "guide_slugs", [])],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
@@ -1908,6 +1997,8 @@ def main() -> int:
     (DIST / "static" / "og").mkdir(parents=True, exist_ok=True)
     (DIST / "static" / "og" / "manifest.json").write_text(json.dumps({"cards": site.cards}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     site.index_with_board_lists()
+    site.official_areas_file()
+    site.peers_file()
     site.board_csvs()
     split_board_areas()
     if not version_scripts(DIST / "static" / "js", site.assets.js_v):

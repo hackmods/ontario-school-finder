@@ -1,6 +1,7 @@
 // Runs on every page: menu, theme, compare tray, and search boxes.
 import { store, qs, qsa, t, u } from "./lib.js";
 import { getCompare, setCompare, toggleCompare } from "./compare-store.js";
+import { getShortlist, toggleShortlist, recordViewed } from "./shortlist-store.js";
 
 // ---- mobile menu --------------------------------------------------------
 // Drops over the page; the page behind is dimmed and held still while it is open. Closes on a second tap of
@@ -26,6 +27,16 @@ document.addEventListener("keydown", (e) => {
 matchMedia("(min-width: 821px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 // back/forward cache: a page restored with the menu open would come back dimmed and stuck
 addEventListener("pageshow", () => setMenu(false));
+
+// ---- header "Browse" menu: closes on Escape (focus back to its button) and on a tap or click outside it
+const browse = qs("[data-nav-browse]");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && browse?.open) {
+    browse.open = false;
+    qs("summary", browse).focus();
+  }
+});
+document.addEventListener("click", (e) => { if (browse?.open && !browse.contains(e.target)) browse.open = false; });
 
 // ---- theme --------------------------------------------------------------
 const themeBtn = qs("[data-theme-toggle]");
@@ -82,6 +93,29 @@ document.addEventListener("click", (e) => {
 window.addEventListener("storage", (e) => e.key === "osf-compare" && renderCompare());
 document.addEventListener("osf:compare", renderCompare);
 renderCompare();
+
+// ---- shortlist (saved only in this browser) and recently viewed schools -----
+function renderShortlist() {
+  const list = getShortlist();
+  for (const btn of qsa("[data-shortlist-toggle]")) {
+    const on = list.some((x) => x.id === btn.dataset.shortlistToggle);
+    btn.setAttribute("aria-pressed", String(on));
+    const label = btn.querySelector("span:not(.visually-hidden)");
+    if (label) label.textContent = on ? t("On your shortlist") : t("Add to shortlist");
+    btn.title = on ? t("Remove from shortlist") : t("Add to shortlist");
+  }
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-shortlist-toggle]");
+  if (btn) toggleShortlist(btn.dataset.shortlistToggle, btn.dataset.shortlistName || btn.dataset.shortlistToggle);
+});
+window.addEventListener("storage", (e) => e.key === "osf-shortlist" && renderShortlist());
+document.addEventListener("osf:shortlist", renderShortlist);
+renderShortlist();
+{
+  const here = qs("[data-shortlist-toggle]");
+  if (here && document.body.classList.contains("page-school")) recordViewed(here.dataset.shortlistToggle, here.dataset.shortlistName || here.dataset.shortlistToggle);
+}
 
 // ---- search boxes: load the search module only when a page has one -------
 if (qs("[data-search]")) import("./search.js");

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon, sysbadge -%}
 {%- from "_sources.html" import source_groups -%}
-{%- from "_records.html" import records, not_collected -%}
+{%- from "_records.html" import records, not_collected, key_dates_card -%}
 {%- from "_sq.html" import sq_section, sq_method with context -%}
 {% block head %}
 <script type="application/ld+json">{{ jsonld|safe }}</script>
@@ -31,9 +31,11 @@
         </div>
         <h1>{{ s.name }}</h1>
         <p class="muted" style="margin:0">{{ address_line }}</p>
+        <p class="strip" data-updated-strip>{% for x in fv.strip %}<span class="strip-item"><span class="strip-label">{{ x.label }}:</span> <a href="{{ x.href }}">{{ x.text }}</a></span>{% endfor %}</p>
       </div>
       <div class="head-actions">
         <button class="btn" type="button" data-compare-toggle="{{ s.bsid }}" data-compare-name="{{ s.name }}" aria-pressed="false">{{ icon("plus") }}<span>{{ _("Compare") }}</span></button>
+        <button class="btn" type="button" data-shortlist-toggle="{{ s.bsid }}" data-shortlist-name="{{ s.name }}" aria-pressed="false">{{ icon("heart") }}<span>{{ _("Add to shortlist") }}</span></button>
         {% if s.website %}<a class="btn btn-primary" href="{{ s.website }}" rel="noopener">{{ icon("globe") }}{{ _("School website") }}</a>{% endif %}
       </div>
     </div>
@@ -45,6 +47,7 @@
       {% if s.phone %}<div><dt>{{ _("Phone") }}</dt><dd><a href="tel:{{ s.phone|replace('-', '') }}">{{ s.phone }}</a></dd></div>{% endif %}
       {% if s.email %}<div class="facts-wide"><dt>{{ _("Email") }}</dt><dd class="facts-email"><a href="mailto:{{ s.email }}">{{ s.email|wbr_at }}</a></dd></div>{% endif %}
       {% if fv.opened %}<div><dt>{{ _("In the Ministry’s list since") }}</dt><dd title="{{ _('The year this school number first appears in the Ministry’s school contact list. It is not the age of the building.') }}">{{ fv.opened }}</dd></div>{% endif %}
+      {% if fv.bell %}<div class="facts-wide"><dt>{{ _("Bell times, {year}", year=fv.bell.year) }}</dt><dd>{% if fv.bell.listed %}{{ _("{start} to {end}", start=fv.bell.start, end=fv.bell.end) }}{% if fv.bell.label %} ({{ fv.bell.label }}){% endif %} <span class="muted small">· <a href="{{ fv.bell.url }}" rel="noopener">{{ _("the board’s list") }}</a>, {{ _("checked {date}", date=fv.bell.read|long_date) }}</span>{% else %}<span class="muted">{{ _("Not on the board’s list.") }}</span> {% if s.website %}<a href="{{ s.website }}" rel="noopener">{{ _("Ask the school") }}</a>{% else %}<a href="{{ fv.bell.url }}" rel="noopener">{{ _("the board’s list") }}</a>{% endif %}{% endif %}</dd></div>{% endif %}
       <div><dt>{{ _("School number (BSID)") }}</dt><dd class="tnum">{{ s.bsid }}</dd></div>
     </dl>
   </div>
@@ -107,6 +110,7 @@
         {% if reg %}{{ records(reg) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
       </div>
     </div>
+    {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates_card(fv.key_dates, info.board_name) }}</div>{% endif %}
     {% if info.collected %}<p class="small muted" style="margin:12px 0 0">{{ _("Board information collected by hand from {board}’s own pages and checked {checked}. Dates and deadlines change every year; follow the links for the current ones.", board=info.board_name, checked=info.checked) }}</p>{% endif %}
   </div>
 </section>
@@ -494,6 +498,7 @@
         <h3>{{ icon("child", "card-ic") }}{{ _("Have a say, or raise a concern") }}</h3>
         {% set inv = T.get("involvement", []) + T.get("concerns", []) %}
         {% if inv %}{{ records(inv) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
+        {% if fv.council %}<p class="small" style="margin:10px 0 0"><a href="{{ fv.council.url }}" rel="noopener">{{ _(fv.council.title) }}</a> <span class="muted">· {{ _("checked {date}", date=fv.council.read|long_date) }}</span></p><p class="small muted" style="margin:4px 0 0">{{ _("School councils are set out in Ontario Regulation 612/00 (School Councils). Ontario law, © King’s Printer for Ontario.") }}</p>{% endif %}
       </div>
     </div>
   </div>

@@ -1,6 +1,9 @@
 // /compare/?ids=a,b,c — up to six schools side by side: every published measure, same school years.
-import { qs, qsa, esc, SYSTEMS, km, fmtKm, dataUrl, t as tr, u, num as locNum, gradesOffered, gradesText, IB_NAMES, AP_YEAR } from "./lib.js";
+import { qs, qsa, esc, norm, loadIndex, SYSTEMS, km, fmtKm, dataUrl, t as tr, u, num as locNum, gradesOffered, gradesText, IB_NAMES, AP_YEAR } from "./lib.js";
 import { getCompare, setCompare, MAX_COMPARE } from "./compare-store.js";
+import { getViewed } from "./shortlist-store.js";
+import { nearest, locate } from "./near.js";
+import { schoolSub } from "./search.js";
 import { lineChart, shortYear } from "./linechart.js";
 
 const root = qs("[data-compare-root]");
@@ -566,13 +569,67 @@ function renderChips(schools) {
   ul.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => go((state.ids || state.schools.map((s) => s.bsid)).filter((id) => id !== b.dataset.remove))));
 }
 
+// ---------------------------------------------------------------- empty state
+// Nothing chosen yet: three ways to start (near me, schools you have viewed, a school's similar schools) and one line on
+// what the comparison shows. Location stays in this tab; the viewed list is this browser's local storage.
+const startRow = (r) => `<li><span>${esc(r.n)}<span class="small muted"> · ${esc(schoolSub(r))}${r.d != null ? ` · ${esc(fmtKm(r.d))}` : ""}</span></span><button type="button" class="btn btn-sm" data-add="${esc(r.id)}">${t("Add")}</button></li>`;
+const addId = (id) => go([...(state.ids || state.schools.map((s) => s.bsid)), id]);
+
+function startState() {
+  const viewed = getViewed();
+  root.innerHTML = `<div class="note"><div><p>${t("Compare puts up to {max} schools side by side: the practical facts first, then every measure we publish for the same school years, with board and Ontario figures for context. It never ranks schools.", { max: MAX_COMPARE })}</p><p style="margin:6px 0 0">${t("Pick schools with the box above, or press {compare} on any school page or search result, or start from one of these.", { compare: `<strong>${t("Compare")}</strong>` })}</p></div></div>
+    <div class="cmp-start">
+      <div class="card" data-start="near"><h3>${t("Schools near me")}</h3><p>${t("Lists the closest schools using your browser’s location. Your position stays in this tab: it is not sent anywhere or saved.")}</p><button type="button" class="btn btn-sm" data-start-near>${t("Use my location")}</button> <span class="small muted" data-start-status role="status" aria-live="polite"></span><ul data-start-near-list style="margin-top:10px"></ul></div>
+      <div class="card" data-start="viewed"><h3>${t("Schools you’ve viewed")}</h3>${viewed.length ? `<p class="small muted">${t("The last schools whose pages you opened in this browser.")}</p><ul data-start-viewed-list>${viewed.map((v) => `<li><span><a href="${u(`/school/${encodeURIComponent(v.id)}/`)}">${esc(v.name)}</a></span><button type="button" class="btn btn-sm" data-add="${esc(v.id)}">${t("Add")}</button></li>`).join("")}</ul>${viewed.length > 1 ? `<button type="button" class="btn btn-sm" data-start-viewed>${t("Compare these {n}", { n: Math.min(viewed.length, MAX_COMPARE) })}</button>` : ""}` : `<p class="muted">${t("None yet. Schools you open are listed here, on this device only.")}</p>`}</div>
+      <div class="card" data-start="similar"><h3>${t("Start from a school’s similar schools")}</h3><p>${t("Type a school’s name to compare it with up to five schools of the same level and language that have a similar size and student background.")}</p><div class="search-box-sm"><label class="visually-hidden" for="cmp-sim-q">${t("School name")}</label><input id="cmp-sim-q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t("School name"))}" data-start-sim-q></div><ul data-start-sim-list style="margin-top:10px" aria-live="polite"></ul></div>
+    </div>`;
+  root.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addId(b.dataset.add)));
+  root.querySelector("[data-start-viewed]")?.addEventListener("click", () => go(viewed.slice(0, MAX_COMPARE).map((v) => v.id)));
+  const status = root.querySelector("[data-start-status]");
+  const nearBtn = root.querySelector("[data-start-near]");
+  nearBtn.addEventListener("click", async () => {
+    nearBtn.disabled = true;
+    try {
+      const { at, rows } = await locate(status);
+      const near = nearest(rows.filter((r) => r.sys !== "first-nation"), at, { limit: MAX_COMPARE });
+      const list = root.querySelector("[data-start-near-list]");
+      list.innerHTML = near.map(startRow).join("") + `<li><button type="button" class="btn btn-sm btn-primary" data-start-near-all>${t("Compare the nearest {n}", { n: Math.min(3, near.length) })}</button></li>`;
+      list.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addId(b.dataset.add)));
+      list.querySelector("[data-start-near-all]").addEventListener("click", () => go(near.slice(0, 3).map((r) => r.id)));
+    } catch {
+      /* the message is in the status line */
+    } finally {
+      nearBtn.disabled = false;
+    }
+  });
+  const q = root.querySelector("[data-start-sim-q]");
+  const out = root.querySelector("[data-start-sim-list]");
+  let peersP;
+  q.addEventListener("input", async () => {
+    const words = norm(q.value).split(" ").filter(Boolean);
+    if (!words.length || norm(q.value).length < 3) { out.innerHTML = ""; return; }
+    const rows = await loadIndex();
+    const hits = rows.filter((r) => r.sys !== "first-nation" && words.every((w) => r._n.split(" ").some((x) => x.startsWith(w)))).slice(0, 6);
+    out.innerHTML = hits.length ? hits.map((r) => `<li><span>${esc(r.n)}<span class="small muted"> · ${esc(schoolSub(r))}</span></span><button type="button" class="btn btn-sm" data-sim="${esc(r.id)}">${t("Use")}</button></li>`).join("") : `<li class="muted small">${t("No school matches that name.")}</li>`;
+    out.querySelectorAll("[data-sim]").forEach((b) => b.addEventListener("click", async () => {
+      peersP ||= getJSON("/data/peers.json").catch(() => ({}));
+      const ids = (await peersP)[b.dataset.sim];
+      if (!ids || !ids.length) {
+        out.innerHTML = `<li class="small">${t("No similar schools are listed for this one: a school needs at least three to be listed. Add it with the box above instead.")}</li>`;
+        return;
+      }
+      go([b.dataset.sim, ...ids]);
+    }));
+  });
+}
+
 function render() {
   const schools = state.schools;
   renderChips(schools);
   const has = schools.length > 0;
   for (const sel of ["[data-cmp-actions]", "[data-cmp-options]", "[data-cmp-nav]"]) qs(sel).hidden = !has;
   if (!has) {
-    root.innerHTML = `<div class="note"><div><p>${t("Pick schools with the box above, or press {compare} on any school page or search result. You can compare up to {max}.", { compare: `<strong>${t("Compare")}</strong>`, max: MAX_COMPARE })}</p></div></div>`;
+    startState();
     return;
   }
   charts.length = 0;

@@ -78,6 +78,62 @@ SPECIAL_ED_TYPES = {
 }
 BEFORE_AFTER = {"before": "Before school", "after": "After school"}
 
+# Key dates a board publishes (site/board-info/<board>.json "key_dates"). Hand-collected, so an item is shown only
+# once a second reader has checked it against the board's page (second_reader is empty until then). The label is
+# the family's question; the summary is the board's answer in our words, with the page it came from and the date
+# we read it.
+KEY_DATE_KINDS = {
+    "kindergarten_registration": "Kindergarten registration",
+    "french_immersion_intake": "French Immersion registration",
+    "course_selection": "Secondary course selection",
+    "first_day": "First day of school",
+    "last_day": "Last day of school",
+    "pa_days": "PA days (no school for students)",
+}
+LEVELS_ALL = ("elementary", "secondary")
+
+
+# The glossary (/glossary/). No definition is invented: each one is the wording the site already uses on its school,
+# board and methodology pages (the place it comes from is in "from"), or a pointer to the page that explains it.
+# "abbr" is the short form a school page links to the glossary (see generate.link_terms).
+GLOSSARY = [
+    {"key": "bsid", "abbr": "BSID", "term": "School number (BSID)",
+     "def": "The Ministry of Education's number for a school. A school's page on this site uses it as its address, so the address does not change.",
+     "from": "For school boards, “Linking to and citing a page”", "see": [("For school boards", "/for-school-boards/#cite", False)]},
+    {"key": "otg", "abbr": "OTG", "term": "Capacity (on-the-ground, OTG)",
+     "def": "Capacity is the building's space as the board's plan counts it, not open seats in a grade or program; forecasts are the board's.",
+     "from": "School pages, “Figures from the plan”", "see": []},
+    {"key": "shsm", "abbr": "SHSM", "term": "Specialist High Skills Major (SHSM)",
+     "def": "A bundle of high-school courses, certifications and work experience in one career sector, recorded on the diploma.",
+     "from": "School pages, program badges", "see": []},
+    {"key": "iprc", "abbr": "IPRC", "term": "Identification, Placement and Review Committee (IPRC)",
+     "def": "The board's committee through which a child is placed in a special education class. Entry is decided by the board, not by choosing or registering at a school.",
+     "from": "School pages, “Special education classes”", "see": [("Special education in Ontario (Ontario.ca)", "https://www.ontario.ca/page/special-education", True)]},
+    {"key": "iep", "abbr": "IEP", "term": "Individual Education Plan (IEP)",
+     "def": "Individual Education Plans are explained on Ontario.ca's page about special education in Ontario, with the Identification, Placement and Review Committees that decide placement.",
+     "from": "School pages, “Supports”", "see": [("Special education in Ontario (Ontario.ca)", "https://www.ontario.ca/page/special-education", True)]},
+    {"key": "lim-at", "abbr": "LIM-AT", "term": "Low income (LIM-AT)",
+     "def": "The figure “Children 0–17 in low income (LIM-AT, 2020)” on postal-area pages comes from Statistics Canada's 2021 Census. The census file gives its own definition of the measure.",
+     "from": "Postal-area pages", "see": [("Sources and licences", "/methodology/#sources", False)]},
+    {"key": "median-school", "abbr": None, "term": "Median school",
+     "def": "The middle value among the board's schools that have a result for that assessment and year (shown only when at least 3 schools have one). It is not the same as the official percentage of all students in a board or the province: a large school and a small school count the same.",
+     "from": "How it works, “Board and Ontario comparisons”", "see": [("Board and Ontario comparisons", "/methodology/#medians", False)]},
+    {"key": "credentials", "abbr": None, "term": "Credential types",
+     "def": "Credentials awarded each year are counted by level: bachelor's, master's and doctoral degrees, and certificates and diplomas (at colleges).",
+     "from": "Colleges and universities, “Credentials awarded”", "see": [("Colleges and universities", "/colleges-universities/", False)]},
+    {"key": "french-programs", "abbr": None, "term": "French Immersion, Extended French and Core French",
+     "def": "French Immersion is French as a second language in an English-language school: most subjects taught in French, at least half of the day. Extended French is French as a second language in an English-language school: some subjects taught in French, at least a quarter of the day. Core French is French taught as a subject.",
+     "from": "School pages, “Programs”", "see": [("French Immersion entry grades by school board", "/guides/french-immersion-by-board/", False)]},
+]
+
+
+def clock_label(hhmm: str) -> str:
+    """"14:50" -> "2:50 p.m." in English, "14 h 50" in French."""
+    h, m = (int(x) for x in hhmm.split(":"))
+    if i18n.CURRENT.lang == "fr":
+        return f"{h} h {m:02d}" if m else f"{h} h"
+    return f"{(h % 12) or 12}:{m:02d} {'a.m.' if h < 12 else 'p.m.'}"
+
 # How a missing value is described (never collapse these into "No" or an unexplained dash).
 COVERAGE = {
     "reported": "Reported",
@@ -233,6 +289,36 @@ class BoardInfo:
     def has_board(self, board: str) -> bool:
         return board in self.boards
 
+    def key_dates(self, board: str, level: str | None = None) -> dict | None:
+        """The board's key dates that a second reader has checked, for one school level or (level None) for the whole
+        board. None when there is nothing to show. Items still waiting for a second reader are counted, not shown."""
+        b = self.boards.get(board)
+        kd = (b or {}).get("key_dates")
+        if not kd:
+            return None
+        order = list(KEY_DATE_KINDS)
+        items = []
+        for it in sorted(kd.get("items", []), key=lambda i: order.index(i["kind"])):
+            lv = it.get("levels") or list(LEVELS_ALL)
+            if level and level not in lv:
+                continue
+            if not (it.get("second_reader") or "").strip():
+                continue
+            loc = self.localize(it)
+            items.append({"kind": it["kind"], "label": _(KEY_DATE_KINDS[it["kind"]]), "summary": loc["summary"], "url": it["url"],
+                          "read": it["read"], "levels": lv, "all_levels": set(lv) == set(LEVELS_ALL),
+                          "stale": (self.today - date.fromisoformat(it["read"])).days > self.refresh.get("dates", 90)})
+        if not items:
+            return None
+        return {"year": kd.get("school_year"), "items": items, "board_name": b["name"]}
+
+    def school_council(self, board: str) -> dict | None:
+        """The board's own school council page ({title, url, read}), shown once a second reader has checked it."""
+        c = (self.boards.get(board) or {}).get("school_council")
+        if not c or not (c.get("second_reader") or "").strip():
+            return None
+        return {"url": c["url"], "read": c["read"], "title": c.get("title") or "School councils"}
+
     def board_listed(self, s: dict) -> dict:
         """{program: {title, url, name_on_list, verified}} for programs the school's board lists it under."""
         out = {}
@@ -319,6 +405,44 @@ class BoardInfo:
                 by_topic.setdefault(d["topic"], []).append({**self.localize(d), "stale": self.stale(d), "scope": "school"})
         return {"collected": bool(b), "board_name": b["name"] if b else s["board_name"], "topics": by_topic,
                 "checked": b.get("checked") if b else None}
+
+
+class BellTimes:
+    """site/bell-times/<board number>.json: a board's own list of start and end times, transcribed by hand. A board's
+    list is used only when checked_by names the second reader who compared every row with the board's document;
+    until then nothing from it is shown. A school the list does not name says so (never a blank, never "none")."""
+
+    def __init__(self, folder: Path):
+        self.boards: dict[str, dict] = {}
+        if folder.is_dir():
+            for p in sorted(folder.glob("B*.json")):
+                b = json.loads(p.read_text(encoding="utf-8"))
+                if b["board"] != p.stem:
+                    raise ValueError(f"{p.name} holds board {b['board']}")
+                self.boards[b["board"]] = b
+
+    @staticmethod
+    def files(folder: Path) -> list[Path]:
+        return sorted(folder.glob("B*.json")) if folder.is_dir() else []
+
+    def checked(self, board: str) -> dict | None:
+        b = self.boards.get(board)
+        return b if b and (b.get("checked_by") or "").strip() else None
+
+    def for_school(self, s: dict) -> dict | None:
+        """{start, end, year, title, url, read, listed} for a school of a board whose list has been checked: listed False
+        (and no times) when the list leaves the school out. None when the board has no checked list."""
+        b = self.checked(s["board_number"])
+        if not b:
+            return None
+        src = {"year": b["school_year"], "title": b["source"]["title"], "url": b["source"]["url"], "read": b["source"]["read"]}
+        row = b["schools"].get(s["bsid"])
+        if not row:
+            return {**src, "listed": False}
+        out = {**src, "listed": True, "start": clock_label(row["start"]), "end": clock_label(row["end"])}
+        if row.get("label"):
+            out["label"] = row["label"]
+        return out
 
 
 def visit_questions(s: dict, *, info: dict, badges: list[dict], offered: list[str] | None, class_status: dict | None,
