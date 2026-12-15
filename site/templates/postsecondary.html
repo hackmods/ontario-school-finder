@@ -40,7 +40,7 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="note">{{ icon("info") }}<div><p>{{ _h('<strong>What this page is.</strong> The campuses and the figures Ontario publishes openly for {name}, each with its source. Colleges and universities are listed apart from schools on this site and are never ranked or compared with each other. For programs, admission requirements and costs, go to the {type}’s own website.', name=name, type=_("college") if college else _("university")) }}</p></div></div>
+    <div class="note">{{ icon("info") }}<div><p>{% if programs %}{{ _h('<strong>What this page is.</strong> The campuses, the programs the Ministry has approved, and the figures Ontario publishes openly for {name}, each with its source. Colleges and universities are listed apart from schools on this site and are never ranked or compared with each other. For current intakes, admission requirements and costs, go to the college’s own website.', name=name) }}{% else %}{{ _h('<strong>What this page is.</strong> The campuses and the figures Ontario publishes openly for {name}, each with its source. Colleges and universities are listed apart from schools on this site and are never ranked or compared with each other. For programs, admission requirements and costs, go to the {type}’s own website.', name=name, type=_("college") if college else _("university")) }}{% endif %}</p></div></div>
     <div class="city-top" style="margin-top:16px">
       <div class="card">
         <h2 style="font-size:1.1rem;margin:0 0 8px">{{ _("At a glance") }}</h2>
@@ -61,7 +61,9 @@
           <a class="chip" href="https://www.ontario.ca/page/osap-ontario-student-assistance-program" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Paying for it: OSAP") }}</a>
           <a class="chip" href="https://www.ontransfer.ca/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Can I transfer later? ONTransfer") }}</a>
         </div>
-        <p class="small muted" style="margin:8px 0 0">{{ _("Ontario high school students apply to colleges through ontariocolleges.ca and to universities through the Ontario Universities’ Application Centre (OUAC). Links only: this site copies no program lists.") }}</p>
+        {#- P1 (status check 2026-12-14): college pages list the Ministry's approved programs, so "copies no program lists" was wrong #}
+        {% if college %}<p class="small muted" style="margin:8px 0 0">{{ _("Ontario high school students apply to colleges through ontariocolleges.ca. Links only: the programs on this page are the Ministry’s list of approved programs, not ontariocolleges.ca’s listings, so check intakes and admission there or with the college.") }}</p>
+        {% else %}<p class="small muted" style="margin:8px 0 0">{{ _("Ontario high school students apply to universities through the Ontario Universities’ Application Centre (OUAC). Links only: this site copies nothing from OUAC and lists no university programs.") }}</p>{% endif %}
       </div>
       <div>
         {% if map %}
@@ -119,12 +121,14 @@
   <div class="wrap">
     <h2>{{ _("Programs") }} <span class="badge">{{ programs.total|num }}</span></h2>
     <p class="block-intro">{{ _("Programs the Ministry has approved for this college (list of {date}). Check the college’s own site for current intakes, campus, delivery and admission requirements.", date=programs.date) }} <a href="{{ inst.website }}" rel="noopener">{{ _("{name} website", name=name) }}</a> <a class="ref" href="#src-{{ programs.source_id }}">{{ _("source") }}</a></p>
+    {#- D11 (status check 2026-12-14): on French pages, say the names are the list's own, so English ones don't read as a missed translation #}
+    {% if lang == "fr" %}<p class="small muted ps-prog-lang">{{ _("Program names as the Ministry’s list gives them, in the college’s own language: most are in English.") }}</p>{% endif %}
     <div class="ps-programs">
       <div class="card ps-fields" id="program-fields">
         <h3 style="font-size:1rem">{{ _("What the programs cover") }}</h3>
         <p class="small muted" style="margin:0 0 8px">{{ _("Share of approved programs, by field of study (the first two digits of each program’s Classification of Instructional Programs code). A count of programs, not of students; A to Z.") }} <a class="ref" href="#src-{{ programs.source_id }}">{{ _("source") }}</a> <a class="ref" href="#src-{{ programs.titles_source_id }}">{{ _("field titles") }}</a></p>
         <ul class="ps-fieldmix">{% for f in programs.fields %}
-          <li><span class="l">{{ f.label }}</span>{{ bar(f.pct, none) }}<span class="n tnum"><span class="visually-hidden">{{ _("Programs") }}: </span>{{ f.n|num }} <span class="muted">· {{ sh(f.pct) }}<span class="visually-hidden"> {{ _("Share of approved programs") }}</span></span></span></li>{% endfor %}
+          <li><span class="l">{{ f.label|wbr_slash }}</span>{{ bar(f.pct, none) }}<span class="n tnum"><span class="visually-hidden">{{ _("Programs") }}: </span>{{ f.n|num }} <span class="muted">· {{ sh(f.pct) }}<span class="visually-hidden"> {{ _("Share of approved programs") }}</span></span></span></li>{% endfor %}
         </ul>
       </div>
       <div class="ps-lists" id="program-list">
@@ -137,7 +141,7 @@
         {% endfor %}
       </div>
     </div>
-    <p class="small muted" style="margin:10px 0 0">{{ _h('The title is the Ministry’s own program name (English only); the small label is the program’s field of study. Programs for credit only; basic-skills programs without a credential are left out. <a href="{url}">Search the programs of every college</a>.', url=u('/colleges-universities/programs/')) }}</p>
+    <p class="small muted" style="margin:10px 0 0">{{ _h('The title is the program’s name in the Ministry’s list, in the college’s own language; the small label is the program’s field of study. Programs for credit only; basic-skills programs without a credential are left out. <a href="{url}">Search the programs of every college</a>.', url=u('/colleges-universities/programs/')) }}</p>
   </div>
 </section>
 {% endif %}

@@ -32,6 +32,9 @@ const gradeNm = (g) => (g === "JK" ? t("Junior kindergarten") : g === "K" ? t("S
 const AREA_FIELDS = ["population", "children_0_14_pct", "couple_hh_children_pct", "one_parent_hh_pct", "median_household_income", "low_income_0_17_pct", "home_other_pct", "home_french_pct", "edu_postsecondary_pct", "edu_college_pct", "edu_bachelor_plus_pct"];
 
 const state = { schools: [], fsas: {}, meta: null, ctx: null, boards: null, opts: { prov: true, board: false, diff: false }, csv: [] };
+// the three view options are remembered on this device (D3), like the shortlist
+const OPTS_KEY = "osf-compare-opts";
+try { Object.assign(state.opts, JSON.parse(localStorage.getItem(OPTS_KEY) || "{}")); } catch { /* private browsing: defaults */ }
 
 // ---------------------------------------------------------------- loading
 function idsFromUrl() {
@@ -81,9 +84,16 @@ function table(section, schools, rows, { caption, extraHead = "", extra = null }
   // "Only rows that differ" hides rows where every school has the same value. A missing value counts as a
   // value ("—" is not the same as "12"), so a gap in one school's data is never hidden as "the same".
   const same = (r) => schools.length > 1 && !r.keep && r.raw.every((v) => String(v ?? "") === String(r.raw[0] ?? ""));
-  return `<div class="table-wrap cmp-table"><table>${caption ? `<caption>${caption}</caption>` : ""}${head}<tbody>${rows
-    .map((r) => `<tr${same(r) ? ' class="cmp-same"' : ""}><th scope="row" class="sticky">${r.label}${r.sub ? `<div class="small muted">${r.sub}</div>` : ""}</th>${r.cells.map((c) => `<td class="n">${c}</td>`).join("")}${extra ? `<td class="n muted">${r.extra ?? "—"}</td>` : ""}</tr>`)
-    .join("")}</tbody></table></div>`;
+  const cls = (r) => [same(r) ? "cmp-same" : "", r.older ? "cmp-older" : ""].filter(Boolean).join(" ");
+  const older = rows.filter((r) => r.older).length;
+  // D3: earlier years fold away under the latest one; the chart above shows them all, and the CSV keeps them
+  const more = older ? `<button type="button" class="btn btn-ghost btn-sm cmp-all-years" data-all-years aria-expanded="false">${older === 1 ? t("Show 1 earlier year") : t("Show {n} earlier years", { n: older })}</button>` : "";
+  // D2: the label column has a set share and every school column gets the same share of the rest (--n columns)
+  const n = schools.length + (extra ? 1 : 0);
+  // the label column gets more of the row when there are few columns, so its line under the label wraps less
+  return `<div class="table-wrap cmp-table"><table style="--n:${n};--lw:${[38, 38, 38, 34, 30, 26, 22][Math.min(n, 6)]}%">${caption ? `<caption>${caption}</caption>` : ""}${head}<tbody>${rows
+    .map((r) => `<tr${cls(r) ? ` class="${cls(r)}"` : ""}><th scope="row" class="sticky">${r.label}${r.sub ? `<div class="small muted">${r.sub}</div>` : ""}</th>${r.cells.map((c) => `<td class="n">${c}</td>`).join("")}${extra ? `<td class="n muted">${r.extra ?? "—"}</td>` : ""}</tr>`)
+    .join("")}</tbody></table></div>${more}`;
 }
 
 // program badge labels arrive from the data in English ("French Immersion", "SHSM · 3 sectors", "AP · 7 courses",
@@ -290,6 +300,7 @@ function eqao(schools) {
     t("Share of each school’s students meeting the provincial standard, from {from}, when EQAO’s current online assessments began a new trend line. Each year is a different group of students.", { from: esc(from) }),
     state.opts.prov ? t("The dotted line is the median Ontario school of the same language.") : "",
     state.opts.board ? t("Thin dashed lines are each school’s board median.") : "",
+    t("“Change since {from}” runs from each school’s first to its latest result on the current assessments.", { from: esc(from) }),
     t("Earlier paper-based results are listed at the end of this section and never joined to these."),
   ].filter(Boolean).join(" ");
   let html = `<section class="cmp-section" id="cmp-eqao"><h2>${t("EQAO results")} <span class="badge">${t("{from} to {to}", { from: esc(from), to: esc(meta.latest_eqao_year) })}</span></h2>
@@ -297,6 +308,7 @@ function eqao(schools) {
     ${fnNote(schools, "EQAO results")}
     ${yearWarning("eqao", latestBySchool)}`;
   const paperRows = [];
+  const figs = [];
   for (const a of present) {
     const info = meta.assessments[a];
     const grade = t(info.grade);
@@ -313,6 +325,9 @@ function eqao(schools) {
       if (state.opts.board) series.push({ label: t("{board} median", { board: s.board_name }), color: COLORS[i], values: bvals, dash: "5 4", width: 1.5 });
     });
     if (state.opts.prov) for (const l of langs) series.push({ label: t("Ontario median ({language})", { language: t(l) }), color: "var(--c-prov)", values: Object.fromEntries(Object.entries(provByLang[`${a}|${l}`] || {}).filter(([y]) => y >= from)), dash: "2 4", width: 2 });
+    // the rows in view: the latest year, and any earlier year that holds a school's own latest result
+    const shown = new Set(schools.map((s) => s.eqao.filter((e) => e.assessment === a && isCurrent(e)).reduce((m, e) => (e.year > m ? e.year : m), "")).filter(Boolean));
+    shown.add(years[years.length - 1]);
     const rows = years.map((y) => {
       const cells = [], raw = [];
       for (const s of schools) {
@@ -322,7 +337,7 @@ function eqao(schools) {
         else { cells.push(`${pv(e.pct_at_or_above_standard)}${state.opts.board && e.board_median != null ? `<div class="small muted">${t("board {pct}", { pct: pv(e.board_median) })}</div>` : ""}`); raw.push(e.pct_at_or_above_standard); }
       }
       const pm = langs.map((l) => provByLang[`${a}|${l}`]?.[y]).filter((v) => v != null);
-      return { label: esc(y), year: y, cells, raw, extra: pm.length ? pm.map((v) => pv(v)).join(" / ") : "—", extraRaw: pm.join(" / ") };
+      return { label: esc(y), year: y, cells, raw, older: !shown.has(y), extra: pm.length ? pm.map((v) => pv(v)).join(" / ") : "—", extraRaw: pm.join(" / ") };
     });
     // change within the current era only: first to latest result from 2021-22 on (different students each year)
     const trend = schools.map((s) => {
@@ -331,7 +346,7 @@ function eqao(schools) {
       return { d: +(pts[pts.length - 1].pct_at_or_above_standard - pts[0].pct_at_or_above_standard).toFixed(1), from: pts[0].year, to: pts[pts.length - 1].year };
     });
     rows.push({
-      label: `<b>${t("Change since {from}", { from: esc(from) })}</b>`, sub: t("first to latest result on the current assessments; different students each year"), year: "change",
+      label: `<b>${t("Change since {from}", { from: esc(from) })}</b>`, year: "change", // explained once in the intro, not in every table
       cells: trend.map((tn) => {
         if (!tn) return "—";
         const sign = tn.d > 0 ? "+" : tn.d < 0 ? "−" : "±";
@@ -340,13 +355,14 @@ function eqao(schools) {
       }),
       raw: trend.map((x) => (x ? x.d : null)), extra: "",
     });
-    html += `<figure class="chart-card cmp-chart" style="margin:16px 0 0" id="cmp-${a}">
+    figs.push(`<figure class="chart-card cmp-chart" id="cmp-${a}">
       <h3>${esc(grade)} · ${esc(subject)}</h3>
       ${legend(schools, state.opts.prov ? [`<li><i class="l-prov"></i>${t("Ontario median")}</li>`] : [])}
       ${chart(years, series, { gap: false, max: 100, title: t("{grade} {subject} by year, {from} to {to}", { grade, subject, from: years[0], to: years[years.length - 1] }) })}
       <details class="data-table"${wideScreen() ? " open" : ""}><summary>${t("Show the numbers")}</summary>${table(`EQAO ${info.grade} ${info.subject}`, schools, rows, { caption: t("{grade} {subject}: share meeting the standard", { grade: esc(grade), subject: esc(subject) }), extraHead: `<th scope="col">${t("Ontario median")}</th>`, extra: true })}</details>
-    </figure>`;
+    </figure>`);
   }
+  if (figs.length) html += `<div class="cmp-charts${schools.length > 3 ? " cmp-charts-1" : ""}">${figs.join("")}</div>`;
   if (paperRows.length) {
     // the CSV keeps these too, marked as the earlier era
     for (const { s, e, info } of paperRows) state.csv.push(["EQAO earlier paper-based (not comparable)", `${info.grade} ${info.subject}`, e.year, ...schools.map((x) => (x === s ? (e.pct_at_or_above_standard ?? e.code ?? "") : "")), ""]);
@@ -641,6 +657,16 @@ function render() {
   root.innerHTML = single + diffNote + practical(schools) + overview(schools) + eqao(schools) + experience(schools) + enrolment(schools) + grades(schools) + classSizes(schools) + students(schools) + area(schools) + boardContext(schools) + nearby(schools) + sourcesList(schools) +
     `<p class="small muted" style="margin-top:20px">${t("Every school is shown for the same school years. “—” means no value for that school and year; codes such as {code} are explained in {link}. Medians are computed by this site from the same Ministry files.", { code: '<span class="code">N/R</span>', link: `<a href="${u("/methodology/#codes")}">${t("How it works")}</a>` })}</p>`;
   drawCharts();
+  hiddenCount();
+}
+
+function hiddenCount() {
+  const el = qs("[data-cmp-hidden]");
+  if (!el) return;
+  const on = state.opts.diff && state.schools.length > 1;
+  const n = on ? qsa("tr.cmp-same", root).length : 0;
+  el.hidden = !on;
+  el.textContent = !on ? "" : n === 0 ? t("No rows hidden: the schools differ on every row.") : n === 1 ? t("1 row hidden: every school has the same value.") : t("{n} rows hidden: every school has the same value.", { n: locNum(n) });
 }
 
 // state.ids is the list the visitor asked for, set at once; state.schools is what has loaded. Adding or removing
@@ -677,11 +703,23 @@ document.addEventListener("osf:pick", (e) => {
   go([...ids, e.detail.id]);
 });
 for (const box of qsa("[data-opt]")) {
+  box.checked = !!state.opts[box.dataset.opt];
   box.addEventListener("change", () => {
     state.opts[box.dataset.opt] = box.checked;
+    try { localStorage.setItem(OPTS_KEY, JSON.stringify(state.opts)); } catch { /* not saved */ }
     render();
   });
 }
+root.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-all-years]");
+  if (!b) return;
+  const wrap = b.previousElementSibling;
+  const open = !wrap.classList.contains("show-all");
+  wrap.classList.toggle("show-all", open);
+  b.setAttribute("aria-expanded", String(open));
+  const n = wrap.querySelectorAll("tr.cmp-older").length;
+  b.textContent = open ? t("Show the latest year only") : n === 1 ? t("Show 1 earlier year") : t("Show {n} earlier years", { n });
+});
 qs("[data-cmp-share]")?.addEventListener("click", async (e) => {
   const span = e.currentTarget.querySelector("span");
   try {

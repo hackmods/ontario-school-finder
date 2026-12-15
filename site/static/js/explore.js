@@ -3,7 +3,7 @@ import { qs, qsa, loadIndex, dataUrl, num, t, levelMatches } from "./lib.js";
 import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, setSchoolFilter, addCommunities, addCampuses, removeCampuses } from "./maps.js";
 
 const container = qs('[data-map="explore"]');
-// First Nation schools start unticked, like private schools (which have their own list): the boxes say what shows
+// every system starts ticked, First Nation schools included (they were off until 2026-12-14): the boxes say what shows
 const state = { level: "all", prog: "all", systems: new Set(qsa("[data-system]").filter((x) => x.checked).map((x) => x.dataset.system)), area: "none" };
 // the same program flags as search: fi/ef = Ministry FSL list, fb/eb = the board's own Immersion / Extended French list
 const PROG_FILTERS = {
@@ -78,13 +78,15 @@ async function drawCommunities() {
   }
 }
 
-// colleges and universities: their own layer, off until ticked (never counted as schools)
+// colleges and universities: their own layer, off until ticked (never counted as schools); one box per kind
+const campusKinds = () => new Set(qsa("[data-campuses]").filter((x) => x.checked).map((x) => x.dataset.campuses));
 async function drawCampuses() {
   const map = mapRef;
   if (!map) return;
-  if (!qs("[data-campuses]")?.checked) return removeCampuses(map, "campuses");
+  const kinds = campusKinds();
+  if (!kinds.size) return removeCampuses(map, "campuses");
   try {
-    addCampuses(map, glRef, "campuses", await geo("post-secondary.geojson"));
+    addCampuses(map, glRef, "campuses", await geo("post-secondary.geojson"), { kinds });
   } catch {
     /* layer failed to load; schools still shown */
   }
@@ -167,7 +169,14 @@ for (const r of qsa('input[name="area"]')) {
   });
 }
 qs("[data-area-system]")?.addEventListener("change", drawArea);
-qs("[data-campuses]")?.addEventListener("change", drawCampuses);
+for (const c of qsa("[data-campuses]")) c.addEventListener("change", drawCampuses);
+// how many campuses each box adds (the file is small; the layer itself waits for a tick)
+geo("post-secondary.geojson").then((fc) => {
+  for (const k of ["c", "u"]) {
+    const el = qs(`[data-campus-count="${k}"]`);
+    if (el) el.textContent = num(fc.features.filter((f) => f.properties.t === k).length);
+  }
+}).catch(() => {});
 qs("[data-area-level]")?.addEventListener("change", drawArea);
 
 // a link can open the map on one program (/map/?prog=ap, from the AP and IB guide)

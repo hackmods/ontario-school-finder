@@ -149,19 +149,20 @@ test.describe("everywhere a school can be found", () => {
     expect(ld).not.toContain("null");
   });
 
-  test("the Map page leaves First Nation schools off until ticked, then shows their communities", async ({ page }) => {
+  test("the Map page shows First Nation schools and their communities by default, like every system", async ({ page }) => {
     await page.goto("/map/");
     const box = page.locator('[data-system="first-nation"]');
-    await expect(box).not.toBeChecked();
+    await expect(box).toBeChecked(); // M4 (status check 2026-12-14): on from the start, never a second-class layer
     // no board or nearest-school areas exist for First Nation schools, so the area layers don't offer them
     await expect(page.locator('[data-area-system] option[value="first-nation"]')).toHaveCount(0);
     await mapReady(page, '[data-map="explore"]');
     const has = () => page.evaluate(() => !!document.querySelector('[data-map="explore"]')._map.getSource("communities"));
+    await expect.poll(has, { timeout: 15_000 }).toBe(true);
+    await expect(page.locator("[data-map-count]")).not.toHaveText("");
+    await box.uncheck();
     await expect.poll(has).toBe(false);
     await box.check();
     await expect.poll(has, { timeout: 15_000 }).toBe(true);
-    await box.uncheck();
-    await expect.poll(has).toBe(false);
   });
 
   test("city pages count First Nation schools apart from publicly funded ones", async ({ page }) => {

@@ -1,0 +1,12 @@
+{
+  "Show 1 earlier year": "Afficher 1 année précédente",
+  "Show {n} earlier years": "Afficher {n} années précédentes",
+  "No rows hidden: the schools differ on every row.": "Aucune ligne masquée : les écoles diffèrent sur chaque ligne.",
+  "1 row hidden: every school has the same value.": "1 ligne masquée : toutes les écoles ont la même valeur.",
+  "{n} rows hidden: every school has the same value.": "{n} lignes masquées : toutes les écoles ont la même valeur.",
+  "Show the latest year only": "Afficher seulement la dernière année",
+  "1 result is outside this view: show it": "1 résultat est hors de cette vue : l’afficher",
+  "{n} results are outside this view: show them": "{n} résultats sont hors de cette vue : les afficher",
+  "Add one more to compare": "Ajoutez-en une autre pour comparer",
+  "“Change since {from}” runs from each school’s first to its latest result on the current assessments.": "« Variation depuis {from} » va du premier au dernier résultat de chaque école aux évaluations actuelles."
+}

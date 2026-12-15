@@ -42,7 +42,9 @@ Map, and the nearest campuses on every high school page. Method and yearly refre
 - **For a person to confirm in a browser:** each institution page says "Ontario high school students apply to
   colleges through ontariocolleges.ca and to universities through the Ontario Universities' Application Centre
   (OUAC)". ontariocolleges.ca (a bot challenge), ouac.on.ca and ontario.ca's OSAP page (403) all refuse automated
-  reading, so the sentence rests on general knowledge, not a page read on 2026-12-08.
+  reading, so the sentence rests on general knowledge, not a page read on 2026-12-08. Since 2026-12-14 the college
+  sentence also says the program list is the Ministry's list of approved programs, not ontariocolleges.ca's listings
+  (P1), and the university sentence says no university programs are listed.
 - **Each spring** the enrolment files gain a year and the build stops until the records match (steps in
   post-secondary.md). Campuses with no pin are listed in `pipeline/report.md`.
 - **OSAP default rates** have no licence stated (owner-approved 2026-12-08): recheck osap.gov.on.ca for terms each year.
@@ -225,6 +227,26 @@ with what each one unblocks in the plan's "Waiting for the owner" table.
    report-only (`p=none`, reports to dmarc@ontarioschoolfinder.ca). The site still sends no email itself.
 5. **Pages that refused automated reading:** only the StatCan LIM-AT dictionary page (www12.statcan.gc.ca, 403 security check). The glossary uses site wording; owner to confirm the definition against the page by hand. The ontario.ca e-Laws page for O. Reg. 612/00 was not fetched; it is cited by name without a link.
 6. **French** for the new strings and board summaries is machine translation, unreviewed (J-item: French review).
+
+## Status check of 2026-12-14 (polish pass)
+
+Done in this pass: P1, P9, D1-D11, M1, M3, M4 and the layout items R1-R6 (details in DECISIONS). Still open, each
+needing a source this site may read or an owner decision:
+
+1. **S3 (supervision on 8 boards) and S1 (lead in drinking water).** Both rest on ontario.ca pages or board pages read
+   by hand, so they need the two-reader workflow; nothing was collected here. The audit 2 and source-gaps specs that
+   list them were not in the repository: add them under `docs/plans/` so the next pass can work from them.
+2. **M5 (Indigenous Institutes on the map)** waits for J7 (owner) and a list that may be read. The Map page shows a
+   disabled row for them meanwhile.
+3. **N1, M3/M5 follow-ups, S2, S4, S5** from the status check's suggested order: not started.
+4. **Place spellings to check by hand:** St Jacobs, St George, St Davids, St Clements, St Anns and St Pauls appear in
+   the Ministry's list only without periods. Statistics Canada's census place names (statcan.gc.ca, 403 to scripts)
+   would settle them; if the census spells them with periods, add each to `site/place-overrides.json` with the URL and
+   the date read.
+5. **"City of Toronto (all)" view [DECIDE]:** one page listing every school whose municipality is the City of Toronto
+   (820) would help some families, but it is a new kind of page and its name is a boundary claim. Today each place links
+   the others instead.
+6. **French** for this pass is machine translation, unreviewed (J-item: French review).
 
 ## Open items for the owner
 

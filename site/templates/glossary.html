@@ -4,19 +4,32 @@
 <div class="page-head"><div class="wrap">
   <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Glossary") }}</li></ol>
   <h1>{{ _("Glossary") }}</h1>
-  <p class="lede" style="margin:0">{{ _("The short forms and terms used on school, board and comparison pages. Each definition is the wording the site already uses where the term appears, or a link to the page that explains it.") }}</p>
+  <p class="lede" style="margin:0">{{ _("The short forms and terms used on school, board, college and comparison pages. Each definition is the wording the site already uses where the term appears, or a link to the page that explains it.") }}</p>
 </div></div>
 <section class="block"><div class="wrap">
-  <nav class="gl-index" aria-label="{{ _('Terms') }}"><ul class="chips">{% for g in terms %}<li><a class="chip" href="#{{ g.key }}">{{ g.abbr or _(g.term) }}</a></li>{% endfor %}</ul></nav>
-  <div class="gl-list">
-    {% for g in terms %}
-    <article class="card gl-term" id="{{ g.key }}">
-      <h2 class="card-title">{{ _(g.term) }}</h2>
-      <p>{{ _(g["def"]) }}</p>
-      <p class="small muted" style="margin:0">{{ _("Wording from: {place}.", place=_(g["from"])) }}{% for label, url, ext in g.see %} {% if loop.first %}{{ _("See also:") }}{% endif %} <a href="{{ url if ext else u(url) }}"{% if ext %} rel="noopener"{% endif %}>{{ _(label) }}</a>{{ "," if not loop.last }}{% endfor %}</p>
-    </article>
+  {# D4: an index by group, then each group's terms A to Z in two columns on a wide screen #}
+  <nav class="gl-index" aria-label="{{ _('Terms') }}">
+    {% for grp in groups %}
+    <div class="gl-index-group">
+      <p class="gl-index-h"><a href="#group-{{ grp.key }}">{{ _(grp.title) }}</a> <span class="muted">{{ grp.terms|length }}</span></p>
+      <ul class="chips">{% for c in grp.chips %}<li><a class="chip" href="#{{ c.key }}"{% if c.title %} title="{{ c.title }}"{% endif %}>{{ c.label }}</a></li>{% endfor %}</ul>
+    </div>
     {% endfor %}
-  </div>
-  <p class="small muted" style="margin:20px 0 0;max-width:70ch">{{ _("Something missing or unclear? Tell us on the correction page; terms are added in the words the site already uses, never invented.") }} <a href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></p>
+  </nav>
+  {% for grp in groups %}
+  <section class="gl-group" id="group-{{ grp.key }}" aria-labelledby="gl-h-{{ grp.key }}">
+    <h2 id="gl-h-{{ grp.key }}">{{ _(grp.title) }}</h2>
+    <div class="gl-list">
+      {% for g in grp.terms %}
+      <article class="gl-term" id="{{ g.key }}">
+        <h3>{{ _(g.term) }}</h3>
+        <p>{{ _(g["def"]) }}</p>
+        <p class="small muted gl-from">{{ _("Wording from: {place}.", place=_(g["from"])) }}{% for label, url, ext in g.see %} {% if loop.first %}{{ _("See also:") }}{% endif %} <a href="{{ url if ext else u(url) }}"{% if ext %} rel="noopener"{% endif %}>{{ _(label) }}</a>{{ "," if not loop.last }}{% endfor %}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p class="small muted" style="margin:28px 0 0;max-width:70ch">{{ _("Something missing or unclear? Tell us on the correction page; terms are added in the words the site already uses, never invented.") }} <a href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></p>
 </div></section>
 {% endblock %}
