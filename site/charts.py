@@ -43,8 +43,10 @@ def _svg_open(w: int, h: int, title: str, cls: str) -> str:
 
 def eqao_chart(rows: list[dict], years: list[str], *, title: str, main_key: str = "pct_at_or_above_standard",
                main_label: str | None = None, w: int = 360, h: int = 200, board_key: str = "board_median",
-               prov_key: str = "province_median", ymax: float = 100, unit: str = "%", gap: bool = True, cls: str = "") -> str:
-    """Line chart: school (solid), board median (dashed), Ontario median (dotted)."""
+               prov_key: str = "province_median", ymax: float = 100, unit: str = "%", gap: bool = True, cls: str = "",
+               digits: int | None = None) -> str:
+    """Line chart: school (solid), board median (dashed), Ontario median (dotted). Values are written the page's
+    way ("4.5" / "4,5"); digits fixes the decimals shown, so a class-size series reads 19.5, 19.0, 19.3."""
     pad_l, pad_r, pad_t, pad_b = 34, 34, 14, 34
     main_label = main_label or _("This school")
     xs = _x_positions(years, pad_l, w - pad_r)
@@ -65,7 +67,7 @@ def eqao_chart(rows: list[dict], years: list[str], *, title: str, main_key: str 
         g = int(g) if float(g).is_integer() else round(g, 1)
         y = y_of(g)
         out.append(f'<line class="grid-line" x1="{pad_l}" x2="{w - pad_r}" y1="{y:.1f}" y2="{y:.1f}"/>')
-        out.append(f'<text class="axis-label" x="{pad_l - 6}" y="{y + 4:.1f}" text-anchor="end">{g}{unit}</text>')
+        out.append(f'<text class="axis-label" x="{pad_l - 6}" y="{y + 4:.1f}" text-anchor="end">{num(g)}{unit}</text>')
     n = len(years)
     for i, (yv, x) in enumerate(xs.items()):
         if (n - 1 - i) % every == 0:  # always label the latest year, then every k-th going back
@@ -99,7 +101,7 @@ def eqao_chart(rows: list[dict], years: list[str], *, title: str, main_key: str 
             continue
         for key, cls, rad in ((prov_key, "p-prov", 2.5), (board_key, "p-board", 2.5)):
             if r.get(key) is not None:
-                out.append(f'<circle class="{cls}" cx="{xs[yv]:.1f}" cy="{y_of(r[key]):.1f}" r="{rad}"><title>{escape(short_year(yv))}: {r[key]}{unit}</title></circle>')
+                out.append(f'<circle class="{cls}" cx="{xs[yv]:.1f}" cy="{y_of(r[key]):.1f}" r="{rad}"><title>{escape(short_year(yv))}: {num(r[key], digits)}{unit}</title></circle>')
     path(main_key, "s-school")
     last_val = None
     for yv in years:
@@ -108,13 +110,13 @@ def eqao_chart(rows: list[dict], years: list[str], *, title: str, main_key: str 
             continue
         v = r.get(main_key)
         if v is not None:
-            out.append(f'<circle class="p-school" cx="{xs[yv]:.1f}" cy="{y_of(v):.1f}" r="4"><title>{escape(main_label)} {escape(short_year(yv))}: {v}{unit}</title></circle>')
+            out.append(f'<circle class="p-school" cx="{xs[yv]:.1f}" cy="{y_of(v):.1f}" r="4"><title>{escape(main_label)} {escape(short_year(yv))}: {num(v, digits)}{unit}</title></circle>')
             last_val = (xs[yv], y_of(v), v)
         elif r.get("code"):
             out.append(f'<text class="code-label" x="{xs[yv]:.1f}" y="{h - pad_b - 6}" text-anchor="middle">{escape(r["code"])}</text>')
     if last_val:
         x, y, v = last_val
-        out.append(f'<text class="v-label" x="{x + 8:.1f}" y="{y + 4:.1f}">{v:g}{unit}</text>')
+        out.append(f'<text class="v-label" x="{x + 8:.1f}" y="{y + 4:.1f}">{num(v, digits)}{unit}</text>')
     out.append("</svg>")
     return "".join(out)
 

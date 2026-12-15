@@ -260,9 +260,8 @@ needing a source this site may read or an owner decision:
    (820) would help some families, but it is a new kind of page and its name is a boundary claim. Today each place links
    the others instead.
 7. **French** for this pass (and the supervision note) is machine translation, unreviewed (J-item: French review).
-8. **French decimals** (found 2026-12-15, not fixed): 74 of 84 French board pages show decimals with a point, for
-   example "96.4 %" for the graduation rate, where French uses a comma ("96,4 %"). It comes from the shared number
-   formatting, not from this pass.
+8. **French decimals** DONE 2026-12-15: French pages write every figure with a decimal comma ("96,4 %", "24,1",
+   "1,7 km"), and check.sh fails if one has a point again (`scripts/check-fr-numbers.mjs`). Details in DECISIONS.
 
 ## Open items for the owner
 

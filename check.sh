@@ -35,6 +35,7 @@ node scripts/share-cards.mjs
 if ! FR=$(node scripts/i18n-coverage.mjs); then echo "$FR"; exit 1; fi
 echo "$FR" | tail -1
 if [ -s site/i18n/missing-fr.txt ]; then echo "French missing for strings the build used:"; cat site/i18n/missing-fr.txt; exit 1; fi
+node scripts/check-fr-numbers.mjs  # French figures use a decimal comma: "4,5 %", not "4.5 %"
 
 step "4/5 Serve site/dist on :$PORT and run Playwright"
 SERVER_PID=""

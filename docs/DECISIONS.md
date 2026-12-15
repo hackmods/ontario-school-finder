@@ -739,3 +739,27 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
   page's Sources list covers downloaded files only, and the note cites its page and read date inline like every other
   hand-read board fact; the school page's print view hides all notes by design (one page), while the board page prints
   it; the search index and cities index already show the new spellings (the cities index sorts ignoring the period).
+
+## French decimals (2026-12-15)
+
+- The flush found "96.4 %" on 74 of 84 French board pages. An inventory of French page text showed it was wider:
+  class sizes on every French school page, rates on board and postal-area pages, college and university charts.
+- Four causes, each fixed where it starts:
+  1. `_()` filled its parameters with `str.format`, so a decimal kept its point. It now writes floats through
+     `i18n.num()`; whole numbers (years, counts) and text are left as they are.
+  2. The line chart (EQAO, class sizes, suspensions) printed raw values in its tooltips, end labels and axis ticks.
+     They now go through `num()`; class-size charts keep one decimal (`digits=1`), so a series reads 19.5, 19.0, 19.3.
+  3. The results summary sentences pre-formatted values with `f"{v:g}"`; now `num()`.
+  4. Templates printed raw floats (`{{ v }}{{ pc }}`, `(v|string ~ "%")`). Now `|num`, `|num(1)` for class sizes
+     and distances (as the board table already did), and `pct()` for rates. The `num` filter treats an undefined
+     value as empty, the way plain output does.
+- 36 schools placed by address carried an English sentence from the pipeline ("The Ministry's coordinates for this
+  school were 1.7 km outside its postal area…"), shown untranslated on French pages. The pipeline now also keeps the
+  distance (`coord_off_km`), the generator reads it from older notes, and the page says the sentence through `_()`.
+- English: chart tooltips drop a meaningless ".0" ("74.0%" becomes "74%", like the figures on the page); class
+  sizes and distances keep one decimal as before. Checked by diffing the visible text of 11 English pages.
+- Left as they are: names, addresses and board policy numbers from sources ("Policy 108.0", "Campus Kids 2.0",
+  "48.1 Hill Street", "Version 1.0"). Chart units stay "%" without the French space: axis labels have 28 px. Tables
+  and figure tiles use the spaced "96,4 %".
+- `scripts/check-fr-numbers.mjs`, run by check.sh, reads every French page and fails if a figure the site prints
+  (numeric table cells, figure tiles, chart labels and tooltips, badges, distances) has a decimal point.

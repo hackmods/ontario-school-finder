@@ -42,7 +42,7 @@
       <div class="kpi"><div class="k">{{ _("Students, {year}", year=b.enrolment_total.year) }}</div><div class="v">{{ (b.enrolment_total.value)|num }}</div><div class="d">{{ _("Sum of school enrolments") }}{% if b.enrolment_total.schools_suppressed %}; {{ _("1 small school withheld") if b.enrolment_total.schools_suppressed == 1 else _("{n} small schools withheld", n=b.enrolment_total.schools_suppressed) }}{% endif %}</div></div>
       {% if spend_view %}<div class="kpi"><div class="k">{{ _("Spending per student") }}</div><div class="v">{{ (spend_view.per_student)|money }}</div><div class="d">{{ spend_view.year }} · <a href="#context">{{ _("what it pays for") }}</a></div></div>{% endif %}
       {% if b.area %}<div class="kpi"><div class="k">{{ _("Approximate area") }}</div><div class="v">{{ (b.area.area_km2)|num }} <small>km²</small></div><div class="d">{{ _("Drawn from school locations") }}</div></div>{% endif %}
-      {% for k in headline %}<div class="kpi"><div class="k">{{ _(k.label) }}</div><div class="v">{% if k.value is not none %}{{ k.value }}{{ pc }}{% else %}<span class="code">{{ k.code }}</span>{% endif %}</div><div class="d">{{ k.year_label|nobreak_years }} · {{ _("official") }}</div></div>{% endfor %}
+      {% for k in headline %}<div class="kpi"><div class="k">{{ _(k.label) }}</div><div class="v">{% if k.value is not none %}{{ k.value|num }}{{ pc }}{% else %}<span class="code">{{ k.code }}</span>{% endif %}</div><div class="d">{{ k.year_label|nobreak_years }} · {{ _("official") }}</div></div>{% endfor %}
     </div>
     <div class="map-shell" style="margin-top:16px">
       <div class="map map-tall" data-map="board" aria-label="{{ _('Map of {board} schools', board=b.name) }}"></div>
@@ -65,7 +65,7 @@
     <div class="card narrow-table"><div class="table-wrap"><table>
       <caption>{{ _("{board}: board achievement and progress", board=b.name) }}</caption>
       <thead><tr><th scope="col">{{ _("Indicator") }}</th>{% for r in indicator_releases %}<th scope="col" class="n">{{ r.label }}</th>{% endfor %}</tr></thead>
-      <tbody>{% for row in indicators %}<tr><th scope="row" style="font-weight:550">{{ _(row.label) }}</th>{% for c in row.cells %}<td class="n">{% if c %}{% if c.value is not none %}{{ c.value }}{{ _("%") if not row.change else _(" pts") }}{% else %}<span class="code" title="{{ code_text(c.code) }}">{{ c.code }}</span>{% endif %}<div class="small muted">{{ c.year_label|nobreak_years }}</div>{% else %}—{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      <tbody>{% for row in indicators %}<tr><th scope="row" style="font-weight:550">{{ _(row.label) }}</th>{% for c in row.cells %}<td class="n">{% if c %}{% if c.value is not none %}{{ c.value|num }}{{ _("%") if not row.change else _(" pts") }}{% else %}<span class="code" title="{{ code_text(c.code) }}">{{ c.code }}</span>{% endif %}<div class="small muted">{{ c.year_label|nobreak_years }}</div>{% else %}—{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table></div>
     <p class="small muted" style="margin:8px 0 0">{{ _("Sources:") }} {% for r in indicator_releases %}<a href="#src-{{ r.source_id }}">{{ r.source_id }}</a>{{ ", " if not loop.last }}{% endfor %}. {{ _("“Change” rows are the Ministry’s own progress figures in percentage points.") }}</p></div>
   </div>
@@ -91,16 +91,16 @@
       {% if safe_view %}
       <div class="card">
         <h3>{{ icon("shield", "card-ic") }}{{ _("Suspensions") }} <span class="badge">{{ _("{start} to {end}", start=safe_view.rows[0].year, end=safe_view.last.year) }}</span></h3>
-        <p class="ctx-big"><b class="tnum">{{ safe_view.last.rate }}{{ pc }}</b> <span class="muted">{{ _("of students suspended in {year} · Ontario: {rate}%", year=safe_view.last.year, rate=safe_view.last.province_rate) }}</span></p>
+        <p class="ctx-big"><b class="tnum">{{ safe_view.last.rate|num }}{{ pc }}</b> <span class="muted">{{ _("of students suspended in {year} · Ontario: {rate}%", year=safe_view.last.year, rate=safe_view.last.province_rate) }}</span></p>
         <ul class="legend-inline"><li><i class="l-school"></i>{{ b.name }}</li><li><i class="l-prov"></i>{{ _("Ontario") }}</li></ul>
         <div class="chart">{{ safe_view.svg|safe }}</div>
         <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
           <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Students suspended") }}</th><th scope="col" class="n">{{ _("Rate") }}</th><th scope="col" class="n">{{ _("Students expelled") }}</th><th scope="col" class="n">{{ _("Ontario rate") }}</th></tr></thead>
           <tbody>{% for r in safe_view.rows|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th>
             <td class="n">{% if r.count is not none %}{{ (r.count)|num }}{% else %}<span class="code">{{ r.count_code }}</span>{% endif %}</td>
-            <td class="n">{{ (r.rate|string ~ "%") if r.rate is not none else "—" }}</td>
+            <td class="n">{{ pct(r.rate) }}</td>
             <td class="n">{% if r.expelled is not none %}{{ (r.expelled)|num }}{% elif r.expelled_code and r.expelled_code != "BLANK" %}<span class="code">{{ r.expelled_code }}</span>{% else %}—{% endif %}</td>
-            <td class="n">{{ (r.province_rate|string ~ "%") if r.province_rate is not none else "—" }}</td></tr>{% endfor %}</tbody>
+            <td class="n">{{ pct(r.province_rate) }}</td></tr>{% endfor %}</tbody>
         </table></div></details>
         <p class="small muted" style="margin:8px 0 0">{{ _("Share of the board’s students suspended at least once in the school year. 2021-22 is the latest year the Ministry has published; schools were closed for part of 2019-20 and 2020-21.") }} <a class="ref" href="#src-{{ b.context.safe.source_ids[0] }}">{{ _("source") }}</a></p>
       </div>
@@ -108,7 +108,7 @@
       {% if fsl_enrol %}
       <div class="card">
         <h3>{{ icon("check", "card-ic") }}{{ _("French programs") }} <span class="badge">{{ fsl_enrol.year }}</span></h3>
-        {% if fsl_enrol.immersion_share is not none %}<p class="ctx-big"><b class="tnum">{{ fsl_enrol.immersion_share }}{{ pc }}</b> <span class="muted">{{ _("of the board’s students are in French Immersion") }}</span></p>{% endif %}
+        {% if fsl_enrol.immersion_share is not none %}<p class="ctx-big"><b class="tnum">{{ fsl_enrol.immersion_share|num }}{{ pc }}</b> <span class="muted">{{ _("of the board’s students are in French Immersion") }}</span></p>{% endif %}
         <dl class="glance glance-row">
           <div><dt>{{ _("French Immersion") }}</dt><dd class="tnum">{{ (fsl_enrol.immersion)|num if fsl_enrol.immersion is not none else "—" }}</dd></div>
           <div><dt>{{ _("Extended French") }}</dt><dd class="tnum">{{ (fsl_enrol.extended)|num if fsl_enrol.extended else "—" }}</dd></div>
@@ -214,7 +214,7 @@
     <div class="card"><ul class="legend-inline"><li><i class="l-school"></i>{{ _("Board median") }}</li><li><i class="l-prov"></i>{{ _("Ontario median") }}</li></ul>
     <div class="chart">{{ cs_board.svg|safe }}</div>
     <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table><thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Board median") }}</th><th scope="col" class="n">{{ _("Schools") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th></tr></thead>
-    <tbody>{% for r in cs_board.rows|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ r.board_median }}</td><td class="n">{{ r.board_n }}</td><td class="n">{{ r.province_median if r.province_median is not none else "—" }}</td></tr>{% endfor %}</tbody></table></div></details></div>
+    <tbody>{% for r in cs_board.rows|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ r.board_median|num(1) }}</td><td class="n">{{ r.board_n }}</td><td class="n">{{ r.province_median|num(1) if r.province_median is not none else "—" }}</td></tr>{% endfor %}</tbody></table></div></details></div>
   </div>
 </section>
 {% endif %}
@@ -287,10 +287,10 @@
           <td data-v="{{ r.city or '' }}">{{ r.city or "—" }}</td>
           <td>{{ r.grades|grades or "—" }}</td>
           <td class="n" data-v="{{ r.enrol if r.enrol is not none else '' }}">{% if r.enrol is not none %}{{ r.enrol|num }}{% if r.enrol_year != table.enrol_year %} <span class="muted small">{{ r.enrol_year }}</span>{% endif %}{% else %}—{% endif %}</td>
-          {% for a in lv.cols %}<td class="n" data-v="{{ r.eqao[a] if r.eqao[a] is not none else '' }}">{% if r.eqao[a] is not none %}{{ r.eqao[a] }}{{ pc }}{% elif r.eqao_code[a] %}<span class="code" title="{{ _(code_text(r.eqao_code[a])) }}">{{ r.eqao_code[a] }}</span>{% else %}—{% endif %}</td>{% endfor %}
+          {% for a in lv.cols %}<td class="n" data-v="{{ r.eqao[a] if r.eqao[a] is not none else '' }}">{% if r.eqao[a] is not none %}{{ r.eqao[a]|num }}{{ pc }}{% elif r.eqao_code[a] %}<span class="code" title="{{ _(code_text(r.eqao_code[a])) }}">{{ r.eqao_code[a] }}</span>{% else %}—{% endif %}</td>{% endfor %}
           {% if lv.key == "elementary" %}<td class="n" data-v="{{ r.class_avg if r.class_avg is not none else '' }}">{% if r.class_avg is not none %}{{ r.class_avg|num(1) }}{% if r.class_year != table.class_year %} <span class="muted small">{{ r.class_year }}</span>{% endif %}{% else %}—{% endif %}</td>{% endif %}
           {% if table.has_capacity %}<td class="n" data-v="{{ r.capacity or '' }}">{{ r.capacity|num if r.capacity else "—" }}</td>
-          <td class="n" data-v="{{ r.full if r.full is not none else '' }}">{% if r.full is not none %}{{ r.full }}{{ pc }}{% else %}—{% endif %}</td>{% endif %}
+          <td class="n" data-v="{{ r.full if r.full is not none else '' }}">{% if r.full is not none %}{{ r.full|num }}{{ pc }}{% else %}—{% endif %}</td>{% endif %}
         </tr>
       {% endfor %}
       </tbody>
