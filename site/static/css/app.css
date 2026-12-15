@@ -1112,6 +1112,9 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .ps-pair > * { min-width: 0; }
 .ps-pair ul { padding-left: 1.2em; }
 @media (min-width: 1000px) { .ps-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+/* R7: a university has three panels (OSAP, teaching staff, not published). The long OSAP card takes the left column
+   and the two short ones stack on the right, instead of the third sitting alone under a half-empty row. */
+@media (min-width: 1000px) { .ps-pair:has(> :nth-child(3)) > :first-child { grid-row: span 2; } }
 .ps-unpinned { margin: 6px 0 0; color: var(--ink-2); }
 .ps-campuses .badge { white-space: normal; }
 @media (max-width: 719px) {

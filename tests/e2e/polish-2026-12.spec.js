@@ -189,3 +189,23 @@ test.describe("D10: search map", () => {
     await expect.poll(() => page.evaluate(() => document.querySelector('[data-map="results"]')._map.getZoom())).toBeLessThan(before);
   });
 });
+
+test.describe("R7: university panels", () => {
+  test("OSAP on the left, teaching staff and 'not published' stacked on the right", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/university/brock-university/");
+    const box = async (id) => page.locator(`.ps-pair > #${id}`).boundingBox();
+    const [osap, staff, notPub] = [await box("osap"), await box("staff"), await box("not-published")];
+    expect(Math.abs(staff.x - notPub.x)).toBeLessThan(2); // same column
+    expect(notPub.x).toBeGreaterThan(osap.x + osap.width - 2); // right of OSAP
+    expect(notPub.y).toBeLessThan(osap.y + osap.height); // beside it, not below it
+  });
+  test("a college keeps its pair", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/college/niagara-college/");
+    const kids = page.locator(".ps-pair > *");
+    await expect(kids).toHaveCount(2);
+    const [a, b] = [await kids.nth(0).boundingBox(), await kids.nth(1).boundingBox()];
+    expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+  });
+});
