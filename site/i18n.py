@@ -106,6 +106,14 @@ def _decimals(kw: dict) -> dict:
     return {k: num(v) if isinstance(v, float) else v for k, v in kw.items()}
 
 
+def pts(v) -> str:
+    """A change in percentage points: "1 pt", "3 pts" in English; "1 point", "1,5 point", "3 points" in French,
+    where a number below 2 takes the singular."""
+    if CURRENT.lang == "fr":
+        return num(v) + NBSP + ("point" if abs(v) < 2 else "points")
+    return num(v) + (" pt" if abs(v) == 1 else " pts")
+
+
 def pct(v) -> str:
     """A share: "45%" / "45 %"; "4.5" -> "4,5 %" in French. EQAO's text values ("<1") pass through."""
     if v is None or v == "":

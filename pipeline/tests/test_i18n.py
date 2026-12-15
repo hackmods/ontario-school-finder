@@ -83,6 +83,17 @@ def test_decimals_in_sentences_follow_the_language(lang, km, share):
         i18n.use("en")
 
 
+@pytest.mark.parametrize("lang,want", [("en", ["0 pts", "1 pt", "1.5 pts", "3 pts", "-1 pt"]),
+                                       ("fr", ["0 point", "1 point", "1,5 point", "3 points", "-1 point"])])
+def test_percentage_points_take_each_languages_plural(lang, want):
+    # French takes the singular below 2 ("1,5 point"); English only for exactly one ("1 pt")
+    i18n.use(lang)
+    try:
+        assert [i18n.pts(v) for v in (0, 1, 1.5, 3, -1)] == want
+    finally:
+        i18n.use("en")
+
+
 def test_charts_write_decimals_the_page_way():
     import charts  # noqa: E402 (site/ is on the path above)
     rows = [{"year": "2023-24", "v": 19.0, "province_median": 4.32}, {"year": "2024-25", "v": 19.5, "province_median": 4.5}]

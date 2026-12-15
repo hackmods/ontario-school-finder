@@ -398,7 +398,7 @@ class Site:
         codes = self.meta["codes"]
         loc = load(HERE / "locators.json")  # hand-checked links to each board's "which school serves my address" page
         self.env.globals.update(
-            asset=self.assets, meta=self.meta, site_url=SITE_URL, pct=pct, contact_email=CONTACT_EMAIL, source_series=source_series, source_summary=source_summary, repo_url=REPO_URL, support_url=SUPPORT_URL,
+            asset=self.assets, meta=self.meta, site_url=SITE_URL, pct=pct, pts=i18n.pts, contact_email=CONTACT_EMAIL, source_series=source_series, source_summary=source_summary, repo_url=REPO_URL, support_url=SUPPORT_URL,
             code_text=lambda c: i18n.CURRENT(codes.get(c, {}).get("explain", "")) if c else "",
             locators=loc["boards"], locators_checked=loc["checked"], maplibre_dir=maplibre_dir(), city_slug=cities.slug,
         )

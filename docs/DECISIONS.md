@@ -761,5 +761,11 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
 - Left as they are: names, addresses and board policy numbers from sources ("Policy 108.0", "Campus Kids 2.0",
   "48.1 Hill Street", "Version 1.0"). Chart units stay "%" without the French space: axis labels have 28 px. Tables
   and figure tiles use the spaced "96,4 %".
+- The boards' official results table had two more French faults, on 62 of 84 boards. It wrote "91%": `_("%")` is
+  never looked up, because `Lang.get` skips text with no letters, so the catalogue's " %" was never used; it now
+  uses `pc` like every other table. And it wrote "1 points": changes now go through `i18n.pts()`, which follows
+  each language's plural ("1 pt", "3 pts"; "1 point", "1,5 point", "3 points", French taking the singular below 2).
+  English "1 pts" becomes "1 pt".
 - `scripts/check-fr-numbers.mjs`, run by check.sh, reads every French page and fails if a figure the site prints
-  (numeric table cells, figure tiles, chart labels and tooltips, badges, distances) has a decimal point.
+  (numeric table cells, figure tiles, chart labels and tooltips, badges, distances) has a decimal point, or if a
+  percent in a table cell, figure tile or big figure has no space before it.
