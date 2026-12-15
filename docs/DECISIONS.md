@@ -708,3 +708,19 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
   left column across two rows, and the two short panels stack on the right (Brock at 1440 px: 829 px tall instead of
   about 1,130). With an OSAP table open, OSAP still takes the full row and the two short panels sit side by side below.
   Colleges have two panels and are unchanged.
+
+## Place spellings from the official names database (2026-12-15)
+
+- The status check left six places the Ministry's list spells only without a period. Statistics Canada's census
+  pages refuse scripts (403), but the federal list of official names does not: Natural Resources Canada's Canadian
+  Geographical Names Database (public API at geogratis.gc.ca, each record also at
+  geonames.nrcan.gc.ca/search-place-names/unique?id=...). It is the authority for official place names in Canada,
+  which the census also follows.
+- Five are official with a period: St. Jacobs (FECGS), St. George (FDSZF), St. Davids (FAYIX), St. Clements (FECFA)
+  and St. Anns (FECED). Each school is within 0.3 km of its place, except Gainsborough Central (3.7 km from St. Anns,
+  its mailing place). Each is in `site/place-overrides.json` with the record id, the decision date and the date read.
+  Display only: the data files and downloads keep the Ministry's spelling.
+- St Pauls is left alone. The Perth County place is officially "St. Pauls Station"; the only "St. Pauls" is in Simcoe
+  County. Changing the name, not just the spelling, is the owner's call.
+- One reader is enough here: the value is a single field from a government database queried by id, not text read off a
+  page, and the test checks each override cites its record.

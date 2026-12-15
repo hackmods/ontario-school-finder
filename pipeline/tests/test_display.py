@@ -29,16 +29,27 @@ def test_place_overrides_each_have_a_reason():
     assert display.place("Welland") == "Welland"
 
 
+def test_official_names_add_a_period_only_with_a_cited_record():
+    # five places the Ministry spells only without a period; the official names (NRCan geographical names database)
+    # have one. St Pauls stays: its Perth County place is officially "St. Pauls Station", a different name.
+    j = json.loads((ROOT / "site" / "place-overrides.json").read_text(encoding="utf-8"))
+    for src, to in [("St Jacobs", "St. Jacobs"), ("St George", "St. George"), ("St Davids", "St. Davids"),
+                    ("St Clements", "St. Clements"), ("St Anns", "St. Anns")]:
+        assert display.place(src) == to
+        assert "geonames.nrcan.gc.ca" in j["places"][src]["_why"]
+    assert display.place("St Pauls") == "St Pauls"
+
+
 def test_a_place_spelled_several_ways_shows_the_fullest_spelling_from_the_source():
     learned = display.learn_places(["St Catharines"] * 47 + ["St. Catharines"] * 6 + ["Sault Ste Marie"] * 30 + ["Sault Ste. Marie"] * 6
-                                   + ["Sault-Ste-Marie", "Orleans", "Orleans", "Orléans", "M'chigeeng", "M'Chigeeng", "St Jacobs", "Welland"])
+                                   + ["Sault-Ste-Marie", "Orleans", "Orleans", "Orléans", "M'chigeeng", "M'Chigeeng", "St Pauls", "Welland"])
     try:
         assert display.place("St Catharines") == "St. Catharines"
         assert display.place("Sault-Ste-Marie") == "Sault Ste. Marie" and display.place("Sault Ste Marie") == "Sault Ste. Marie"
         assert display.place("Orleans") == "Orléans"
         assert display.place("M'chigeeng") == "M'Chigeeng"
         # the source never writes it with a period, so nothing is invented
-        assert display.place("St Jacobs") == "St Jacobs" and "St Jacobs" not in learned
+        assert display.place("St Pauls") == "St Pauls" and "St Pauls" not in learned
         assert display.place("Welland") == "Welland"
         # overrides still apply first
         assert display.place("Niagara On The Lake") == "Niagara-on-the-Lake"
