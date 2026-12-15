@@ -230,7 +230,7 @@ with what each one unblocks in the plan's "Waiting for the owner" table.
 
 ## Status check of 2026-12-14 (polish pass)
 
-Done in this pass: P1, P9, D1-D11, M1, M3, M4 and the layout items R1-R6 (details in DECISIONS). Still open, each
+Done in this pass: P1, P9, D1-D11, M1, M3, M4 and the layout items R1-R6, plus R7 on 2026-12-15 (details in DECISIONS). Still open, each
 needing a source this site may read or an owner decision:
 
 1. **S3 (boards under provincial supervision): 3 of 8 shown, 5 need a person.** Done 2026-12-15 with two readers on

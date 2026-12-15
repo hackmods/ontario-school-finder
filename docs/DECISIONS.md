@@ -699,3 +699,12 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
   readers (403 or connection refused). Refusals are recorded, not worked around (HANDOFF).
 - **S1 (lead in drinking water):** not built. There is no open dataset of school results in the Ontario Data Catalogue
   (HANDOFF).
+
+## R7: university panels (2026-12-15)
+
+- The status check named R7 only as a "2+1 pair". Measuring every page type at 1920 px for a 3-item row that wraps
+  2 + 1 found it on university pages: OSAP default rate, teaching staff and "Not published openly" in a two-column
+  grid, with the third panel alone under a row that was 300 px emptier on the right. The long OSAP card now takes the
+  left column across two rows, and the two short panels stack on the right (Brock at 1440 px: 829 px tall instead of
+  about 1,130). With an OSAP table open, OSAP still takes the full row and the two short panels sit side by side below.
+  Colleges have two panels and are unchanged.
