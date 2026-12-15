@@ -138,6 +138,9 @@ test.describe("D5 and D6: places", () => {
     await expect(page.locator("h1")).toContainText("St. Catharines");
     await page.goto("/city/sault-ste-marie/");
     await expect(page.locator("h1")).toContainText("Sault Ste. Marie");
+    // official names for places the list spells only without a period (site/place-overrides.json)
+    await page.goto("/city/st-jacobs/");
+    await expect(page.locator("h1")).toContainText("St. Jacobs");
   });
   test("D7: the cities index fills each letter's columns evenly on a wide screen", async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 1000 });

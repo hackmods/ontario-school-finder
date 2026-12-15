@@ -249,10 +249,10 @@ needing a source this site may read or an owner decision:
 3. **M5 (Indigenous Institutes on the map)** waits for J7 (owner) and a list that may be read. The Map page shows a
    disabled row for them meanwhile.
 4. **N1, M3/M5 follow-ups, S2, S4, S5** from the status check's suggested order: not started.
-5. **Place spellings to check by hand:** St Jacobs, St George, St Davids, St Clements, St Anns and St Pauls appear in
-   the Ministry's list only without periods. Statistics Canada's census place names (statcan.gc.ca, 403 to scripts)
-   would settle them; if the census spells them with periods, add each to `site/place-overrides.json` with the URL and
-   the date read.
+5. **Place spellings** DONE 2026-12-15 for five: St. Jacobs, St. George, St. Davids, St. Clements and St. Anns now show
+   with the period, each from its official record in Natural Resources Canada's Canadian Geographical Names Database
+   (record ids and dates in `site/place-overrides.json`). St Pauls is left as the Ministry spells it: the official
+   Perth County name is "St. Pauls Station", a different name, not a spelling. Owner: change it only if you want that.
 6. **"City of Toronto (all)" view [DECIDE]:** one page listing every school whose municipality is the City of Toronto
    (820) would help some families, but it is a new kind of page and its name is a boundary claim. Today each place links
    the others instead.

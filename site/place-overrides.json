@@ -12,6 +12,26 @@
     "Huron Park, Ontario": {
       "to": "Huron Park",
       "_why": "The private school list adds the province to this one place only; every other place is the name alone."
+    },
+    "St Jacobs": {
+      "to": "St. Jacobs",
+      "_why": "Official name in the Canadian Geographical Names Database (Natural Resources Canada), record FECGS, decided 1950-07-06; read 2026-12-15 at https://geonames.nrcan.gc.ca/search-place-names/unique?id=FECGS. The Ministry's list spells it without the period."
+    },
+    "St George": {
+      "to": "St. George",
+      "_why": "Official name in the Canadian Geographical Names Database (Natural Resources Canada), record FDSZF, decided 1970-03-31; read 2026-12-15 at https://geonames.nrcan.gc.ca/search-place-names/unique?id=FDSZF. The Ministry's list spells it without the period."
+    },
+    "St Davids": {
+      "to": "St. Davids",
+      "_why": "Official name in the Canadian Geographical Names Database (Natural Resources Canada), record FAYIX, decided 1974-12-31; read 2026-12-15 at https://geonames.nrcan.gc.ca/search-place-names/unique?id=FAYIX. The Ministry's list spells it without the period."
+    },
+    "St Clements": {
+      "to": "St. Clements",
+      "_why": "Official name in the Canadian Geographical Names Database (Natural Resources Canada), record FECFA, decided 1950-07-06; read 2026-12-15 at https://geonames.nrcan.gc.ca/search-place-names/unique?id=FECFA. The Ministry's list spells it without the period."
+    },
+    "St Anns": {
+      "to": "St. Anns",
+      "_why": "Official name in the Canadian Geographical Names Database (Natural Resources Canada), record FECED, decided 1950-07-06; read 2026-12-15 at https://geonames.nrcan.gc.ca/search-place-names/unique?id=FECED. The Ministry's list spells it without the period."
     }
   }
 }
