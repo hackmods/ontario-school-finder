@@ -248,7 +248,10 @@ needing a source this site may read or an owner decision:
    S1-S5 are still not in the repository: add them under `docs/plans/`.
 3. **M5 (Indigenous Institutes on the map)** waits for J7 (owner) and a list that may be read. The Map page shows a
    disabled row for them meanwhile.
-4. **N1, M3/M5 follow-ups, S2, S4, S5** from the status check's suggested order: not started.
+4. **N1, M3/M5 follow-ups, S2, S4, S5, S9** from the status check's suggested order: not started, because their specs
+   are missing. The status check names them only by id (N1 "program pages"; S2, S4, S5 and S9 new sources), and audit 2
+   §7 and the source-gaps list that define them are not in the repository. Add both under `docs/plans/`; until then any
+   version of these would be a guess.
 5. **Place spellings** DONE 2026-12-15 for five: St. Jacobs, St. George, St. Davids, St. Clements and St. Anns now show
    with the period, each from its official record in Natural Resources Canada's Canadian Geographical Names Database
    (record ids and dates in `site/place-overrides.json`). St Pauls is left as the Ministry spells it: the official
