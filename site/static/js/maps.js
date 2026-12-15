@@ -239,29 +239,50 @@ export function addArea(map, id, data, { color, dashed = false, fill = 0.08, wid
 
 // College and university campuses (data/geo/post-secondary.geojson: i = institution id, t = "c"/"u", n = institution,
 // c = campus, k = kind, a = affiliated college). A layer of its own, never mixed with the schools; off until ticked.
+// kinds: which of "c" (colleges) and "u" (universities) to draw; both when left out.
 const CAMPUS_KIND = { main: "Main campus", campus: "Campus", partner: "Partner campus", "at-other-institution": "At another institution" };
-export function addCampuses(map, gl, id, fc) {
+const campusFilter = (kinds) => (kinds ? ["in", ["get", "t"], ["literal", [...kinds]]] : ["all"]);
+export function addCampuses(map, gl, id, fc, { kinds } = {}) {
   const color = isDark() ? LAYER_COLORS.campusDark : LAYER_COLORS.campus;
   if (map.getSource(id)) map.getSource(id).setData(fc);
   else map.addSource(id, { type: "geojson", data: fc });
   if (!map.getLayer(id)) {
+    // a college is a ring, a university a filled dot, so the two read apart without colour
     map.addLayer({ id, type: "circle", source: id, paint: {
-      "circle-color": isDark() ? "#16191c" : "#ffffff", "circle-stroke-color": color, "circle-stroke-width": 3,
+      "circle-color": ["case", ["==", ["get", "t"], "u"], color, isDark() ? "#16191c" : "#ffffff"], "circle-stroke-color": color, "circle-stroke-width": 3,
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 3.5, 10, 6, 14, 8] } });
     map.addLayer({ id: `${id}-labels`, type: "symbol", source: id, minzoom: 9,
       layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 11 },
       paint: { "text-color": color, "text-halo-color": isDark() ? "#16191c" : "#ffffff", "text-halo-width": 1.4 } });
   }
+  setCampusKinds(map, id, kinds);
   if (bound(map, id)) return;
   const popup = new gl.Popup({ closeButton: true, maxWidth: "300px", offset: 8 });
+  const hover = new gl.Popup({ closeButton: false, closeOnClick: false, offset: 8, className: "pop-hover" });
+  const subOf = (p) => [p.c, t(CAMPUS_KIND[p.k] || ""), p.a ? t("affiliated college") : ""].filter(Boolean).join(" · ");
   map.on("click", id, (e) => {
     const p = e.features[0].properties;
     const href = u(`/${p.t === "c" ? "college" : "university"}/${encodeURIComponent(p.i)}/`);
-    const sub = [p.c, t(CAMPUS_KIND[p.k] || ""), p.a ? t("affiliated college") : ""].filter(Boolean).join(" · ");
-    popup.setLngLat(e.features[0].geometry.coordinates).setHTML(`<div class="pop"><div class="t">${esc(p.n)}</div><div class="s">${esc(sub)}</div><a href="${href}">${p.t === "c" ? t("View college →") : t("View university →")}</a></div>`).addTo(map);
+    hover.remove();
+    popup.setLngLat(e.features[0].geometry.coordinates).setHTML(`<div class="pop"><div class="t">${esc(p.n)}</div><div class="s">${esc(subOf(p))}</div><a href="${href}">${p.t === "c" ? t("View college →") : t("View university →")}</a></div>`).addTo(map);
   });
   map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
-  map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
+  map.on("mouseleave", id, () => {
+    map.getCanvas().style.cursor = "";
+    hover.remove();
+  });
+  // desktop pointers get the name and campus on hover, like the school pins (M1, status check 2026-12-14)
+  if (matchMedia("(hover: hover)").matches) {
+    map.on("mousemove", id, (e) => {
+      const f = e.features[0];
+      if (popup.isOpen()) return;
+      hover.setLngLat(f.geometry.coordinates).setHTML(`<div class="pop"><div class="t">${esc(f.properties.n)}</div><div class="s">${esc(subOf(f.properties))}</div></div>`).addTo(map);
+    });
+  }
+}
+/** Draw only colleges ("c"), only universities ("u"), or both (the Map page's two boxes). */
+export function setCampusKinds(map, id, kinds) {
+  for (const l of [id, `${id}-labels`]) if (map.getLayer(l)) map.setFilter(l, campusFilter(kinds));
 }
 export function removeCampuses(map, id) {
   for (const l of [`${id}-labels`, id]) if (map.getLayer(l)) map.removeLayer(l);

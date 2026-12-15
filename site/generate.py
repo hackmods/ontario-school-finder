@@ -38,6 +38,7 @@ import charts  # noqa: E402
 import display  # noqa: E402
 import cities  # noqa: E402
 import similar  # noqa: E402
+import staticmap  # noqa: E402
 import family  # noqa: E402
 import i18n  # noqa: E402
 from i18n import _  # noqa: E402
@@ -160,6 +161,21 @@ def human_date(iso: str | None) -> str:
         return _("unknown")
     d = date.fromisoformat(iso[:10])
     return _("{month} {day}, {year}", month=_(d.strftime("%B")), day=d.day, year=d.year)
+
+
+def split_cols(items: list, most: int = 7) -> list[list]:
+    """An A to Z list cut into at most `most` columns whose lengths differ by one at most, top to bottom then left to
+    right. CSS columns fill to equal heights instead: 44 places in 7 columns came out 7, 7, 7, 7, 7, 7 and 2, now
+    7, 7, 6, 6, 6, 6, 6. Wide screens show these columns; narrower ones let the names flow as before (D7, 2026-12-14)."""
+    items = list(items)
+    k = max(1, min(most, len(items)))
+    base, extra = divmod(len(items), k)
+    out, i = [], 0
+    for c in range(k):
+        n = base + (1 if c < extra else 0)
+        out.append(items[i:i + n])
+        i += n
+    return [c for c in out if c]
 
 
 def listing(s: str | None) -> str:
@@ -354,7 +370,12 @@ class Site:
             if s and s.get("website") == bad["url"]:
                 s["website"] = None
                 s["website_note"] = {**bad, "checked": links["checked"]}
-        # place names shown the way the place spells itself (site/place-overrides.json); data files keep the source's
+        # place names shown the way the place spells itself (site/place-overrides.json); data files keep the source's.
+        # A place the lists spell several ways ("St Catharines" / "St. Catharines") shows the fullest of them everywhere:
+        # city pages, school addresses, private schools and search (display.learn_places, D6 2026-12-14).
+        pj = HERE / "private-schools.json"
+        private_places = [s.get("city") for s in json.loads(pj.read_text(encoding="utf-8"))["schools"]] if pj.exists() else []
+        display.learn_places([s.get("city") for s in self.schools.values()] + private_places)
         for s in self.schools.values():
             s["city"] = display.place(s.get("city"))
         self.boards = {p.stem: load(p) for p in (DATA / "boards").glob("*.json")}
@@ -378,12 +399,15 @@ class Site:
         )
         self.env.filters["month_year"] = month_year
         self.env.filters["listing"] = listing
+        self.env.filters["split_cols"] = split_cols
         self.env.filters["grades"] = grades_text
         self.env.filters["date_text"] = date_text
         # an email may break after the @ and nowhere else (it was breaking mid-word: "...on.c" / "a")
         # a source id in a pill may wrap in a narrow table, but never inside its year ("sif-2021-22", "eqao-g3-2025-26")
         self.env.filters["id_years"] = lambda v: Markup(re.sub(r"\b((?:19|20)\d{2}-\d{2}(?:\d{2})?)\b", r'<span class="nowrap">\1</span>', str(escape(v or ""))))
         self.env.filters["wbr_at"] = lambda v: Markup("<wbr>@").join(escape(p) for p in str(v or "").split("@"))
+        # a field such as "Multi/Interdisciplinary Studies" may wrap after its slash, never mid-word (R5)
+        self.env.filters["wbr_slash"] = lambda v: Markup("/<wbr>").join(escape(p) for p in str(v or "").split("/"))
         # a school year ("2024-25", "2019-2020") or a span ("2011-12 to 2024-25") that never breaks at its hyphen
         # (U+2011); 19xx/20xx only, so a StatCan table number such as 37-10-0281-01 keeps its plain hyphens
         self.env.filters["nobreak_years"] = lambda v: re.sub(r"\b((?:19|20)\d{2})-(\d{2}(?:\d{2})?)\b", "\\1\u2011\\2", str(v or ""))
@@ -1148,7 +1172,7 @@ class Site:
                     ps=self.ps_rows(self.ps_by_fsa.get(f["fsa"], [])),
                     fsa_places=[{"slug": k, "name": self.cities[k]["name"], "count": len(self.cities[k]["ids"])} for k, n in fsa_places.most_common() if k in self.cities],
                     description=_("Public schools in and near Ontario postal area {fsa}{place}, grouped by board and level, with 2021 Census context and licensed child care.", fsa=f["fsa"], place=place),
-                    f=f, groups=glist, census_kpis=kpis, census_rows=census_rows, near_km=1.5,
+                    f=f, groups=glist, census_kpis=kpis, census_rows=census_rows, near_km=1.5, map_sketch=staticmap.svg(f["boundary"], pts),
                     childcare_date=human_date(next(iter(self.schools.values()))["childcare"]["snapshot"]),
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"))
 
@@ -1551,7 +1575,7 @@ class Site:
                 continue
             fr_label = Counter(p["credential_fr"] for p in ps if p["credential_fr"]).most_common(1)
             groups.append({"key": cred, "slug": re.sub(r"[^a-z]+", "-", cred.lower()).strip("-"), "label": fr_label[0][0] if fr and fr_label else _(self.PS_CRED[cred]), "n": len(ps),
-                           "programs": [{"title": p["aps_title"], "field": (p["cip_title_fr"] if fr and p["cip_title_fr"] else p["cip_title"])} for p in ps]})
+                           "programs": [{"title": display.program_title(p["aps_title"]), "field": (p["cip_title_fr"] if fr and p["cip_title_fr"] else p["cip_title"])} for p in ps]})
         fam = Counter(p["cip"][:2] for p in rows)
         titles = self.cprog["cip_titles"]
         # A to Z by the family's title, never by size: this is a mix of approved programs, not a league table
@@ -1583,7 +1607,7 @@ class Site:
                 if p["cip"] not in cip_i:
                     cip_i[p["cip"]] = len(cips)
                     cips.append([p["cip_title"], p["cip_title_fr"] or p["cip_title"]])
-                rows.append([ci[iid], order.index(p["credential"]), p["aps_title"], cip_i[p["cip"]]])
+                rows.append([ci[iid], order.index(p["credential"]), display.program_title(p["aps_title"]), cip_i[p["cip"]]])
         rows.sort(key=lambda r: (plain(r[2]), r[0], r[1]))
         return {"date": self.cprog["source"]["year"], "colleges": colleges, "creds": creds, "cips": cips, "rows": rows}
 
@@ -2004,8 +2028,11 @@ class Site:
                     n_capacity=len(self.capacity), today=human_date(date.today().isoformat()),
                     description=_("For school board staff, principals and trustees: where each figure comes from, how to correct it, how to send boundary files or registration information, and how to cite a page."))
         self.render("glossary/index.html", "glossary.html", title=_("Glossary"), page_kind="glossary", crumbs=[(_("Glossary"), None)],
-                    terms=family.GLOSSARY,
-                    description=_("What BSID, OTG, SHSM, IPRC, IEP, LIM-AT, “median school”, credential types and the three kinds of French program mean on Ontario School Finder, in the site’s own words."))
+                    # D4: grouped, and A to Z in the page's own language (each language renders on its own)
+                    groups=[{"key": k, "title": title, "terms": sorted((g for g in family.GLOSSARY if g["group"] == k),
+                                                                       key=lambda g: unicodedata.normalize("NFKD", _(g["term"])).casefold())}
+                            for k, title in family.GLOSSARY_GROUPS], n_terms=len(family.GLOSSARY),
+                    description=_("Plain definitions of {n} terms used on Ontario School Finder, from BSID, EQAO and the median school to OSAP and ontariocolleges.ca, in the words the site already uses.", n=len(family.GLOSSARY)))
         self.render("shortlist/index.html", "shortlist.html", title=_("Your shortlist"), page_kind="shortlist", crumbs=[(_("Your shortlist"), None)],
                     description=_("Schools you saved on this device. The list stays in your browser: no account, nothing sent to us."))
         self.private_index()

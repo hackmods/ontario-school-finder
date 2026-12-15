@@ -110,7 +110,7 @@ function render(extraTop = "") {
       ${fnNote}
     </div>
     <div class="results-layout">
-      <div class="map-shell results-map"><div class="map" data-map="results" aria-label="${esc(t("Map of these results"))}"></div><div class="map-fallback" data-map-fallback><div>${t("Map loads with JavaScript.")}</div></div></div>
+      <div class="map-shell results-map"><div class="map" data-map="results" aria-label="${esc(t("Map of these results"))}"></div><div class="map-fallback" data-map-fallback><div>${t("Map loads with JavaScript.")}</div></div><button class="btn btn-sm map-more" type="button" data-map-all hidden></button></div>
       <div class="results-list">
         ${rows.length ? `<div class="card" style="padding:4px 16px"><ul class="list">${rows.slice(0, shown).map((r) => schoolRow(r, { distance: distances?.get(r.id) })).join("")}</ul></div>` : `<div class="note"><div><p>${fnHidden ? t("No schools match with these filters. The First Nation schools that match are left out: use “Show them” above.") : t("No schools match with these filters. Try a wider choice in one of the rows above.")}</p></div></div>`}
         ${rows.length > shown ? `<p style="text-align:center;margin-top:16px"><button class="btn" type="button" data-more>${t("Show {n} more", { n: num(Math.min(30, rows.length - shown)) })}</button></p>` : ""}
@@ -165,9 +165,34 @@ function render(extraTop = "") {
     lazyMap(m, { map: { center: [-79.4, 44], zoom: 6 } }, (map, gl) => {
       mapRef = map;
       addSchoolLayer(map, gl, "schools", pointsFC(mapRows), { radius: 5 });
-      if (mapRows.length) map.fitBounds(boundsOf(mapRows.map((r) => [r.x, r.y])), { padding: 36, maxZoom: 14, duration: 0 });
+      if (!mapRows.length) return;
+      // D10: a name search can match a school far from all the others ("Niagara Street" in another city). The map
+      // opens on where most results are and offers the rest, instead of zooming out over half the province.
+      const all = mapRows.map((r) => [r.x, r.y]);
+      const main = mainCluster(mapRows);
+      const away = mapRows.length - main.length;
+      map.fitBounds(boundsOf(main.map((r) => [r.x, r.y])), { padding: 36, maxZoom: 14, duration: 0 });
+      const btn = qs("[data-map-all]", root);
+      if (away && btn) {
+        btn.textContent = away === 1 ? t("1 result is outside this view: show it") : t("{n} results are outside this view: show them", { n: num(away) });
+        btn.hidden = false;
+        btn.onclick = () => { map.fitBounds(boundsOf(all), { padding: 36, maxZoom: 14 }); btn.hidden = true; };
+      }
     });
   }
+}
+
+// The results near the middle of the group: those within three times the typical spread of the median point (and at
+// least 30 km). Points beyond that are set aside only when they are a quarter of the results or fewer.
+function mainCluster(rows) {
+  if (rows.length < 4) return rows;
+  const med = (xs) => { const v = [...xs].sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+  const c = { y: med(rows.map((r) => r.y)), x: med(rows.map((r) => r.x)) };
+  const d = rows.map((r) => km([c.x, c.y], [r.x, r.y]));
+  const d80 = [...d].sort((a, b) => a - b)[Math.floor(d.length * 0.8)];
+  const limit = Math.max(3 * d80, 30);
+  const main = rows.filter((r, i) => d[i] <= limit);
+  return main.length && rows.length - main.length <= rows.length / 4 ? main : rows;
 }
 
 function empty(msg) {

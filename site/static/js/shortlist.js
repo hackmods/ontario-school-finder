@@ -19,7 +19,8 @@ function render() {
   const list = getShortlist();
   if (actions) actions.hidden = list.length === 0;
   const label = qs("[data-sl-compare] span");
-  if (label) label.textContent = list.length > MAX_COMPARE ? t("Compare the first {n}", { n: MAX_COMPARE }) : t("Compare these");
+  // one school can't be compared yet: the button opens Compare with it, ready for a second
+  if (label) label.textContent = list.length === 1 ? t("Add one more to compare") : list.length > MAX_COMPARE ? t("Compare the first {n}", { n: MAX_COMPARE }) : t("Compare these");
   if (!list.length) {
     root.innerHTML = `<div class="note"><div><p>${t("Nothing on your shortlist yet. Press {button} on a school page to keep it here.", { button: `<strong>${t("Add to shortlist")}</strong>` })}</p><p style="margin:8px 0 0"><a class="btn btn-sm" href="${u("/search/")}">${t("Find a school")}</a></p></div></div>`;
     return;

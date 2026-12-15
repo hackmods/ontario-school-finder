@@ -130,10 +130,14 @@ test.describe("D10 glossary", () => {
   test("lists the required terms and school pages link them", async ({ page }) => {
     const errors = watch(page);
     await page.goto("/glossary/");
-    for (const term of ["BSID", "OTG", "SHSM", "IPRC", "IEP", "LIM-AT", "median school", "French Immersion"]) {
-      await expect(page.locator(".gl-list")).toContainText(new RegExp(term, "i"));
+    for (const term of ["BSID", "OTG", "SHSM", "IPRC", "IEP", "LIM-AT", "median school", "French Immersion", "EQAO", "OSAP", "OUAC"]) {
+      await expect(page.locator("main")).toContainText(new RegExp(term, "i"));
     }
-    await expect(page.locator("article.gl-term")).not.toHaveCount(0);
+    // D4 (status check 2026-12-14): 30 terms or more, in groups, every index chip landing on its term
+    expect(await page.locator("article.gl-term").count()).toBeGreaterThanOrEqual(30);
+    expect(await page.locator(".gl-group").count()).toBe(3);
+    const hrefs = await page.locator(".gl-index a.chip").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    for (const h of hrefs) expect(await page.locator(h).count(), h).toBe(1);
     for (const w of WIDTHS) {
       await page.setViewportSize({ width: w, height: 900 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

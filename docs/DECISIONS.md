@@ -635,3 +635,48 @@ person to read ontario.ca (J5, J10); nothing was built for them.
     scrolls to its start, so the heading lands under the header and bar (`scroll-padding-top`).
   - Checked by `tests/e2e/phone-menus.spec.js`. iPhone Safari is a person's check: older versions ignore a
     root-only scroll lock, so the page may move behind the menu there, but the menu itself now always shows.
+
+## Status check of 2026-12-14: polish pass
+
+The status check (owner's file "Ontario School Finder status check 2026-12-14") found nothing from 2026-12-11 live and
+listed new findings D1-D11. Its audit 2 and source-gaps specs were not in the repository or on this machine, so the
+R-items were found again by measuring the live site at 390, 768 and 1920 px.
+
+- **Places (D5, D6).** The Ministry's list gives the old city as a school's city for most of the City of Toronto
+  (Scarborough 149 schools, North York 128, Etobicoke 68, ...), and likewise for Ottawa, Hamilton, Greater Sudbury and
+  other merged municipalities. Pages stay one per place (a family types "Scarborough"), and each now links the others
+  in its group (rules in PLAYBOOK §5). The 60 km guard keeps out rows whose municipality column is wrong: Gores
+  Landing, Cobourg and Baltimore say "Hamilton, City of" (they are in Hamilton Township), and Gogama and Foleyet say
+  Greater Sudbury. Spelling follows the list's own fullest form (St. Catharines, Sault Ste. Marie, Orléans); places the
+  list spells only without periods (St Jacobs, St George, St Davids, St Clements, St Anns, St Pauls) stay as they are,
+  because statcan.gc.ca refuses automated reading and nothing else is a source (HANDOFF).
+- **Program names (P9).** "Business And Management" becomes "Business and Management": joining words are lowered only
+  where the Ministry's list capitalised them in mid-title, never the first word or one after a colon, dash or bracket.
+  199 of 4,559 titles change. French titles from Boréal and La Cité are the list's own; nothing is translated.
+- **Map (M1, M3, M4).** Every school system starts ticked, First Nation schools included, as the owner asked for in
+  "first-class, never second class" (memory and docs/first-nation.md). Colleges and universities have a box each;
+  universities are filled dots and colleges rings, and a campus shows its name on hover. Indigenous Institutes have a
+  disabled row ("Not listed on this site yet."): listing them waits for the owner's J7 decision and a source this site
+  may read.
+- **College program wording (P1, D11).** The program list is the Ministry's list of approved programs, not
+  ontariocolleges.ca's listings, and the page now says so beside the apply link. On French pages a line says program
+  names are in the college's own language (most are English).
+- **Compare (D2, D3).** Equal school columns (`table-layout: fixed`); EQAO charts
+  two to a row on a wide screen, one per row for four or more schools; under each chart the table shows the latest year
+  (and any earlier year that holds a school's own latest result), with a button for the rest. Print and the CSV keep
+  every year. The three view options are remembered in `localStorage` ("osf-compare-opts").
+  The label column takes a share of the row that shrinks as schools are added (38% for two, 22% for six), and the change row is explained once in the section
+  intro. With three schools at 1920 px the page went from 16,196 px to 12,462 px (10,818 with "Only rows that differ").
+- **Postal-area pages (D9).** `site/staticmap.py` draws the area's outline and its schools as an SVG at build time. It
+  fills the map box until the interactive map is ready and stays when scripts are off. From 1,440 px the school list
+  sits beside the map, which stays in view. The map box is the standard size (at most 520 px), not the tall one.
+- **Search map (D10).** The map opens on the main group of results (PLAYBOOK §5); far matches are one button away.
+- **Glossary (D4).** 37 terms in three groups, A to Z in each language, every definition in the site's existing words
+  with its place in "from". The earlier "Credential types" text was not on any page; it is now the Ministry list's
+  level names and the StatCan source note. Not added because the site has no wording for them: OSSC, community
+  involvement hours, full-day kindergarten, ESL/ELD. New terms leave `abbr` empty so school pages keep at most six
+  dotted links.
+- **Layout (R1-R6).** Grids of 5, 6 or 9 cards cap at three columns (EQAO charts 3 + 3, not 4 + 2; similar schools
+  3 + 2, not 4 + 1); the facts list caps at four columns with dense packing (not 5 + 1); key dates are capped at 72ch;
+  a city's At a glance column takes two fifths of the row beside the map instead of a fixed 380 px; French field names
+  break after a slash or hyphenate, never mid-word. `[hidden]` now wins over every `display` rule (D8's cause).

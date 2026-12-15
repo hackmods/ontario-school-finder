@@ -14,7 +14,7 @@
   "Graduate Certificate": "Certificat d’études supérieures",
   "Bachelor’s degree (Baccalaureate)": "Baccalauréat",
   "Master’s degree": "Maîtrise",
-  "The title is the Ministry’s own program name (English only); the small label is the program’s field of study. Programs for credit only; basic-skills programs without a credential are left out. <a href=\"{url}\">Search the programs of every college</a>.": "Le titre est le nom du programme tel que le ministère le publie (en anglais seulement); la petite étiquette indique le domaine d’études du programme. Seuls les programmes crédités figurent ici; les programmes de formation de base sans titre de compétence sont exclus. <a href=\"{url}\">Rechercher dans les programmes de tous les collèges</a>.",
+  "The title is the program’s name in the Ministry’s list, in the college’s own language; the small label is the program’s field of study. Programs for credit only; basic-skills programs without a credential are left out. <a href=\"{url}\">Search the programs of every college</a>.": "Le titre est le nom du programme dans la liste du ministère, dans la langue du collège; la petite étiquette indique le domaine d’études du programme. Seuls les programmes crédités figurent ici; les programmes de formation de base sans titre de compétence sont exclus. <a href=\"{url}\">Rechercher dans les programmes de tous les collèges</a>.",
   "Search the programs Ontario’s public colleges are approved to offer": "Rechercher les programmes que les collèges publics de l’Ontario sont autorisés à offrir",
   "Program search": "Recherche de programmes",
   "Search college programs": "Rechercher des programmes collégiaux",

@@ -34,6 +34,20 @@
 
 <section class="block">
   <div class="wrap">
+    {#- D5 (status check 2026-12-14): "Schools in Toronto" lists addresses that say Toronto. Many City of Toronto schools
+        give North York, Scarborough or Etobicoke as their city, so the page says so first, from the Ministry's own list. #}
+    {% set mg = c.muni_group %}
+    {% if mg %}
+    <div class="note muni-note" id="same-municipality">{{ icon("info") }}<div>
+      {% if mg.main.slug == c.slug %}
+      <p>{{ _h("<strong>Looking for all of {municipality}?</strong> In the Ministry’s school list, {n} more schools in {municipality} give another place as their city. Each place has its own page:", municipality=mg.short, n=(mg.total - mg.main.count)|num) }}</p>
+      {% else %}
+      <p>{{ _h("<strong>{city} is part of {municipality}</strong> in the Ministry’s school list, which gives {n} places as the city of its {total} schools. The others:", city=c.name, municipality=mg.short, n=mg.places|length, total=mg.total|num) }}</p>
+      {% endif %}
+      <ul class="chips muni-chips">{% for p in mg.places if p.slug != c.slug %}<li><a class="chip-link" href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count|num }}</span></a></li>{% endfor %}</ul>
+      <p class="small muted" style="margin:6px 0 0">{{ _("The city in a school’s address is the place name the Ministry’s list uses, not a boundary. A place is grouped here only when most of its schools have this municipality in the list.") }}</p>
+    </div></div>
+    {% endif %}
     <div class="city-top">
       <div class="card city-glance" id="glance">
         <h2>{{ _("At a glance") }}</h2>
@@ -141,14 +155,14 @@
         <ul class="chips">{% for a in fsas %}<li><a class="chip-link" href="{{ u('/fsa/' ~ a.fsa ~ '/') }}"{% if a.place %} title="{{ a.place }}"{% endif %}>{{ a.fsa }}</a></li>{% endfor %}</ul>
       </div>
       {% endif %}
-      {% if c.near_places or c.same_municipality %}
+      {% if c.near_places or (c.same_municipality and not c.muni_group) %}
       <div class="card" id="nearby-places">
         <h3>{{ _("Nearby places") }}</h3>
         {% if c.near_places %}
         <ul class="mini-links">{% for p in c.near_places[:6] %}<li><a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ _("{km} km", km=p.km) }}</span></a></li>{% endfor %}</ul>
         <p class="small muted" style="margin:6px 0 0">{{ _("Straight-line distance between the middle of each place’s schools.") }}</p>
         {% endif %}
-        {% if c.same_municipality %}
+        {% if c.same_municipality and not c.muni_group %}
         <h4>{{ _("Also in {municipality}", municipality=c.municipality) }}</h4>
         <ul class="chips">{% for p in c.same_municipality %}<li><a class="chip-link" href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ p.name }} <span>{{ p.count }}</span></a></li>{% endfor %}</ul>
         {% endif %}

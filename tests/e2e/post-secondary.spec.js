@@ -126,17 +126,28 @@ test.describe("Campuses beside schools", () => {
     await expect(card).toContainText("from a point inside postal area");
   });
 
-  test("the Map leaves campuses off until ticked, then draws them as their own layer", async ({ page }) => {
+  test("the Map leaves campuses off until ticked, with a box each for colleges and universities", async ({ page }) => {
     await page.goto("/map/");
-    const box = page.locator("[data-campuses]");
-    await expect(box).not.toBeChecked();
+    const colleges = page.locator('[data-campuses="c"]');
+    const universities = page.locator('[data-campuses="u"]');
+    await expect(colleges).not.toBeChecked();
+    await expect(universities).not.toBeChecked();
+    await expect(page.locator('[data-campus-count="c"]')).toHaveText(/^\d+$/);
+    await expect(page.locator('[data-campus-count="u"]')).toHaveText(/^\d+$/);
     await mapReady(page, '[data-map="explore"]');
-    const has = () => page.evaluate(() => !!document.querySelector('[data-map="explore"]')._map.getSource("campuses"));
-    await expect.poll(has).toBe(false);
-    await box.check();
-    await expect.poll(has, { timeout: 15_000 }).toBe(true);
-    await box.uncheck();
-    await expect.poll(has).toBe(false);
+    const map = () => page.evaluate(() => {
+      const m = document.querySelector('[data-map="explore"]')._map;
+      return m.getSource("campuses") ? JSON.stringify(m.getFilter("campuses")) : null;
+    });
+    await expect.poll(map).toBe(null);
+    await colleges.check(); // only colleges: the layer's filter keeps t = "c"
+    await expect.poll(map, { timeout: 15_000 }).toContain('"c"');
+    expect(await map()).not.toContain('"u"');
+    await universities.check();
+    await expect.poll(map).toContain('"u"');
+    await colleges.uncheck();
+    await universities.uncheck();
+    await expect.poll(map).toBe(null);
   });
 
   test("search suggests a college in its own group, never among schools", async ({ page }) => {

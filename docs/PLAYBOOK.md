@@ -35,8 +35,12 @@ way. Written after the December 2026 site audit (plan: `plans/site-audit-2026-12
 - **Reuse the components:** `.card`, `.note`, `.chips`/`.chip`, `.badge` (`.badge-wrap` when a label can be long),
   `.period` badges, `details.doc-sec` / `.sec-fold` folds with a +/− marker, `.row-link` with `.t` / `.s` lines,
   `data-table` + "Show the numbers". Tokens: `--r-2`, `--shadow-1`, `--surface`, `--line`, `--ink-2`.
-- **`display` beats `hidden`.** A rule like `.nav a { display: inline-flex }` shows an element that has the `hidden`
-  attribute; add `.x[hidden] { display: none }` beside it.
+- **`hidden` always wins (since 2026-12-14).** `app.css` has `[hidden]:not([hidden="until-found"]) { display: none
+  !important }` near the top, so a rule like `.head-actions { display: flex }` can no longer show an element that has
+  the `hidden` attribute (that was D8: "Compare these" on an empty shortlist). To show something, remove the attribute.
+- **Short grids balance their rows.** A grid of 5, 6 or 9 cards caps itself at three columns with `--cols-max` (see
+  `.charts` and `.tiles`), so it never leaves one card alone on its last row. A new card grid should do the same, and
+  `tests/e2e/polish-2026-12.spec.js` measures it at 1280, 1920 and 2560 px.
 - **`lang` is `en-CA` / `fr-CA`:** select with `:lang(fr)`, never `[lang="fr"]`.
 - **Progressive enhancement:** controls that need JavaScript start `hidden` and are shown by the script; without it the
   plain list or table still works.
@@ -98,6 +102,15 @@ add a fixture pytest (changed columns → `SchemaChanged`; `x`/`..`/`F` → `Non
   "Calculated by this site"; the pairing awaits a second reader.
 - **Tuition check**: each by-field table's "Total, field of study" must equal the matching level in 37-10-0045-01, or the
   build stops.
+- **Municipality groups** (`site/cities.py`, `municipality_groups`): places whose schools give the same municipality in
+  the Ministry's list, within 60 km of the place with the most schools; the group is named only when all rows agree on
+  the name (or share one stem, as Hamilton's two spellings do). A note box shows when the group has at least 20 schools
+  and its main place has no more than 85% of them. Not a boundary: the note says so.
+- **Place spelling** (`display.learn_places`): when the Ministry's list spells one place several ways, every page uses
+  the spelling with the most periods, then the most accents, then the most rows. It never adds a period the list
+  never uses.
+- **Search map view** (`search-page.js`, `mainCluster`): results within three times the 80th-percentile distance from
+  the median point, and at least 30 km, are "in view"; the rest (a quarter of the results or fewer) are one button away.
 - **Distances** are straight lines ("as the crow flies") to the nearest campus with a confirmed address; a campus with no
   pin is measured to its postal area and marked "about".
 

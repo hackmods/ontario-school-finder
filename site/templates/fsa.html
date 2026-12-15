@@ -15,36 +15,37 @@
   </div>
 </div>
 
+{# D9: on a wide screen the school list sits beside the map, which stays in view; on a phone the map comes first
+   and is short. Until the interactive map is ready, a still sketch drawn at build time (staticmap.py) fills its box. #}
 <section class="block">
-  <div class="wrap">
-    <div class="map-shell">
-      <div class="map map-tall" data-map="fsa" aria-label="{{ _('Map of postal area {fsa} and its schools', fsa=f.fsa) }}"></div>
-      <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript. The school lists below work without it.") }}</div></div>
-    </div>
-    <div class="legend" style="margin-top:12px"><ul class="legend-inline" style="gap:8px 20px">
-      <li><span class="sw sw-fsa" style="display:inline-block;width:22px;height:14px;border-radius:3px"></span>{{ _("Postal code area (first 3 characters)") }}</li>
-      <li><span class="pin sys-english-public"></span>{{ _("English public") }}</li><li><span class="pin sys-english-catholic"></span>{{ _("English Catholic") }}</li>
-      <li><span class="pin sys-french-public"></span>{{ _("French public") }}</li><li><span class="pin sys-french-catholic"></span>{{ _("French Catholic") }}</li><li><span class="pin sys-first-nation"></span>{{ _("First Nation") }}</li>
-    </ul></div>
-    <div class="note" style="margin-top:12px">{{ icon("info") }}<div><p>{{ _h("Postal areas are Canada Post delivery areas mapped by Statistics Canada. They are <strong>not school attendance boundaries</strong>: a school in {fsa} may not serve every home in it, and a home here may be served by a school outside it.", fsa=f.fsa) }}</p></div></div>
-    <script type="application/json" id="map-data">{{ map_json|safe }}</script>
-  </div>
-</section>
-
-<section class="block" id="schools">
-  <div class="wrap">
-    <h2>{{ _("Schools in and near {fsa}", fsa=f.fsa) }}</h2>
-    {% if fsa_places %}<p class="small" data-fsa-places>{{ _("By city or town:") }} {% for p in fsa_places %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ _("Schools in {city}", city=p.name) }}</a>{{ " · " if not loop.last }}{% endfor %}</p>{% endif %}
-    {% if not groups %}<div class="note">{{ icon("info") }}<div><p>{{ _("No school is inside this postal area. The closest schools to its centre are listed below.") }}</p></div></div>{% endif %}
-    <div class="cards" style="margin-top:12px">
-      {% for g in groups %}
-      <div class="card" style="padding:16px 16px 6px">
-        <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">{{ sysbadge(g.system, g.system_label) }} {{ level_label(g.level) }} <span class="muted small" style="font-weight:500">({{ g.entries|length }})</span></h3>
-        <ul class="list">{% for s in g.entries %}
-          <li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}{% if not s.inside %} · <em>{{ _("just outside {fsa}", fsa=f.fsa) }}</em>{% endif %}</span>{% if s.badges %}<span class="prog-badges">{% for b in s.badges %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span>{{ icon("chev", "chev") }}</a></li>
-        {% endfor %}</ul>
+  <div class="wrap fsa-split">
+    <div class="fsa-map">
+      <div class="map-shell">
+        <div class="map" data-map="fsa" aria-label="{{ _('Map of postal area {fsa} and its schools', fsa=f.fsa) }}"></div>
+        <div class="map-fallback" data-map-fallback>{{ map_sketch }}<div>{{ _("The full map loads with JavaScript. The school list works without it.") }}</div></div>
       </div>
-      {% endfor %}
+      <div class="legend" style="margin-top:12px"><ul class="legend-inline" style="gap:8px 20px">
+        <li><span class="sw sw-fsa" style="display:inline-block;width:22px;height:14px;border-radius:3px"></span>{{ _("Postal code area (first 3 characters)") }}</li>
+        <li><span class="pin sys-english-public"></span>{{ _("English public") }}</li><li><span class="pin sys-english-catholic"></span>{{ _("English Catholic") }}</li>
+        <li><span class="pin sys-french-public"></span>{{ _("French public") }}</li><li><span class="pin sys-french-catholic"></span>{{ _("French Catholic") }}</li><li><span class="pin sys-first-nation"></span>{{ _("First Nation") }}</li>
+      </ul></div>
+      <div class="note" style="margin-top:12px">{{ icon("info") }}<div><p>{{ _h("Postal areas are Canada Post delivery areas mapped by Statistics Canada. They are <strong>not school attendance boundaries</strong>: a school in {fsa} may not serve every home in it, and a home here may be served by a school outside it.", fsa=f.fsa) }}</p></div></div>
+      <script type="application/json" id="map-data">{{ map_json|safe }}</script>
+    </div>
+    <div class="fsa-list" id="schools">
+      <h2>{{ _("Schools in and near {fsa}", fsa=f.fsa) }}</h2>
+      {% if fsa_places %}<p class="small" data-fsa-places>{{ _("By city or town:") }} {% for p in fsa_places %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}">{{ _("Schools in {city}", city=p.name) }}</a>{{ " · " if not loop.last }}{% endfor %}</p>{% endif %}
+      {% if not groups %}<div class="note">{{ icon("info") }}<div><p>{{ _("No school is inside this postal area. The closest schools to its centre are listed below.") }}</p></div></div>{% endif %}
+      <div class="cards" style="margin-top:12px">
+        {% for g in groups %}
+        <div class="card" style="padding:16px 16px 6px">
+          <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">{{ sysbadge(g.system, g.system_label) }} {{ level_label(g.level) }} <span class="muted small" style="font-weight:500">({{ g.entries|length }})</span></h3>
+          <ul class="list">{% for s in g.entries %}
+            <li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}{% if not s.inside %} · <em>{{ _("just outside {fsa}", fsa=f.fsa) }}</em>{% endif %}</span>{% if s.badges %}<span class="prog-badges">{% for b in s.badges %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span>{{ icon("chev", "chev") }}</a></li>
+          {% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>
