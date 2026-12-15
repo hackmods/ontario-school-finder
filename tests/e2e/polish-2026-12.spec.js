@@ -202,6 +202,18 @@ test.describe("R7: university panels", () => {
     expect(Math.abs(staff.x - notPub.x)).toBeLessThan(2); // same column
     expect(notPub.x).toBeGreaterThan(osap.x + osap.width - 2); // right of OSAP
     expect(notPub.y).toBeLessThan(osap.y + osap.height); // beside it, not below it
+    expect(notPub.y - (staff.y + staff.height)).toBeLessThan(20); // the stack sits together
+  });
+  test("with no OSAP figures, the 'not published' list spans on the right and the short two stack together", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/university/universite-de-hearst/");
+    await expect(page.locator(".ps-pair [data-outcome=osap]")).toHaveCount(0);
+    const box = async (id) => page.locator(`.ps-pair > #${id}`).boundingBox();
+    const [osap, staff, notPub] = [await box("osap"), await box("staff"), await box("not-published")];
+    expect(Math.abs(osap.x - staff.x)).toBeLessThan(2); // OSAP and staff in one column
+    expect(staff.y - (osap.y + osap.height)).toBeLessThan(20); // together, not pushed apart
+    expect(notPub.x).toBeGreaterThan(osap.x + osap.width - 2); // the list on the right
+    expect(Math.abs(notPub.y - osap.y)).toBeLessThan(2); // from the top
   });
   test("a college keeps its pair", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });

@@ -1112,9 +1112,16 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .ps-pair > * { min-width: 0; }
 .ps-pair ul { padding-left: 1.2em; }
 @media (min-width: 1000px) { .ps-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
-/* R7: a university has three panels (OSAP, teaching staff, not published). The long OSAP card takes the left column
-   and the two short ones stack on the right, instead of the third sitting alone under a half-empty row. */
-@media (min-width: 1000px) { .ps-pair:has(> :nth-child(3)) > :first-child { grid-row: span 2; } }
+/* R7: a university has three panels (OSAP, teaching staff, not published). The longest spans two rows and the two
+   short ones stack beside it, instead of the third sitting alone under a half-empty row. Usually that is the OSAP card,
+   on the left; where OSAP has no figures (Hearst, Université de l'Ontario français) it is the "not published" list,
+   on the right. "auto 1fr" gives the spanning panel's extra height to the second row, so the two short ones sit
+   together instead of being pushed apart. */
+@media (min-width: 1000px) {
+  .ps-pair:has(> :nth-child(3)) { grid-template-rows: auto 1fr; }
+  .ps-pair:has(> :nth-child(3)) > :first-child:has([data-outcome="osap"]) { grid-row: span 2; }
+  .ps-pair:has(> :nth-child(3)):not(:has(> :first-child [data-outcome="osap"])) > :last-child { grid-column: 2; grid-row: 1 / span 2; }
+}
 .ps-unpinned { margin: 6px 0 0; color: var(--ink-2); }
 .ps-campuses .badge { white-space: normal; }
 @media (max-width: 719px) {
