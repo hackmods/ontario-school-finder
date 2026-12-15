@@ -724,3 +724,18 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
   County. Changing the name, not just the spelling, is the owner's call.
 - One reader is enough here: the value is a single field from a government database queried by id, not text read off a
   page, and the test checks each override cites its record.
+
+## Flush of S3, R7 and place spellings (2026-12-15)
+
+- **R7 where OSAP has no figures.** Université de Hearst and Université de l'Ontario français have only a one-line
+  OSAP message and a one-line staff message. Spanning the OSAP panel there left about 480 px of empty space under it,
+  so the rule now spans whichever panel is long: the OSAP card when it has figures, otherwise the "Not published
+  openly" list on the right. The grid's rows are `auto 1fr`, so the spanning panel's extra height goes to the second
+  row and the two short panels sit together (Hearst: 8 px apart instead of 130; Algoma: 8 instead of 50).
+- **Where the notice comes from.** How it works (board information) and the page for school boards now say that a
+  supervision notice is read from the board's own page by two readers and comes off once the end is confirmed. Boards
+  are the ones who will see it end first.
+- Checked and left alone: no page tells families to contact a trustee, so the note contradicts nothing; the board
+  page's Sources list covers downloaded files only, and the note cites its page and read date inline like every other
+  hand-read board fact; the school page's print view hides all notes by design (one page), while the board page prints
+  it; the search index and cities index already show the new spellings (the cities index sorts ignoring the period).

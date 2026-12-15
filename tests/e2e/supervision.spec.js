@@ -46,3 +46,13 @@ test("French board page", async ({ page }) => {
   await page.goto(`/fr/board/${board}/`);
   await expect(page.locator(".page-head [data-supervision]")).toHaveText("Sous supervision provinciale");
 });
+
+test("How it works and the page for school boards explain where the notice comes from", async ({ page }) => {
+  await page.goto("/methodology/");
+  await expect(page.locator("#board-info")).toContainText("Provincial supervision.");
+  await expect(page.locator("#board-info")).toContainText("two readers");
+  await page.goto("/for-school-boards/");
+  await expect(page.locator("main")).toContainText("If it has ended, report a correction");
+  await page.goto("/fr/for-school-boards/");
+  await expect(page.locator("main")).toContainText("Supervision provinciale");
+});

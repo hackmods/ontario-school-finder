@@ -260,6 +260,9 @@ needing a source this site may read or an owner decision:
    (820) would help some families, but it is a new kind of page and its name is a boundary claim. Today each place links
    the others instead.
 7. **French** for this pass (and the supervision note) is machine translation, unreviewed (J-item: French review).
+8. **French decimals** (found 2026-12-15, not fixed): 74 of 84 French board pages show decimals with a point, for
+   example "96.4 %" for the graduation rate, where French uses a comma ("96,4 %"). It comes from the shared number
+   formatting, not from this pass.
 
 ## Open items for the owner
 
