@@ -528,7 +528,8 @@ details.data-table.card:not([open]) { padding-block: 4px; }
 .note p:last-child { margin-bottom: 0; }
 .note-warn { background: var(--warn-tint); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
 .note-warn svg { color: var(--accent); }
-.supervision-note { margin: 0 0 20px; max-width: 80ch; }
+/* full width, so it lines up with the figures under it on the board page; the school page one sits in the header */
+.supervision-note { margin: 0 0 16px; }
 .page-head .supervision-note { margin: 0; }
 
 /* ---------- maps ---------- */

@@ -25,6 +25,11 @@ for (const [board, r] of shown) {
     await expect(note).toContainText("Supervisor");
     await expect(note.locator(`a[href="${r.url}"]`)).toHaveCount(1);
     if (r.denominational) await expect(note).toContainText("denominational");
+    // space between the note and the figures under it, and the same width as they are
+    const nb = await note.boundingBox();
+    const kb = await page.locator(".kpis").first().boundingBox();
+    expect(kb.y - (nb.y + nb.height)).toBeGreaterThanOrEqual(12);
+    expect(Math.abs(nb.width - kb.width)).toBeLessThan(2);
     const sid = firstSchool(board);
     await page.goto(`/school/${sid}/`);
     await expect(page.locator("[data-supervision-note]")).toContainText("before contacting a trustee");
