@@ -1,0 +1,40 @@
+{
+  "_about": "S3: school boards the Minister of Education has placed under supervision. While it lasts, an appointed Supervisor makes the decisions trustees normally make (Catholic boards: except denominational matters). Read by hand from each board's own site, never ontario.ca, with the two-reader workflow (docs/PLAYBOOK.md section 3); a record shows only when checked_by differs from read_by. status: 'under supervision' (shown) or 'supervision ended' (kept, not shown). since: the start date as the board prints it, as YYYY-MM-DD, or null; since_url when the start date is on another page of the board's own site. Boards whose sites refused both readers are listed in docs/HANDOFF.md, not here.",
+  "boards": {
+    "B66044": {
+      "status": "under supervision",
+      "url": "https://www.tvdsb.ca/our-board/public-input/",
+      "quote": "is currently operating under the supervision of the Ministry of Education",
+      "since": "2025-04-23",
+      "since_url": "https://www.tvdsb.ca/media/wrmotvir/2025-2026-budget-document.pdf",
+      "since_quote": "effective April 23, 2025",
+      "denominational": false,
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+    },
+    "B67059": {
+      "status": "under supervision",
+      "url": "https://www.tcdsb.org/page/board-of-trustees",
+      "quote": "the Minister of Education placed the Toronto Catholic District School Board (TCDSB) under supervision",
+      "since": "2025-06-27",
+      "denominational": true,
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+    },
+    "B67075": {
+      "status": "under supervision",
+      "url": "https://www.ycdsb.ca/ministry-supervision/",
+      "quote": "the Minister of Education placed the York Catholic District School Board (YCDSB) under supervision",
+      "since": "2026-03-05",
+      "denominational": true,
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+    }
+  }
+}

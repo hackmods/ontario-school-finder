@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon, sysbadge -%}
+{%- from "_supervision.html" import supervision_badge, supervision_note -%}
 {%- from "_sources.html" import source_groups -%}
 {%- from "_sq.html" import sq_section, sq_method with context -%}
 {% block main %}
@@ -8,7 +9,7 @@
     <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/boards/') }}">{{ _("School boards") }}</a></li><li aria-current="page">{{ b.name }}</li></ol>
     <div class="head-row">
       <div style="min-width:0">
-        <div class="head-meta">{{ sysbadge(b.system, b.system_label) }}{% if b.region %}<span class="badge">{{ _(b.region) }}</span>{% endif %}<span class="badge tnum">{{ b.number }}</span></div>
+        <div class="head-meta">{{ sysbadge(b.system, b.system_label) }}{% if b.region %}<span class="badge">{{ _(b.region) }}</span>{% endif %}<span class="badge tnum">{{ b.number }}</span>{{ supervision_badge(supervision) }}</div>
         <h1>{{ b.name }}</h1>
         <p class="muted" style="margin:0">{{ b.full_type }}{% if b.sbpr_city %} · {{ _("Head office in {city}", city=b.sbpr_city) }}{% endif %}</p>
       </div>
@@ -35,6 +36,7 @@
 
 <section class="block">
   <div class="wrap">
+    {{ supervision_note(supervision, b.name) }}
     <div class="kpis">
       <div class="kpi"><div class="k">{{ _("Schools") }}</div><div class="v">{{ b.schools|length }}</div><div class="d">{{ _("{n} elementary", n=b.levels.get("elementary", 0)) }} · {{ _("{n} secondary", n=b.levels.get("secondary", 0)) }}</div></div>
       <div class="kpi"><div class="k">{{ _("Students, {year}", year=b.enrolment_total.year) }}</div><div class="v">{{ (b.enrolment_total.value)|num }}</div><div class="d">{{ _("Sum of school enrolments") }}{% if b.enrolment_total.schools_suppressed %}; {{ _("1 small school withheld") if b.enrolment_total.schools_suppressed == 1 else _("{n} small schools withheld", n=b.enrolment_total.schools_suppressed) }}{% endif %}</div></div>

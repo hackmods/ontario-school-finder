@@ -316,20 +316,6 @@
         "secondary"
       ],
       "verified": "2026-11-26",
-      "id": "ycdsb-supervision",
-      "topic": "involvement",
-      "kind": "rule",
-      "lifecycle": "contacts",
-      "title": "Ministry Supervision",
-      "url": "https://www.ycdsb.ca/ministry-supervision/",
-      "summary": "On March 5, 2026 the Minister of Education placed the board under supervision. While it lasts, decisions normally made by trustees (other than denominational matters) are made by an appointed Supervisor. The page lists the supervisor's approved reports; check it for who decides before contacting a trustee."
-    },
-    {
-      "applies": [
-        "elementary",
-        "secondary"
-      ],
-      "verified": "2026-11-26",
       "id": "ycdsb-concerns",
       "topic": "concerns",
       "kind": "process",
