@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon, sysbadge -%}
+{%- from "_supervision.html" import supervision_badge, supervision_note -%}
 {%- from "_sources.html" import source_groups -%}
 {%- from "_records.html" import records, not_collected, key_dates_card -%}
 {%- from "_sq.html" import sq_section, sq_method with context -%}
@@ -50,6 +51,7 @@
       {% if fv.bell %}<div class="facts-wide"><dt>{{ _("Bell times, {year}", year=fv.bell.year) }}</dt><dd>{% if fv.bell.listed %}{{ _("{start} to {end}", start=fv.bell.start, end=fv.bell.end) }}{% if fv.bell.label %} ({{ fv.bell.label }}){% endif %} <span class="muted small">· <a href="{{ fv.bell.url }}" rel="noopener">{{ _("the board’s list") }}</a>, {{ _("checked {date}", date=fv.bell.read|long_date) }}</span>{% else %}<span class="muted">{{ _("Not on the board’s list.") }}</span> {% if s.website %}<a href="{{ s.website }}" rel="noopener">{{ _("Ask the school") }}</a>{% else %}<a href="{{ fv.bell.url }}" rel="noopener">{{ _("the board’s list") }}</a>{% endif %}{% endif %}</dd></div>{% endif %}
       <div><dt>{{ _("School number (BSID)") }}</dt><dd class="tnum">{{ s.bsid }}</dd></div>
     </dl>
+    {% if supervision %}<div style="margin-top:14px">{{ supervision_note(supervision, s.board_name, school=True) }}</div>{% endif %}
   </div>
 </div>
 

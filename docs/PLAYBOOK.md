@@ -61,7 +61,8 @@ way. Written after the December 2026 site audit (plan: `plans/site-audit-2026-12
 Field shapes in use: board info `key_dates[].second_reader` and `school_council.second_reader`; bell times
 `checked_by` + `checked_on`; institutions `fees_url`, `fees_intl_url`, `fees_read`, `fees_read_by`, `fees_checked_by`,
 `fees_checked_on`; partner campus `kpi: {url, read, read_by, checked_by, checked_on, period, employment_rate,
-satisfaction_rate, graduation_rate}`; university `kpi_page`.
+satisfaction_rate, graduation_rate}`; university `kpi_page`; board supervision (`site/board-supervision.json`)
+`status, url, quote, since, since_url, denominational, read, read_by, checked_by, checked_on`.
 
 ## 4. Sources already wired (do not re-research)
 

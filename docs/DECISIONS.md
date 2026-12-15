@@ -681,3 +681,21 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
   3 + 2, not 4 + 1); the facts list caps at four columns with dense packing (not 5 + 1); key dates are capped at 72ch;
   a city's At a glance column takes two fifths of the row beside the map instead of a fixed 380 px; French field names
   break after a slash or hyphenate, never mid-word. `[hidden]` now wins over every `display` rule (D8's cause).
+
+## S3: boards under provincial supervision (2026-12-15)
+
+- **Why it matters:** while a board is under supervision, an appointed Supervisor makes the decisions trustees normally
+  make (Catholic boards: except denominational matters), so the usual "contact your trustee" route is wrong there.
+- **Where:** `site/board-supervision.json`, not board-info. Five of the eight boards have no board-info file, and
+  a board-info file marks a board as collected. York Catholic's "Ministry Supervision" card moved out of board-info
+  into this file, so all boards under supervision read the same.
+- **Source:** each board's own site, two readers (PLAYBOOK §3); never ontario.ca. A record shows only when
+  `checked_by` differs from `read_by`; "supervision ended" is kept but not shown. Thames Valley's page gives no start
+  date; both readers found "effective April 23, 2025" in the board's own 2025-26 budget document, linked as `since_url`.
+- **Display:** a badge at the top of the board page, a note above its figures, and a note under the facts on every
+  school page of that board. The note says who decides, and asks families to check the board's page before contacting a
+  trustee. No supervisor is named.
+- **Not shown:** Toronto DSB, Peel DSB, Dufferin-Peel CDSB, Ottawa-Carleton DSB and Near North DSB refused both
+  readers (403 or connection refused). Refusals are recorded, not worked around (HANDOFF).
+- **S1 (lead in drinking water):** not built. There is no open dataset of school results in the Ontario Data Catalogue
+  (HANDOFF).

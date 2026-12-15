@@ -528,6 +528,8 @@ details.data-table.card:not([open]) { padding-block: 4px; }
 .note p:last-child { margin-bottom: 0; }
 .note-warn { background: var(--warn-tint); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
 .note-warn svg { color: var(--accent); }
+.supervision-note { margin: 0 0 20px; max-width: 80ch; }
+.page-head .supervision-note { margin: 0; }
 
 /* ---------- maps ---------- */
 .map-shell { position: relative; border-radius: var(--r-2); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); box-shadow: var(--shadow-1); }

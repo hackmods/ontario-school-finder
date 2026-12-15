@@ -1,0 +1,13 @@
+{#- S3: a board under provincial supervision. The record is two-reader confirmed (family.load_supervision). -#}
+{%- from "_icons.html" import icon -%}
+{%- macro supervision_badge(sv) -%}
+{% if sv %}<span class="badge badge-warn" data-supervision>{{ _("Under provincial supervision") }}</span>{% endif %}
+{%- endmacro -%}
+{%- macro supervision_note(sv, board, school=False) -%}
+{% if sv %}
+<div class="note note-warn supervision-note" data-supervision-note>{{ icon("info") }}<div>
+  <p style="margin:0"><strong>{% if sv.since %}{{ _("{board} has been under provincial supervision since {date}.", board=board, date=sv.since|long_date) }}{% else %}{{ _("{board} is under provincial supervision.", board=board) }}{% endif %}</strong> {% if sv.denominational %}{{ _("The Minister of Education appointed a Supervisor, who makes the decisions trustees normally make, except on denominational matters, which stay with the trustees.") }}{% else %}{{ _("The Minister of Education appointed a Supervisor, who makes the decisions trustees normally make.") }}{% endif %} {% if school %}{{ _("For a decision about this school, such as a program, a boundary or a closure, check the board’s page before contacting a trustee.") }}{% else %}{{ _("For a board decision, check the board’s page before contacting a trustee.") }}{% endif %}</p>
+  <p class="small muted" style="margin:6px 0 0">{{ _h('Source: <a href="{url}" rel="noopener">{board}’s own page</a>, read {read} by two readers.', url=sv.url, board=board, read=sv.read|long_date) }}{% if sv.since_url %} {{ _h('The start date is from <a href="{url}" rel="noopener">another of the board’s own documents</a>.', url=sv.since_url) }}{% endif %}</p>
+</div></div>
+{% endif %}
+{%- endmacro -%}

@@ -438,6 +438,7 @@ class Site:
         self.official_by_board = self._official()
         # hand-checked board records (registration, programs, transfers, supports, planning), inherited by schools
         self.info = family.BoardInfo(HERE / "board-info")
+        self.supervision = family.load_supervision(HERE / "board-supervision.json")  # S3: two readers, board pages
         # a board's own bell-time list, shown only once a second reader has checked it (site/bell-times/)
         self.bells = family.BellTimes(HERE / "bell-times")
         # each school's building capacity where its board's plan gives one (hand-transcribed records)
@@ -676,7 +677,7 @@ class Site:
             s = {**s, "sources": s["sources"] + extra}
         self.render(f"school/{s['bsid']}/index.html", "school.html",
                     title=f"{s['name']} — {s['city'] or s['board_name']}", description=desc, page_kind="school", map=True,
-                    ps_near=self.ps_near_view(s), s=s, results=results, historical=historical, system_label=sys_label, address_line=addr, official_label=official_label,
+                    ps_near=self.ps_near_view(s), supervision=self.supervision.get(s["board_number"]), s=s, results=results, historical=historical, system_label=sys_label, address_line=addr, official_label=official_label,
                     official_when=official_when, fv=family_view, nearby_badges=nearby_badges,
                     contact_label=self.sources.get("contact-2026-11", {}).get("year", _("current")),
                     enrol_latest=enrol_latest, enrol_change=enrol_change,
@@ -1115,7 +1116,7 @@ class Site:
                     description=_("{name}: {n} schools, official board results, EQAO medians across its schools and a map, with sources.", name=b["name"], n=len(schools)),
                     safe_view=safe_view, spend_view=spend_view, fsl_enrol=ctx.get("fsl_enrolment"),
                     b=b, schools=rows, school_groups=school_groups, cs_board=cs_board, indicators=indicators, indicator_releases=releases, headline=headline, medians=medians, medians_paper=medians_paper, board_info=self.board_records(b["number"]), board_sq=self.sq_view(b),
-                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]),
+                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]), supervision=self.supervision.get(b["number"]),
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"))
 
     # ------------------------------------------------------------------

@@ -233,20 +233,30 @@ with what each one unblocks in the plan's "Waiting for the owner" table.
 Done in this pass: P1, P9, D1-D11, M1, M3, M4 and the layout items R1-R6 (details in DECISIONS). Still open, each
 needing a source this site may read or an owner decision:
 
-1. **S3 (supervision on 8 boards) and S1 (lead in drinking water).** Both rest on ontario.ca pages or board pages read
-   by hand, so they need the two-reader workflow; nothing was collected here. The audit 2 and source-gaps specs that
-   list them were not in the repository: add them under `docs/plans/` so the next pass can work from them.
-2. **M5 (Indigenous Institutes on the map)** waits for J7 (owner) and a list that may be read. The Map page shows a
+1. **S3 (boards under provincial supervision): 3 of 8 shown, 5 need a person.** Done 2026-12-15 with two readers on
+   the boards' own sites (`site/board-supervision.json`): Toronto Catholic, Thames Valley and York Catholic. The other
+   five refused both readers, so nothing is shown for them yet. Toronto DSB (403, tdsb.on.ca/boardroom/trustees), Peel DSB
+   (403, peelschools.org/ministry-directives; note that its 2020-2023 supervision ended), Dufferin-Peel CDSB (403,
+   dpcdsb.org news post "dpcdsb-placed-under-supervision-by-minister-of-education"), Ottawa-Carleton DSB (403,
+   ocdsb.ca/about-us/connect-with-ocdsb/supervisor-updates-temp) and Near North DSB (connection refused,
+   nearnorthschools.ca/board/board-of-trustees-2/). A person opens each page in a browser and records the status, the
+   start date as printed and a short quote; a second person checks; then add the record (shape in the file's `_about`).
+2. **S1 (lead in drinking water): blocked on a source.** The Ontario Data Catalogue API has no school lead-testing
+   dataset (searched 2026-12-15 for "lead", "flushing sampling lead", "lead schools child care"). The results are
+   on ontario.ca pages (no automated reading) or each board's site. [DECIDE] whether to ask the Ministry of the
+   Environment for the file, or read boards' own result pages by hand. The audit 2 and source-gaps specs that list
+   S1-S5 are still not in the repository: add them under `docs/plans/`.
+3. **M5 (Indigenous Institutes on the map)** waits for J7 (owner) and a list that may be read. The Map page shows a
    disabled row for them meanwhile.
-3. **N1, M3/M5 follow-ups, S2, S4, S5** from the status check's suggested order: not started.
-4. **Place spellings to check by hand:** St Jacobs, St George, St Davids, St Clements, St Anns and St Pauls appear in
+4. **N1, M3/M5 follow-ups, S2, S4, S5** from the status check's suggested order: not started.
+5. **Place spellings to check by hand:** St Jacobs, St George, St Davids, St Clements, St Anns and St Pauls appear in
    the Ministry's list only without periods. Statistics Canada's census place names (statcan.gc.ca, 403 to scripts)
    would settle them; if the census spells them with periods, add each to `site/place-overrides.json` with the URL and
    the date read.
-5. **"City of Toronto (all)" view [DECIDE]:** one page listing every school whose municipality is the City of Toronto
+6. **"City of Toronto (all)" view [DECIDE]:** one page listing every school whose municipality is the City of Toronto
    (820) would help some families, but it is a new kind of page and its name is a boundary claim. Today each place links
    the others instead.
-6. **French** for this pass is machine translation, unreviewed (J-item: French review).
+7. **French** for this pass (and the supervision note) is machine translation, unreviewed (J-item: French review).
 
 ## Open items for the owner
 

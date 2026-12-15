@@ -583,3 +583,46 @@ def visit_questions(s: dict, *, info: dict, badges: list[dict], offered: list[st
     if any(not b.get("withheld") for b in sq):
         q.append(_("What does the school do with what students said in EQAO's questionnaire (for example, how prepared they feel for next year)?"))
     return q[:8]
+
+
+# S3: boards the Minister of Education has placed under supervision. While it lasts, an appointed Supervisor makes
+# the decisions trustees normally make (Catholic boards keep denominational matters with trustees), so "contact your
+# trustee" is the wrong advice there. Read by hand from each board's own page, two readers: a record shows only once
+# checked_by names a reader other than read_by. site/board-supervision.json; YCDSB's earlier "Ministry Supervision"
+# card in board-info moved here so all boards read the same.
+def supervision_problems(data: dict) -> list[str]:
+    out = []
+    iso = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    for board, r in (data.get("boards") or {}).items():
+        if not re.fullmatch(r"B\d{5}", board):
+            out.append(f"{board}: not a board number")
+        if not str(r.get("url", "")).startswith("https://"):
+            out.append(f"{board}: url must be https")
+        if r.get("since_url") and not str(r["since_url"]).startswith("https://"):
+            out.append(f"{board}: since_url must be https")
+        for k in ("read", "checked_on"):
+            if r.get(k) and not iso.match(r[k]):
+                out.append(f"{board}: {k} is not YYYY-MM-DD")
+        if r.get("since") is not None and not iso.match(str(r["since"])):
+            out.append(f"{board}: since is not YYYY-MM-DD or null")
+        if len(str(r.get("quote", "")).split()) >= 15:
+            out.append(f"{board}: quote is 15 words or more")
+        if r.get("status") not in ("under supervision", "supervision ended"):
+            out.append(f"{board}: status must be 'under supervision' or 'supervision ended'")
+    return out
+
+
+def load_supervision(path: Path) -> dict[str, dict]:
+    """Confirmed records only, keyed by board number."""
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    bad = supervision_problems(data)
+    if bad:
+        raise ValueError("board-supervision.json: " + "; ".join(bad))
+    out = {}
+    for board, r in data.get("boards", {}).items():
+        by, chk = (r.get("read_by") or "").strip(), (r.get("checked_by") or "").strip()
+        if r.get("status") == "under supervision" and chk and chk != by:
+            out[board] = r
+    return out
