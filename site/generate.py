@@ -487,6 +487,18 @@ class Site:
         self.meta["data_updated_human"] = human_date(self.meta.get("data_updated"))  # month names in this language
         self.env.globals["pc"] = i18n.NBSP + "%" if lang == "fr" else "%"
 
+    def glossary_groups(self) -> list[dict]:
+        """D4: the glossary's groups, each A to Z in the page's own language (each language renders on its own), with
+        an index of short labels sorted the way they read: the abbreviation, the short "chip" label or the term."""
+        az = lambda s: unicodedata.normalize("NFKD", s).casefold()  # noqa: E731
+        out = []
+        for key, title in family.GLOSSARY_GROUPS:
+            terms = sorted((g for g in family.GLOSSARY if g["group"] == key), key=lambda g: az(_(g["term"])))
+            chips = [{"key": g["key"], "label": g["abbr"] or _(g.get("chip") or g["term"]),
+                      "title": _(g["term"]) if (g["abbr"] or g.get("chip")) else ""} for g in terms]
+            out.append({"key": key, "title": title, "terms": terms, "chips": sorted(chips, key=lambda c: az(c["label"]))})
+        return out
+
     def render(self, rel: str, template: str, **ctx) -> None:
         en_path = ctx.pop("path", None) or "/" + rel.replace("index.html", "")
         lang = i18n.CURRENT.lang
@@ -2029,9 +2041,7 @@ class Site:
                     description=_("For school board staff, principals and trustees: where each figure comes from, how to correct it, how to send boundary files or registration information, and how to cite a page."))
         self.render("glossary/index.html", "glossary.html", title=_("Glossary"), page_kind="glossary", crumbs=[(_("Glossary"), None)],
                     # D4: grouped, and A to Z in the page's own language (each language renders on its own)
-                    groups=[{"key": k, "title": title, "terms": sorted((g for g in family.GLOSSARY if g["group"] == k),
-                                                                       key=lambda g: unicodedata.normalize("NFKD", _(g["term"])).casefold())}
-                            for k, title in family.GLOSSARY_GROUPS], n_terms=len(family.GLOSSARY),
+                    groups=self.glossary_groups(), n_terms=len(family.GLOSSARY),
                     description=_("Plain definitions of {n} terms used on Ontario School Finder, from BSID, EQAO and the median school to OSAP and ontariocolleges.ca, in the words the site already uses.", n=len(family.GLOSSARY)))
         self.render("shortlist/index.html", "shortlist.html", title=_("Your shortlist"), page_kind="shortlist", crumbs=[(_("Your shortlist"), None)],
                     description=_("Schools you saved on this device. The list stays in your browser: no account, nothing sent to us."))

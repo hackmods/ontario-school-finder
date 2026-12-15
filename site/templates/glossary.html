@@ -11,8 +11,8 @@
   <nav class="gl-index" aria-label="{{ _('Terms') }}">
     {% for grp in groups %}
     <div class="gl-index-group">
-      <h2 class="gl-index-h"><a href="#group-{{ grp.key }}">{{ _(grp.title) }}</a> <span class="muted">{{ grp.terms|length }}</span></h2>
-      <ul class="chips">{% for g in grp.terms %}<li><a class="chip" href="#{{ g.key }}">{{ g.abbr or _(g.term) }}</a></li>{% endfor %}</ul>
+      <p class="gl-index-h"><a href="#group-{{ grp.key }}">{{ _(grp.title) }}</a> <span class="muted">{{ grp.terms|length }}</span></p>
+      <ul class="chips">{% for c in grp.chips %}<li><a class="chip" href="#{{ c.key }}"{% if c.title %} title="{{ c.title }}"{% endif %}>{{ c.label }}</a></li>{% endfor %}</ul>
     </div>
     {% endfor %}
   </nav>

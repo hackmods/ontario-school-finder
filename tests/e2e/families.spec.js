@@ -36,7 +36,7 @@ test.describe("school page for families", () => {
     await expect(paper.locator("tbody")).toContainText("2016-17");
     // class sizes: the source has the school, but under a name shared with another DSBN school
     await expect(page.locator("#class-sizes")).toContainText("Not shown: two schools");
-    await expect(page.locator("#class-sizes")).toContainText("St Catharines");
+    await expect(page.locator("#class-sizes")).toContainText("St. Catharines"); // the list's fullest spelling (D6, 2026-12-14)
     // no nearest-school area for an Immersion school, and the page says why
     await expect(page.locator("#overview .note").first()).toContainText("No nearest-school area is drawn");
     // student experience: exact question wording, school vs whole board vs Ontario

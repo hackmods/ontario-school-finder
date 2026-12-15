@@ -167,3 +167,25 @@ test.describe("P1, D11, P9: college pages", () => {
     await expect(page.locator(".ps-prog-lang")).toBeVisible();
   });
 });
+
+test.describe("D10: search map", () => {
+  test("a search for niagara opens on the peninsula and offers the far name matches", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/search/?q=niagara");
+    // the first result is Niagara Street Junior PS in Toronto: kept first, but not in the opening view
+    await expect(page.locator(".row-link").first()).toContainText("Toronto");
+    await page.locator('[data-map="results"]').scrollIntoViewIfNeeded();
+    await page.locator('[data-map="results"] .maplibregl-canvas').waitFor({ state: "visible", timeout: 30_000 });
+    const more = page.locator("[data-map-all]");
+    await expect(more).toBeVisible();
+    await expect(more).toContainText("outside this view");
+    // clear of the compare tray at the bottom of the screen
+    const box = await more.boundingBox();
+    const map = await page.locator('[data-map="results"]').boundingBox();
+    expect(box.y - map.y).toBeLessThan(40);
+    const before = await page.evaluate(() => document.querySelector('[data-map="results"]')._map.getZoom());
+    await more.click();
+    await expect(more).toBeHidden();
+    await expect.poll(() => page.evaluate(() => document.querySelector('[data-map="results"]')._map.getZoom())).toBeLessThan(before);
+  });
+});

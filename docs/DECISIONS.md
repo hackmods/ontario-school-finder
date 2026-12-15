@@ -675,7 +675,8 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
   with its place in "from". The earlier "Credential types" text was not on any page; it is now the Ministry list's
   level names and the StatCan source note. Not added because the site has no wording for them: OSSC, community
   involvement hours, full-day kindergarten, ESL/ELD. New terms leave `abbr` empty so school pages keep at most six
-  dotted links.
+  dotted links. The index at the top uses a short `chip` label for long terms ("AP and IB"), sorted as it reads,
+  with the full term as its tooltip; the index went from 780 px to 380 px tall at 1440 px.
 - **Layout (R1-R6).** Grids of 5, 6 or 9 cards cap at three columns (EQAO charts 3 + 3, not 4 + 2; similar schools
   3 + 2, not 4 + 1); the facts list caps at four columns with dense packing (not 5 + 1); key dates are capped at 72ch;
   a city's At a glance column takes two fifths of the row beside the map instead of a fixed 380 px; French field names
