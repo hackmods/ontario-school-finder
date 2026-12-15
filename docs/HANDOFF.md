@@ -220,7 +220,9 @@ with what each one unblocks in the plan's "Waiting for the owner" table.
    page (Ontario's regulation does require one per school). Owner: reword or confirm.
 3. **Pope Francis Centre** (Niagara Catholic bell times, 9:10 to 2:00) matches no single Ministry school: the list has
    an elementary and a secondary Pope Francis in Thorold. Left out until the board says which.
-4. **D9 (role email for boards)** is not built: the owner picks and sets up the address.
+4. **D9 (role email for boards)** DONE 2026-12-14: the site shows hello@ontarioschoolfinder.ca (About, Corrections, EN
+   and FR). Cloudflare Email Routing forwards every address at the domain (catch-all) to the owner; DMARC is
+   report-only (`p=none`, reports to dmarc@ontarioschoolfinder.ca). The site still sends no email itself.
 5. **Pages that refused automated reading:** only the StatCan LIM-AT dictionary page (www12.statcan.gc.ca, 403 security check). The glossary uses site wording; owner to confirm the definition against the page by hand. The ontario.ca e-Laws page for O. Reg. 612/00 was not fetched; it is cited by name without a link.
 6. **French** for the new strings and board summaries is machine translation, unreviewed (J-item: French review).
 
