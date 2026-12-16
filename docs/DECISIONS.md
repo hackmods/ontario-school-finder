@@ -697,8 +697,7 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
   trustee. No supervisor is named.
 - **Not shown:** Toronto DSB, Peel DSB, Dufferin-Peel CDSB, Ottawa-Carleton DSB and Near North DSB refused both
   readers (403 or connection refused). Refusals are recorded, not worked around (HANDOFF).
-- **S1 (lead in drinking water):** not built. There is no open dataset of school results in the Ontario Data Catalogue
-  (HANDOFF).
+- **S1 (lead in drinking water):** not built, then dropped by the owner on 2026-12-15 (below).
 
 ## R7: university panels (2026-12-15)
 
@@ -769,3 +768,14 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
 - `scripts/check-fr-numbers.mjs`, run by check.sh, reads every French page and fails if a figure the site prints
   (numeric table cells, figure tiles, chart labels and tooltips, badges, distances) has a decimal point, or if a
   percent in a table cell, figure tile or big figure has no space before it.
+
+## S1 dropped, and one list of emails to send (2026-12-15)
+
+- **S1 (lead in drinking water) is dropped** (owner, 2026-12-15). The Ontario Data Catalogue has no dataset of
+  school lead-testing results; they are on ontario.ca pages, which this site doesn't read automatically, or on each
+  board's own site. The site says nothing about lead today, so nothing it shows is wrong without it, unlike S3, where
+  the trustee advice was wrong for supervised boards. Reconsider only if an open dataset appears.
+- **Emails in one place:** `docs/outreach.md` lists every message the site is waiting to send: who it goes to, what
+  it asks, what the answer unblocks, the draft and where to log the reply. Drafts already in `attendance-boundaries.md`,
+  `first-nation-outreach.md` and `permissions.md` stay there and are linked; new drafts (COU, the two Ministry dataset
+  contacts, Niagara Catholic) are in the file. The owner sends each one; agents only draft.

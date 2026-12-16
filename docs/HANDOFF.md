@@ -241,11 +241,9 @@ needing a source this site may read or an owner decision:
    ocdsb.ca/about-us/connect-with-ocdsb/supervisor-updates-temp) and Near North DSB (connection refused,
    nearnorthschools.ca/board/board-of-trustees-2/). A person opens each page in a browser and records the status, the
    start date as printed and a short quote; a second person checks; then add the record (shape in the file's `_about`).
-2. **S1 (lead in drinking water): blocked on a source.** The Ontario Data Catalogue API has no school lead-testing
-   dataset (searched 2026-12-15 for "lead", "flushing sampling lead", "lead schools child care"). The results are
-   on ontario.ca pages (no automated reading) or each board's site. [DECIDE] whether to ask the Ministry of the
-   Environment for the file, or read boards' own result pages by hand. The audit 2 and source-gaps specs that list
-   S1-S5 are still not in the repository: add them under `docs/plans/`.
+2. **S1 (lead in drinking water): dropped by the owner on 2026-12-15.** No open dataset has school results, and the
+   site says nothing about lead, so nothing shown is wrong without it (DECISIONS). Don't build it unless an open
+   dataset appears.
 3. **M5 (Indigenous Institutes on the map)** waits for J7 (owner) and a list that may be read. The Map page shows a
    disabled row for them meanwhile.
 4. **N1, M3/M5 follow-ups, S2, S4, S5, S9** from the status check's suggested order: not started, because their specs
@@ -264,6 +262,8 @@ needing a source this site may read or an owner decision:
    "1,7 km"), and check.sh fails if one has a point again (`scripts/check-fr-numbers.mjs`). Details in DECISIONS.
 
 ## Open items for the owner
+
+Every email waiting to be sent, with drafts and where to log each reply: [outreach.md](outreach.md).
 
 1. **Ask the 7 boards for permission to show their boundaries.** They are live, labelled as shown
    pending permission. Letter and reply log: [attendance-boundaries.md](attendance-boundaries.md).
