@@ -1,0 +1,19 @@
+{
+  "Ministry code": "Code du ministère",
+  "_about": "Strings for the browser's post-secondary shortlist (ps-saved.js).",
+  "The shortlist is unavailable in this browser.": "La liste est inaccessible dans ce navigateur.",
+  "This browser could not update your shortlist.": "Ce navigateur n’a pas pu mettre à jour votre liste.",
+  "Retired listing": "Fiche archivée",
+  "Listing unavailable": "Fiche indisponible",
+  "Official source": "Source officielle",
+  "Official source for {name}": "Source officielle pour {name}",
+  "Remove": "Retirer",
+  "Remove {name} from your shortlist": "Retirer {name} de votre liste",
+  "Removed {name} from your shortlist.": "{name} a été retiré de votre liste.",
+  "Your post-secondary shortlist is empty.": "Votre liste postsecondaire est vide.",
+  "Listing details could not be loaded. Your saved items are still here.": "Les détails des fiches n’ont pas pu être chargés. Les choix enregistrés figurent toujours dans votre liste.",
+  "Saved to shortlist": "Ajouté à ma liste",
+  "Save to shortlist": "Ajouter à ma liste",
+  "Saved {name} to your shortlist.": "{name} a été ajouté à votre liste.",
+  "Shortlist cleared.": "La liste a été vidée."
+}

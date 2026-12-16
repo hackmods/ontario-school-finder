@@ -1,0 +1,3 @@
+<ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li>
+{% for text, url in trail %}{% if url %}<li><a href="{{ u(url) }}">{{ text }}</a></li>{% else %}<li aria-current="page">{{ text }}</li>{% endif %}{% endfor %}
+</ol>

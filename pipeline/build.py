@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_earnings, ps_tuition, report, sources, transitions
+from . import boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_catalogue, ps_discovery, ps_earnings, ps_identity, ps_tuition, report, sources, transitions
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -821,6 +821,8 @@ def _build(clean: bool = False) -> dict:
             s["nearby"] = [first_nation.nearby_entry(n, by_id_all) for n in nearby_all[s["bsid"]]]
     first_nation.finish(fn_schools, src_table, nearby_all, by_id_all)
     # colleges and universities never enter a school's figures: the nearest campuses go in post-secondary.json
+    cprog["retired"] = ps_identity.enrich(ps["institutions"], cprog)
+    cprog["coverage"] = ps_discovery.coverage(ps["institutions"], cprog)
     postsecondary.finish(ps["institutions"], src_table)
     ps_near = postsecondary.nearest(schools + fn_schools, ps["institutions"], postsecondary.town_points(fsa_gdf))
     n_postal = sum(1 for r in ps_near.values() for v in r.values() if len(v) > 3)
@@ -963,6 +965,8 @@ def _build(clean: bool = False) -> dict:
     write_outputs(schools + fn_schools, boards, fsas, src_table, census, rep, [y for y, _ in eqao_years_all], prov_median, sq_meta)
     postsecondary.write(config.OUT, geo_dir, ps["institutions"], ps_near, ps["report"])
     transitions.write(config.OUT, tr)
+    catalogue = ps_catalogue.build(ps["institutions"], cprog, src_table, manifest)
+    (config.OUT / "post-secondary-evidence.json").write_text(json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     college_programs.write(config.OUT, cprog)
     ps_earnings.write(config.OUT, earn)
     ps_tuition.write(config.OUT, tuition)

@@ -12,6 +12,7 @@ import { norm, num, debounce } from "./lib.js";
 for (const root of document.querySelectorAll("[data-filter]")) {
   const input = root.querySelector("[data-filter-input]");
   if (!input) continue;
+  for (const controls of root.querySelectorAll("[data-filter-controls]")) controls.hidden = false;
   if (input.dataset.placeholderShort && matchMedia("(max-width: 480px)").matches) input.placeholder = input.dataset.placeholderShort;
   const items = [...root.querySelectorAll("[data-filter-item]")].map((el) => ({ el, key: norm(el.dataset.filterItem), tags: (el.dataset.filterTags || "").split(" ").filter(Boolean) }));
   const groups = [...root.querySelectorAll("[data-filter-group]")];

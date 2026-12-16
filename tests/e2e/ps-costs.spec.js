@@ -10,7 +10,12 @@ for (const [kind, url] of [["college", COLLEGE], ["university", UNIVERSITY]]) {
   test(`${kind} page: What it costs gives the Ontario average, its source, the OSAP estimator, and its own fee page once a second reader has checked it`, async ({ page }) => {
     await page.goto(url);
     const costs = page.locator("#costs");
-    await expect(costs.locator("h2")).toHaveText("What it costs");
+    await expect(costs.locator("h2")).toHaveText("Fees and financial aid");
+    const tuition = costs.locator("#tuition");
+    if (kind === "college") {
+      await expect(tuition).not.toHaveAttribute("open");
+      await tuition.locator("summary").click();
+    }
     await expect(page.locator('.subnav a[href="#costs"]')).toHaveCount(1);
     await expect(costs.locator("#tuition .period").first()).toHaveText(/^Ontario average, degree programs, 20\d\d-\d\d$/);
     for (const s of ["Canadian students", "International students", "Undergraduate", "Graduate"]) await expect(costs.locator("#tuition table")).toContainText(s);
@@ -19,23 +24,31 @@ for (const [kind, url] of [["college", COLLEGE], ["university", UNIVERSITY]]) {
     await expect(costs.locator('#tuition a.ref[href="#src-statcan-37100045"]')).toHaveCount(1);
     await expect(page.locator("#src-statcan-37100045")).toHaveCount(1);
     await expect(costs.locator('a[href="https://osap.gov.on.ca/AidEstimator2627Web/"]')).toHaveCount(1);
-    await expect(costs).toContainText("Ontario government’s own estimate of student aid for 2026-27");
     // both have a fee page read by one reader and checked by a second (institutions.json), so the link shows with its dates
     await expect(costs.locator("#aid a", { hasText: "Fees at " })).toHaveCount(1);
     await expect(costs.locator("#aid a", { hasText: "Fees at " })).toHaveAttribute("href", /^https:\/\//);
     await expect(costs).toContainText("checked by a second reader on");
-    if (kind === "college") await expect(costs).toContainText("Most college programs are diplomas and certificates");
+    if (kind === "college") await expect(costs).toContainText("Most college programs are diplomas or certificates");
     else await expect(costs).not.toContainText("Most college programs are diplomas");
     expect(await noSpill(page)).toBe(true);
   });
 }
+
+test("Niagara’s fee page and calculator are visible before the collapsed Ontario averages", async ({ page }) => {
+  await page.goto("/college/niagara-college/");
+  const costs = page.locator("#costs");
+  await expect(costs.locator('#aid a[href="https://www.niagaracollege.ca/enrolmentservices/fees/"]')).toBeVisible();
+  await expect(costs.locator('#aid a[href="https://www.niagaracollege.ca/enrolmentservices/fees/calculator/"]')).toBeVisible();
+  await expect(costs.locator("#tuition")).not.toHaveAttribute("open");
+});
 
 test("the costs block fits a phone and is in French", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto(COLLEGE);
   expect(await noSpill(page)).toBe(true);
   await page.goto("/fr" + COLLEGE);
-  await expect(page.locator("#costs h2")).not.toHaveText("What it costs");
+  await expect(page.locator("#costs h2")).toHaveText("Frais et aide financière");
+  await page.locator("#costs #tuition summary").click();
   await expect(page.locator("#costs #tuition .period").first()).toContainText("Moyenne ontarienne");
   expect(await noSpill(page)).toBe(true);
 });
@@ -118,7 +131,7 @@ test.describe("Colleges and universities index", () => {
 });
 
 test("an institution whose fee page no one could read shows no fee link and no empty card", async ({ page }) => {
-  await page.goto("/university/brock-university/");
+  await page.goto("/college/canadore-college/");
   const costs = page.locator("#costs");
   await expect(costs.locator('a[href="https://osap.gov.on.ca/AidEstimator2627Web/"]')).toHaveCount(1);
   await expect(costs).not.toContainText("Fees at ");

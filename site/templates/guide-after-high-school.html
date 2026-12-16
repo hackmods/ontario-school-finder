@@ -115,7 +115,7 @@
 {% endif %}
 
 <h2 id="applying">{{ _("Applying and paying") }}</h2>
-<p>{{ _("Each college and university page links to the application service for Ontario colleges (ontariocolleges.ca) or universities (OUAC), to OSAP, Ontario’s student financial aid, and, where we found it, to the institution’s own admissions page. Programs, admission requirements, costs and aid rules are on those sites; this site doesn’t copy them.") }}</p>
+<p>{{ _h('College profiles list Ministry-approved programs for credit. Check the institution or its application service for current programs, intakes and admission requirements. See <a href="{url}">the college and university directory</a> for admissions, fees and financial aid links.', url=u("/colleges-universities/")) }}</p>
 
 <h2 id="transfer">{{ _("Can I transfer later?") }}</h2>
 <p>{{ _h('Many students move between colleges and universities, or between programs, after they start. <a href="{url}" rel="noopener">ONTransfer</a>, from the Ontario Council on Articulation and Transfer, shows how credits can move between Ontario institutions. This site links to it and copies nothing from it.', url='https://www.ontransfer.ca/') }}</p>

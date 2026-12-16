@@ -24,7 +24,9 @@ menu?.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(fals
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu?.classList.contains("open")) setMenu(false, { focus: true });
 });
-matchMedia("(min-width: 821px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+for (const width of [1060, 1160]) {
+  matchMedia(`(min-width: ${width}px)`).addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+}
 // back/forward cache: a page restored with the menu open would come back dimmed and stuck
 addEventListener("pageshow", () => setMenu(false));
 

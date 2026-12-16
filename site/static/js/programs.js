@@ -8,6 +8,7 @@ if (form) {
   const $q = qs("[data-pg-q]");
   const $cred = qs("[data-pg-cred]");
   const $college = qs("[data-pg-college]");
+  const $field = qs("[data-pg-field]");
   const $sort = qs("[data-pg-sort]");
   const $status = qs("[data-pg-status]");
   const $count = qs("[data-pg-count]");
@@ -22,16 +23,19 @@ if (form) {
   if (!data) {
     $count.textContent = t("The program list didn’t load. Try again in a moment.");
   } else {
+    form.hidden = $status.hidden = false;
+    form.addEventListener("submit", (event) => event.preventDefault());
     const fr = LANG === "fr";
     const colleges = data.colleges.map((c) => ({ ...c, name: (fr && c.nf) || c.n }));
     const creds = data.creds.map((c) => (fr ? c[1] : c[0]));
-    const rows = data.rows.map(([ci, cr, title, cip]) => ({
+    const rows = data.rows.map(([ci, cr, title, cip, id, aps, ministry]) => ({
       ci,
       cr,
-      title,
+      title, id, aps, ministry, code: data.cips[cip][2],
       field: data.cips[cip][fr ? 1 : 0],
       _f: norm(`${data.cips[cip][0]} ${data.cips[cip][1]}`), // the field, in both languages
       _t: norm(title),
+      _college: norm(colleges[ci].name),
     }));
     const collegeIndex = Object.fromEntries(colleges.map((c, i) => [c.id, i]));
     const nameKey = colleges.map((c) => norm(c.name));
@@ -42,7 +46,14 @@ if (form) {
       const words = norm($q.value).split(" ").filter(Boolean);
       const cred = $cred.value === "" ? null : Number($cred.value);
       const col = $college.value === "" ? null : collegeIndex[$college.value];
-      let hits = rows.filter((r) => (cred === null || r.cr === cred) && (col === null || r.ci === col) && (words.every((w) => r._t.includes(w)) || words.every((w) => r._f.includes(w))));
+      const query = $q.value.trim();
+      const isCode = /^\d{5,6}$|^\d{2}\.\d{4}$/.test(query);
+      let hits = rows.filter((r) => {
+        if (cred !== null && r.cr !== cred || col !== null && r.ci !== col) return false;
+        if ($field.value && !r.code.startsWith($field.value)) return false;
+        return isCode ? [r.aps, r.ministry, r.code, r.code.replace(".", "")].includes(query)
+          : words.every((w) => r._t.includes(w) || r._f.includes(w) || r._college.includes(w));
+      });
       const dist = $sort.value === "near" && at ? distances() : null;
       if (dist) {
         // colleges with no campus pin yet have no distance and go last
@@ -55,13 +66,23 @@ if (form) {
         .map((r) => {
           const c = colleges[r.ci];
           const d = dist && dist[r.ci] != null ? `<span class="side">${esc(fmtKm(dist[r.ci]))}</span>` : "";
-          return `<li><a class="row-link" href="${esc(u(`/college/${c.id}/`))}#programs"><span class="main"><span class="t">${esc(r.title)}</span><span class="s">${esc(c.name)} · ${esc(creds[r.cr])} · ${esc(r.field)}</span></span>${d}</a></li>`;
+          return `<li><a class="row-link" data-college="${esc(c.id)}" href="${esc(u(`/colleges-universities/programs/${r.id}/`))}"><span class="main"><span class="t">${esc(r.title)}</span><span class="s">${esc(c.name)} · ${esc(creds[r.cr])} · ${esc(r.field)} · APS ${esc(r.aps)}${r.ministry ? ` · ${esc(t("Ministry code"))} ${esc(r.ministry)}` : ""} · ${fr ? "CPE" : "CIP"} ${esc(r.code)}</span></span>${d}</a></li>`;
         })
         .join("");
       $more.hidden = hits.length <= shown;
     }
 
+    const inputs = { q: $q, college: $college, field: $field, credential: $cred };
+    const switches = [...document.querySelectorAll(".lang-toggle a, a.lang-switch")];
+    function syncUrl() {
+      const params = new URLSearchParams();
+      for (const [key, input] of Object.entries(inputs)) if (input.value) params.set(key, input.value);
+      const suffix = params.size ? "?" + params : "";
+      history.replaceState(null, "", location.pathname + suffix);
+      for (const link of switches) link.search = suffix;
+    }
     const reset = () => {
+      syncUrl();
       shown = PAGE;
       render();
     };
@@ -95,13 +116,23 @@ if (form) {
     });
     $q.addEventListener("input", reset);
     $cred.addEventListener("change", reset);
+    $field.addEventListener("change", reset);
     $college.addEventListener("change", reset);
     $more.addEventListener("click", () => {
       shown += PAGE;
       render();
     });
-    const q = new URLSearchParams(location.search).get("q");
-    if (q) $q.value = q;
-    render();
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      for (const [key, input] of Object.entries(inputs)) {
+        input.value = params.get(key) || "";
+        if (input.selectedIndex === -1) input.selectedIndex = 0;
+      }
+      syncUrl();
+      render();
+    }
+    window.addEventListener("pageshow", restore);
+    window.addEventListener("popstate", restore);
+    restore();
   }
 }

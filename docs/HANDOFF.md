@@ -17,6 +17,24 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Postsecondary explorer (2026-12-15)
+
+Start at `/postsecondary/` or `/fr/postsecondary/`. The [roadmap](plans/postsecondary-explorer-2026-12-15.md) keeps Tiers 3–6 separate. See the [maintenance notes](post-secondary.md#monthly-program-review) before changing the approval or campus inventory.
+
+- The November 2026 list has 4,544 credit approvals plus 15 non-credit rows. Niagara’s APS 01123 and 01197 are distinct approvals for Practical Nursing. Ministry code 41407 also matches Nursing Assistant at Niagara. Test both exact and shared codes. Verify source labels in both languages.
+- The reviewed campus list has 129 pins for 173 eligible locations. The [pipeline report](../pipeline/report.md) separates 35 missing addresses from nine unplaced addresses. Keep the geocoding thresholds. A postal-area estimate on a school page is never a map pin or evidence of delivery.
+- There are 64 verified fee resources for 45 of 47 institutions. Humber’s general page was indexed but unavailable for direct verification. Canadore’s program-specific fee tables do not establish a general fee resource. Keep website and aid links and recheck the two with independent readers.
+- A fresh download hit a Statistics Canada HTTP 429 at table 37-10-0003. The recovery used six SHA-256 verified files from the earlier successful run for the remaining tuition and apprenticeship sources. Preserve their retrieval dates. Do not override a blocked request or report a fully fresh build.
+- Before any authorized publication, check keyboard and screen-reader use, print on paper, and ask students, families, guidance staff and a researcher to try the tasks in the plan. Keep the previous static bundle, source manifest and ledger revision together for rollback. A local check does not prove the live upload.
+
+## French Immersion guide review (2026-12-15)
+
+The [entry-grade guide](https://ontarioschoolfinder.ca/guides/french-immersion-by-board/) is a board lookup. The [AP and IB guide](https://ontarioschoolfinder.ca/guides/ap-ib-schools/) is the closest design example. The EQAO and comparison articles also use the narrow reading layout, which works better for continuous prose.
+
+On the live English page, 44 boards share a four-column table. At 1440 px wide it uses about 725 px. At 390 px the table measures 470 px in a 356 px container. The reader has to scroll sideways to read sources and dates. There is no board filter.
+
+PR 80 adds section links, a board-name filter and grade chips from the source records, a wide desktop table and labelled rows on phones. It preserves board links, multiple entry grades, verification dates, original section hashes and separate groups for missing and unread records. The shared search box now has a single outline. Run `npx playwright test tests/e2e/fi-guide.spec.js` to check both languages, including no-script use. The initial coverage counts are 44 boards with entry grades, including 13 with several, 20 without published grades and seven awaiting review. Refreshes compute the counts from source data.
+
 ## Colleges and universities (2026-12-08)
 
 A list of Ontario's public colleges and universities, one page each, campuses on city and postal-area pages and the

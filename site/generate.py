@@ -41,6 +41,9 @@ import similar  # noqa: E402
 import staticmap  # noqa: E402
 import family  # noqa: E402
 import i18n  # noqa: E402
+import explorer  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+from pipeline.ps_discovery import PIN_KINDS, discoverable, mapped  # noqa: E402
 from i18n import _  # noqa: E402
 
 
@@ -431,6 +434,7 @@ class Site:
                                 u=lambda p: i18n.CURRENT.url(p), lang="en")
         self.pages = 0
         self.cards = {}
+        self.saved_index = {}
         svg, w, h = hero_svg(self.index)
         # bounds and colours go to the page too, so home.js can light up search matches on the same picture
         self.hero = {"svg": svg, "w": w, "h": h, "bounds": HERO_BOUNDS, "colors": HERO_COLORS,
@@ -439,7 +443,7 @@ class Site:
         # Data the scripts fetch (/data/...) is versioned by the pipeline run plus what this generator
         # derives from it, and stamped on every page as <html data-v> for lib.js's dataUrl().
         self.ctx_json = self.context_json()
-        self.env.globals["data_v"] = short_hash((DATA / "meta.json").read_bytes(), self.ctx_json.encode(), *(p.read_bytes() for p in family.BoardInfo.files(HERE / "board-info")), (HERE / "school-links.json").read_bytes(), *((DATA / "college-programs.json").read_bytes() for _p in [1] if self.cprog))
+        self.env.globals["data_v"] = short_hash((DATA / "meta.json").read_bytes(), self.assets.js_v.encode(), self.ctx_json.encode(), *(p.read_bytes() for p in family.BoardInfo.files(HERE / "board-info")), (HERE / "school-links.json").read_bytes(), *((DATA / "college-programs.json").read_bytes() for _p in [1] if self.cprog))
         self.official_by_board = self._official()
         # hand-checked board records (registration, programs, transfers, supports, planning), inherited by schools
         self.info = family.BoardInfo(HERE / "board-info")
@@ -1371,7 +1375,7 @@ class Site:
     # Colleges and universities: a directory beside the schools (pipeline/postsecondary.py). Never in a school's
     # figures, the schools' search index, Compare or a median. Campuses are listed apart on city and postal-area
     # pages, and each high school names its nearest college and university campus (straight-line distance).
-    PS_PIN_KINDS = ("main", "campus", "partner", "at-other-institution")
+    PS_PIN_KINDS = PIN_KINDS
     PS_KIND = {"main": "Main campus", "campus": "Campus", "partner": "Partner campus",
                "at-other-institution": "At another institution", "online": "Online", "unclear": "Other teaching site",
                "outside-ontario": "Outside Ontario"}
@@ -1443,7 +1447,7 @@ class Site:
         self.ps_meta = {k: j.get(k) for k in ("latest_year", "verified", "osap_ontario")}
         for inst in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
             for c in inst["campuses"]:
-                if c["status"] != "open" or not c["address"] or c["kind"] not in self.PS_PIN_KINDS:
+                if not discoverable(c) or not c["address"]:
                     continue
                 row = {"id": inst["id"], "type": inst["type"], "name": inst["name"], "name_fr": inst.get("name_fr"), "href": self.ps_href(inst),
                        "campus": c["name"], "kind": c["kind"], "affiliated": c["affiliated"], "partner": c.get("partner_name"), "address": c["address"], "city": c["city"]}
@@ -1469,7 +1473,7 @@ class Site:
             if key in n:
                 iid, ci, km, *postal = n[key]  # a fourth item: the campus has no pin, measured to its postal area
                 inst = self.ps[iid]
-                c = inst["campuses"][ci]
+                c = next(c for c in inst["campuses"] if c["campus_id"] == ci and discoverable(c))
                 out[t] = {"href": self.ps_href(inst), "name": self.ps_name(inst), "campus": c["name"], "main": c["kind"] == "main", "km": km, "city": c["city"],
                           "about": postal[0] if postal else None}
         return out or None
@@ -1593,7 +1597,7 @@ class Site:
                 continue
             fr_label = Counter(p["credential_fr"] for p in ps if p["credential_fr"]).most_common(1)
             groups.append({"key": cred, "slug": re.sub(r"[^a-z]+", "-", cred.lower()).strip("-"), "label": fr_label[0][0] if fr and fr_label else _(self.PS_CRED[cred]), "n": len(ps),
-                           "programs": [{"title": display.program_title(p["aps_title"]), "field": (p["cip_title_fr"] if fr and p["cip_title_fr"] else p["cip_title"])} for p in ps]})
+                           "programs": [{"approval_id": p["approval_id"], "title": display.program_title(p["aps_title"]), "field": (p["cip_title_fr"] if fr and p["cip_title_fr"] else p["cip_title"])} for p in ps]})
         fam = Counter(p["cip"][:2] for p in rows)
         titles = self.cprog["cip_titles"]
         # A to Z by the family's title, never by size: this is a mix of approved programs, not a league table
@@ -1609,7 +1613,7 @@ class Site:
         colleges, ci = [], {}
         for iid in sorted(self.cprog["colleges"], key=lambda i: plain(self.ps[i]["name"])):
             inst = self.ps[iid]
-            pins = [[round(c["lon"], 4), round(c["lat"], 4)] for c in inst["campuses"] if c.get("pin") and c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS]
+            pins = [[round(c["lon"], 4), round(c["lat"], 4)] for c in inst["campuses"] if mapped(c)]
             ci[iid] = len(colleges)
             colleges.append({"id": iid, "n": inst["name"], **({"nf": inst["name_fr"]} if inst.get("name_fr") else {}), "p": pins})
         order = self.cprog["source"]["credential_order"]
@@ -1624,8 +1628,8 @@ class Site:
                     continue
                 if p["cip"] not in cip_i:
                     cip_i[p["cip"]] = len(cips)
-                    cips.append([p["cip_title"], p["cip_title_fr"] or p["cip_title"]])
-                rows.append([ci[iid], order.index(p["credential"]), display.program_title(p["aps_title"]), cip_i[p["cip"]]])
+                    cips.append([p["cip_title"], p["cip_title_fr"] or p["cip_title"], p["cip"]])
+                rows.append([ci[iid], order.index(p["credential"]), display.program_title(p["aps_title"]), cip_i[p["cip"]], p["approval_id"], p["aps"], p["mtcu"]])
         rows.sort(key=lambda r: (plain(r[2]), r[0], r[1]))
         return {"date": self.cprog["source"]["year"], "colleges": colleges, "creds": creds, "cips": cips, "rows": rows}
 
@@ -1636,7 +1640,7 @@ class Site:
         self.render("colleges-universities/programs/index.html", "postsecondary-programs.html", page_kind="post-secondary-programs",
                     title=_("Search the programs Ontario’s public colleges are approved to offer"),
                     crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (_("Program search"), None)],
-                    n_programs=len(idx["rows"]), n_colleges=len(idx["colleges"]), date=self.ps_programs_date(),
+                    fields=explorer.fields(self.cprog), n_programs=len(idx["rows"]), n_colleges=len(idx["colleges"]), date=self.ps_programs_date(),
                     colleges=[{"id": c["id"], "name": (c.get("nf") or c["n"]) if i18n.CURRENT.lang == "fr" else c["n"]} for c in idx["colleges"]],
                     creds=[{"i": i, "label": c[1] if i18n.CURRENT.lang == "fr" else c[0]} for i, c in enumerate(idx["creds"])],
                     description=_("Type a program or a field to see which of Ontario’s 24 public colleges the Ministry has approved to offer it. Check each college’s own site for current intakes."))
@@ -1672,7 +1676,7 @@ class Site:
     def ps_page(self, inst: dict) -> None:
         t, name = inst["type"], self.ps_name(inst)
         href = self.ps_href(inst)
-        main = next((c for c in inst["campuses"] if c["kind"] == "main"), inst["campuses"][0])
+        main = next((c for c in inst["campuses"] if c["kind"] == "main" and discoverable(c)), {})
         # enrolment by year: a bar per year, a suppressed year drawn as an empty outline (never a zero)
         pts = [{"year": r["year"], "value": r["total"]["n"], "code": _("fewer than 10") if r["total"]["note"] == "suppressed" else None} for r in inst["trend"]]
         enrol_svg = charts.wide_bar_chart(pts, title=_("Students at {name} each year", name=name))
@@ -1700,8 +1704,8 @@ class Site:
                              "note_host": urlparse((c.get("note_source") or {}).get("url") or "").netloc.removeprefix("www."),
                              "city_slug": cities.slug(c["city"]) if c.get("city") and cities.slug(c["city"]) in self.cities else None,
                              "has_fsa": c.get("fsa") in self.fsas, "src_host": urlparse((c.get("source") or {}).get("url") or "").netloc.removeprefix("www.")})
-            if c["pin"]:
-                pins.append({"id": f"{inst['id']}-{ci}", "n": c["name"], "sys": "other", "x": c["lon"], "y": c["lat"], "in": True, "main": c["kind"] == "main",
+            if mapped(c):
+                pins.append({"id": c["campus_id"], "n": c["name"], "sys": "other", "x": c["lon"], "y": c["lat"], "in": True, "main": c["kind"] == "main",
                              "ps": t[0], "c": _(self.PS_KIND[c["kind"]])})
         listed = [c for c in campuses if c["kind"] in self.PS_PIN_KINDS]
         other_sites = [c for c in campuses if c["kind"] not in self.PS_PIN_KINDS]
@@ -1712,7 +1716,7 @@ class Site:
         places = [{"@type": "Place", "name": c["name"], "address": {"@type": "PostalAddress", "streetAddress": c["address"], "addressLocality": c.get("city"),
                                                                     "addressRegion": "ON", "postalCode": c.get("postal_code"), "addressCountry": "CA"},
                    **({"geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}} if c.get("pin") else {})}
-                  for c in inst["campuses"] if c.get("address") and c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS]
+                  for c in inst["campuses"] if c.get("address") and discoverable(c)]
         if len(places) > 1:
             ld["location"] = [{k: ({kk: vv for kk, vv in v.items() if vv} if isinstance(v, dict) else v) for k, v in p.items()} for p in places]
         if inst.get("language") in ("English", "French"):
@@ -1749,11 +1753,11 @@ class Site:
             items = sorted((i for i in self.ps.values() if i["type"] == t), key=lambda i: plain(self.ps_name(i)))
             # pins: every open campus with a pin (the place its address was found), for the "Near me" sort; tags: the sourced language field only
             groups.append({"type": t, "label": label, "rows": [{"href": self.ps_href(i), "name": self.ps_name(i),
-                                                                 "city": next((c["city"] for c in i["campuses"] if c["kind"] == "main"), None),
+                                                                 "city": next((c["city"] for c in i["campuses"] if c["kind"] == "main" and discoverable(c)), None),
                                                                  "language": i.get("language"),
                                                                  "tags": f"{t} {'french' if i.get('language') in ('French', 'bilingual') else ''}".strip(),
                                                                  "pins": " ".join(f"{c['lon']:.4f},{c['lat']:.4f}" for c in i["campuses"]
-                                                                                  if c.get("pin") and c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS)} for i in items]})
+                                                                                  if mapped(c))} for i in items]})
         by_city = defaultdict(list)
         for slug, rows in self.ps_by_city.items():
             for r in rows:
@@ -1768,8 +1772,8 @@ class Site:
             places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": self.ps_rows(uniq)})
         self.render("colleges-universities/index.html", "postsecondary-index.html", title=_("Colleges and universities in Ontario"), page_kind="post-secondary-index",
                     crumbs=[(_("Colleges and universities"), None)], groups=groups, places=places, ps_meta=self.ps_meta, has_programs=bool(self.cprog),
-                    n_campuses=sum(1 for i in self.ps.values() for c in i["campuses"] if c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS),
-                    n_pins=sum(1 for i in self.ps.values() for c in i["campuses"] if c["pin"]),
+                    n_campuses=sum(1 for i in self.ps.values() for c in i["campuses"] if discoverable(c)),
+                    n_pins=sum(1 for i in self.ps.values() for c in i["campuses"] if mapped(c)),
                     n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
                     description=_("Ontario’s publicly assisted colleges and universities, A to Z and by city: campuses, students each year and graduate outcomes from Ontario’s published data. Listed apart from schools, never ranked."))
 
@@ -1777,7 +1781,7 @@ class Site:
         """A small list for the search box: institutions and their campus places (never mixed into the schools' index)."""
         out = []
         for i in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
-            places = sorted({c["city"] for c in i["campuses"] if c.get("city") and c["status"] == "open" and c["kind"] in self.PS_PIN_KINDS})
+            places = sorted({c["city"] for c in i["campuses"] if c.get("city") and discoverable(c)})
             out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": " · ".join(x for x in [i.get("legal_name")] + list(i.get("aliases") or []) if x) or None, "p": places})
         for r in out:
             for k in ("nf", "a"):
@@ -1831,8 +1835,12 @@ class Site:
                 missing.append({"number": num, "name": board["name"]})
                 continue
             first = next((r for r in recs if (r.get("facts") or {}).get("entry_grades")), recs[0])
-            fi.append({"number": num, "name": board["name"], "grades": family.grade_words(grades), "url": first.get("url"), "title": first.get("title"),
+            fi.append({"number": num, "name": board["name"], "grades": family.grade_words(grades),
+                       "codes": grades, "start": family.GRADE_ORDER.index(grades[0]), "url": first.get("url"), "title": first.get("title"),
                        "verified": first.get("verified") or b.get("checked")})
+        published_grades = {code for row in fi for code in row["codes"]}
+        fi_filters = [(code, family.grade_words([code])) for code in family.GRADE_ORDER if code in published_grades]
+        fi_multiple = sum(len(row["codes"]) > 1 for row in fi)
         collected = set(self.info.boards)
         not_collected = [{"number": b["number"], "name": b["name"]} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"]))
                          if b["number"] not in collected and b.get("language") == "English" and len(b["schools"]) > 3]
@@ -1884,6 +1892,7 @@ class Site:
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
+                        fi_filters=fi_filters, fi_multiple=fi_multiple,
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
@@ -2055,6 +2064,8 @@ class Site:
         if self.ps:
             self.ps_index()
             self.ps_programs_page()
+            if self.cprog:
+                self.explorer_paths = explorer.render(self)
         self.first_nation_pages()
         self.guides()
         self.render("404.html", "404.html", title=_("Page not found"), page_kind="404", path="/404.html")
@@ -2071,6 +2082,8 @@ class Site:
             "private-schools": [f"/private-school/{n}/" for n in sorted(self.private)],
             "post-secondary": ["/colleges-universities/"] + (["/colleges-universities/programs/"] if self.cprog else []) + [self.ps_href(i) for i in sorted(self.ps.values(), key=lambda i: i["id"])],
         }
+        if self.cprog:
+            sections.update(self.explorer_paths)
         lastmod = (self.meta.get("data_updated") or "")[:10]
         at = lambda lg, path: f"{SITE_URL}{path if lg == 'en' else '/' + lg + path}"  # noqa: E731
         # One sitemap per kind of page and language, listed in a sitemap index, so Search Console's Page indexing
@@ -2259,6 +2272,7 @@ def main() -> int:
     (DIST / "data" / "context-medians.json").write_text(site.ctx_json, encoding="utf-8")
     (DIST / "data" / "post-secondary-index.json").write_text(json.dumps(site.ps_search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if site.cprog:
+        (DIST / "data" / "ps-saved.json").write_text(json.dumps(site.saved_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (DIST / "data" / "college-programs-index.json").write_text(json.dumps(site.ps_programs_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     gz = precompress()
     counts = {"school": len(list((DIST / "school").glob("*/index.html"))), "board": len(list((DIST / "board").glob("*/index.html"))),
