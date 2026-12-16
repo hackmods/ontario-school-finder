@@ -3,13 +3,13 @@ import { dataUrl, LANG, qs, qsa, t, u } from "./lib.js";
 
 const STORAGE_KEY = "osf-ps-saved-v1";
 const VERSION = 1;
-const KEY_PATTERN = /^(approval|institution):.+$/;
+const KEY_PATTERN = /^(approval|institution|field):.+$/;
 const list = qs("[data-ps-list]");
 const message = qs("[data-ps-message]");
 const clear = qs("[data-ps-clear]");
 const print = qs("[data-ps-print]");
 const buttons = qsa("[data-ps-save]").filter((button) => (
-  ["approval", "institution"].includes(button.dataset.kind) && button.dataset.id && button.dataset.label
+  ["approval", "institution", "field"].includes(button.dataset.kind) && button.dataset.id && button.dataset.label
 ));
 let saved = [];
 let storageWarning = "";
@@ -116,6 +116,21 @@ function renderItem(item) {
     (remaining[Math.min(position, remaining.length - 1)] || message)?.focus();
   });
   li.className = "row-wrap";
+  li.dataset.choice = item.key;
+  li.dataset.choiceLabel = name;
+  if (path && entry?.sector && !entry.retired) {
+    li.dataset.choiceSector = entry.sector;
+    li.dataset.choiceSchool = entry.institution || "";
+    const owner = index["institution:" + entry.institution];
+    const admissions = sourceLink(owner?.admissions);
+    if (admissions) {
+      const link = document.createElement("a");
+      link.href = admissions;
+      link.className = "small";
+      link.textContent = t("Admissions");
+      description.append(" · ", link);
+    }
+  }
   description.className = "main";
   li.append(description, remove);
   return li;
@@ -152,6 +167,7 @@ function render(feedback = "") {
     print.disabled = !saved.length;
   }
   announce(feedback);
+  list?.dispatchEvent(new Event("choices-updated"));
 }
 
 if (message) {

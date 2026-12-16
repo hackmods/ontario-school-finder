@@ -10,3 +10,4 @@ requests==2.34.2
 scipy==1.18.1
 shapely==2.2.0
 Pillow>=10  # scripts/shrink_cards.py: share pictures as small palette PNGs
+tzdata==2026.6  # IANA timezone rules for Toronto date rollover on Windows

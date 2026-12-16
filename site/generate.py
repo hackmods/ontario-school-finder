@@ -43,6 +43,7 @@ import family  # noqa: E402
 import i18n  # noqa: E402
 import explorer  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
+from pipeline.application_dates import upcoming  # noqa: E402
 from pipeline.ps_discovery import PIN_KINDS, discoverable, mapped  # noqa: E402
 from i18n import _  # noqa: E402
 
@@ -1443,6 +1444,7 @@ class Site:
             return
         j = load(p)
         self.ps = {i["id"]: i for i in j["institutions"]}
+        self.application_dates = upcoming(load(HERE / "post-secondary" / "application-dates.json"), self.ps)
         self.ps_near = j["near"]
         self.ps_meta = {k: j.get(k) for k in ("latest_year", "verified", "osap_ontario")}
         for inst in sorted(self.ps.values(), key=lambda i: plain(i["name"])):

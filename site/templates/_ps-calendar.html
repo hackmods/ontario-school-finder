@@ -1,0 +1,93 @@
+{# Shared by the calendar and the local guidance report. Rows remain inert until the browser checks Toronto time. #}
+{% set groups = {
+  'group-a': _("OUAC Group A"),
+  'domestic': _("Domestic college applicants"),
+  'competitive': _("Competitive programs only"),
+  'engineering': _("First-year Engineering except Architecture"),
+  'other': _("First-year programs outside Engineering"),
+  'first-year': _("First-year applicants")
+} %}
+{% set milestones = {
+  'application_open': _("Applications open"),
+  'application_deadline': _("Application deadline"),
+  'latest_decision': _("Latest university response for on-time applications"),
+  'earliest_required_response': _("Earliest required response or financial commitment"),
+  'equal_consideration': _("Equal consideration"),
+  'earliest_offer': _("First possible offers"),
+  'earliest_acceptance': _("First day to confirm an offer"),
+  'common_acceptance_deadline': _("Usual offer confirmation deadline"),
+  'earliest_required_tuition': _("Earliest possible tuition payment requirement"),
+  'documents_deadline': _("Required documents due"),
+  'acceptance_deadline': _("Offer acceptance deadline")
+} %}
+{% set notes = {
+  'group-a': _("Submit your completed OUAC application by the Group A deadline. Check each program for additional requirements."),
+  'competitive': _("Check whether your program is competitive. Confirm required grades, tests and portfolios directly with Niagara."),
+  'domestic': _("Submit and pay by this date for equal consideration. Highly competitive programs can close then. Other programs may still consider later applications."),
+  'engineering': _("Check Waterloo’s supplementary forms and interview requirements."),
+  'other': _("Group A applicants should follow the earlier OUAC deadline. Check Architecture and faculty requirements directly."),
+  'first-year': _("Check your offer for its exact conditions and how to accept.")
+} %}
+{% set intake_names = {'09': _('September'), '01': _('January'), '05': _('May')} %}
+{% macro term(value) %}{{ intake_names[value[5:]] }} {{ value[:4] }}{% endmacro %}
+<div class="plan-filters" hidden data-plan-controls>
+  {% if page_kind == "ps-dates" %}
+  <label>{{ _("Institution type") }}
+    <select data-sector><option value="">{{ _("All") }}</option><option value="college">{{ _("Colleges") }}</option><option value="university">{{ _("Universities") }}</option></select>
+  </label>
+  <label>{{ _("Institution") }}
+    <select data-institution><option value="">{{ _("All institutions") }}</option>
+    {% for item in options %}<option value="{{ item.id }}" data-kind="{{ item.sector }}" data-admissions="{{ item.url }}">{{ item.name }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <label>{{ _("Application cycle") }}
+    <select data-cycle><option value="">{{ _("All cycles") }}</option>
+    {% for year in cycles %}<option value="{{ year }}">{{ year }}–{{ year + 1 }}</option>{% endfor %}</select>
+  </label>
+  <label>{{ _("Start term") }}
+    <select data-intake><option value="">{{ _("All start terms") }}</option>
+    {% for start in intakes %}<option value="{{ start }}">{{ term(start) }}</option>{% endfor %}</select>
+  </label>
+  <label>{{ _("Published for") }}
+    <select data-audience><option value="">{{ _("All groups") }}</option>
+      <option value="group-a">{{ _("OUAC Group A") }}</option>
+      <option value="group-b">{{ _("OUAC Group B") }}</option>
+      <option value="domestic">{{ _("Domestic college applicants") }}</option>
+      {% for key in ['competitive', 'engineering', 'other', 'first-year'] %}<option value="{{ key }}">{{ groups[key] }}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="button" class="btn" data-dates-reset>{{ _("Reset filters") }}</button>
+</div>
+<p class="small muted plan-timezone">{{ _("Dates use Toronto time. Check the official source for cut-off times and your offer for personal deadlines.") }}</p>
+<div class="ps-save plan-actions">
+  <strong data-filter-summary aria-live="polite"></strong>
+  <button class="btn" data-ics hidden type="button">{{ _("Download dates (.ics)") }}</button>
+  {% if page_kind == "ps-dates" %}
+  <button class="btn btn-primary" data-dates-print hidden type="button">{{ _("Print dates") }}</button>
+  <a hidden data-dates-admissions>{{ _("Institution admissions") }}</a>
+  {% else %}
+  <button class="btn btn-primary" type="button" data-ps-print hidden>{{ _("Print selected choices") }}</button>
+  <button class="btn" type="button" data-ps-clear hidden>{{ _("Clear shortlist") }}</button>
+  {% endif %}
+</div>
+<template id="plan-events">
+  {% for row in events %}
+  {% set name = (options|selectattr('id','equalto',row.institution)|first).name if row.institution else ('OUAC' if row.sector == 'university' else 'OCAS') %}
+  <article class="plan-event card" data-event="{{ row.id }}" data-day="{{ row.date }}" data-kind="{{ row.type }}"
+    data-school="{{ row.institution or '' }}" data-type="{{ row.sector }}" data-group="{{ row.group }}"
+    data-start="{{ row.intake }}" data-year="{{ row.cycle }}" data-reviewed="{{ row.checked_on }}">
+    <time datetime="{{ row.date }}">{{ row.date|long_date }}</time>
+    <div>
+      <h3>{{ milestones[row.type] }}</h3>
+      <p class="plan-scope">{% if row.group != "group-a" %}{{ name }} · {% endif %}{{ groups[row.group] }} · {{ term(row.intake) }}</p>
+      <p class="plan-note">{% if row.type == 'latest_decision' %}{{ _("A response may be an offer, a refusal or a deferral.") }}
+      {% elif row.type == 'earliest_required_response' %}{{ _("Your offer gives the actual deadline. You can accept earlier.") }}
+      {% elif row.type == 'common_acceptance_deadline' %}{{ _("Many offers expire on this date. Your offer may specify a different deadline.") }}
+      {% elif row.type == 'earliest_required_tuition' %}{{ _("Each college sets its own payment and deposit deadlines.") }}
+      {% elif row.group != 'domestic' or row.type == 'equal_consideration' %}{{ notes[row.group] }}{% endif %}</p>
+      <p class="small muted"><a href="{{ row.url }}">{{ _("Source") }} · {{ name }}</a> · <span data-checked>{{ _("checked {date}", date=row.checked_on|long_date) }}</span></p>
+    </div>
+  </article>
+  {% endfor %}
+</template>

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {%- import "_guide.html" as g with context -%}
+{%- from "_guidance-pathways.html" import high_school_pathways, planning_links, transfer_link with context -%}
 {%- from "_costs.html" import tuition_table, tuition_label -%}
 {#- a count, or Statistics Canada's reason it is not published (never 0); the reason wraps in a number column -#}
 {%- macro note_cell(c, money=false) %}{% if c.value is not none %}{{ c.value|money if money else c.value|num }}{% else %}<span class="muted small cell-note">{{ c.note }}</span>{% endif %}{% endmacro -%}
@@ -53,11 +54,11 @@
 <p class="small muted">{{ _("These figures are for Ontario and its regions only. This site never shows them for a school or a board, and never compares schools by them.") }}</p>
 
 <h2 id="in-high-school">{{ _("In high school: programs that point the way") }}</h2>
-<ul>
-  <li>{{ _h("<strong>Specialist High Skills Majors (SHSM).</strong> A focus on one career sector through a bundle of courses, industry certifications and work experience, recorded on the diploma. Each high school page lists its sectors from the Ministry of Education’s list.") }}</li>
-  <li>{{ _h('<strong>Advanced Placement and International Baccalaureate.</strong> Shown on each school’s page and in the <a href="{url}">AP and IB guide</a>.', url=u('/guides/ap-ib-schools/')) }}</li>
-  <li>{{ _h("<strong>Dual credit, co-op and the Ontario Youth Apprenticeship Program (OYAP).</strong> No list this site reads covers them, so ask the school: can students take a college course for a high school credit, do a co-op placement, or start an apprenticeship while in high school, and how do they sign up?") }}</li>
-</ul>
+<div id="guidance-pathways">
+  {{ high_school_pathways() }}
+  <p>{{ _h('See the <a href="{url}">AP and IB guide</a> for Advanced Placement and International Baccalaureate options.', url=u('/guides/ap-ib-schools/')) }}</p>
+  {{ planning_links() }}
+</div>
 
 <h2 id="near">{{ _("Campuses near a school") }}</h2>
 <p>{{ _h('Every high school page names the nearest college campus and the nearest university campus, as the crow flies. City and postal-area pages list the campuses there, and the <a href="{map}">Map</a> can show them all.', map=u('/map/')) }}</p>
@@ -118,7 +119,7 @@
 <p>{{ _h('College profiles list Ministry-approved programs for credit. Check the institution or its application service for current programs, intakes and admission requirements. See <a href="{url}">the college and university directory</a> for admissions, fees and financial aid links.', url=u("/colleges-universities/")) }}</p>
 
 <h2 id="transfer">{{ _("Can I transfer later?") }}</h2>
-<p>{{ _h('Many students move between colleges and universities, or between programs, after they start. <a href="{url}" rel="noopener">ONTransfer</a>, from the Ontario Council on Articulation and Transfer, shows how credits can move between Ontario institutions. This site links to it and copies nothing from it.', url='https://www.ontransfer.ca/') }}</p>
+{{ transfer_link() }}
 
 <h2 id="sources">{{ _("Sources") }}</h2>
 <ul class="guide-sources">

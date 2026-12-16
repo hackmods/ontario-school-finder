@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon, sysbadge -%}
+{%- from "_guidance-pathways.html" import guidance_card with context -%}
 {%- from "_supervision.html" import supervision_badge, supervision_note -%}
 {%- from "_sources.html" import source_groups -%}
 {%- from "_records.html" import records, not_collected, key_dates_card -%}
@@ -185,6 +186,9 @@
         <p class="muted" style="margin:0">{{ _("No Specialist High Skills Major programs are listed for this school in 2025-26.") }}</p>
         {% endif %}
       </div>
+      {% endif %}
+      {% if s.level in ("secondary", "both") %}
+      {{ guidance_card() }}
       {% endif %}
 {% if ps_near %}
       <div class="card" id="after-high-school">

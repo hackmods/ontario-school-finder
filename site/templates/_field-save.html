@@ -1,0 +1,6 @@
+<div class="ps-save">
+  <button class="btn" type="button" hidden data-ps-save data-kind="field" data-id="{{ sector }}-{{ group.code }}"
+    data-label="{{ _('College field · {field}', field=heading) if sector == 'college' else _('University field · {field}', field=heading) }}">{{ _("Save to shortlist") }}</button>
+  <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a>
+  <span class="small muted" role="status" data-ps-message></span>
+</div>

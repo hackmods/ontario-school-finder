@@ -217,4 +217,12 @@ The implementation is in [draft PR 80](https://github.com/hackmods/ontario-schoo
 
 `/postsecondary/universities/` and its French counterpart cover 23 public universities, 36 fields and 471 university and field pairs with positive reported enrolment in 2024–25. Each university has an official academic link, an admissions link and its coverage status. The two independent readers confirmed the new links. The separate `non-degree/` list has 29 dated classification records across six institutions. All 29 six-digit codes and both field labels matched CIP Canada 2021. Unpublished counts, zeroes and unknown fields are excluded from discovery. A missing entry cannot establish absence.
 
-The source for degree decisions remains the Quality Council’s own search pending reuse permission. No current intake is asserted. The next work package is **3B, guidance and application dates**.
+The source for degree decisions remains the Quality Council’s own search pending reuse permission. No current intake is asserted. Tier 3B follows below.
+
+## Tier 3B implementation · December 16, 2026
+
+The bilingual calendar at `/postsecondary/dates/` and its French equivalent cover the 2027–28 cycle. The ledger includes 20 reviewed dates with 17 still upcoming on December 16. The Ontario application services cover fall 2027. Niagara College also supplies competitive-program dates for January and May 2028. Waterloo supplies first-year application, document and confirmation dates. The remaining institutions link to their own admissions pages or official websites. There is no province-wide Group B deadline or complete program-by-program intake inventory.
+
+The shortlist supports saved college and university fields, programs and institutions. Reports include source links, review dates, questions and conditional reminders. The user can print a subset or download deduplicated calendar entries. Both the build and cached pages retire dates after the Toronto calendar day. Official links work without scripts.
+
+Secondary and combined school pages and After high school link to SHSM, OYAP, dual credit, mature-student PLAR and ONTransfer. The next work package is **3C, costs and aid**.

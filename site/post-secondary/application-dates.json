@@ -1,0 +1,77 @@
+{
+  "timezone": "America/Toronto",
+  "cycles": [
+    {
+      "year": 2027,
+      "sources": {
+        "ouac": {
+          "url": "https://www.ouac.on.ca/guide/undergrad-dates/",
+          "sector": "university",
+          "institution": null,
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "ocas": {
+          "url": "https://www.ocas.ca/support/high-school-partners/important-dates-fall-2027",
+          "sector": "college",
+          "institution": null,
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "niagara": {
+          "url": "https://www.niagaracollege.ca/enrolmentservices/dates/",
+          "sector": "college",
+          "institution": "niagara-college",
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "waterloo": {
+          "url": "https://uwaterloo.ca/future-students/admissions/deadlines",
+          "sector": "university",
+          "institution": "university-of-waterloo",
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "waterloo-offer": {
+          "url": "https://uwaterloo.ca/future-students/admissions/timelines",
+          "sector": "university",
+          "institution": "university-of-waterloo",
+          "read": "2026-12-16",
+          "read_by": "agent (parent reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        }
+      },
+      "events": [
+        {"id":"ouac-group-a-application-2027-09","source":"ouac","group":"group-a","intake":"2027-09","date":"2027-01-15","type":"application_deadline"},
+        {"id":"ouac-group-a-response-2027-09","source":"ouac","group":"group-a","intake":"2027-09","date":"2027-05-28","type":"latest_decision"},
+        {"id":"ouac-group-a-acceptance-2027-09","source":"ouac","group":"group-a","intake":"2027-09","date":"2027-06-01","type":"earliest_required_response"},
+        {"id":"ocas-fall-application-opening-2027-09","source":"ocas","group":"domestic","intake":"2027-09","date":"2026-09-26","type":"application_open"},
+        {"id":"ocas-fall-equal-consideration-2027-09","source":"ocas","group":"domestic","intake":"2027-09","date":"2027-02-01","type":"equal_consideration"},
+        {"id":"ocas-fall-earliest-offer-2027-09","source":"ocas","group":"domestic","intake":"2027-09","date":"2026-11-01","type":"earliest_offer"},
+        {"id":"ocas-fall-earliest-confirmation-2027-09","source":"ocas","group":"domestic","intake":"2027-09","date":"2026-11-01","type":"earliest_acceptance"},
+        {"id":"ocas-fall-common-confirmation-deadline-2027-09","source":"ocas","group":"domestic","intake":"2027-09","date":"2027-05-01","type":"common_acceptance_deadline"},
+        {"id":"ocas-fall-earliest-tuition-2027-09","source":"ocas","group":"domestic","intake":"2027-09","date":"2027-06-01","type":"earliest_required_tuition"},
+        {"id":"niagara-fall-equal-consideration-2027-09","source":"niagara","group":"competitive","intake":"2027-09","date":"2027-02-01","type":"equal_consideration"},
+        {"id":"niagara-fall-documents-2027-09","source":"niagara","group":"competitive","intake":"2027-09","date":"2027-02-26","type":"documents_deadline"},
+        {"id":"niagara-winter-equal-consideration-2028-01","source":"niagara","group":"competitive","intake":"2028-01","date":"2027-06-04","type":"equal_consideration"},
+        {"id":"niagara-winter-documents-2028-01","source":"niagara","group":"competitive","intake":"2028-01","date":"2027-07-09","type":"documents_deadline"},
+        {"id":"niagara-spring-equal-consideration-2028-05","source":"niagara","group":"competitive","intake":"2028-05","date":"2027-10-29","type":"equal_consideration"},
+        {"id":"niagara-spring-documents-2028-05","source":"niagara","group":"competitive","intake":"2028-05","date":"2027-11-19","type":"documents_deadline"},
+        {"id":"waterloo-other-application-2027-09","source":"waterloo","group":"other","intake":"2027-09","date":"2027-02-01","type":"application_deadline"},
+        {"id":"waterloo-other-documents-2027-09","source":"waterloo","group":"other","intake":"2027-09","date":"2027-02-15","type":"documents_deadline"},
+        {"id":"waterloo-engineering-application-2027-09","source":"waterloo","group":"engineering","intake":"2027-09","date":"2027-01-15","type":"application_deadline"},
+        {"id":"waterloo-engineering-documents-2027-09","source":"waterloo","group":"engineering","intake":"2027-09","date":"2027-02-01","type":"documents_deadline"},
+        {"id":"waterloo-acceptance-2027-09","source":"waterloo-offer","group":"first-year","intake":"2027-09","date":"2027-06-01","type":"acceptance_deadline"}
+      ]
+    }
+  ]
+}

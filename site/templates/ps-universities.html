@@ -15,6 +15,7 @@
 <div class="page-head"><div class="wrap">
   {% include "_ps-trail.html" %}
   <h1>{{ heading|wbr_slash }}</h1>
+  {% if group and group.code %}{% with sector="university" %}{% include "_field-save.html" %}{% endwith %}{% endif %}
   <p class="lede">{{ intro }}</p>
   {% if subjects %}
   <div class="chips">

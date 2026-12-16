@@ -17,9 +17,18 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Guidance and application dates (2026-12-16)
+
+Tier 3B adds [application dates](../site/post-secondary/application-dates.json) to the postsecondary hub and the local shortlist. The next item in the [plan](plans/postsecondary-explorer-2026-12-15.md) is **3C, costs and aid**.
+
+- Recheck each admissions cycle with two readers before adding dates. Start from the [OUAC undergraduate guide](https://www.ouac.on.ca/guide/undergrad-dates/), [OCAS dates for fall 2027](https://www.ocas.ca/support/high-school-partners/important-dates-fall-2027), [Niagara College](https://www.niagaracollege.ca/enrolmentservices/dates/) and Waterloo’s [deadlines](https://uwaterloo.ca/future-students/admissions/deadlines) and [timeline](https://uwaterloo.ca/future-students/admissions/timelines). The public Ontario Colleges date page presented a browser challenge. We used the official OCAS cycle page and [application process](https://help.ocas.ca/docs/application-process). The central fall dates do not apply to the Niagara winter and spring rows.
+- Review before January applications and again before offer confirmations. Check for corrections to official dates. Keep a stable event ID for corrections and use a new ID for a new cycle. Insufficient evidence means removing the event and leaving the official link available. The build and browser omit elapsed days in Toronto. Downloaded calendar files are snapshots and will not update themselves.
+- The guidance links in `site/templates/_guidance-pathways.html` were separately reviewed on December 16. Some Ontario pages were available through the official search results only. Check the French redirects at the next review. ONTransfer’s language switch on the detailed guide returned a missing page. Retain the existing bilingual entry point.
+- Run `python -m pytest pipeline/tests/test_application_dates.py`. Rebuild the site and run the `application-dates`, `guidance-pathways` and `guidance-report` Playwright specs. Move the fixed example dates to the newly reviewed cycle when replacing its ledger.
+
 ## University discovery (2026-12-16)
 
-- The [postsecondary plan](plans/postsecondary-explorer-2026-12-15.md) continues with **3B, guidance and application dates**. Keep dates scoped to the applicant group and cycle. Tier 3A adds bilingual field discovery and a separate non-degree list.
+- Tier 3A adds bilingual field discovery and a separate non-degree list.
 - Before a refresh, check Ontario’s [non-degree dataset](https://data.ontario.ca/dataset/ontario-publicly-assisted-university-non-degree-program-classifications). Verify the new file ID and publication date in `pipeline/sources.py`, and review any new university and DLI pairs in `pipeline/university_non_degree.py`. Rerun the pipeline before generating the site. The selected list cannot establish program delivery.
 - The two readings on December 16 agreed on all 23 university resources and on admissions at Brock and uOttawa. Recheck year-specific URLs such as Algoma at rollover. For a person to read, Queen’s and uOttawa’s formal calendars challenged automated access, Brock’s catalogue returned 403 and Waterloo’s catalogue requires JavaScript. We use the public undergraduate directories for Queen’s and uOttawa and calendar landing pages for Brock and Waterloo. Hearst’s student resources link to the annuaire, Laurentian provides its calendar archive and OCAD its course catalogue.
 - Link to the [Quality Council’s approval database](https://oucqa.ca/program-approvals-menu/program-approvals/) until permission to republish individual decisions and a reliable record key are confirmed.

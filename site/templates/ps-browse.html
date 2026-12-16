@@ -3,6 +3,7 @@
 <div class="page-head"><div class="wrap">
   {% include "_ps-trail.html" %}
   <h1>{{ heading|wbr_slash }}</h1>
+  {% if group and group.code %}{% with sector="college" %}{% include "_field-save.html" %}{% endwith %}{% endif %}
   <p>{{ _("Ministry approval list · {date}", date=date) }}{% if group %} · {{ _("{n} approved programs", n=group.n|num) }}{% endif %}</p>
   <p>{{ _("Check the college’s website for current intakes and locations.") }}</p>
   <a href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a>
