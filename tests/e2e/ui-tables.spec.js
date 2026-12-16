@@ -89,3 +89,42 @@ test("phones: opened boxes keep the page width, and years in tables never split"
     }
   }
 });
+
+test("Search pills have a single border and keyboard focus stays visible", async ({ page }) => {
+  for (const prefix of ["", "/fr"]) {
+    for (const width of [390, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      await page.goto(prefix + "/guides/ap-ib-schools/");
+      const filter = page.locator("#apf");
+      await expect(filter).toBeVisible();
+      if (width === 1440) await expect(page.locator("#hq")).toBeVisible();
+      for (const input of await page.locator(".search-box input:visible").all()) {
+        await expect(input).toHaveCSS("border-top-width", "0px");
+        await expect(input).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+        const wrapper = input.locator("..");
+        await expect(wrapper).not.toHaveCSS("border-top-width", "0px");
+        await input.focus();
+        await expect(wrapper).not.toHaveCSS("box-shadow", "none");
+        expect(await input.evaluate((el) => {
+          const box = el.parentElement.getBoundingClientRect();
+          const rect = el.getBoundingClientRect();
+          return rect.left > box.left && rect.right < box.right && rect.height >= 44;
+        })).toBe(true);
+      }
+      await filter.fill("Toronto");
+      await expect(filter).toHaveValue("Toronto");
+    }
+  }
+});
+
+test("Shared search styling leaves standalone controls framed", async ({ page }) => {
+  for (const path of ["/", "/search/", "/postsecondary/", "/colleges-universities/"]) {
+    await page.goto(path);
+    const inputs = page.locator("main .search-box input:visible");
+    await expect(inputs.first()).toBeVisible();
+    for (const input of await inputs.all()) await expect(input).toHaveCSS("border-top-width", "0px");
+  }
+  await page.goto("/colleges-universities/programs/");
+  await expect(page.locator("#pg-q")).toBeVisible();
+  await expect(page.locator("#pg-q")).not.toHaveCSS("border-top-width", "0px");
+});
