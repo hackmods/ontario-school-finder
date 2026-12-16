@@ -102,7 +102,11 @@ export function parse(q) {
   let postal = "";
   const pm = s.match(POSTAL);
   if (pm) { postal = pm[1] + pm[2]; s = s.replace(pm[0], " ").replace(/\s+/g, " ").trim(); }
-  s = s.replace(/[,\s]*\b(ONTARIO|ONT|ON|CANADA)\b[,\s]*$/g, "").replace(/[,\s]*\b(ONTARIO|ONT|ON)\b[,\s]*$/g, "").trim();
+  // ", ON" or "Ontario, Canada" at the end is the province, unless it is the street itself ("216 Ontario")
+  for (let i = 0; i < 2; i++) {
+    const cut = s.replace(/[,\s]*\b(ONTARIO|ONT|ON|CANADA)\b[,\s]*$/, "").trim();
+    if (cut !== s && /\d\s*[A-Z]?\s*,?\s+[A-Z0-9]/.test(cut)) s = cut;
+  }
   let unit = "";
   let m = s.match(new RegExp(`^${UNIT_WORD}\\s*([A-Z]?\\d+[A-Z]?)\\s*[,-]?\\s*(?=\\d)`));
   if (m) { unit = m[1]; s = s.slice(m[0].length); }
@@ -256,10 +260,14 @@ export async function suggest(q, io, { limit = 4 } = {}) {
   if (!looksLikeAddress(q)) return [];
   const p = parse(q);
   if (!p) return [];
-  const text = up(q).replace(POSTAL, " ");
-  // the words after the civic number, commas dropped; a trailing partial word is allowed to be a prefix
-  const afterCivic = text.replace(/^.*?\b\d+\s*(?:[A-Z](?![A-Z0-9])|1\/2)?\s*,?\s+/, "");
-  let u = words(afterCivic.replace(new RegExp(`\\b${UNIT_WORD}\\s*[A-Z]?\\d+[A-Z]?\\b`, "g"), " ").replace(/\b(ONTARIO|ONT|ON)\s*$/, ""));
+  // the words after the civic number (a unit in front taken off first), commas dropped; the last word may be partial
+  const text = up(q).replace(POSTAL, " ").trim()
+    .replace(new RegExp(`^${UNIT_WORD}\\s*[A-Z]?\\d+[A-Z]?\\s*[,-]?\\s*(?=\\d)`), "")
+    .replace(/^[A-Z]{0,2}\d+[A-Z]?\s*-\s*(?=\d)/, "");
+  const afterCivic = text.replace(/^\d+\s*(?:[A-Z](?![A-Z0-9])|1\/2)?\s*,?\s+/, "");
+  let u = words(afterCivic.replace(new RegExp(`\\b${UNIT_WORD}\\s*[A-Z]?\\d+[A-Z]?\\b`, "g"), " "));
+  // a province typed at the end ("… Kingston ON"), not the street itself
+  while (u.length > 2 && /^(ONTARIO|ONT|ON|CANADA)$/.test(u[u.length - 1])) u.pop();
   if (!u.length) return [];
   let typeHint = "";
   if (u.length > 1 && FR_LEAD.has(u[0])) typeHint = TYPES[u.shift()] || "";
@@ -293,11 +301,22 @@ export async function suggest(q, io, { limit = 4 } = {}) {
       tailOk = false; break;
     }
     if (!tailOk) continue;
-    if (typeHint && s.y !== typeHint && !(typeHint === "ST" && !s.y)) continue;
+    // "Rue …" or "Highway …" typed first: streets of that type come first, others still show (old Highway 38 is "38 Rd")
+    const typeOk = !typeHint || s.y === typeHint;
     const inRange = p.civic >= s.lo && p.civic <= s.hi;
-    const score = (townHit ? 1000 : 0) + (inRange ? 400 : 0) + (fullName ? 200 : 0) + Math.min(199, Math.log2(1 + (s.r || 1)) * 12);
+    const score = (townHit ? 1000 : 0) + (inRange ? 400 : 0) + (typeOk ? 300 : 0) + (fullName ? 200 : 0) + Math.min(199, Math.log2(1 + (s.r || 1)) * 12);
     out.push({ s, score });
   }
+  out.sort((a, b) => b.score - a.score || a.s.n.localeCompare(b.s.n));
+  // the best few: is the number itself on the street? (one small file each, cached). A street split by mailing town
+  // (Yonge St in Toronto and in North York, Notre Dame St in Russell and Embrun) is offered only where the number is.
+  const top = out.slice(0, limit * 3);
+  for (const o of top) { const h = await onStreet(o.s, p.civic, p.sfx, io.loadBucket); o.exact = !!h?.exact; if (o.exact) o.score += 500; }
+  const group = (o) => `${o.s.k}|${o.s.y}|${o.s.d}|${o.s.c}`;
+  const has = new Set(top.filter((o) => o.exact).map(group));
+  const kept = top.filter((o) => o.exact || !has.has(group(o)));
+  out.length = 0;
+  out.push(...kept);
   out.sort((a, b) => b.score - a.score || a.s.n.localeCompare(b.s.n));
   const seen = new Set();
   const res = [];

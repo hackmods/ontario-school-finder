@@ -94,7 +94,7 @@ for (const g of groups.values()) {
   }
   for (const [mk, m] of keep) {
     if (mk) towns.add(mk);
-    const c = g.csd || titleCase(m.mun);
+    const c = g.csd || titleCase(m.mun) || "Ontario";
     const ct = g.csdKeys.length ? g.csdKeys : mk ? [mk] : [];
     const label = mk && !ct.includes(mk) ? titleCase(m.mun) : "";
     streets.push({ k: g.k, n: streetLabel(g.name, g.y, g.d), y: g.y, d: g.d, c, m: label, ct, t: [...new Set([...ct, ...(mk ? [mk] : [])])], f: [...m.fsas].sort(), pts: [...m.pts.values()].sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1])), r: m.rows });

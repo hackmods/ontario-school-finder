@@ -81,7 +81,7 @@ test.describe("address matcher", () => {
 
   test("a suggestion's label finds its own street again", async () => {
     const { mod, io } = await matcher();
-    for (const q of ["71 Main St W Ham", "216 Ontario St", "1000 rue Notre", "14608 Highway 38", "100 Queen St W, Tor"]) {
+    for (const q of ["71 Main St W Ham", "216 Ontario St", "Unit 4, 216 Ontario St, King", "4-216 Ontario", "1000 rue Notre", "14608 Highway 38", "100 Queen St W, Tor"]) {
       const list = await mod.suggest(q, io);
       expect(list.length, q).toBeGreaterThan(0);
       for (const s of list) {
