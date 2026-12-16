@@ -1,0 +1,325 @@
+"""Check the published college approvals and browse routes against the built inventory."""
+from collections import Counter, defaultdict
+from html import unescape
+import json
+import os
+from pathlib import Path
+import re
+from xml.etree import ElementTree as ET
+
+
+PROGRAMS = "/colleges-universities/programs/"
+HUB = "/postsecondary/"
+FIELDS = HUB + "fields/"
+CREDENTIALS = HUB + "credentials/"
+LANGUAGES = {"en": "", "fr": "/fr"}
+PAGE_SIZE = 90
+SITEMAP = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "html": "http://www.w3.org/1999/xhtml"}
+TAG = re.compile(r"<(link|meta|a|html)\b([^>]+)>", re.I)
+ATTR = re.compile(r"""([\w:-]+)=(?:"([^"]*)"|'([^']*)')""")
+PAGER = re.compile(r'<nav\b[^>]*class="ps-pager"[^>]*>(.*?)</nav>', re.S)
+UNSUPPORTED_FIELDS = re.compile(r'"(?:educationalProgramMode|courseMode|courseSchedule|applicationStartDate|applicationDeadline)"\s*:')
+APPROVAL_NOTICE = "Approved · current intake unverified"
+APPROVAL_ADVICE = "The college can offer this program. Ask which campuses teach it, how it is delivered, what it costs and whether applications are open."
+ARCHIVE_NOTICE = "Last listed in {date}. The latest list does not include this record. Ask the college about its status."
+
+
+def _attrs(markup):
+    return ((tag.lower(), {name.lower(): unescape(double or single) for name, double, single in ATTR.findall(text)})
+            for tag, text in TAG.findall(markup))
+
+
+def _links(markup):
+    return [attrs["href"] for tag, attrs in _attrs(markup) if tag == "a" and "href" in attrs]
+
+
+def _approval_links(links):
+    return Counter(href for href in links if any(href.startswith(prefix + PROGRAMS) and href != prefix + PROGRAMS
+                                                 for prefix in LANGUAGES.values()))
+
+
+def _alternate_urls(origin, path):
+    return {"en-CA": origin + path, "fr-CA": origin + "/fr" + path, "x-default": origin + path}
+
+
+def _route(path, lang_prefix):
+    return lang_prefix + path
+
+
+def _html_routes(dist, path):
+    return {"/" + file.parent.relative_to(dist).as_posix() + "/"
+            for file in (dist / path.lstrip("/")).rglob("index.html")}
+
+
+def _exact(errors, label, actual, expected):
+    missing, extra = expected - actual, actual - expected
+    if missing or extra:
+        errors.append(f"{label}: missing {len(missing)} {sorted(missing, key=str)[:3]}, unexpected {len(extra)} {sorted(extra, key=str)[:3]}")
+
+
+def _metadata(errors, html, label, *, origin, path, lang, noindex=False):
+    head = html.partition("</head>")[0]
+    canonical = []
+    alternates = []
+    robots = set()
+    language = []
+    for tag, attrs in _attrs(head):
+        if tag == "link" and attrs.get("rel") == "canonical":
+            canonical.append(attrs.get("href"))
+        if tag == "link" and attrs.get("rel") == "alternate" and "hreflang" in attrs:
+            alternates.append((attrs["hreflang"], attrs.get("href")))
+        if tag == "meta" and attrs.get("name") == "robots":
+            robots.update(re.split(r"[,\s]+", attrs.get("content", "").casefold()))
+        if tag == "html":
+            language.append(attrs.get("lang", "").split("-")[0])
+    expected_canonical = origin + _route(path, LANGUAGES[lang])
+    if canonical != [expected_canonical]:
+        errors.append(f"{label}: expected canonical {expected_canonical}, found {canonical}")
+    if len(alternates) != 3 or dict(alternates) != _alternate_urls(origin, path):
+        errors.append(f"{label}: invalid bilingual hreflang alternates")
+    if language != [lang]:
+        errors.append(f"{label}: HTML language is {language}, expected {lang}")
+    if ("noindex" in robots) != noindex:
+        errors.append(f"{label}: incorrect robots noindex directive")
+
+
+def _check_sitemaps(errors, dist, origin, approved, browse):
+    partitions = {f"{kind}-{lang}.xml": {origin + _route(path, prefix) for path in pages}
+                  for lang, prefix in LANGUAGES.items()
+                  for kind, pages in (("college-programs", approved), ("program-browse", browse))}
+    index = ET.parse(dist / "sitemap.xml").getroot()
+    index_urls = Counter(loc.text for loc in index.findall("sm:sitemap/sm:loc", SITEMAP))
+    for name in partitions:
+        url = f"{origin}/sitemaps/{name}"
+        if index_urls[url] != 1:
+            errors.append(f"sitemap index: expected one link to {url}, found {index_urls[url]}")
+    checked = set()
+    for file in (dist / "sitemaps").glob("*.xml"):
+        urls = ET.parse(file).getroot()
+        partition = partitions.get(file.name)
+        if partition is not None:
+            checked.add(file.name)
+        found = Counter()
+        for entry in urls.findall("sm:url", SITEMAP):
+            url = entry.findtext("sm:loc", namespaces=SITEMAP)
+            if not url or not url.startswith(origin + "/"):
+                if partition is not None:
+                    errors.append(f"{file.name}: invalid canonical sitemap location {url!r}")
+                continue
+            path = url.removeprefix(origin).removeprefix("/fr/")
+            path = "/" + path.lstrip("/")
+            target = (path.startswith(PROGRAMS) and path != PROGRAMS) or path.startswith(HUB)
+            if partition is None:
+                if target:
+                    errors.append(f"{file.name}: approval or browse URL in the wrong sitemap partition: {url}")
+                continue
+            found[url] += 1
+            alts = [(alt.get("hreflang"), alt.get("href")) for alt in entry.findall("html:link", SITEMAP)
+                    if alt.get("rel") == "alternate"]
+            if len(alts) != 3 or dict(alts) != _alternate_urls(origin, path):
+                errors.append(f"{file.name}: invalid sitemap alternates for {url}")
+        if partition is not None:
+            _exact(errors, file.name, found, Counter(partition))
+    _exact(errors, "sitemap partitions", checked, set(partitions))
+
+
+def _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions, messages, source):
+    prefix = LANGUAGES[lang]
+    titles = set()
+    internal_links = {}
+
+    def read(path):
+        filename = dist / (_route(path, prefix).lstrip("/") + "index.html")
+        if not filename.is_file():
+            errors.append(f"{_route(path, prefix)}: no generated page")
+            return ""
+        html = filename.read_text(encoding="utf-8")
+        if path.startswith((PROGRAMS, HUB)):
+            for href in re.findall(r'<a\b[^>]*\bhref="(/[^"]*)"', html):
+                internal_links.setdefault(href.split("?")[0], prefix + path)
+        return html
+
+    detail_paths = set(active) | set(archived)
+    detail_routes = _html_routes(dist, prefix + PROGRAMS) - {prefix + PROGRAMS}
+    _exact(errors, f"{lang} approval detail pages", detail_routes, {prefix + path for path in detail_paths})
+    active_links = {prefix + path for path in active}
+    for path in sorted(detail_paths):
+        if not (html := read(path)):
+            continue
+        retired = path in archived
+        route = prefix + path
+        _metadata(errors, html, route, origin=origin, path=path, lang=lang, noindex=retired)
+        # Header and footer language switches point back to both versions of this record.
+        page_links = set(_links(html.partition("<main")[2].partition("</main>")[0]))
+        related = set(_approval_links(page_links))
+        if invalid := (related - active_links) | (related & {route}):
+            errors.append(f"{route}: invalid related approval links {sorted(invalid)[:3]}")
+        row = archived[path] if retired else active[path]
+        title = unescape(html.partition("<title>")[2].partition("</title>")[0])
+        if f"APS {row['aps']}" not in title or title in titles:
+            errors.append(f"{route}: ambiguous or missing approval title {title!r}")
+        titles.add(title)
+        college = institutions[row["college_id"]]
+        if prefix + f"/college/{row['college_id']}/" not in page_links:
+            errors.append(f"{route}: missing owning college profile link")
+        copy = unescape(html)
+        if retired:
+            wording = messages.get(ARCHIVE_NOTICE, ARCHIVE_NOTICE).split("{date}", 1)[1]
+            if wording not in copy or messages.get(APPROVAL_NOTICE, APPROVAL_NOTICE) in copy or college["website"] not in page_links:
+                errors.append(f"{route}: missing last-listed wording or official link")
+        else:
+            notice = messages.get(APPROVAL_NOTICE, APPROVAL_NOTICE)
+            advice = messages.get(APPROVAL_ADVICE, APPROVAL_ADVICE)
+            if f"<h2>{notice}</h2>" not in copy or advice not in copy or UNSUPPORTED_FIELDS.search(html):
+                errors.append(f"{route}: approval details must make intake and delivery verification explicit")
+            if (college.get("admissions_url") or college["website"]) not in page_links or source["url"] not in page_links:
+                errors.append(f"{route}: missing official admissions or Ministry source link")
+    for college_id, paths in owners.items():
+        path = f"/college/{college_id}/"
+        if html := read(path):
+            _exact(errors, f"{prefix}{path} approval links", _approval_links(_links(html)),
+                   Counter(prefix + approval for approval in paths))
+    browse = {HUB, HUB + "coverage/"}
+    for path in sorted(browse):
+        if html := read(path):
+            _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
+            if path == HUB:
+                targets = {prefix + root for root in groups} | {prefix + HUB + "coverage/", prefix + HUB + "shortlist/"}
+                if missing := targets - set(_links(html)):
+                    errors.append(f"{prefix + HUB}: missing hub links {sorted(missing)}")
+    if html := read(HUB + "shortlist/"):
+        _metadata(errors, html, prefix + HUB + "shortlist/", origin=origin, path=HUB + "shortlist/", lang=lang, noindex=True)
+    if html := read(PROGRAMS):
+        _metadata(errors, html, prefix + PROGRAMS, origin=origin, path=PROGRAMS, lang=lang)
+    for root, sections in groups.items():
+        browse.add(root)
+        if html := read(root):
+            _metadata(errors, html, prefix + root, origin=origin, path=root, lang=lang)
+            section_links = Counter(href for href in _links(html) if href.startswith(prefix + root) and href != prefix + root)
+            _exact(errors, f"{prefix}{root} group links", section_links, Counter(prefix + path for path in sections))
+        tree = {root}
+        for group, approvals in sections.items():
+            page_count = (len(approvals) + PAGE_SIZE - 1) // PAGE_SIZE
+            pages = [group, *(f"{group}page/{n}/" for n in range(2, page_count + 1))]
+            tree.update(pages)
+            seen = Counter()
+            wanted_pager = Counter(prefix + path for path in pages)
+            for index, path in enumerate(pages):
+                if not (html := read(path)):
+                    continue
+                route = prefix + path
+                _metadata(errors, html, route, origin=origin, path=path, lang=lang)
+                approvals_on_page = _approval_links(_links(html))
+                seen.update(approvals_on_page)
+                expected_count = min(PAGE_SIZE, len(approvals) - index * PAGE_SIZE)
+                if approvals_on_page.total() != expected_count:
+                    errors.append(f"{route}: expected {expected_count} approval links, found {approvals_on_page.total()}")
+                pagers = PAGER.findall(html)
+                if bool(pagers) != (page_count > 1):
+                    errors.append(f"{route}: incorrect pagination presence")
+                for pager in pagers:
+                    _exact(errors, f"{route} pager", Counter(_links(pager)), wanted_pager)
+                    selected = [attrs.get("href") for tag, attrs in _attrs(pager)
+                                if tag == "a" and attrs.get("aria-current") == "page"]
+                    if selected != [route]:
+                        errors.append(f"{route}: pager must mark the current page")
+            _exact(errors, f"{prefix}{group} approval links", seen, Counter(prefix + path for path in approvals))
+        browse.update(tree)
+        _exact(errors, f"{prefix}{root} generated browse pages", _html_routes(dist, prefix + root),
+               {prefix + path for path in tree})
+    # Check internal links, including the next-step anchors on institution pages.
+    anchors = {}
+    for href, referring in internal_links.items():
+        path, _, fragment = href.partition("#")
+        file = dist / path.lstrip("/")
+        if path.endswith("/"):
+            file /= "index.html"
+        if not file.is_file():
+            errors.append(f"{referring}: missing target {href}")
+        elif fragment:
+            if path not in anchors:
+                anchors[path] = set(re.findall(r'\bid="([^"]+)"', file.read_text(encoding="utf-8")))
+            if fragment not in anchors[path]:
+                errors.append(f"{referring}: missing anchor {href}")
+    return browse
+
+
+def _check_indexes(errors, dist, active, archived, credential_order):
+    data_dir = dist / "data"
+    search = json.loads((data_dir / "college-programs-index.json").read_text(encoding="utf-8"))
+    expected = Counter((row["college_id"], row["credential"], row["cip"], row["approval_id"], row["aps"], row["mtcu"])
+                       for row in active.values())
+    actual = Counter()
+    for college, credential, _title, cip, approval_id, aps, mtcu in search["rows"]:
+        actual[search["colleges"][college]["id"], credential_order[credential], search["cips"][cip][2],
+               approval_id, aps, mtcu] += 1
+    _exact(errors, "compact approval search index", actual, expected)
+    saved = json.loads((data_dir / "ps-saved.json").read_text(encoding="utf-8"))
+    actual_saved = {key: row for key, row in saved.items() if key.startswith("approval:")}
+    expected_saved = {"approval:" + row["approval_id"]: (path, is_archive)
+                      for rows, is_archive in ((active, False), (archived, True)) for path, row in rows.items()}
+    _exact(errors, "shortlist approval index", set(actual_saved), set(expected_saved))
+    for key in actual_saved.keys() & expected_saved.keys():
+        row = actual_saved[key]
+        path, is_archive = expected_saved[key]
+        if row.get("path") != path or row.get("retired") != is_archive or not all(row.get(lang) for lang in LANGUAGES):
+            errors.append(f"{key}: shortlist must link to the correct bilingual approval detail")
+
+
+def _inventory(data):
+    active, archived = {}, {}
+    owners = {}
+    groups = {FIELDS: defaultdict(set), CREDENTIALS: defaultdict(set)}
+    version = data["identity_snapshot"]["source"]["cip_version"]
+    for college, rows in data["colleges"].items():
+        owners[college] = set()
+        for row in rows:
+            if not row["non_credit"]:
+                path = f"{PROGRAMS}{row['approval_id']}/"
+                if path in active:
+                    raise ValueError(f"duplicate credit approval ID: {row['approval_id']}")
+                active[path] = {**row, "college_id": college}
+                owners[college].add(path)
+                credential = re.sub("[^a-z]+", "-", row["credential"].lower()).strip("-")
+                groups[CREDENTIALS][f"{CREDENTIALS}{credential}/"].add(path)
+                groups[FIELDS][f"{FIELDS}{version}/{row['cip'][:2]}/"].add(path)
+    for row in data["retired"]:
+        path = f"{PROGRAMS}{row['approval_id']}/"
+        if path in active or path in archived or row["non_credit"]:
+            raise ValueError(f"invalid archived credit approval ID: {row['approval_id']}")
+        archived[path] = row
+    return active, archived, owners, groups
+
+
+def check(root):
+    """Return whether all Tier 2 page checks passed, with a short report."""
+    dist = root / "site" / "dist"
+    data_dir = root / "site" / "data"
+    origin = os.environ.get("SITE_URL", "https://ontarioschoolfinder.ca").rstrip("/")
+    errors = []
+    try:
+        data = json.loads((data_dir / "college-programs.json").read_text(encoding="utf-8"))
+        postsecondary = json.loads((data_dir / "post-secondary.json").read_text(encoding="utf-8"))
+        institutions = {inst["id"]: inst for inst in postsecondary["institutions"]}
+        french = json.loads((root / "site" / "i18n" / "fr" / "ps-explorer.json").read_text(encoding="utf-8"))
+        active, archived, owners, groups = _inventory(data)
+        for lang in LANGUAGES:
+            browse = _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions,
+                                     french if lang == "fr" else {}, data["source"])
+        _check_sitemaps(errors, dist, origin, set(active), browse)
+        _check_indexes(errors, dist, active, archived, data["source"]["credential_order"])
+    except (OSError, ValueError, KeyError, IndexError, ET.ParseError) as error:
+        errors.append(f"Cannot validate postsecondary pages: {error}")
+    if errors:
+        for message in errors[:25]:
+            print(f"MISMATCH {message}")
+        if len(errors) > 25:
+            print(f"... {len(errors) - 25} additional postsecondary errors")
+        return False
+    print(f"college programs: {len(active):,} current and {len(archived):,} last-listed details per language, "
+          f"{len(browse):,} indexed browse pages per language  ok")
+    return True
+
+
+if __name__ == "__main__":
+    raise SystemExit(0 if check(Path(__file__).resolve().parents[1]) else 1)

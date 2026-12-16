@@ -67,6 +67,28 @@ test.describe("An institution page", () => {
     expect(errors).toEqual([]);
   });
 
+  test("Ministry headcounts and PSIS program enrolments retain their published totals", async ({ page }) => {
+    for (const [slug, ministry, psis] of [
+      ["niagara-college", "15,298", "15,537"],
+      ["seneca-polytechnic", "27,323", "31,911"],
+    ]) {
+      await page.goto('/college/' + slug + '/');
+      const counts = page.locator("#institutional-data");
+      await expect(counts.locator('[data-enrolment="ministry"]')).toContainText(ministry + " full-time students");
+      await expect(counts.locator('[data-enrolment="psis"]')).toContainText(psis + " program enrolments");
+      await expect(counts).not.toContainText("within 1%");
+    }
+  });
+
+  test("a closed campus is listed in history without a map pin", async ({ page }) => {
+    await page.goto("/college/niagara-college/");
+    const history = page.locator("#campus-history");
+    await expect(history).toContainText("Toronto School of Management");
+    await expect(history).toContainText("5,142");
+    await expect(page.locator('#campuses table').first()).not.toContainText("Toronto School of Management");
+    await expect(page.locator("#map-data")).not.toContainText("Toronto School of Management");
+  });
+
   test("a university shows the graduate survey, not college measures", async ({ page }) => {
     await page.goto(UNIVERSITY);
     await expect(page.locator("#outcomes")).toContainText("Ontario University Graduate Survey");
@@ -233,7 +255,7 @@ test.describe("Campus pins and layout", () => {
       expect(box.x + box.width).toBeLessThanOrEqual(375);
     }
     await expect(row.locator("td.n")).toBeVisible();
-    expect(await row.locator("td.n").evaluate((el) => getComputedStyle(el, "::before").content)).toContain("Students, fall");
+    expect(await row.locator("td.n").evaluate((el) => getComputedStyle(el, "::before").content)).toContain("Ministry full-time fall headcount");
   });
 
   test("the list has a campus map, and places pack into columns", async ({ page }) => {
@@ -313,18 +335,18 @@ test.describe("College programs", () => {
     await expect(results.first()).toBeVisible();
     await expect(page.locator("[data-pg-count]")).toContainText("approved programs");
     const colleges = new Set();
-    for (const a of await results.locator("a").all()) colleges.add((await a.getAttribute("href")).split("#")[0]);
+    for (const a of await results.locator("a").all()) colleges.add(await a.getAttribute("data-college"));
     expect(colleges.size).toBeGreaterThan(4);
-    expect(await results.first().locator("a").getAttribute("href")).toMatch(/^\/college\/[a-z-]+\/#programs$/);
+    expect(await results.first().locator("a").getAttribute("href")).toMatch(/^\/colleges-universities\/programs\/approval-\d+\/$/);
     for (const t of (await results.allTextContents()).slice(0, 30)) expect(t).toMatch(/practical.*nursing|nursing.*practical/i);
     const exact = new Set();
-    for (const li of await results.all()) if ((await li.locator(".t").textContent()).trim() === "Practical Nursing") exact.add((await li.locator("a").getAttribute("href")).split("#")[0]);
+    for (const li of await results.all()) if ((await li.locator(".t").textContent()).trim() === "Practical Nursing") exact.add(await li.locator("a").getAttribute("data-college"));
     expect(exact.size).toBeGreaterThan(4); // the program itself, at several colleges
     // accent- and case-insensitive; the credential and college filters narrow it
     await page.fill("#pg-q", "PRACTICAL   nursing");
     await expect(page.locator("[data-pg-count]")).toContainText("approved programs");
     await page.selectOption("[data-pg-college]", "mohawk-college");
-    for (const a of await results.locator("a").all()) expect(await a.getAttribute("href")).toContain("/college/mohawk-college/");
+    for (const a of await results.locator("a").all()) expect(await a.getAttribute("data-college")).toBe("mohawk-college");
     await page.fill("#pg-q", "zzzzqq");
     await expect(page.locator("[data-pg-count]")).toHaveText("No approved program matches that.");
     expect(unversioned).toEqual([]);
@@ -339,7 +361,7 @@ test.describe("College programs", () => {
     await page.selectOption("[data-pg-sort]", "near");
     const first = page.locator("[data-pg-results] li").first();
     await expect(first.locator(".side")).toBeVisible();
-    await expect(first.locator("a")).toHaveAttribute("href", /\/college\/(mohawk|mohawk-college)\//);
+    await expect(first.locator("a")).toHaveAttribute("data-college", "mohawk-college");
     const km = (await page.locator("[data-pg-results] .side").allTextContents()).map((t) => parseFloat(t));
     expect(km).toEqual([...km].sort((a, b) => a - b));
     await ctx.close();
