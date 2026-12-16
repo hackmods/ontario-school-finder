@@ -212,3 +212,9 @@ The implementation is in [draft PR 80](https://github.com/hackmods/ontario-schoo
 **Refresh exception.** A separate clean-cache run confirmed the Ministry list and campus counts. Statistics Canada returned HTTP 429 at 37-10-0003. The successful 231-second pipeline rebuild retained six previously downloaded, SHA-256-checked Statistics Canada files with their existing retrieval dates. No fully fresh run is claimed.
 
 **Release review.** A simulated removal retained the same two language URLs, last-listed text, saved identity and noindex while excluding the approval from the active sitemap. Restoring an unchanged approval recovers its ID in the ledger tests. Before release, repeat the manual tasks in §6 with students, family, guidance and research users. Native screen-reader use, physical printing, French editorial sign-off and live-host rollback still require human or deployment verification. No later-tier feed, availability claim or comparison was enabled.
+
+## Tier 3A implementation · December 16, 2026
+
+`/postsecondary/universities/` and its French counterpart cover 23 public universities, 36 fields and 471 university and field pairs with positive reported enrolment in 2024–25. Each university has an official academic link, an admissions link and its coverage status. The two independent readers confirmed the new links. The separate `non-degree/` list has 29 dated classification records across six institutions. All 29 six-digit codes and both field labels matched CIP Canada 2021. Unpublished counts, zeroes and unknown fields are excluded from discovery. A missing entry cannot establish absence.
+
+The source for degree decisions remains the Quality Council’s own search pending reuse permission. No current intake is asserted. The next work package is **3B, guidance and application dates**.

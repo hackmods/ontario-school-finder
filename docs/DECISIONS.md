@@ -823,3 +823,9 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
 - **Not done:** street corners (no register data), French street names given in French form ("rue Principale" is
   stored as "Principale St", which the matcher handles, but "Main St E" for "rue Principale Est" in Hawkesbury is a
   translation it can't know).
+
+## University discovery (2026-12-16)
+
+- Each two-digit field lists universities alphabetically when Ontario reports positive enrolment in that field. We preserve the year, omit withheld, zero and unknown-field rows, and include published lower bounds. The profiles retain their original tables and suppression notes. Counting historical fields does not measure quality or current offerings.
+- The Ministry’s May 15, 2025 non-degree workbook covers a selection of programs. Match the exact institution name and DLI pair, then identify a record by university and local ID. Keep the original title, both CIP labels and the source date. The program website column contains inconsistent values and has no role in verification. No campus, admission period or immigration decision is inferred.
+- We keep the Ministry series used on profiles for consistency. A second series of Statistics Canada program enrolments would mix counting units. The Quality Council is linked for dated decisions. We have no open redistribution grant for its records or a current intake feed.

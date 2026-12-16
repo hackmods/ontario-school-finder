@@ -1407,7 +1407,7 @@ class Site:
             return None
         out = {"detail": d, "grads": g}
         if d:
-            fields = [{**x, "label": x["fr"] if fr else x["en"]} for x in d["fields"]]
+            fields = [{**x, "label": x["fr"] if fr else x["en"], "path": explorer.field_path(x)} for x in d["fields"]]
             top = [x for x in fields if x["code"] != "89" and x["pct"] is not None and x["pct"] >= 1][:10]
             out["fields_top"] = top
             out["fields_all"] = fields

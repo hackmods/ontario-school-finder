@@ -17,6 +17,13 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## University discovery (2026-12-16)
+
+- The [postsecondary plan](plans/postsecondary-explorer-2026-12-15.md) continues with **3B, guidance and application dates**. Keep dates scoped to the applicant group and cycle. Tier 3A adds bilingual field discovery and a separate non-degree list.
+- Before a refresh, check Ontario’s [non-degree dataset](https://data.ontario.ca/dataset/ontario-publicly-assisted-university-non-degree-program-classifications). Verify the new file ID and publication date in `pipeline/sources.py`, and review any new university and DLI pairs in `pipeline/university_non_degree.py`. Rerun the pipeline before generating the site. The selected list cannot establish program delivery.
+- The two readings on December 16 agreed on all 23 university resources and on admissions at Brock and uOttawa. Recheck year-specific URLs such as Algoma at rollover. For a person to read, Queen’s and uOttawa’s formal calendars challenged automated access, Brock’s catalogue returned 403 and Waterloo’s catalogue requires JavaScript. We use the public undergraduate directories for Queen’s and uOttawa and calendar landing pages for Brock and Waterloo. Hearst’s student resources link to the annuaire, Laurentian provides its calendar archive and OCAD its course catalogue.
+- Link to the [Quality Council’s approval database](https://oucqa.ca/program-approvals-menu/program-approvals/) until permission to republish individual decisions and a reliable record key are confirmed.
+
 ## Address search (2026-12-15)
 
 Street addresses and full postal codes are placed in the browser from Statistics Canada's National Address Register
