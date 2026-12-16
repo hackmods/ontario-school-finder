@@ -20,7 +20,7 @@
 {% block main %}
 {{ g.head(title, _("Which Ontario schools have Advanced Placement (AP) courses authorized by the College Board, or an International Baccalaureate (IB) programme. A tag says a school offers the program, not how its students did.")) }}
 
-<nav class="subnav is-static" aria-label="{{ _('On this page') }}"><div class="wrap">
+<nav class="subnav" aria-label="{{ _('On this page') }}"><div class="wrap">
   <a href="#what">{{ _("What to know first") }}</a>
   <a href="#schools">{{ _("Schools") }}</a>
   {% if apib_private %}<a href="#private">{{ _("Private schools") }}</a>{% endif %}
