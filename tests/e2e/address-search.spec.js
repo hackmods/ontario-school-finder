@@ -41,7 +41,19 @@ function inRing(p, ring) {
   }
   return inside;
 }
+// each area's bounding box, so a point far from it skips the ring test (thousands of codes x every area otherwise)
+function bbox(g) {
+  if (!g.bb) {
+    const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const rings of polys) for (const [x, y] of rings[0]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    g.bb = [x0, y0, x1, y1];
+  }
+  return g.bb;
+}
 function inGeometry(p, g) {
+  const [x0, y0, x1, y1] = bbox(g);
+  if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return false;
   const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
   return polys.some((rings) => inRing(p, rings[0]) && !rings.slice(1).some((h) => inRing(p, h)));
 }
