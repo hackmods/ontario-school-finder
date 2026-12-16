@@ -23,6 +23,8 @@ class Report:
         self.earlyon_at_school = 0
         self.relocated: list[dict] = []
         self.not_relocated: list[dict] = []
+        self.point_fixes: list[dict] = []
+        self.point_fixes_stale: list[dict] = []
         self.private_placing: dict = {}
         self.class_size: dict = {}
         self.programs: dict = {}
@@ -128,6 +130,15 @@ class Report:
             L.append(f"- Moved to their street address because source coordinates were over 1 km outside their own postal area: {len(self.relocated)}")
             for m in self.relocated:
                 L.append(f"  - {m['bsid']} {m['name']}: {m['off_km']} km off; now at {m['match']}")
+        if self.point_fixes:
+            L.append(f"- Moved to their street address because source coordinates were over 1 km from it (pipeline/school-points.json: "
+                     f"the address register and the geolocator agree on the address): {len(self.point_fixes)}")
+            for m in self.point_fixes:
+                L.append(f"  - {m['bsid']} {m['name']}: {m['off_km']} km off; now at {m['register']}")
+        if self.point_fixes_stale:
+            L.append(f"- Point fixes no longer needed (drop them from pipeline/school-points.json): {len(self.point_fixes_stale)}")
+            for m in self.point_fixes_stale:
+                L.append(f"  - {m['bsid']} {m['name']}: {m['why']}")
         geocoded = [s for s in schools if s["geocoded"] and not s.get("coord_note")]
         for s in geocoded:
             L.append(f"  - geocoded {s['bsid']} {s['name']} ({s['geocode_precision']})")

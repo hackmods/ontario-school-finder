@@ -1,0 +1,671 @@
+{
+ "_about": "School points moved to the school's own street address (pipeline.build.fix_points). Each school's Ministry point was more than 1 km from its street address as Statistics Canada's National Address Register places it (an exact match: same number, street and town, found with node scripts/school-point-check.mjs, the browser's own matcher), and the Natural Resources Canada geolocator placed the same public street address within 300 m of the register (geolocator_query: what was asked; agree_m: how far apart the two are). lat/lon: the register's building point; ministry: the point it replaces; off_km: how far apart. A fix applies only while the Ministry lists the same address and its point is still 300 m or more away; the pipeline report lists fixes no longer needed. Recheck with each new school file or register release.",
+ "checked": "2026-12-15",
+ "register": "nar-2026-06",
+ "geolocator": "https://www.geolocator.api.geo.ca/geolocation/en/locate",
+ "schools": {
+  "145602": {
+   "name": "Lakewood Elementary School",
+   "address": "713 St. George St",
+   "city": "Port Dover",
+   "lat": 42.79055,
+   "lon": -80.21127,
+   "ministry": [
+    42.78893,
+    -80.1891
+   ],
+   "off_km": 1.82,
+   "register": "713 St. George St, Norfolk County (Port Dover)",
+   "geolocator": "713 St George Street, Norfolk County, Ontario",
+   "geolocator_query": "713 St. George St, Norfolk County, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 73
+  },
+  "147362": {
+   "name": "West Gate Public School",
+   "address": "1275 Campbell Ave",
+   "city": "Windsor",
+   "lat": 42.29718,
+   "lon": -83.05005,
+   "ministry": [
+    42.3071,
+    -83.0536
+   ],
+   "off_km": 1.14,
+   "register": "1275 Campbell Ave, Windsor",
+   "geolocator": "1275 Campbell Avenue, City Of Windsor, Ontario",
+   "geolocator_query": "1275 Campbell Ave, Windsor, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 14
+  },
+  "148026": {
+   "name": "École publique de Marathon",
+   "address": "21 Chisholm Trail",
+   "city": "Marathon",
+   "lat": 48.70874,
+   "lon": -86.36186,
+   "ministry": [
+    48.716919,
+    -86.371578
+   ],
+   "off_km": 1.16,
+   "register": "21 Chisholm Trail, Marathon",
+   "geolocator": "21 Chisholm Trail, Town Of Marathon, Ontario",
+   "geolocator_query": "21 Chisholm Trail, Marathon, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 235
+  },
+  "158764": {
+   "name": "Ecole Guelph Lake Public School",
+   "address": "595 Watson Parkway N",
+   "city": "Guelph",
+   "lat": 43.57928,
+   "lon": -80.22575,
+   "ministry": [
+    43.545,
+    -80.235
+   ],
+   "off_km": 3.88,
+   "register": "595 Watson Pkwy N, Guelph",
+   "geolocator": "595 Watson Parkway North, City Of Guelph, Ontario",
+   "geolocator_query": "595 Watson Parkway N, Guelph, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 9
+  },
+  "192880": {
+   "name": "Confederation Elementary School",
+   "address": "34 Norman St",
+   "city": "Brantford",
+   "lat": 43.16931,
+   "lon": -80.27344,
+   "ministry": [
+    43.16773,
+    -80.2907
+   ],
+   "off_km": 1.41,
+   "register": "34 Norman St, Brantford",
+   "geolocator": "34 Norman Street, City Of Brantford, Ontario",
+   "geolocator_query": "34 Norman St, Brantford, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 53
+  },
+  "222119": {
+   "name": "Ford City Public School",
+   "address": "4195 Milloy Blvd",
+   "city": "Windsor",
+   "lat": 42.31078,
+   "lon": -82.97645,
+   "ministry": [
+    42.30972,
+    -82.9901
+   ],
+   "off_km": 1.13,
+   "register": "4195 Milloy St, Windsor",
+   "geolocator": "4195 Milloy Street, City Of Windsor, Ontario",
+   "geolocator_query": "4195 Milloy St, Windsor, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 9
+  },
+  "342322": {
+   "name": "École élémentaire Dyane-Adam",
+   "address": "500 Cedar Hedge Road",
+   "city": "Milton",
+   "lat": 43.52771,
+   "lon": -79.84283,
+   "ministry": [
+    43.51839,
+    -79.8787
+   ],
+   "off_km": 3.07,
+   "register": "500 Cedar Hedge Rd, Milton",
+   "geolocator": "500 Cedar Hedge Road, Town Of Milton, Ontario",
+   "geolocator_query": "500 Cedar Hedge Road, Milton, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 71
+  },
+  "362379": {
+   "name": "East Mersea Public School",
+   "address": "547 Mersea Rd 21",
+   "city": "Wheatley",
+   "lat": 42.08934,
+   "lon": -82.48862,
+   "ministry": [
+    42.076,
+    -82.5128
+   ],
+   "off_km": 2.49,
+   "register": "547 Mersea Road 21, Leamington (Wheatley)",
+   "geolocator": "547 Mersea 21 Road, Municipality Of Leamington, Ontario",
+   "geolocator_query": "547 Mersea Rd 21, Wheatley, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 234
+  },
+  "383058": {
+   "name": "Nestor Falls Public School",
+   "address": "11 School Road",
+   "city": "Nestor Falls",
+   "lat": 49.12641,
+   "lon": -93.92825,
+   "ministry": [
+    49.1183,
+    -93.9218
+   ],
+   "off_km": 1.02,
+   "register": "11 School Rd, Sioux Narrows-Nestor Falls (Nestor Falls)",
+   "geolocator": "11 School Road, Township Of Sioux Narrows-Nestor Falls, Ontario",
+   "geolocator_query": "11 School Road, Nestor Falls, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 58
+  },
+  "403334": {
+   "name": "North Cavan Public School",
+   "address": "2001 County Rd 10",
+   "city": "Cavan",
+   "lat": 44.23021,
+   "lon": -78.48162,
+   "ministry": [
+    44.21827,
+    -78.476
+   ],
+   "off_km": 1.4,
+   "register": "2001 County Road 10, Cavan Monaghan (Cavan)",
+   "geolocator": "2001 County Road 10, Township Of Cavan Monaghan, Ontario",
+   "geolocator_query": "2001 County Rd 10, Cavan, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 98
+  },
+  "403350": {
+   "name": "North Shore Public School",
+   "address": "42 Pinecrest Avenue",
+   "city": "Keene",
+   "lat": 44.24139,
+   "lon": -78.16563,
+   "ministry": [
+    44.23823,
+    -78.1819
+   ],
+   "off_km": 1.34,
+   "register": "42 Pinecrest Ave, Otonabee-South Monaghan (Keene)",
+   "geolocator": "42 Pinecrest Avenue, Township Of Otonabee-South Monaghan, Ontario",
+   "geolocator_query": "42 Pinecrest Ave, Otonabee-South Monaghan, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 82
+  },
+  "412180": {
+   "name": "Norwood District Intermediate School",
+   "address": "44 Elm St",
+   "city": "Norwood",
+   "lat": 44.38227,
+   "lon": -77.97185,
+   "ministry": [
+    44.33961,
+    -77.9385
+   ],
+   "off_km": 5.43,
+   "register": "44 Elm St, Asphodel-Norwood (Norwood)",
+   "geolocator": "44 Elm Street, Township Of Asphodel-Norwood, Ontario",
+   "geolocator_query": "44 Elm St, Norwood, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 179
+  },
+  "456756": {
+   "name": "Chris Hadfield Public School",
+   "address": "211 West Park Ave",
+   "city": "Bradford",
+   "lat": 44.10502,
+   "lon": -79.58576,
+   "ministry": [
+    44.11824,
+    -79.5692
+   ],
+   "off_km": 1.98,
+   "register": "211 West Park Ave, Bradford West Gwillimbury (Bradford)",
+   "geolocator": "211 West Park Avenue, Town Of Bradford West Gwillimbury, Ontario",
+   "geolocator_query": "211 West Park Ave, Bradford, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 10
+  },
+  "490822": {
+   "name": "Boreal French Immersion Public School",
+   "address": "232 Northern Ave",
+   "city": "Sault Ste Marie",
+   "lat": 46.53417,
+   "lon": -84.3231,
+   "ministry": [
+    46.52447,
+    -84.3107
+   ],
+   "off_km": 1.44,
+   "register": "232 Northern Ave E, Sault Ste. Marie",
+   "geolocator": "232 Northern Avenue East, City Of Sault Ste. Marie, Ontario",
+   "geolocator_query": "232 Northern Ave, Sault Ste Marie, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 125
+  },
+  "506613": {
+   "name": "Peel Alternative - South Elementary",
+   "address": "1500 Ogden Avenue",
+   "city": "Mississauga",
+   "lat": 43.58646,
+   "lon": -79.57319,
+   "ministry": [
+    43.58196,
+    -79.5542
+   ],
+   "off_km": 1.61,
+   "register": "1500 Ogden Ave, Mississauga",
+   "geolocator": "1500 Ogden Avenue, City Of Mississauga, Ontario",
+   "geolocator_query": "1500 Ogden Avenue, Mississauga, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 97
+  },
+  "529826": {
+   "name": "St Edmunds Public School",
+   "address": "21 Centennial Drive",
+   "city": "Tobermory",
+   "lat": 45.24469,
+   "lon": -81.64999,
+   "ministry": [
+    45.22907,
+    -81.6623
+   ],
+   "off_km": 1.99,
+   "register": "21 Centennial Dr, Northern Bruce Peninsula (Tobermory)",
+   "geolocator": "21 Centennial Drive, Municipality Of Northern Bruce Peninsula, Ontario",
+   "geolocator_query": "21 Centennial Dr, Northern Bruce Peninsula, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 72
+  },
+  "538922": {
+   "name": "Storrington Public School",
+   "address": "4576 Battersea Rd",
+   "city": "Battersea",
+   "lat": 44.40752,
+   "lon": -76.40763,
+   "ministry": [
+    44.43008,
+    -76.3855
+   ],
+   "off_km": 3.06,
+   "register": "4576 Battersea Rd, South Frontenac (Battersea)",
+   "geolocator": "4576 Battersea Road, Township Of South Frontenac, Ontario",
+   "geolocator_query": "4576 Battersea Rd, Battersea, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 277
+  },
+  "634565": {
+   "name": "Windham Ridge Public School",
+   "address": "32 Red Cardinal Trail",
+   "city": "Richmond Hill",
+   "lat": 43.95239,
+   "lon": -79.47276,
+   "ministry": [
+    43.93601,
+    -79.473
+   ],
+   "off_km": 1.82,
+   "register": "32 Red Cardinal Trail, Richmond Hill",
+   "geolocator": "32 Red Cardinal Trail, Town Of Richmond Hill, Ontario",
+   "geolocator_query": "32 Red Cardinal Trail, Richmond Hill, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 102
+  },
+  "726176": {
+   "name": "St Matthew Catholic Secondary School",
+   "address": "323 Augustus Street",
+   "city": "Cornwall",
+   "lat": 45.01994,
+   "lon": -74.73196,
+   "ministry": [
+    45.03089,
+    -74.7243
+   ],
+   "off_km": 1.36,
+   "register": "323 Augustus St, Cornwall",
+   "geolocator": "323 Augustus Street, City Of Cornwall, Ontario",
+   "geolocator_query": "323 Augustus Street, Cornwall, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 16
+  },
+  "761361": {
+   "name": "PVNC Online Catholic School",
+   "address": "260 Angeline Street",
+   "city": "Lindsay",
+   "lat": 44.3732,
+   "lon": -78.7611,
+   "ministry": [
+    44.33476,
+    -78.742203
+   ],
+   "off_km": 4.53,
+   "register": "260 Angeline St N, Kawartha Lakes (Lindsay)",
+   "geolocator": "260 Angeline Street North, City Of Kawartha Lakes, Ontario",
+   "geolocator_query": "260 Angeline St N, Kawartha Lakes, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 126
+  },
+  "762756": {
+   "name": "Sacred Heart Catholic Elementary School",
+   "address": "180 GRANDVILLE CIR",
+   "city": "Paris",
+   "lat": 43.17858,
+   "lon": -80.3943,
+   "ministry": [
+    43.22801,
+    -80.4171
+   ],
+   "off_km": 5.8,
+   "register": "180 Grandville Cir, Brant (Paris)",
+   "geolocator": "180 Grandville Circle, County Of Brant, Ontario",
+   "geolocator_query": "180 GRANDVILLE CIR, Paris, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 13
+  },
+  "765428": {
+   "name": "St. Matthew Catholic Elementary School",
+   "address": "323 Augustus St",
+   "city": "Cornwall",
+   "lat": 45.01994,
+   "lon": -74.73196,
+   "ministry": [
+    45.03076,
+    -74.7237
+   ],
+   "off_km": 1.37,
+   "register": "323 Augustus St, Cornwall",
+   "geolocator": "323 Augustus Street, City Of Cornwall, Ontario",
+   "geolocator_query": "323 Augustus St, Cornwall, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 16
+  },
+  "786470": {
+   "name": "École élémentaire Saint-Denis",
+   "address": "1200 Ramsey View cour",
+   "city": "Sudbury",
+   "lat": 46.46586,
+   "lon": -81.00308,
+   "ministry": [
+    46.47845,
+    -81.0069
+   ],
+   "off_km": 1.43,
+   "register": "1200 Ramsey View Crt, Greater Sudbury (Sudbury)",
+   "geolocator": "1200 Ramsey View Court, City Of Greater Sudbury, Ontario",
+   "geolocator_query": "1200 Ramsey View Crt, Greater Sudbury, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 231
+  },
+  "791938": {
+   "name": "St Francis de Sales Separate School",
+   "address": "4 Ross Street",
+   "city": "Smiths Falls",
+   "lat": 44.88626,
+   "lon": -76.02067,
+   "ministry": [
+    44.9017,
+    -76.0181
+   ],
+   "off_km": 1.73,
+   "register": "4 Ross St, Smiths Falls",
+   "geolocator": "4 Ross Street West, Town Of Smiths Falls, Ontario",
+   "geolocator_query": "4 Ross Street, Smiths Falls, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 29
+  },
+  "803189": {
+   "name": "St John Brebeuf Catholic School",
+   "address": "30 Millwood Rd",
+   "city": "Erin",
+   "lat": 43.77045,
+   "lon": -80.05919,
+   "ministry": [
+    43.795,
+    -80.1408
+   ],
+   "off_km": 7.1,
+   "register": "30 Millwood Rd, Erin",
+   "geolocator": "30 Millwood Road, Town Of Erin, Ontario",
+   "geolocator_query": "30 Millwood Rd, Erin, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 95
+  },
+  "823783": {
+   "name": "St Martin Catholic Elementary School",
+   "address": "18 Streamside Dr",
+   "city": "Smithville",
+   "lat": 43.108,
+   "lon": -79.55902,
+   "ministry": [
+    43.0993,
+    -79.5506
+   ],
+   "off_km": 1.18,
+   "register": "18 Streamside Dr, West Lincoln (Smithville)",
+   "geolocator": "18 Streamside Drive, Township Of West Lincoln, Ontario",
+   "geolocator_query": "18 Streamside Dr, West Lincoln, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 65
+  },
+  "854336": {
+   "name": "St. Thomas Catholic Elementary School",
+   "address": "170 Skinner Road",
+   "city": "Waterdown",
+   "lat": 43.3394,
+   "lon": -79.87769,
+   "ministry": [
+    43.33078,
+    -79.8937
+   ],
+   "off_km": 1.61,
+   "register": "170 Skinner Rd, Hamilton (Waterdown)",
+   "geolocator": "170 Skinner Road, City Of Hamilton, Ontario",
+   "geolocator_query": "170 Skinner Rd, Hamilton, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 39
+  },
+  "868286": {
+   "name": "St Don Bosco Catholic Secondary School",
+   "address": "77 Young Street",
+   "city": "Kitchener",
+   "lat": 43.45264,
+   "lon": -80.49088,
+   "ministry": [
+    43.1288,
+    -80.7491
+   ],
+   "off_km": 41.63,
+   "register": "77 Young St, Kitchener",
+   "geolocator": "77 Young Street, City Of Kitchener, Ontario",
+   "geolocator_query": "77 Young Street, Kitchener, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 40
+  },
+  "874374": {
+   "name": "Wellington Catholic Online School",
+   "address": "225 Speedvale Avenue",
+   "city": "Guelph",
+   "lat": 43.56264,
+   "lon": -80.26237,
+   "ministry": [
+    43.548729,
+    -80.283431
+   ],
+   "off_km": 2.3,
+   "register": "225 Speedvale Ave E, Guelph",
+   "geolocator": "225 Speedvale Avenue East, City Of Guelph, Ontario",
+   "geolocator_query": "225 Speedvale Ave E, Guelph, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 55
+  },
+  "891274": {
+   "name": "Alexander Mackenzie Secondary School",
+   "address": "1257 Michigan Ave",
+   "city": "Sarnia",
+   "lat": 43.00003,
+   "lon": -82.36105,
+   "ministry": [
+    42.97567,
+    -82.347293
+   ],
+   "off_km": 2.93,
+   "register": "1257 Michigan Ave, Sarnia",
+   "geolocator": "1257 Michigan Avenue, City Of Sarnia, Ontario",
+   "geolocator_query": "1257 Michigan Ave, Sarnia, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 32
+  },
+  "901385": {
+   "name": "Chippewa Secondary School",
+   "address": "539 Chippewa St W",
+   "city": "North Bay",
+   "lat": 46.32224,
+   "lon": -79.44982,
+   "ministry": [
+    46.31032,
+    -79.464
+   ],
+   "off_km": 1.72,
+   "register": "539 Chippewa St W, North Bay",
+   "geolocator": "539 Chippewa Street West, City Of North Bay, Ontario",
+   "geolocator_query": "539 Chippewa St W, North Bay, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 230
+  },
+  "905585": {
+   "name": "Durham Alternative Secondary School",
+   "address": "240 Simcoe Street",
+   "city": "Oshawa",
+   "lat": 43.89116,
+   "lon": -78.86078,
+   "ministry": [
+    43.89217,
+    -78.8783
+   ],
+   "off_km": 1.41,
+   "register": "240 Simcoe St S, Oshawa",
+   "geolocator": "240 Simcoe Street South, City Of Oshawa, Ontario",
+   "geolocator_query": "240 Simcoe Street, Oshawa, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 9
+  },
+  "907472": {
+   "name": "École secondaire publique Mille-Iles",
+   "address": "158 Patrick rue",
+   "city": "Kingston",
+   "lat": 44.24146,
+   "lon": -76.4899,
+   "ministry": [
+    44.24236,
+    -76.5259
+   ],
+   "off_km": 2.87,
+   "register": "158 Patrick St, Kingston",
+   "geolocator": "158 Patrick Street, City Of Kingston, Ontario",
+   "geolocator_query": "158 Patrick rue, Kingston, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 58
+  },
+  "911070": {
+   "name": "Frank Oke Secondary School",
+   "address": "500 Alliance Ave",
+   "city": "Toronto",
+   "lat": 43.67762,
+   "lon": -79.48654,
+   "ministry": [
+    43.6731,
+    -79.4991
+   ],
+   "off_km": 1.13,
+   "register": "500 Alliance Ave, Toronto (York)",
+   "geolocator": "500 Alliance Avenue, City Of Toronto, Ontario",
+   "geolocator_query": "500 Alliance Ave, Toronto, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 236
+  },
+  "915166": {
+   "name": "Native Learning Centre East",
+   "address": "405 Guildwood Parkway",
+   "city": "Scarborough",
+   "lat": 43.75015,
+   "lon": -79.18673,
+   "ministry": [
+    43.74756,
+    -79.1991
+   ],
+   "off_km": 1.03,
+   "register": "405 Guildwood Pkwy, Toronto (Scarborough)",
+   "geolocator": "405 Guildwood Parkway, City Of Toronto, Ontario",
+   "geolocator_query": "405 Guildwood Parkway, Scarborough, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 10
+  },
+  "930113": {
+   "name": "North Middlesex District High School",
+   "address": "100 Main St",
+   "city": "Parkhill",
+   "lat": 43.18596,
+   "lon": -81.39847,
+   "ministry": [
+    43.15368,
+    -81.686
+   ],
+   "off_km": 23.59,
+   "register": "100 Main St, Lucan Biddulph (Lucan)",
+   "geolocator": "100 Main Street, Township Of Lucan Biddulph, Ontario",
+   "geolocator_query": "100 Main St, Lucan Biddulph, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 108
+  },
+  "946940": {
+   "name": "Timiskaming District Secondary School",
+   "address": "90 Niven St",
+   "city": "New Liskeard",
+   "lat": 47.43543,
+   "lon": -79.64306,
+   "ministry": [
+    47.51151,
+    -79.6796
+   ],
+   "off_km": 8.89,
+   "register": "90 Niven St, Temiskaming Shores (New Liskeard)",
+   "geolocator": "90 Niven Street South, City Of Temiskaming Shores, Ontario",
+   "geolocator_query": "90 Niven St, Temiskaming Shores, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 291
+  },
+  "952524": {
+   "name": "Caring and Safe School 4",
+   "address": "540 Jones Ave",
+   "city": "Toronto",
+   "lat": 43.67757,
+   "lon": -79.33928,
+   "ministry": [
+    43.65817,
+    -79.438
+   ],
+   "off_km": 8.23,
+   "register": "540 Jones Ave, Toronto",
+   "geolocator": "540 Jones Avenue, City Of Toronto, Ontario",
+   "geolocator_query": "540 Jones Ave, Toronto, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 58
+  },
+  "050571": {
+   "name": "Timiskaming District Secondary School (Elementary)",
+   "address": "90 Niven St",
+   "city": "New Liskeard",
+   "lat": 47.43543,
+   "lon": -79.64306,
+   "ministry": [
+    47.51151,
+    -79.6796
+   ],
+   "off_km": 8.89,
+   "register": "90 Niven St, Temiskaming Shores (New Liskeard)",
+   "geolocator": "90 Niven Street South, City Of Temiskaming Shores, Ontario",
+   "geolocator_query": "90 Niven St, Temiskaming Shores, Ontario",
+   "precision": "INTERPOLATED_POSITION",
+   "agree_m": 291
+  }
+ }
+}
