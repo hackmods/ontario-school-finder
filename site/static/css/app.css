@@ -138,9 +138,12 @@
 /* `hidden` always wins. A rule like `.head-actions { display: flex }` used to show an element the script had hidden
    (the empty shortlist kept its "Compare these" button). One rule here instead of a `.x[hidden]` beside each. */
 [hidden]:not([hidden="until-found"]) { display: none !important; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--subnav-h, 49px) + 7px); }
-/* --subnav-h is the section tabs' real height (app.js): French tabs wrap onto two lines on some screens, and a
-   link must land below them */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--subnav-h, 0px) + 16px); }
+/* A link lands 16 px below whatever sticks at the top: the header, plus the section tabs where a page has them.
+   --subnav-h is the tabs' height: one line until app.js measures it (French tabs wrap onto two lines on some
+   screens), 0 where they are the contents list in the left margin. Targets add only their own extra room
+   (scroll-margin-top), never the header again. */
+:root:has(nav.subnav:not([hidden])) { --subnav-h: 49px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
@@ -1098,7 +1101,7 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .list-filter .search { flex: 1 1 260px; max-width: 420px; margin: 0; }
 .list-filter [data-filter-status] { color: var(--ink-2); font-size: .88rem; }
 .jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
-.city-group { margin-top: 22px; scroll-margin-top: calc(var(--header-h) + 12px); }
+.city-group { margin-top: 22px; }
 .city-group > h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 4px; padding-bottom: 8px; border-bottom: 2px solid var(--line-2); }
 .tiles { --cols-max: 99; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(270px, (100% - (var(--cols-max) - 1) * 28px) / var(--cols-max))), 1fr)); column-gap: 28px; }
 .tiles > li { border-bottom: 1px solid var(--line); min-width: 0; }
@@ -1174,7 +1177,7 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 }
 /* boards, postal areas and nearby places side by side when there is room */
 .around { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
-.around .card { margin: 0; scroll-margin-top: calc(var(--header-h) + 12px); }
+.around .card { margin: 0; }
 .around h3 { margin: 0 0 8px; }
 .around h4 { margin: 14px 0 6px; font-size: .8rem; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; }
 .around .chips { gap: 6px; }
@@ -1297,7 +1300,7 @@ a.guide-card p { margin: 0; color: var(--ink-2); }
 .apib-lede { max-width: 78ch; }
 .apib-filter { margin: 4px 0 8px; }
 .apib-filter .chips { gap: 6px; }
-.apib-group { margin-top: 24px; scroll-margin-top: calc(var(--header-h) + 12px); }
+.apib-group { margin-top: 24px; }
 .apib-h { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.15rem; }
 .apib-note { margin: 0 0 10px; max-width: 78ch; }
 .apib-table td { white-space: normal; }
@@ -1436,10 +1439,10 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .gl-index-h { font-size: .8rem; font-weight: 650; letter-spacing: .02em; color: var(--ink-3); margin: 0 0 8px; }
 .gl-index-h a { color: inherit; }
 .gl-index .chips { gap: 6px; }
-.gl-group { margin-top: 32px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.gl-group { margin-top: 32px; }
 .gl-group > h2 { margin: 0 0 4px; }
 .gl-list { columns: 2 30rem; column-gap: 48px; }
-.gl-term { break-inside: avoid; padding: 14px 0 6px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 16px); }
+.gl-term { break-inside: avoid; padding: 14px 0 6px; border-top: 1px solid var(--line); }
 .gl-term:target { background: var(--brand-tint); box-shadow: 0 0 0 8px var(--brand-tint); border-radius: 2px; }
 .gl-term h3 { font-size: 1.02rem; margin: 0 0 6px; }
 .gl-term p { margin: 0 0 8px; max-width: 68ch; }
@@ -1523,7 +1526,6 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .sec-fold > summary .sec-sum { flex: 0 0 100%; padding-left: 34px; color: var(--ink-2); font-size: .92rem; }
 .sec-fold[open] > summary .sec-sum { display: none; } /* the open section's own intro says it */
 .sec-fold[open] > summary { margin-bottom: 10px; }
-.sec-fold { scroll-margin-top: calc(var(--header-h) + 68px); }
 /* board page: one list of schools; the sortable table waits behind "Show the table" */
 .table-box { padding: 0; margin-top: 16px; }
 .table-box > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 52px; }
@@ -1531,7 +1533,6 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .table-box > summary::before { content: "+"; flex: none; align-self: center; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); font-weight: 700; }
 .table-box[open] > summary::before { content: "−"; }
 .table-box-body { padding: 0 16px 16px; }
-.table-box { scroll-margin-top: calc(var(--header-h) + 68px); }
 /* data pages use more of a very wide screen (A10); the margin left over holds the contents rail */
 @media (min-width: 1760px) {
   .page-school, .page-board, .page-compare, .page-methodology, .page-post-secondary { --wrap: min(1480px, calc(100vw - 440px)); }
@@ -1542,7 +1543,7 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
   .subnav a.active { border-right-color: var(--brand); }
   .subnav-arrow { display: none !important; }
   .subnav ~ .doc .doc-aside { top: calc(var(--header-h) + 24px); }
-  .sec-fold, .table-box { scroll-margin-top: calc(var(--header-h) + 16px); }
+  :root:has(nav.subnav:not([hidden])) { --subnav-h: 0px; }
 }
 /* 14 section tabs fit on one line from 1,200 px instead of leaving the last one alone on a second line */
 @media (min-width: 1200px) and (max-width: 1759.98px) { .subnav a { padding: 0 10px; } }

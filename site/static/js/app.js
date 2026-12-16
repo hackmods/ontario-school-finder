@@ -267,6 +267,13 @@ if (tabs) {
   if ("ResizeObserver" in window) new ResizeObserver(setH).observe(tabs);
   addEventListener("resize", setH, { passive: true });
   setH();
+  // The browser jumps to a #section in the address before this runs, with the CSS guess of one line of tabs.
+  // When French labels made two, jump again so the section isn't left under them.
+  if (location.hash.length > 1 && getComputedStyle(tabs).position === "sticky" && tabs.offsetHeight > 60) {
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* not an id */ }
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "instant" }));
+  }
 }
 
 // ---- closed boxes open themselves when a link points inside them ------------------------

@@ -89,3 +89,34 @@ test.describe("computer, 1280 px", () => {
     }
   });
 });
+
+// Where a link lands (2026-12-16): scroll-padding-top already holds the header and the tabs, so targets must not
+// add the header again. Folded sections used to land about 150 px below the tabs on a phone, and city, AP and IB
+// and glossary groups 95 to 160 px low; on very wide screens (tabs in the left margin) links landed 7 px under
+// the header. Each target should now sit 10 to 30 px below whatever sticks at the top.
+const gapBelowStuck = (page, id) => page.evaluate((id) => {
+  const el = document.getElementById(id);
+  const top = (el.matches("details") ? el.querySelector("summary") : el).getBoundingClientRect().top;
+  const stuck = [".site-header", "nav.subnav", ".az"].map((s) => document.querySelector(s))
+    .filter((e) => e && ["sticky", "fixed"].includes(getComputedStyle(e).position))
+    .map((e) => e.getBoundingClientRect()).filter((r) => r.top >= -1 && r.top < 300 && r.left < innerWidth / 2 && r.right > innerWidth / 2);
+  return Math.round(top - Math.max(...stuck.map((r) => r.bottom)));
+}, id);
+const LANDINGS = [["/school/456110/", "students"], [`/board/${BOARD}/`, "table"], [`/board/${BOARD}/`, "az-A"], ["/city/acton/", "boards"], ["/guides/ap-ib-schools/", "private"], ["/glossary/", "group-schools"]];
+
+for (const [w, h, mobile] of [[375, 812, true], [1280, 800, false], [1920, 1080, false]]) {
+  test.describe(`links land just below what sticks, ${w} px`, () => {
+    test.use({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce" });
+    for (const lang of ["", "/fr"]) {
+      test(`${lang || "/en"}: opened from the address`, async ({ page }) => {
+        for (const [path, id] of LANDINGS) {
+          await page.goto("about:blank");
+          await page.goto(`${lang}${path}#${id}`);
+          // the page settles after its fonts, lazy maps and the closed box opening
+          await expect.poll(() => gapBelowStuck(page, id), { message: `${path}#${id}`, timeout: 8000 }).toBeGreaterThanOrEqual(10);
+          await expect.poll(() => gapBelowStuck(page, id), { message: `${path}#${id}`, timeout: 8000 }).toBeLessThanOrEqual(30);
+        }
+      });
+    }
+  });
+}
