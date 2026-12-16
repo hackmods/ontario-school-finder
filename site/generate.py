@@ -29,7 +29,7 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader, Undefined, select_autoescape
 from markupsafe import Markup, escape
 
 HERE = Path(__file__).resolve().parent
@@ -378,6 +378,11 @@ class Site:
         display.learn_places([s.get("city") for s in self.schools.values()] + private_places)
         for s in self.schools.values():
             s["city"] = display.place(s.get("city"))
+            # the pipeline's relocation note is English; keep its distance so the page can say it in its own language
+            # (data built before coord_off_km has only the note)
+            m = re.match(r"The Ministry's coordinates for this school were ([\d.]+) km outside", s.get("coord_note") or "")
+            if m and s.get("coord_off_km") is None:
+                s["coord_off_km"] = float(m[1])
         self.boards = {p.stem: load(p) for p in (DATA / "boards").glob("*.json")}
         self.fsas = {p.stem: load(p) for p in (DATA / "fsa").glob("*.json")}
         self.cities = cities.build(self.schools)
@@ -393,7 +398,7 @@ class Site:
         codes = self.meta["codes"]
         loc = load(HERE / "locators.json")  # hand-checked links to each board's "which school serves my address" page
         self.env.globals.update(
-            asset=self.assets, meta=self.meta, site_url=SITE_URL, pct=pct, contact_email=CONTACT_EMAIL, source_series=source_series, source_summary=source_summary, repo_url=REPO_URL, support_url=SUPPORT_URL,
+            asset=self.assets, meta=self.meta, site_url=SITE_URL, pct=pct, pts=i18n.pts, contact_email=CONTACT_EMAIL, source_series=source_series, source_summary=source_summary, repo_url=REPO_URL, support_url=SUPPORT_URL,
             code_text=lambda c: i18n.CURRENT(codes.get(c, {}).get("explain", "")) if c else "",
             locators=loc["boards"], locators_checked=loc["checked"], maplibre_dir=maplibre_dir(), city_slug=cities.slug,
         )
@@ -416,7 +421,7 @@ class Site:
         self.env.globals["ib_names"] = lambda codes: ", ".join(i18n.CURRENT(family.IB_NAMES[c]) for c in codes)
         self.env.globals["ap_year"] = family.AP_YEAR
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
-        self.env.filters.update(num=lambda v, d=None: i18n.num(v, d), money=lambda v: i18n.money(v))
+        self.env.filters.update(num=lambda v, d=None: "" if isinstance(v, Undefined) else i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
         # the "After high school" guide is built only with its figures and the colleges and universities list
         self.env.globals["has_programs"] = bool(self.cprog)
@@ -605,7 +610,7 @@ class Site:
                 "latest": latest_cs, "first": cs[0]["year"],
                 "svg": charts.wide_line_chart(cs, cyears, title=_("Average Grades 1 to 3 class size at {name}, board median and Ontario median by year", name=s["name"]),
                                               main_key="primary_avg", board_key="primary_board_median", prov_key="primary_province_median",
-                                              ymax=30, unit="", gap=False),
+                                              ymax=30, unit="", gap=False, digits=1),
             }
         ge = s.get("grade_enrolment") or []
         grade_view = None
@@ -979,24 +984,24 @@ class Site:
             expl = _(self.meta["codes"].get(code, {}).get("explain", "No value published."))
             return _("<b>{year}:</b> no result shown ({code}). {explain}", year=yr, code=code, explain=expl)
         if a["grade"] == "Grade 10":
-            parts = [_("In <b>{year}</b>, <b>{v}%</b> of {grade} students passed the literacy test on their first try.", year=yr, v=f"{v:g}", grade=_(a["grade"]))]
+            parts = [_("In <b>{year}</b>, <b>{v}%</b> of {grade} students passed the literacy test on their first try.", year=yr, v=i18n.num(v), grade=_(a["grade"]))]
         else:
             parts = [_("In <b>{year}</b>, <b>{v}%</b> of {grade} students met the provincial standard in {subject}.",
-                       year=yr, v=f"{v:g}", grade=_(a["grade"]), subject=_(a["subject"]).lower())]
+                       year=yr, v=i18n.num(v), grade=_(a["grade"]), subject=_(a["subject"]).lower())]
         bm, pm = last.get("board_median"), last.get("province_median")
         if bm is not None and pm is not None:
-            parts.append(" " + _("Median school in the board {board}%, Ontario median {ontario}%.", board=f"{bm:g}", ontario=f"{pm:g}"))
+            parts.append(" " + _("Median school in the board {board}%, Ontario median {ontario}%.", board=i18n.num(bm), ontario=i18n.num(pm)))
         elif bm is not None:
-            parts.append(" " + _("Median school in the board {board}%.", board=f"{bm:g}"))
+            parts.append(" " + _("Median school in the board {board}%.", board=i18n.num(bm)))
         elif pm is not None:
-            parts.append(" " + _("Ontario median {ontario}%.", ontario=f"{pm:g}"))
+            parts.append(" " + _("Ontario median {ontario}%.", ontario=i18n.num(pm)))
         # A change is only stated within one assessment era (EQAO's current trend line starts in 2021-22),
         # and it compares different groups of students, not the same children's progress.
         era = last.get("era")
         pts = [r for r in rows if r["pct_at_or_above_standard"] is not None and r.get("era") == era]
         if era == "current" and len(pts) >= 2 and pts[0]["year"] != pts[-1]["year"]:
             d = round(pts[-1]["pct_at_or_above_standard"] - pts[0]["pct_at_or_above_standard"], 1)
-            n, y0 = f"{abs(d):g}", pts[0]["year"]
+            n, y0 = i18n.num(abs(d)), pts[0]["year"]
             if not d:
                 sent = _("That is the same as in {year} (a different group of students).", year=y0)
             elif d > 0:
@@ -1082,7 +1087,7 @@ class Site:
         if csm:
             rows_cs = [{"year": r["year"], "board_median": r["primary_median"], "province_median": r["province_median"], "board_n": r["n"]} for r in csm]
             cs_board = {"rows": rows_cs, "svg": charts.wide_line_chart(rows_cs, [r["year"] for r in rows_cs], title=_("Average Grades 1 to 3 class size: median school in the board and in Ontario"),
-                                                                      main_key="board_median", board_key="_none", prov_key="province_median", ymax=30, unit="", gap=False)}
+                                                                      main_key="board_median", board_key="_none", prov_key="province_median", ymax=30, unit="", gap=False, digits=1)}
         # board context: suspension trend chart (board vs Ontario) and spending split
         ctx = b.get("context") or {}
         safe = ctx.get("safe")
@@ -2023,7 +2028,7 @@ class Site:
             p = DATA / "downloads" / name
             if not p.exists():
                 continue
-            downloads.append({"href": f"/data/downloads/{name}", "title": title, "desc": desc, "licences": self.download_licences(p), "size": _("{n} MB", n=f"{p.stat().st_size / 1e6:.1f}") if p.stat().st_size > 1e5 else _("{n} KB", n=p.stat().st_size // 1024)})
+            downloads.append({"href": f"/data/downloads/{name}", "title": title, "desc": desc, "licences": self.download_licences(p), "size": _("{n} MB", n=i18n.num(p.stat().st_size / 1e6, 1)) if p.stat().st_size > 1e5 else _("{n} KB", n=p.stat().st_size // 1024)})
         self.render("data/index.html", "data.html", title=_("Download the data"), page_kind="data", downloads=downloads, crumbs=[(_("Data"), None)],
                     ld=[{"@context": "https://schema.org", "@type": "Dataset", "name": str(_("Ontario School Finder data downloads")),
                          "description": str(_("Download Ontario school data as CSV and JSON with a source id on every row.")),

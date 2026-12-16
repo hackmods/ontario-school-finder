@@ -2,7 +2,7 @@
    mode "school": this school beside the whole board and Ontario. mode "board": the whole board beside Ontario.
    Every figure is real text; the track is decoration (aria-hidden). #}
 {% macro sq_value(v, code, title) -%}
-{% if v is not none %}{{ v }}{{ pc }}{% elif code %}<span class="code" title="{{ title }}">{{ code }}</span>{% else %}—{% endif %}
+{% if v is not none %}{{ v|num }}{{ pc }}{% elif code %}<span class="code" title="{{ title }}">{{ code }}</span>{% else %}—{% endif %}
 {%- endmacro %}
 
 {% macro sq_section(blocks, mode) %}
@@ -53,7 +53,7 @@
           </table></div>
           {% if it.dist %}
           <p class="small sq-dist-title"><b>{{ _("Every answer") }}</b> <span class="muted">{{ b.year }}</span></p>
-          <ul class="sq-dist">{% for d in it.dist %}<li><span>{{ _(d.label) }}</span><span class="tnum">{{ d.pct }}{{ pc }}{% if d.pct is not string %} <span class="muted">({{ d.n }})</span>{% endif %}</span></li>{% endfor %}</ul>
+          <ul class="sq-dist">{% for d in it.dist %}<li><span>{{ _(d.label) }}</span><span class="tnum">{{ d.pct|num }}{{ pc }}{% if d.pct is not string %} <span class="muted">({{ d.n }})</span>{% endif %}</span></li>{% endfor %}</ul>
           {% endif %}
         </div>
       </details></li>

@@ -101,7 +101,7 @@
     <div class="kpis">
       <div class="kpi"><div class="k">{{ _("Grades") }}</div><div class="v">{{ (s.grades|grades) if s.grades else "—" }}</div><div class="d">{{ level_label(s.level) }}</div></div>
       <div class="kpi"><div class="k">{{ _("Child care, same postal code") }}</div><div class="v">{{ s.childcare.same_postal|length or _("None") }}</div><div class="d">{{ _("Licensed, {date}", date=childcare_date) }}</div></div>
-      <div class="kpi"><div class="k">{{ _("Nearest other school") }}</div><div class="v">{% if s.nearby %}{{ s.nearby[0].km }} <small>{{ _("km") }}</small>{% else %}—{% endif %}</div><div class="d">{{ _("Straight line, {from_where}", from_where=from_where) }}</div></div>
+      <div class="kpi"><div class="k">{{ _("Nearest other school") }}</div><div class="v">{% if s.nearby %}{{ s.nearby[0].km|num(1) }} <small>{{ _("km") }}</small>{% else %}—{% endif %}</div><div class="d">{{ _("Straight line, {from_where}", from_where=from_where) }}</div></div>
     </div>
     <div class="map-shell" style="margin-top:16px">
       <div class="map" data-map="school" aria-label="{{ _('Map of {name} and nearby schools', name=s.name) }}"></div>
@@ -204,7 +204,7 @@
     <div class="card">
       <h2 style="font-size:1.2rem">{{ icon("pin", "card-ic") }}{{ _("Other schools nearby") }}</h2>
       <ul class="list">{% for n in s.nearby %}
-        <li><a class="row-link" href="{{ u('/school/' ~ n.bsid ~ '/') }}"><span class="pin sys-{{ n.system }}"></span><span class="main"><span class="t">{{ n.name }}</span><span class="s" style="display:block">{{ n.board_name or _("First Nation school") }}{% if n.language %} · {{ _(n.language) }}{% endif %}</span>{% set nb = nearby_badges.get(n.bsid) %}{% if nb %}<span class="prog-badges">{% for b in nb %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span><span class="side">{{ n.km }} {{ _("km") }}</span></a></li>
+        <li><a class="row-link" href="{{ u('/school/' ~ n.bsid ~ '/') }}"><span class="pin sys-{{ n.system }}"></span><span class="main"><span class="t">{{ n.name }}</span><span class="s" style="display:block">{{ n.board_name or _("First Nation school") }}{% if n.language %} · {{ _(n.language) }}{% endif %}</span>{% set nb = nearby_badges.get(n.bsid) %}{% if nb %}<span class="prog-badges">{% for b in nb %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span><span class="side">{{ n.km|num(1) }} {{ _("km") }}</span></a></li>
       {% endfor %}</ul>
       <p class="small muted" style="margin:6px 0 0">{{ _("Straight-line distances {from_where}, to schools of a level this school teaches.", from_where=from_where) }}</p>
     </div>

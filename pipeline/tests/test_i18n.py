@@ -71,6 +71,43 @@ def test_numbers_follow_the_language(lang, n, pct, money):
         i18n.use("en")
 
 
+@pytest.mark.parametrize("lang,km,share", [("en", "1.7 km", "4.32"), ("fr", "1,7 km", "4,32")])
+def test_decimals_in_sentences_follow_the_language(lang, km, share):
+    # _() writes a decimal the page's way; whole numbers (years, counts) are left as they are
+    i18n.use(lang)
+    try:
+        assert i18n._("{km} km", km=1.7) == km and i18n._("{v}", v=4.32) == share
+        assert i18n._("{y}", y=2025) == "2025" and i18n._("{n}", n=1234) == "1234"
+        assert str(i18n._h("<b>{v}</b>", v=4.5)) == ("<b>4,5</b>" if lang == "fr" else "<b>4.5</b>")
+    finally:
+        i18n.use("en")
+
+
+@pytest.mark.parametrize("lang,want", [("en", ["0 pts", "1 pt", "1.5 pts", "3 pts", "-1 pt"]),
+                                       ("fr", ["0 point", "1 point", "1,5 point", "3 points", "-1 point"])])
+def test_percentage_points_take_each_languages_plural(lang, want):
+    # French takes the singular below 2 ("1,5 point"); English only for exactly one ("1 pt")
+    i18n.use(lang)
+    try:
+        assert [i18n.pts(v) for v in (0, 1, 1.5, 3, -1)] == want
+    finally:
+        i18n.use("en")
+
+
+def test_charts_write_decimals_the_page_way():
+    import charts  # noqa: E402 (site/ is on the path above)
+    rows = [{"year": "2023-24", "v": 19.0, "province_median": 4.32}, {"year": "2024-25", "v": 19.5, "province_median": 4.5}]
+    try:
+        i18n.use("fr")
+        svg = charts.eqao_chart(rows, ["2023-24", "2024-25"], title="t", main_key="v", board_key="_none", ymax=30, unit="", digits=1)
+        assert "24–25: 19,5</title>" in svg and "23–24: 19,0</title>" in svg  # one decimal kept, with a comma
+        assert "23–24: 4,3</title>" in svg and not re.search(r"<title>[^<]*\d\.\d", svg)
+        svg = charts.eqao_chart(rows, ["2023-24", "2024-25"], title="t", main_key="v", board_key="_none", ymax=30)
+        assert "23–24: 4,32%</title>" in svg  # without digits, the value keeps its own decimals
+    finally:
+        i18n.use("en")
+
+
 def test_plan_dates_follow_the_language():
     import generate  # noqa: E402 (site/ is on the path above)
     try:

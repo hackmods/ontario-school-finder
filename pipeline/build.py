@@ -450,6 +450,7 @@ def _build(clean: bool = False) -> dict:
             continue
         relocated.append({"bsid": s["bsid"], "name": s["name"], "off_km": round(off_m / 1000, 1), "from": [s["lat"], s["lon"]], "to": [hit["lat"], hit["lon"]], "match": hit["match"]})
         s.update(lat=hit["lat"], lon=hit["lon"], geocoded=True, geocode_precision=hit["precision"], coord_source="geocoder",
+                 coord_off_km=round(off_m / 1000, 1),
                  coord_note=f"The Ministry's coordinates for this school were {round(off_m / 1000, 1)} km outside its postal area, so it is placed by its street address instead.")
         poly_fsa[s["bsid"]] = s["fsa"]
     rep.relocated, rep.not_relocated = relocated, not_relocated

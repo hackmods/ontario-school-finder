@@ -61,11 +61,11 @@ class Lang:
 
     def __call__(self, s: str, **kw) -> str:
         t = self.get(s)
-        return Translated(t.format(**kw) if kw else t)
+        return Translated(t.format(**_decimals(kw)) if kw else t)
 
     def html(self, s: str, **kw) -> Markup:
         t = Markup(self.get(s))
-        return t.format(**kw) if kw else t
+        return t.format(**_decimals(kw)) if kw else t
 
     def url(self, path: str) -> str:
         if self.lang == "en" or not path.startswith("/") or path.startswith("//") or path.startswith(_SHARED):
@@ -98,6 +98,20 @@ def num(v, digits: int | None = None) -> str:
     else:
         s = f"{v:,.4f}".rstrip("0").rstrip(".")
     return s.replace(",", NBSP).replace(".", ",") if CURRENT.lang == "fr" else s
+
+
+def _decimals(kw: dict) -> dict:
+    """A number with decimals put into a sentence is written the page's way: "4.5" in English, "4,5" in French.
+    Whole numbers (years, counts) and text pass through as they are."""
+    return {k: num(v) if isinstance(v, float) else v for k, v in kw.items()}
+
+
+def pts(v) -> str:
+    """A change in percentage points: "1 pt", "3 pts" in English; "1 point", "1,5 point", "3 points" in French,
+    where a number below 2 takes the singular."""
+    if CURRENT.lang == "fr":
+        return num(v) + NBSP + ("point" if abs(v) < 2 else "points")
+    return num(v) + (" pt" if abs(v) == 1 else " pts")
 
 
 def pct(v) -> str:

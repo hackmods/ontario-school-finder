@@ -127,7 +127,7 @@
       <div class="kpi"><div class="k">{{ _("Latest EQAO year") }}</div><div class="v">{{ latest_eqao or "—" }}</div><div class="d">{{ _("1 assessment with results") if results|length == 1 else _("{n} assessments with results", n=results|length) }}</div></div>
       {%- set cc_opts = s.childcare.at_address|map(attribute="options")|select|join(" ") %}{% set ba_here = "Before school" in cc_opts or "After school" in cc_opts %}
       <div class="kpi"><div class="k">{{ _("Child care at this address") }}</div><div class="v">{% if s.childcare.at_address %}<a href="#nearby">{{ s.childcare.at_address|length }}</a>{% else %}{{ _("None") }}{% endif %}</div><div class="d">{% if ba_here %}{{ _("Includes before- or after-school care") }}{% elif fv.in_building.before_after %}<a href="#in-building">{{ _("Board-run before/after program here") }}</a>{% else %}{{ _("Licensed, {date}", date=childcare_date) }}{% endif %}{% if s.earlyon_at_address %} · {{ _("EarlyON here too") if s.childcare.at_address else _("EarlyON in the building") }}{% endif %}</div></div>
-      <div class="kpi"><div class="k">{{ _("Nearest other {level} school", level=_(s.level)) }}</div><div class="v">{% if s.nearby %}{{ s.nearby[0].km }} <small>{{ _("km") }}</small>{% else %}—{% endif %}</div><div class="d">{{ _("Straight-line distance") }}</div></div>
+      <div class="kpi"><div class="k">{{ _("Nearest other {level} school", level=_(s.level)) }}</div><div class="v">{% if s.nearby %}{{ s.nearby[0].km|num(1) }} <small>{{ _("km") }}</small>{% else %}—{% endif %}</div><div class="d">{{ _("Straight-line distance") }}</div></div>
     </div>
     <div class="map-shell" style="margin-top:16px">
       <div class="map" data-map="school" aria-label="{{ _('Map of {name} and nearby schools', name=s.name) }}"></div>
@@ -297,7 +297,7 @@
             {% for row in r.rows %}
               <tr>
                 <th scope="row" class="yr">{{ row.year }}</th>
-                <td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td>
+                <td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard|num }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td>
                 <td class="n">{{ pct(row.board_median) }}{% if row.board_n %} <span class="muted small">({{ row.board_n }})</span>{% endif %}</td>
                 <td class="n">{{ pct(row.province_median) }}</td>
                 <td><a class="ref" href="#src-{{ row.source_id }}">{{ row.source_id|id_years }}</a></td>
@@ -321,7 +321,7 @@
       <div class="table-wrap"><table>
         <caption>{{ _("Paper-based EQAO results at {name}", name=s.name) }}</caption>
         <thead><tr><th scope="col">{{ _("Assessment") }}</th><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("School") }}</th><th scope="col" class="n">{{ _("Median school in the board") }}</th><th scope="col" class="n">{{ _("Ontario median") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
-        <tbody>{% for h in historical %}{% for row in h.rows %}<tr><th scope="row">{{ _(h.grade) }} {{ _(h.subject) }}</th><td class="yr">{{ row.year }}</td><td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ pct(row.province_median) }}</td><td><a class="ref" href="#src-{{ row.source_id }}">{{ row.source_id|id_years }}</a></td></tr>{% endfor %}{% endfor %}</tbody>
+        <tbody>{% for h in historical %}{% for row in h.rows %}<tr><th scope="row">{{ _(h.grade) }} {{ _(h.subject) }}</th><td class="yr">{{ row.year }}</td><td class="n">{% if row.pct_at_or_above_standard is not none %}{{ row.pct_at_or_above_standard|num }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(row.code)) }}">{{ row.code }}</span>{% endif %}</td><td class="n">{{ pct(row.board_median) }}</td><td class="n">{{ pct(row.province_median) }}</td><td><a class="ref" href="#src-{{ row.source_id }}">{{ row.source_id|id_years }}</a></td></tr>{% endfor %}{% endfor %}</tbody>
       </table></div>
     </details>
     {% endif %}
@@ -397,10 +397,10 @@
     <h2>{{ _("Class sizes") }} <span class="badge">{{ _("{start} to {end}", start=cs_view.first, end=cs_view.latest.year) }}</span></h2>
     <p class="block-intro">{{ _("From the Ministry’s list of every elementary class, counted each September. Ontario caps Grades 1–3 classes at 23 students, with at least 90% of them at 20 or fewer.") }}</p>
     <div class="kpis">
-      <div class="kpi"><div class="k">{{ _("Average class, {year}", year=cs_view.latest.year) }}</div><div class="v">{{ cs_view.latest.avg_all if cs_view.latest.avg_all is not none else "—" }}</div><div class="d">{{ _("{n} classes", n=(cs_view.latest.classes or "—")) }}</div></div>
-      <div class="kpi"><div class="k">{{ _("Grades 1–3 classes") }}</div><div class="v">{{ cs_view.latest.primary_avg if cs_view.latest.primary_avg is not none else "—" }}</div><div class="d">{% if cs_view.latest.primary_le20_pct is not none %}{{ _("{p}% have 20 or fewer", p=cs_view.latest.primary_le20_pct) }}{% else %}{{ _("No single-grade-group primary classes") }}{% endif %}</div></div>
-      <div class="kpi"><div class="k">{{ _("Kindergarten classes") }}</div><div class="v">{{ cs_view.latest.kinder_avg if cs_view.latest.kinder_avg is not none else "—" }}</div><div class="d">{{ _("Average size") }}</div></div>
-      <div class="kpi"><div class="k">{{ _("Grades 4–8 classes") }}</div><div class="v">{{ cs_view.latest.junior_avg if cs_view.latest.junior_avg is not none else "—" }}</div><div class="d">{{ _("1 combined-grade class") if cs_view.latest.combined_classes == 1 else _("{n} combined-grade classes", n=cs_view.latest.combined_classes) }}</div></div>
+      <div class="kpi"><div class="k">{{ _("Average class, {year}", year=cs_view.latest.year) }}</div><div class="v">{{ cs_view.latest.avg_all|num(1) if cs_view.latest.avg_all is not none else "—" }}</div><div class="d">{{ _("{n} classes", n=(cs_view.latest.classes or "—")) }}</div></div>
+      <div class="kpi"><div class="k">{{ _("Grades 1–3 classes") }}</div><div class="v">{{ cs_view.latest.primary_avg|num(1) if cs_view.latest.primary_avg is not none else "—" }}</div><div class="d">{% if cs_view.latest.primary_le20_pct is not none %}{{ _("{p}% have 20 or fewer", p=cs_view.latest.primary_le20_pct) }}{% else %}{{ _("No single-grade-group primary classes") }}{% endif %}</div></div>
+      <div class="kpi"><div class="k">{{ _("Kindergarten classes") }}</div><div class="v">{{ cs_view.latest.kinder_avg|num(1) if cs_view.latest.kinder_avg is not none else "—" }}</div><div class="d">{{ _("Average size") }}</div></div>
+      <div class="kpi"><div class="k">{{ _("Grades 4–8 classes") }}</div><div class="v">{{ cs_view.latest.junior_avg|num(1) if cs_view.latest.junior_avg is not none else "—" }}</div><div class="d">{{ _("1 combined-grade class") if cs_view.latest.combined_classes == 1 else _("{n} combined-grade classes", n=cs_view.latest.combined_classes) }}</div></div>
     </div>
     <div class="card" style="margin-top:16px">
       <h3>{{ _("Grades 1–3 average class size over time") }}</h3>
@@ -408,7 +408,7 @@
       <div class="chart">{{ cs_view.svg|safe }}</div>
       <details class="data-table"><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table>
         <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("All classes") }}</th><th scope="col" class="n">{{ _("Grades 1–3") }}</th><th scope="col" class="n">{{ _("≤ 20") }}</th><th scope="col" class="n">{{ _("Kindergarten") }}</th><th scope="col" class="n">{{ _("Grades 4–8") }}</th><th scope="col" class="n">{{ _("Board median (1–3)") }}</th><th scope="col" class="n">{{ _("Ontario median (1–3)") }}</th></tr></thead>
-        <tbody>{% for r in s.class_size|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ r.avg_all if r.avg_all is not none else "—" }}</td><td class="n">{{ r.primary_avg if r.primary_avg is not none else "—" }}</td><td class="n">{{ (r.primary_le20_pct|string ~ "%") if r.primary_le20_pct is not none else "—" }}</td><td class="n">{{ r.kinder_avg if r.kinder_avg is not none else "—" }}</td><td class="n">{{ r.junior_avg if r.junior_avg is not none else "—" }}</td><td class="n">{{ r.primary_board_median if r.primary_board_median is not none else "—" }}</td><td class="n">{{ r.primary_province_median if r.primary_province_median is not none else "—" }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for r in s.class_size|reverse %}<tr><th scope="row" class="yr">{{ r.year }}</th><td class="n">{{ r.avg_all|num(1) if r.avg_all is not none else "—" }}</td><td class="n">{{ r.primary_avg|num(1) if r.primary_avg is not none else "—" }}</td><td class="n">{{ pct(r.primary_le20_pct) }}</td><td class="n">{{ r.kinder_avg|num(1) if r.kinder_avg is not none else "—" }}</td><td class="n">{{ r.junior_avg|num(1) if r.junior_avg is not none else "—" }}</td><td class="n">{{ r.primary_board_median|num(1) if r.primary_board_median is not none else "—" }}</td><td class="n">{{ r.primary_province_median|num(1) if r.primary_province_median is not none else "—" }}</td></tr>{% endfor %}</tbody>
       </table></div></details>
       <p class="small muted" style="margin:8px 0 0">{{ _("Averages are computed by this site from the class list ({source}). Before 2014-15 the list only covers primary classes, so “All classes” starts then. Classes are matched to this school by name.", source=cs_view.latest.source_id) }}{% if fv.cs_status.unresolved_years %} {{ _("Years with no figure ({years}) are years a same-named school in the board made the list ambiguous.", years=fv.cs_status.unresolved_years|join(", ")) }}{% endif %}</p>
     </div>
@@ -434,7 +434,7 @@
         <tbody>
         {% for c in context_rows %}
           <tr role="row"><th scope="row" role="rowheader" style="font-weight:550">{{ _(c.label) }}<div class="small muted" style="font-weight:400">{{ _(c.definition) }}</div></th>
-            <td class="n" role="cell" data-label="{{ _('This school') }}">{% if c.value is not none %}{{ c.value }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(c.code)) }}">{{ c.code }}</span>{% endif %}</td>
+            <td class="n" role="cell" data-label="{{ _('This school') }}">{% if c.value is not none %}{{ c.value|num }}{{ pc }}{% else %}<span class="code" title="{{ _(code_text(c.code)) }}">{{ c.code }}</span>{% endif %}</td>
             <td class="n" role="cell" data-label="{{ _('Board median') }}">{{ pct(c.board_median) }}</td><td class="n" role="cell" data-label="{{ _('Ontario median') }}">{{ pct(c.province_median) }}</td></tr>
         {% endfor %}
         </tbody>
@@ -537,7 +537,7 @@
     <div class="card">
       <h2 style="font-size:1.2rem">{{ icon("pin", "card-ic") }}{{ _("Other {level} schools nearby", level=_(s.level)) }}</h2>
       <ul class="list">{% for n in s.nearby %}
-        <li><a class="row-link" href="{{ u('/school/' ~ n.bsid ~ '/') }}"><span class="pin sys-{{ n.system }}"></span><span class="main"><span class="t">{{ n.name }}</span><span class="s" style="display:block">{{ n.board_name }} · {{ _(n.language) }}</span>{% set nb = nearby_badges.get(n.bsid) %}{% if nb %}<span class="prog-badges">{% for b in nb %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span><span class="side">{{ n.km }} {{ _("km") }}</span></a></li>
+        <li><a class="row-link" href="{{ u('/school/' ~ n.bsid ~ '/') }}"><span class="pin sys-{{ n.system }}"></span><span class="main"><span class="t">{{ n.name }}</span><span class="s" style="display:block">{{ n.board_name }} · {{ _(n.language) }}</span>{% set nb = nearby_badges.get(n.bsid) %}{% if nb %}<span class="prog-badges">{% for b in nb %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span><span class="side">{{ n.km|num(1) }} {{ _("km") }}</span></a></li>
       {% endfor %}</ul>
       <p class="small muted" style="margin:6px 0 0">{{ _("Straight-line distances. The closest school is not always the one that serves an address.") }}</p>
     </div>
@@ -561,7 +561,7 @@
     <p class="block-intro">{{ _h('Every number on this page comes from one of these public files. Codes such as <span class="code">N/R</span> are explained in <a href="{url}">How it works</a>. The date shown for each file is when we downloaded it, not how current its information is: each title says the period it describes.', url=u('/methodology/#codes')) }}</p>
     {{ source_groups(s.sources) }}
     {% if info.collected %}<p class="small muted" style="margin:14px 0 0">{{ _("Attendance, program, support and planning information: {board}’s own pages, linked next to each item and checked {checked}.", board=info.board_name, checked=info.checked) }}</p>{% endif %}
-    {% if s.geocoded %}<p class="small muted" style="margin:14px 0 0">{{ _h('<strong>Location found by address search.</strong> {note} Its address was matched with the <a href="{url}" rel="noopener">Natural Resources Canada Geolocation Service</a> ({precision}).', note=(s.coord_note if s.coord_note else _("No source year had coordinates for this school.")), url="https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/geolocation-service", precision=_(s.geocode_precision|lower|replace("_", " "))) }}</p>{% endif %}
+    {% if s.geocoded %}<p class="small muted" style="margin:14px 0 0">{{ _h('<strong>Location found by address search.</strong> {note} Its address was matched with the <a href="{url}" rel="noopener">Natural Resources Canada Geolocation Service</a> ({precision}).', note=(_("The Ministry’s coordinates for this school were {km} km outside its postal area, so it is placed by its street address instead.", km=s.coord_off_km) if s.coord_off_km is not none else s.coord_note if s.coord_note else _("No source year had coordinates for this school.")), url="https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/geolocation-service", precision=_(s.geocode_precision|lower|replace("_", " "))) }}</p>{% endif %}
     <h3 style="margin-top:24px">{{ _("Check it yourself") }}</h3>
     <div class="chips">
       <a class="chip" href="{{ s.links.eqao }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("EQAO school results") }}</a>
