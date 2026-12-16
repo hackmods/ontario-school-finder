@@ -1835,8 +1835,12 @@ class Site:
                 missing.append({"number": num, "name": board["name"]})
                 continue
             first = next((r for r in recs if (r.get("facts") or {}).get("entry_grades")), recs[0])
-            fi.append({"number": num, "name": board["name"], "grades": family.grade_words(grades), "url": first.get("url"), "title": first.get("title"),
+            fi.append({"number": num, "name": board["name"], "grades": family.grade_words(grades),
+                       "codes": grades, "start": family.GRADE_ORDER.index(grades[0]), "url": first.get("url"), "title": first.get("title"),
                        "verified": first.get("verified") or b.get("checked")})
+        published_grades = {code for row in fi for code in row["codes"]}
+        fi_filters = [(code, family.grade_words([code])) for code in family.GRADE_ORDER if code in published_grades]
+        fi_multiple = sum(len(row["codes"]) > 1 for row in fi)
         collected = set(self.info.boards)
         not_collected = [{"number": b["number"], "name": b["name"]} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"]))
                          if b["number"] not in collected and b.get("language") == "English" and len(b["schools"]) > 3]
@@ -1888,6 +1892,7 @@ class Site:
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
+                        fi_filters=fi_filters, fi_multiple=fi_multiple,
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),

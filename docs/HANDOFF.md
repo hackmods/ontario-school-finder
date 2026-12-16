@@ -33,7 +33,7 @@ The [entry-grade guide](https://ontarioschoolfinder.ca/guides/french-immersion-b
 
 On the live English page, 44 boards share a four-column table. At 1440 px wide it uses about 725 px. At 390 px the table measures 470 px in a 356 px container. The reader has to scroll sideways to read sources and dates. There is no board filter.
 
-For a future guide update, add section links, put a board-name filter beside the entry-grade heading, widen the table on desktop and stack labelled fields on phones. Retain the board links, multiple entry grades, verification dates and the two distinct groups for missing and unread evidence. Preserve the existing hashes and no-script table in both languages. The shared search box styling is fixed in PR 80. The guide layout review is advisory.
+PR 80 adds section links, a board-name filter and grade chips from the source records, a wide desktop table and labelled rows on phones. It preserves board links, multiple entry grades, verification dates, original section hashes and separate groups for missing and unread records. The shared search box now has a single outline. Run `npx playwright test tests/e2e/fi-guide.spec.js` to check both languages, including no-script use. The initial coverage counts are 44 boards with entry grades, including 13 with several, 20 without published grades and seven awaiting review. Refreshes compute the counts from source data.
 
 ## Colleges and universities (2026-12-08)
 

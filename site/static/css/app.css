@@ -1768,3 +1768,34 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
   [data-ps-remove], [data-ps-clear], [data-ps-print], [data-ps-save], .ps-save, .ps-pager { display: none !important; }
   .ps-saved-list a::after { content: " (" attr(href) ")"; font-size: .82em; }
 }
+
+/* French Immersion guide. Keep the two sort controls accessible above narrow rows. */
+.fi-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 14px; }
+.fi-controls .search { flex: 1 1 270px; max-width: 420px; }
+.fi-controls .chips { flex: 1 1 640px; gap: 6px; }
+.fi-controls [role=status] { flex-basis: 100%; color: var(--ink-2); font-size: .92rem; }
+.fi-controls [role=status]:empty { display: none; }
+.fi-wrap { max-height: none; }
+.fi-table { table-layout: fixed; width: 100%; }
+.fi-table thead th:nth-child(1) { width: 28%; }
+.fi-table thead th:nth-child(2) { width: 26%; }
+.fi-table thead th:nth-child(4) { width: 17%; }
+.fi-table td, .fi-table tbody th { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.fi-table td:nth-child(2) { font-weight: 600; }
+.fi-other { margin-top: 32px; }
+.fi-other h3 { margin-bottom: 8px; }
+.fi-explain .card p { margin: 0; }
+@media screen and (max-width: 760px) {
+  .fi-controls .search { max-width: none; }
+  .fi-wrap { overflow: visible; }
+  .fi-table, .fi-table thead, .fi-table tbody { display: block; }
+  .fi-table thead tr { display: flex; gap: 12px; padding: 0 14px; }
+  .fi-table thead th[data-sort] { position: static; flex: 1; width: auto; }
+  .fi-table thead th:not([data-sort]) { display: none; }
+  .fi-table thead button { justify-content: center; padding: 8px 0; }
+  .fi-table tbody tr { display: block; padding: 14px; border-bottom: 1px solid var(--line); }
+  .fi-table tbody th, .fi-table tbody td { position: static; display: block; padding: 4px 0; border: 0; max-width: none; background: transparent; }
+  .fi-table tbody th { font-size: 1rem; }
+  .fi-table td::before { content: attr(data-label) " · "; color: var(--ink-3); font-size: .86rem; font-weight: 500; }
+}
+@media print { .fi-controls { display: none; } }
