@@ -58,6 +58,7 @@ def test_exactly_one_sheet_named_for_a_month_is_expected():
 def test_cells_are_stripped_and_credential_labels_normalised():
     _, rows = cp.parse(_wb([_row(cred="Ontario College Advanced Diploma "), _row(cred="Ontario College Diploma"),
                             _row(cred="Baccalaureate Degree"), _row(cred="Masters Degree")]), "t")
+    assert rows[0]["credential_original"] == "Ontario College Advanced Diploma"
     assert [r["credential"] for r in rows] == ["Advanced Diploma", "Diploma", "Bachelor's degree (Baccalaureate)", "Master's degree"]
     assert set(rows[0]) >= {"mtcu", "aps_title", "credential_fr", "cip", "stem_bhase", "non_credit"}
     assert cp.CREDENTIAL_ORDER == ["Certificate", "Diploma", "Advanced Diploma", "Graduate Certificate",

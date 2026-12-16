@@ -56,7 +56,36 @@ def validate_links(owners, campuses, offerings, intakes, relationships):
         seen.add(key)
 
 
-def build(institutions, programs, sources, manifest, *, offerings=(), intakes=(), relationships=()):
+def academic_programs(programs, owners, associations):
+    """Use one provisional identity per approval until the college documents a shared program.
+
+    An association names a permanent anchor approval and a second approval of the same
+    college. Both public approval URLs survive grouping. A title or shared CIP is never proof.
+    """
+    anchors = {}
+    for item in associations:
+        _evidence(item)
+        key, anchor = item["approval_id"], item["anchor_id"]
+        if key in anchors or key == anchor or key not in owners or owners[key] != owners.get(anchor):
+            raise ValueError("Ambiguous academic program association")
+        anchors[key] = anchor
+    if set(anchors) & set(anchors.values()):
+        raise ValueError("A program anchor cannot itself point to another approval")
+    groups = {}
+    for rows in programs["colleges"].values():
+        for row in rows:
+            if row["non_credit"]:
+                continue
+            key = row["approval_id"]
+            program_id = "program-" + anchors.get(key, key).removeprefix("approval-")
+            group = groups.setdefault(program_id, dict(institution_id=owners[key], approvals=[]))
+            group["approvals"].append(key)
+    for group in groups.values():
+        group["approvals"].sort()
+    return groups
+
+
+def build(institutions, programs, sources, manifest, *, offerings=(), intakes=(), relationships=(), associations=()):
     """Join the public projections by permanent identifiers, without title matching."""
     version = programs["identity_snapshot"]["source"]["cip_version"]
     if version != "2021":
@@ -64,7 +93,8 @@ def build(institutions, programs, sources, manifest, *, offerings=(), intakes=()
     campuses = {c["campus_id"]: i["id"] for i in institutions for c in i["campuses"]}
     owners = {p["approval_id"]: i for i, rows in programs["colleges"].items() for p in rows if not p["non_credit"]}
     validate_links(owners, campuses, offerings, intakes, relationships)
-    versions, metrics = {}, []
+    groups = academic_programs(programs, owners, associations)
+    versions, metrics, resources = {}, [], []
     seen = set()
 
     def register(sid):
@@ -91,6 +121,11 @@ def build(institutions, programs, sources, manifest, *, offerings=(), intakes=()
                             calculation="published" if unit == "program_enrolments" else "sum_visible_cells"))
 
     for inst in institutions:
+        if fees := inst.get("fees"):
+            for key, purpose in (("url", "fees"), ("intl_url", "international"), ("calculator_url", "calculator")):
+                if fees.get(key):
+                    resources.append(dict(institution=inst["id"], purpose=purpose, url=fees[key],
+                                          read=fees["read"], checked_on=fees["checked_on"]))
         sid = inst["enrolment_source"]
         register(sid)
         population = "full_time_fall" if inst["type"] == "college" else "fall"
@@ -107,4 +142,6 @@ def build(institutions, programs, sources, manifest, *, offerings=(), intakes=()
                 observe(inst["id"], psis["source_id"], psis["year"], cohort, "fall", "program_enrolments",
                         psis[cohort], psis[cohort + "_why"])
     return dict(schema_version=1, approval_revision=programs["identity_snapshot"]["revision"],
-                sources=versions, observations=metrics, offerings=offerings, intakes=intakes, relationships=relationships)
+                sources=versions, observations=metrics, fee_resources=resources,
+                academic_programs=groups, associations=associations, offerings=offerings,
+                intakes=intakes, relationships=relationships)

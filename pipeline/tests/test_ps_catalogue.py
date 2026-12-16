@@ -71,3 +71,16 @@ def test_delivery_evidence_stays_with_its_campus_term_and_authority():
         check(links=(dict(career, relationship="recognized"),))
     with pytest.raises(ValueError):
         check(links=(career, career))
+
+
+def test_program_associations_require_same_college_and_direct_proof():
+    owners = {"approval-1": "A", "approval-2": "A", "approval-3": "B"}
+    programs = dict(colleges={"A": [dict(approval_id=k, aps_title="Nursing", non_credit=False)
+                                   for k in ("approval-1", "approval-2")]})
+    assert len(ps_catalogue.academic_programs(programs, owners, [])) == 2
+    link = dict(publisher="College", url="https://example.ca", reviewed="2026-12-01",
+                approval_id="approval-2", anchor_id="approval-1")
+    assert ps_catalogue.academic_programs(programs, owners, [link])["program-1"]["approvals"] == ["approval-1", "approval-2"]
+    for other in [dict(link, anchor_id="approval-3"), dict(link, url=""), dict(link, anchor_id="approval-2")]:
+        with pytest.raises(ValueError):
+            ps_catalogue.academic_programs(programs, owners, [other])

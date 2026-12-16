@@ -47,7 +47,7 @@ NA_CODE = "NA"
 STEM_BHASE = {"STEM", "BHASE"}
 SHEET_RE = re.compile(r"^([A-Za-z]+)_(\d{4})$")
 CIP_RE = re.compile(r"^\d{2}\.\d{4}$")
-FIELDS = ("mtcu", "mtcu_title", "mtcu_title_fr", "aps", "aps_title", "credential", "credential_fr", "cip", "cip_title",
+FIELDS = ("mtcu", "mtcu_title", "mtcu_title_fr", "aps", "aps_title", "credential", "credential_original", "credential_fr", "cip", "cip_title",
           "cip_title_fr", "stem_bhase", "non_credit")
 
 
@@ -123,7 +123,7 @@ def parse(wb, source_id: str) -> tuple[str, list[dict]]:
         if mtcu == NA_CODE:
             mtcu, mtcu_en, mtcu_fr = None, None, None
         rows.append({"college": code, "mtcu": mtcu, "mtcu_title": mtcu_en, "mtcu_title_fr": mtcu_fr or None, "aps": aps,
-                     "aps_title": aps_title, "credential": CREDENTIALS[cred], "credential_fr": cred_fr or None, "cip": cip,
+                     "aps_title": aps_title, "credential": CREDENTIALS[cred], "credential_original": cred, "credential_fr": cred_fr or None, "cip": cip,
                      "cip_title": cip_en, "cip_title_fr": cip_fr or None, "stem_bhase": stem, "non_credit": non_credit})
     return year, rows
 
