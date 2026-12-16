@@ -108,6 +108,55 @@ def geocode(address: str, city: str | None, postal: str | None, outline, towns: 
 
 
 # ---------------------------------------------------------------------------
+# Points checked against the street address (pipeline/school-points.json)
+# ---------------------------------------------------------------------------
+
+POINT_FIXES = config.PIPELINE / "school-points.json"
+POINT_FIX_SAME_KM = 0.3  # the Ministry's point is this close to the address again: the fix is no longer needed
+
+
+def load_point_fixes(path=POINT_FIXES) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))["schools"] if path.exists() else {}
+
+
+def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    import math
+    r = math.pi / 180
+    return 6371 * math.hypot((b[1] - a[1]) * r * math.cos((a[0] + b[0]) / 2 * r), (b[0] - a[0]) * r)
+
+
+def fix_points(schools: list[dict], fixes: dict) -> tuple[list[dict], list[dict]]:
+    """Move the schools whose Ministry point is far from their own street address to that address.
+
+    Each fix in pipeline/school-points.json was found with Statistics Canada's National Address Register (the
+    school's address matched exactly, more than 1 km from its Ministry point) and confirmed with the Natural Resources
+    Canada geolocator (its answer for the same address, within 300 m of the register's point). A fix applies only
+    while the Ministry still lists the address that was checked and its point is still away from it; otherwise it is
+    reported as no longer needed, to be dropped. Schools placed by the geolocator already (no Ministry point) are
+    left alone. Returns (moved, stale)."""
+    moved, stale = [], []
+    for s in schools:
+        fix = fixes.get(s["bsid"])
+        if not fix or s["geocoded"]:
+            continue
+        if geocoding.simple(s["address"]) != geocoding.simple(fix["address"]):
+            stale.append({"bsid": s["bsid"], "name": s["name"], "why": f"its address is now {s['address']!r}, not {fix['address']!r}"})
+            continue
+        to = (fix["lat"], fix["lon"])
+        off = _km((s["lat"], s["lon"]), to)
+        if off < POINT_FIX_SAME_KM:
+            stale.append({"bsid": s["bsid"], "name": s["name"], "why": f"the Ministry's point is now {round(off * 1000)} m from the address"})
+            continue
+        moved.append({"bsid": s["bsid"], "name": s["name"], "off_km": round(off, 2), "from": [s["lat"], s["lon"]], "to": list(to),
+                      "register": fix["register"], "geolocator": fix["geolocator"]})
+        s.update(lat=to[0], lon=to[1], geocoded=True, geocode_precision=fix["precision"], coord_source=sources.NAR_RESOURCE["id"],
+                 coord_fix="address", coord_off_km=round(off, 1), coord_agree_m=fix["agree_m"],
+                 coord_note=f"The Ministry's coordinates for this school were {round(off, 1)} km from its street address, "
+                            "so it is placed at that address instead.")
+    return moved, stale
+
+
+# ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
 
@@ -429,6 +478,11 @@ def _build(clean: bool = False) -> dict:
     rep.missing_coords = {"from_earlier_years": coord_fallback["earlier_year"], "geocoded": coord_fallback["geocoded"], "excluded": excluded}
     by_id = {s["bsid"]: s for s in schools}
     log(f"{len(schools)} schools ({len(excluded)} excluded)")
+    # Some Ministry points are inside the right postal area but well away from the school's own street address
+    # (4 Ross Street, Smiths Falls, sat 1.7 km off). Those checked against the address register and the geolocator
+    # are moved before anything is measured from them (pipeline/school-points.json, fix_points).
+    rep.point_fixes, rep.point_fixes_stale = fix_points(schools, load_point_fixes())
+    log(f"{len(rep.point_fixes)} school points moved to their street address ({len(rep.point_fixes_stale)} fixes no longer needed)")
 
     # ---------------- geography ----------------
     log("geography: FSA join")
