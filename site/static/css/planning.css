@@ -10,7 +10,7 @@
 .plan-filters label { min-width: 0; font-weight: 650; font-size: .94rem; }
 .plan-filters select { width: 100%; margin-top: 6px; min-height: 46px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-1); padding: 8px; font: inherit; font-weight: 400; }
 [data-dates-list] { display: grid; gap: 14px; }
-.plan-event { display: grid; gap: 10px 26px; }
+.plan-event { display: grid; gap: 10px 26px; align-items: baseline; }
 .plan-event time { font-size: 1.13rem; font-weight: 750; color: var(--brand); }
 .plan-event :is(h3,p) { margin: 0 0 6px; }
 .plan-event p:last-child, .plan-event p:empty { margin: 0; }
@@ -22,7 +22,13 @@
 .plan-check input { width: 22px; height: 22px; accent-color: var(--brand); }
 .plan-details { font-size: .92rem; line-height: 1.5; margin-top: 10px; }
 .plan-details p { margin: 5px 0; }
-.plan-details time { font-weight: 700; }
+.plan-details .plan-reminder { display: grid; gap: 2px 14px; align-items: baseline; border-top: 1px solid var(--line); padding: 8px 0; margin: 0; }
+.plan-reminder time { font-weight: 700; color: var(--brand); }
+.plan-details time, .plan-event time { font-variant-numeric: tabular-nums; }
+.plan-reminder small { display: block; color: var(--ink-2); }
+@media (min-width: 700px), print {
+  .plan-details .plan-reminder { grid-template-columns: 12em minmax(0, 1fr); }
+}
 @media (min-width: 700px) { .plan-event { grid-template-columns: 200px 1fr; } }
 @media (max-width: 570px) {
   .ps-saved-list .row-wrap { display: grid; grid-template-columns: 36px minmax(0, 1fr); }

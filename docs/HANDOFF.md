@@ -17,6 +17,12 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## University discovery and planning review (2026-12-16)
+
+The [Tier 3A and 3B review](plans/postsecondary-3ab-review-2026-12-16.md) records the verified coverage, remaining data needs and acceptance examples. Start with the five college homepage fallbacks, then application coverage by pathway and a small verified program and intake pilot. The original Tier 3C and 3D work stays separate.
+
+Keep field counts in sync with the profile, including lower bounds. Run `tests/e2e/ps-alignment.spec.js` alongside the discovery, calendar and guidance report tests after editing profiles, numeric typography, filters or translations. Human review remains open for French wording, screen readers and physical print.
+
 ## Guidance and application dates (2026-12-16)
 
 Tier 3B adds [application dates](../site/post-secondary/application-dates.json) to the postsecondary hub and the local shortlist. The next item in the [plan](plans/postsecondary-explorer-2026-12-15.md) is **3C, costs and aid**.

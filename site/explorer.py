@@ -61,7 +61,7 @@ def university_pages(site, hub, paths):
             uni["count"] += 1
             group = groups.setdefault(path, dict(path=path, code=row["code"], title=row[lang],
                                                 terms=[row["en"], row["fr"]], members=[]))
-            group["members"].append(uni)
+            group["members"].append(dict(uni, enrolment=row))
             group["source"] = uni["source"]["landing"]
         for row in inst["non_degree"]:
             programs.append(dict(row, university=uni, field=row[lang], source=site.sources[row["source_id"]]))
@@ -158,7 +158,9 @@ def render(site):
     ]
     dates = _("Postsecondary application dates")
     options = sorted([dict(id=i["id"], name=site.ps_name(i), sector=i["type"],
-                           url=i.get("admissions_url") or i["website"]) for i in site.ps.values()],
+                           url=i.get("admissions_url") or i["website"],
+                           link_label=_("Admissions at {name}", name=site.ps_name(i)) if i.get("admissions_url")
+                           else _("{name} website", name=site.ps_name(i))) for i in site.ps.values()],
                      key=lambda x: alpha(x["name"]))
     calendar = dict(events=site.application_dates, options=options,
                     intakes=sorted({r["intake"] for r in site.application_dates}),

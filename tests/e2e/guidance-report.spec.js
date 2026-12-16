@@ -97,6 +97,18 @@ test("planning pages remain readable in English and French at the supported widt
       for (const width of [375, 768, 1280, 1920, 2560]) {
         await page.setViewportSize({ width, height: 960 });
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+        if (width >= 700) {
+          const rows = page.locator(route === "dates" ? ".plan-event" : ".plan-reminder");
+          const offsets = await rows.evaluateAll((items) => items.map((row) => {
+            const top = (el) => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              return range.getClientRects()[0].top;
+            };
+            return Math.abs(top(row.querySelector("time")) - top(row.querySelector("h3, a")));
+          }));
+          expect(Math.max(0, ...offsets)).toBeLessThanOrEqual(1);
+        }
         if (width === (prefix ? 375 : 1280)) {
           await page.screenshot({ path: "evidence/planning-" + route + "-" + width + ".png" });
         }

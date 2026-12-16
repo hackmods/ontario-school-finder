@@ -1,4 +1,5 @@
 {
+  "Only application service dates match these filters. Check with the institution for program deadlines.": "Seules les dates des services d’admission correspondent à ces filtres. Vérifiez les dates limites de votre programme auprès de l’établissement.",
   "Application dates": "Dates d’admission",
   "Which dates apply to me?": "Quelles dates me concernent?",
   "Find upcoming dates for Ontario colleges and universities. Equal consideration gives applications the same review priority. Some programs continue accepting applications afterwards.": "Trouvez les dates à venir pour les collèges et les universités de l’Ontario. L’égalité de traitement assure la même priorité aux demandes reçues à temps. Certains programmes acceptent encore des demandes après cette date.",
@@ -53,7 +54,6 @@
   "Dates use Toronto time. Check the official source for cut-off times and your offer for personal deadlines.": "Les dates suivent l’heure de Toronto. Vérifiez l’heure limite à la source officielle et vos échéances personnelles dans votre offre.",
   "Download dates (.ics)": "Télécharger les dates (.ics)",
   "Print dates": "Imprimer les dates",
-  "Institution admissions": "Service d’admission",
   "A response may be an offer, a refusal or a deferral.": "La réponse peut être une offre, un refus ou un report.",
   "Your offer gives the actual deadline. You can accept earlier.": "Votre offre indique la date limite réelle. Vous pouvez l’accepter plus tôt.",
   "Check application and offer dates by intake, applicant group and institution.": "Consultez les dates des demandes et des offres par session, groupe de candidats et établissement.",

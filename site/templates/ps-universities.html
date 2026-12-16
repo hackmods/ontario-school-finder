@@ -70,15 +70,17 @@
   <h2>{{ _("Universities") if group else _("University websites") }} <span class="badge">{{ universities|length }}</span></h2>
   <p class="block-intro">{{ _("Historical enrolment covers undergraduate and graduate students. We omit unpublished counts and unknown fields. A missing university may still teach the subject.") }}</p>
   {{ search("university-q", _("Find a university")) }}
-  <div class="ps-grid">
+  <div class="ps-grid{% if group %} ps-by-field{% endif %}">
     {% for uni in universities %}
     {% set inst = uni.inst %}
     <article class="card" data-university="{{ inst.id }}" data-filter-item="{{ uni.name }} {{ inst.name }} {{ inst.aliases|join(' ') }}">
       <h3><a href="{{ u(uni.path) }}">{{ uni.name }}</a></h3>
-      {% if uni.count %}
-      <p><a href="{{ uni.source.landing }}">{% if group %}{{ _("Students enrolled in {year}", year=uni.year) }}{% else %}{{ _("Fields with published counts in {year} · {n}", year=uni.year, n=uni.count) }}{% endif %}</a></p>
-      {% else %}<p>{{ _("No published field counts") }}</p>{% endif %}
-      {% if not group %}
+      {% if group %}
+        {% set field = uni.enrolment %}
+        <p><a class="tnum" href="{{ uni.source.landing }}">{{ _("At least {n} students in {year}", n=field.n|num, year=uni.year) if field.note == "at_least" else _("{n} students in {year}", n=field.n|num, year=uni.year) }}</a></p>
+      {% else %}
+        {% if uni.count %}<p><a href="{{ uni.source.landing }}">{{ _("Fields with published counts in {year} · {n}", year=uni.year, n=uni.count) }}</a></p>
+        {% else %}<p>{{ _("No published field counts") }}</p>{% endif %}
         {% if inst.non_degree %}<p><a href="{{ u(non_degree) }}#{{ inst.id }}">{{ _("Non-degree programs") }} · {{ inst.non_degree|length }}</a></p>
         {% else %}<p class="small muted">{{ _("Outside the non-degree list") }}</p>{% endif %}
       {% endif %}

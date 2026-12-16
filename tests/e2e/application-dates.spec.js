@@ -43,7 +43,10 @@ test.describe("reviewed 2027 application dates", () => {
     await expect(event(page, "ocas-fall-application-opening-2027-09")).toHaveCount(0);
 
     await field(page, "sector").selectOption("university");
+    await field(page, "institution").selectOption("brock-university");
+    await expect(page.locator("[data-central-only]")).toBeVisible();
     await field(page, "institution").selectOption("university-of-waterloo");
+    await expect(page.locator("[data-central-only]")).toBeHidden();
     await field(page, "intake").selectOption("2027-09");
     const waterlooAndOuac = upcoming.filter(({ source }) => CYCLE.sources[source].sector === "university");
     await expectEvents(page, waterlooAndOuac);
@@ -52,6 +55,7 @@ test.describe("reviewed 2027 application dates", () => {
     await expectEvents(page, waterlooAndOuac.filter(({ group }) => group === "group-a"));
     await field(page, "audience").selectOption("group-b");
     await expectEvents(page, []);
+    await expect(page.locator("[data-central-only]")).toBeHidden();
     await expect(page.locator("#dates-empty")).toBeVisible();
     await expectOfficialLinks(page.locator("#dates-empty"));
 
@@ -118,6 +122,19 @@ test.describe("reviewed 2027 application dates", () => {
 });
 
 for (const prefix of ["", "/fr"]) {
+  test(`institution link describes its actual destination (${prefix || "en"})`, async ({ page }) => {
+    const institutions = require("../../site/data/post-secondary.json").institutions;
+    await page.goto(prefix + DATES);
+    const link = page.locator("[data-dates-admissions]");
+    for (const entry of institutions.filter((i) => !i.admissions_url || i.id === "university-of-waterloo")) {
+      await field(page, "institution").selectOption(entry.id);
+      await expect(link).toHaveAttribute("href", entry.admissions_url || entry.website);
+      await expect(link).toContainText(entry.admissions_url ? /Admissions/ : /website|Site Web/);
+    }
+    await page.locator("[data-dates-reset]").click();
+    await expect(link).toBeHidden();
+  });
+
   test.describe(`official dates fallback with scripts disabled (${prefix || "/en"})`, () => {
     test.use({ javaScriptEnabled: false });
 
