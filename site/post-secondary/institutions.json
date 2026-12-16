@@ -1013,7 +1013,7 @@
    "language": null,
    "language_source": null,
    "website": "https://www.confederationcollege.ca/",
-   "admissions_url": null,
+   "admissions_url": "https://www.confederationcollege.ca/apply/",
    "fees_url": "https://www.confederationcollege.ca/registration/tuition-fees/",
    "fees_intl_url": "https://www.confederationcollege.ca/international-education/tuition-fees/",
    "fees_read": "2026-12-15",
@@ -1097,7 +1097,14 @@
      "source": null
     }
    ],
-   "fees_calculator_url": null
+   "fees_calculator_url": null,
+   "admissions_source": {
+    "url": "https://www.confederationcollege.ca/apply/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16"
+   }
   },
   {
    "id": "durham-college",
@@ -1386,7 +1393,7 @@
    "language": null,
    "language_source": null,
    "website": "https://www.georgebrown.ca/",
-   "admissions_url": null,
+   "admissions_url": "https://www.georgebrown.ca/apply/how-to-apply",
    "fees_url": "https://www.georgebrown.ca/apply/tuition-fees-and-costs",
    "fees_intl_url": "https://www.georgebrown.ca/international/tuition-fees-related-costs",
    "fees_read": "2026-12-15",
@@ -1488,7 +1495,14 @@
      "source": null
     }
    ],
-   "fees_calculator_url": null
+   "fees_calculator_url": null,
+   "admissions_source": {
+    "url": "https://www.georgebrown.ca/apply/how-to-apply",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16"
+   }
   },
   {
    "id": "georgian-college",
@@ -1769,7 +1783,7 @@
    "language": null,
    "language_source": null,
    "website": "https://www.collegelacite.ca/",
-   "admissions_url": null,
+   "admissions_url": "https://www.collegelacite.ca/faire-demande-admission",
    "fees_url": null,
    "fees_intl_url": "https://www.collegelacite.ca/en/web/lcc/international",
    "fees_read": "2026-12-15",
@@ -1796,7 +1810,14 @@
      }
     }
    ],
-   "fees_calculator_url": null
+   "fees_calculator_url": null,
+   "admissions_source": {
+    "url": "https://www.collegelacite.ca/faire-demande-admission",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16"
+   }
   },
   {
    "id": "lambton-college",

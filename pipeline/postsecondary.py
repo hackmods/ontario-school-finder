@@ -447,14 +447,15 @@ def _university_link_problems(inst: dict, today: str) -> list[str]:
         if src is None:
             continue
         where = f"{inst['id']}.{key}"
-        if inst["type"] != "university" or _source_ok(src, today) or "energy" in src or not src.get("checked_by"):
-            problems.append(f"{where}: expected a dated university link confirmed by two readers")
+        if ((key == "academic_resource" and inst["type"] != "university") or _source_ok(src, today)
+                or "energy" in src or not src.get("checked_by")):
+            problems.append(f"{where}: expected a dated institution link confirmed by two readers")
             continue
         host = urlsplit(inst["website"]).hostname or ""
         url = urlsplit(src["url"])
         domain = host.removeprefix("www.")
         if url.scheme != "https" or not domain or not ("." + (url.hostname or "")).endswith("." + domain):
-            problems.append(f"{where}: expected an HTTPS link on the university domain")
+            problems.append(f"{where}: expected an HTTPS link on the institution domain")
         if key == "academic_resource" and src.get("kind") not in {"calendar", "programs", "archive", "courses", "resources"}:
             problems.append(f"{where}: unknown academic resource type")
         if key == "admissions_source" and src["url"] != inst.get("admissions_url"):

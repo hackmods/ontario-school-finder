@@ -1,6 +1,6 @@
 // Merge hand-read facts that a SECOND reader confirmed into site/post-secondary/institutions.json (docs/PLAYBOOK.md §3).
 //   node scripts/two-reader-merge.mjs university-links first.json second.json --date 2026-12-16
-//   university-links takes both independent readings [{id, kind, url, verdict, read}] on the same day.
+//   institution-links accepts college admissions too. Both link modes take independent readings [{id, kind, url, verdict, read}] on the same day.
 //   node scripts/two-reader-merge.mjs fees       confirmed.json [--date 2026-12-10]
 //   node scripts/two-reader-merge.mjs campus-kpi confirmed.json [--date 2026-12-10]
 // confirmed.json lists ONLY items the second reader confirmed (drop rejected and unverifiable ones first):
@@ -19,8 +19,8 @@ const FILE = path.join(ROOT, "site/post-secondary/institutions.json");
 const [kind, list, ...rest] = process.argv.slice(2);
 const di = rest.indexOf("--date");
 const date = di >= 0 ? rest[di + 1] : new Date().toISOString().slice(0, 10);
-if (!["fees", "campus-kpi", "university-links"].includes(kind) || !list) {
-  console.error("usage: node scripts/two-reader-merge.mjs fees|campus-kpi|university-links first.json [second.json] [--date YYYY-MM-DD]");
+if (!["fees", "campus-kpi", "university-links", "institution-links"].includes(kind) || !list) {
+  console.error("usage: node scripts/two-reader-merge.mjs fees|campus-kpi|institution-links first.json [second.json] [--date YYYY-MM-DD]");
   process.exit(2);
 }
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`--date must be YYYY-MM-DD, found ${date}`);
@@ -33,16 +33,17 @@ const items = JSON.parse(fs.readFileSync(list, "utf8"));
 const who = { read: date, read_by: `agent (first reader, ${date})`, checked_by: `agent (second reader, ${date})`, checked_on: date };
 const https = (u) => u == null || /^https:\/\/\S+$/.test(u);
 
-const checks = kind === "university-links" ? JSON.parse(fs.readFileSync(rest[0], "utf8")) : [];
+const checks = ["university-links", "institution-links"].includes(kind) ? JSON.parse(fs.readFileSync(rest[0], "utf8")) : [];
 const seen = new Set();
 let n = 0;
 for (const it of items) {
   const inst = data.institutions.find((x) => x.id === it.id);
   if (!inst) throw new Error(`no institution with id ${it.id}`);
-  if (kind === "university-links") {
+  if (["university-links", "institution-links"].includes(kind)) {
     const key = it.id + "/" + it.kind;
     const matches = checks.filter((x) => x.id === it.id && x.kind === it.kind);
-    if (inst.type !== "university" || !["calendar", "admissions"].includes(it.kind) || seen.has(key) ||
+    const collegeAdmissions = kind === "institution-links" && inst.type === "college" && it.kind === "admissions";
+    if ((!collegeAdmissions && inst.type !== "university") || !["calendar", "admissions"].includes(it.kind) || seen.has(key) ||
         !it.url || !https(it.url) || matches.length !== 1 || matches[0].url !== it.url ||
         ![it, matches[0]].every((r) => r.verdict === "confirmed" && r.read === date && r.evidence?.trim())) {
       throw new Error(key + ": expected two confirmed, matching readings");
