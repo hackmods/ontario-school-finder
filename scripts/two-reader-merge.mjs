@@ -36,8 +36,8 @@ for (const it of items) {
   const inst = data.institutions.find((x) => x.id === it.id);
   if (!inst) throw new Error(`no institution with id ${it.id}`);
   if (kind === "fees") {
-    if (!https(it.fees_url) || !https(it.fees_intl_url) || !(it.fees_url || it.fees_intl_url)) throw new Error(`${it.id}: needs an https fees_url or fees_intl_url`);
-    Object.assign(inst, { fees_url: it.fees_url ?? null, fees_intl_url: it.fees_intl_url ?? null, fees_read: who.read, fees_read_by: who.read_by, fees_checked_by: who.checked_by, fees_checked_on: who.checked_on });
+    if (!https(it.fees_url) || !https(it.fees_intl_url) || !https(it.fees_calculator_url) || !(it.fees_url || it.fees_intl_url || it.fees_calculator_url)) throw new Error(`${it.id}: needs an https fees_url or fees_intl_url`);
+    Object.assign(inst, { fees_url: it.fees_url ?? null, fees_intl_url: it.fees_intl_url ?? null, fees_calculator_url: it.fees_calculator_url ?? null, fees_read: who.read, fees_read_by: who.read_by, fees_checked_by: who.checked_by, fees_checked_on: who.checked_on });
   } else {
     const c = inst.campuses.find((x) => x.name === it.campus);
     if (!c) throw new Error(`${it.id}: no campus named ${JSON.stringify(it.campus)} (match the record's name exactly; never guess)`);

@@ -95,6 +95,16 @@ def parse(wb, source_id: str) -> tuple[str, list[dict]]:
         r = list(r) + [None] * (len(HEADERS) - len(r))
         where = f"{source_id} row {n}"
         code, mtcu, mtcu_en, mtcu_fr, aps, aps_title, cred, cred_fr, cip, cip_en, cip_fr, stem = (_cell(v) for v in r[:12])
+        # Excel sometimes stores a five-digit identifier as a number. Keep the leading zeros.
+        for index, label in ((1, "MTCU"), (4, "APS")):
+            value = r[index]
+            if isinstance(value, (int, float)):
+                if isinstance(value, bool) or not 0 <= value <= 99999 or int(value) != value:
+                    raise fetch.SchemaChanged(f"{where}: invalid numeric {label} code {value!r}")
+                if index == 1:
+                    mtcu = f"{int(value):05d}"
+                else:
+                    aps = f"{int(value):05d}"
         cip = _cip(r[8], where)
         if cred not in CREDENTIALS:
             raise fetch.SchemaChanged(f"{where}: expected a credential type in {sorted(CREDENTIALS)}, found {cred!r}")
@@ -212,11 +222,11 @@ def write(out_dir: Path, data: dict, records: dict | None = None) -> None:
     with open(out_dir / "downloads" / "college-programs.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["college", "college_id", "mtcu_code", "mtcu_title", "mtcu_title_fr", "aps_code", "aps_title", "credential", "credential_fr",
-                    "cip_code", "cip_title", "cip_title_fr", "stem_bhase", "for_credit",
+                    "cip_code", "cip_title", "cip_title_fr", "stem_bhase", "for_credit", "approval_id",
                     "source"])
         for iid, progs in data["colleges"].items():
             for p in progs:
                 w.writerow([names[iid], iid, p["mtcu"], p["mtcu_title"], p["mtcu_title_fr"] or "", p["aps"], p["aps_title"], p["credential"],
                             p["credential_fr"] or "", p["cip"], p["cip_title"], p["cip_title_fr"] or "", p["stem_bhase"],
-                            "no" if p["non_credit"] else "yes",
+                            "no" if p["non_credit"] else "yes", p["approval_id"],
                             f"Ontario Ministry of Colleges and Universities, list of {src['year']}; Open Government Licence - Ontario"])

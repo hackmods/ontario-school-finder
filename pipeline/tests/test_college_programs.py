@@ -180,3 +180,10 @@ def test_built_data_has_programs_for_every_college_and_no_empty_titles():
         assert sum(d["cip_families"][iid].values()) == sum(1 for p in progs if not p["non_credit"])
     assert {k for f in d["cip_families"].values() for k in f} == set(d["cip_titles"])
     assert all(v["en"] and v["fr"] for v in d["cip_titles"].values())
+
+
+def test_numeric_identifiers_keep_five_digits():
+    _, rows = cp.parse(_wb([_row(aps=1123, mtcu=405)]), "t")
+    assert (rows[0]["aps"], rows[0]["mtcu"]) == ("01123", "00405")
+    with pytest.raises(fetch.SchemaChanged, match="invalid numeric APS"):
+        cp.parse(_wb([_row(aps=12.5)]), "t")
