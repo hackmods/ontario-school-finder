@@ -61,7 +61,7 @@ def university_pages(site, hub, paths):
             uni["count"] += 1
             group = groups.setdefault(path, dict(path=path, code=row["code"], title=row[lang],
                                                 terms=[row["en"], row["fr"]], members=[]))
-            group["members"].append(uni)
+            group["members"].append(dict(uni, enrolment=row))
             group["source"] = uni["source"]["landing"]
         for row in inst["non_degree"]:
             programs.append(dict(row, university=uni, field=row[lang], source=site.sources[row["source_id"]]))

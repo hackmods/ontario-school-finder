@@ -62,8 +62,14 @@ function fillReport() {
       const p = document.createElement("p");
       const link = qs("a", card).cloneNode();
       link.textContent = qs("h3", card).textContent;
-      p.append(qs("time", card).cloneNode(true), " · ", link, " · ", qs(".plan-scope", card).textContent,
-        " · ", qs("[data-checked]", card).textContent);
+      p.className = "plan-reminder";
+      const info = document.createElement("span");
+      const context = document.createElement("small");
+      context.append(qs(".plan-scope", card).textContent, " · ", qs("[data-checked]", card).textContent);
+      info.append(link, context);
+      const note = qs(".plan-note", card).textContent.trim();
+      if (note) info.append(note);
+      p.append(qs("time", card).cloneNode(true), info);
       details.append(p);
     }
     if (!matching.length) {
@@ -95,6 +101,7 @@ function refresh() {
     selected = cards.filter((card) => matches(card, type, school.value));
     calendar.replaceChildren(...selected.map((card) => card.cloneNode(true)));
     qs("#dates-empty").hidden = selected.length > 0;
+    qs("[data-central-only]").hidden = !school.value || !selected.length || selected.some((card) => card.dataset.school);
     printDates.hidden = !selected.length;
   } else {
     selected = fillReport();

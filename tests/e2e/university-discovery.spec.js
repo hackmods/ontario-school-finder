@@ -20,6 +20,14 @@ for (const lang of ["", "/fr"]) {
     await expect(page.locator('.pg-results li[hidden]').first()).toBeAttached();
     await page.locator('main a[href="' + field + '"]').click();
     await expect(page.locator("[data-university]")).toHaveCount(matches.length);
+    for (const uni of matches) {
+      const row = uni.detail.fields.find((f) => f.code === code);
+      const value = page.locator('[data-university="' + uni.id + '"] .tnum');
+      const text = (await value.innerText()).replace(/[\s,]/g, "");
+      expect(text).toContain(String(row.n) + (lang ? "étudiantsen" : "studentsin") + uni.detail.year);
+      expect(/^(Aumoins|Atleast)/.test(text)).toBe(row.note === "at_least");
+      await expect(value).toHaveAttribute("href", /^https?:\/\//);
+    }
     await page.locator("#university-q").fill("unmatched-student-query");
     await expect(page.locator("[data-university]:visible")).toHaveCount(0);
     await expect(page.locator("[data-filter-status]")).not.toBeEmpty();
