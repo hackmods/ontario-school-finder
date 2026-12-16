@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{%- from "_guidance-pathways.html" import guidance_card with context -%}
 {#- A First Nation school: the same address, layout and section names as every school page. Ontario publishes no
     results, enrolment, class sizes or student figures for these schools and nothing is borrowed or estimated:
     sections with nothing to show are left out, never shown blank. See pipeline/first_nation.py. -#}
@@ -140,6 +141,7 @@
         <h3>{{ icon("info", "card-ic") }}{{ _("Language, culture and other programs") }}</h3>
         <p class="muted small" style="margin:0">{{ _("Not collected yet. Ask the school about language and culture programs, land-based learning and other programs it runs.") }}{% if s.website %} {{ _h('The <a href="{url}" rel="noopener">school website</a> may list them.', url=s.website) }}{% endif %}</p>
       </div>
+      {% if s.level in ("secondary", "both") %}{{ guidance_card() }}{% endif %}
       {% if ps_near %}
       <div class="card" id="after-high-school">
         <h3>{{ icon("school", "card-ic") }}{{ _("Colleges and universities nearby") }}</h3>

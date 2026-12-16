@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import addresses, boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_catalogue, ps_discovery, ps_earnings, ps_identity, ps_tuition, report, sources, transitions
+from . import addresses, boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_catalogue, ps_discovery, ps_earnings, ps_identity, ps_tuition, report, sources, transitions, university_non_degree
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -840,6 +840,7 @@ def _build(clean: bool = False) -> dict:
     # colleges and universities: a directory beside the schools (its downloads must also reach the sources table)
     log("colleges and universities")
     ps = postsecondary.build(fsa_gdf, log=log)
+    university_non_degree.attach(ps["institutions"], log=log)
     log("transitions to postsecondary education")
     tr = transitions.build(log=log)
     cprog = college_programs.build(log=log)

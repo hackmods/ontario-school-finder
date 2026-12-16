@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/planning.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ _("Check application and offer dates by intake, applicant group and institution.") }}</p>
+  <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Print a guidance report for your shortlist") }}</a>
+</div></div>
+<section class="block"><div class="wrap">
+  <h2 class="visually-hidden">{{ _("Plan your application") }}</h2>
+  <details class="plan-guide"><summary>{{ _("Which dates apply to me?") }}</summary>
+  <p>{{ _("Find upcoming dates for Ontario colleges and universities. Equal consideration gives applications the same review priority. Some programs continue accepting applications afterwards.") }}</p>
+  <p>{{ _("Central dates apply only to the groups shown. We also list selected dates for Niagara College and the University of Waterloo. Confirm program exceptions directly.") }}</p>
+  <p><a href="https://www.ouac.on.ca/guide/undergrad-guide/">{{ _("Check your OUAC group") }}</a> · {{ _("Group B applicants follow university and program deadlines. There is no single OUAC deadline for this group.") }}</p>
+  </details>
+  {% include "_ps-calendar.html" %}
+  <div data-dates-list></div>
+  <div id="dates-empty" class="note"><div>{{ _("No verified dates to show here. Check the official calendars for your program.") }}
+    <a href="https://www.ouac.on.ca/guide/undergrad-dates/">OUAC</a> · <a href="https://help.ocas.ca/docs/application-process">OCAS</a>
+  </div></div>
+</div></section>
+<section class="block"><div class="wrap">
+  <h2>{{ _("Official calendars") }}</h2>
+  <div class="chips">
+    <a class="chip" href="https://www.ouac.on.ca/guide/undergrad-dates/">OUAC</a>
+    <a class="chip" href="https://help.ocas.ca/docs/application-process">OCAS</a>
+    <a class="chip" href="https://www.niagaracollege.ca/enrolmentservices/dates/">Niagara College</a>
+    <a class="chip" href="https://uwaterloo.ca/future-students/admissions/deadlines">{{ _("University of Waterloo") }}</a>
+    <a class="chip" href="{{ u('/colleges-universities/') }}">{{ _("All colleges and universities") }}</a>
+  </div>
+  <p><a href="{{ u('/guides/after-high-school/') }}">{{ _("After high school") }}</a></p>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/planning.js') }}"></script>{% endblock %}

@@ -58,6 +58,8 @@ way. Written after the December 2026 site audit (plan: `plans/site-audit-2026-12
    the checker differs from the reader.**
 5. Everything not confirmed goes to HANDOFF by name, with the reason.
 
+For university links, pass the two same-day readings to `node scripts/two-reader-merge.mjs university-links first.json second.json --date YYYY-MM-DD`. Both files must identify each URL, institution ID, kind (`calendar` or `admissions`), read date, evidence and confirmed verdict. Set `resource` on the first reading to distinguish a program directory (`programs`), archive (`archive`), course catalogue (`courses`) or resource page (`resources`) from a calendar. Record any manual follow-up in HANDOFF.
+
 Field shapes in use: board info `key_dates[].second_reader` and `school_council.second_reader`; bell times
 `checked_by` + `checked_on`; institutions `fees_url`, `fees_intl_url`, `fees_read`, `fees_read_by`, `fees_checked_by`,
 `fees_checked_on`; partner campus `kpi: {url, read, read_by, checked_by, checked_on, period, employment_rate,

@@ -1,4 +1,4 @@
-"""Check the published college approvals and browse routes against the built inventory."""
+"""Check college approvals and university discovery against their separate source inventories."""
 from collections import Counter, defaultdict
 from html import unescape
 import json
@@ -123,7 +123,59 @@ def _check_sitemaps(errors, dist, origin, approved, browse):
     _exact(errors, "sitemap partitions", checked, set(partitions))
 
 
-def _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions, messages, source):
+def _university_routes(errors, dist, origin, lang, institutions, read, sources):
+    prefix = LANGUAGES[lang]
+    root = HUB + "universities/"
+    non_degree = root + "non-degree/"
+    members = defaultdict(list)
+    classified = {}
+    for iid, inst in institutions.items():
+        if inst["type"] != "university":
+            continue
+        members[root].append(iid)
+        for row in (inst.get("detail") or {}).get("fields", []):
+            if row["code"] != "89" and row["n"] and row["n"] > 0 and row["note"] != "suppressed":
+                members[root + "fields/" + row["code"] + "/"].append(iid)
+        for program in inst["non_degree"]:
+            classified[iid + "/" + program["id"]] = program
+    routes = set(members) | {non_degree}
+    _exact(errors, prefix + root, _html_routes(dist, prefix + root), {prefix + path for path in routes})
+    for path in sorted(routes):
+        html = read(path)
+        _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
+        links = set(_links(html))
+        if UNSUPPORTED_FIELDS.search(html) or _approval_links(links):
+            errors.append(f"{prefix}{path}: unexpected delivery or college approval claim")
+        if path == non_degree:
+            records = re.findall(r'<article [^>]*data-record="([^"]+)"[^>]*>(.*?)</article>', html, re.S)
+            _exact(errors, prefix + path, Counter(key for key, _ in records), Counter(classified.keys()))
+            for key, card in records:
+                row = classified[key]
+                source = sources[row["source_id"]]
+                if (source["landing"] not in _links(card) or source["published"][:4] not in card
+                        or row["cip"] not in card or row[lang] not in unescape(card.replace("<wbr>", ""))):
+                    errors.append(f"{prefix}{path}: missing classification or evidence for {key}")
+            continue
+        cards = re.findall(r'<article [^>]*data-university="([^"]+)"[^>]*>(.*?)</article>', html, re.S)
+        _exact(errors, prefix + path, Counter(iid for iid, _ in cards), Counter(members[path]))
+        if path == root and any(prefix + p not in links for p in routes - {root}):
+            errors.append(f"{prefix}{root}: missing university browse links")
+        for iid, card in cards:
+            inst = institutions[iid]
+            required = {prefix + "/university/" + iid + "/", inst["admissions_url"] or inst["website"]}
+            if inst.get("academic_resource"):
+                required.add(inst["academic_resource"]["url"])
+            detail = inst.get("detail")
+            if detail and any(r["n"] and r["code"] != "89" for r in detail["fields"]):
+                required.add(sources[detail["source_id"]]["landing"])
+                if detail["year"] not in card:
+                    errors.append(f"{prefix}{path}: missing enrolment year for {iid}")
+            if missing := required - set(_links(card)):
+                errors.append(f"{prefix}{path}: missing {iid} links {missing}")
+    return routes
+
+
+def _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions, messages, source, sources):
     prefix = LANGUAGES[lang]
     titles = set()
     internal_links = {}
@@ -179,12 +231,12 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
         if html := read(path):
             _exact(errors, f"{prefix}{path} approval links", _approval_links(_links(html)),
                    Counter(prefix + approval for approval in paths))
-    browse = {HUB, HUB + "coverage/"}
+    browse = {HUB, HUB + "coverage/", HUB + "dates/"}
     for path in sorted(browse):
         if html := read(path):
             _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
             if path == HUB:
-                targets = {prefix + root for root in groups} | {prefix + HUB + "coverage/", prefix + HUB + "shortlist/"}
+                targets = {prefix + root for root in groups} | {prefix + HUB + "coverage/", prefix + HUB + "shortlist/", prefix + HUB + "universities/", prefix + HUB + "dates/"}
                 if missing := targets - set(_links(html)):
                     errors.append(f"{prefix + HUB}: missing hub links {sorted(missing)}")
     if html := read(HUB + "shortlist/"):
@@ -227,6 +279,7 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
         browse.update(tree)
         _exact(errors, f"{prefix}{root} generated browse pages", _html_routes(dist, prefix + root),
                {prefix + path for path in tree})
+    browse.update(_university_routes(errors, dist, origin, lang, institutions, read, sources))
     # Check internal links, including the next-step anchors on institution pages.
     anchors = {}
     for href, referring in internal_links.items():
@@ -300,12 +353,13 @@ def check(root):
     try:
         data = json.loads((data_dir / "college-programs.json").read_text(encoding="utf-8"))
         postsecondary = json.loads((data_dir / "post-secondary.json").read_text(encoding="utf-8"))
+        sources = json.loads((data_dir / "sources.json").read_text(encoding="utf-8"))
         institutions = {inst["id"]: inst for inst in postsecondary["institutions"]}
         french = json.loads((root / "site" / "i18n" / "fr" / "ps-explorer.json").read_text(encoding="utf-8"))
         active, archived, owners, groups = _inventory(data)
         for lang in LANGUAGES:
             browse = _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions,
-                                     french if lang == "fr" else {}, data["source"])
+                                     french if lang == "fr" else {}, data["source"], sources)
         _check_sitemaps(errors, dist, origin, set(active), browse)
         _check_indexes(errors, dist, active, archived, data["source"]["credential_order"])
     except (OSError, ValueError, KeyError, IndexError, ET.ParseError) as error:

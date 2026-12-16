@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon -%}
+{%- from "_academic-link.html" import academic_link -%}
 {%- from "_sources.html" import source_groups -%}
 {%- from "_costs.html" import tuition_table, tuition_label -%}
 {%- from "_ps_trends.html" import trend_split, campus_kpi -%}
@@ -160,9 +161,16 @@
     <h2>{{ _("Admissions") }}</h2>
     <p class="block-intro">{% if college %}{{ _("Ontario high school students apply to colleges through ontariocolleges.ca.") }} {% endif %}{{ _("Check the program’s prerequisites, application deadlines and application process for your applicant group.") }}</p>
     <div class="chips">
+      {% if has_programs %}<a class="chip" href="{{ u('/postsecondary/dates/') }}?institution={{ inst.id }}">{{ _("Postsecondary application dates") }}</a>{% endif %}
       {% if inst.admissions_url %}<a class="chip" href="{{ inst.admissions_url }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Admissions at {name}", name=name) }}</a>{% else %}<a class="chip" href="{{ inst.website }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("{name} website", name=name) }}</a>{% endif %}
       {% if college %}<a class="chip" href="https://www.ontariocolleges.ca/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Apply through ontariocolleges.ca") }}</a>
-      {% else %}<a class="chip" href="https://www.ouac.on.ca/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Apply through OUAC") }}</a>
+      {% else %}
+      {{ academic_link(inst) }}
+      {% if has_programs %}
+      <a class="chip" href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a>
+      {% if inst.non_degree %}<a class="chip" href="{{ u('/postsecondary/universities/non-degree/') }}#{{ inst.id }}">{{ _("Non-degree programs") }}</a>{% endif %}
+      {% endif %}
+      <a class="chip" href="https://www.ouac.on.ca/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Apply through OUAC") }}</a>
       <a class="chip" href="https://www.ouinfo.ca/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Explore Ontario university programs") }}</a>{% endif %}
     </div>
   </div>
@@ -365,7 +373,7 @@
         </tbody></table>
         <details class="data-table"><summary>{{ _("Every field, with the number of students") }}</summary><div class="table-wrap"><table>
           <thead><tr><th scope="col">{{ _("Field of study") }}</th><th scope="col" class="n">{{ _("Students") }}</th><th scope="col" class="n">{{ _("Share") }}</th><th scope="col" class="n">{{ _("All Ontario universities") }}</th></tr></thead>
-          <tbody>{% for x in study.fields_all %}<tr><th scope="row">{{ x.label }}</th><td class="n">{{ count(x) }}</td><td class="n">{{ sh(x.pct) }}</td><td class="n">{{ sh(x.ontario_pct) }}</td></tr>{% endfor %}</tbody>
+          <tbody>{% for x in study.fields_all %}<tr><th scope="row">{% if x.path and has_programs %}<a href="{{ u(x.path) }}">{{ x.label }}</a>{% else %}{{ x.label }}{% endif %}</th><td class="n">{{ count(x) }}</td><td class="n">{{ sh(x.pct) }}</td><td class="n">{{ sh(x.ontario_pct) }}</td></tr>{% endfor %}</tbody>
         </table></div></details>
         <p class="small muted" style="margin:6px 0 0">{{ _("Undergraduate and graduate students together. A field with fewer than 10 students is not published.") }} <a class="ref" href="#src-{{ d.source_id }}">{{ _("source") }}</a></p>
       </div>

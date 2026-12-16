@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{%- from "_guidance-pathways.html" import guidance_card with context -%}
 {%- from "_icons.html" import icon -%}
 {% block main %}
 <div class="page-head">
@@ -52,6 +53,7 @@
   </div>
 </section>
 
+{% if s.level in ("secondary", "both") %}<div class="wrap">{{ guidance_card() }}</div>{% endif %}
 <section class="block" id="nearby">
   <div class="wrap">
     <h2>{{ _("Publicly funded schools nearby") }}</h2>

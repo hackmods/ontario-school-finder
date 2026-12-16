@@ -1,0 +1,33 @@
+{%- macro transfer_link() -%}
+<p><a href="https://www.ontransfer.ca/" rel="noopener">ONTransfer</a> {{ _("helps you explore how courses or credentials may count toward another Ontario postsecondary program. The receiving institution decides which credits it will grant.") }}</p>
+{%- endmacro -%}
+
+{%- macro high_school_pathways() -%}
+<p>{{ _("Ask your school’s guidance counsellor which options are available to you, what you need to qualify and when to sign up.") }}</p>
+<ul>
+  <li><a href="{{ 'https://www.ontario.ca/fr/page/majeure-haute-specialisation' if lang == 'fr' else 'https://www.ontario.ca/page/specialist-high-skills-major' }}" rel="noopener">{{ _("Specialist High Skills Major (SHSM)") }}</a>
+    <br>{{ _("Focus on a career sector while working toward your high school diploma.") }}</li>
+  <li><a href="{{ 'https://www.ontario.ca/fr/page/programme-dapprentissage-pour-les-jeunes-de-lontario' if lang == 'fr' else 'https://www.ontario.ca/page/ontario-youth-apprenticeship-program' }}" rel="noopener">{{ _("Ontario Youth Apprenticeship Program (OYAP)") }}</a>
+    <br>{{ _("Earn co-op credits through a skilled trades placement if you qualify.") }}</li>
+  <li><a href="{{ 'https://www.ontario.ca/fr/page/programmes-double-reconnaissance-de-credit' if lang == 'fr' else 'https://www.ontario.ca/page/dual-credit-programs' }}" rel="noopener">{{ _("Dual credit programs") }}</a>
+    <br>{{ _("Eligible students can take a college course or Level 1 apprenticeship training while still in high school.") }}</li>
+  <li><a href="{{ 'https://www.ontario.ca/fr/page/apprentissage-des-adultes-diplome-detudes-secondaires-de-lontario' if lang == 'fr' else 'https://www.ontario.ca/page/adult-learning-ontario-high-school-diploma' }}" rel="noopener">{{ _("Prior Learning Assessment and Recognition (PLAR) for mature students") }}</a>
+    <br>{{ _("If you are returning to finish high school as an adult, ask your school board about getting your prior learning assessed for credit.") }}</li>
+</ul>
+{%- endmacro -%}
+
+{%- macro planning_links() -%}
+<ul>
+  <li><a href="{{ u('/postsecondary/dates/') }}">{{ _("Postsecondary application dates") }}</a></li>
+  <li><a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a></li>
+</ul>
+{%- endmacro -%}
+
+{%- macro guidance_card() -%}
+<section class="card" id="guidance-pathways" aria-labelledby="guidance-pathways-title">
+        <h3 id="guidance-pathways-title">{{ _("Guidance and planning after high school") }}</h3>
+        {{ high_school_pathways() }}
+        {{ transfer_link() }}
+        {{ planning_links() }}
+      </section>
+{%- endmacro -%}

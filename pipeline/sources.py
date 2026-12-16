@@ -502,6 +502,18 @@ DATASETS: dict[str, dict] = {
         "licence_status": "open",
         "cadence": "Updated by the Ministry from time to time; the sheet is named for the month of the list",
     },
+    "univ_non_degree": {
+        "brief_no": 46,
+        "title": "Ontario publicly assisted university non-degree program classifications",
+        "publisher": "Ontario Ministry of Colleges and Universities",
+        "landing": DATA_ON + "ontario-publicly-assisted-university-non-degree-program-classifications",
+        "ckan_id": "ontario-publicly-assisted-university-non-degree-program-classifications",
+        "licence": OGL_ON,
+        "used_for": "University-identified non-degree programs and their CIP Canada 2021 classifications.",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "As required",
+    },
     "statcan_cip": {
         "brief_no": 41,
         "title": "Classification of Instructional Programs (CIP) Canada 2021, Version 1.0: classification structure",
@@ -790,6 +802,7 @@ def all_resources() -> list[dict]:
     for r in STATCAN_RAIS_RESOURCES:
         out.append({**r, "dataset": "statcan_rais"})
     out.append({**COLLEGE_PROGRAMS_RESOURCE, "dataset": "college_programs"})
+    out.append({**UNIV_NON_DEGREE_RESOURCE, "dataset": "univ_non_degree"})
     out.append({**CIP_TITLES_RESOURCE, "dataset": "statcan_cip"})
     out.append({**BPS_ENERGY_RESOURCE, "dataset": "bps_energy"})
     out.append({**PS_PAGES_RESOURCE, "dataset": "ps_pages"})
@@ -999,6 +1012,13 @@ COLLEGE_PROGRAMS_RESOURCE = dict(
     url="https://data.ontario.ca/dataset/7219841a-892c-4cbd-ad01-1c702af7cfc6/resource/85feae9f-47d7-4ea4-8e30-445c401d7378/download/ontario_public_college_programs_postsecondary_field_of_study_table_november.xlsx",
     note="A list of programs the Ministry has approved; one sheet, named for the month of the list.",
 )
+UNIV_NON_DEGREE_RESOURCE = dict(
+    id="univ-non-degree-2025-05",
+    label="May 2025",
+    published="2025-05-15",
+    url="https://data.ontario.ca/dataset/75e3cbbf-bee2-45f9-b8f3-8466b14072c9/resource/4d3b2c2f-5a17-452f-bd8c-eefce5c5ee18/download/ontario_publicly-assisted_university_non-degree_program_classifications_may_15_2025.xlsx",
+)
+
 # Statistics Canada's CIP Canada 2021 classification structure (pipeline/cip_titles.py): the English file; the French one
 # (url_fr) is read with it and recorded in the manifest as "<id>-fr".
 CIP_TITLES_RESOURCE = dict(

@@ -1,4 +1,4 @@
-"""Static, bilingual projections of the reviewed college inventory. No delivery is inferred."""
+"""Static, bilingual projections of college approvals and historical university records. No delivery is inferred."""
 from collections import Counter, defaultdict
 from datetime import datetime
 import re
@@ -13,6 +13,8 @@ PROGRAMS = "/colleges-universities/programs/"
 FIELDS = HUB + "fields/"
 CREDENTIALS = HUB + "credentials/"
 PAGE_SIZE = 90
+UNIVERSITIES = HUB + "universities/"
+NON_DEGREE = UNIVERSITIES + "non-degree/"
 
 
 def alpha(s):
@@ -29,6 +31,71 @@ def fields(data):
 
 def page_path(base, page):
     return base if page == 1 else f"{base}page/{page}/"
+
+
+def field_path(row):
+    """Only a published, positive headcount identifies a field studied at a university."""
+    if row["code"] != "89" and (row["n"] or 0) > 0 and row["note"] != "suppressed":
+        return f"{UNIVERSITIES}fields/{row['code']}/"
+    return None
+
+
+def university_pages(site, hub, paths):
+    lang = i18n.CURRENT.lang
+    title = _("Universities by field of study")
+    nd_title = _("Non-degree programs")
+    universities = []
+    groups = {}
+    programs = []
+    for inst in site.ps.values():
+        if inst["type"] != "university":
+            continue
+        detail = inst.get("detail") or {}
+        uni = dict(inst=inst, name=site.ps_name(inst), path=site.ps_href(inst), year=detail.get("year"),
+                   source=site.sources.get(detail.get("source_id")), count=0)
+        universities.append(uni)
+        for row in detail.get("fields", []):
+            path = field_path(row)
+            if not path:
+                continue
+            uni["count"] += 1
+            group = groups.setdefault(path, dict(path=path, code=row["code"], title=row[lang],
+                                                terms=[row["en"], row["fr"]], members=[]))
+            group["members"].append(uni)
+            group["source"] = uni["source"]["landing"]
+        for row in inst["non_degree"]:
+            programs.append(dict(row, university=uni, field=row[lang], source=site.sources[row["source_id"]]))
+
+    universities.sort(key=lambda x: alpha(x["name"]))
+    programs.sort(key=lambda p: (alpha(p["title"]), alpha(p["university"]["name"])))
+    subjects = sorted(groups.values(), key=lambda g: alpha(g["title"]))
+    for group in subjects:
+        group["members"].sort(key=lambda x: alpha(x["name"]))
+    coverage = dict(universities=len(universities), fields=len(groups), programs=len(programs),
+                    years=sorted({u["year"] for u in universities if u["count"]}),
+                    listed=sum(bool(u["inst"]["non_degree"]) for u in universities))
+
+    def page(path, heading, intro, **ctx):
+        trail = [(hub, HUB), (title, UNIVERSITIES if path != UNIVERSITIES else None)]
+        if path != UNIVERSITIES:
+            trail.append((heading, None))
+        paths.append(path)
+        site.render(path[1:] + "index.html", "ps-universities.html", page_kind="ps-browse",
+                    title=heading if path == UNIVERSITIES else f"{heading} · {title}",
+                    description=intro, heading=heading, intro=intro, crumbs=trail, trail=trail,
+                    root=UNIVERSITIES, non_degree=NON_DEGREE, summary=coverage, **ctx)
+
+    page(UNIVERSITIES, title, _("Choose a field to see where students studied it. Check current programs and entry requirements with each university."),
+         subjects=subjects, universities=universities)
+    for group in subjects:
+        key = "field:university-" + group["code"]
+        record = site.saved_index.setdefault(key, dict(path=group["path"], source=group["source"], sector="university"))
+        record[lang] = _("University field · {field}", field=group["title"])
+        page(group["path"], group["title"], _("Ontario universities with reported enrolment in {field}.", field=group["title"]),
+             group=group, universities=group["members"])
+    page(NON_DEGREE, nd_title, _("Ontario lists selected programs that universities identified for classification. Ask the university about dates, location and admission."),
+         programs=programs, universities=[u for u in universities if u["inst"]["non_degree"]])
+    return coverage
 
 
 def render(site):
@@ -48,8 +115,8 @@ def render(site):
     field_title = _("Fields of study")
     credential_title = _("Credentials")
 
-    def save(key, path, label, source, retired=False):
-        record = site.saved_index.setdefault(key, dict(path=path, source=source, retired=retired))
+    def save(key, path, label, source, retired=False, **info):
+        record = site.saved_index.setdefault(key, dict(path=path, source=source, retired=retired, **info))
         record[lang] = label
 
     def page(path, title, kind, template, crumbs, description, **ctx):
@@ -57,7 +124,12 @@ def render(site):
                     description=description, crumbs=crumbs, trail=crumbs, date=date, source=src, **ctx)
 
     for inst in site.ps.values():
-        save("institution:" + inst["id"], site.ps_href(inst), site.ps_name(inst), inst["website"])
+        save("institution:" + inst["id"], site.ps_href(inst), site.ps_name(inst), inst["website"],
+             sector=inst["type"], institution=inst["id"], admissions=inst.get("admissions_url"))
+
+    for g in groups:
+        save("field:college-" + g["code"], g["path"], _("College field · {field}", field=g["title"]),
+             src["url"], sector="college")
 
     approvals = []
     for iid, rows in data["colleges"].items():
@@ -75,14 +147,25 @@ def render(site):
         by_cred[p["cred"]["path"]].append(p)
         by_cip[p["cip"]].append(p)
     creds = [dict(c, n=len(by_cred[c["path"]])) for c in credentials.values() if c["path"] in by_cred]
+    summary = university_pages(site, hub, paths["program-browse"])
     cards = [
         ("building", _("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
-        ("book", field_title, _("Browse approved programs by subject."), FIELDS),
+        ("book", _("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
         ("layers", credential_title, _("Explore certificates, diplomas and degrees."), CREDENTIALS),
         ("heart", _("Postsecondary shortlist"), _("Revisit and print the choices saved on this device."), HUB + "shortlist/"),
         ("school", _("After high school"), _("Read about apprenticeships, transfers and financial aid."), "/guides/after-high-school/"),
         ("chart", _("Data and sources"), _("Check coverage, download the lists and review definitions."), HUB + "coverage/"),
     ]
+    dates = _("Postsecondary application dates")
+    options = sorted([dict(id=i["id"], name=site.ps_name(i), sector=i["type"],
+                           url=i.get("admissions_url") or i["website"]) for i in site.ps.values()],
+                     key=lambda x: alpha(x["name"]))
+    calendar = dict(events=site.application_dates, options=options,
+                    intakes=sorted({r["intake"] for r in site.application_dates}),
+                    cycles=sorted({r["cycle"] for r in site.application_dates}))
+    paths["program-browse"].append(HUB + "dates/")
+    page(HUB + "dates/", dates, "ps-dates", "ps-dates.html", [(hub, HUB), (dates, None)],
+         _("Check application and offer dates by intake, applicant group and institution."), heading=dates, **calendar)
     common = dict(n=len(approvals), colleges=len(data["colleges"]), institutions=len(site.ps))
     for slug, title, kind, intro in [
         ("", hub, "ps-hub", _("Find a college or university, explore approved programs and plan your next steps.")),
@@ -94,7 +177,7 @@ def render(site):
             paths["program-browse"].append(path)
         trail = [(hub, HUB), (title, None)] if slug else [(hub, None)]
         page(path, title, kind, "ps-hub.html", trail, intro, heading=title, intro=intro, cards=cards,
-             coverage=data["coverage"], **common)
+             coverage=data["coverage"], summary=summary, **calendar, **common)
 
     for label, root, sections, lookup in [(field_title, FIELDS, groups, by_field),
                                            (credential_title, CREDENTIALS, creds, by_cred)]:
@@ -119,7 +202,8 @@ def render(site):
         related = [other for other in same if other is not p][:6]
         inst = site.ps[p["college_id"]]
         label = f"{p['title']} · {p['cred']['title']} · {p['college']} · APS {p['aps']}"
-        save("approval:" + p["approval_id"], p["path"], label, inst["website"])
+        save("approval:" + p["approval_id"], p["path"], label, inst["website"],
+             sector="college", institution=inst["id"])
         page(p["path"], label, "ps-approval", "ps-approval.html", [(hub, HUB), (search, PROGRAMS), (p["title"], None)],
              _("{program} at {college}. Check the credential, field and approval record with the college.", program=p["title"], college=p["college"]),
              p=p, inst=inst, related=related, label=label)

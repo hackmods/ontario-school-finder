@@ -1,0 +1,9 @@
+{% macro academic_link(inst) -%}
+  {% set resource = inst.academic_resource %}
+  {% if resource %}
+    {% set labels = {"calendar": _("Academic calendar"), "archive": _("Calendar archive"),
+                     "courses": _("Course catalogue"), "resources": _("Student resources"),
+                     "programs": _("Undergraduate programs")} %}
+    <a class="chip" href="{{ resource.url }}" rel="noopener">{{ labels[resource.kind] }}</a>
+  {% endif %}
+{%- endmacro %}

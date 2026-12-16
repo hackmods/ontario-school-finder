@@ -43,6 +43,7 @@ import family  # noqa: E402
 import i18n  # noqa: E402
 import explorer  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
+from pipeline.application_dates import upcoming  # noqa: E402
 from pipeline.ps_discovery import PIN_KINDS, discoverable, mapped  # noqa: E402
 from i18n import _  # noqa: E402
 
@@ -1407,7 +1408,7 @@ class Site:
             return None
         out = {"detail": d, "grads": g}
         if d:
-            fields = [{**x, "label": x["fr"] if fr else x["en"]} for x in d["fields"]]
+            fields = [{**x, "label": x["fr"] if fr else x["en"], "path": explorer.field_path(x)} for x in d["fields"]]
             top = [x for x in fields if x["code"] != "89" and x["pct"] is not None and x["pct"] >= 1][:10]
             out["fields_top"] = top
             out["fields_all"] = fields
@@ -1443,6 +1444,7 @@ class Site:
             return
         j = load(p)
         self.ps = {i["id"]: i for i in j["institutions"]}
+        self.application_dates = upcoming(load(HERE / "post-secondary" / "application-dates.json"), self.ps)
         self.ps_near = j["near"]
         self.ps_meta = {k: j.get(k) for k in ("latest_year", "verified", "osap_ontario")}
         for inst in sorted(self.ps.values(), key=lambda i: plain(i["name"])):

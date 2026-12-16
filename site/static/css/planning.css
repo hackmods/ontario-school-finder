@@ -1,0 +1,62 @@
+.plan-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  align-items: end;
+  gap: 14px;
+  padding: clamp(14px, 2vw, 26px);
+  border-radius: var(--r-2);
+  background: var(--brand-tint);
+}
+.plan-filters label { min-width: 0; font-weight: 650; font-size: .94rem; }
+.plan-filters select { width: 100%; margin-top: 6px; min-height: 46px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-1); padding: 8px; font: inherit; font-weight: 400; }
+[data-dates-list] { display: grid; gap: 14px; }
+.plan-event { display: grid; gap: 10px 26px; }
+.plan-event time { font-size: 1.13rem; font-weight: 750; color: var(--brand); }
+.plan-event :is(h3,p) { margin: 0 0 6px; }
+.plan-event p:last-child, .plan-event p:empty { margin: 0; }
+.plan-scope { font-weight: 600; }
+.plan-note { color: var(--ink-2); }
+.ps-saved-list .row-wrap { align-items: flex-start; }
+.ps-saved-list .main > :first-child { font-weight: 700; }
+.plan-check { flex: none; min-height: 44px; width: 36px; display: grid; place-items: start center; }
+.plan-check input { width: 22px; height: 22px; accent-color: var(--brand); }
+.plan-details { font-size: .92rem; line-height: 1.5; margin-top: 10px; }
+.plan-details p { margin: 5px 0; }
+.plan-details time { font-weight: 700; }
+@media (min-width: 700px) { .plan-event { grid-template-columns: 200px 1fr; } }
+@media (max-width: 570px) {
+  .ps-saved-list .row-wrap { display: grid; grid-template-columns: 36px minmax(0, 1fr); }
+  [data-ps-remove] { grid-column: 2; justify-self: start; }
+}
+@media print {
+  .plan-filters, .plan-check, .ps-saved-list [data-excluded], .page-ps-saved .lede { display: none !important; }
+  .ps-saved-list .row-wrap { display: block; break-inside: auto; }
+  .plan-details p, .plan-event { break-inside: avoid; }
+  .plan-event { box-shadow: none; padding: 10px; }
+  .plan-event a::after { content: " (" attr(href) ")"; font-size: .8em; overflow-wrap: anywhere; }
+  .page-ps-saved .ps-saved-list .plan-details a::after { content: none; }
+  .plan-actions.ps-save { display: block !important; }
+  .plan-actions > :not(strong) { display: none; }
+  .plan-actions strong { font-size: 10pt; }
+  .plan-details { font-size: 10pt; }
+}
+.plan-guide { margin-bottom: 14px; max-width: 75ch; }
+.plan-guide summary { cursor: pointer; font-weight: 650; color: var(--brand); padding: 8px 0; }
+.plan-actions strong { margin-right: auto; }
+.block > .wrap p.plan-timezone { max-width: 100%; margin: 12px 0; }
+.page-ps-dates .block, .page-ps-saved .block { padding-top: 18px; }
+@media (min-width: 1100px) {
+  .page-ps-dates .plan-filters { grid-template-columns: 1fr 1.4fr 1fr 1fr 1.4fr auto; }
+}
+@media (min-width: 710px) and (max-width: 1099px) {
+  .page-ps-dates .plan-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 709px) {
+  .plan-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 10px; }
+  .plan-filters label { font-size: .86rem; }
+  .plan-filters select { font-size: 1rem; padding: 6px; }
+  .plan-actions strong { width: 100%; }
+}
+@media (max-width: 519px) {
+  .plan-filters { grid-template-columns: minmax(0, 1fr); }
+}

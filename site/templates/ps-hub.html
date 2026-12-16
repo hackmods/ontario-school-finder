@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
-{% block head %}{% if page_kind == "ps-saved" %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block head %}{% if page_kind == "ps-saved" %}<meta name="robots" content="noindex"><link rel="stylesheet" href="{{ asset('css/planning.css') }}">{% endif %}{% endblock %}
 {% block main %}
 <div class="page-head"><div class="wrap">
   {% include "_ps-trail.html" %}
@@ -27,6 +27,8 @@
       <a href="{{ u('/colleges-universities/') }}#colleges">{{ _("Browse by college") }}{{ icon("arrow") }}</a>
     </nav>
   </div>
+  <p class="ps-save"><a class="btn" href="{{ u('/postsecondary/dates/') }}">{{ _("Application dates") }}{{ icon("arrow") }}</a>
+    <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Print a guidance report for your shortlist") }}</a></p>
   <div class="ps-grid">
     {% for symbol, title, text, url in cards %}
     <a class="card ps-route" href="{{ u(url) }}">{{ icon(symbol) }}<h2>{{ title }}</h2><p>{{ text }}</p></a>
@@ -34,13 +36,17 @@
   </div>
 {% elif page_kind == "ps-saved" %}
   <noscript><p>{{ _("Turn on JavaScript to open your saved choices. You can still browse and print individual pages.") }}</p></noscript>
+  <h2>{{ _("Guidance report") }}</h2>
+  <p>{{ _("Save institutions, college programs or fields of study. Select the choices you want to print. Dates are planning reminders. Check whether each one applies to your program.") }}</p>
   <div class="ps-save">
-    <button class="btn btn-primary" type="button" data-ps-print hidden>{{ _("Print shortlist") }}</button>
-    <button class="btn" type="button" data-ps-clear hidden>{{ _("Clear shortlist") }}</button>
+    <a href="{{ u('/postsecondary/dates/') }}">{{ _("Postsecondary application dates") }}</a>
     <a href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a>
+    <a href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a>
   </div>
+  <div data-report-controls hidden>{% include "_ps-calendar.html" %}</div>
   <p role="status" data-ps-message></p>
   <ul class="plain-list ps-saved-list" data-ps-list></ul>
+  <p class="small" data-report-help hidden>{{ _("Confirm dates with the application service or the institution.") }} <a href="https://www.ouac.on.ca/guide/undergrad-dates/">OUAC</a> · <a href="https://help.ocas.ca/docs/application-process">OCAS</a></p>
   <p class="note">{{ _("Approval does not confirm delivery. Check dates, fees, admissions and campus with each institution.") }}</p>
 {% else %}
   <h2>{{ _("Public colleges and universities") }}</h2>
@@ -51,13 +57,17 @@
     <li>{{ _("{n} locations are closed, closing or paused. They remain in institution histories.", n=coverage.inactive) }}</li>
     <li>{{ _("{n} of {total} institutions have a checked fee resource.", n=coverage.fees, total=institutions) }}</li>
   </ul>
+  <h2><a href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a></h2>
+  <p>{{ _("{n} fields with published enrolment across {u} public universities.", n=summary.fields, u=summary.universities) }} {{ summary.years|join(", ") }}</p>
+  <p><a href="{{ u('/postsecondary/universities/non-degree/') }}">{{ _("Non-degree programs") }}</a> · {{ _("{n} records from {u} universities", n=summary.programs, u=summary.listed) }}</p>
   <h2>{{ _("College program approvals") }}</h2>
   <p>{{ _("{n} credit programs approved at {c} public colleges · {date}", n=n|num, c=colleges, date=date) }}</p>
   <p>{{ _("{n} credit records have no Ministry code. The finder excludes {m} non-credit records.", n=coverage.missing_ministry_code, m=coverage.non_credit) }}</p>
-  <p>{{ _("We have no verified inventory of current intakes, campus delivery or university programs.") }}</p>
+  <p>{{ _("Check current intakes and campus locations with the institution. The university lists cover past enrolment and selected non-degree programs only.") }}</p>
   <ul class="jump"><li><a class="chip" href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a></li>
     <li><a class="chip" href="{{ u('/data/') }}#post-secondary">{{ _("Download the data") }}</a></li>
     <li><a class="chip" href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></li></ul>
 {% endif %}
 </div></section>
 {% endblock %}
+{% block scripts %}{% if page_kind == "ps-saved" %}<script type="module" src="{{ asset('js/planning.js') }}"></script>{% endif %}{% endblock %}

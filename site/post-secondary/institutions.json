@@ -3021,7 +3021,15 @@
    ],
    "osap_also": [
     "ALGOMA UNIVERSITY"
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://algomau.ca/academics/home-of-the-registrar/academic-calendar-2026-2027/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "brock-university",
@@ -3039,7 +3047,7 @@
    "language": null,
    "language_source": null,
    "website": "https://brocku.ca/",
-   "admissions_url": null,
+   "admissions_url": "https://brocku.ca/admissions/undergraduate/",
    "fees_url": "https://brocku.ca/safa/tuition-and-fees/overview/undergraduate/",
    "fees_intl_url": null,
    "fees_read": "2026-12-15",
@@ -3079,7 +3087,22 @@
      "source": null
     }
    ],
-   "fees_calculator_url": null
+   "fees_calculator_url": null,
+   "academic_resource": {
+    "url": "https://brocku.ca/webcal/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   },
+   "admissions_source": {
+    "url": "https://brocku.ca/admissions/undergraduate/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16"
+   }
   },
   {
    "id": "carleton-university",
@@ -3124,7 +3147,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://calendar.carleton.ca/index.html",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "lakehead-university",
@@ -3198,7 +3229,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://csdc.lakeheadu.ca/Catalog/ViewCatalog.aspx?loaduseredits=False/&pageid=viewcatalog",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "laurentian-university",
@@ -3256,7 +3295,15 @@
      "postal_code": null,
      "source": null
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://acadarchive.laurentian.ca/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "archive"
+   }
   },
   {
    "id": "mcmaster-university",
@@ -3343,7 +3390,15 @@
      "postal_code": null,
      "source": null
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://registrar.mcmaster.ca/undergraduate-calendar-overview/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "nipissing-university",
@@ -3388,7 +3443,15 @@
      }
     }
    ],
-   "fees_calculator_url": null
+   "fees_calculator_url": null,
+   "academic_resource": {
+    "url": "https://academiccalendar.nipissingu.ca/Catalog/ViewCatalog.aspx?pageid=viewcatalog",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "nosm-university",
@@ -3460,6 +3523,14 @@
    "aliases_source": {
     "url": "https://data.ontario.ca/dataset/university-enrolment",
     "read": "2026-12-09"
+   },
+   "academic_resource": {
+    "url": "https://www.nosm.ca/education/current-learners/academic-calendar-2/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
    }
   },
   {
@@ -3514,7 +3585,15 @@
    },
    "osap_also": [
     "OCAD UNIVERSITY"
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://coursecatalogue.ocadu.ca/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "courses"
+   }
   },
   {
    "id": "ontario-tech-university",
@@ -3593,7 +3672,15 @@
    },
    "osap_also": [
     "UNIVERSITY OF ONTARIO INST OF TECHNOLOGY"
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://ontariotechu.ca/current-students/academic-calendars/index.php",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "queens-university",
@@ -3644,6 +3731,14 @@
    "legal_name_source": {
     "url": "https://www.queensu.ca/secretariat/board-trustees/corporate-information",
     "read": "2026-12-09"
+   },
+   "academic_resource": {
+    "url": "https://www.queensu.ca/admission/undergraduate-programs",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "programs"
    }
   },
   {
@@ -3700,7 +3795,15 @@
    },
    "osap_also": [
     "RYERSON UNIVERSITY"
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://www.torontomu.ca/calendar/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "trent-university",
@@ -3761,7 +3864,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://www.trentu.ca/registrar/academic-calendar",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "universite-de-hearst",
@@ -3806,7 +3917,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://uhearst.ca/etudiantes-et-etudiants/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "resources"
+   }
   },
   {
    "id": "universite-de-l-ontario-francais",
@@ -3851,7 +3970,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://jetudie.uontario.ca/registrariat/annuaire-universitaire",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "university-of-guelph",
@@ -3930,7 +4057,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://calendar.uoguelph.ca/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "university-of-ottawa",
@@ -3954,7 +4089,7 @@
     "checked_on": "2026-12-15"
    },
    "website": "https://www.uottawa.ca/",
-   "admissions_url": null,
+   "admissions_url": "https://www.uottawa.ca/study/undergraduate-studies/how-to-apply",
    "fees_url": "https://www.uottawa.ca/study/fees-financial-support/university-fees",
    "fees_intl_url": "https://www.uottawa.ca/study/fees-financial-support/university-fees/tuition-international",
    "fees_read": "2026-12-15",
@@ -4023,7 +4158,22 @@
      }
     }
    ],
-   "fees_calculator_url": null
+   "fees_calculator_url": null,
+   "academic_resource": {
+    "url": "https://www.uottawa.ca/study/undergraduate-studies/undergraduate-programs",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "programs"
+   },
+   "admissions_source": {
+    "url": "https://www.uottawa.ca/study/undergraduate-studies/how-to-apply",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16"
+   }
   },
   {
    "id": "university-of-toronto",
@@ -4211,7 +4361,15 @@
      }
     }
    ],
-   "fees_calculator_url": null
+   "fees_calculator_url": null,
+   "academic_resource": {
+    "url": "https://www.registrar.utoronto.ca/records-academics/academic-policies-guidelines-regulations/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "university-of-waterloo",
@@ -4336,7 +4494,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://uwaterloo.ca/academic-calendar/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "university-of-windsor",
@@ -4378,7 +4544,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://www.uwindsor.ca/secretariat/282/undergraduate-and-graduate-calendars",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "western-university",
@@ -4472,7 +4646,15 @@
    },
    "osap_also": [
     "WESTERN UNIVERSITY"
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://www.westerncalendar.uwo.ca/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "wilfrid-laurier-university",
@@ -4582,7 +4764,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://academic-calendar.wlu.ca/",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   },
   {
    "id": "york-university",
@@ -4677,7 +4867,15 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "academic_resource": {
+    "url": "https://calendars.students.yorku.ca/academic-calendar",
+    "read": "2026-12-16",
+    "read_by": "agent (first reader, 2026-12-16)",
+    "checked_by": "agent (second reader, 2026-12-16)",
+    "checked_on": "2026-12-16",
+    "kind": "calendar"
+   }
   }
  ]
 }
