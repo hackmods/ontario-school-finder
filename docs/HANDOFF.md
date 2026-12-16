@@ -27,6 +27,14 @@ Start at `/postsecondary/` or `/fr/postsecondary/`. The [roadmap](plans/postseco
 - A fresh download hit a Statistics Canada HTTP 429 at table 37-10-0003. The recovery used six SHA-256 verified files from the earlier successful run for the remaining tuition and apprenticeship sources. Preserve their retrieval dates. Do not override a blocked request or report a fully fresh build.
 - Before any authorized publication, check keyboard and screen-reader use, print on paper, and ask students, families, guidance staff and a researcher to try the tasks in the plan. Keep the previous static bundle, source manifest and ledger revision together for rollback. A local check does not prove the live upload.
 
+## French Immersion guide review (2026-12-15)
+
+The [entry-grade guide](https://ontarioschoolfinder.ca/guides/french-immersion-by-board/) is a board lookup. The [AP and IB guide](https://ontarioschoolfinder.ca/guides/ap-ib-schools/) is the closest design example. The EQAO and comparison articles also use the narrow reading layout, which works better for continuous prose.
+
+On the live English page, 44 boards share a four-column table. At 1440 px wide it uses about 725 px. At 390 px the table measures 470 px in a 356 px container. The reader has to scroll sideways to read sources and dates. There is no board filter.
+
+For a future guide update, add section links, put a board-name filter beside the entry-grade heading, widen the table on desktop and stack labelled fields on phones. Retain the board links, multiple entry grades, verification dates and the two distinct groups for missing and unread evidence. Preserve the existing hashes and no-script table in both languages. The shared search box styling is fixed in PR 80. The guide layout review is advisory.
+
 ## Colleges and universities (2026-12-08)
 
 A list of Ontario's public colleges and universities, one page each, campuses on city and postal-area pages and the

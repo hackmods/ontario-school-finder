@@ -192,3 +192,23 @@ On 15 December 2026 the owner approved all three recommendations.
 Track permissions separately for storage, display and redistribution. Keep unknowns explicit. Exclude accounts, tracking, rankings, automatic eligibility decisions and application processing.
 
 **Audit priorities** 1 → 1A. 2 → 2A. 3 → 1C and 6. 4 → 3E. 5 → source 1. 6 → 2A–B. 7 → 4B. 8 → 5. 9 → 3A. 10 → 4D. 11 → 5. 12 → 4C. 13 → 3C. 14 → 2C and 3B. 15 → 6.
+
+## 8. Implementation and release evidence
+
+The implementation is in [draft PR 80](https://github.com/hackmods/ontario-school-finder/pull/80). It covers Tiers 0–2 in one branch. The [English hub](../../evidence/ps-hub-1280.png) and [French diploma page](../../evidence/ps-approval-fr-390.png) show the two main entry points. Publication and external outreach remain separate.
+
+| Check | Result on this candidate |
+|---|---|
+| Ministry and PSIS | For 2024–25, Niagara has 15,298 Ministry students and 15,537 PSIS enrolments. Seneca has 27,323 and 31,911. The two sources have different units. The internal evidence file records 2,147 observations. |
+| Institutional links | 64 fee resources across 45 institutions, including the Niagara tuition page and calculator. Direct second-reader verification remains open at Humber and Canadore. Ottawa's sources confirm both teaching languages at institution level. |
+| Campus history | Six partner sites moved out of current results. Previously 135 pins for 179 eligible locations, now 129 for 173. The 35 missing addresses and nine unplaced addresses remain explicit. Doon and St. Clair South stay unpinned under the current verification rules. |
+| Approval identity | Revision 1 contains 4,559 approval identities and 200 campus identities. The inventory checker reconciled each credit record to one English and one French page, including seven without Ministry codes. The two Niagara Nursing records use `approval-003525` and `approval-003574`. |
+| Discovery | 36 field families and six credential groups. 130 indexed hub and browse pages per language plus a non-indexed shortlist. Checks covered unique page titles, canonical URLs, language alternates, internal links, pagination, college profile links, search indexes and sitemap partitions. |
+| Browser state | Keyboard saving, multiple selections, language changes, browser history, removal, clearing, unavailable storage, blocked downloads and stale entries passed. With scripts off, both Nursing records were reachable in both languages. Chromium rendered both print versions with the three selections and six links. |
+| Regression | 658 Python tests in the final unit run. The rebuilt-data `SKIP_PIPELINE=1 ./check.sh` run passed in 1,005 seconds, including 340 browser passes with the two optional external-link tests skipped, 11 required screenshots and the source audit. All 2,764 strings had French entries and all 12,682 French pages passed number formatting. The final internal credential and grouping projection was checked separately against a byte-identical public CSV and matching public fields. |
+| Build | 25,366 pages, up from the audit baseline of 16,016. Generation took 491 seconds. 38,077 files totalled 2,669,717,062 bytes. The local pre-polish tar.xz was 136.2 MiB with deployment compression and passed its XZ integrity test. This measurement precedes the final shared search-field styling adjustment. |
+| Search payload | With the same current data, projecting the old row format gave 52,269 bytes compressed. The added identifiers and codes bring the index to 93,176 bytes. The separate 133,477-byte compressed shortlist index loads only on the saved list. School visits loaded neither. |
+
+**Refresh exception.** A separate clean-cache run confirmed the Ministry list and campus counts. Statistics Canada returned HTTP 429 at 37-10-0003. The successful 231-second pipeline rebuild retained six previously downloaded, SHA-256-checked Statistics Canada files with their existing retrieval dates. No fully fresh run is claimed.
+
+**Release review.** A simulated removal retained the same two language URLs, last-listed text, saved identity and noindex while excluding the approval from the active sitemap. Restoring an unchanged approval recovers its ID in the ledger tests. Before release, repeat the manual tasks in §6 with students, family, guidance and research users. Native screen-reader use, physical printing, French editorial sign-off and live-host rollback still require human or deployment verification. No later-tier feed, availability claim or comparison was enabled.
