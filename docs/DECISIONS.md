@@ -55,7 +55,7 @@ The brief ([idea.md](idea.md)) was treated as a strong starting point. These are
   pupils stay in a regular class, and Section 23 programs are left out.
 
 ## Extras added for parents
-- Address search (NRCan Geolocation Service, on explicit search only, rate-limited) and "Use my location" (never stored or sent).
+- Address search (placed in the browser from the National Address Register since 2026-12-15; the NRCan Geolocation Service only for what the register can't place, on explicit search only, rate-limited) and "Use my location" (never stored or sent).
 - Student-context table with board and Ontario medians, enrolment back to 2011-12, nearest schools of the same level, board pages with official indicators, a province-wide map with filters, an installable web app manifest, light/dark themes, and CSV downloads with a `source_id` on every row.
 
 ## Hosting
@@ -789,3 +789,36 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
   it asks, what the answer unblocks, the draft and where to log the reply. Drafts already in `attendance-boundaries.md`,
   `first-nation-outreach.md` and `permissions.md` stay there and are linked; new drafts (COU, the two Ministry dataset
   contacts, Niagara Catholic) are in the file. The owner sends each one; agents only draft.
+
+## Address search from the National Address Register (2026-12-15)
+
+- **Why:** people type their home address, and the NRCan Geolocation Service, asked from the browser, got common forms
+  wrong: "4-71 Main St W" came back as 4 Main St W (another building), "216 Ontario St, Kingston" as the centre of
+  Kingston, and a full postal code only as the centre of its postal area (its FSA). It also allows no suggestions while
+  typing (the site sends at most one request every two seconds).
+- **What:** Statistics Canada's National Address Register (Statistics Canada Open Licence, released twice a year) lists
+  every civic address with a point for its building. `pipeline/addresses.py` downloads the release (1.7 GB, kept in
+  `pipeline/cache/nar/`, which `--clean` keeps) and writes Ontario's 6.2 million addresses with a point; 
+  `scripts/address-index.mjs` turns them into 2,900 static files (69 MB, 14 MB compressed) under `/data/addresses/`:
+  street names by their first two letters, house numbers a few thousand to a file, each postal code's point. The
+  browser loads only the files it needs (about 120 KB for one search) and matches there with
+  `site/static/js/address.js`, the same module the build uses, so both normalise "St."/"Street"/"Saint" the same way.
+- **Privacy got better, not worse:** what is typed is never sent; the server sees a request for a file named by two
+  letters. The geolocation service is still asked for street corners (the register has none) and for anything the
+  register can't place, as before, on explicit search only. /about/#privacy and /methodology/ say so.
+- **Grouping:** one street per name, type, direction, municipality and mailing town: Ottawa has several unrelated Main
+  Streets (Richmond, Metcalfe…), which one municipality-wide street would have merged. A mailing town with fewer than 3
+  addresses on a street joins the street's main part. Labels read "Yonge St, Toronto (North York)", and a label
+  always finds its own street again (tested).
+- **A number not in the register** is placed between its neighbours on the same side of the street; when they are
+  more than 100 numbers or 1 km apart (rural roads) it is "placed only roughly" and gets no "Your area school" card.
+  A full postal code is placed at the building nearest the middle of its addresses; a rural one (second character 0)
+  is marked approximate.
+- **Checked by the build:** every school's own address is placed with the browser's code. June 2026 release: 3,406
+  exact, 550 between numbers, 682 approximate, 45 several streets, 252 not found of 4,935; 96.1% of exact matches are
+  within 500 m of the school's point. The script refuses to replace the index below 85% placed or 90% near. Checking
+  the far ones against NRCan showed the *school's* point is wrong in the cases checked (4 Ross St, Smiths Falls: 1.7 km;
+  323 Augustus St, Cornwall: 1.4 km), not the register.
+- **Not done:** street corners (no register data), French street names given in French form ("rue Principale" is
+  stored as "Principale St", which the matcher handles, but "Main St E" for "rue Principale Est" in Hawkesbury is a
+  translation it can't know).

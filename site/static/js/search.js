@@ -1,5 +1,9 @@
 // Search engine + accessible combobox. Auto-attaches to every [data-search] on the page.
 import { esc, norm, debounce, loadIndex, loadBoards, loadPostSecondary, levelName, gradesText, SYSTEMS, icon, qsa, t, u, num } from "./lib.js";
+import { looksLikeAddress } from "./address.js";
+import { addressSuggestions } from "./address-search.js";
+
+export { looksLikeAddress };
 
 // First Nation schools are left out of search unless asked for, as private schools are (they have their own
 // lists: /first-nation-schools/ and /private-schools/). A suggestion row and the results page offer them.
@@ -34,10 +38,6 @@ export function acronym(name) {
   const last = words[words.length - 1];
   const head = words.slice(0, -1).filter((w) => !/^(of|and|de|du|des|la|le)$/i.test(w));
   return (/^[A-Z]{2,}$/.test(last) ? head.map((w) => w[0]).join("") + last : words.map((w) => w[0]).join("")).toLowerCase();
-}
-
-export function looksLikeAddress(q) {
-  return /^\s*\d+[a-z]?\s+[a-z]/i.test(q) && q.trim().split(/\s+/).length >= 2 && !/^\s*\d+\s*(km|m)\s*$/i.test(q);
 }
 
 export function classify(q) {
@@ -167,6 +167,8 @@ class Combobox {
       this.list.innerHTML = `<div class="empty" role="status">${t("Loading the school list…")}</div>`;
       this.open();
     }
+    // whole addresses from the address index, fetched alongside the school list ("71 Main St W, Hamilton")
+    const addrP = this.mode !== "compare" && looksLikeAddress(q) ? addressSuggestions(q, 4).catch(() => []) : Promise.resolve([]);
     try {
       [rows, boards, this.ps] = await Promise.all([loadIndex(), loadBoards(), this.mode === "compare" ? [] : loadPostSecondary()]);
       this.loaded = true;
@@ -174,6 +176,7 @@ class Combobox {
       this.list.innerHTML = `<div class="empty">${t("Search is unavailable right now. Check your connection and try again.")}</div>`;
       return this.open();
     }
+    const addr = await addrP;
     if (this.input.value.trim() !== q) return;
     // the compare picker finds every school; the site search leaves First Nation schools out until asked
     const pool = this.mode === "compare" ? rows : rows.filter(inDefaultSearch);
@@ -189,6 +192,8 @@ class Combobox {
       items.push(item);
       html += `<a id="${this.list.id}-o${i}" role="option" aria-selected="false" href="${item.href}" data-i="${i}"><span class="ico">${icon(item.icon)}</span><span><span class="t" style="display:block">${item.t}</span><span class="s" style="display:block">${item.s}</span></span></a>`;
     };
+    // what looks like an address is most likely one: its matches come first
+    for (const a of addr) add("Address", { href: u(`/search/?q=${encodeURIComponent(a.label)}&address=1`), icon: "pin", t: esc(a.label), s: t("Schools nearest this address") });
     if (this.mode !== "compare") {
       if (res.kind !== "text") {
         add("Postal area", { href: u(`/fsa/${res.fsa}/`), icon: "pin", t: t("Postal area {fsa}", { fsa: esc(res.fsa) }), s: res.schools.length === 1 ? t("1 school · map, census and child care") : t("{n} schools · map, census and child care", { n: num(res.schools.length) }) });
@@ -214,8 +219,8 @@ class Combobox {
       add("Schools", { href: u(`/school/${r.id}/`), icon: "school", t: highlight(r.n, res.qn), s: esc(schoolSub(r)), id: r.id, name: r.n });
     }
     if (ps && !psFirst) addPs();
-    if (this.mode !== "compare" && looksLikeAddress(q)) {
-      add("Address", { href: u(`/search/?q=${encodeURIComponent(q)}&address=1`), icon: "search", t: t("Find schools near “{q}”", { q: esc(q) }), s: t("Address search by Natural Resources Canada") });
+    if (this.mode !== "compare" && looksLikeAddress(q) && !addr.length) {
+      add("Address", { href: u(`/search/?q=${encodeURIComponent(q)}&address=1`), icon: "search", t: t("Find schools near “{q}”", { q: esc(q) }), s: t("Schools nearest this address") });
     }
     if (this.mode !== "compare" && (res.total || 0) > 7) {
       add(null, { href: u(`/search/?q=${encodeURIComponent(q)}`), icon: "search", t: t("See all {n} results", { n: num(res.total) }), s: t("Filter by level, language and board") });

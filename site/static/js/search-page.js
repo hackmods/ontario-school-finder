@@ -1,10 +1,12 @@
-// /search/ page: full results with filters, "near me", and address search (NRCan Geolocation Service).
+// /search/ page: full results with filters, "near me", and address search: placed on this site from the address index
+// (address-search.js); only what the index can't place goes to the NRCan Geolocation Service.
 import { qs, qsa, esc, icon, loadIndex, loadBoards, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG, levelMatches } from "./lib.js";
 import { searchAll, looksLikeAddress, inDefaultSearch } from "./search.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
 import { lazyMap, addSchoolLayer, pointsFC, boundsOf } from "./maps.js";
 import { areasAt } from "./area-lookup.js";
+import { placeAddress, placePostal } from "./address-search.js";
 
 const root = qs("[data-results]");
 const input = qs("#sq");
@@ -201,20 +203,36 @@ function empty(msg) {
 
 // "Your area school (board map)": the boards that publish attendance areas, tested against one exact point. Shown only
 // for an address match; for a postal code (the centre of its area) it says so and is marked approximate.
+// approx: true for the geolocator's postal-area centre, "rural" for a rural code placed at the middle of its addresses
 async function areaCard(at, approx = false) {
   const hits = await areasAt(at);
   if (!hits.length) return "";
   const lv = { elementary: t("Elementary"), secondary: t("Secondary") };
-  return `<div class="card area-school" data-area-school><h2>${t("Your area school (board map)")}</h2>${approx ? `<p class="small" style="margin:0">${t("For the centre of the postal area only: a postal code can span several attendance areas. Use your street address for the one that applies.")}</p>` : ""}<ul>${hits
+  return `<div class="card area-school" data-area-school><h2>${t("Your area school (board map)")}</h2>${approx ? `<p class="small" style="margin:0">${approx === "rural" ? t("For the middle of this rural postal code’s addresses only: it can span several attendance areas. Use your street address for the one that applies.") : t("For the centre of the postal area only: a postal code can span several attendance areas. Use your street address for the one that applies.")}</p>` : ""}<ul>${hits
     .map((a) => `<li><a href="${u(`/school/${encodeURIComponent(a.id)}/`)}"><strong>${esc(a.n)}</strong></a> <span class="muted">· ${esc(a.b)}${lv[a.l] ? ` · ${esc(lv[a.l])}` : ""}</span></li>`)
     .join("")}</ul><p class="small muted hint">${t("From the attendance areas boards publish themselves (no licence stated; shown while we ask each board for permission). Only the board decides which school serves an address: boundaries change and some streets have exceptions.")}</p></div>`;
 }
 
-// "Search near L2J 2Z7": the typed code goes to the Natural Resources Canada geolocator (as /about/#privacy says) and nowhere
-// else. The service places a full postal code at the centre of its postal area (qualifier INTERPOLATED_CENTROID), so the
-// distances are measured from there and the page says so.
+// "Search near L2J 2Z7": placed from the address index (the building nearest the middle of the code's addresses), on this
+// site. A code the index doesn't have goes to the Natural Resources Canada geolocator (as /about/#privacy says), which
+// places a full postal code at the centre of its postal area (qualifier INTERPOLATED_CENTROID); the page says so.
 async function postalNear(postal) {
   const code = `${postal.slice(0, 3)} ${postal.slice(3)}`;
+  root.innerHTML = `<p class="loading">${t("Looking up that postal code…")}</p>`;
+  const local = await placePostal(postal);
+  if (local) return showNear([local.lon, local.lat], {
+    heading: t("Schools nearest to {place}", { place: esc(code) }),
+    // a rural code (second character 0) covers a village or a whole area; an urban one is a block or a building
+    card: local.rural ? "rural" : true,
+    note: local.rural
+      ? t("{code} is a rural postal code, which can cover a whole village and the roads around it, so distances are measured from the middle of its addresses and are approximate. Type your street address for a closer match. The closest school is not always your designated school — check with the board.", { code: esc(code) })
+      : t("Postal code placed with Statistics Canada’s National Address Register, on this site: the code was not sent anywhere. Distances are straight lines. The closest school is not always your designated school — check with the board."),
+  });
+  return postalNearGeocoder(code);
+}
+
+// Natural Resources Canada for a code the address index doesn't have (a brand-new one)
+async function postalNearGeocoder(code) {
   const wait = 2000 - (Date.now() - lastGeocode);
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   lastGeocode = Date.now();
@@ -243,7 +261,39 @@ async function postalNear(postal) {
   render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${note}</p></div></div>`);
 }
 
-async function addressSearch(text) {
+// Results around one point: the nearest 60 schools, the board-map card (card: true, "approx" with its caveat, or false
+// when the point is too rough to say), and a note.
+async function showNear(at, { heading: h, note, card: withCard = true }) {
+  const rows = await loadIndex();
+  const near = nearest(rows, at, { limit: 60 });
+  distances = new Map(near.map((r) => [r.id, r.d]));
+  base = near;
+  textSearch = false;
+  heading = h;
+  const card = withCard ? await areaCard(at, withCard === true ? false : withCard) : "";
+  render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${note}</p></div></div>`);
+}
+
+// A typed address: placed on this site first; several streets that fit become a choice; what the index can't place
+// (street corners, very new streets) goes to the geolocation service as before.
+async function addressSearch(text, { fallbackToText = false } = {}) {
+  root.innerHTML = `<p class="loading">${t("Looking up that address…")}</p>`;
+  const r = await placeAddress(text);
+  const close = t("Distances are straight lines. The closest school is not always your designated school — check with the board.");
+  if (r.status === "exact") return showNear([r.lon, r.lat], { heading: t("Schools nearest to {place}", { place: esc(r.label) }), note: `${t("Address found in Statistics Canada’s National Address Register, on this site: what you typed was not sent anywhere.")} ${close}` });
+  if (r.status === "between") return showNear([r.lon, r.lat], { heading: t("Schools nearest to {place}", { place: esc(r.label) }), note: `${t("That house number isn’t in Statistics Canada’s National Address Register, so it is placed between the nearest numbers on the street. What you typed was not sent anywhere.")} ${close}` });
+  if (r.status === "approx") return showNear([r.lon, r.lat], { heading: t("Schools nearest to {place}", { place: esc(r.label) }), card: false, note: `${t("That house number isn’t in Statistics Canada’s National Address Register and the numbers around it are far apart, so it is placed only roughly. What you typed was not sent anywhere.")} ${close}` });
+  if (r.status === "choices") {
+    base = [];
+    root.innerHTML = `<div class="card" data-address-choices><h2>${t("Which address?")}</h2><p class="muted" style="margin-top:0">${t("More than one street matches “{q}”. Choose yours:", { q: esc(text) })}</p><ul>${r.choices
+      .slice(0, 12).map((c) => `<li><a href="${u(`/search/?q=${encodeURIComponent(c.label)}&address=1`)}">${esc(c.label)}</a></li>`).join("")}</ul><p class="small muted hint">${t("Adding the town to the address finds it directly, for example “{example}”.", { example: esc(r.choices[0].label) })}</p></div>`;
+    return;
+  }
+  if (fallbackToText) return false;
+  return addressSearchGeocoder(text);
+}
+
+async function addressSearchGeocoder(text) {
   const wait = 2000 - (Date.now() - lastGeocode);
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   lastGeocode = Date.now();
@@ -277,12 +327,14 @@ async function run() {
     return empty(t("Search is unavailable right now. Please try again shortly."));
   }
   if (params.get("address") === "1") return addressSearch(q);
+  // what reads like a street address is searched as one; if the address index doesn't know it, the school search runs
+  if (looksLikeAddress(q) && (await addressSearch(q, { fallbackToText: true })) !== false) return;
   const res = searchAll(rows, boards, q, { limit: 5000 });
   if (res.kind === "postal" && params.get("near") === "1") return postalNear(res.postal);
   let top = "";
   if (res.kind === "postal") {
     const code = `${res.postal.slice(0, 3)} ${res.postal.slice(3)}`;
-    top += `<p class="search-near" style="margin:0 0 16px"><a class="btn btn-primary" data-search-near href="${u(`/search/?q=${encodeURIComponent(code)}&near=1`)}">${icon("pin")}${t("Search near {code}", { code: esc(code) })}</a> <span class="small muted">${t("Sorts schools by distance. Only the code you typed is sent, to Natural Resources Canada’s geolocation service.")}</span></p>`;
+    top += `<p class="search-near" style="margin:0 0 16px"><a class="btn btn-primary" data-search-near href="${u(`/search/?q=${encodeURIComponent(code)}&near=1`)}">${icon("pin")}${t("Search near {code}", { code: esc(code) })}</a> <span class="small muted">${t("Sorts schools by distance. The code is looked up on this site; only a code it doesn’t know is sent to Natural Resources Canada’s geolocation service.")}</span></p>`;
   }
   if (res.kind !== "text") {
     top += `<a class="card" href="${u(`/fsa/${res.fsa}/`)}" style="display:block;text-decoration:none;color:inherit;margin-bottom:16px"><p class="eyebrow" style="margin:0">${t("Postal area")}</p><h2 style="margin:.2em 0">${res.fsa}</h2><p class="muted" style="margin:0">${t("Map of the area, its schools, 2021 Census context and licensed child care →")}</p></a>`;

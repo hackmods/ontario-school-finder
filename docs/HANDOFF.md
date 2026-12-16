@@ -17,6 +17,27 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Address search (2026-12-15)
+
+Street addresses and full postal codes are placed in the browser from Statistics Canada's National Address Register
+(why and how: DECISIONS.md, "Address search from the National Address Register").
+
+- **Files:** `pipeline/addresses.py` downloads the release zip (1.7 GB) into `pipeline/cache/nar/` and writes
+  `ontario-<release>.tsv` (410 MB); `pipeline.build` runs it, and `--clean` keeps that folder. Then
+  `node scripts/address-index.mjs` builds `site/addresses/` (git-ignored, 69 MB), which `site/generate.py` copies to
+  `/data/addresses/`. check.sh and publish.sh run the script; it rebuilds only when the extract or the matching code
+  (`site/static/js/address.js`) changed, and refuses to replace the index if it places too few schools' own addresses.
+- **In a worktree:** link the main checkout's folder instead of downloading again:
+  `cmd /c mklink /J pipeline\cache\nar ..\..\..\pipeline\cache\nar`.
+- **A new release (June and December):** the download links are on the product page
+  (https://www150.statcan.gc.ca/n1/pub/46-26-0002/462600022022001-eng.htm, behind a browser check; the zip itself
+  downloads without one). Change `NAR_RESOURCE` in `pipeline/sources.py` (id, year, release, url, note) and the note's
+  French in `site/i18n/fr/address-search.json`, run `python -m pipeline.addresses` and
+  `node scripts/address-index.mjs`, and read the school check it prints against the June 2026 figures in DECISIONS.md.
+  Delete the old zip and TSV (2 GB).
+- **If the index is missing,** the site still works: address search falls back to the NRCan geolocation service,
+  as it did before, and generate.py prints a note.
+
 ## Postsecondary explorer (2026-12-15)
 
 Start at `/postsecondary/` or `/fr/postsecondary/`. The [roadmap](plans/postsecondary-explorer-2026-12-15.md) keeps Tiers 3–6 separate. See the [maintenance notes](post-secondary.md#monthly-program-review) before changing the approval or campus inventory.
