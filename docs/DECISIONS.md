@@ -836,3 +836,10 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
 - Records are manually reviewed facts. The release ledger stores each source once per cycle with its two readers and dates. Ontario’s dates use local calendar days. All-day iCalendar entries avoid assigning invented submission times. Official pages remain accessible when scripts fail or no verified dates remain. Previously downloaded files remain local snapshots.
 - The shortlist reuses the existing local storage key. Each saved field has a sector and code. It can receive general dates only. Institutions and approvals can also receive their own institution’s reminders, labelled with the applicable group. Unavailable and retired entries receive no active date. Report selections stay in memory. Printing and calendar downloads happen locally.
 - Guidance resources are separate from a school's reported offerings. The presence of a resource link on a school page establishes neither delivery nor eligibility.
+
+## University field counts and date scope (2026-12-16)
+
+- Use the same fall enrolment row on subject cards and university profiles. In this release 174 of 471 published positive counts are lower bounds. Keep the qualifier attached to the number, the year and the Ministry source. No counts decide display order.
+- University and Ontario shares have explicit numeric headings. The bar and label share a row header so narrow cards can move the bar below the label without separating either value from its heading. Adjacent college plots and program bars line up independently of label wrapping.
+- A selected institution with only service dates gets an explicit notice. Label admissions links and homepage fallbacks separately. The guidance report reuses the calendar’s own notes so a printed reminder retains the same exceptions as its source event.
+- See the [Tier 3A and 3B review](plans/postsecondary-3ab-review-2026-12-16.md) for coverage, release checks and the proposed program and intake data.

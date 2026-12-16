@@ -158,7 +158,9 @@ def render(site):
     ]
     dates = _("Postsecondary application dates")
     options = sorted([dict(id=i["id"], name=site.ps_name(i), sector=i["type"],
-                           url=i.get("admissions_url") or i["website"]) for i in site.ps.values()],
+                           url=i.get("admissions_url") or i["website"],
+                           link_label=_("Admissions at {name}", name=site.ps_name(i)) if i.get("admissions_url")
+                           else _("{name} website", name=site.ps_name(i))) for i in site.ps.values()],
                      key=lambda x: alpha(x["name"]))
     calendar = dict(events=site.application_dates, options=options,
                     intakes=sorted({r["intake"] for r in site.application_dates}),

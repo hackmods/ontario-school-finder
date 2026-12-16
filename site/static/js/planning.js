@@ -97,7 +97,10 @@ function refresh() {
     const type = option.dataset.kind || sector.value;
     const admission = qs("[data-dates-admissions]");
     admission.hidden = !option.dataset.admissions;
-    if (!admission.hidden) admission.href = option.dataset.admissions;
+    if (!admission.hidden) {
+      admission.href = option.dataset.admissions;
+      admission.textContent = option.dataset.linkLabel;
+    }
     selected = cards.filter((card) => matches(card, type, school.value));
     calendar.replaceChildren(...selected.map((card) => card.cloneNode(true)));
     qs("#dates-empty").hidden = selected.length > 0;

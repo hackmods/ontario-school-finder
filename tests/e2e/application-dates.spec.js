@@ -122,6 +122,19 @@ test.describe("reviewed 2027 application dates", () => {
 });
 
 for (const prefix of ["", "/fr"]) {
+  test(`institution link describes its actual destination (${prefix || "en"})`, async ({ page }) => {
+    const institutions = require("../../site/data/post-secondary.json").institutions;
+    await page.goto(prefix + DATES);
+    const link = page.locator("[data-dates-admissions]");
+    for (const entry of institutions.filter((i) => !i.admissions_url || i.id === "university-of-waterloo")) {
+      await field(page, "institution").selectOption(entry.id);
+      await expect(link).toHaveAttribute("href", entry.admissions_url || entry.website);
+      await expect(link).toContainText(entry.admissions_url ? /Admissions/ : /website|Site Web/);
+    }
+    await page.locator("[data-dates-reset]").click();
+    await expect(link).toBeHidden();
+  });
+
   test.describe(`official dates fallback with scripts disabled (${prefix || "/en"})`, () => {
     test.use({ javaScriptEnabled: false });
 
