@@ -17,3 +17,7 @@ site/data.building/
 site/data.old/
 site/static/js/i18n-fr.js
 site/i18n/missing-fr.txt
+
+# address search index, built from the National Address Register by scripts/address-index.mjs
+site/addresses/
+site/addresses.building/

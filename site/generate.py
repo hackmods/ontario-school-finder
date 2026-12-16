@@ -2185,6 +2185,11 @@ def copy_static_and_data() -> None:
     report = HERE.parent / "pipeline" / "report.md"
     if report.exists():
         shutil.copy2(report, out / "report.md")
+    # the address search index (scripts/address-index.mjs); without it, address search uses the geolocation service only
+    if (HERE / "addresses" / "meta.json").exists():
+        shutil.copytree(HERE / "addresses", out / "addresses", dirs_exist_ok=True)
+    else:
+        print("note: site/addresses is missing (node scripts/address-index.mjs): address search will use the geolocation service only", file=sys.stderr)
 
 
 def precompress() -> int:
@@ -2192,7 +2197,8 @@ def precompress() -> int:
     for p in DIST.rglob("*"):
         # HTML is compressed on the fly by nginx; precompress the big shared assets only
         if p.is_file() and p.suffix in (".css", ".js", ".mjs", ".json", ".geojson", ".svg", ".xml", ".csv", ".md", ".webmanifest"):
-            if p.stat().st_size < 8192 or "/data/schools/" in p.as_posix() or "/data/fsa/" in p.as_posix() or "/data/boards/" in p.as_posix():
+            # per-item files (and the address index's 2,900) are compressed by nginx as they are asked for
+            if p.stat().st_size < 8192 or any(d in p.as_posix() for d in ("/data/schools/", "/data/fsa/", "/data/boards/", "/data/addresses/")):
                 continue
             data = p.read_bytes()
             (p.parent / (p.name + ".gz")).write_bytes(gzip.compress(data, compresslevel=6, mtime=0))

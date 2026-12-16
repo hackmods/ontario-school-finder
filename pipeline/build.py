@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_earnings, ps_tuition, report, sources, transitions
+from . import addresses, boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_earnings, ps_tuition, report, sources, transitions
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -339,6 +339,13 @@ def _build(clean: bool = False) -> dict:
     n_density = loaders.add_density(census["rows"], loaders.load_fsa_land_area())
     rep.count(sources.FSA_RESOURCE["id"], n_density, "FSAs with a density calculated from the boundary file's land area")
     rep.note("Population density: the Census Profile gives none for FSAs, so postal-area pages show population ÷ the boundary file's land area (LANDAREA), labelled as calculated by this site.")
+
+    log("loading the National Address Register (address search)")
+    try:
+        nar = addresses.prepare(log=log)
+        rep.count(sources.NAR_RESOURCE["id"], nar.get("written", 0), "Ontario addresses with a building point")
+    except SourceUnavailable as e:  # address search falls back to the geolocation service; the rest of the site is unaffected
+        rep.note(f"National Address Register not available ({e}); address search uses the geolocation service only.")
 
     for key, ds in sources.DATASETS.items():
         if ds["status"] != "used":

@@ -546,6 +546,17 @@ DATASETS: dict[str, dict] = {
         "licence_status": "open",
         "cadence": "Yearly, each December",
     },
+    "nar": {
+        "brief_no": 45,
+        "title": "National Address Register: Ontario civic addresses",
+        "publisher": "Statistics Canada",
+        "landing": "https://www150.statcan.gc.ca/n1/en/catalogue/46260002",
+        "licence": STATCAN,
+        "used_for": "Added for families: address search. Every Ontario civic address with a point for its building, so a typed street address or postal code is placed in the browser without sending it anywhere. Natural Resources Canada's Geolocation Service is asked only for what the register can't place (street corners, very new streets).",
+        "status": "used",
+        "licence_status": "open",
+        "cadence": "Twice a year (June and December)",
+    },
     "attendance": {
         "brief_no": 11,
         "title": "Board-published attendance boundaries",
@@ -636,6 +647,14 @@ CHILDCARE_RESOURCE = dict(
 # clients cannot pass. We try the official file first and, when it is blocked, read the
 # same 2021 cartographic boundary file from Esri Canada's open republication of it
 # (published under the Statistics Canada Open Licence). We never bypass the check.
+# National Address Register release (scripts/address-index.mjs builds the search index from it). A new release:
+# change release, year and url, then run python -m pipeline.addresses and node scripts/address-index.mjs.
+NAR_RESOURCE = dict(
+    id="nar-2026-06", year="June 2026", release="202606",
+    url="https://www150.statcan.gc.ca/n1/pub/46-26-0002/2022001/202606.zip",
+    note="Ontario addresses (province code 35) and the point of each building, from the June 2026 release",
+)
+
 FSA_RESOURCE = dict(
     id="fsa-boundary-2021", year="2021 Census",
     url="https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lfsa000b21a_e.zip",
@@ -747,6 +766,7 @@ def all_resources() -> list[dict]:
     for r in BOUNDARY_LAYERS:
         out.append({**r, "dataset": "attendance"})
     out.append({**FSA_RESOURCE, "dataset": "fsa_boundary"})
+    out.append({**NAR_RESOURCE, "dataset": "nar"})
     out.append({**CENSUS_RESOURCE, "dataset": "census"})
     out.append({**PRIVATE_RESOURCE, "dataset": "private_list"})
     out.append({**RESERVES_RESOURCE, "dataset": "reserves"})

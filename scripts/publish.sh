@@ -12,6 +12,7 @@ cd "$(dirname "$0")/.."
 if [ -x .venv/Scripts/python.exe ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
 SITE="${SITE_URL:-https://ontarioschoolfinder.ca}"
 if [ -z "${CONTACT_EMAIL:-}" ]; then echo "Note: CONTACT_EMAIL is not set, so the site will show no contact address."; fi
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/address-index.mjs  # address search index (skips when current)
 PYTHONIOENCODING=utf-8 "$PY" site/generate.py
 node scripts/share-cards.mjs
 "$PY" scripts/check_counts.py

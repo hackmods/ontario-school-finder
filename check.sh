@@ -27,6 +27,8 @@ step "2/5 Pipeline tests"
 "$PY" -m pytest -q pipeline/tests
 
 step "3/5 Generate the site"
+# address search index from the National Address Register extract (rebuilds only when it or the matcher changed)
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/address-index.mjs
 "$PY" site/generate.py
 node scripts/share-cards.mjs
 "$PY" scripts/check_counts.py
