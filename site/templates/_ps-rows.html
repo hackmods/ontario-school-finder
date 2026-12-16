@@ -1,0 +1,5 @@
+<ul class="tiles pg-results">{% for r in items %}
+  <li><a class="row-link" href="{{ u(r.path) }}"><span class="main">
+    <span class="t">{{ r.title }}</span><span class="s">{{ r.college }} · {{ r.cred.title }} · APS {{ r.aps }}</span>
+  </span></a></li>
+{% endfor %}</ul>

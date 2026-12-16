@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block head %}{% if last %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ p.aps_title|wbr_slash }}</h1>
+  <p class="lede"><a href="{{ u('/college/' ~ inst.id ~ '/') }}">{{ p.college or inst.name }}</a> · {{ p.cred.title if not last else p.credential }}</p>
+  {% if not last %}{% include "_ps-save.html" %}{% endif %}
+</div></div>
+<section class="block"><div class="wrap">
+{% if last %}
+  <p class="note">{{ _("Last listed in {date}. The latest list does not include this record. Ask the college about its status.", date=last) }}</p>
+  <p>APS {{ p.aps }} · CIP {{ p.cip_version }} · {{ p.cip }}</p>
+  <a href="{{ inst.website }}">{{ _("Visit the college") }}</a>
+{% else %}
+  <div class="ps-split">
+    <div class="card">
+      <p class="eyebrow">{{ _("Ministry approval list · {date}", date=date) }}</p>
+      <h2>{{ _("Approved · current intake unverified") }}</h2>
+      <p>{{ _("The college can offer this program. Ask which campuses teach it, how it is delivered, what it costs and whether applications are open.") }}</p>
+      <div class="ps-save"><a class="btn btn-primary" href="{{ inst.admissions_url or inst.website }}">{{ _("Check with the college") }}{{ icon("ext") }}</a>
+      <a href="{{ u('/college/' ~ inst.id ~ '/') }}#costs">{{ _("Fees and financial aid") }}</a></div>
+    </div>
+    <dl class="ps-record">
+      <div><dt>{{ _("Credential") }}</dt><dd><a href="{{ u(p.cred.path) }}">{{ p.cred.title }}</a></dd></div>
+      <div><dt>{{ _("Field of study") }}</dt><dd><a href="{{ u(p.family.path) }}">{{ p.field|wbr_slash }}</a></dd></div>
+      <div><dt>{{ _("CIP 2021 code") }}</dt><dd>{{ p.cip }}</dd></div>
+      <div><dt>{{ _("College code (APS)") }}</dt><dd>{{ p.aps }}</dd></div>
+      <div><dt>{{ _("Ministry code") }}</dt><dd>{{ p.mtcu or _("Not published") }}</dd></div>
+    </dl>
+  </div>
+  {% if related %}
+  <h2>{{ _("Other approvals in this field") }}</h2>
+  <p class="muted">{{ _("Examples with the same CIP code, in alphabetical order.") }} <a href="{{ u(p.family.path) }}">{{ p.family.title|wbr_slash }}</a></p>
+  {% with items=related %}{% include "_ps-rows.html" %}{% endwith %}
+  {% endif %}
+  <h2>{{ _("Sources") }}</h2>
+  <p><a href="{{ source.url }}">{{ _("Ministry approval list · {date}", date=date) }}</a> · {{ _("Retrieved {date}", date=source.retrieved|long_date) }} · <a href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a></p>
+  <p><a href="https://www.ontario.ca/{{ 'fr/page/normes-des-programmes-collegiaux' if lang == 'fr' else 'page/college-program-standards' }}">{{ _("Ontario college program standards") }}</a></p>
+  <p class="small muted">{{ _("The program title is the college’s entry in the Ministry file. CIP groups programs by field of study.") }}</p>
+{% endif %}
+</div></section>
+{% endblock %}

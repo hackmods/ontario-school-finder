@@ -84,6 +84,7 @@
           <a href="{{ u('/guides/') }}"{% if page_kind in ("guides", "guide") %} aria-current="page"{% endif %}>{{ _("Guides") }}</a>
         </div>
       </details>
+      {% if has_programs %}<a href="{{ u('/postsecondary/') }}"{% if page_kind == "ps-hub" %} aria-current="page"{% endif %}>{{ _("Postsecondary") }}</a>{% endif %}
       <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }}<span class="badge-count" data-compare-count hidden>0</span></a>
       {#- shown once a school is on the shortlist (app.js), so an empty list takes no room in the header -#}
       <a href="{{ u('/shortlist/') }}" data-shortlist-link{% if page_kind == "shortlist" %} aria-current="page"{% else %} hidden{% endif %}>{{ _("Shortlist") }}<span class="badge-count" data-shortlist-count hidden>0</span></a>
@@ -104,6 +105,7 @@
       <a href="{{ u('/boards/') }}"{% if page_kind in ("boards", "board") %} aria-current="page"{% endif %}>{{ _("School boards") }}</a>
       <a href="{{ u('/cities/') }}"{% if page_kind in ("cities", "city") %} aria-current="page"{% endif %}>{{ _("Cities and towns") }}</a>
       <a href="{{ u('/areas/') }}"{% if page_kind in ("areas", "fsa") %} aria-current="page"{% endif %}>{{ _("Postal areas") }}</a>
+      {% if has_programs %}<a href="{{ u('/postsecondary/') }}"{% if page_kind == "ps-hub" %} aria-current="page"{% endif %}>{{ _("Postsecondary") }}</a>{% endif %}
       <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }} <span class="badge-count" data-compare-count hidden>0</span></a>
       <a href="{{ u('/guides/') }}"{% if page_kind in ("guides", "guide") %} aria-current="page"{% endif %}>{{ _("Guides") }}</a>
       <a href="{{ u('/shortlist/') }}"{% if page_kind == "shortlist" %} aria-current="page"{% endif %}>{{ _("Your shortlist") }}</a>
@@ -140,7 +142,7 @@
       </div>
       <div>
         <h2>{{ _("Explore") }}</h2>
-        <ul><li><a href="{{ u('/search/') }}">{{ _("Search") }}</a></li><li><a href="{{ u('/map/') }}">{{ _("Map") }}</a></li><li><a href="{{ u('/boards/') }}">{{ _("School boards") }}</a></li><li><a href="{{ u('/cities/') }}">{{ _("Cities and towns") }}</a></li><li><a href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a></li><li><a href="{{ u('/compare/') }}">{{ _("Compare") }}</a></li><li><a href="{{ u('/guides/') }}">{{ _("Guides") }}</a></li><li><a href="{{ u('/shortlist/') }}">{{ _("Your shortlist") }}</a></li><li><a href="{{ u('/first-nation-schools/') }}">{{ _("First Nation schools") }}</a></li><li><a href="{{ u('/private-schools/') }}">{{ _("Private schools") }}</a></li><li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a></li></ul>
+        <ul><li><a href="{{ u('/search/') }}">{{ _("Search") }}</a></li><li><a href="{{ u('/map/') }}">{{ _("Map") }}</a></li><li><a href="{{ u('/boards/') }}">{{ _("School boards") }}</a></li><li><a href="{{ u('/cities/') }}">{{ _("Cities and towns") }}</a></li><li><a href="{{ u('/areas/') }}">{{ _("Postal areas") }}</a></li><li><a href="{{ u('/compare/') }}">{{ _("Compare") }}</a></li><li><a href="{{ u('/guides/') }}">{{ _("Guides") }}</a></li><li><a href="{{ u('/shortlist/') }}">{{ _("Your shortlist") }}</a></li><li><a href="{{ u('/first-nation-schools/') }}">{{ _("First Nation schools") }}</a></li><li><a href="{{ u('/private-schools/') }}">{{ _("Private schools") }}</a></li>{% if has_programs %}<li><a href="{{ u('/postsecondary/') }}">{{ _("Postsecondary") }}</a></li>{% endif %}<li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a></li></ul>
       </div>
       <div>
         <h2>{{ _("Trust") }}</h2>
@@ -158,6 +160,7 @@
   </div>
 </footer>
 <script type="module" src="{{ asset('js/app.js') }}"></script>
+{% if page_kind in ("post-secondary", "ps-approval", "ps-saved") %}<script type="module" src="{{ asset('js/ps-saved.js') }}"></script>{% endif %}
 {%- block scripts %}{% endblock %}
 </body>
 </html>
