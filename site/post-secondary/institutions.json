@@ -113,8 +113,14 @@
      "kind": "partner",
      "partner_name": "CDI College",
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "ended",
+     "status_source": {
+      "url": "https://www.algonquincollege.com/international/acintoronto/",
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+     },
      "address": "280-33 City Centre Dr.",
      "city": "Mississauga",
      "postal_code": "L5B 2N5",
@@ -129,8 +135,14 @@
      "kind": "partner",
      "partner_name": "CDI College",
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "ended",
+     "status_source": {
+      "url": "https://www.algonquincollege.com/international/acintoronto/",
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+     },
      "address": "33-4950 Yonge St.",
      "city": "North York",
      "postal_code": "M2N 6K1",
@@ -221,8 +233,14 @@
      "kind": "partner",
      "partner_name": "Hanson College",
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "ended",
+     "status_source": {
+      "url": "https://media.cambriancollege.ca/uploads/2026/06/09101657/AnnualReport_2025-FINAL.pdf#page=50",
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+     },
      "address": "44 Peel Centre Dr #111",
      "city": "Brampton",
      "postal_code": "L6T 4B5",
@@ -248,8 +266,14 @@
      "kind": "partner",
      "partner_name": "Hanson College",
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "ended",
+     "status_source": {
+      "url": "https://media.cambriancollege.ca/uploads/2026/06/09101657/AnnualReport_2025-FINAL.pdf#page=50",
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+     },
      "address": "211 Consumers Rd, Unit 1000",
      "city": "North York",
      "postal_code": "M2J 4G8",
@@ -786,11 +810,11 @@
    "website": "https://www.conestogac.on.ca/",
    "admissions_url": "https://www.conestogac.on.ca/admissions/applying-to-conestoga",
    "fees_url": null,
-   "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_intl_url": "https://www.conestogac.on.ca/international/apply-to-conestoga/fees-and-payment",
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Doon (main)",
@@ -804,8 +828,11 @@
      "city": "Kitchener",
      "postal_code": "N2G 4M4",
      "source": {
-      "url": "https://www.conestogac.on.ca/about/campuses-and-locations",
-      "read": "2026-12-08"
+      "url": "https://www.conestogac.on.ca/about/campuses-and-locations/kitchener-doon",
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
      }
     },
     {
@@ -967,7 +994,8 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "fees_calculator_url": "https://www.conestogac.on.ca/admissions/paying-your-fees/tuition-fees-estimator"
   },
   {
    "id": "confederation-college",
@@ -986,12 +1014,12 @@
    "language_source": null,
    "website": "https://www.confederationcollege.ca/",
    "admissions_url": null,
-   "fees_url": null,
-   "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_url": "https://www.confederationcollege.ca/registration/tuition-fees/",
+   "fees_intl_url": "https://www.confederationcollege.ca/international-education/tuition-fees/",
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Thunder Bay (main)",
@@ -1068,7 +1096,8 @@
      "postal_code": null,
      "source": null
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "durham-college",
@@ -1270,12 +1299,12 @@
    "language_source": null,
    "website": "https://flemingcollege.ca/",
    "admissions_url": "https://flemingcollege.ca/how-to-apply",
-   "fees_url": null,
-   "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_url": "https://flemingcollege.ca/tuition",
+   "fees_intl_url": "https://flemingcollege.ca/international-education/tuition-and-other-expenses",
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Sutherland Campus",
@@ -1338,7 +1367,8 @@
      "postal_code": null,
      "source": null
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "george-brown-college",
@@ -1357,12 +1387,12 @@
    "language_source": null,
    "website": "https://www.georgebrown.ca/",
    "admissions_url": null,
-   "fees_url": null,
-   "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_url": "https://www.georgebrown.ca/apply/tuition-fees-and-costs",
+   "fees_intl_url": "https://www.georgebrown.ca/international/tuition-fees-related-costs",
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "St. James (main)",
@@ -1457,7 +1487,8 @@
      "postal_code": null,
      "source": null
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "georgian-college",
@@ -1740,11 +1771,11 @@
    "website": "https://www.collegelacite.ca/",
    "admissions_url": null,
    "fees_url": null,
-   "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_intl_url": "https://www.collegelacite.ca/en/web/lcc/international",
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Campus principal",
@@ -1764,7 +1795,8 @@
       }
      }
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "lambton-college",
@@ -1783,12 +1815,12 @@
    "language_source": null,
    "website": "https://www.lambtoncollege.ca/",
    "admissions_url": "https://lambtoncollege.ca/apply",
-   "fees_url": null,
+   "fees_url": "https://www.lambtoncollege.ca/future-students/financial-aid-services/definition-of-fees",
    "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Lambton College",
@@ -1851,7 +1883,8 @@
      "postal_code": null,
      "source": null
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "loyalist-college",
@@ -2087,12 +2120,12 @@
    "language_source": null,
    "website": "https://www.niagaracollege.ca/",
    "admissions_url": "https://www.niagaracollege.ca/apply",
-   "fees_url": null,
+   "fees_url": "https://www.niagaracollege.ca/enrolmentservices/fees/",
    "fees_intl_url": "https://international.niagaracollege.ca/fees-and-financial-aid/program-fees-and-dates",
-   "fees_read": "2026-12-10",
-   "fees_read_by": "agent (first reader, 2026-12-10)",
-   "fees_checked_by": "agent (second reader, 2026-12-10)",
-   "fees_checked_on": "2026-12-10",
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Welland Campus (main)",
@@ -2145,7 +2178,8 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "fees_calculator_url": "https://www.niagaracollege.ca/enrolmentservices/fees/calculator/"
   },
   {
    "id": "northern-college",
@@ -2279,8 +2313,14 @@
      "kind": "partner",
      "partner_name": "Pures College of Technology",
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "ended",
+     "status_source": {
+      "url": "https://www.northerncollege.ca/uploads/2026-FS.pdf#page=27",
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+     },
      "address": "1450 Midland Avenue",
      "city": "Toronto",
      "postal_code": "M1P 4Z8",
@@ -2597,8 +2637,14 @@
      "kind": "partner",
      "partner_name": "Canadian College of Technology and Trades",
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "closing",
+     "status_source": {
+      "url": "https://media-www.sheridancollege.ca/-/media/project/sheridan/shared/files/about/administration-and-governance/policies-and-accountability/corporate-reporting/annual-reporting/26-27-budget-report---accessible.pdf?hash=F6D4233D7118FE47A4671EA6485B0E61&rev=163f0f4219a944d5bb03a38ec561950e#page=10",
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
+     },
      "address": "7 Tait Avenue",
      "city": "Fort Erie",
      "postal_code": "L2A 0G1",
@@ -2673,14 +2719,15 @@
      "affiliated": false,
      "status": "open",
      "status_source": null,
-     "address": "2000 Talbot Street W.",
+     "address": "2000 Talbot Road West",
      "city": "Windsor",
      "postal_code": "N9A 6S4",
      "source": {
-      "energy": {
-       "organization": "St. Clair College",
-       "property": "South Campus - Main"
-      }
+      "url": "https://www.stclaircollege.ca/dental-clinic",
+      "read": "2026-12-15",
+      "read_by": "agent (first reader, 2026-12-15)",
+      "checked_by": "agent (second reader, 2026-12-15)",
+      "checked_on": "2026-12-15"
      }
     },
     {
@@ -2993,12 +3040,12 @@
    "language_source": null,
    "website": "https://brocku.ca/",
    "admissions_url": null,
-   "fees_url": null,
+   "fees_url": "https://brocku.ca/safa/tuition-and-fees/overview/undergraduate/",
    "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Brock University",
@@ -3031,7 +3078,8 @@
      "postal_code": null,
      "source": null
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "carleton-university",
@@ -3314,12 +3362,12 @@
    "language_source": null,
    "website": "https://www.nipissingu.ca/",
    "admissions_url": "https://future.nipissingu.ca/requirements/apply-undergrad/",
-   "fees_url": null,
-   "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_url": "https://www.nipissingu.ca/studentsupports/student-financial-services/tuition-fees-term",
+   "fees_intl_url": "https://www.nipissingu.ca/studentsupports/student-financial-services/tuition-fees-term/international-tuition-and-fees",
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Nipissing University",
@@ -3339,7 +3387,8 @@
       }
      }
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "nosm-university",
@@ -3896,16 +3945,22 @@
     "psis": "University of Ottawa-Université d'Ottawa",
     "ucass": "University of Ottawa - Including medical and dental"
    },
-   "language": null,
-   "language_source": null,
+   "language": "bilingual",
+   "language_source": {
+    "url": "https://www.uottawa.ca/faculty-education/academic-resources/language-requirements",
+    "read": "2026-12-15",
+    "read_by": "agent (first reader, 2026-12-15)",
+    "checked_by": "agent (second reader, 2026-12-15)",
+    "checked_on": "2026-12-15"
+   },
    "website": "https://www.uottawa.ca/",
    "admissions_url": null,
-   "fees_url": null,
-   "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_url": "https://www.uottawa.ca/study/fees-financial-support/university-fees",
+   "fees_intl_url": "https://www.uottawa.ca/study/fees-financial-support/university-fees/tuition-international",
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "Université d'Ottawa",
@@ -3967,7 +4022,8 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "university-of-toronto",
@@ -3989,12 +4045,12 @@
    },
    "website": "https://www.utoronto.ca/",
    "admissions_url": "https://future.utoronto.ca/applying",
-   "fees_url": null,
+   "fees_url": "https://future.utoronto.ca/fees",
    "fees_intl_url": null,
-   "fees_read": null,
-   "fees_read_by": null,
-   "fees_checked_by": null,
-   "fees_checked_on": null,
+   "fees_read": "2026-12-15",
+   "fees_read_by": "agent (first reader, 2026-12-15)",
+   "fees_checked_by": "agent (second reader, 2026-12-15)",
+   "fees_checked_on": "2026-12-15",
    "campuses": [
     {
      "mcu": "University of Toronto  (includes federated Arts Colleges)",
@@ -4154,7 +4210,8 @@
       "read": "2026-12-08"
      }
     }
-   ]
+   ],
+   "fees_calculator_url": null
   },
   {
    "id": "university-of-waterloo",

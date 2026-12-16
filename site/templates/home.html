@@ -25,6 +25,7 @@
         <span class="search-hints">{{ _("Or try") }} <button type="button" data-try="Toronto">Toronto</button><button type="button" data-try="K7L">K7L</button><button type="button" data-try="St. Joseph">St. Joseph</button></span>
       </div>
       <div class="near-status small" data-near-status role="status" aria-live="polite"></div>
+      {% if has_programs %}<a class="ps-home" href="{{ u('/postsecondary/') }}">{{ icon("school") }}<span><strong>{{ _("Explore postsecondary") }}</strong><small>{{ _("Colleges, universities and approved college programs") }}</small></span>{{ icon("arrow") }}</a>{% endif %}
       <ul class="trust">
         <li>{{ icon("check") }}{{ _("Every number sourced") }}</li>
         <li>{{ icon("check") }}{{ _("No ads, no tracking") }}</li>

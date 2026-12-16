@@ -17,7 +17,7 @@ if (!files.length) {
   files = [
     ...fs.readdirSync(path.join(ROOT, "site/templates")).map((f) => `site/templates/${f}`),
     ...fs.readdirSync(path.join(ROOT, "site/static/js")).filter((f) => f.endsWith(".js") && f !== "i18n-fr.js").map((f) => `site/static/js/${f}`),
-    "site/generate.py", "site/family.py",
+    "site/generate.py", "site/family.py", "site/explorer.py",
   ];
 }
 // a string literal in double quotes, single quotes or backticks (no ${} inside a translatable backtick string)

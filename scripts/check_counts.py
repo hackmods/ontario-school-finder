@@ -3,6 +3,8 @@ import json
 import sys
 from pathlib import Path
 
+from check_program_pages import check as check_program_pages
+
 root = Path(__file__).resolve().parent.parent
 meta = json.loads((root / "site" / "data" / "meta.json").read_text(encoding="utf-8"))["counts"]
 dist = root / "site" / "dist"
@@ -62,4 +64,5 @@ for must in ["index.html", "cities/index.html", "private-schools/index.html", "c
     if not (dist / must).exists():
         print(f"missing {must}")
         ok = False
+ok = check_program_pages(root) and ok
 sys.exit(0 if ok else 1)

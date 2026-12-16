@@ -33,11 +33,11 @@ import openpyxl
 
 from . import config, fetch, geo, geocoding, sources
 from .geocoding import query_forms, same_street
+from .ps_discovery import PIN_KINDS, discoverable, mapped
 
 RECORDS = config.ROOT / "site" / "post-secondary" / "institutions.json"
 TYPES = ("college", "university")
 KINDS = {"main", "campus", "partner", "at-other-institution", "online", "unclear", "outside-ontario"}
-PIN_KINDS = {"main", "campus", "partner", "at-other-institution"}  # a pin where the address is confirmed
 NEAR_KINDS = {"main", "campus"}  # what "nearest campus" measures to (not partners, not affiliated colleges)
 STATUSES = {"open", "ended", "paused", "closing"}
 LANGUAGES = {None, "English", "French", "bilingual"}
@@ -430,6 +430,12 @@ def _source_ok(src, today: str) -> str | None:
         return "a page URL"
     if not _date_ok(src.get("read"), today):
         return "the date the page was read (YYYY-MM-DD, not in the future)"
+    if any(k in src for k in ("read_by", "checked_by", "checked_on")):
+        readers = [src.get(k) for k in ("read_by", "checked_by")]
+        if not all(isinstance(r, str) and r.strip() for r in readers) or readers[0].strip().casefold() == readers[1].strip().casefold():
+            return "two distinct source readers"
+        if not _date_ok(src.get("checked_on"), today) or src["checked_on"] < src["read"]:
+            return "a second check on or after the first reading"
     return None
 
 
@@ -475,7 +481,7 @@ def _kpi_page_view(inst: dict) -> dict | None:
     return {"url": kp["url"], "read": kp["read"], "cohort": kp["cohort"], "rate": round(float(kp["rate"]), 1), "years": kp.get("years", 7)}
 
 
-FEES_KEYS = ("fees_url", "fees_intl_url", "fees_read", "fees_read_by", "fees_checked_by", "fees_checked_on")
+FEES_KEYS = ("fees_url", "fees_intl_url", "fees_calculator_url", "fees_read", "fees_read_by", "fees_checked_by", "fees_checked_on")
 
 
 def _fees_problems(inst: dict, today: str) -> list[str]:
@@ -484,13 +490,13 @@ def _fees_problems(inst: dict, today: str) -> list[str]:
     researched; the page shows the link only once a different person has checked it."""
     where = f"institution {inst.get('id')}: fees"
     P = []
-    for k in ("fees_url", "fees_intl_url"):
+    for k in ("fees_url", "fees_intl_url", "fees_calculator_url"):
         if inst.get(k) is not None and not (isinstance(inst[k], str) and URL_RE.match(inst[k])):
             P.append(f"{where}: expected {k} as a page URL or null, found {inst[k]!r}")
     for k in ("fees_read_by", "fees_checked_by"):
         if inst.get(k) is not None and not (isinstance(inst[k], str) and inst[k].strip()):
             P.append(f"{where}: expected {k} as a name or null, found {inst[k]!r}")
-    has_url = bool(inst.get("fees_url") or inst.get("fees_intl_url"))
+    has_url = bool(inst.get("fees_url") or inst.get("fees_intl_url") or inst.get("fees_calculator_url"))
     if has_url:
         if not _date_ok(inst.get("fees_read"), today):
             P.append(f"{where}: expected fees_read as the date the page was read (YYYY-MM-DD, not in the future), found {inst.get('fees_read')!r}")
@@ -501,6 +507,8 @@ def _fees_problems(inst: dict, today: str) -> list[str]:
     if inst.get("fees_checked_by"):
         if not _date_ok(inst.get("fees_checked_on"), today):
             P.append(f"{where}: expected fees_checked_on as the date of the second reading (YYYY-MM-DD, not in the future), found {inst.get('fees_checked_on')!r}")
+        elif _date_ok(inst.get("fees_read"), today) and inst["fees_checked_on"] < inst["fees_read"]:
+            P.append(f"{where}: second check predates the first reading")
         if inst.get("fees_checked_by") == inst.get("fees_read_by"):
             P.append(f"{where}: expected fees_checked_by to be a second reader, found the same person as fees_read_by")
     elif inst.get("fees_checked_on"):
@@ -512,9 +520,11 @@ def _fees_view(inst: dict) -> dict | None:
     """The fee page links, only once a second reader has checked them (H1). Nothing otherwise: the page shows no card."""
     if not inst.get("fees_checked_by") or inst["fees_checked_by"] == inst.get("fees_read_by"):
         return None
-    if not (inst.get("fees_url") or inst.get("fees_intl_url")):
+    if not (inst.get("fees_url") or inst.get("fees_intl_url") or inst.get("fees_calculator_url")):
         return None
-    return {"url": inst.get("fees_url"), "intl_url": inst.get("fees_intl_url"), "read": inst.get("fees_read"), "checked_on": inst.get("fees_checked_on")}
+    return {"url": inst.get("fees_url"), "intl_url": inst.get("fees_intl_url"),
+            **({"calculator_url": inst["fees_calculator_url"]} if inst.get("fees_calculator_url") else {}),
+            "read": inst.get("fees_read"), "checked_on": inst.get("fees_checked_on")}
 
 
 CAMPUS_KPI_KEYS = {"url", "read", "read_by", "checked_by", "checked_on", "period", "employment_rate", "satisfaction_rate", "graduation_rate"}
@@ -973,9 +983,9 @@ def build(fsa_gdf, log=print) -> dict:
             camp["kpi"] = _campus_kpi_view(c)
             if c.get("counted_with"):
                 camp["counted_with"] = next(x["name"] for x in inst["campuses"] if x.get("mcu") == c["counted_with"])
-            camp.update({"fsa": fsa, "headcount": hc.out() if hc else ({"n": None, "note": "counted_with"} if c.get("counted_with") else {"n": 0, "note": None}),
+            camp.update({"fsa": fsa, "headcount": hc.out() if hc else ({"n": None, "note": "counted_with"} if c.get("counted_with") else {"n": None, "note": "unpublished"}),
                          "lat": None, "lon": None, "pin": False, "pin_from": None})
-            if c.get("address") and c["kind"] in PIN_KINDS and c["status"] == "open":
+            if c.get("address") and discoverable(c):
                 if not fsa:
                     unplaced.append({"id": inst["id"], "campus": c["name"], "why": "no postal code, so the point can't be checked against its postal area"})
                 else:
@@ -1014,7 +1024,7 @@ def build(fsa_gdf, log=print) -> dict:
         "campuses": len(camps), "pins": sum(1 for c in camps if c["pin"]),
         "from_energy_file": sum(1 for c in camps if (c.get("source") or {}).get("energy")),
         "no_address": sorted(({"id": i["id"], "campus": c["name"], "kind": c["kind"]} for i in out for c in i["campuses"]
-                              if not c["address"] and c["kind"] in PIN_KINDS and c["status"] == "open"), key=lambda x: (x["id"], x["campus"])),
+                              if not c["address"] and discoverable(c)), key=lambda x: (x["id"], x["campus"])),
         "unplaced": unplaced, "beside": beside, "beside_limit_m": BESIDE_M, "not_open": sorted(({"id": i["id"], "campus": c["name"], "status": c["status"]} for i in out for c in i["campuses"] if c["status"] != "open"), key=lambda x: x["id"]),
         "ignored": records.get("ignore") or {}, "latest_year": mcu["college"]["latest"], "records_verified": records.get("verified"),
         "by_kind": dict(Counter(c["kind"] for c in camps)),
@@ -1042,13 +1052,13 @@ def nearest(schools: list[dict], institutions: list[dict], stand_in: dict[str, t
     cands = {"college": [], "university": []}
     for inst in institutions:
         for ci, c in enumerate(inst["campuses"]):
-            if c["kind"] not in NEAR_KINDS or c["affiliated"] or c["status"] != "open":
+            if c["kind"] not in NEAR_KINDS or c["affiliated"] or not discoverable(c):
                 continue
             if c["pin"]:
-                cands[inst["type"]].append((inst["id"], ci, math.radians(c["lat"]), math.radians(c["lon"]), None))
+                cands[inst["type"]].append((inst["id"], c.get("campus_id", ci), math.radians(c["lat"]), math.radians(c["lon"]), None))
             elif c.get("fsa") in stand_in:
                 lat, lon = stand_in[c["fsa"]]
-                cands[inst["type"]].append((inst["id"], ci, math.radians(lat), math.radians(lon), c["fsa"]))
+                cands[inst["type"]].append((inst["id"], c.get("campus_id", ci), math.radians(lat), math.radians(lon), c["fsa"]))
     out = {}
     for s in schools:
         if s.get("level") not in ("secondary", "both") or s.get("lat") is None:
@@ -1108,15 +1118,15 @@ def write(out_dir, geo_dir, institutions: list[dict], near: dict, report: dict) 
     feats = []
     for inst in institutions:
         for ci, c in enumerate(inst["campuses"]):
-            if c["pin"]:
-                feats.append(geo.feature(Point(c["lon"], c["lat"]), {"i": inst["id"], "t": inst["type"][0], "n": inst["name"], "c": c["name"],
+            if mapped(c):
+                feats.append(geo.feature(Point(c["lon"], c["lat"]), {"id": c["campus_id"], "i": inst["id"], "t": inst["type"][0], "n": inst["name"], "c": c["name"],
                                                                      "k": c["kind"], "a": 1 if c["affiliated"] else 0}))
     geo.write_geojson(geo_dir / "post-secondary.geojson", feats)
     (out_dir / "downloads").mkdir(parents=True, exist_ok=True)
     with open(out_dir / "downloads" / "colleges-universities.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["institution", "type", "campus_ministry_name", "campus", "kind", "affiliated", "status", "address", "city", "postal_code",
-                    "lat", "lon", f"headcount_{report['latest_year']}", "headcount_note", "address_source", "point_source"])
+                    "lat", "lon", f"headcount_{report['latest_year']}", "headcount_note", "address_source", "point_source", "campus_id", "ministry_population", "enrolment_source"])
         for inst in institutions:
             for c in inst["campuses"]:
                 src = c.get("source") or {}
@@ -1126,4 +1136,5 @@ def write(out_dir, geo_dir, institutions: list[dict], near: dict, report: dict) 
                             c["address"] or "", c["city"] or "", c["postal_code"] or "", c["lat"] if c["pin"] else "", c["lon"] if c["pin"] else "",
                             "" if c["headcount"]["n"] is None else c["headcount"]["n"],
                             (f"counted with {c['counted_with']}" if c["headcount"]["note"] == "counted_with" else c["headcount"]["note"] or ""), where,
-                            {"locate": "NRCan geolocator", "osm": "OpenStreetMap via the NRCan geolocator search"}.get(c.get("pin_from"), "")])
+                            {"locate": "NRCan geolocator", "osm": "OpenStreetMap via the NRCan geolocator search"}.get(c.get("pin_from"), ""),
+                            c["campus_id"], "full-time fall headcount" if inst["type"] == "college" else "fall headcount", inst["enrolment_source"]])

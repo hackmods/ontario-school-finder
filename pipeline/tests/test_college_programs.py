@@ -58,6 +58,7 @@ def test_exactly_one_sheet_named_for_a_month_is_expected():
 def test_cells_are_stripped_and_credential_labels_normalised():
     _, rows = cp.parse(_wb([_row(cred="Ontario College Advanced Diploma "), _row(cred="Ontario College Diploma"),
                             _row(cred="Baccalaureate Degree"), _row(cred="Masters Degree")]), "t")
+    assert rows[0]["credential_original"] == "Ontario College Advanced Diploma"
     assert [r["credential"] for r in rows] == ["Advanced Diploma", "Diploma", "Bachelor's degree (Baccalaureate)", "Master's degree"]
     assert set(rows[0]) >= {"mtcu", "aps_title", "credential_fr", "cip", "stem_bhase", "non_credit"}
     assert cp.CREDENTIAL_ORDER == ["Certificate", "Diploma", "Advanced Diploma", "Graduate Certificate",
@@ -180,3 +181,10 @@ def test_built_data_has_programs_for_every_college_and_no_empty_titles():
         assert sum(d["cip_families"][iid].values()) == sum(1 for p in progs if not p["non_credit"])
     assert {k for f in d["cip_families"].values() for k in f} == set(d["cip_titles"])
     assert all(v["en"] and v["fr"] for v in d["cip_titles"].values())
+
+
+def test_numeric_identifiers_keep_five_digits():
+    _, rows = cp.parse(_wb([_row(aps=1123, mtcu=405)]), "t")
+    assert (rows[0]["aps"], rows[0]["mtcu"]) == ("01123", "00405")
+    with pytest.raises(fetch.SchemaChanged, match="invalid numeric APS"):
+        cp.parse(_wb([_row(aps=12.5)]), "t")

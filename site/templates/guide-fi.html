@@ -1,55 +1,100 @@
 {% extends "base.html" %}
 {%- import "_guide.html" as g with context -%}
+{%- from "_icons.html" import icon -%}
 {% block main %}
-{{ g.head(title, _("French Immersion starts in a different grade depending on your school board. This table gives each board’s entry grade, from the board’s own page.")) }}
-<div class="wrap doc"><div class="prose doc-main" style="max-width:none">
+{{ g.head(title, _("Find the grades when your child can start French Immersion and check registration details with your school board.")) }}
 
-<h2 id="what">{{ _("What to know first") }}</h2>
-<ul style="max-width:72ch">
-  <li>{{ _("French Immersion is a program in English-language boards. It is not the same as a French-language school, which is run by a French-language board and has its own admission rules.") }}</li>
-  <li>{{ _("Each board decides the grade Immersion starts in, which schools offer it, when to register and whether a bus is provided. Some boards have a second, later entry.") }}</li>
-  <li>{{ _("Registration often opens between November and February for the following September, and some boards cap places. Check the board’s page early.") }}</li>
-</ul>
+<nav class="subnav is-static" aria-label="{{ _('On this page') }}"><div class="wrap">
+  <a href="#table">{{ _("Entry grade by board") }}</a>
+  <a href="#what">{{ _("What to know first") }}</a>
+  <a href="#school">{{ _("Finding Immersion schools") }}</a>
+  <a href="#sources">{{ _("Sources") }}</a>
+</div></nav>
 
-<h2 id="table">{{ _("Entry grade by board") }}</h2>
+<section class="block"><div class="wrap">
+  <div class="stat-strip">
+    <div><b>{{ fi|length }}</b><span>{{ _("boards with a published entry grade") }}</span></div>
+    <div><b>{{ fi_multiple }}</b><span>{{ _("of those list several entry grades") }}</span></div>
+    <div><b>{{ fi_missing|length }}</b><span>{{ _("boards with no entry grade listed") }}</span></div>
+    <div><b>{{ fi_not_collected|length }}</b><span>{{ _("boards awaiting review") }}</span></div>
+  </div>
+</div></section>
+
+<section class="block" data-filter aria-labelledby="table"><div class="wrap">
+  <h2 id="table">{{ _("Entry grade by board") }}</h2>
+  <div class="fi-controls" data-filter-controls hidden>
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="fi-board">{{ _("Find a school board") }}</label>
+      <input id="fi-board" type="search" autocomplete="off" data-filter-input placeholder="{{ _('Find a school board') }}">
+    </div></div>
+    <div class="chips" role="group" aria-label="{{ _('Immersion starts in') }}" data-filter-chips>
+      <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("All boards") }}</button>
+      {% for code, label in fi_filters %}
+      <button class="chip" type="button" data-value="{{ code }}" aria-pressed="false">{{ label }}</button>
+      {% endfor %}
+    </div>
+    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No board matches these filters. Try another name or select All boards.') }}"></span>
+  </div>
+  <div data-filter-group>
 <p class="small muted" style="max-width:72ch">{{ _("{n} English-language boards, read by hand from each board’s own page on the date shown. Boards change these rules: the board’s page is the authority.", n=fi|length) }}</p>
-<div class="table-wrap board-table-wrap" style="max-height:none"><table class="board-table" data-sortable>
+<div class="table-wrap board-table-wrap fi-wrap"><table class="board-table fi-table" data-sortable>
   <caption class="visually-hidden">{{ _("French Immersion entry grade by school board") }}</caption>
   <thead><tr>
     <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School board") }}</button></th>
-    <th scope="col" data-sort="text"><button type="button">{{ _("Immersion starts in") }}</button></th>
+    <th scope="col" data-sort="num"><button type="button">{{ _("Immersion starts in") }}</button></th>
     <th scope="col">{{ _("The board’s page") }}</th>
     <th scope="col">{{ _("Read on") }}</th>
   </tr></thead>
   <tbody>
   {% for r in fi %}
-    <tr><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
-      <td data-v="{{ r.grades }}" style="white-space:normal">{{ r.grades }}</td>
-      <td style="white-space:normal">{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.title or _("Board page") }}</a>{% else %}—{% endif %}</td>
-      <td>{{ r.verified|long_date or "—" }}</td></tr>
+    <tr data-filter-item="{{ r.name }}" data-filter-tags="{{ r.codes|join(' ') }}"><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
+      <td data-v="{{ r.start }}" data-label="{{ _('Immersion starts in') }}">{{ r.grades }}</td>
+      <td data-label="{{ _('The board’s page') }}">{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.title or _("Board page") }}</a>{% else %}—{% endif %}</td>
+      <td data-label="{{ _('Read on') }}">{{ r.verified|long_date or "—" }}</td></tr>
   {% endfor %}
   </tbody>
 </table></div>
 
+  </div>
 {% if fi_missing %}
-<h2 id="no-grade">{{ _("Boards whose page gives no entry grade") }}</h2>
+<div class="fi-other" data-filter-group>
+<h3 id="no-grade">{{ _("Boards whose page gives no entry grade") }}</h3>
 <p style="max-width:72ch">{{ _("These boards’ pages were read, but either the board has no French Immersion program or its page does not say which grade it starts in. Ask the board.") }}</p>
-<div class="cols cols-tight">{% for b in fi_missing %}<a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
+<div class="cols cols-tight">{% for b in fi_missing %}<a data-filter-item="{{ b.name }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div></div>
 {% endif %}
 
 {% if fi_not_collected %}
-<h2 id="not-read">{{ _("Boards not read yet") }}</h2>
+<div class="fi-other" data-filter-group>
+<h3 id="not-read">{{ _("Boards not read yet") }}</h3>
 <p style="max-width:72ch">{{ _h('These boards’ websites refuse automated reading, and this site never works around that. Their pages need a person, or the board can <a href="{url}">send the link</a>.', url=u('/for-school-boards/') ~ '#send') }}</p>
-<div class="cols cols-tight">{% for b in fi_not_collected %}<a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
+<div class="cols cols-tight">{% for b in fi_not_collected %}<a data-filter-item="{{ b.name }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div></div>
 {% endif %}
 
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2 id="what">{{ _("What to know first") }}</h2>
+  <div class="explain fi-explain">
+    <div class="card"><h3><span class="ic">{{ icon("globe") }}</span>{{ _("French Immersion and French-language schools") }}</h3>
+      <p>{{ _("French Immersion is a program in English-language boards. It is not the same as a French-language school, which is run by a French-language board and has its own admission rules.") }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("school") }}</span>{{ _("Entry grades and transportation") }}</h3>
+      <p>{{ _("Each board decides the grade Immersion starts in, which schools offer it, when to register and whether a bus is provided. Some boards have a second, later entry.") }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("info") }}</span>{{ _("When to register") }}</h3>
+      <p>{{ _("Registration often opens between November and February for the following September, and some boards cap places. Check the board’s page early.") }}</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap apib-end">
+  <div class="card">
 <h2 id="school">{{ _("Finding Immersion schools") }}</h2>
 <p style="max-width:72ch">{{ _h('Schools that offer French Immersion carry a badge in <a href="{search}">search</a>, on <a href="{cities}">city and town pages</a> and on the <a href="{map}">map</a>. Each school’s page says where the label comes from: the Ministry’s list, the board’s own list, or both.', search=u('/search/'), cities=u('/cities/'), map=u('/map/')) }}</p>
 
+  </div>
+  <div class="card">
 <h2 id="sources">{{ _("Sources") }}</h2>
 <p class="small muted" style="max-width:72ch">{{ _h('Each row links to the board page it was read from. How board information is collected and dated: <a href="{url}">How it works</a>. If a row is out of date, <a href="{fix}">tell us</a>.', url=u('/methodology/') ~ '#board-info', fix=u('/corrections/')) }}</p>
-</div>
-</div>
+  </div>
+</div></section>
 {{ g.more(guides) }}
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ asset('js/sort.js') }}"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/sort.js') }}"></script><script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}

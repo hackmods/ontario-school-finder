@@ -8,12 +8,12 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 
 ## Rules
 
-- **Listed apart, never ranked.** No sorting by any figure, no league table, no Compare. Each figure is shown
+- **Listed apart, never ranked.** School Compare stays separate. A future visitor-selected postsecondary view is approved under the [2026-12-15 decision](DECISIONS.md#postsecondary-discovery-2026-12-15). Each comparable figure is shown
   beside the figure for all Ontario colleges or all Ontario universities, from the same file.
 - **Never in a school figure.** Institutions are not in `schools-index.json`, medians, similar schools,
   nearest-school areas, board areas or Compare. The nearest campuses live in `post-secondary.json` (`near`), not in
   the school files, so `scripts/diff_provincial.py` stays clean.
-- **Nearest campuses count every open campus.** A campus is measured to its pin. One with no pin yet is measured
+- **Nearest campuses on school pages** include open main and branch campuses, excluding partners and affiliates. The map and program search can use other open, mapped physical sites. A campus is measured to its pin. One with no pin yet is measured
   to a point inside its town postal area (`town_points`) and the page says "about": otherwise a St. Catharines
   high school was told its nearest university was in Hamilton, because Brock's own address can't be placed. A
   rural postal area (second character 0) is too large to stand in, so a campus there with no pin is left out.
@@ -80,6 +80,24 @@ Royal Military College in the OSAP workbook.
 - A Statistics Canada table's columns change, an institution's `names.psis`/`names.ucass` is not in it, or an
   Ontario institution in it is in neither the records nor `ignore.statcan`; a CIP series has no official title.
 
+## Monthly program review
+
+From the repo root, activate the project environment. Check the Ministry list once a month and repeat the identity review after editing a campus name, address, relationship, source or status.
+
+1. Run `python -m pipeline.ps_identity refresh --refresh-source` for a publisher update or `python -m pipeline.ps_identity refresh` for cached inputs. This previews changes without altering the tracked ledger. An explicit candidate can be read with `--programs path/to/candidate.json`.
+2. Review additions, changes, returns and last-listed records against the source and the previous Git version of `site/post-secondary/identity-ledger.json`. A college + source + APS key is a candidate. Ministry codes and titles are unsuitable as unique identifiers. Leading zeros matter. Reordering has no effect. Conflicting evidence stops publication.
+3. For an ambiguity, supply `--decisions path/to/decisions.json`. Each object in `approvals` needs `college_id`, `source_id`, `aps` and a reason. Each object in `campuses` needs `institution_id`, `name` and a reason. Use action `keep` with an existing `id` only for a verified continuation, or action `new` for a distinct record. The ledger preserves aliases, previous checksums and the last-listed revision. Record review evidence in the PR.
+4. Rerun the preview against the same cached data with `--write` once reviewed. Never initialize over an existing ledger. Commit the reviewed ledger with the input changes. Run `python -m pipeline.build` and `SKIP_PIPELINE=1 ./check.sh`, then the clean check when downloads are available. Never manufacture a new snapshot for a failed fetch.
+5. Check `/postsecondary/coverage/`, the downloadable CSV files and the English and French profile, search, detail and print paths. `scripts/check_program_pages.py` verifies the source inventory against both languages, alternate links, pagination, titles, sitemap partitions and compact indexes. Previous slugs remain valid. A rename preserves its URL. Last-listed details are excluded from search and sitemaps.
+
+### Data and browser contracts
+
+- `pipeline/ps_discovery.py` defines the shared eligibility rule. The school proximity record names a permanent campus ID. A counted-with campus points at its parent by ID as well as by name. Historical campus headcounts stay on profiles.
+- `site/data/college-programs.json` retains the normalized and source credential, approval ID, source list month, full CIP, snapshot revision, changes and coverage. The public CSV retains non-credit rows with a credit flag. Only credit approvals enter the finder. The official [Ontario standards directory](https://www.ontario.ca/page/college-program-standards) is link-only pending reuse review.
+- `pipeline/ps_catalogue.py` writes `site/data/post-secondary-evidence.json` for maintainers. It records publisher versions and licences, checksums, permitted outputs, fee purposes and review dates, and enrolment observations. Its academic program groups begin with an individual approval and accept multiple approvals only with evidence of a shared identity. The optional offering, intake and classification relationships are empty without a reviewed source. No feed integration ships in this release.
+- Ministry headcounts sum visible source cells. Suppressed components make an observed sum a lower bound. Fully suppressed, counted-with and unpublished values have separate reasons. The college workbook specifies full-time fall students. University figures are fall headcounts. PSIS counts fall program enrolments, and its independently rounded published totals are preserved.
+- The hub, field and credential lists, paged results and approval records are static HTML. Search loads the compact index on demand. The postsecondary shortlist uses `osf-ps-saved-v1` and stores only item keys and fallback labels. Its bilingual index loads on the shortlist page. Browser geolocation stays in memory. A blocked store disables persistence while browsing and official links remain usable.
+
 ## Yearly refresh
 
 1. **Enrolment (each spring).** The Ministry adds a year to the college and university enrolment files on
@@ -139,4 +157,4 @@ need the fresh build).
 - **School boards' adult and continuing education** sites.
 - **Dominican University College** had no 2024-25 enrolment and is set aside (`ignore`).
 
-Each needs its own kind of page and wording, and the owner's say, before it is added.
+The owner approved separate directories for Indigenous Institutes and career colleges in Tier 4. Other sectors still need a scope decision. Each needs its own terminology and evidence before publication.

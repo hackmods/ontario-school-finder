@@ -264,6 +264,16 @@ pages themselves before anything was built (owner's request: implement what chec
   Fund awards (OGL, per project, lead institution). K-12 items from the audit not yet on school pages: secondary
   course enrolment, facility condition, Statistics Canada's Proximity Measures and deprivation index.
 
+## Postsecondary discovery (2026-12-15)
+
+The owner approved the [postsecondary roadmap](plans/postsecondary-explorer-2026-12-15.md). This updates three parts of earlier decisions.
+
+- A later separate view may place up to three visitor-selected institutions or approvals side by side in selection order. Only compatible measures may appear. Keep scores, rankings, suggested winners and mixed school comparisons out. The first release provides saving and printing only.
+- Indigenous Institutes and career colleges may have their own directories and reporting populations. Neither changes the public college count. Other new sectors still need a decision.
+- Pursue authorized feeds for delivery and admissions when the partners, terms and update process are known. This release involves no external outreach. Link to official resources while data rights or coverage remain uncertain.
+
+For Tiers 0–2 the Ministry workbook establishes an approval at a college. An institution, a campus, an approval and a current intake are different facts. Do not infer program availability, professional recognition, fees or teaching language from a nearby campus or a CIP code. A vanished approval retains its URL and last-listed date. School Compare and the school shortlist remain independent.
+
 ## Colleges and universities (2026-12-08)
 
 Method, files and the yearly refresh: [post-secondary.md](post-secondary.md).

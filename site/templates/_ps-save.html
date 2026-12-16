@@ -1,0 +1,8 @@
+<div class="ps-save">
+  <button type="button" class="btn" data-ps-save hidden
+    data-kind="{{ 'approval' if p is defined else 'institution' }}"
+    data-id="{{ p.approval_id if p is defined else inst.id }}"
+    data-label="{{ label if p is defined else name }}">{{ _("Save to shortlist") }}</button>
+  <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a>
+  <span class="small muted" data-ps-message role="status"></span>
+</div>

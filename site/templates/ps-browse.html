@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading|wbr_slash }}</h1>
+  <p>{{ _("Ministry approval list · {date}", date=date) }}{% if group %} · {{ _("{n} approved programs", n=group.n|num) }}{% endif %}</p>
+  <p>{{ _("Check the college’s website for current intakes and locations.") }}</p>
+  <a href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a>
+</div></div>
+{% macro pager() %}
+{% if pages|length > 1 %}
+<nav class="ps-pager" aria-label="{{ _('Program pages') }}">
+  {% for href in pages %}<a href="{{ u(href) }}"{% if loop.index == current %} aria-current="page"{% endif %}>{{ loop.index }}</a>{% endfor %}
+</nav>
+{% endif %}
+{% endmacro %}
+<section class="block"><div class="wrap">
+{% if groups %}
+  <ul class="tiles pg-results">{% for g in groups %}
+    <li><a class="row-link" href="{{ u(g.path) }}"><span class="main">
+      <span class="t">{{ g.title|wbr_slash }}</span><span class="s">{% if g.code %}CIP 2021 · {{ g.code }} · {% endif %}{{ _("{n} approved programs", n=g.n|num) }}</span>
+    </span></a></li>
+  {% endfor %}</ul>
+{% else %}
+  {{ pager() }}
+  {% include "_ps-rows.html" %}
+  {{ pager() }}
+{% endif %}
+</div></section>
+{% endblock %}
