@@ -105,7 +105,7 @@ The site is a folder of static files. It is served by nginx in a small Docker im
 ./deploy.sh ontario-schools     # packs site/dist into one archive, builds the nginx image on CapRover
 ```
 
-Live at **https://ontarioschoolfinder.ca** (CapRover app `ontario-schools`, also reachable at ontario-schools.behind7proxies.com). DNS is on Cloudflare: apex and `www` are A records to the CapRover server, **DNS only** (not proxied) so CapRover can issue Let's Encrypt certificates. To (re)attach the domain, enable HTTPS, redirect `www` and the behind7proxies address to the apex, rebuild canonical URLs and deploy:
+Live at **https://ontarioschoolfinder.ca** (CapRover app `ontario-schools`, also reachable at ontario-schools.behind7proxies.com). DNS is on Cloudflare: apex and `www` are A records to the CapRover server, **DNS only** (not proxied) so CapRover can issue Let's Encrypt certificates. There is no wildcard record, and a CAA record limits certificates to Let's Encrypt (plus the authorities Cloudflare adds for its own edge certificate). CapRover's own "Force HTTPS" and "redirect domain" settings must stay **off** for the app: the site's nginx sends http, `www` and the behind7proxies address to the https apex in one 301, and CapRover's versions add a temporary 302 through `http://`. If they are turned back on, re-run the script below. To (re)attach the domain, enable HTTPS, redirect `www` and the behind7proxies address to the apex, rebuild canonical URLs and deploy:
 
 ```bash
 scripts/connect-domain.sh            # defaults: ontarioschoolfinder.ca ontario-schools
