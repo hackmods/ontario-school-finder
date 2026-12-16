@@ -241,7 +241,9 @@ export async function locate(q, io) {
     if (inRange.length) cands = inRange;
     // one street can be split by mailing town (Yonge St in Toronto and in North York): the one holding the number wins
     const placed = [];
-    for (const s of cands.slice(0, 12)) { const h = await onStreet(s, t.civic, t.sfx, io.loadBucket); if (h) placed.push(h); }
+    // with no town to go on, the biggest streets of that name are the likeliest (87 Main Streets have no direction)
+    if (cands.length > 16) cands = [...cands].sort((a, b) => (b.r || 0) - (a.r || 0));
+    for (const s of cands.slice(0, 16)) { const h = await onStreet(s, t.civic, t.sfx, io.loadBucket); if (h) placed.push(h); }
     if (!placed.length) continue;
     const exact = placed.filter((h) => h.exact);
     const pick = exact.length === 1 ? exact[0] : placed.length === 1 ? placed[0] : null;

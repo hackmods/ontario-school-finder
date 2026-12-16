@@ -203,11 +203,12 @@ function empty(msg) {
 
 // "Your area school (board map)": the boards that publish attendance areas, tested against one exact point. Shown only
 // for an address match; for a postal code (the centre of its area) it says so and is marked approximate.
+// approx: true for the geolocator's postal-area centre, "rural" for a rural code placed at the middle of its addresses
 async function areaCard(at, approx = false) {
   const hits = await areasAt(at);
   if (!hits.length) return "";
   const lv = { elementary: t("Elementary"), secondary: t("Secondary") };
-  return `<div class="card area-school" data-area-school><h2>${t("Your area school (board map)")}</h2>${approx ? `<p class="small" style="margin:0">${t("For the centre of the postal area only: a postal code can span several attendance areas. Use your street address for the one that applies.")}</p>` : ""}<ul>${hits
+  return `<div class="card area-school" data-area-school><h2>${t("Your area school (board map)")}</h2>${approx ? `<p class="small" style="margin:0">${approx === "rural" ? t("For the middle of this rural postal code’s addresses only: it can span several attendance areas. Use your street address for the one that applies.") : t("For the centre of the postal area only: a postal code can span several attendance areas. Use your street address for the one that applies.")}</p>` : ""}<ul>${hits
     .map((a) => `<li><a href="${u(`/school/${encodeURIComponent(a.id)}/`)}"><strong>${esc(a.n)}</strong></a> <span class="muted">· ${esc(a.b)}${lv[a.l] ? ` · ${esc(lv[a.l])}` : ""}</span></li>`)
     .join("")}</ul><p class="small muted hint">${t("From the attendance areas boards publish themselves (no licence stated; shown while we ask each board for permission). Only the board decides which school serves an address: boundaries change and some streets have exceptions.")}</p></div>`;
 }
@@ -222,7 +223,7 @@ async function postalNear(postal) {
   if (local) return showNear([local.lon, local.lat], {
     heading: t("Schools nearest to {place}", { place: esc(code) }),
     // a rural code (second character 0) covers a village or a whole area; an urban one is a block or a building
-    card: local.rural ? "approx" : true,
+    card: local.rural ? "rural" : true,
     note: local.rural
       ? t("{code} is a rural postal code, which can cover a whole village and the roads around it, so distances are measured from the middle of its addresses and are approximate. Type your street address for a closer match. The closest school is not always your designated school — check with the board.", { code: esc(code) })
       : t("Postal code placed with Statistics Canada’s National Address Register, on this site: the code was not sent anywhere. Distances are straight lines. The closest school is not always your designated school — check with the board."),
@@ -269,7 +270,7 @@ async function showNear(at, { heading: h, note, card: withCard = true }) {
   base = near;
   textSearch = false;
   heading = h;
-  const card = withCard ? await areaCard(at, withCard === "approx") : "";
+  const card = withCard ? await areaCard(at, withCard === true ? false : withCard) : "";
   render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${note}</p></div></div>`);
 }
 
@@ -333,7 +334,7 @@ async function run() {
   let top = "";
   if (res.kind === "postal") {
     const code = `${res.postal.slice(0, 3)} ${res.postal.slice(3)}`;
-    top += `<p class="search-near" style="margin:0 0 16px"><a class="btn btn-primary" data-search-near href="${u(`/search/?q=${encodeURIComponent(code)}&near=1`)}">${icon("pin")}${t("Search near {code}", { code: esc(code) })}</a> <span class="small muted">${t("Sorts schools by distance. The code is looked up on this site and not sent anywhere.")}</span></p>`;
+    top += `<p class="search-near" style="margin:0 0 16px"><a class="btn btn-primary" data-search-near href="${u(`/search/?q=${encodeURIComponent(code)}&near=1`)}">${icon("pin")}${t("Search near {code}", { code: esc(code) })}</a> <span class="small muted">${t("Sorts schools by distance. The code is looked up on this site; only a code it doesn’t know is sent to Natural Resources Canada’s geolocation service.")}</span></p>`;
   }
   if (res.kind !== "text") {
     top += `<a class="card" href="${u(`/fsa/${res.fsa}/`)}" style="display:block;text-decoration:none;color:inherit;margin-bottom:16px"><p class="eyebrow" style="margin:0">${t("Postal area")}</p><h2 style="margin:.2em 0">${res.fsa}</h2><p class="muted" style="margin:0">${t("Map of the area, its schools, 2021 Census context and licensed child care →")}</p></a>`;

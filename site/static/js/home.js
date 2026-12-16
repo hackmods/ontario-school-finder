@@ -6,7 +6,7 @@ import { inDefaultSearch } from "./search.js";
 
 const input = qs("#q");
 // the example placeholder doesn't fit a phone-width box; the "Or try" links below give the examples there
-if (input && matchMedia("(max-width: 480px)").matches) input.placeholder = t("School, city or postal code");
+if (input && matchMedia("(max-width: 480px)").matches) input.placeholder = t("School, city, postal code or address");
 for (const b of qsa("[data-try]")) {
   b.addEventListener("click", () => {
     input.value = b.dataset.try;

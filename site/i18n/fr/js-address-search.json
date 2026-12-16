@@ -10,5 +10,7 @@
   "Which address?": "Quelle adresse?",
   "More than one street matches “{q}”. Choose yours:": "Plus d’une rue correspond à « {q} ». Choisissez la vôtre :",
   "Adding the town to the address finds it directly, for example “{example}”.": "En ajoutant la ville à l’adresse, vous la trouvez directement, par exemple « {example} ».",
-  "Sorts schools by distance. The code is looked up on this site and not sent anywhere.": "Trie les écoles par distance. Le code est cherché sur ce site et n’est envoyé nulle part."
+  "Sorts schools by distance. The code is looked up on this site; only a code it doesn’t know is sent to Natural Resources Canada’s geolocation service.": "Trie les écoles par distance. Le code est cherché sur ce site ; seul un code qu’il ne connaît pas est envoyé au service de géolocalisation de Ressources naturelles Canada.",
+  "For the middle of this rural postal code’s addresses only: it can span several attendance areas. Use your street address for the one that applies.": "Pour le milieu des adresses de ce code postal rural seulement : il peut couvrir plusieurs secteurs de fréquentation. Utilisez votre adresse municipale pour connaître celui qui s’applique.",
+  "School, city, postal code or address": "École, ville, code postal ou adresse"
 }

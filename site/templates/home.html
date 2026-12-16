@@ -14,7 +14,7 @@
         <form class="search-box" action="{{ u('/search/') }}" role="search">
           {{ icon("search", "lead") }}
           <label class="visually-hidden" for="q">{{ _("Search schools, cities or postal codes") }}</label>
-          <input id="q" name="q" type="search" placeholder="{{ _('Try “Laura Secord”, “Kingston” or “L2S”') }}" autocomplete="off" spellcheck="false"
+          <input id="q" name="q" type="search" placeholder="{{ _('Try “Laura Secord”, “Kingston”, “L2S” or your address') }}" autocomplete="off" spellcheck="false"
                  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list">
           <button class="btn btn-primary" type="submit">{{ icon("search") }}<span>{{ _("Search") }}</span></button>
         </form>

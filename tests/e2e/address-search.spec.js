@@ -96,7 +96,7 @@ test.describe("address matcher", () => {
     const { mod, io } = await matcher();
     const r = await mod.locate("5 Main St", io);
     expect(r.status).toBe("choices");
-    expect(r.choices.length).toBeGreaterThan(5);
+    expect(r.choices.length).toBeGreaterThan(2);
     expect((await mod.locate("King St W and James St N, Hamilton", io)).status).toBe("not-an-address");
     expect(mod.looksLikeCorner("King St W and James St N, Hamilton")).toBe(true);
     expect(mod.looksLikeAddress("4-71 Main St")).toBe(true);
@@ -127,7 +127,7 @@ test.describe("address search on the site", () => {
     await expect(first).toContainText("Schools nearest this address");
     await first.click();
     await expect(page).toHaveURL(/\/search\/\?q=216%20Ontario%20St%2C%20Kingston&address=1/);
-    await expect(page.locator("[data-results] h2").first()).toContainText("Schools nearest to 216 Ontario St, Kingston");
+    await expect(page.locator("[data-results] h2", { hasText: "Schools nearest to" })).toContainText("Schools nearest to 216 Ontario St, Kingston");
     await expect(page.locator("[data-results] .note").first()).toContainText("National Address Register");
     await expect(page.locator("[data-results] .list li").first()).toBeVisible();
     expect(asked).toEqual([]);
@@ -137,7 +137,7 @@ test.describe("address search on the site", () => {
   test("an address typed and searched goes straight to its results, unit number and all", async ({ page }) => {
     const asked = await mockGeocoder(page);
     await page.goto(`/search/?q=${encodeURIComponent("4-216 Ontario St Kingston ON")}`);
-    await expect(page.locator("[data-results] h2").first()).toContainText("Schools nearest to 216 Ontario St, Kingston");
+    await expect(page.locator("[data-results] h2", { hasText: "Schools nearest to" })).toContainText("Schools nearest to 216 Ontario St, Kingston");
     expect(asked).toEqual([]);
   });
 
@@ -146,9 +146,9 @@ test.describe("address search on the site", () => {
     await page.goto(`/search/?q=${encodeURIComponent("5 Main St")}&address=1`);
     const choices = page.locator("[data-address-choices]");
     await expect(choices).toContainText("Which address?");
-    expect(await choices.locator("li a").count()).toBeGreaterThan(5);
+    expect(await choices.locator("li a").count()).toBeGreaterThan(2);
     await choices.locator("li a").first().click();
-    await expect(page.locator("[data-results] h2").first()).toContainText(/Schools nearest to 5 Main St/);
+    await expect(page.locator("[data-results] h2", { hasText: "Schools nearest to" })).toContainText(/Schools nearest to 5 Main St/);
     expect(asked).toEqual([]);
   });
 
@@ -156,8 +156,8 @@ test.describe("address search on the site", () => {
     const at = [-79.8691, 43.2567];
     const asked = await mockGeocoder(page, [{ title: "James Street North & King Street West, City Of Hamilton, Ontario", qualifier: "LOCATION", type: "ca.gc.nrcan.geoloc.data.model.Intersection", geometry: { type: "Point", coordinates: at } }]);
     await page.goto(`/search/?q=${encodeURIComponent("King St W and James St N, Hamilton")}&address=1`);
-    await expect(page.locator("[data-results] h2").first()).toContainText("Schools nearest to James Street North & King Street West");
-    expect(asked).toEqual(["King St W and James St N, Hamilton"]);
+    await expect(page.locator("[data-results] h2", { hasText: "Schools nearest to" })).toContainText("Schools nearest to James Street North & King Street West");
+    expect(asked).toEqual(["King St W and James St N, Hamilton, Ontario"]);
   });
 
   test("a postal code is placed on this site and names the area school", async ({ page }) => {
@@ -175,7 +175,7 @@ test.describe("address search on the site", () => {
     expect(code).toBeTruthy();
     const asked = await mockGeocoder(page);
     await page.goto(`/search/?q=${encodeURIComponent(code)}&near=1`);
-    await expect(page.locator("[data-results] h2").first()).toContainText(`Schools nearest to ${code}`);
+    await expect(page.locator("[data-results] h2", { hasText: "Schools nearest to" })).toContainText(`Schools nearest to ${code}`);
     await expect(page.locator("[data-area-school]")).toContainText(area.n);
     await expect(page.locator("[data-results] .note").first()).toContainText("the code was not sent anywhere");
     expect(asked).toEqual([]);

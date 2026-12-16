@@ -52,7 +52,7 @@ test.describe("D1 postal code search", () => {
     });
     // the address index places most codes on the site (address-search.spec.js); without its file for L2J, the code goes
     // to the geolocation service as before
-    await page.route("**/data/addresses/postal/L2J.json*", (route) => route.fulfill({ status: 404, body: "" }));
+    await page.route("**/data/addresses/postal/L2J.json*", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
     await page.goto("/search/?q=l2j2z7");
     const near = page.locator("[data-search-near]");
     await expect(near).toContainText("Search near L2J 2Z7");
