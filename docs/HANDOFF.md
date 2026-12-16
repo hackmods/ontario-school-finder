@@ -279,7 +279,11 @@ with what each one unblocks in the plan's "Waiting for the owner" table.
    an elementary and a secondary Pope Francis in Thorold. Left out until the board says which.
 4. **D9 (role email for boards)** DONE 2026-12-14: the site shows hello@ontarioschoolfinder.ca (About, Corrections, EN
    and FR). Cloudflare Email Routing forwards every address at the domain (catch-all) to the owner; DMARC is
-   report-only (`p=none`, reports to dmarc@ontarioschoolfinder.ca). The site still sends no email itself.
+   report-only (`p=none`). Since 2026-12-16 reports go both to Cloudflare DMARC Management (Email → DMARC
+   Management in the dashboard) and to dmarc@ontarioschoolfinder.ca, which forwards like every other address. The
+   site still sends no email itself. Testing the forward: send from an account other than the owner's own. Gmail
+   hides a forwarded copy of a message you sent yourself, so a self-test looks like a failure when it is not (the
+   Cloudflare Email Routing activity log shows "Forwarded").
 5. **Pages that refused automated reading:** only the StatCan LIM-AT dictionary page (www12.statcan.gc.ca, 403 security check). The glossary uses site wording; owner to confirm the definition against the page by hand. The ontario.ca e-Laws page for O. Reg. 612/00 was not fetched; it is cited by name without a link.
 6. **French** for the new strings and board summaries is machine translation, unreviewed (J-item: French review).
 
