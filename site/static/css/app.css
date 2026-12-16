@@ -138,7 +138,9 @@
 /* `hidden` always wins. A rule like `.head-actions { display: flex }` used to show an element the script had hidden
    (the empty shortlist kept its "Compare these" button). One rule here instead of a `.x[hidden]` beside each. */
 [hidden]:not([hidden="until-found"]) { display: none !important; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 56px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--subnav-h, 49px) + 7px); }
+/* --subnav-h is the section tabs' real height (app.js): French tabs wrap onto two lines on some screens, and a
+   link must land below them */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
@@ -436,7 +438,8 @@ a.hero-art:hover .hero-go { text-decoration: underline; }
 .subnav .wrap::-webkit-scrollbar { display: none; }
 .subnav a { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .9rem; border-bottom: 2px solid transparent; }
 .subnav a:hover, .subnav a.active { color: var(--ink); border-bottom-color: var(--brand); }
-.subnav.is-static { position: static; }
+/* Every page keeps its tabs in reach while scrolling, phones included. --subnav-h (set by app.js from the bar's real
+   height) lets things that stick below it, such as the board's A to Z strip, sit flush under it. */
 
 .block { padding: 36px 0 8px; }
 .block > .wrap > h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -840,6 +843,18 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 /* board school list: A-Z groups flowing into columns on wide screens */
 .az { position: sticky; top: var(--header-h); z-index: 20; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 0 12px; padding: 4px 0; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .az::-webkit-scrollbar { display: none; }
+/* board page: the strip stacks under the sticky section tabs, and a letter lands below both */
+.subnav ~ * .az { top: calc(var(--header-h) + var(--subnav-h, 49px)); }
+.subnav ~ * .az-group { scroll-margin-top: 56px; }
+/* a phone on its side has no height for three bars: the tabs stay, and the strip scrolls with the list */
+@media (max-height: 560px) {
+  .subnav ~ * .az { position: static; }
+  .subnav ~ * .az-group { scroll-margin-top: 0; }
+}
+/* very wide screens: the tabs are a rail in the left margin, so the strip goes back under the header */
+@media (min-width: 1760px) {
+  .page-board .subnav ~ * .az { top: var(--header-h); }
+}
 .az a { flex: none; display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 10px; font-weight: 650; color: var(--ink-2); text-decoration: none; }
 .az a:hover { background: var(--surface-2); color: var(--brand); }
 .az a[hidden] { display: none; }
@@ -1273,7 +1288,7 @@ a.guide-card p { margin: 0; color: var(--ink-2); }
 
 /* ---- The AP and IB guide: full width, a filterable table that turns into cards on phones ---------------- */
 .apib-top { display: grid; gap: 16px; align-items: start; }
-@media (min-width: 1000px) { .apib-top { grid-template-columns: minmax(0, 1fr) 340px; } .apib-counts { position: sticky; top: calc(var(--header-h) + 16px); } }
+@media (min-width: 1000px) { .apib-top { grid-template-columns: minmax(0, 1fr) 340px; } .apib-counts { position: sticky; top: calc(var(--header-h) + var(--subnav-h, 49px) + 16px); } }
 .apib-explain { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .apib-explain .card p { margin: 0; }
 .apib-explain .card p + p { margin-top: 10px; }
@@ -1349,7 +1364,6 @@ a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; co
 /* A1: the section tabs wrap onto a second line on wide screens instead of hiding "Questions" and "Sources" past
    an edge with no scrollbar; narrower screens keep the sideways strip, with fade edges and arrow buttons */
 @media (min-width: 1200px) { .subnav .wrap { flex-wrap: wrap; overflow: visible; } }
-.subnav.is-static { position: relative; top: auto; }  /* relative only anchors the arrows */
 .subnav-arrow { display: none; position: absolute; top: 0; bottom: 0; z-index: 2; width: 44px; border: 0; padding: 0; background: none; color: var(--ink-2); cursor: pointer; }
 .subnav-arrow svg { width: 18px; height: 18px; }
 .subnav-arrow:hover { color: var(--brand); }
@@ -1522,7 +1536,7 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 @media (min-width: 1760px) {
   .page-school, .page-board, .page-compare, .page-methodology, .page-post-secondary { --wrap: min(1480px, calc(100vw - 440px)); }
   /* the tab strip becomes a sticky contents list in the left margin (A1 step 4) */
-  .subnav, .subnav.is-static { position: fixed; top: calc(var(--header-h) + 24px); left: 0; width: calc((100vw - var(--wrap)) / 2); max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; z-index: 20; }
+  .subnav { position: fixed; top: calc(var(--header-h) + 24px); left: 0; width: calc((100vw - var(--wrap)) / 2); max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; z-index: 20; }
   .subnav .wrap { max-width: none; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; overflow: visible; gap: 0; padding: 0 20px 0 12px; }
   .subnav a { min-height: 34px; padding: 0 12px; border-bottom: 0; border-right: 3px solid transparent; text-align: right; font-size: .86rem; white-space: normal; }
   .subnav a.active { border-right-color: var(--brand); }

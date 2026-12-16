@@ -159,16 +159,31 @@ if (sub.length && "IntersectionObserver" in window) {
   const map = new Map(sub.map((a) => [a.getAttribute("href").slice(1), a]));
   const strip = qs(".subnav .wrap");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const mark = (a) => {
+    sub.forEach((x) => x.classList.toggle("active", x === a));
+    // keep the current section visible in the strip on phones
+    if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+  };
+  // A tapped tab stays lit while the page scrolls to it. Short sections at the foot of a page never reach the
+  // middle band below, so without this, tapping "School boards" on a city page lit "Nearby places" instead.
+  // Once the visitor scrolls on their own, the section in the band takes over again.
+  let held = null;
+  let release = 0;
+  let current = null; // the tab of the section last seen entering the band, held or not
+  const hold = () => { clearTimeout(release); release = setTimeout(() => (held = null), 150); };
+  sub.forEach((a) => a.addEventListener("click", () => { held = a; mark(a); hold(); }));
+  addEventListener("scroll", () => {
+    if (held) hold();
+    else if (current && !current.classList.contains("active")) mark(current);
+  }, { passive: true });
   const io = new IntersectionObserver(
     (entries) => {
       for (const en of entries) {
         if (en.isIntersecting) {
-          sub.forEach((a) => a.classList.remove("active"));
           const a = map.get(en.target.id);
           if (!a) continue;
-          a.classList.add("active");
-          // keep the current section visible in the strip on phones
-          if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+          current = a;
+          if (!held) mark(a);
         }
       }
     },
@@ -243,6 +258,16 @@ qsa(".subnav").forEach((nav) => {
   if ("ResizeObserver" in window) new ResizeObserver(update).observe(strip);
   update();
 });
+
+// ---- the section tabs' height: where a link lands (scroll-padding) and what sticks below the tabs (A to Z strip) ----
+// Wide screens can wrap the tabs onto two lines, and very wide ones move them into the left margin (0 then).
+const tabs = qs(".subnav:not([hidden])");
+if (tabs) {
+  const setH = () => document.documentElement.style.setProperty("--subnav-h", getComputedStyle(tabs).position === "sticky" ? `${tabs.offsetHeight}px` : "0px");
+  if ("ResizeObserver" in window) new ResizeObserver(setH).observe(tabs);
+  addEventListener("resize", setH, { passive: true });
+  setH();
+}
 
 // ---- closed boxes open themselves when a link points inside them ------------------------
 // The Sources list sits in a closed <details>; tables and notes link to its rows (#src-<id>). When the address
