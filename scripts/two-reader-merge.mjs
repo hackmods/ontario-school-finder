@@ -1,4 +1,6 @@
 // Merge hand-read facts that a SECOND reader confirmed into site/post-secondary/institutions.json (docs/PLAYBOOK.md §3).
+//   node scripts/two-reader-merge.mjs university-links first.json second.json --date 2026-12-16
+//   university-links takes both independent readings [{id, kind, url, verdict, read}] on the same day.
 //   node scripts/two-reader-merge.mjs fees       confirmed.json [--date 2026-12-10]
 //   node scripts/two-reader-merge.mjs campus-kpi confirmed.json [--date 2026-12-10]
 // confirmed.json lists ONLY items the second reader confirmed (drop rejected and unverifiable ones first):
@@ -17,8 +19,8 @@ const FILE = path.join(ROOT, "site/post-secondary/institutions.json");
 const [kind, list, ...rest] = process.argv.slice(2);
 const di = rest.indexOf("--date");
 const date = di >= 0 ? rest[di + 1] : new Date().toISOString().slice(0, 10);
-if (!["fees", "campus-kpi"].includes(kind) || !list) {
-  console.error("usage: node scripts/two-reader-merge.mjs fees|campus-kpi confirmed.json [--date YYYY-MM-DD]");
+if (!["fees", "campus-kpi", "university-links"].includes(kind) || !list) {
+  console.error("usage: node scripts/two-reader-merge.mjs fees|campus-kpi|university-links first.json [second.json] [--date YYYY-MM-DD]");
   process.exit(2);
 }
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`--date must be YYYY-MM-DD, found ${date}`);
@@ -31,11 +33,29 @@ const items = JSON.parse(fs.readFileSync(list, "utf8"));
 const who = { read: date, read_by: `agent (first reader, ${date})`, checked_by: `agent (second reader, ${date})`, checked_on: date };
 const https = (u) => u == null || /^https:\/\/\S+$/.test(u);
 
+const checks = kind === "university-links" ? JSON.parse(fs.readFileSync(rest[0], "utf8")) : [];
+const seen = new Set();
 let n = 0;
 for (const it of items) {
   const inst = data.institutions.find((x) => x.id === it.id);
   if (!inst) throw new Error(`no institution with id ${it.id}`);
-  if (kind === "fees") {
+  if (kind === "university-links") {
+    const key = it.id + "/" + it.kind;
+    const matches = checks.filter((x) => x.id === it.id && x.kind === it.kind);
+    if (inst.type !== "university" || !["calendar", "admissions"].includes(it.kind) || seen.has(key) ||
+        !it.url || !https(it.url) || matches.length !== 1 || matches[0].url !== it.url ||
+        ![it, matches[0]].every((r) => r.verdict === "confirmed" && r.read === date && r.evidence?.trim())) {
+      throw new Error(key + ": expected two confirmed, matching readings");
+    }
+    seen.add(key);
+    const record = { url: it.url, ...who };
+    if (it.kind === "admissions") {
+      inst.admissions_url = it.url;
+      inst.admissions_source = record;
+    } else {
+      inst.academic_resource = { ...record, kind: it.resource || "calendar" };
+    }
+  } else if (kind === "fees") {
     if (!https(it.fees_url) || !https(it.fees_intl_url) || !https(it.fees_calculator_url) || !(it.fees_url || it.fees_intl_url || it.fees_calculator_url)) throw new Error(`${it.id}: needs an https fees_url or fees_intl_url`);
     Object.assign(inst, { fees_url: it.fees_url ?? null, fees_intl_url: it.fees_intl_url ?? null, fees_calculator_url: it.fees_calculator_url ?? null, fees_read: who.read, fees_read_by: who.read_by, fees_checked_by: who.checked_by, fees_checked_on: who.checked_on });
   } else {

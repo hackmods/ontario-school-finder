@@ -28,6 +28,7 @@ import re
 import zipfile
 from collections import Counter, defaultdict
 from datetime import date
+from urllib.parse import urlsplit
 
 import openpyxl
 
@@ -439,6 +440,28 @@ def _source_ok(src, today: str) -> str | None:
     return None
 
 
+def _university_link_problems(inst: dict, today: str) -> list[str]:
+    problems = []
+    for key in ("academic_resource", "admissions_source"):
+        src = inst.get(key)
+        if src is None:
+            continue
+        where = f"{inst['id']}.{key}"
+        if inst["type"] != "university" or _source_ok(src, today) or "energy" in src or not src.get("checked_by"):
+            problems.append(f"{where}: expected a dated university link confirmed by two readers")
+            continue
+        host = urlsplit(inst["website"]).hostname or ""
+        url = urlsplit(src["url"])
+        domain = host.removeprefix("www.")
+        if url.scheme != "https" or not domain or not ("." + (url.hostname or "")).endswith("." + domain):
+            problems.append(f"{where}: expected an HTTPS link on the university domain")
+        if key == "academic_resource" and src.get("kind") not in {"calendar", "programs", "archive", "courses", "resources"}:
+            problems.append(f"{where}: unknown academic resource type")
+        if key == "admissions_source" and src["url"] != inst.get("admissions_url"):
+            problems.append(f"{where}: admission link differs from the reviewed URL")
+    return problems
+
+
 def _kpi_page_problems(inst: dict, today: str) -> list[str]:
     """A university's own graduation-rate page (G1), read by hand: {url, read, cohort, rate, read_by, checked_by}. Optional; checked_by
     stays null until a second reader has re-read the page, and the page shows the rate only then."""
@@ -630,6 +653,7 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
             P.append(f"{where}: expected a website URL, found {inst.get('website')!r}")
         if inst.get("admissions_url") is not None and not URL_RE.match(str(inst["admissions_url"])):
             P.append(f"{where}: expected an admissions URL or null, found {inst.get('admissions_url')!r}")
+        P.extend(_university_link_problems(inst, today))
         P.extend(_kpi_page_problems(inst, today))
         P.extend(_fees_problems(inst, today))
         P.extend(_campus_kpi_problems(inst, today))
@@ -1006,6 +1030,7 @@ def build(fsa_gdf, log=print) -> dict:
             "aliases": inst.get("aliases") or [], "aliases_source": inst.get("aliases_source"), "name_fr": inst.get("name_fr"),
             "mcu_name": nm, "language": inst.get("language"), "language_source": inst.get("language_source"),
             "website": inst["website"], "admissions_url": inst.get("admissions_url"),
+            **{k: inst[k] for k in ("academic_resource", "admissions_source") if k in inst},
             "latest": trend[-1] if trend else None, "trend": trend, "split": split, "enrolment_source": res["id"],
             "campuses": campuses,
             "kpi": _kpi_view(kpi, inst["names"].get("kpi")) if t == "college" else None,
