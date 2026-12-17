@@ -21,6 +21,8 @@ passed on 2026-11-27). The browser suite also runs against production:
 
 The final Tier 3 planning feature is the [comparison page](../site/templates/ps-compare.html). Test `?institutions=niagara-college,algonquin-college` and `?approvals=approval-003514,approval-001012` on both language routes. Keep the seven-element program index rows in sync with `ps-compare.js` and `programs.js`. Review source, period, cohort and sector definitions before adding a new measure. Run `tests/e2e/ps-comparison.spec.js` together with shortlist, alignment and guidance report tests. Screen-reader review, physical printing and French editorial review remain human checks.
 
+The Tier 3E cached-data check passed 735 Python tests and 434 browser tests, with the two optional slow external-link checks skipped. The build produced 25,454 pages and 174 indexed browse pages per language. All 137 published graduate results and their provincial references matched in English and French. Three long program titles fit at 320–2560 px and rendered in Letter-size PDFs.
+
 The next planned package is **4A, the careers pilot**.
 
 ## Student services and international applicants (2026-12-17)
