@@ -65,7 +65,9 @@ function fillReport() {
     const details = document.createElement("div");
     details.className = "plan-details";
     const { choiceSector: type, choiceSchool: id, choice } = li.dataset;
-    const matching = type ? cards.filter((card) => matches(card, type, id) && (id || !card.dataset.school) &&
+    // A historical subject, even paired with a university, cannot identify a program deadline.
+    const generalOnly = choice.startsWith("field:") || !id;
+    const matching = type ? cards.filter((card) => matches(card, type, id) && (!generalOnly || !card.dataset.school) &&
       applies(card, li.dataset.term, li.dataset.groups)) : [];
     for (const card of matching) {
       const p = document.createElement("p");
@@ -129,7 +131,7 @@ function refresh() {
     const notice = qs("[data-offering-note]");
     notice.hidden = !offering;
     if (offering) notice.textContent = offering.textContent;
-    selected = cards.filter((card) => matches(card, type, school.value) &&
+    selected = offering === null ? [] : cards.filter((card) => matches(card, type, school.value) &&
       (!offering || applies(card, offering.dataset.term, offering.dataset.groups)));
     calendar.replaceChildren(...selected.map((card) => card.cloneNode(true)));
     qs("#dates-empty").hidden = selected.length > 0;
@@ -188,7 +190,10 @@ download.addEventListener("click", () => {
 });
 if (school) {
   const params = new URLSearchParams(location.search);
-  offering = [...qs("#offerings").content.children].find((el) => el.dataset.id === params.get("offering"));
+  // A withdrawn offering must not fall back to unrelated dates. Reset restores the full calendar.
+  if (params.has("offering")) {
+    offering = [...qs("#offerings").content.children].find((el) => el.dataset.id === params.get("offering")) ?? null;
+  }
   if (offering && [...intake.options].some((o) => o.value === offering.dataset.term)) intake.value = offering.dataset.term;
   const id = offering?.dataset.owner || params.get("institution");
   if ([...school.options].some((opt) => opt.value === id)) school.value = id;

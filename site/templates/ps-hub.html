@@ -64,7 +64,7 @@
         {% set name = (options|selectattr('id','equalto',first.institution)|first).name if first.institution else publisher|upper %}
         {% for term, dates in rows|groupby('intake') %}
         <tr data-days="{{ dates|map(attribute='date')|join(' ') }}">
-          <th scope="row"><a href="{{ first.url }}">{{ name }}</a><br><span class="small muted">{{ _("checked {date}", date=first.checked_on|long_date) }}</span></th>
+          <th scope="row"><a href="{{ first.url }}">{{ name }}{% if first.type == "acceptance_deadline" and rows|length == 1 %} · {{ _("Offer acceptance deadline") }}{% endif %}</a><br><span class="small muted">{{ _("checked {date}", date=first.checked_on|long_date) }}</span></th>
           <td>{{ term }}<br><span class="small muted">{{ year }}–{{ year+1 }}</span></td>
           <td class="n">{{ dates|length }}</td>
         </tr>

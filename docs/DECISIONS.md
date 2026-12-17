@@ -846,7 +846,7 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
 
 ## Application planning follow-up (2026-12-17)
 
-- A historical subject can be saved with its university. A distinct intake selection requires its own reviewed record. The application code and Ministry approval ID serve different purposes. The program pilot is separate from the full approval inventory.
+- A historical subject can be saved with its university. It retains the admissions link and service reminders. Subject history alone cannot select a program deadline. A distinct intake selection requires its own reviewed record. The application code and Ministry approval ID serve different purposes. The program pilot is separate from the full approval inventory.
 - A publisher’s dated availability statement is shown for less than seven Toronto calendar days after review. This is a display limit chosen for this pilot. The official link remains available. A university-wide application window cannot establish seats in a specific program. Never infer teaching mode, language or eligibility from an address or the program name.
 - Saved intakes filter by institution, term and reviewed audience. Niagara’s diploma excludes competitive-program dates. Waterloo Computer Science excludes Engineering dates and preserves the conditional OUAC Group A reminder. The browser treats elapsed terms as unavailable. Older saved keys continue to work.
 - Print each event once, with the affected choices, publisher link, scope, review date and any published cutoff. A separate event on the same day remains distinct. The report date uses Toronto time. The exported calendar keeps all-day dates and includes published times and exceptions in the description.

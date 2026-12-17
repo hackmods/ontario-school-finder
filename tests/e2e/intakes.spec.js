@@ -21,6 +21,13 @@ for (const prefix of ["", "/fr"]) {
     for (const width of [375, 768, 1280, 1920, 2560]) {
       await page.setViewportSize({ width, height: 910 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      if (width >= 1280) {
+        for (const locator of [".ps-record", "h3:first-of-type", ".ps-save"]) {
+          const y = await page.locator(".intake-list " + locator).evaluateAll((rows) =>
+            rows.map((el) => el.getBoundingClientRect().top));
+          expect(Math.abs(y[0] - y[1])).toBeLessThanOrEqual(1);
+        }
+      }
       if (width === (prefix ? 375 : 1280)) {
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.locator(".intake-list").screenshot({ path: "evidence/intakes-" + width + ".png" });
@@ -42,7 +49,9 @@ for (const prefix of ["", "/fr"]) {
     await expect(page.locator('[data-choice^="intake:niagara"] time')).toHaveCount(3);
     await page.emulateMedia({ media: "print" });
     const appendix = page.locator("[data-report-dates]");
-    await expect(appendix.locator('time[datetime="2027-01-15"]')).toHaveCount(2);
+    await expect(appendix.locator('time[datetime="2027-01-15"]')).toHaveCount(1);
+    await expect(appendix.locator("time")).toHaveCount(9);
+    await expect(appendix.locator(".plan-reminder").first()).toContainText("Computer Science");
     await expect(appendix.locator(".plan-reminder").first()).toBeVisible();
     await expect(appendix).toContainText("Computer Science");
     await page.emulateMedia({ media: "screen" });
@@ -57,6 +66,10 @@ for (const prefix of ["", "/fr"]) {
   });
 
   test("date coverage drops expired sources " + (prefix || "en"), async ({ page }) => {
+    await page.goto(prefix + root + "dates/?offering=withdrawn");
+    await expect(page.locator("[data-plan-controls]")).toBeVisible();
+    await expect(page.locator("[data-event]")).toHaveCount(0);
+    await expect(page.locator("[data-ics]")).toBeHidden();
     await page.goto(prefix + root + "coverage/");
     for (const width of [375, 768, 1280, 1920, 2560]) {
       await page.setViewportSize({ width, height: 910 });
