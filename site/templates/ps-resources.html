@@ -23,12 +23,20 @@
     <label>{{ _("Show checked links for") }}
       <select id="resource-topic">
         <option value="">{{ _("All topics") }}</option>
+        {% set short_topics = {
+          "accommodations": _("Accommodations"), "indigenous": _("Indigenous services"),
+          "international": _("Admissions"), "fees": _("Tuition and fees"), "cice": "CICE"
+        } %}
         {% for key in (["international", "fees"] if international else support_kinds) %}
-          <option value="{{ key }}">{{ "CICE" if key == "cice" else res.topics[key] }}</option>
+          <option value="{{ key }}">{{ short_topics.get(key, res.topics[key]) }}</option>
         {% endfor %}
       </select>
     </label>
     <button class="btn" type="button" id="resource-reset">{{ _("Reset filters") }}</button>
+  </div>
+  <div class="student-summary" data-summary hidden>
+    <span role="status" data-matches></span>
+    <a href="#resource-results">{{ _("View results") }} ↓</a>
   </div>
   <details class="student-tips">
     <summary>{{ _("Before you apply") if international else _("Planning your first term") }} · {{ _("Check with IRCC") if international else _("Ontario resources") }}</summary>
@@ -73,10 +81,10 @@
     <p>{{ _("Some links cover a single campus or applicant group. Check which services and deadlines apply to you.") }}</p>
     <p class="small muted">{{ _("Only checked links appear. A missing link means we have not verified a page for that service. Ask the institution about your campus.") }}</p>
   {% endif %}
-  <div class="student-summary"><span role="status" data-matches hidden></span>
+  <div class="student-summary">
     <a href="{{ u('/postsecondary/coverage/') }}#resources">{{ _("How many links have been checked?") }}</a>
   </div>
-  <div class="student-list">
+  <div class="student-list" id="resource-results" tabindex="-1">
   {% for item in directory %}
     {% set inst = item.inst %}
     <article class="card student-row" id="{{ inst.id }}" data-sector="{{ inst.type }}" data-links="{{ item.links|join(' ') }}" data-search="{{ ([item.name, inst.name, inst.name_fr or ''] + (inst.aliases or []))|join(' ') }}">

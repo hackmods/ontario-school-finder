@@ -20,6 +20,7 @@ function filter() {
       item.hidden = Boolean(topic.value && topic.value !== item.dataset.topic);
     }
   }
+  document.querySelector('[href="#resource-results"]').hidden = count === 0;
   matches.textContent = count
     ? t("Showing {n} of {total} institutions", { n: count, total: rows.length })
     : t("No matches. Try another name or reset the filters.");
@@ -31,5 +32,5 @@ document.getElementById("resource-reset").addEventListener("click", () => {
   filter();
   search.focus();
 });
-controls.hidden = matches.hidden = false;
+controls.hidden = document.querySelector("[data-summary]").hidden = false;
 filter();

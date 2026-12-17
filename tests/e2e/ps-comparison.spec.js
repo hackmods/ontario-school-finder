@@ -51,10 +51,33 @@ for (const lang of ["", "/fr"]) {
           expect(Math.max(...offsets)).toBeLessThanOrEqual(1);
         }
         if (ids === collegeIds && width === (lang ? 375 : 1280)) {
-          await outcomes.screenshot({ path: `evidence/ps-comparison-${width}.png` });
+          // A tall element capture can paint the sticky header over the French introduction.
+          await page.emulateMedia({ reducedMotion: "reduce" });
+          await outcomes.evaluate(el => el.scrollIntoView({ block: "start" }));
+          if (lang) await page.screenshot({ path: `evidence/ps-comparison-${width}.png` });
+          else await outcomes.screenshot({ path: `evidence/ps-comparison-${width}.png` });
         }
       }
     }
+  });
+
+  test("mobile choices stay readable and the comparison comes into view " + (lang || "en"), async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(lang + route);
+    const choices = page.locator("[data-add]");
+    await expect(choices).toHaveCount(6);
+    await expect(page.locator("#cmp-more")).toBeVisible();
+    await page.locator("#cmp-more").click();
+    await expect(choices).toHaveCount(12);
+    await expect(choices.nth(6)).toBeFocused();
+    expect(await page.locator("#cmp-matches").evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+    await choices.first().click();
+    await expect(page.locator("#cmp-status")).toContainText("Algoma");
+    await choices.first().click();
+    await expect(page.locator("#cmp-results")).toBeFocused();
+    await expect(page.locator(".cmp-toolbar")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#cmp-results thead").first()).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#cmp-results tbody tr").first()).toBeInViewport();
   });
 
   test("approval IDs distinguish programs without institutional outcomes " + (lang || "en"), async ({ page }) => {

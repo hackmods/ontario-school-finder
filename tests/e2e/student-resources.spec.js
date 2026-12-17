@@ -17,7 +17,7 @@ for (const lang of ["", "/fr"]) {
       await expect(rows).toHaveCount(institutions.length);
       await expect(topic).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
-      for (const width of [375, 768, 1280, 1920, 2560]) {
+      for (const width of [320, 375, 720, 768, 1100, 1280, 1920, 2560]) {
         await page.setViewportSize({ width, height: 940 });
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         if (directory === "international" && width >= 1000) {
@@ -25,6 +25,16 @@ for (const lang of ["", "/fr"]) {
             els => els.map(el => el.getBoundingClientRect().right));
           expect(Math.max(...edges) - Math.min(...edges)).toBeLessThan(1);
         }
+        const clipped = await page.locator(".student-filters select").evaluateAll(selects => {
+          const ctx = document.createElement("canvas").getContext("2d");
+          return selects.flatMap(select => {
+            const style = getComputedStyle(select);
+            ctx.font = style.fontSize + " " + style.fontFamily;
+            const space = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 18;
+            return [...select.options].map(o => o.text).filter(text => ctx.measureText(text).width > space);
+          });
+        });
+        expect(clipped, width + "px").toEqual([]);
         if (width === (lang ? 375 : 1280)) {
           await page.screenshot({ path: `evidence/${directory}-${width}.png` });
         }
@@ -38,7 +48,11 @@ for (const lang of ["", "/fr"]) {
       await page.locator("#resource-search").fill("boreal");
       await expect(rows).toHaveCount(1);
       await expect(rows).toHaveAttribute("id", "college-boreal");
+      const jump = page.locator('[href="#resource-results"]');
+      await jump.click();
+      await expect(rows.first()).toBeInViewport();
       await page.locator("#resource-sector").selectOption("university");
+      await expect(jump).toBeHidden();
       await expect(rows).toHaveCount(0);
       await expect(page.locator("[data-matches]")).toContainText(lang ? "Aucun" : "No matches");
       await page.locator("#resource-reset").click();

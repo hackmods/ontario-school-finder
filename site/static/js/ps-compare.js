@@ -13,7 +13,7 @@ const status = qs("#cmp-status");
 const copy = qs("#cmp-copy");
 const selected = { institutions: [], approvals: [] };
 const limit = 3;
-const pageSize = 12;
+const pageSize = 6;
 let shown = pageSize;
 let savedKeys = new Set();
 let loading = false;
@@ -99,8 +99,10 @@ function render(message = "") {
   qs("#cmp-clear").disabled = !entries.length;
   qs("#cmp-print").disabled = qs("#cmp-share").disabled = entries.length < 2;
   copy.hidden = true;
+  const first = entries[0];
+  const name = first?.college ? `${first.title} · ${first.college.title} · APS ${first.aps}` : first?.title;
   status.textContent = message || (full ? t("Remove an option to choose another.")
-    : entries.length === 1 ? t("Add one more option to compare.") : "");
+    : entries.length === 1 ? `${name} — ${t("Add one more option to compare.")}` : "");
   results.innerHTML = comparison(entries, form.value === "approvals", data);
   qs("#cmp-approval-note").hidden = form.value !== "approvals";
   if (!loading) syncLinks();
@@ -166,7 +168,14 @@ matches.addEventListener("click", event => {
   if (!item || entries.includes(item) || entries.length >= limit) return;
   entries.push(item);
   render();
-  (entries.length >= 2 ? results : search).focus();
+  if (entries.length >= 2) {
+    results.focus({ preventScroll: true });
+    // Keep the actions and column headings together, below the sticky header.
+    qs(".cmp-toolbar").scrollIntoView({ block: "start", behavior: "instant" });
+  } else {
+    search.focus();
+    search.scrollIntoView({ block: "center", behavior: "instant" });
+  }
 });
 results.addEventListener("click", event => {
   const button = event.target.closest("[data-remove]");

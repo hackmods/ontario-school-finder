@@ -52,6 +52,8 @@
 }
 .student-filters input[type="search"] { padding-left: 40px; }
 .student-summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; margin: 16px 0; font-size: .94rem; }
+.student-summary[data-summary] { align-items: center; margin: 6px 0; color: var(--brand); font-weight: 600; }
+.student-summary[data-summary] a { padding: 10px 0; }
 .student-list { display: grid; gap: 12px; }
 .student-row { align-items: baseline; }
 .student-row h3 { font-size: 1.1rem; }
@@ -62,13 +64,15 @@
   .student-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
   .student-site, .student-row .student-history { grid-column: 2; }
 }
+@media (min-width: 1100px) {
+  .student-filters { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.22fr) auto; }
+}
 @media (min-width: 1000px) {
-  .student-filters { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr) minmax(0, 1.4fr) auto; }
   .student-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, .9fr); }
   .student-site, .student-row .student-history { grid-column: 3; text-align: right; }
 }
 @media print {
-  .student-filters { display: none; }
+  .student-filters, [data-summary] { display: none; }
   .student-list { display: block; }
   .student-row, .student-contact { break-inside: avoid; margin-bottom: 10px; }
 }
