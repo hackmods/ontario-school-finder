@@ -177,6 +177,14 @@ def render(site):
         ("school", _("After high school"), _("Read about apprenticeships, transfers and financial aid."), "/guides/after-high-school/"),
         ("chart", _("Data and sources"), _("Check coverage, download the lists and review definitions."), HUB + "coverage/"),
     ]
+    costs = _("Costs and aid planner")
+    paths["program-browse"].append(HUB + "costs/")
+    schools = sorted([dict(id=i["id"], name=site.ps_name(i), path=site.ps_href(i),
+                           website=i["website"], fees=i.get("fees")) for i in site.ps.values()],
+                     key=lambda item: alpha(item["name"]))
+    intro = _("Compare living at home with moving away for school. Use your own Canadian dollar amounts for one study period.")
+    page(HUB + "costs/", costs, "ps-costs", "ps-costs.html", [(hub, HUB), (costs, None)],
+         intro, heading=costs, intro=intro, schools=schools)
     dates = _("Postsecondary application dates")
     options = sorted([dict(id=i["id"], name=site.ps_name(i), sector=i["type"],
                            url=i.get("admissions_url") or i["website"],

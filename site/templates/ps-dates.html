@@ -31,6 +31,7 @@
     {% for id, rows in events|selectattr("institution")|groupby("institution") %}
     <a class="chip" href="{{ rows[0].url }}">{{ (options|selectattr('id','equalto',id)|first).name }}</a>
     {% endfor %}
+    <a class="chip" href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a>
     <a class="chip" href="{{ u('/postsecondary/coverage/') }}">{{ _("Postsecondary data coverage") }}</a>
     <a class="chip" href="{{ u('/colleges-universities/') }}">{{ _("All colleges and universities") }}</a>
   </div>

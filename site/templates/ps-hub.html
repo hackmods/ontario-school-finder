@@ -29,6 +29,7 @@
   </div>
   <p class="ps-save"><a class="btn btn-primary" href="{{ u('/postsecondary/intakes/') }}">{{ _("Program intakes and requirements") }}</a>
     <a class="btn" href="{{ u('/postsecondary/dates/') }}">{{ _("Application dates") }}{{ icon("arrow") }}</a>
+    <a class="btn" href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a>
     <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Print a guidance report for your shortlist") }}</a></p>
   <div class="ps-grid">
     {% for symbol, title, text, url in cards %}
@@ -41,6 +42,7 @@
   <p>{{ _("Save institutions, college programs or fields of study. Select the choices you want to print. Dates are planning reminders. Check whether each one applies to your program.") }}</p>
   <div class="ps-save">
     <a href="{{ u('/postsecondary/dates/') }}">{{ _("Postsecondary application dates") }}</a>
+    <a href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a>
     <a href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a>
     <a href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a>
   </div>

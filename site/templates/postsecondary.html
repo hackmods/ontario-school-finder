@@ -193,6 +193,7 @@
   <div class="wrap">
     <h2>{{ _("Fees and financial aid") }}</h2>
     <p class="block-intro">{{ _("Check tuition, mandatory fees and payment deadlines for your program and applicant group.") }}</p>
+    {% if has_programs %}<p><a class="btn" href="{{ u('/postsecondary/costs/') }}?institution={{ inst.id }}">{{ _("Costs and aid planner") }}</a></p>{% endif %}
     <div class="grid ps-kpis ps-costs">
       <div class="card" id="aid" data-costs="aid">
         <h3 style="font-size:1rem">{{ _("Official fees and aid resources") }}</h3>

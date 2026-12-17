@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/budget.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ intro }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <noscript><p>{{ _("Turn on JavaScript to compare costs. You can still check fees and financial aid below.") }}</p></noscript>
+  {% set choices = [("home", _("At home")), ("away", _("Away"))] %}
+  {% set groups = [
+    (_("School and one-time costs"), _("Enter the full amount for the study period. Include deposits only if they are extra costs."), [
+      ("tuition", _("Tuition")), ("fees", _("Mandatory fees")), ("supplies", _("Books and supplies")), ("other", _("Other one-time costs"))]),
+    (_("Monthly living costs"), _("Enter one month of expenses. Include utilities in housing and leave out anything already covered by fees."), [
+      ("housing", _("Housing")), ("food", _("Food")), ("transport", _("Transportation")), ("monthly", _("Other monthly costs"))]),
+    (_("Aid and financing"), _("Enter totals for the study period. Split any aid offer into grants and loans so you count each dollar once."), [
+      ("grants", _("Grants and scholarships")), ("support", _("Savings, earnings and family support")), ("loans", _("Student loans"))])
+  ] %}
+  <div data-budget hidden>
+    <div class="budget-tools">
+      <label for="months">{{ _("Months of living costs") }}
+        <select id="months" autocomplete="off">{% for m in range(1,13) %}<option{% if m == 8 %} selected{% endif %}>{{ m }}</option>{% endfor %}</select>
+      </label>
+      <a href="#fee-links">{{ _("Find fees and aid") }}</a>
+      <a class="budget-jump" href="#estimate">{{ _("View estimate") }}</a>
+    </div>
+    <p class="small budget-hint">{{ _("Use 0 where an item does not apply. Blanks give a partial estimate. Amounts stay in this tab and clear on exit or reload.") }}</p>
+    <div class="budget-layout">
+      <div class="budget-fields">
+      {% for title, tip, rows in groups %}
+        <section class="card">
+          <h2>{{ title }}</h2>
+          <p class="small muted">{{ tip }}</p>
+          <div class="budget-row budget-head" aria-hidden="true"><span></span>{% for key, label in choices %}<span>{{ label }}</span>{% endfor %}</div>
+          {% for name, text in rows %}
+          <div class="budget-row">
+            <span>{{ text }}</span>
+            {% for key, label in choices %}
+            {% set id = key ~ "-" ~ name %}
+            <label><span class="visually-hidden">{{ label }} · {{ text }}</span>
+              <input id="{{ id }}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="—" aria-describedby="{{ id }}-error">
+              <span class="small budget-error" hidden id="{{ id }}-error">{{ _("Enter a non-negative amount with up to 9 digits and 2 decimal places.") }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </section>
+      {% endfor %}
+        <div class="budget-actions">
+          <button type="button" class="btn" id="clear-budget">{{ _("Clear amounts") }}</button>
+          <a href="#months">{{ _("Back to inputs") }}</a>
+        </div>
+      </div>
+      <section class="card budget-summary" id="estimate" tabindex="-1">
+        <h2>{{ _("Your estimate") }}</h2>
+        <div role="table" aria-label="{{ _('Your estimate') }}">
+          <div role="row" class="budget-row budget-head">
+            <span role="columnheader">{{ _("CAD") }}</span>
+            {% for key, label in choices %}<span role="columnheader">{{ label }}<span class="budget-status" id="{{ key }}-status"></span></span>{% endfor %}
+          </div>
+        {% for name, text in [
+          ("fixed", _("School and one-time costs")), ("living", _("Living costs")),
+          ("total", _("Total cost")), ("grants-out", _("Grants and scholarships")), ("net", _("Cost after grants")),
+          ("support-out", _("Savings, earnings and family support")), ("loans-out", _("Student loans")), ("balance", _("Still to cover"))] %}
+        <div role="row" class="budget-row budget-line{% if name in ('total','net','balance') %} budget-key{% endif %}">
+          <span role="rowheader">{{ text }}{% if name == "living" %} <span id="period"></span>{% endif %}</span>
+          {% for key, label in choices %}<span role="cell" id="{{ key }}-{{ name }}">—</span>{% endfor %}
+        </div>
+        {% endfor %}
+        </div>
+        <p id="difference"></p>
+        <p class="small muted">{{ _("Only the amounts you enter count. Grants reduce the cost. Loans help pay the balance and must be repaid. A negative balance means extra funding.") }}</p>
+        <div class="visually-hidden" role="status" id="budget-update"></div>
+      </section>
+    </div>
+  </div>
+  <section id="fee-links">
+    <h2>{{ _("Find fees and aid") }}</h2>
+    <p>{{ _("Check the year, program, campus and applicant group before entering costs. This tool cannot determine your eligibility for aid. Links open in a new tab.") }}</p>
+    <div class="budget-links">
+      <div class="card">
+        <h3>{{ _("Tuition and fees") }}</h3>
+        <label hidden data-fee-picker>{{ _("College or university") }}
+          <select id="fee-school" autocomplete="off">
+            <option value="">{{ _("Choose an institution") }}</option>
+            {% for item in schools %}<option value="{{ item.id }}">{{ item.name }}</option>{% endfor %}
+          </select>
+        </label>
+        {% for item in schools %}
+          <div hidden class="chips" data-fees="{{ item.id }}">
+            {% if item.fees and item.fees.url %}<a class="chip" href="{{ item.fees.url }}" target="_blank" rel="noopener noreferrer">{{ _("Fees at {name}", name=item.name) }}</a>{% endif %}
+            {% if item.fees and item.fees.calculator_url %}<a class="chip" href="{{ item.fees.calculator_url }}" target="_blank" rel="noopener noreferrer">{{ _("Tuition and fees calculator") }}</a>{% endif %}
+            {% if item.fees and item.fees.intl_url %}<a class="chip" href="{{ item.fees.intl_url }}" target="_blank" rel="noopener noreferrer">{{ _("Fees for international students at {name}", name=item.name) }}</a>{% endif %}
+            {% if not item.fees or not item.fees.url %}<a class="chip" href="{{ item.website }}" target="_blank" rel="noopener noreferrer">{{ _("{name} website", name=item.name) }}</a>{% endif %}
+            <a href="{{ u(item.path) }}#costs" target="_blank" rel="noopener">{{ _("Fees and financial aid") }} · {{ item.name }}</a>
+          </div>
+        {% endfor %}
+        <a href="{{ u('/colleges-universities/') }}" target="_blank" rel="noopener">{{ _("Colleges and universities") }}</a>
+      </div>
+      <div class="card">
+        <h3>{{ _("Financial aid") }}</h3>
+        <a href="https://www.ontario.ca/{% if lang == 'fr' %}fr/page/rafeo-regime-daide-financiere-aux-etudiantes-et-etudiants-de-lontario{% else %}page/osap-ontario-student-assistance-program{% endif %}" target="_blank" rel="noopener noreferrer">{{ _("Ontario student aid (OSAP)") }}</a>
+        <a href="https://osap.gov.on.ca/AidEstimator2627Web/" target="_blank" rel="noopener noreferrer">{{ _("OSAP aid estimator, 2026-27") }}</a>
+        <a href="https://www.ontario.ca/{% if lang == 'fr' %}fr/page/subvention-ontarienne-apprendre-et-rester{% else %}page/ontario-learn-and-stay-grant{% endif %}" target="_blank" rel="noopener noreferrer">{{ _("Ontario Learn and Stay Grant") }}</a>
+        <a href="https://www.canada.ca/{% if lang == 'fr' %}fr/services/prestations/education/aide-etudiants/bourses-prets{% else %}en/services/benefits/education/student-aid/grants-loans{% endif %}.html" target="_blank" rel="noopener noreferrer">{{ _("Canada Student Grants and Loans") }}</a>
+      </div>
+    </div>
+  </section>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/budget.js') }}"></script>{% endblock %}

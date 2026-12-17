@@ -1,6 +1,7 @@
 {
   "_about": "Hand-kept list for /whats-new/. The page sorts by date, newest first. kind: data | pages | fix. Text is plain English; French goes in a fragment under site/i18n/fr/ keyed by the English text (the build lists any that are missing).",
   "entries": [
+    {"date":"2026-12-17","kind":"pages","title":"Compare costs at home and away","text":"Use the costs and aid planner to compare tuition, one-time expenses and monthly living costs. See what grants cover and how much remains after savings, support and loans. Amounts stay in this tab and clear when you leave."},
     {"date":"2026-12-16","kind":"pages","title":"Find program requirements and plan your application","text":"Check two September 2027 programs, browse dates from seven institutions and save a field at a particular university. Printed reports group shared dates and list the choices each reminder covers."},
     {"date":"2026-12-16","kind":"fix","title":"Student counts and clearer charts","text":"University field pages show how many students studied each subject and when. Charts line up across college and university profiles, and guidance reports separate dates from the details for each applicant group."},
     {"date":"2026-12-16","kind":"pages","title":"Application dates and guidance reports","text":"Filter upcoming application dates by start term and applicant group. Download them to your calendar or print a report with dates, sources and questions for each choice on your shortlist. Secondary school pages also link to apprenticeship, credit and transfer resources."},

@@ -32,6 +32,7 @@
   <h3>{{ _("Before applying") }}</h3><p>{{ row.details.next }}</p>
   <div class="ps-save">
     <button class="btn" type="button" hidden data-ps-save data-kind="intake" data-id="{{ row.id }}" data-label="{{ row.label }}">{{ _("Save to shortlist") }}</button>
+    <a href="{{ u('/postsecondary/costs/') }}?institution={{ row.inst.id }}">{{ _("Costs and aid planner") }}</a>
     <a href="{{ u('/postsecondary/dates/') }}?offering={{ row.id }}">{{ _("Application dates") }}</a>
   </div>
   <div class="chips">
