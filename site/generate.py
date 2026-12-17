@@ -41,8 +41,8 @@ import similar  # noqa: E402
 import staticmap  # noqa: E402
 import family  # noqa: E402
 import i18n  # noqa: E402
-import explorer  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
+import explorer  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402

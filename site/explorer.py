@@ -7,6 +7,7 @@ import unicodedata
 import display
 import i18n
 from i18n import _
+from pipeline.ps_discovery import discoverable
 
 HUB = "/postsecondary/"
 PROGRAMS = "/colleges-universities/programs/"
@@ -103,6 +104,41 @@ def university_pages(site, hub, paths):
     return coverage
 
 
+def comparison_data(site, directory):
+    """Only public profile facts and sector-wide series with a provincial reference."""
+    colleges = [{"key": key, "label": _(label), "definition": _(definition)}
+                for key, label, definition in site.PS_KPI]
+    universities = [
+        {"key": "six_months", "label": _("Graduates employed 6 months after graduating")},
+        {"key": "two_years", "label": _("Graduates employed 2 years after graduating")},
+    ]
+    schools = []
+    for item in directory:
+        inst = item["inst"]
+        college = inst["type"] == "college"
+        metrics = (inst["kpi"] if college else inst["ougs"]) or {}
+        outcomes = {}
+        for measure in colleges if college else universities:
+            key = measure["key"]
+            if not (m := metrics.get(key)):
+                continue
+            outcomes[key] = dict(year=m["year"], grads=m.get("grads"), survey=metrics.get("survey"),
+                                 source=m["source_id"] if college else metrics["source_id"],
+                                 value=m["value"], why=m["why"], ontario=m["ontario"])
+        campuses = [c for c in inst["campuses"] if discoverable(c) and c["kind"] in ("main", "campus") and not c.get("affiliated")]
+        main = next((c for c in campuses if c["kind"] == "main"), {})
+        cities = sorted({c["city"] for c in campuses if c.get("city")}, key=alpha)
+        language = {"English": _("Teaches in English"), "French": _("Teaches in French"),
+                    "bilingual": _("Bilingual")}.get(inst.get("language"))
+        schools.append(dict(id=inst["id"], title=item["name"], path=item["path"], sector=inst["type"],
+                            aliases=[inst["name"], inst.get("name_fr") or "", *(inst.get("aliases") or [])],
+                            main=main.get("city"), cities=cities, language=language, outcomes=outcomes,
+                            calculator=(inst.get("fees") or {}).get("calculator_url"),
+                            accessibility=item["links"].get("accessibility", {}).get("url"),
+                            housing=item["links"].get("housing", {}).get("url")))
+    return dict(schools=schools, college=colleges, university=universities)
+
+
 def render(site):
     data = site.cprog
     src, date = data["source"], site.ps_programs_date()
@@ -172,6 +208,11 @@ def render(site):
     directory = sorted([dict(inst=inst, name=site.ps_name(inst), path=site.ps_href(inst),
                              links=site.student_links[inst["id"]]) for inst in site.ps.values()],
                        key=lambda item: alpha(item["name"]))
+    compare = _("Compare postsecondary options")
+    paths["program-browse"].append(HUB + "compare/")
+    page(HUB + "compare/", compare, "ps-compare", "ps-compare.html", [(hub, HUB), (compare, None)],
+         _("Choose up to three institutions or three college program approvals to view side by side."),
+         heading=compare, comparison=comparison_data(site, directory))
     supports = _("Student support directory")
     international = _("International students")
     for slug, title, description in [

@@ -17,6 +17,14 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Postsecondary comparison (2026-12-17)
+
+The final Tier 3 planning feature is the [comparison page](../site/templates/ps-compare.html). Test `?institutions=niagara-college,algonquin-college` and `?approvals=approval-003514,approval-001012` on both language routes. Keep the seven-element program index rows in sync with `ps-compare.js` and `programs.js`. Review source, period, cohort and sector definitions before adding a new measure. Run `tests/e2e/ps-comparison.spec.js` together with shortlist, alignment and guidance report tests. Screen-reader review, physical printing and French editorial review remain human checks.
+
+The Tier 3E cached-data check passed 735 Python tests and 434 browser tests, with the two optional slow external-link checks skipped. The build produced 25,454 pages and 174 indexed browse pages per language. All 137 published graduate results and their provincial references matched in English and French. Three long program titles fit at 320–2560 px and rendered in Letter-size PDFs.
+
+The next planned package is **4A, the careers pilot**.
+
 ## Student services and international applicants (2026-12-17)
 
 Tier 3C merged in #89 at `bb80310`. Tier 3D adds the [student resource inventory](../site/post-secondary/student-resources.json). The directory keeps all 47 institutions visible. We checked 300 institution and topic pairs covering 255 distinct pages and 11 shared resources. The initial review covers 38 institutions with at least one campus service link, 35 with international admissions and 33 with international fee resources, including 19 earlier fee records. Only two links explicitly support French services. Do not infer service language from a French website.
@@ -27,7 +35,7 @@ Tier 3C merged in #89 at `bb80310`. Tier 3D adds the [student resource inventory
 
 The Tier 3D cached-data build passed 733 Python tests and 423 browser tests with two optional external-link checks skipped. Both languages matched the resource inventory and published enrolment values on all 47 profiles. The build generated 25,452 pages, including 173 indexed browse pages per language.
 
-Refresh using [the two-reader process](PLAYBOOK.md) and run `pipeline/tests/test_student_resources.py` and `tests/e2e/student-resources.spec.js`. The next planned item is **3E, conditional comparison**.
+Refresh using [the two-reader process](PLAYBOOK.md) and run `pipeline/tests/test_student_resources.py` and `tests/e2e/student-resources.spec.js`.
 
 ## Costs and aid planner (2026-12-17)
 
