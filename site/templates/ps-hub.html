@@ -84,6 +84,16 @@
     <li>{{ _("{n} locations are closed, closing or paused. They remain in institution histories.", n=coverage.inactive) }}</li>
     <li>{{ _("{n} of {total} institutions have a checked fee resource.", n=coverage.fees, total=institutions) }}</li>
   </ul>
+  {% import "_student-resources.html" as res with context %}
+  <h2 id="resources">{{ _("Student services and international resources") }}</h2>
+  <p>{{ _("Calculated by this site from checked links. Counts describe our coverage. They do not measure service quality or availability.") }}</p>
+  <div class="table-wrap"><table class="mini" data-resource-coverage>
+    <thead><tr><th scope="col">{{ _("Topic") }}</th><th scope="col" class="n">{{ _("Institutions with a checked link") }}</th></tr></thead>
+    <tbody>{% for key, label in res.topics.items() %}
+      <tr><th scope="row">{{ label }}</th><td class="n">{{ resource_counts[key] }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <p><a href="{{ u('/postsecondary/supports/') }}">{{ _("Student support directory") }}</a> · <a href="{{ u('/postsecondary/international/') }}">{{ _("International student directory") }}</a></p>
   <h2><a href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a></h2>
   <p>{{ _("{n} fields with published enrolment across {u} public universities.", n=summary.fields, u=summary.universities) }} {{ summary.years|join(", ") }}</p>
   <p><a href="{{ u('/postsecondary/universities/non-degree/') }}">{{ _("Non-degree programs") }}</a> · {{ _("{n} records from {u} universities", n=summary.programs, u=summary.listed) }}</p>

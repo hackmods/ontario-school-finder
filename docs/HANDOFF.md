@@ -17,9 +17,19 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Student services and international applicants (2026-12-17)
+
+Tier 3C merged in #89 at `bb80310`. Tier 3D adds the [student resource inventory](../site/post-secondary/student-resources.json). The directory keeps all 47 institutions visible. We checked 300 institution and topic pairs covering 255 distinct pages and 11 shared resources. The initial review covers 38 institutions with at least one campus service link, 35 with international admissions and 33 with international fee resources, including 19 earlier fee records. Only two links explicitly support French services. Do not infer service language from a French website.
+
+**A person to read.** No new support destinations could be checked for Cambrian (429), Canadore (client challenge), Confederation, George Brown, Humber, Algoma, Brock or Nipissing (403), or NOSM (connection failure). The earlier manual confirmations at Canadore and Humber cover general admissions only. Review those nine first. Keep links to general admissions and the institution available as fallbacks.
+
+**Partial checks.** Niagara blocked Indigenous services, selected accommodations pages and CICE. Toronto blocked its homepage and Ottawa blocked its new-student page (403). York had connection failures for its international, online and accessibility sites. The accessibility links we verified there refer to Glendon. Check the scope of individual campuses and applicant groups before using these links. Guelph international fees, Windsor Indigenous services and Laurier assistive technology returned no substantive page. Find replacements for broken URLs at Université de l’Ontario français (international fees), Ottawa (accommodations), Carleton (counselling), Trent (international fees) and York (Glendon counselling). These failed destinations were excluded.
+
+Refresh using [the two-reader process](PLAYBOOK.md) and run `pipeline/tests/test_student_resources.py` and `tests/e2e/student-resources.spec.js`. The next planned item is **3E, conditional comparison**.
+
 ## Costs and aid planner (2026-12-17)
 
-The bilingual [planner](../site/templates/ps-costs.html) accepts a public institution ID for the fee picker. Keep amounts in the current document only. Do not add them to saved choices, URLs, telemetry or application reports. Check the OSAP estimator year on rollover and verify both language destinations for aid links. Run `tests/e2e/budget.spec.js` for arithmetic, layout, validation and privacy checks. The next [planning item](plans/postsecondary-explorer-2026-12-15.md) is **3D, supports and international students**.
+The bilingual [planner](../site/templates/ps-costs.html) accepts a public institution ID for the fee picker. Keep amounts in the current document only. Do not add them to saved choices, URLs, telemetry or application reports. Check the OSAP estimator year on rollover and verify both language destinations for aid links. Run `tests/e2e/budget.spec.js` for arithmetic, layout, validation and privacy checks. The [plan](plans/postsecondary-explorer-2026-12-15.md) records the subsequent phases.
 
 The cached-data `check.sh` run passed 718 Python tests and 417 browser tests, with the two optional external-link checks skipped. The build produced 25,448 pages with 171 indexed browse pages per language. All 47 profile links selected the matching fee resources in both languages.
 

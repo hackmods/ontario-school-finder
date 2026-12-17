@@ -169,10 +169,25 @@ def render(site):
     page(intake_path, intake_title, "ps-intakes", "ps-intakes.html", [(hub, HUB), (intake_title, None)],
          _("Check entry requirements, campus details and application status for selected programs."),
          heading=intake_title, offerings=offerings)
+    directory = sorted([dict(inst=inst, name=site.ps_name(inst), path=site.ps_href(inst),
+                             links=site.student_links[inst["id"]]) for inst in site.ps.values()],
+                       key=lambda item: alpha(item["name"]))
+    supports = _("Student support directory")
+    international = _("International students")
+    for slug, title, description in [
+        ("supports", supports, _("Find campus contacts for accessibility, housing, counselling and the transition to college or university.")),
+        ("international", international, _("Check international admissions, tuition and past enrolment. Use the federal links to check permit requirements.")),
+    ]:
+        path = HUB + slug + "/"
+        paths["program-browse"].append(path)
+        page(path, title, "ps-" + slug, "ps-resources.html", [(hub, HUB), (title, None)], description,
+             heading=title, intro=description, directory=directory, international=slug == "international")
     cards = [
         ("building", _("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
         ("book", _("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
         ("layers", credential_title, _("Explore certificates, diplomas and degrees."), CREDENTIALS),
+        ("users", supports, _("Find accessibility, student life and transition resources."), HUB + "supports/"),
+        ("globe", international, _("Check admissions, fees, enrolment and official permit resources."), HUB + "international/"),
         ("heart", _("Postsecondary shortlist"), _("Revisit and print the choices saved on this device."), HUB + "shortlist/"),
         ("school", _("After high school"), _("Read about apprenticeships, transfers and financial aid."), "/guides/after-high-school/"),
         ("chart", _("Data and sources"), _("Check coverage, download the lists and review definitions."), HUB + "coverage/"),
@@ -180,7 +195,8 @@ def render(site):
     costs = _("Costs and aid planner")
     paths["program-browse"].append(HUB + "costs/")
     schools = sorted([dict(id=i["id"], name=site.ps_name(i), path=site.ps_href(i),
-                           website=i["website"], fees=i.get("fees")) for i in site.ps.values()],
+                           website=i["website"], fees=i.get("fees"),
+                           international_fee=site.student_links[i["id"]].get("fees")) for i in site.ps.values()],
                      key=lambda item: alpha(item["name"]))
     intro = _("Compare living at home with moving away for school. Use your own Canadian dollar amounts for one study period.")
     page(HUB + "costs/", costs, "ps-costs", "ps-costs.html", [(hub, HUB), (costs, None)],
@@ -208,6 +224,7 @@ def render(site):
             paths["program-browse"].append(path)
         trail = [(hub, HUB), (title, None)] if slug else [(hub, None)]
         page(path, title, kind, "ps-hub.html", trail, intro, heading=title, intro=intro, cards=cards,
+             resource_counts=Counter(kind for item in directory for kind in item["links"]),
              coverage=data["coverage"], summary=summary, **calendar, **common)
 
     for label, root, sections, lookup in [(field_title, FIELDS, groups, by_field),
