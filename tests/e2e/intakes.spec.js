@@ -10,6 +10,10 @@ for (const prefix of ["", "/fr"]) {
   test("verified intakes, university subject pairs and scoped reminders " + (prefix || "en"), async ({ page }) => {
     test.skip(today > "2027-01-15", "The build retires the first application milestone after this day.");
     await page.clock.setFixedTime(new Date("2026-12-17T17:00:00Z"));
+    await page.goto(prefix + "/colleges-universities/programs/approval-003514/");
+    await expect(page.locator(".ps-split .card h2")).toBeVisible();
+    await expect(page.locator('a[href$="/intakes/' + niagara + '"]')).toBeVisible();
+    await expect(page.locator('a[href*="?offering=niagara-0411"]')).toBeVisible();
     await page.goto(prefix + field);
     const pair = page.locator("#university-of-waterloo");
     await pair.locator("button[data-ps-save]").click();
