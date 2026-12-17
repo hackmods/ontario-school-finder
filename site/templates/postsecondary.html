@@ -172,6 +172,9 @@
     <p class="block-intro">{% if college %}{{ _("Ontario high school students apply to colleges through ontariocolleges.ca.") }} {% endif %}{{ _("Check the program’s prerequisites, application deadlines and application process for your applicant group.") }}</p>
     <div class="chips">
       {% if has_programs %}<a class="chip" href="{{ u('/postsecondary/dates/') }}?institution={{ inst.id }}">{{ _("Postsecondary application dates") }}</a>{% endif %}
+      {% for row in intakes if row.institution == inst.id %}
+      <a class="chip" href="{{ u('/postsecondary/intakes/') }}#{{ row.id }}">{{ row.title }} · {{ row.term }}</a>
+      {% endfor %}
       {% if inst.admissions_url %}<a class="chip" href="{{ inst.admissions_url }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Admissions at {name}", name=name) }}</a>{% else %}<a class="chip" href="{{ inst.website }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("{name} website", name=name) }}</a>{% endif %}
       {% if college %}<a class="chip" href="https://www.ontariocolleges.ca/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Apply through ontariocolleges.ca") }}</a>
       {% else %}

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "niagara-0411-2027-09",
+    "term": "2027-09",
+    "field": "11",
+    "read": "2026-12-16",
+    "read_by": "agent (program research)",
+    "checked_on": "2026-12-16",
+    "checked_by": "agent (independent verification)",
+    "institution": "niagara-college",
+    "title": "Computer Programming",
+    "code": "0411 / P0411",
+    "approval": "approval-003514",
+    "campus": "Welland Campus",
+    "status": "open-domestic",
+    "groups": [
+      "domestic"
+    ],
+    "sources": {
+      "program": "https://www.niagaracollege.ca/media/program/programming/",
+      "intake": "https://www.niagaracollege.ca/enrolmentservices/admissions/availability/"
+    },
+    "en": {
+      "award": "Ontario College Diploma · 2 years",
+      "format": "Confirm delivery, language and study load with Niagara. Computer Programming and Analysis (Co-op) is a separate program.",
+      "requirements": "Ontario secondary school diploma or equivalent. Grade 12 English (C or U) and either Grade 11 math (U or M) or Grade 12 math (C or U). Equivalent courses are accepted.",
+      "next": "Check domestic availability for Welland. January 2028 was listed as suspended when checked. Confirm deadlines before applying."
+    },
+    "fr": {
+      "award": "Diplôme d’études collégiales de l’Ontario · 2 ans",
+      "format": "Confirmez le mode de prestation, la langue et le régime d’études auprès du collège. Computer Programming and Analysis (Co-op) est un programme distinct.",
+      "requirements": "Diplôme d’études secondaires de l’Ontario ou l’équivalent. Anglais de 12e année (C ou U) et mathématiques de 11e année (U ou M) ou de 12e année (C ou U). Les cours équivalents sont acceptés.",
+      "next": "Vérifiez les places à Welland pour les candidats canadiens. La rentrée de janvier 2028 était suspendue lors de la vérification. Confirmez les échéances avant de faire une demande."
+    }
+  },
+  {
+    "id": "waterloo-wcs-2027-09",
+    "term": "2027-09",
+    "field": "11",
+    "read": "2026-12-16",
+    "read_by": "agent (program research)",
+    "checked_on": "2026-12-16",
+    "checked_by": "agent (independent verification)",
+    "institution": "university-of-waterloo",
+    "title": "Computer Science",
+    "code": "WCS",
+    "campus": "University of Waterloo",
+    "status": "university-window",
+    "groups": [
+      "group-a",
+      "other",
+      "first-year"
+    ],
+    "sources": {
+      "program": "https://uwaterloo.ca/future-students/programs/computer-science",
+      "intake": "https://uwaterloo.ca/future-students/news/applications-open",
+      "requirements": "https://uwaterloo.ca/future-students/admissions/admission-requirements/computer-science/high-school/domestic/ontario",
+      "code": "https://ouinfo.ca/programs/wcs/",
+      "duration": "https://cs.uwaterloo.ca/future-undergraduate-students/co-op-and-regular",
+      "location": "https://uwaterloo.ca/computer-science/about/visit-us"
+    },
+    "en": {
+      "award": "Bachelor of Computer Science or Bachelor of Mathematics · 4 years in the regular stream",
+      "format": "English. Regular or co-op. The School of Computer Science is in Waterloo. Confirm your teaching location, course format and study load.",
+      "requirements": "Ontario high school diploma or equivalent and six Grade 12 U or M courses. Include Advanced Functions 4U, Calculus and Vectors 4U, a 4U English course and another 4U course. Complete the Admission Information Form. Programming experience is optional.",
+      "next": "Check whether WCS is accepting applications. Follow the earlier OUAC deadline if you are in Group A. Check the form and document deadlines separately."
+    },
+    "fr": {
+      "award": "Baccalauréat en informatique ou en mathématiques · 4 ans au régime ordinaire",
+      "format": "En anglais. Régime ordinaire ou coopératif. L’école d’informatique se trouve à Waterloo. Confirmez le lieu, le mode de prestation et le régime d’études.",
+      "requirements": "Diplôme d’études secondaires de l’Ontario ou l’équivalent et six cours de 12e année U ou M. Il faut suivre Fonctions avancées 4U, Calcul différentiel et vecteurs 4U, un cours d’anglais 4U et un autre cours 4U. Remplissez le formulaire Admission Information Form. L’expérience en programmation est facultative.",
+      "next": "Vérifiez si le programme WCS accepte les demandes. Si vous faites partie du groupe A, respectez la date limite antérieure du OUAC. Vérifiez séparément les échéances du formulaire et des documents."
+    }
+  }
+]

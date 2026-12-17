@@ -231,7 +231,7 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
         if html := read(path):
             _exact(errors, f"{prefix}{path} approval links", _approval_links(_links(html)),
                    Counter(prefix + approval for approval in paths))
-    browse = {HUB, HUB + "coverage/", HUB + "dates/"}
+    browse = {HUB, HUB + "coverage/", HUB + "dates/", HUB + "intakes/"}
     for path in sorted(browse):
         if html := read(path):
             _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)

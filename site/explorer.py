@@ -61,7 +61,12 @@ def university_pages(site, hub, paths):
             uni["count"] += 1
             group = groups.setdefault(path, dict(path=path, code=row["code"], title=row[lang],
                                                 terms=[row["en"], row["fr"]], members=[]))
-            group["members"].append(dict(uni, enrolment=row))
+            pair_id = f"university-{row['code']}@{inst['id']}"
+            label = f"{group['title']} · {uni['name']}"
+            pair = site.saved_index.setdefault("field:" + pair_id, dict(
+                path=path + "#" + inst["id"], source=uni["source"]["landing"], sector="university", institution=inst["id"]))
+            pair[lang] = label
+            group["members"].append(dict(uni, enrolment=row, pair_id=pair_id, pair_label=label))
             group["source"] = uni["source"]["landing"]
         for row in inst["non_degree"]:
             programs.append(dict(row, university=uni, field=row[lang], source=site.sources[row["source_id"]]))
@@ -148,6 +153,22 @@ def render(site):
         by_cip[p["cip"]].append(p)
     creds = [dict(c, n=len(by_cred[c["path"]])) for c in credentials.values() if c["path"] in by_cred]
     summary = university_pages(site, hub, paths["program-browse"])
+    intake_title = _("Program intakes and requirements")
+    intake_path = HUB + "intakes/"
+    paths["program-browse"].append(intake_path)
+    offerings = []
+    for row in site.intakes:
+        inst = site.ps[row["institution"]]
+        name = site.ps_name(inst)
+        label = f"{row['title']} · {name} · {row['term']}"
+        save("intake:" + row["id"], intake_path + "#" + row["id"], label, row["sources"]["program"],
+             sector=inst["type"], institution=inst["id"], term=row["term"], groups=row["groups"])
+        month = {"09": _("September"), "01": _("January"), "05": _("May")}[row["term"][5:]]
+        offerings.append(dict(row, inst=inst, name=name, details=row[lang], label=label,
+                              start_label=month + " " + row["term"][:4], profile=site.ps_href(inst)))
+    page(intake_path, intake_title, "ps-intakes", "ps-intakes.html", [(hub, HUB), (intake_title, None)],
+         _("Check entry requirements, campus details and application status for selected programs."),
+         heading=intake_title, offerings=offerings)
     cards = [
         ("building", _("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
         ("book", _("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
@@ -163,7 +184,7 @@ def render(site):
                            else _("{name} website", name=site.ps_name(i))) for i in site.ps.values()],
                      key=lambda x: alpha(x["name"]))
     calendar = dict(events=site.application_dates, options=options,
-                    intakes=sorted({r["intake"] for r in site.application_dates}),
+                    start_terms=sorted({r["intake"] for r in site.application_dates}),
                     cycles=sorted({r["cycle"] for r in site.application_dates}))
     paths["program-browse"].append(HUB + "dates/")
     page(HUB + "dates/", dates, "ps-dates", "ps-dates.html", [(hub, HUB), (dates, None)],

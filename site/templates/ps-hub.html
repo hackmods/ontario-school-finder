@@ -27,7 +27,8 @@
       <a href="{{ u('/colleges-universities/') }}#colleges">{{ _("Browse by college") }}{{ icon("arrow") }}</a>
     </nav>
   </div>
-  <p class="ps-save"><a class="btn" href="{{ u('/postsecondary/dates/') }}">{{ _("Application dates") }}{{ icon("arrow") }}</a>
+  <p class="ps-save"><a class="btn btn-primary" href="{{ u('/postsecondary/intakes/') }}">{{ _("Program intakes and requirements") }}</a>
+    <a class="btn" href="{{ u('/postsecondary/dates/') }}">{{ _("Application dates") }}{{ icon("arrow") }}</a>
     <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Print a guidance report for your shortlist") }}</a></p>
   <div class="ps-grid">
     {% for symbol, title, text, url in cards %}
@@ -45,10 +46,34 @@
   </div>
   <div data-report-controls hidden>{% include "_ps-calendar.html" %}</div>
   <p role="status" data-ps-message></p>
+  <p class="small" data-generated hidden></p>
   <ul class="plain-list ps-saved-list" data-ps-list></ul>
+  <section data-report-dates hidden><h2>{{ _("Dates for selected choices") }}</h2><div class="plan-details"></div></section>
   <p class="small" data-report-help hidden>{{ _("Confirm dates with the application service or the institution.") }} <a href="https://www.ouac.on.ca/guide/undergrad-dates/">OUAC</a> · <a href="https://help.ocas.ca/docs/application-process">OCAS</a></p>
   <p class="note">{{ _("Approval does not confirm delivery. Check dates, fees, admissions and campus with each institution.") }}</p>
 {% else %}
+  <h2><a href="{{ u('/postsecondary/dates/') }}">{{ _("Application dates") }}</a></h2>
+  <p>{{ _("These dates cover selected applicants. For other institutions, check the application service and the institution’s own admissions page.") }}</p>
+  <p><a href="{{ u('/postsecondary/intakes/') }}">{{ _("Program intakes and requirements") }}</a></p>
+  <div class="table-wrap"><table data-coverage-dates>
+    <thead><tr><th scope="col">{{ _("Source") }}</th><th scope="col">{{ _("Start term") }}</th><th scope="col" class="n">{{ _("Upcoming dates") }}</th></tr></thead>
+    <tbody>
+    {% for year in cycles %}
+      {% for publisher, rows in events|selectattr('cycle','equalto',year)|groupby('source') %}
+        {% set first = rows[0] %}
+        {% set name = (options|selectattr('id','equalto',first.institution)|first).name if first.institution else publisher|upper %}
+        {% for term, dates in rows|groupby('intake') %}
+        <tr data-days="{{ dates|map(attribute='date')|join(' ') }}">
+          <th scope="row"><a href="{{ first.url }}">{{ name }}{% if first.type == "acceptance_deadline" and rows|length == 1 %} · {{ _("Offer acceptance deadline") }}{% endif %}</a><br><span class="small muted">{{ _("checked {date}", date=first.checked_on|long_date) }}</span></th>
+          <td>{{ term }}<br><span class="small muted">{{ year }}–{{ year+1 }}</span></td>
+          <td class="n">{{ dates|length }}</td>
+        </tr>
+        {% endfor %}
+      {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p data-expired hidden>{{ _("No verified upcoming dates for this selection. Check with the institution.") }}</p>
   <h2>{{ _("Public colleges and universities") }}</h2>
   <p>{{ _("{n} institutions · {c} campus records, including historical and online sites.", n=institutions, c=coverage.campuses) }}</p>
   <ul>
@@ -70,4 +95,4 @@
 {% endif %}
 </div></section>
 {% endblock %}
-{% block scripts %}{% if page_kind == "ps-saved" %}<script type="module" src="{{ asset('js/planning.js') }}"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if page_kind == "ps-coverage" %}<script type="module" src="{{ asset('js/intake-status.js') }}"></script>{% elif page_kind == "ps-saved" %}<script type="module" src="{{ asset('js/planning.js') }}"></script>{% endif %}{% endblock %}

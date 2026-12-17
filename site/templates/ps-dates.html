@@ -11,9 +11,11 @@
   <h2 class="visually-hidden">{{ _("Plan your application") }}</h2>
   <details class="plan-guide"><summary>{{ _("Which dates apply to me?") }}</summary>
   <p>{{ _("Find upcoming dates for Ontario colleges and universities. Equal consideration gives applications the same review priority. Some programs continue accepting applications afterwards.") }}</p>
-  <p>{{ _("Central dates apply only to the groups shown. We also list selected dates for Niagara College and the University of Waterloo. Confirm program exceptions directly.") }}</p>
+  <p>{{ _("Central dates apply only to the groups shown. Selected institution dates cover additional terms, applicant groups or programs. Check with your program for its requirements and exceptions.") }}</p>
   <p><a href="https://www.ouac.on.ca/guide/undergrad-guide/">{{ _("Check your OUAC group") }}</a> · {{ _("Group B applicants follow university and program deadlines. There is no single OUAC deadline for this group.") }}</p>
   </details>
+  <p hidden data-offering-note class="plan-scope"></p>
+  <template id="offerings">{% for row in intakes %}<span data-id="{{ row.id }}" data-owner="{{ row.institution }}" data-term="{{ row.term }}" data-groups="{{ row.groups|join(' ') }}">{{ row.title }} · {{ row.term }}</span>{% endfor %}</template>
   {% include "_ps-calendar.html" %}
   <p class="plan-guide" data-central-only hidden>{{ _("Only application service dates match these filters. Check with the institution for program deadlines.") }}</p>
   <div data-dates-list></div>
@@ -26,8 +28,10 @@
   <div class="chips">
     <a class="chip" href="https://www.ouac.on.ca/guide/undergrad-dates/">OUAC</a>
     <a class="chip" href="https://help.ocas.ca/docs/application-process">OCAS</a>
-    <a class="chip" href="https://www.niagaracollege.ca/enrolmentservices/dates/">Niagara College</a>
-    <a class="chip" href="https://uwaterloo.ca/future-students/admissions/deadlines">{{ _("University of Waterloo") }}</a>
+    {% for id, rows in events|selectattr("institution")|groupby("institution") %}
+    <a class="chip" href="{{ rows[0].url }}">{{ (options|selectattr('id','equalto',id)|first).name }}</a>
+    {% endfor %}
+    <a class="chip" href="{{ u('/postsecondary/coverage/') }}">{{ _("Postsecondary data coverage") }}</a>
     <a class="chip" href="{{ u('/colleges-universities/') }}">{{ _("All colleges and universities") }}</a>
   </div>
   <p><a href="{{ u('/guides/after-high-school/') }}">{{ _("After high school") }}</a></p>

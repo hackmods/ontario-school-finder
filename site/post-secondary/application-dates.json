@@ -48,6 +48,60 @@
           "read_by": "agent (parent reader)",
           "checked_on": "2026-12-16",
           "checked_by": "agent (second reader)"
+        },
+        "ocad": {
+          "url": "https://admissions.ocadu.ca/apply/guide-admissions",
+          "sector": "university",
+          "institution": "ocad-university",
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "york": {
+          "url": "https://futurestudents.yorku.ca/requirements/deadlines",
+          "sector": "university",
+          "institution": "york-university",
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "tmu-international": {
+          "url": "https://www.torontomu.ca/international/admissions/how-to-apply/program-status-international/",
+          "sector": "university",
+          "institution": "toronto-metropolitan-university",
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "queens": {
+          "url": "https://www.queensu.ca/admission/applying/dates-deadlines",
+          "sector": "university",
+          "institution": "queens-university",
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "queens-supplementary": {
+          "url": "https://www.queensu.ca/admission/applying/supplementary-application-faq",
+          "sector": "university",
+          "institution": "queens-university",
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
+        },
+        "mcmaster-engineering": {
+          "url": "https://www.eng.mcmaster.ca/supplementary-application/",
+          "sector": "university",
+          "institution": "mcmaster-university",
+          "read": "2026-12-16",
+          "read_by": "agent (first reader)",
+          "checked_on": "2026-12-16",
+          "checked_by": "agent (second reader)"
         }
       },
       "events": [
@@ -70,7 +124,21 @@
         {"id":"waterloo-other-documents-2027-09","source":"waterloo","group":"other","intake":"2027-09","date":"2027-02-15","type":"documents_deadline"},
         {"id":"waterloo-engineering-application-2027-09","source":"waterloo","group":"engineering","intake":"2027-09","date":"2027-01-15","type":"application_deadline"},
         {"id":"waterloo-engineering-documents-2027-09","source":"waterloo","group":"engineering","intake":"2027-09","date":"2027-02-01","type":"documents_deadline"},
-        {"id":"waterloo-acceptance-2027-09","source":"waterloo-offer","group":"first-year","intake":"2027-09","date":"2027-06-01","type":"acceptance_deadline"}
+        {"id":"waterloo-acceptance-2027-09","source":"waterloo-offer","group":"first-year","intake":"2027-09","date":"2027-06-01","type":"acceptance_deadline"},
+        {"id":"ocad-group-b-application-2027-09","source":"ocad","group":"group-b","intake":"2027-09","date":"2027-02-01","type":"application_deadline","note":"OCAD U may accept later applications or give you a different deadline."},
+        {"id":"ocad-portfolio-2027-09","source":"ocad","group":"ocad-portfolio","intake":"2027-09","date":"2027-02-10","type":"supplementary_deadline","note":"Submit through SlideRoom if your program requires a portfolio."},
+        {"id":"ocad-group-b-application-2028-01","source":"ocad","group":"group-b","intake":"2028-01","date":"2027-05-01","type":"application_deadline","note":"Winter entry is for Group B only. Check which programs are accepting applications."},
+        {"id":"ocad-group-b-portfolio-2028-01","source":"ocad","group":"group-b","intake":"2028-01","date":"2027-05-10","type":"supplementary_deadline","note":"Submit through SlideRoom if your winter program requires a portfolio."},
+        {"id":"ocad-group-b-documents-2028-01","source":"ocad","group":"group-b","intake":"2028-01","date":"2027-12-01","type":"documents_deadline","note":"For offer holders, submit final official documents to meet admission conditions. Follow the dates in your offer for the response and deposit."},
+        {"id":"york-international-application-2027-09","source":"york","group":"york-international","intake":"2027-09","date":"2027-03-24","type":"application_deadline","note":"Applies to most programs. Check program exceptions and any supplementary deadlines. Some programs may accept later applications."},
+        {"id":"york-transfer-mature-application-2027-09","source":"york","group":"york-transfer-mature","intake":"2027-09","date":"2027-03-24","type":"application_deadline","note":"Applies to most programs. Check program exceptions and any supplementary deadlines. Some programs may accept later applications."},
+        {"id":"york-transfer-mature-social-work-2027-09","source":"york","group":"york-transfer-mature","intake":"2027-09","date":"2027-02-16","type":"supplementary_deadline","note":"Social Work supplementary application for transfer and mature applicants. York does not accept late documents for this deadline."},
+        {"id":"tmu-international-equal-consideration-2027-09","source":"tmu-international","group":"tmu-international","intake":"2027-09","date":"2027-02-01","type":"equal_consideration","note":"Complete international applications and amendments receive equal consideration. Non-academic requirements vary by program. Late applications depend on space. Check separate dates for part-time study and current or former TMU students."},
+        {"id":"queens-selected-first-year-application-2027-09","source":"queens","group":"queens-selected-first-year","intake":"2027-09","date":"2027-02-01","type":"application_deadline","note":"These programs also require a separate supplementary application."},
+        {"id":"queens-selected-first-year-supplementary-2027-09","source":"queens","group":"queens-selected-first-year","intake":"2027-09","date":"2027-02-15","type":"supplementary_deadline","note":"Submit the mandatory supplementary application separately from the initial application.","cutoff":"23:59","cutoff_source":"queens-supplementary"},
+        {"id":"queens-other-first-year-application-2027-09","source":"queens","group":"queens-other-first-year","intake":"2027-09","date":"2027-03-01","type":"application_deadline","note":"Commerce, Health Sciences and Nursing have an earlier first-year application deadline."},
+        {"id":"queens-nursing-ast-documents-2027-09","source":"queens","group":"queens-nursing-ast","intake":"2027-09","date":"2027-03-15","type":"documents_deadline","note":"This document deadline is specific to Nursing Advanced Standing Track applications."},
+        {"id":"mcmaster-engineering-supplementary-2027-09","source":"mcmaster-engineering","group":"mcmaster-engineering","intake":"2027-09","date":"2027-01-28","type":"supplementary_deadline","note":"Submit one required supplementary application even if you apply to multiple Faculty of Engineering programs.","cutoff":"23:59"}
       ]
     }
   ]

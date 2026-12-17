@@ -16,10 +16,14 @@ def ledger():
 
 def test_application_rollover_and_local_day():
     rows = upcoming(ledger(), INST, date(2026, 12, 16))
-    assert len(rows) == 17
+    assert len(rows) == 31
     assert all(r["date"] >= "2026-12-16" and r["timezone"] == "America/Toronto" for r in rows)
-    assert len(upcoming(ledger(), INST, date(2027, 11, 19))) == 1
-    assert upcoming(ledger(), INST, date(2027, 11, 20)) == []
+    winter_docs = "ocad-group-b-documents-2028-01"
+    assert {row["id"] for row in upcoming(ledger(), INST, date(2027, 11, 19))} == {
+        "niagara-spring-documents-2028-05", winter_docs,
+    }
+    assert [row["id"] for row in upcoming(ledger(), INST, date(2027, 12, 1))] == [winter_docs]
+    assert upcoming(ledger(), INST, date(2027, 12, 2)) == []
     assert upcoming(ledger(), INST, date(2028, 9, 1)) == []
 
 
@@ -51,4 +55,43 @@ def test_repeated_event_with_new_id_fails():
     events = data["cycles"][0]["events"]
     events.append(dict(events[0], id="renamed"))
     with pytest.raises(ValueError, match="duplicate"):
+        upcoming(data, INST, date(2026, 12, 16))
+
+
+def test_institution_group_b_and_supplementary_cutoffs_keep_their_scope():
+    rows = upcoming(ledger(), INST, date(2026, 12, 16))
+    group_b = [row for row in rows if row["group"] == "group-b"]
+    assert {row["institution"] for row in group_b} == {"ocad-university"}
+    assert {row["intake"] for row in group_b} == {"2027-09", "2028-01"}
+    queen = next(row for row in rows if row["id"] == "queens-selected-first-year-supplementary-2027-09")
+    assert queen["cutoff"] == "23:59"
+    assert queen["cutoff_url"].endswith("/supplementary-application-faq")
+    assert queen["url"].endswith("/dates-deadlines")
+
+
+@pytest.mark.parametrize("change,error", [
+    ({"source": "ouac"}, "reviewed institution"),
+    ({"source": "mcmaster-engineering"}, "reviewed institution"),
+    ({"note": ""}, "scope note"),
+    ({"cutoff": "24:01"}, "cutoff time"),
+    ({"cutoff_source": "mcmaster-engineering"}, "cutoff source attribution"),
+])
+def test_invalid_supplementary_context_fails(change, error):
+    data = ledger()
+    events = data["cycles"][0]["events"]
+    event = next(row for row in events if row["id"] == "queens-selected-first-year-supplementary-2027-09")
+    event.update(change)
+    with pytest.raises(ValueError, match=error):
+        upcoming(data, INST, date(2026, 12, 16))
+
+
+@pytest.mark.parametrize("url", [
+    "https://admissions.ocadu.ca.example.org/guide",
+    "https://staff.ocadu.ca/guide",
+    "https://admissions.ocadu.ca:1234/guide",
+])
+def test_group_b_source_must_use_exact_verified_host(url):
+    data = ledger()
+    data["cycles"][0]["sources"]["ocad"]["url"] = url
+    with pytest.raises(ValueError, match="invalid source"):
         upcoming(data, INST, date(2026, 12, 16))

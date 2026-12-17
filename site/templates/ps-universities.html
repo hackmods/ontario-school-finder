@@ -73,7 +73,7 @@
   <div class="ps-grid{% if group %} ps-by-field{% endif %}">
     {% for uni in universities %}
     {% set inst = uni.inst %}
-    <article class="card" data-university="{{ inst.id }}" data-filter-item="{{ uni.name }} {{ inst.name }} {{ inst.aliases|join(' ') }}">
+    <article id="{{ inst.id }}" class="card" data-university="{{ inst.id }}" data-filter-item="{{ uni.name }} {{ inst.name }} {{ inst.aliases|join(' ') }}">
       <h3><a href="{{ u(uni.path) }}">{{ uni.name }}</a></h3>
       {% if group %}
         {% set field = uni.enrolment %}
@@ -88,6 +88,12 @@
         {{ academic_link(inst) }}
         {% if inst.admissions_url %}<a class="chip" href="{{ inst.admissions_url }}">{{ _("Admissions") }}</a>{% else %}<a class="chip" href="{{ inst.website }}">{{ _("University website") }}</a>{% endif %}
       </div>
+      {% if group %}<div class="chips">
+        <button class="chip" type="button" hidden data-ps-save data-kind="field" data-id="{{ uni.pair_id }}" data-label="{{ uni.pair_label }}" aria-label="{{ _('Save this field at {name}', name=uni.name) }}">{{ _("Save to shortlist") }}</button>
+        {% for row in intakes if row.institution == inst.id and row.field == group.code %}
+        <a class="chip" href="{{ u('/postsecondary/intakes/') }}#{{ row.id }}">{{ row.title }} · {{ row.term }}</a>
+        {% endfor %}
+      </div>{% endif %}
     </article>
     {% endfor %}
   </div>

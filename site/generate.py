@@ -43,6 +43,7 @@ import family  # noqa: E402
 import i18n  # noqa: E402
 import explorer  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
+from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402
 from pipeline.ps_discovery import PIN_KINDS, discoverable, mapped  # noqa: E402
 from i18n import _  # noqa: E402
@@ -428,6 +429,7 @@ class Site:
         self.env.filters.update(num=lambda v, d=None: "" if isinstance(v, Undefined) else i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
         # the "After high school" guide is built only with its figures and the colleges and universities list
+        self.env.globals["intakes"] = getattr(self, "intakes", [])
         self.env.globals["has_programs"] = bool(self.cprog)
         self.env.globals["after_hs_guide"] = bool(self.transitions) and bool(getattr(self, "ps", None))
         # every page is rendered once per language: _ and _h translate, u() makes a link in the current language
@@ -1445,6 +1447,8 @@ class Site:
         j = load(p)
         self.ps = {i["id"]: i for i in j["institutions"]}
         self.application_dates = upcoming(load(HERE / "post-secondary" / "application-dates.json"), self.ps)
+        self.intakes = reviewed_intakes(load(HERE / "post-secondary" / "intakes.json"), self.ps,
+                                        self.cprog["colleges"]) if self.cprog else []
         self.ps_near = j["near"]
         self.ps_meta = {k: j.get(k) for k in ("latest_year", "verified", "osap_ontario")}
         for inst in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
