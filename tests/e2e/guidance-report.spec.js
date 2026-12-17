@@ -15,7 +15,7 @@ test("a bilingual report prints only selected items and exports shared dates onc
   page.on("pageerror", (error) => errors.push(error.message));
   for (const path of choices) {
     await page.goto(path);
-    const save = page.locator("[data-ps-save]");
+    const save = page.locator(".ps-save [data-ps-save]");
     await save.click();
     await expect(save).toHaveAttribute("aria-pressed", "true");
   }
@@ -50,6 +50,16 @@ test("a bilingual report prints only selected items and exports shared dates onc
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("[data-choice]:visible")).toHaveCount(3);
   await expect(page.locator(".plan-check").first()).toBeHidden();
+  await expect(page.locator("[data-generated]")).toBeVisible();
+  await expect(page.locator("[data-choice] .plan-reminder:visible")).toHaveCount(0);
+  const shared = page.locator("[data-report-dates] .plan-reminder:visible");
+  if (await shared.count()) {
+    const unique = new Set(await shared.evaluateAll((rows) => rows.map((r) =>
+      r.querySelector("time").dateTime + r.querySelector("a").href + r.querySelector("a").textContent)));
+    expect(unique.size).toBe(await shared.count());
+    await expect(shared.first()).toContainText("Niagara");
+    await expect(shared.first()).toContainText("Pour ");
+  }
   await expect(page.locator("[data-dates-reset]")).toBeHidden();
   expect((await page.pdf({ format: "Letter" })).length).toBeGreaterThan(3000);
   await page.emulateMedia({ media: "screen" });
@@ -86,7 +96,7 @@ test("planning pages remain readable in English and French at the supported widt
   for (const prefix of ["", "/fr"]) {
     for (const path of ["/college/niagara-college/", hub + "universities/fields/14/"]) {
       await page.goto(prefix + path);
-      const save = page.locator("[data-ps-save]");
+      const save = page.locator(".ps-save [data-ps-save]");
       await expect(save).toBeVisible();
       if (await save.getAttribute("aria-pressed") !== "true") await save.click();
     }
@@ -98,7 +108,7 @@ test("planning pages remain readable in English and French at the supported widt
         await page.setViewportSize({ width, height: 960 });
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
         if (width >= 700) {
-          const rows = page.locator(route === "dates" ? ".plan-event" : ".plan-reminder");
+          const rows = page.locator(route === "dates" ? ".plan-event" : ".plan-reminder:visible");
           const offsets = await rows.evaluateAll((items) => items.map((row) => {
             const top = (el) => {
               const range = document.createRange();

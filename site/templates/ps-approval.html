@@ -17,7 +17,9 @@
   <div class="ps-split">
     <div class="card">
       <p class="eyebrow">{{ _("Ministry approval list · {date}", date=date) }}</p>
-      <h2>{{ _("Approved · current intake unverified") }}</h2>
+      {% set intake = intakes|selectattr("approval", "defined")|selectattr("approval", "equalto", p.approval_id)|first %}
+      {% if intake %}<h2><a href="{{ u('/postsecondary/intakes/') }}#{{ intake.id }}">{{ _("Program intakes and requirements") }} · {{ intake.term }}</a></h2>
+      {% else %}<h2>{{ _("Approved · current intake unverified") }}</h2>{% endif %}
       <p>{{ _("The college can offer this program. Ask which campuses teach it, how it is delivered, what it costs and whether applications are open.") }}</p>
       <div class="ps-save"><a class="btn btn-primary" href="{{ inst.admissions_url or inst.website }}">{{ _("Check with the college") }}{{ icon("ext") }}</a>
       <a href="{{ u('/postsecondary/dates/') }}?institution={{ inst.id }}">{{ _("Postsecondary application dates") }}</a>

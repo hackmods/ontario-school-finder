@@ -66,3 +66,27 @@
 @media (max-width: 519px) {
   .plan-filters { grid-template-columns: minmax(0, 1fr); }
 }
+
+.intake-list { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; }
+.intake-list h3 { margin: 18px 0 6px; }
+.intake-list p { margin: 6px 0; }
+.intake-list .eyebrow { margin-top: 0; }
+.intake-list .ps-record { margin-block: 14px; }
+.intake-list .chips { margin-top: 18px; }
+.intake-list article:target { outline: 2px solid var(--brand); }
+[data-report-dates] { display: none; }
+@media print {
+  .ps-saved-list .plan-reminder { display: none; }
+  [data-report-dates]:not([hidden]) { display: block; }
+  [data-report-dates] a::after { content: " (" attr(href) ")"; font-size: .8em; overflow-wrap: anywhere; }
+  [data-report-dates] .plan-reminder { break-inside: avoid; }
+}
+/* Align corresponding facts even when the credential or requirements wrap in one language. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 960px) {
+    .intake-list { align-items: stretch; }
+    .intake-list > article { display: grid; grid-template-rows: subgrid; grid-row: span 13; row-gap: 0; align-items: start; }
+    .intake-list .note { align-self: stretch; }
+  }
+}
+.intake-list .ps-record { overflow-wrap: anywhere; }

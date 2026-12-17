@@ -18,6 +18,12 @@ const toronto = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Toronto" }
 const today = () => toronto.format(new Date());
 let lastDay;
 let selected = [];
+let offering;
+
+function applies(card, term, groups) {
+  return !term || (card.dataset.start === term && term > lastDay.slice(0, 7) &&
+    groups.split(" ").includes(card.dataset.group));
+}
 
 function matches(card, type, id) {
   const r = card.dataset;
@@ -44,7 +50,10 @@ function addCheckbox(li) {
 
 function fillReport() {
   const items = qsa("[data-choice]", choices);
-  const used = new Set();
+  const used = new Map();
+  const generated = qs("[data-generated]");
+  generated.hidden = !items.length;
+  generated.textContent = t("Report prepared {date} (Toronto)", { date: lastDay });
   const keys = new Set(items.map((li) => li.dataset.choice));
   for (const key of excluded) if (!keys.has(key)) excluded.delete(key);
   for (const li of items) {
@@ -56,9 +65,9 @@ function fillReport() {
     const details = document.createElement("div");
     details.className = "plan-details";
     const { choiceSector: type, choiceSchool: id, choice } = li.dataset;
-    const matching = type ? cards.filter((card) => matches(card, type, id) && (id || !card.dataset.school)) : [];
+    const matching = type ? cards.filter((card) => matches(card, type, id) && (id || !card.dataset.school) &&
+      applies(card, li.dataset.term, li.dataset.groups)) : [];
     for (const card of matching) {
-      used.add(card);
       const p = document.createElement("p");
       const link = qs("a", card).cloneNode();
       link.textContent = qs("h3", card).textContent;
@@ -70,7 +79,10 @@ function fillReport() {
       const note = qs(".plan-note", card).textContent.trim();
       if (note) info.append(note);
       p.append(qs("time", card).cloneNode(true), info);
+      for (const extra of qsa("a", card).slice(1)) context.append(" · ", extra.cloneNode(true));
       details.append(p);
+      if (!used.has(card)) used.set(card, { reminder: p, names: [] });
+      used.get(card).names.push(li.dataset.choiceLabel);
     }
     if (!matching.length) {
       const p = document.createElement("p");
@@ -79,6 +91,7 @@ function fillReport() {
     }
     const questions = document.createElement("p");
     questions.textContent = !type ? t("Is this listing still current? Ask the institution for a new source.") :
+      choice.startsWith("field:") && id ? t("Which programs in this field are open here? Which courses do I need?") :
       choice.startsWith("field:") ? t("Which institutions offer this field now? Which courses do I need?") :
       t("Is my program open at this campus? What are my deadlines, prerequisites and total costs?");
     details.append(questions);
@@ -87,7 +100,19 @@ function fillReport() {
   report.hidden = !items.length;
   qs("[data-report-help]").hidden = !items.length;
   qs("[data-ps-print]").disabled = items.length === excluded.size;
-  return cards.filter((card) => used.has(card));
+  // Print a common milestone once. Distinct events on the same day keep their own conditions.
+  const ordered = cards.filter((card) => used.has(card));
+  const appendix = qs("[data-report-dates]");
+  appendix.hidden = !ordered.length;
+  qs(".plan-details", appendix).replaceChildren(...ordered.map((card) => {
+    const { reminder, names } = used.get(card);
+    const copy = reminder.cloneNode(true);
+    const scope = document.createElement("small");
+    scope.textContent = t("For {choices}", { choices: names.join(" / ") });
+    qs("span", copy).append(scope);
+    return copy;
+  }));
+  return ordered;
 }
 
 function refresh() {
@@ -101,7 +126,11 @@ function refresh() {
       admission.href = option.dataset.admissions;
       admission.textContent = option.dataset.linkLabel;
     }
-    selected = cards.filter((card) => matches(card, type, school.value));
+    const notice = qs("[data-offering-note]");
+    notice.hidden = !offering;
+    if (offering) notice.textContent = offering.textContent;
+    selected = cards.filter((card) => matches(card, type, school.value) &&
+      (!offering || applies(card, offering.dataset.term, offering.dataset.groups)));
     calendar.replaceChildren(...selected.map((card) => card.cloneNode(true)));
     qs("#dates-empty").hidden = selected.length > 0;
     qs("[data-central-only]").hidden = !school.value || !selected.length || selected.some((card) => card.dataset.school);
@@ -139,7 +168,7 @@ function ical(events) {
     const { event, day } = card.dataset;
     const scope = qs(".plan-scope", card).textContent;
     const source = qs("a", card).href;
-    const notes = [qs(".plan-note", card).textContent.trim(), qs("[data-checked]", card).textContent, source].join("\n");
+    const notes = [qs(".plan-note", card).textContent.trim(), qs("[data-checked]", card).textContent, ...qsa("a", card).map((a) => a.href)].join("\n");
     lines.push("BEGIN:VEVENT", "UID:" + event + "@ontarioschoolfinder.ca", "DTSTAMP:" + stamp,
       "DTSTART;VALUE=DATE:" + day.replaceAll("-", ""), "TRANSP:TRANSPARENT",
       "SUMMARY:" + escapeText(qs("h3", card).textContent + " · " + scope),
@@ -158,17 +187,22 @@ download.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 });
 if (school) {
-  const id = new URLSearchParams(location.search).get("institution");
+  const params = new URLSearchParams(location.search);
+  offering = [...qs("#offerings").content.children].find((el) => el.dataset.id === params.get("offering"));
+  if (offering && [...intake.options].some((o) => o.value === offering.dataset.term)) intake.value = offering.dataset.term;
+  const id = offering?.dataset.owner || params.get("institution");
   if ([...school.options].some((opt) => opt.value === id)) school.value = id;
   printDates.addEventListener("click", () => window.print());
 }
 form.hidden = false;
 form.addEventListener("change", (e) => {
+  if ([school, sector, intake].includes(e.target)) offering = undefined;
   if (e.target === sector && sector.value && school.selectedOptions[0].dataset.kind !== sector.value) school.value = "";
   if (e.target === school && school.value) sector.value = school.selectedOptions[0].dataset.kind;
   refresh();
 });
 qs("[data-dates-reset]").addEventListener("click", () => {
+  offering = undefined;
   for (const field of qsa("select", form)) field.value = "";
   refresh();
 });

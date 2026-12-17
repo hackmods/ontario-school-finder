@@ -48,7 +48,10 @@ test.describe("reviewed 2027 application dates", () => {
     await field(page, "institution").selectOption("university-of-waterloo");
     await expect(page.locator("[data-central-only]")).toBeHidden();
     await field(page, "intake").selectOption("2027-09");
-    const waterlooAndOuac = upcoming.filter(({ source }) => CYCLE.sources[source].sector === "university");
+    const waterlooAndOuac = upcoming.filter(({ source }) => {
+      const { sector, institution } = CYCLE.sources[source];
+      return sector === "university" && (!institution || institution === "university-of-waterloo");
+    });
     await expectEvents(page, waterlooAndOuac);
 
     await field(page, "audience").selectOption("group-a");
@@ -58,6 +61,13 @@ test.describe("reviewed 2027 application dates", () => {
     await expect(page.locator("[data-central-only]")).toBeHidden();
     await expect(page.locator("#dates-empty")).toBeVisible();
     await expectOfficialLinks(page.locator("#dates-empty"));
+
+    await field(page, "institution").selectOption("ocad-university");
+    await expectEvents(page, upcoming.filter(({ source, group, intake }) =>
+      source === "ocad" && group === "group-b" && intake === "2027-09"));
+    await field(page, "intake").selectOption("2028-01");
+    await expectEvents(page, upcoming.filter(({ source, group, intake }) =>
+      source === "ocad" && group === "group-b" && intake === "2028-01"));
 
     await field(page, "audience").selectOption("");
     await field(page, "institution").selectOption("");
@@ -116,6 +126,8 @@ test.describe("reviewed 2027 application dates", () => {
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expectEvents(page, upcoming);
       await expect(event(page, OUAC_DEADLINE)).toContainText(month);
+      await expect(event(page, "mcmaster-engineering-supplementary-2027-09").locator(".plan-note"))
+        .toContainText(lang === "fr-CA" ? /23:59, heure de l’Est/ : /23:59 Eastern time/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
   }

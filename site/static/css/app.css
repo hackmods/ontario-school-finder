@@ -1791,7 +1791,7 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .ps-grid :is([data-university], [data-record]) > :is(p, h3) { margin: 0; }
 @supports (grid-template-rows: subgrid) {
   .ps-grid :is([data-university], [data-record]) { grid-row: span 4; grid-template-rows: subgrid; }
-  .ps-by-field [data-university] { grid-row: span 3; }
+  .ps-by-field [data-university] [aria-pressed="true"] { background: var(--brand-tint); color: var(--brand); }
 }
 .ps-route { text-decoration: none; color: var(--ink); }
 .ps-route:hover { border-color: var(--brand); }

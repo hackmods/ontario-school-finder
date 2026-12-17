@@ -1,6 +1,15 @@
 {# Shared by the calendar and the local guidance report. Rows remain inert until the browser checks Toronto time. #}
 {% set groups = {
   'group-a': _("OUAC Group A"),
+  'group-b': _("OUAC Group B"),
+  'ocad-portfolio': _("Applicants submitting a portfolio"),
+  'york-international': _("International and out-of-province high school applicants"),
+  'york-transfer-mature': _("Transfer and mature applicants"),
+  'tmu-international': _("International applicants"),
+  'queens-selected-first-year': _("First-year full-time Commerce, Health Sciences and Nursing"),
+  'queens-other-first-year': _("Other first-year full-time programs"),
+  'queens-nursing-ast': _("Nursing Advanced Standing Track applicants"),
+  'mcmaster-engineering': _("Engineering, iBioMed, Computer Science and Bachelor of Technology"),
   'domestic': _("Domestic college applicants"),
   'competitive': _("Competitive programs only"),
   'engineering': _("First-year Engineering except Architecture"),
@@ -18,7 +27,8 @@
   'common_acceptance_deadline': _("Usual offer confirmation deadline"),
   'earliest_required_tuition': _("Earliest possible tuition payment requirement"),
   'documents_deadline': _("Required documents due"),
-  'acceptance_deadline': _("Offer acceptance deadline")
+  'acceptance_deadline': _("Offer acceptance deadline"),
+  'supplementary_deadline': _("Supplementary application deadline")
 } %}
 {% set notes = {
   'group-a': _("Submit your completed OUAC application by the Group A deadline. Check each program for additional requirements."),
@@ -47,14 +57,14 @@
   </label>
   <label>{{ _("Start term") }}
     <select data-intake><option value="">{{ _("All start terms") }}</option>
-    {% for start in intakes %}<option value="{{ start }}">{{ term(start) }}</option>{% endfor %}</select>
+    {% for start in start_terms %}<option value="{{ start }}">{{ term(start) }}</option>{% endfor %}</select>
   </label>
   <label>{{ _("Published for") }}
     <select data-audience><option value="">{{ _("All groups") }}</option>
       <option value="group-a">{{ _("OUAC Group A") }}</option>
       <option value="group-b">{{ _("OUAC Group B") }}</option>
       <option value="domestic">{{ _("Domestic college applicants") }}</option>
-      {% for key in ['competitive', 'engineering', 'other', 'first-year'] %}<option value="{{ key }}">{{ groups[key] }}</option>{% endfor %}
+      {% for key, label in groups.items() if key not in ['group-a', 'group-b', 'domestic'] %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
     </select>
   </label>
   <button type="button" class="btn" data-dates-reset>{{ _("Reset filters") }}</button>
@@ -81,12 +91,13 @@
     <div>
       <h3>{{ milestones[row.type] }}</h3>
       <p class="plan-scope">{% if row.group != "group-a" %}{{ name }} · {% endif %}{{ groups[row.group] }} · {{ term(row.intake) }}</p>
-      <p class="plan-note">{% if row.type == 'latest_decision' %}{{ _("A response may be an offer, a refusal or a deferral.") }}
+      <p class="plan-note">{% if row.note %}{{ _(row.note) }}{% if row.cutoff %} {{ _("Published cutoff: {time} Eastern time.", time=row.cutoff) }}{% endif %}
+      {% elif row.type == 'latest_decision' %}{{ _("A response may be an offer, a refusal or a deferral.") }}
       {% elif row.type == 'earliest_required_response' %}{{ _("Your offer gives the actual deadline. You can accept earlier.") }}
       {% elif row.type == 'common_acceptance_deadline' %}{{ _("Many offers expire on this date. Your offer may specify a different deadline.") }}
       {% elif row.type == 'earliest_required_tuition' %}{{ _("Each college sets its own payment and deposit deadlines.") }}
       {% elif row.group != 'domestic' or row.type == 'equal_consideration' %}{{ notes[row.group] }}{% endif %}</p>
-      <p class="small muted"><a href="{{ row.url }}">{{ _("Source") }} · {{ name }}</a> · <span data-checked>{{ _("checked {date}", date=row.checked_on|long_date) }}</span></p>
+      <p class="small muted"><a href="{{ row.url }}">{{ _("Source") }} · {{ name }}</a>{% if row.cutoff_url %} · <a href="{{ row.cutoff_url }}">{{ _("Cutoff time source") }}</a>{% endif %} · <span data-checked>{{ _("checked {date}", date=row.checked_on|long_date) }}</span></p>
     </div>
   </article>
   {% endfor %}

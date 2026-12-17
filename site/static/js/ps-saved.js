@@ -3,13 +3,13 @@ import { dataUrl, LANG, qs, qsa, t, u } from "./lib.js";
 
 const STORAGE_KEY = "osf-ps-saved-v1";
 const VERSION = 1;
-const KEY_PATTERN = /^(approval|institution|field):.+$/;
+const KEY_PATTERN = /^(approval|institution|field|intake):.+$/;
 const list = qs("[data-ps-list]");
 const message = qs("[data-ps-message]");
 const clear = qs("[data-ps-clear]");
 const print = qs("[data-ps-print]");
 const buttons = qsa("[data-ps-save]").filter((button) => (
-  ["approval", "institution", "field"].includes(button.dataset.kind) && button.dataset.id && button.dataset.label
+  ["approval", "institution", "field", "intake"].includes(button.dataset.kind) && button.dataset.id && button.dataset.label
 ));
 let saved = [];
 let storageWarning = "";
@@ -75,7 +75,8 @@ function sourceLink(source) {
 function renderItem(item) {
   const entry = index && Object.hasOwn(index, item.key) ? index[item.key] : null;
   const name = entry?.[LANG] || entry?.en || item.label;
-  const path = localLink(entry?.path);
+  const expired = entry?.term && entry.term <= new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Toronto" }).format(new Date()).slice(0, 7);
+  const path = expired ? null : localLink(entry?.path);
   const source = sourceLink(entry?.source);
   const li = document.createElement("li");
   const description = document.createElement("div");
@@ -121,6 +122,10 @@ function renderItem(item) {
   if (path && entry?.sector && !entry.retired) {
     li.dataset.choiceSector = entry.sector;
     li.dataset.choiceSchool = entry.institution || "";
+    if (entry.term) {
+      li.dataset.term = entry.term;
+      li.dataset.groups = entry.groups.join(" ");
+    }
     const owner = index["institution:" + entry.institution];
     const admissions = sourceLink(owner?.admissions);
     if (admissions) {

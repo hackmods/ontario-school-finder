@@ -19,7 +19,11 @@ passed on 2026-11-27). The browser suite also runs against production:
 
 ## University discovery and planning review (2026-12-16)
 
-The [Tier 3A and 3B review](plans/postsecondary-3ab-review-2026-12-16.md) records the verified coverage, remaining data needs and acceptance examples. Start with the five college homepage fallbacks, then application coverage by pathway and a small verified program and intake pilot. The original Tier 3C and 3D work stays separate.
+The [Tier 3A and 3B review](plans/postsecondary-3ab-review-2026-12-16.md) includes the follow-up results. Direct admissions links now cover 47 institutions. Two independent readers confirmed Confederation, George Brown and La Cité. Automated reads met a challenge at Canadore and an HTTP 403 at Humber. A human checked the two official destinations on December 16. Repeat that manual check if a refresh is blocked. No program facts came from those blocked pages.
+
+The September 2027 pilot uses `site/post-secondary/intakes.json`. Review Niagara’s domestic availability and Waterloo’s application notice again before updating the dated status. Two independent readings must cover the exact offering, requirements and term. Never extend the review date automatically. Keep the same ID for a correction and give a new intake a new ID. A missing ID makes a previously saved choice unavailable and removable. Keep the links to the institution and official sources working when the status ages out.
+
+Run `pipeline/tests/test_intakes.py`, `pipeline/tests/test_application_dates.py` and `tests/e2e/intakes.spec.js` after edits. Refresh the fixed example dates, intake IDs and expected scopes when the pilot changes. The coverage table, calendar and report all use the same events. Check deadlines for OCAD U, York, Queen’s, TMU and McMaster alongside the sources below. Costs and aid remain in Tier 3C.
 
 Keep field counts in sync with the profile, including lower bounds. Run `tests/e2e/ps-alignment.spec.js` alongside the discovery, calendar and guidance report tests after editing profiles, numeric typography, filters or translations. Human review remains open for French wording, screen readers and physical print.
 

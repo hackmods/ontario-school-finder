@@ -160,7 +160,7 @@
   </div>
 </footer>
 <script type="module" src="{{ asset('js/app.js') }}"></script>
-{% if page_kind in ("post-secondary", "ps-approval", "ps-saved") or (page_kind == "ps-browse" and group and group.code) %}<script type="module" src="{{ asset('js/ps-saved.js') }}"></script>{% endif %}
+{% if page_kind in ("post-secondary", "ps-approval", "ps-saved", "ps-intakes") or (page_kind == "ps-browse" and group and group.code) %}<script type="module" src="{{ asset('js/ps-saved.js') }}"></script>{% endif %}
 {%- block scripts %}{% endblock %}
 </body>
 </html>

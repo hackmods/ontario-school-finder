@@ -55,3 +55,16 @@ In the December 16 local preview, all 942 bilingual field cards matched the sour
 The full repository check reused the existing source files and generated 25,444 pages. All 696 pipeline tests, 406 browser tests and the source audit passed. Two optional external link checks were skipped. All 2,932 strings had French entries.
 
 Use the [alignment tests](../../tests/e2e/ps-alignment.spec.js), [field browser](../../tests/e2e/university-discovery.spec.js), [calendar](../../tests/e2e/application-dates.spec.js) and [report](../../tests/e2e/guidance-report.spec.js) in English and French. Measure numeric text edges, spacing, common plot and date positions, and wrapping at 375, 768, 1280, 1920 and 2560 pixels. Recheck the source year and lower bounds after a data refresh. Have a person review the French copy, follow the report with a screen reader and inspect a paper printout before release.
+
+## Follow-up completed December 17, 2026
+
+The original findings above describe the starting point. The implementation adds the following coverage.
+
+| Priority | Result | Limits |
+| --- | --- | --- |
+| Admissions | All 47 colleges and universities have a direct link. The five previous homepage fallbacks now lead to admissions or application instructions. | Canadore and Humber required human confirmation. |
+| Dates | 34 milestones in the ledger, 31 still upcoming on December 17. Five new institutions bring direct coverage to seven. The coverage page shows source, term, cycle, review date and remaining event count. | Forty institutions still rely on service-level reminders and their own admissions pages. An applicant must check exceptions. |
+| Program pilot | [Niagara Computer Programming](https://www.niagaracollege.ca/media/program/programming/) and [Waterloo Computer Science](https://uwaterloo.ca/future-students/programs/computer-science) have separate records for September 2027. Both link to requirements, fees, sources and filtered dates. | Niagara’s [domestic listing](https://www.niagaracollege.ca/enrolmentservices/admissions/availability/) identified an open intake at Welland when checked. Waterloo’s [application announcement](https://uwaterloo.ca/future-students/news/applications-open) covers the institution. Confirm program capacity, mode, course load and any unlisted language details directly. |
+| Guidance | Save a field at its university, or save a reviewed intake. Print one dated report that connects each reminder with the selected choices. | The shortlist is local to the browser. No eligibility inference or regional pathway offering was added. |
+
+The new sources cover [OCAD U](https://admissions.ocadu.ca/apply/guide-admissions), [York](https://futurestudents.yorku.ca/requirements/deadlines), [Toronto Metropolitan](https://www.torontomu.ca/international/admissions/how-to-apply/program-status-international/), [Queen’s](https://www.queensu.ca/admission/applying/dates-deadlines) and [McMaster Engineering](https://www.eng.mcmaster.ca/supplementary-application/). Group B dates for OCAD U do not apply across Ontario. See [the ledger](../../site/post-secondary/application-dates.json) for exact audiences and the [intake records](../../site/post-secondary/intakes.json) for bilingual requirements and primary sources.

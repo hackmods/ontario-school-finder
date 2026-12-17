@@ -311,7 +311,7 @@
    "language": null,
    "language_source": null,
    "website": "https://www.canadorecollege.ca/",
-   "admissions_url": null,
+   "admissions_url": "https://www.canadorecollege.ca/support/admissions",
    "fees_url": null,
    "fees_intl_url": null,
    "fees_read": null,
@@ -508,7 +508,14 @@
      "postal_code": null,
      "source": null
     }
-   ]
+   ],
+   "admissions_source": {
+    "url": "https://www.canadorecollege.ca/support/admissions",
+    "read": "2026-12-16",
+    "read_by": "agent (official link identification only, 2026-12-16)",
+    "checked_by": "human reviewer (direct page confirmation, 2026-12-16)",
+    "checked_on": "2026-12-16"
+   }
   },
   {
    "id": "centennial-college",
@@ -1708,7 +1715,7 @@
    "language": null,
    "language_source": null,
    "website": "https://www.humber.ca/",
-   "admissions_url": null,
+   "admissions_url": "https://www.humber.ca/study-at-humber/apply",
    "fees_url": null,
    "fees_intl_url": null,
    "fees_read": null,
@@ -1765,7 +1772,14 @@
       }
      }
     }
-   ]
+   ],
+   "admissions_source": {
+    "url": "https://www.humber.ca/study-at-humber/apply",
+    "read": "2026-12-16",
+    "read_by": "agent (official link identification only, 2026-12-16)",
+    "checked_by": "human reviewer (direct page confirmation, 2026-12-16)",
+    "checked_on": "2026-12-16"
+   }
   },
   {
    "id": "la-cite-collegiale",

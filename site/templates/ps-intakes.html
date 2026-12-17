@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/planning.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ _("Selected programs for Ontario high school applicants. Check the official page for changes before you apply.") }}</p>
+  <div class="chips">{% for row in offerings %}<a class="chip" href="#{{ row.id }}">{{ row.name }}</a>{% endfor %}
+    <a class="chip" href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a>
+  </div>
+  <span role="status" class="small" data-ps-message></span>
+</div></div>
+<section class="block"><div class="wrap intake-list">
+{% set sources = {'program':_("Program page"), 'intake':_("Application status"), 'requirements':_("Entry requirements"),
+  'code':_("OUAC code"), 'duration':_("Regular and co-op options"), 'location':_("School location")} %}
+{% for row in offerings %}
+<article class="card" id="{{ row.id }}" data-term="{{ row.term }}">
+  <p class="eyebrow">{{ row.name }} · {{ row.start_label }}</p>
+  <h2 lang="en">{{ row.title }}</h2>
+  <p>{{ row.details.award }}</p>
+  <p class="small muted">{{ _("Checked {date}", date=row.checked_on|long_date) }}</p>
+  <p class="note" data-reviewed="{{ row.checked_on }}">
+    <span hidden data-current>{% if row.status == "open-domestic" %}{{ _("Listed as open to domestic applicants when checked.") }}{% else %}{{ _("University applications opened for this term. Program availability is unconfirmed.") }}{% endif %}</span>
+    <span data-recheck>{{ _("Check current availability with the institution.") }}</span>
+  </p>
+  <dl class="ps-record">
+    <div><dt>{{ _("Application code") }}</dt><dd>{{ row.code }}</dd></div>
+    <div><dt>{{ _("Campus") if row.approval else _("School location") }}</dt><dd>{{ row.campus }}</dd></div>
+  </dl>
+  <p>{{ row.details.format }}</p>
+  <h3>{{ _("Entry requirements") }}</h3><p>{{ row.details.requirements }}</p>
+  <h3>{{ _("Before applying") }}</h3><p>{{ row.details.next }}</p>
+  <div class="ps-save">
+    <button class="btn" type="button" hidden data-ps-save data-kind="intake" data-id="{{ row.id }}" data-label="{{ row.label }}">{{ _("Save to shortlist") }}</button>
+    <a href="{{ u('/postsecondary/dates/') }}?offering={{ row.id }}">{{ _("Application dates") }}</a>
+  </div>
+  <div class="chips">
+    {% for role, href in row.sources.items() %}<a class="chip" href="{{ href }}">{{ sources[role] }}</a>{% endfor %}
+    <a class="chip" href="{{ row.inst.fees.calculator_url or row.inst.fees.url }}">{{ _("Tuition and fees") }}</a>
+    <a class="chip" href="{{ u(row.profile) }}#admissions">{{ row.name }}</a>
+    {% if row.approval %}<a class="chip" href="{{ u('/colleges-universities/programs/' ~ row.approval ~ '/') }}">{{ _("College approval record") }}</a>{% endif %}
+  </div>
+</article>
+{% else %}<p>{{ _("No upcoming intakes have been verified.") }}</p>{% endfor %}
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/intake-status.js') }}"></script>{% endblock %}
