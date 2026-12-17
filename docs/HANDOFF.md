@@ -21,6 +21,12 @@ passed on 2026-11-27). The browser suite also runs against production:
 
 The bilingual [planner](../site/templates/ps-costs.html) accepts a public institution ID for the fee picker. Keep amounts in the current document only. Do not add them to saved choices, URLs, telemetry or application reports. Check the OSAP estimator year on rollover and verify both language destinations for aid links. Run `tests/e2e/budget.spec.js` for arithmetic, layout, validation and privacy checks. The next [planning item](plans/postsecondary-explorer-2026-12-15.md) is **3D, supports and international students**.
 
+The cached-data `check.sh` run passed 718 Python tests and 417 browser tests, with the two optional external-link checks skipped. The build produced 25,448 pages with 171 indexed browse pages per language. All 47 profile links selected the matching fee resources in both languages.
+
+## Production verification (2026-12-17)
+
+PRs #87 and #88 shipped from `main` at `4ad4ab0` via `scripts/publish.sh`. The public build matched `2026-12-17T06:54:29` with 25,446 pages. English and French checks passed for the home page, intakes, field 11, the three Niagara service reminders, coverage, shortlist and both manually reviewed admissions links. The live alignment tests passed at all five widths. This release predates the Tier 3C planner.
+
 ## University discovery and planning review (2026-12-16)
 
 The [Tier 3A and 3B review](plans/postsecondary-3ab-review-2026-12-16.md) includes the follow-up results. Direct admissions links now cover 47 institutions. Two independent readers confirmed Confederation, George Brown and La Cité. Automated reads met a challenge at Canadore and an HTTP 403 at Humber. A human checked the two official destinations on December 16. Repeat that manual check if a refresh is blocked. No program facts came from those blocked pages.
