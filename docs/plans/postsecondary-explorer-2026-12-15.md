@@ -237,4 +237,10 @@ The bilingual `/postsecondary/supports/` and `/postsecondary/international/` dir
 
 The international directory uses the Ministry’s historical counts, including suppression and lower bounds. It links to the official designated institution, study permit and post-graduation work permit field pages in each language. No permit prediction, DLI matching or applicant assessment is performed.
 
-Next is **3E, conditional comparison**.
+## Tier 3E implementation · December 17, 2026
+
+`/postsecondary/compare/` and its French counterpart accept up to three institutions or three active approvals. Entries keep the visitor’s order. The link stores only the public IDs in the active selection. The shortlist filter reads this browser’s saved choices. The school comparison and school shortlist stay separate.
+
+Institution comparisons show location, available language information and links for admissions, fees and student services. Within a sector, comparable college indicators or university survey results appear with the matched Ontario reference and period. Mixed sectors show descriptive rows only. Approval comparisons retain the college, credential, field, APS and classification codes with the dated Ministry source and a reminder to verify delivery.
+
+Next is **4A, the careers pilot**.

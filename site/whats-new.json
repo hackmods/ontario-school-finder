@@ -1,6 +1,7 @@
 {
   "_about": "Hand-kept list for /whats-new/. The page sorts by date, newest first. kind: data | pages | fix. Text is plain English; French goes in a fragment under site/i18n/fr/ keyed by the English text (the build lists any that are missing).",
   "entries": [
+    {"date":"2026-12-17","kind":"pages","title":"Compare postsecondary options","text":"Choose up to three institutions or three college program approvals, then print or share your selection. See compatible graduate outcomes alongside the Ontario figure when comparing colleges with colleges or universities with universities."},
     {"date":"2026-12-17","kind":"pages","title":"Find student services and international admissions","text":"Look up checked campus links for accommodations, housing, counselling and other support. International students can check admissions and fees, see previous enrolment and go directly to federal permit guidance."},
     {"date":"2026-12-17","kind":"pages","title":"Compare costs at home and away","text":"Use the costs and aid planner to compare tuition, one-time expenses and monthly living costs. See what grants cover and how much remains after savings, support and loans. Amounts stay in this tab and clear when you leave."},
     {"date":"2026-12-16","kind":"pages","title":"Find program requirements and plan your application","text":"Check two September 2027 programs, browse dates from seven institutions and save a field at a particular university. Printed reports group shared dates and list the choices each reminder covers."},

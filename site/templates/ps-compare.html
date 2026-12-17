@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/ps-compare.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ description }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <noscript><p class="note">{{ _("Turn on JavaScript for side-by-side comparisons. You can still browse and print individual profiles and approval records.") }}</p></noscript>
+  <div id="cmp-app" hidden>
+    <div class="cmp-controls">
+      <label>{{ _("Compare") }}
+        <select id="cmp-kind">
+          <option value="institutions">{{ _("Colleges and universities") }}</option>
+          <option value="approvals">{{ _("College program approvals") }}</option>
+        </select>
+      </label>
+      <label>{{ _("Find an option") }}
+        <span class="cmp-search">{{ icon("search") }}<input type="search" id="cmp-search" autocomplete="off" aria-controls="cmp-matches"></span>
+      </label>
+      <label class="cmp-saved"><input type="checkbox" id="cmp-saved">{{ _("Shortlist only") }}</label>
+    </div>
+    <p id="cmp-storage" class="small muted" hidden>{{ _("The shortlist is unavailable in this browser. You can still search and compare.") }}</p>
+    <div class="cmp-toolbar">
+      <strong id="cmp-tally"></strong>
+      <button class="btn btn-sm" type="button" id="cmp-clear">{{ _("Clear selection") }}</button>
+      <button class="btn btn-sm" type="button" id="cmp-print">{{ _("Print") }}</button>
+      <button class="btn btn-sm btn-primary" type="button" id="cmp-share">{{ _("Copy link") }}</button>
+    </div>
+    <p id="cmp-status" class="small" role="status"></p>
+    <label id="cmp-copy" hidden>{{ _("Copy this link") }}<input readonly type="text"></label>
+    <button type="button" class="btn" id="cmp-browse" hidden aria-controls="cmp-matches">{{ _("Add another option") }}</button>
+    <div id="cmp-matches"></div>
+    <div id="cmp-results" tabindex="-1"></div>
+    <div id="cmp-approval-note" class="note" hidden>
+      <div>{{ _("Approval does not confirm delivery. Check dates, fees, admissions and campus with each institution.") }}
+        <a href="{{ source.url }}">{{ _("Ministry approval list · {date}", date=date) }}</a> · {{ _("Retrieved {date}", date=source.retrieved|long_date) }}
+      </div>
+    </div>
+    <p class="small muted cmp-privacy">{{ _("The link contains only the public IDs you select. Your search and other saved choices stay out of the link.") }}</p>
+  </div>
+  <div class="ps-save cmp-more">
+    <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a>
+    <a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a>
+    <a href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a>
+  </div>
+</div></section>
+<template id="cmp-data">{{ comparison|tojson }}</template>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/ps-compare.js') }}"></script>{% endblock %}

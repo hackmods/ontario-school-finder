@@ -8,10 +8,10 @@ Why and what the owner decided: [DECISIONS.md](DECISIONS.md#colleges-and-univers
 
 ## Rules
 
-- **Listed apart, never ranked.** School Compare stays separate. A future visitor-selected postsecondary view is approved under the [2026-12-15 decision](DECISIONS.md#postsecondary-discovery-2026-12-15). Each comparable figure is shown
+- **Listed apart, never ranked.** School Compare stays separate. The separate [postsecondary comparison](../site/templates/ps-compare.html) follows the [2026-12-15 decision](DECISIONS.md#postsecondary-discovery-2026-12-15). Each comparable figure is shown
   beside the figure for all Ontario colleges or all Ontario universities, from the same file.
 - **Never in a school figure.** Institutions are not in `schools-index.json`, medians, similar schools,
-  nearest-school areas, board areas or Compare. The nearest campuses live in `post-secondary.json` (`near`), not in
+  nearest-school areas, board areas or school Compare. The nearest campuses live in `post-secondary.json` (`near`), not in
   the school files, so `scripts/diff_provincial.py` stays clean.
 - **Nearest campuses on school pages** include open main and branch campuses, excluding partners and affiliates. The map and program search can use other open, mapped physical sites. A campus is measured to its pin. One with no pin yet is measured
   to a point inside its town postal area (`town_points`) and the page says "about": otherwise a St. Catharines

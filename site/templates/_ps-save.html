@@ -4,5 +4,6 @@
     data-id="{{ p.approval_id if p is defined else inst.id }}"
     data-label="{{ label if p is defined else name }}">{{ _("Save to shortlist") }}</button>
   <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a>
+  {% if has_programs %}<a href="{{ u('/postsecondary/compare/') }}?{% if p is defined %}approvals={{ p.approval_id }}{% else %}institutions={{ inst.id }}{% endif %}">{{ _("Compare options") }}</a>{% endif %}
   <span class="small muted" data-ps-message role="status"></span>
 </div>

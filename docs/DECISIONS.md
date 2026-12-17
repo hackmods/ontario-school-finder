@@ -864,3 +864,11 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
 - The directories and profiles share a validated inventory. The international directory and planner also reuse existing checked international fee sources. General admissions remain clearly labelled and do not match the international admissions filter.
 - Preserve official enrolment years and suppression. Route visitors to IRCC to check current rules. Never infer a permit outcome from a school, program or classification code.
 - Keep the full list and guidance available without scripts. Filters operate on the current page, without saving or transmitting student support interests.
+
+## Postsecondary comparison · 2026-12-17
+
+The visitor chooses institutions or college program approvals and controls column order. No default choices, ranking, scores or sorting by results. A school comparison never reads postsecondary IDs.
+
+- Include a graduate indicator only for institutions in one sector with the same series key, source, year, cohort or survey and Ontario reference. A conflict removes that measure. A missing survey stays labelled if two other surveys align. Suppressed and unavailable figures remain distinct from zero. Exclude individual university graduation pages, partner-campus outcomes and earnings.
+- Only compare current approvals. Reuse the program search index on demand and show the college and APS code beside titles that can repeat. An approval implies no current intake or delivery location. Never assign college outcomes to a program.
+- Read saved public IDs from the postsecondary shortlist when filtering. Reconstruct names from the current catalogue. Do not persist comparison state to storage. Copy only the active selection to a clean language-specific URL.
