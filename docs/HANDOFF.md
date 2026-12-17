@@ -25,6 +25,8 @@ Tier 3C merged in #89 at `bb80310`. Tier 3D adds the [student resource inventory
 
 **Partial checks.** Niagara blocked Indigenous services, selected accommodations pages and CICE. Toronto blocked its homepage and Ottawa blocked its new-student page (403). York had connection failures for its international, online and accessibility sites. The accessibility links we verified there refer to Glendon. Check the scope of individual campuses and applicant groups before using these links. Guelph international fees, Windsor Indigenous services and Laurier assistive technology returned no substantive page. Find replacements for broken URLs at Université de l’Ontario français (international fees), Ottawa (accommodations), Carleton (counselling), Trent (international fees) and York (Glendon counselling). These failed destinations were excluded.
 
+The Tier 3D cached-data build passed 733 Python tests and 423 browser tests with two optional external-link checks skipped. Both languages matched the resource inventory and published enrolment values on all 47 profiles. The build generated 25,452 pages, including 173 indexed browse pages per language.
+
 Refresh using [the two-reader process](PLAYBOOK.md) and run `pipeline/tests/test_student_resources.py` and `tests/e2e/student-resources.spec.js`. The next planned item is **3E, conditional comparison**.
 
 ## Costs and aid planner (2026-12-17)
