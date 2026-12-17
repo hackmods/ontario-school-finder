@@ -23,7 +23,7 @@ The final Tier 3 planning feature is the [comparison page](../site/templates/ps-
 
 The Tier 3E cached-data check passed 735 Python tests and 434 browser tests, with the two optional slow external-link checks skipped. The build produced 25,454 pages and 174 indexed browse pages per language. All 137 published graduate results and their provincial references matched in English and French. Three long program titles fit at 320–2560 px and rendered in Letter-size PDFs.
 
-PRs #90 and #91 merged in that order. For phone regressions check both languages at 320 px, including the first choice, Show more, the second choice, and the filtered directory jump. Measure the text of every option against the space inside its select. Page width alone misses clipped native fields.
+PRs #90 and #91 merged in that order. For phone regressions check both languages at 320 px, including the first choice, Show more, the second choice, and the filtered directory jump. Measure the text of every option against the space inside its select. Page width alone misses clipped native fields. The #92 review build passed 735 Python and 436 browser tests using the verified data. Only the two optional external-link tests were skipped.
 
 The next planned package is **4A, the careers pilot**.
 
