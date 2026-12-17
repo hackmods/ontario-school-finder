@@ -1,0 +1,70 @@
+{% from "_icons.html" import icon %}
+{% set topics = {
+  "accessibility": _("Accessibility office"), "accommodations": _("Academic accommodations"),
+  "technology": _("Assistive technology"), "housing": _("Housing and residence"),
+  "counselling": _("Counselling"), "indigenous": _("Indigenous student services"),
+  "french": _("Services in French"), "transition": _("Transition and orientation"),
+  "cice": _("Community Integration through Co-operative Education (CICE)"),
+  "international": _("International admissions"), "fees": _("International tuition and fees")
+} %}
+{%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("not published") if c.note == "unpublished" else _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
+
+{% macro resource(link, title) %}
+<a class="student-link" href="{{ link.url }}" rel="noopener">{{ title }} {{ icon("ext", "card-ic") }}</a>
+{% endmacro %}
+
+{% macro supports(links) %}
+<div class="student-links">
+  {% for key in support_kinds if key in links %}
+    <span data-topic="{{ key }}">{{ resource(links[key], topics[key]) }}</span>
+  {% else %}
+    <span class="muted">{{ _("No campus service links verified yet. Ask the institution directly.") }}</span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro admissions(inst, links) %}
+<div class="student-links">
+  <span data-topic="international">
+  {% if links.international %}
+    {{ resource(links.international, topics.international) }}
+  {% else %}
+    <a href="{{ inst.admissions_url or inst.website }}">{{ _("General admissions") if inst.admissions_url else _("Institution website") }}</a>
+  {% endif %}
+  </span>
+  <span data-topic="fees">
+  {% if links.fees %}
+    {{ resource(links.fees, topics.fees) }}
+  {% else %}
+    <span class="muted">{{ _("Ask the institution for international fees.") }}</span>
+  {% endif %}
+  </span>
+</div>
+{% endmacro %}
+
+{% macro federal() %}
+<div class="student-links">
+  {{ resource(student_guides["dli-" ~ lang], _("Designated learning institutions")) }}
+  {{ resource(student_guides["permit-" ~ lang], _("Study permits")) }}
+  {{ resource(student_guides["field-" ~ lang], _("Post-graduation work permits and fields of study")) }}
+</div>
+{% endmacro %}
+
+{% macro history(inst, path="") %}
+<div class="student-history">
+  <div><span class="small">{{ _("International students") }} · {{ inst.latest.year }}</span>
+    <strong class="tnum">{{ count(inst.latest.international) }}</strong></div>
+  <a class="small" href="{{ u(path) if path else '' }}#students">{{ _("Enrolment history and source") }}</a>
+</div>
+{% endmacro %}
+
+{% macro review(links, kinds) %}
+{% set dates = namespace(read=[], checked=[]) %}
+{% for key in kinds if key in links %}
+  {% set dates.read = dates.read + [links[key].read] %}
+  {% set dates.checked = dates.checked + [links[key].checked_on] %}
+{% endfor %}
+{% if dates.read %}
+  <span class="small muted">{{ _("Links read {read} · checked {checked}", read=dates.read|min|long_date, checked=dates.checked|min|long_date) if dates.read|min == dates.read|max and dates.checked|min == dates.checked|max else _("Links reviewed from {start} to {end}", start=dates.read|min|long_date, end=dates.checked|max|long_date) }}</span>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% import "_student-resources.html" as res with context %}
+{% from "_icons.html" import icon %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/student-resources.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ intro }}</p>
+</div></div>
+<section class="block"><div class="wrap student-guide">
+  <div class="student-filters" data-resource-filters hidden>
+    <label>{{ _("Find an institution") }}
+      <span class="student-search">{{ icon("search") }}<input type="search" id="resource-search" autocomplete="off" placeholder="{{ _('College or university') }}"></span>
+    </label>
+    <label>{{ _("Institution type") }}
+      <select id="resource-sector">
+        <option value="">{{ _("All institutions") }}</option>
+        <option value="college">{{ _("Colleges") }}</option>
+        <option value="university">{{ _("Universities") }}</option>
+      </select>
+    </label>
+    <label>{{ _("Show checked links for") }}
+      <select id="resource-topic">
+        <option value="">{{ _("All topics") }}</option>
+        {% for key in (["international", "fees"] if international else support_kinds) %}
+          <option value="{{ key }}">{{ "CICE" if key == "cice" else res.topics[key] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="btn" type="button" id="resource-reset">{{ _("Reset filters") }}</button>
+  </div>
+  <details class="student-tips">
+    <summary>{{ _("Before you apply") if international else _("Planning your first term") }} · {{ _("Check with IRCC") if international else _("Ontario resources") }}</summary>
+  {% if international %}
+    <div class="student-intro">
+      <div>
+        <h2>{{ _("Before you apply") }}</h2>
+        <p>{{ _("Confirm that your program and campus accept international applicants for your term. Ask about language requirements, deposits, insurance and refund deadlines.") }}</p>
+        <a href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a> · <a href="{{ u('/postsecondary/supports/') }}">{{ _("Student support directory") }}</a>
+      </div>
+      <div>
+        <h2>{{ _("Check with IRCC") }}</h2>
+        <p>{{ _("A school listing or program code alone cannot tell you whether you qualify for a study or work permit.") }}</p>
+        {{ res.federal() }}
+        {{ res.review(student_guides, ["dli-" ~ lang, "permit-" ~ lang, "field-" ~ lang]) }}
+      </div>
+    </div>
+  {% else %}
+    <div class="student-intro">
+      <div>
+        <h2>{{ _("Planning your first term") }}</h2>
+        <p>{{ _("Ask your campus when to register for accommodations, what documents to bring and how to arrange assistive technology or accessible housing.") }}</p>
+        <a href="{{ u('/postsecondary/international/') }}">{{ _("International students") }}</a> · <a href="{{ u('/postsecondary/dates/') }}">{{ _("Application dates") }}</a>
+      </div>
+      <div>
+        <h2>{{ _("Ontario resources") }}</h2>
+        <div class="student-links">
+          {{ res.resource(student_guides.guide, _("Transition guide to accessibility and CICE (English)")) }}
+          {{ res.resource(student_guides["indigenous-" ~ lang], _("Ontario resources for Indigenous students")) }}
+          {{ res.resource(student_guides["french-" ~ lang], _("French-language colleges and universities")) }}
+        </div>
+        {{ res.review(student_guides, ["guide", "indigenous-" ~ lang, "french-" ~ lang]) }}
+      </div>
+    </div>
+  {% endif %}
+  </details>
+  <h2 id="institutions">{{ _("Colleges and universities") }}</h2>
+  {% if international %}
+    <p>{{ _("Past enrolment does not show open seats. College figures count full-time students paying international fees in the fall. University figures use the Ministry’s fall headcount across campuses and affiliated colleges.") }}</p>
+    <p class="small muted">{{ _("General admissions links are provided where an international admissions page has not been verified. Confirm your fees with the institution.") }}</p>
+  {% else %}
+    <p>{{ _("Some links cover a single campus or applicant group. Check which services and deadlines apply to you.") }}</p>
+    <p class="small muted">{{ _("Only checked links appear. A missing link means we have not verified a page for that service. Ask the institution about your campus.") }}</p>
+  {% endif %}
+  <div class="student-summary"><span role="status" data-matches hidden></span>
+    <a href="{{ u('/postsecondary/coverage/') }}#resources">{{ _("How many links have been checked?") }}</a>
+  </div>
+  <div class="student-list">
+  {% for item in directory %}
+    {% set inst = item.inst %}
+    <article class="card student-row" id="{{ inst.id }}" data-sector="{{ inst.type }}" data-links="{{ item.links|join(' ') }}" data-search="{{ ([item.name, inst.name, inst.name_fr or ''] + (inst.aliases or []))|join(' ') }}">
+      <div>
+        <h3><a href="{{ u(item.path) }}#{{ 'international' if international else 'student-support' }}">{{ item.name }}</a></h3>
+        <span class="small muted">{{ _("College") if inst.type == "college" else _("University") }}</span>
+      </div>
+      <div>
+        {% if international %}
+          {{ res.admissions(inst, item.links) }}
+          {{ res.review(item.links, ["international", "fees"]) }}
+        {% else %}
+          {{ res.supports(item.links) }}
+          {{ res.review(item.links, support_kinds) }}
+        {% endif %}
+      </div>
+      {% if international %}
+        {{ res.history(inst, item.path) }}
+      {% else %}
+        <a class="student-site" href="{{ inst.website }}">{{ _("Institution website") }} {{ icon("ext", "card-ic") }}</a>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/student-resources.js') }}"></script>{% endblock %}

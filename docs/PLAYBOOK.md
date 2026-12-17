@@ -60,6 +60,8 @@ way. Written after the December 2026 site audit (plan: `plans/site-audit-2026-12
 
 For university links, pass the two same-day readings to `node scripts/two-reader-merge.mjs university-links first.json second.json --date YYYY-MM-DD`. Both files must identify each URL, institution ID, kind (`calendar` or `admissions`), read date, evidence and confirmed verdict. Set `resource` on the first reading to distinguish a program directory (`programs`), archive (`archive`), course catalogue (`courses`) or resource page (`resources`) from a calendar. Record any manual follow-up in HANDOFF.
 
+For student resources, run `node scripts/two-reader-merge.mjs student-resources first.json second.json --date YYYY-MM-DD` with two complete independent readings. The command replaces the snapshot. Review the diff before committing to catch accidental omissions. Each reader records `id`, `kind`, `url`, `read`, a short `evidence` phrase and a confirmed `verdict`. Only include rows with matching confirmations. Keep failed destinations in HANDOFF. Use `common` for shared bilingual guidance. [The build validator](../pipeline/student_resources.py) defines the topics and checks ownership, dates and reviewer independence. Keep earlier international fee links in their original inventory.
+
 Field shapes in use: board info `key_dates[].second_reader` and `school_council.second_reader`; bell times
 `checked_by` + `checked_on`; institutions `fees_url`, `fees_intl_url`, `fees_read`, `fees_read_by`, `fees_checked_by`,
 `fees_checked_on`; partner campus `kpi: {url, read, read_by, checked_by, checked_on, period, employment_rate,

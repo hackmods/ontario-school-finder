@@ -43,6 +43,7 @@ import family  # noqa: E402
 import i18n  # noqa: E402
 import explorer  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
+from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402
 from pipeline.ps_discovery import PIN_KINDS, discoverable, mapped  # noqa: E402
@@ -429,6 +430,8 @@ class Site:
         self.env.filters.update(num=lambda v, d=None: "" if isinstance(v, Undefined) else i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
         # the "After high school" guide is built only with its figures and the colleges and universities list
+        self.env.globals["student_guides"] = getattr(self, "student_guides", {})
+        self.env.globals["support_kinds"] = SUPPORT
         self.env.globals["intakes"] = getattr(self, "intakes", [])
         self.env.globals["has_programs"] = bool(self.cprog)
         self.env.globals["after_hs_guide"] = bool(self.transitions) and bool(getattr(self, "ps", None))
@@ -1399,7 +1402,6 @@ class Site:
     PS_GENDER = [("women", "Women"), ("men", "Men"), ("another", "Another gender or not reported")]
     PS_TONGUE = [("english", "English"), ("french", "French"), ("other", "Another language")]
     SMA_URL = "https://data.ontario.ca/dataset/college-and-university-strategic-mandate-agreements-historical-data-targets-and-results"
-    DLI_URL = "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html"
 
     def ps_study_view(self, inst: dict) -> dict | None:
         """What students study and who they are: the Ministry's detail sheets (universities) and Statistics Canada's
@@ -1446,6 +1448,9 @@ class Site:
             return
         j = load(p)
         self.ps = {i["id"]: i for i in j["institutions"]}
+        resources = reviewed_resources(load(HERE / "post-secondary" / "student-resources.json"), self.ps)
+        self.student_guides = resources["common"]
+        self.student_links = {key: resources_for(inst, resources) for key, inst in self.ps.items()}
         self.application_dates = upcoming(load(HERE / "post-secondary" / "application-dates.json"), self.ps)
         self.intakes = reviewed_intakes(load(HERE / "post-secondary" / "intakes.json"), self.ps,
                                         self.cprog["colleges"]) if self.cprog else []
@@ -1746,7 +1751,8 @@ class Site:
                     study=self.ps_study_view(inst), staff=self.ps_staff_view(inst), earn=self.ps_earnings_view(inst), tuition=self.tuition_view(), fees=inst.get("fees"),
                     kpi_published=self.ps_published(((inst.get("kpi") or {}).get("employment") or {}).get("source_id")),
                     ougs_published=self.ps_published((inst.get("ougs") or {}).get("source_id")),
-                    kpi_page=inst.get("kpi_page"), osap_last=self.ps_osap_last(inst), osap_saved=month_year((self.sources.get(((inst.get("osap") or {}).get("source_id")) or "") or {}).get("saved")), sma_url=self.SMA_URL, dli_url=self.DLI_URL,
+                    kpi_page=inst.get("kpi_page"), osap_last=self.ps_osap_last(inst), osap_saved=month_year((self.sources.get(((inst.get("osap") or {}).get("source_id")) or "") or {}).get("saved")), sma_url=self.SMA_URL, dli_url=self.student_guides["dli-" + i18n.CURRENT.lang]["url"],
+                    links=self.student_links[inst["id"]],
                     osap_programs=[{**p, "label": _(p["program"]) if inst["type"] == "university" else p["program"]} for p in ((inst.get("osap") or {}).get("programs") or [])],
                     aliases=[a for a in (inst.get("aliases") or []) if a not in (name, inst.get("legal_name"))],
                     campuses=listed, other_sites=other_sites, ps_meta=self.ps_meta, src=self.sources,

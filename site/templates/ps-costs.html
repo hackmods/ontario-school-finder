@@ -91,7 +91,7 @@
           <div hidden class="chips" data-fees="{{ item.id }}">
             {% if item.fees and item.fees.url %}<a class="chip" href="{{ item.fees.url }}" target="_blank" rel="noopener noreferrer">{{ _("Fees at {name}", name=item.name) }}</a>{% endif %}
             {% if item.fees and item.fees.calculator_url %}<a class="chip" href="{{ item.fees.calculator_url }}" target="_blank" rel="noopener noreferrer">{{ _("Tuition and fees calculator") }}</a>{% endif %}
-            {% if item.fees and item.fees.intl_url %}<a class="chip" href="{{ item.fees.intl_url }}" target="_blank" rel="noopener noreferrer">{{ _("Fees for international students at {name}", name=item.name) }}</a>{% endif %}
+            {% if item.international_fee %}<a class="chip" href="{{ item.international_fee.url }}" target="_blank" rel="noopener noreferrer">{{ _("Fees for international students at {name}", name=item.name) }}</a>{% endif %}
             {% if not item.fees or not item.fees.url %}<a class="chip" href="{{ item.website }}" target="_blank" rel="noopener noreferrer">{{ _("{name} website", name=item.name) }}</a>{% endif %}
             <a href="{{ u(item.path) }}#costs" target="_blank" rel="noopener">{{ _("Fees and financial aid") }} · {{ item.name }}</a>
           </div>

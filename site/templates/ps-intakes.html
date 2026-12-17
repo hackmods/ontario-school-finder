@@ -38,6 +38,8 @@
   <div class="chips">
     {% for role, href in row.sources.items() %}<a class="chip" href="{{ href }}">{{ sources[role] }}</a>{% endfor %}
     <a class="chip" href="{{ row.inst.fees.calculator_url or row.inst.fees.url }}">{{ _("Tuition and fees") }}</a>
+    <a class="chip" href="{{ u(row.profile) }}#student-support">{{ _("Student support") }}</a>
+    <a class="chip" href="{{ u(row.profile) }}#international">{{ _("International students") }}</a>
     <a class="chip" href="{{ u(row.profile) }}#admissions">{{ row.name }}</a>
     {% if row.approval %}<a class="chip" href="{{ u('/colleges-universities/programs/' ~ row.approval ~ '/') }}">{{ _("College approval record") }}</a>{% endif %}
   </div>

@@ -857,3 +857,10 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
 - Calculate in integer cents. Show subtotals for entered amounts with a partial label until every field is completed, including explicit zeros. Hide invalid totals and hold the comparison until both columns are complete. Compare gross cost before aid so borrowing can never make a program appear cheaper.
 - Keep aid and expenses out of URLs, saved choices, exports and storage. Clear the inputs on page exit. Open fee and aid sources in separate tabs so checking them leaves the worksheet intact.
 - The picker reuses reviewed institution resources. Two readers checked the English and French OSAP, Ontario Learn and Stay Grant and Canada Student Grants and Loans destinations on 2026-12-17. The worksheet makes no eligibility assessment. Keep the separately dated OSAP estimator in sync with institution profiles.
+
+## Campus services and international applicants · 2026-12-17
+
+- Index one verified resource per institution and topic. A single office may address multiple topics. Count the institution once per topic and never turn a missing link into a statement about quality or availability.
+- The directories and profiles share a validated inventory. The international directory and planner also reuse existing checked international fee sources. General admissions remain clearly labelled and do not match the international admissions filter.
+- Preserve official enrolment years and suppression. Route visitors to IRCC to check current rules. Never infer a permit outcome from a school, program or classification code.
+- Keep the full list and guidance available without scripts. Filters operate on the current page, without saving or transmitting student support interests.

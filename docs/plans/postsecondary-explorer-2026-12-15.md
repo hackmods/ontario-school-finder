@@ -231,4 +231,10 @@ Secondary and combined school pages and After high school link to SHSM, OYAP, du
 
 The English and French `/postsecondary/costs/` worksheets compare one study period at home and away. One shared month count affects living expenses only. The cost after grants excludes borrowing. Savings, support and loans reduce the balance left to cover. Blanks flag partial results and invalid entries suppress the affected estimate. The planner uses no stored amounts or institutional averages. Profile links select the fee resource for that institution.
 
-Next is **3D, supports and international students**.
+## Tier 3D implementation · December 17, 2026
+
+The bilingual `/postsecondary/supports/` and `/postsecondary/international/` directories filter by name, institution type and verified topic. Profiles expose the same resources at `#student-support` and `#international`. The coverage table counts checked links by topic. Unknown coverage retains the institution website, with follow-up destinations in [HANDOFF](../HANDOFF.md).
+
+The international directory uses the Ministry’s historical counts, including suppression and lower bounds. It links to the official designated institution, study permit and post-graduation work permit field pages in each language. No permit prediction, DLI matching or applicant assessment is performed.
+
+Next is **3E, conditional comparison**.

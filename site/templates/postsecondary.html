@@ -4,7 +4,9 @@
 {%- from "_sources.html" import source_groups -%}
 {%- from "_costs.html" import tuition_table, tuition_label -%}
 {%- from "_ps_trends.html" import trend_split, campus_kpi -%}
-{%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("not published") if c.note == "unpublished" else _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
+{% import "_student-resources.html" as res with context %}
+{% from "_student-resources.html" import count with context %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/student-resources.css') }}">{% endblock %}
 {%- macro sh(v) -%}{% if v is none %}—{% else %}{{ pct(v) }}{% endif %}{%- endmacro -%}
 {%- macro bar(v, o) -%}<span class="ps-bar" aria-hidden="true"><i style="width:{{ [v or 0, 100]|min }}%"></i>{% if o is not none %}<b style="left:{{ [o, 100]|min }}%"></b>{% endif %}</span>{%- endmacro -%}
 {%- macro share_head(label) -%}
@@ -78,6 +80,7 @@
     <a href="#admissions">{{ _("Admissions") }}</a>
     <a href="#costs">{{ _("Fees and financial aid") }}</a>
     <a href="#student-support">{{ _("Student support") }}</a>
+    <a href="#international">{{ _("International students") }}</a>
     <a href="#outcomes">{{ _("Graduate outcomes") }}</a>
     <a href="#institutional-data">{{ _("Institutional data") }}</a>
     <a href="#sources">{{ _("Sources") }}</a>
@@ -223,12 +226,41 @@
 <section class="block" id="student-support">
   <div class="wrap">
     <h2>{{ _("Student support") }}</h2>
-    <p class="block-intro">{{ _("Contact the institution for accessibility, accommodations, housing and other campus services.") }}</p>
+    <p class="block-intro">{{ _("Only checked links appear. A missing link means we have not verified a page for that service. Ask the institution about your campus.") }}</p>
+    <div class="card student-contact">
+      <p class="small muted">{{ _("Some links cover a single campus or applicant group. Check which services and deadlines apply to you.") }}</p>
+      {{ res.supports(links) }}
+      {{ res.review(links, support_kinds) }}
+      {% if has_programs %}<a href="{{ u('/postsecondary/supports/') }}">{{ _("Student support directory") }}</a>{% endif %}
+    </div>
     <div class="chips">
       <a class="chip" href="{{ inst.website }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("{name} website", name=name) }}</a>
-      <a class="chip" href="https://www.transitionresourceguide.ca/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Transition guide for students with disabilities") }}</a>
+      <a class="chip" href="{{ student_guides.guide.url }}" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Transition guide for students with disabilities") }}</a>
       <a class="chip" href="https://www.ontransfer.ca/" rel="noopener">{{ icon("ext", "card-ic") }}{{ _("Can I transfer later? ONTransfer") }}</a>
     </div>
+  </div>
+</section>
+
+<section class="block" id="international">
+  <div class="wrap">
+    <h2>{{ _("International students") }}</h2>
+    <p class="block-intro">{{ _("Confirm that your program and campus accept international applicants for your term. Ask about language requirements, deposits, insurance and refund deadlines.") }}</p>
+    <div class="student-pair">
+      <div class="card student-contact">
+        <h3>{{ _("Admissions and fees") }}</h3>
+        {{ res.admissions(inst, links) }}
+        {{ res.review(links, ["international", "fees"]) }}
+        {{ res.history(inst) }}
+        <span class="small muted">{{ _("Past enrolment does not show open seats.") }}</span>
+      </div>
+      <div class="card student-contact">
+        <h3>{{ _("Check with IRCC") }}</h3>
+        {{ res.federal() }}
+        <p>{{ _("A school listing or program code alone cannot tell you whether you qualify for a study or work permit.") }}</p>
+        {{ res.review(student_guides, ["dli-" ~ lang, "permit-" ~ lang, "field-" ~ lang]) }}
+      </div>
+    </div>
+    {% if has_programs %}<a href="{{ u('/postsecondary/international/') }}">{{ _("International student directory") }}</a>{% endif %}
   </div>
 </section>
 
