@@ -225,4 +225,10 @@ The bilingual calendar at `/postsecondary/dates/` and its French equivalent cove
 
 The shortlist supports saved college and university fields, programs and institutions. Reports include source links, review dates, questions and conditional reminders. The user can print a subset or download deduplicated calendar entries. Both the build and cached pages retire dates after the Toronto calendar day. Official links work without scripts.
 
-Secondary and combined school pages and After high school link to SHSM, OYAP, dual credit, mature-student PLAR and ONTransfer. The next work package is **3C, costs and aid**.
+Secondary and combined school pages and After high school link to SHSM, OYAP, dual credit, mature-student PLAR and ONTransfer.
+
+## Tier 3C implementation · December 17, 2026
+
+The English and French `/postsecondary/costs/` worksheets compare one study period at home and away. One shared month count affects living expenses only. The cost after grants excludes borrowing. Savings, support and loans reduce the balance left to cover. Blanks flag partial results and invalid entries suppress the affected estimate. The planner uses no stored amounts or institutional averages. Profile links select the fee resource for that institution.
+
+Next is **3D, supports and international students**.

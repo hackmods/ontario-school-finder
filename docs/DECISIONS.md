@@ -850,3 +850,10 @@ R-items were found again by measuring the live site at 390, 768 and 1920 px.
 - A publisher’s dated availability statement is shown for less than seven Toronto calendar days after review. This is a display limit chosen for this pilot. The official link remains available. A university-wide application window cannot establish seats in a specific program. Never infer teaching mode, language or eligibility from an address or the program name.
 - Saved intakes filter by institution, term and reviewed audience. Niagara’s diploma excludes competitive-program dates. Waterloo Computer Science excludes Engineering dates and preserves the conditional OUAC Group A reminder. The browser treats elapsed terms as unavailable. Older saved keys continue to work.
 - Print each event once, with the affected choices, publisher link, scope, review date and any published cutoff. A separate event on the same day remains distinct. The report date uses Toronto time. The exported calendar keeps all-day dates and includes published times and exceptions in the description.
+
+## Costs and aid planner · 2026-12-17
+
+- Use a shared 1–12 month selector for the two scenarios, initially eight months and editable. This is a worksheet setting. No fee, rent, debt or aid figure is prefilled. Only monthly entries scale with the period.
+- Calculate in integer cents. Show subtotals for entered amounts with a partial label until every field is completed, including explicit zeros. Hide invalid totals and hold the comparison until both columns are complete. Compare gross cost before aid so borrowing can never make a program appear cheaper.
+- Keep aid and expenses out of URLs, saved choices, exports and storage. Clear the inputs on page exit. Open fee and aid sources in separate tabs so checking them leaves the worksheet intact.
+- The picker reuses reviewed institution resources. Two readers checked the English and French OSAP, Ontario Learn and Stay Grant and Canada Student Grants and Loans destinations on 2026-12-17. The worksheet makes no eligibility assessment. Keep the separately dated OSAP estimator in sync with institution profiles.

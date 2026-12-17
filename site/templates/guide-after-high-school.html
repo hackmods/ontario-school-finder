@@ -99,6 +99,7 @@
 
 {% if tuition %}
 <h2 id="costs">{{ _("What tuition averages") }}</h2>
+{% if has_programs %}<p><a href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a></p>{% endif %}
 <p>{{ _("The average tuition Statistics Canada reports for degree programs at Ontario colleges and universities, for the {year} academic year. These are Ontario-wide averages, not any one institution’s fee, and they cover degree programs only: most college programs are diplomas and certificates, so a college’s own fee page is the place to check.", year=tuition.year) }}</p>
 <p>{{ tuition_label(tuition) }}</p>
 {{ tuition_table(tuition) }}
@@ -111,7 +112,7 @@
     <tr><th scope="row">{{ f.name }}</th><td class="n" data-label="{{ _('Canadian students') }}">{{ note_cell(f.canadian, true) }}</td><td class="n" data-label="{{ _('International students') }}">{{ note_cell(f.international, true) }}</td></tr>{% endfor %}
   </tbody>
 </table></div></details>
-<p class="small muted">{{ _("The fields are Statistics Canada’s own, in its order (not by amount), and are not matched to the programs of any college or university here. Each college and university page has a “What it costs” section, with a link to the Ontario government’s OSAP aid estimator.") }}
+<p class="small muted">{{ _("The fields are Statistics Canada’s own, in its order (not by amount), and are not matched to the programs of any college or university here. Each college and university page has a “Fees and financial aid” section, with a link to the Ontario government’s OSAP aid estimator.") }}
   {% for key, sid in tuition.field_sources %}<a class="ref" href="#src-{{ sid }}">{{ "37-10-" ~ sid[-4:] }}</a> {% endfor %}</p>
 {% endif %}
 

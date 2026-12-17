@@ -1,0 +1,13 @@
+{
+  "Check entries": "À vérifier",
+  "Partial": "Partielle",
+  "Complete": "Complète",
+  "(1 month)": "(1 mois)",
+  "({n} months)": "({n} mois)",
+  "Correct the highlighted amounts to compare costs.": "Corrigez les montants signalés pour comparer les coûts.",
+  "Complete both columns to compare total costs.": "Remplissez les deux colonnes pour comparer les coûts totaux.",
+  "Total costs are the same before grants.": "Les coûts totaux sont les mêmes avant les bourses.",
+  "Living away costs {amount} more before grants.": "Vivre ailleurs coûte {amount} de plus avant les bourses.",
+  "Living at home costs {amount} more before grants.": "Vivre à la maison coûte {amount} de plus avant les bourses.",
+  "Still to cover at home {home} ({a}), away {away} ({b}).": "Reste à payer à la maison {home} ({a}), ailleurs {away} ({b})."
+}

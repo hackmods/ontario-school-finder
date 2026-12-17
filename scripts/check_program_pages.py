@@ -231,12 +231,12 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
         if html := read(path):
             _exact(errors, f"{prefix}{path} approval links", _approval_links(_links(html)),
                    Counter(prefix + approval for approval in paths))
-    browse = {HUB, HUB + "coverage/", HUB + "dates/", HUB + "intakes/"}
+    browse = {HUB, HUB + "coverage/", HUB + "dates/", HUB + "intakes/", HUB + "costs/"}
     for path in sorted(browse):
         if html := read(path):
             _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
             if path == HUB:
-                targets = {prefix + root for root in groups} | {prefix + HUB + "coverage/", prefix + HUB + "shortlist/", prefix + HUB + "universities/", prefix + HUB + "dates/"}
+                targets = {prefix + root for root in groups} | {prefix + HUB + "coverage/", prefix + HUB + "shortlist/", prefix + HUB + "universities/", prefix + HUB + "dates/", prefix + HUB + "costs/"}
                 if missing := targets - set(_links(html)):
                     errors.append(f"{prefix + HUB}: missing hub links {sorted(missing)}")
     if html := read(HUB + "shortlist/"):

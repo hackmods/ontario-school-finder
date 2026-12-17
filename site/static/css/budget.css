@@ -1,0 +1,92 @@
+.page-ps-costs .page-head { padding: 18px 0; }
+.page-ps-costs .crumbs { margin: 0 0 12px; }
+.page-ps-costs h1 { margin-bottom: 10px; }
+.page-ps-costs .lede { margin-bottom: 0; }
+.page-ps-costs .block { padding-top: 20px; }
+.budget-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.budget-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px 20px;
+  background: var(--brand-tint);
+  border-radius: var(--r-2);
+}
+.budget-tools label { display: flex; align-items: center; gap: 12px; font-weight: 650; margin-right: auto; }
+.budget-tools select, .budget-links select, .budget-row input {
+  min-width: 0;
+  min-height: 44px;
+  font: inherit;
+  font-size: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-1);
+  padding: 8px 12px;
+}
+.budget-tools select { min-width: 78px; }
+.budget-hint { margin: 12px 0 22px; color: var(--ink-2); }
+.budget-layout, .budget-fields, .budget-links { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.budget-layout { align-items: start; }
+.budget-layout h2 { font-size: 1.28rem; margin-bottom: 8px; }
+.budget-layout p { margin: 0 0 12px; }
+.budget-layout p:last-of-type { margin-bottom: 0; }
+.budget-fields h2 + p { padding-bottom: 14px; }
+.budget-row {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) repeat(2, minmax(0,1fr));
+  gap: 8px 12px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-size: .94rem;
+}
+.budget-row > :first-child { text-align: left; }
+.budget-row label, .budget-row input { width: 100%; text-align: right; }
+.budget-row input[aria-invalid=true] { border-color: var(--danger); }
+.budget-error { display: block; color: var(--danger); text-align: left; }
+.budget-head { color: var(--brand); font-weight: 700; }
+.budget-fields .budget-row { margin-top: 10px; }
+.budget-fields .budget-head span { padding-right: 13px; }
+.budget-summary { border-top: 4px solid var(--brand); }
+.budget-summary h2 { margin-bottom: 18px; }
+.budget-summary .budget-row { grid-template-columns: minmax(0,1.3fr) repeat(2,minmax(0,1fr)); }
+.budget-status { display: block; font-weight: 500; font-size: .84rem; color: var(--accent); margin: 3px 0 10px; }
+.budget-status.complete { color: var(--brand); }
+.budget-line { padding: 9px 0; border-top: 1px solid var(--line); }
+.budget-key { font-weight: 720; color: var(--brand); }
+.budget-summary #difference { margin: 10px 0 14px; padding: 14px; background: var(--brand-tint); border-radius: var(--r-1); font-weight: 620; }
+#fee-links { margin-top: 36px; }
+#fee-links > p { max-width: 80ch; }
+.budget-links .card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.budget-links h3 { margin-bottom: 0; }
+.budget-links label, .budget-links select { width: 100%; }
+.budget-links select { display: block; margin-top: 6px; }
+.budget-links .chip { white-space: normal; height: auto; padding-block: 8px; }
+@media (min-width: 800px) {
+  .budget-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (min-width: 1080px) {
+  .budget-layout { grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); }
+  .budget-jump { display: none; }
+}
+@media (min-width: 1080px) and (min-height: 880px) {
+  .budget-summary { position: sticky; top: calc(var(--header-h) + 24px); }
+}
+@media (max-width: 559px) {
+  .budget-tools { gap: 10px 16px; padding: 12px; font-size: .88rem; }
+  .page-ps-costs .lede { font-size: 1rem; }
+  .budget-tools label { width: 100%; justify-content: space-between; }
+  .budget-fields .budget-row, .budget-summary .budget-row { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 12px; }
+  .budget-row > :first-child { grid-column: 1 / -1; font-weight: 600; font-size: .88rem; }
+  .budget-row > :first-child:empty { display: none; }
+  .budget-summary .budget-head > :first-child { color: var(--ink-3); }
+  .budget-fields .budget-row:not(.budget-head) { margin-top: 14px; }
+}
+@media print {
+  .budget-actions, .budget-tools a, #fee-links, .budget-hint { display: none; }
+  .budget-layout, .budget-fields { display: block; }
+  .budget-layout .card { margin-bottom: 12px; break-inside: avoid; position: static; }
+}

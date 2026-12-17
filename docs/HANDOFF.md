@@ -17,19 +17,29 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Costs and aid planner (2026-12-17)
+
+The bilingual [planner](../site/templates/ps-costs.html) accepts a public institution ID for the fee picker. Keep amounts in the current document only. Do not add them to saved choices, URLs, telemetry or application reports. Check the OSAP estimator year on rollover and verify both language destinations for aid links. Run `tests/e2e/budget.spec.js` for arithmetic, layout, validation and privacy checks. The next [planning item](plans/postsecondary-explorer-2026-12-15.md) is **3D, supports and international students**.
+
+The cached-data `check.sh` run passed 718 Python tests and 417 browser tests, with the two optional external-link checks skipped. The build produced 25,448 pages with 171 indexed browse pages per language. All 47 profile links selected the matching fee resources in both languages.
+
+## Production verification (2026-12-17)
+
+PRs #87 and #88 shipped from `main` at `4ad4ab0` via `scripts/publish.sh`. The public build matched `2026-12-17T06:54:29` with 25,446 pages. English and French checks passed for the home page, intakes, field 11, the three Niagara service reminders, coverage, shortlist and both manually reviewed admissions links. The live alignment tests passed at all five widths. This release predates the Tier 3C planner.
+
 ## University discovery and planning review (2026-12-16)
 
 The [Tier 3A and 3B review](plans/postsecondary-3ab-review-2026-12-16.md) includes the follow-up results. Direct admissions links now cover 47 institutions. Two independent readers confirmed Confederation, George Brown and La Cité. Automated reads met a challenge at Canadore and an HTTP 403 at Humber. A human checked the two official destinations on December 16. Repeat that manual check if a refresh is blocked. No program facts came from those blocked pages.
 
 The September 2027 pilot uses `site/post-secondary/intakes.json`. Review Niagara’s domestic availability and Waterloo’s application notice again before updating the dated status. Two independent readings must cover the exact offering, requirements and term. Never extend the review date automatically. Keep the same ID for a correction and give a new intake a new ID. A missing ID makes a previously saved choice unavailable and removable. Keep the links to the institution and official sources working when the status ages out.
 
-Run `pipeline/tests/test_intakes.py`, `pipeline/tests/test_application_dates.py` and `tests/e2e/intakes.spec.js` after edits. Refresh the fixed example dates, intake IDs and expected scopes when the pilot changes. The coverage table, calendar and report all use the same events. Check deadlines for OCAD U, York, Queen’s, TMU and McMaster alongside the sources below. Costs and aid remain in Tier 3C.
+Run `pipeline/tests/test_intakes.py`, `pipeline/tests/test_application_dates.py` and `tests/e2e/intakes.spec.js` after edits. Refresh the fixed example dates, intake IDs and expected scopes when the pilot changes. The coverage table, calendar and report all use the same events. Check deadlines for OCAD U, York, Queen’s, TMU and McMaster alongside the sources below.
 
 Keep field counts in sync with the profile, including lower bounds. Run `tests/e2e/ps-alignment.spec.js` alongside the discovery, calendar and guidance report tests after editing profiles, numeric typography, filters or translations. Human review remains open for French wording, screen readers and physical print.
 
 ## Guidance and application dates (2026-12-16)
 
-Tier 3B adds [application dates](../site/post-secondary/application-dates.json) to the postsecondary hub and the local shortlist. The next item in the [plan](plans/postsecondary-explorer-2026-12-15.md) is **3C, costs and aid**.
+Tier 3B adds [application dates](../site/post-secondary/application-dates.json) to the postsecondary hub and the local shortlist.
 
 - Recheck each admissions cycle with two readers before adding dates. Start from the [OUAC undergraduate guide](https://www.ouac.on.ca/guide/undergrad-dates/), [OCAS dates for fall 2027](https://www.ocas.ca/support/high-school-partners/important-dates-fall-2027), [Niagara College](https://www.niagaracollege.ca/enrolmentservices/dates/) and Waterloo’s [deadlines](https://uwaterloo.ca/future-students/admissions/deadlines) and [timeline](https://uwaterloo.ca/future-students/admissions/timelines). The public Ontario Colleges date page presented a browser challenge. We used the official OCAS cycle page and [application process](https://help.ocas.ca/docs/application-process). The central fall dates do not apply to the Niagara winter and spring rows.
 - Review before January applications and again before offer confirmations. Check for corrections to official dates. Keep a stable event ID for corrections and use a new ID for a new cycle. Insufficient evidence means removing the event and leaving the official link available. The build and browser omit elapsed days in Toronto. Downloaded calendar files are snapshots and will not update themselves.

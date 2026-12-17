@@ -23,6 +23,7 @@
       <div class="ps-save"><a class="btn btn-primary" href="{{ inst.admissions_url or inst.website }}">{{ _("Check with the college") }}{{ icon("ext") }}</a>
       {% if intake %}<a href="{{ u('/postsecondary/intakes/') }}#{{ intake.id }}">{{ _("Program intakes and requirements") }} · {{ intake.term }}</a>{% endif %}
       <a href="{{ u('/postsecondary/dates/') }}?{% if intake %}offering={{ intake.id }}{% else %}institution={{ inst.id }}{% endif %}">{{ _("Postsecondary application dates") }}</a>
+      <a href="{{ u('/postsecondary/costs/') }}?institution={{ inst.id }}">{{ _("Costs and aid planner") }}</a>
       <a href="{{ u('/college/' ~ inst.id ~ '/') }}#costs">{{ _("Fees and financial aid") }}</a></div>
     </div>
     <dl class="ps-record">
