@@ -78,3 +78,38 @@ test("research remains available without scripts, with downloadable source data"
   expect(download.suggestedFilename()).toBe("ministry-total-college.csv");
   await page.close();
 });
+
+test("research numbers stay on one line and align under their headings", async ({ page }) => {
+  for (const path of ["institutions/niagara-college/", "earnings/"]) {
+    await page.goto("/fr" + ROOT + path);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 768, 841, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 850 });
+      const problems = await page.locator(".research-measure").evaluateAll(cards => {
+        const issues = [];
+        for (const card of cards) {
+          const table = card.querySelector("table");
+          const columns = table.tHead.rows[0].cells;
+          if (table.scrollWidth > table.parentElement.clientWidth + 1 ||
+              card.scrollWidth > card.clientWidth + 1) issues.push("overflow " + card.id);
+          if (getComputedStyle(table.tHead).display === "none") continue;
+          for (const cell of table.querySelectorAll("tbody td.n, tbody td:nth-child(2)")) {
+            if (cell.querySelector(".cell-note")) continue;
+            const range = document.createRange();
+            range.selectNodeContents(cell);
+            const lines = range.getClientRects();
+            if (lines.length !== 1) issues.push("wrapped " + cell.textContent.trim());
+            if (cell.matches(".n")) {
+              const heading = columns[cell.cellIndex];
+              const edge = heading.getBoundingClientRect().right - parseFloat(getComputedStyle(heading).paddingRight);
+              if (getComputedStyle(heading).textAlign !== "right" ||
+                  Math.abs(range.getBoundingClientRect().right - edge) > 1) issues.push("alignment " + card.id);
+            }
+          }
+        }
+        return issues.slice(0, 4);
+      });
+      expect(problems, path + " at " + width).toEqual([]);
+    }
+  }
+});
