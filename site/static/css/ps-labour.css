@@ -17,3 +17,4 @@
 .labour-trade .btn { white-space: normal; }
 .labour-sources { overflow-wrap: anywhere; }
 @media print { .labour-nav { display: none; } .labour-detail { break-inside: avoid; } }
+.labour-training { margin-top: 1rem; }

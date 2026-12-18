@@ -5,6 +5,10 @@ import re
 import unicodedata
 
 import display
+import partner_routes
+import ps_labour
+import ps_paths
+import ps_research
 import i18n
 from i18n import _
 from pipeline.ps_discovery import discoverable
@@ -139,7 +143,7 @@ def comparison_data(site, directory):
     return dict(schools=schools, college=colleges, university=universities)
 
 
-def render(site):
+def render(site, output_dir=None):
     data = site.cprog
     src, date = data["source"], site.ps_programs_date()
     lang = i18n.CURRENT.lang
@@ -187,6 +191,10 @@ def render(site):
         by_field[p["family"]["path"]].append(p)
         by_cred[p["cred"]["path"]].append(p)
         by_cip[p["cip"]].append(p)
+    related_careers = ps_paths.render(site, page, hub, paths, approvals)
+    ps_labour.render(site, page, hub, paths)
+    ps_research.render(site, page, hub, paths, approvals, output_dir=output_dir)
+    partner_routes.render(site, page, hub, paths)
     creds = [dict(c, n=len(by_cred[c["path"]])) for c in credentials.values() if c["path"] in by_cred]
     summary = university_pages(site, hub, paths["program-browse"])
     intake_title = _("Program intakes and requirements")
@@ -227,6 +235,10 @@ def render(site):
         ("building", _("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
         ("book", _("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
         ("layers", credential_title, _("Explore certificates, diplomas and degrees."), CREDENTIALS),
+        ("map", _("Explore careers"), _("Follow nursing and electrician pathways and check local wages."), ps_paths.CAREERS),
+        ("school", _("More ways to study"), _("Explore Indigenous Institutes, career colleges and short courses."), ps_paths.OTHER),
+        ("book", _("Transfer and admissions"), _("Check credit transfer decisions and program requirements."), partner_routes.PATH),
+        ("chart", _("Ontario postsecondary research"), _("Explore provincial trends and download tables."), ps_research.ROOT),
         ("users", supports, _("Find accessibility, student life and transition resources."), HUB + "supports/"),
         ("globe", international, _("Check admissions, fees, enrolment and official permit resources."), HUB + "international/"),
         ("heart", _("Postsecondary shortlist"), _("Revisit and print the choices saved on this device."), HUB + "shortlist/"),
@@ -295,7 +307,7 @@ def render(site):
              sector="college", institution=inst["id"])
         page(p["path"], label, "ps-approval", "ps-approval.html", [(hub, HUB), (search, PROGRAMS), (p["title"], None)],
              _("{program} at {college}. Check the credential, field and approval record with the college.", program=p["title"], college=p["college"]),
-             p=p, inst=inst, related=related, label=label)
+             p=p, inst=inst, related=related, label=label, career=related_careers.get(p["approval_id"]))
     for row in data["retired"]:
         inst = site.ps[row["college_id"]]
         path = PROGRAMS + row["approval_id"] + "/"

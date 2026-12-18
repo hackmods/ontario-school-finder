@@ -1,0 +1,3641 @@
+{
+ "year": 2023,
+ "retrieved": "2026-12-18",
+ "sources": [
+  "https://data.ontario.ca/dataset/71493fc6-59c4-48c7-b93e-6fbaa04e455a/resource/855eec5d-4888-4d65-92ea-b08afba532d9/download/indigenous_institute_programs_in-demand_careers.csv",
+  "https://data.ontario.ca/dataset/1d2f74c5-7bf7-453f-8622-111a71d875f2/resource/707adb0b-745f-4e47-bc56-d97941ed25a4/download/overall_kpi_report_2023_en.xlsx"
+ ],
+ "sha256": [
+  "7d75d91a48a82fbda272b027da0dce1233963b76a160c5d8a7f752299c725c33",
+  "3a321483e5b890a916e95c6ccf7ab2516aecc227764bfd722082d7e087459537"
+ ],
+ "rates": [
+  0.760270896581458,
+  0.738312847988234,
+  0.535770564134888,
+  0.781191131720041,
+  0.938053097345133,
+  0.0739773716275022
+ ],
+ "campuses": [
+  {
+   "id": "173935",
+   "college": "210144",
+   "name": "CANADIAN BEAUTY COLLEGE INC.",
+   "campus": "CANADIAN BEAUTY COLLEGE, AJAX",
+   "city": "AJAX"
+  },
+  {
+   "id": "204151",
+   "college": "208165",
+   "name": "SKILLED TRADES COLLEGE OF CANADA INC.",
+   "campus": "SKILLED TRADES COLLEGE OF CANADA, AJAX CAMPUS",
+   "city": "AJAX"
+  },
+  {
+   "id": "102364",
+   "college": "201154",
+   "name": "T.T.H.E. INC.",
+   "campus": "SOUTHERN ONTARIO DENTAL COLLEGE, ANCASTER",
+   "city": "ANCASTER"
+  },
+  {
+   "id": "134894",
+   "college": "200241",
+   "name": "THE WILLIS BUSINESS COLLEGE LIMITED",
+   "campus": "WILLIS COLLEGE OF BUSINESS, TECHNOLOGY, HEALTHCARE, ARNPRIOR",
+   "city": "ARNPRIOR"
+  },
+  {
+   "id": "102122",
+   "college": "200723",
+   "name": "CTS CANADIAN CAREER COLLEGE INC.",
+   "campus": "CTS CANADIAN CAREER COLLEGE INC., BARRIE",
+   "city": "BARRIE"
+  },
+  {
+   "id": "193759",
+   "college": "306445",
+   "name": "KNOWLEDGESURGE INSTITUTE INC.",
+   "campus": "KNOWLEDGESURGE INSTITUTE",
+   "city": "BARRIE"
+  },
+  {
+   "id": "153376",
+   "college": "200723",
+   "name": "CTS CANADIAN CAREER COLLEGE INC.",
+   "campus": "MODERN COLLEGE OF HAIRSTYLING & ESTHETICS, BARRIE",
+   "city": "BARRIE"
+  },
+  {
+   "id": "181016",
+   "college": "200869",
+   "name": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY INC.",
+   "campus": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY, BARRIE",
+   "city": "BARRIE"
+  },
+  {
+   "id": "104639",
+   "college": "201201",
+   "name": "PROGRESSIVE TRAINING CENTRE INC.",
+   "campus": "PROGRESSIVE TRAINING COLLEGE OF BUSINESS & HEALTH, BARRIE",
+   "city": "BARRIE"
+  },
+  {
+   "id": "101213",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., BARRIE",
+   "city": "BARRIE"
+  },
+  {
+   "id": "101300",
+   "college": "200655",
+   "name": "BELLEVILLE TRAINING INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, BELLEVILLE",
+   "city": "BELLEVILLE"
+  },
+  {
+   "id": "101202",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC, BELLEVILLE",
+   "city": "BELLEVILLE"
+  },
+  {
+   "id": "189115",
+   "college": "301864",
+   "name": "ALLPRO TRUCK TRAINING ACADEMY INC.",
+   "campus": "ALLPRO TRUCK TRAINING ACADEMY INC.",
+   "city": "BOLTON"
+  },
+  {
+   "id": "180455",
+   "college": "200866",
+   "name": "1527611 ONTARIO INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "101522",
+   "college": "200205",
+   "name": "LEANESSA INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, BRAMPTON (EQDQ)",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204504",
+   "college": "316868",
+   "name": "ADVISE TRUCKING ACADEMY INC.",
+   "campus": "ADVISE TRUCKING ACADEMY INC.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "194596",
+   "college": "307285",
+   "name": "PEEL TRUCKING ACADEMY INC",
+   "campus": "AMERICAN TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204829",
+   "college": "317131",
+   "name": "B-TOWN TRUCK DRIVING SCHOOL INC.",
+   "campus": "B-TOWN TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "124439",
+   "college": "238368",
+   "name": "6868088 CANADA INC.",
+   "campus": "BEST CANADIAN TRUCK AND FORKLIFT TRAINING CENTRE, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "202901",
+   "college": "210424",
+   "name": "2198859 ONTARIO LTD",
+   "campus": "BETA COLLEGE OF BUSINESS AND TECHNOLOGY, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "183935",
+   "college": "296784",
+   "name": "BRAR TRUCK TRAINING INC.",
+   "campus": "BRAR TRUCK TRAINING INC.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204086",
+   "college": "316481",
+   "name": "BRIGHT FUTURE DRIVING SCHOOL INC",
+   "campus": "BRIGHT FUTURE DRIVING SCHOOL INC.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204949",
+   "college": "316996",
+   "name": "CALEDON TRUCK DRIVING SCHOOL LTD.",
+   "campus": "CALEDON TRUCK DRIVING SCHOOL LTD.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "138655",
+   "college": "201149",
+   "name": "CANADIAN COLLEGE OF BUSINESS, SCIENCE & TECHNOLOGY INC.",
+   "campus": "CANADIAN COLLEGE OF BUSINESS, SCIENCE & TECHNOLOGY, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204932",
+   "college": "317246",
+   "name": "2794272 ONTARIO INCORPORATED",
+   "campus": "CANADIAN TRUCKER'S COLLEGE",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "106859",
+   "college": "200240",
+   "name": "HEALTH CARE VOCATIONAL CENTRES INC.",
+   "campus": "CAREER COLLEGE GROUP, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "109080",
+   "college": "200234",
+   "name": "DIAMOND INSTITUTE OF BUSINESS AND COMPUTER TECHNOLOGY INC.",
+   "campus": "CDI COLLEGE - BUSINESS TECHNOLOGY HEALTHCARE, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "205035",
+   "college": "317313",
+   "name": "CENTURION TRUCK TRAINING ACADEMY INC.",
+   "campus": "CENTURION TRUCK TRAINING ACADEMY INC.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "103222",
+   "college": "201034",
+   "name": "CANADIAN INSTITUTE OF TELECOMMUNICATIONS INC.",
+   "campus": "CIMT COLLEGE, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "102267",
+   "college": "200934",
+   "name": "ROMY BURFITT",
+   "campus": "COLLEGE OF HEALTH STUDIES, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204281",
+   "college": "316582",
+   "name": "2579906 ONTARIO INC.",
+   "campus": "CROWN TRUCK DRIVING ACADEMY, 17274642",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "191695",
+   "college": "304344",
+   "name": "DIXIE TRUCK & FORKLIFT DRIVING SCHOOL INC.",
+   "campus": "DIXIE TRUCK & FORKLIFT DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "118170",
+   "college": "232119",
+   "name": "ALPHA NUMERIC EDUCATION INC.",
+   "campus": "EASTVIEW COLLEGE BUSINESS HEALTH TECHNOLOGY, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "101348",
+   "college": "200670",
+   "name": "BRAMPTON SKIN CARE ACADEMY INC.",
+   "campus": "EDGE COLLEGE OF VOCATIONAL STUDIES, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "205025",
+   "college": "317275",
+   "name": "FATEH DRIVING INC.",
+   "campus": "FATEH TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204383",
+   "college": "200116",
+   "name": "1002948 ONTARIO LTD.",
+   "campus": "FLAIR COLLEGE OF MANAGEMENT AND TECHNOLOGY, FCMT - BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "194486",
+   "college": "307175",
+   "name": "GLOBAL TRUCK ACADEMY LTD",
+   "campus": "GLOBAL TRUCK ACADEMY LTD, CMPS-194486",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "197335",
+   "college": "309964",
+   "name": "2392904 ONTARIO INC.",
+   "campus": "GLOBAL TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204448",
+   "college": "316851",
+   "name": "MANGAT & BROTHERS LOGISTICS INC.",
+   "campus": "GREEN TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "205300",
+   "college": "317594",
+   "name": "HARISON TRUXCOOL INC.",
+   "campus": "HARISON TRUXCOOL INC.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204028",
+   "college": "316491",
+   "name": "HR TEMP SERVICES INC.",
+   "campus": "HR TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "174115",
+   "college": "287064",
+   "name": "NAGAR TRANSPORT LTD.",
+   "campus": "JC TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204528",
+   "college": "316885",
+   "name": "2146798 ONTARIO INC.",
+   "campus": "JJ TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "102444",
+   "college": "201167",
+   "name": "1630737 ONTARIO INC.",
+   "campus": "JYOT'S AESTHETICS ACADEMY, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "205052",
+   "college": "317328",
+   "name": "KINGS TRUCK TRAINING SCHOOL INC.",
+   "campus": "KINGS TRUCK TRAINING SCHOOL INC.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "101205",
+   "college": "200042",
+   "name": "1552200 ONTARIO INC.",
+   "campus": "LIAISON COLLEGE, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "111000",
+   "college": "200155",
+   "name": "MARCA SCHOOLS OF HAIR DESIGN INC.",
+   "campus": "MARCA COLLEGE OF HAIR & ESTHETICS, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204749",
+   "college": "317040",
+   "name": "MASTER TRUCK DRIVING SCHOOL INC.",
+   "campus": "MASTER TRUCK DRIVING SCHOOL INC.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204458",
+   "college": "316836",
+   "name": "11151479 CANADA INC.",
+   "campus": "MELT TRUCK TRAINING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "102313",
+   "college": "201150",
+   "name": "NATIONAL INSTITUTE OF HAIRSTYLING AND ADVANCED AESTHETICS INC.",
+   "campus": "NATIONAL INSTITUTE, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204206",
+   "college": "316641",
+   "name": "NATIONAL TRUCK DRIVING SCHOOL LIMITED",
+   "campus": "NATIONAL TRUCK DRIVING SCHOOL LIMITED",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "198495",
+   "college": "311104",
+   "name": "NEW GEN TRUCK DRIVING SCHOOL LTD.",
+   "campus": "NEW GEN TRUCK DRIVING SCHOOL LTD.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204361",
+   "college": "316747",
+   "name": "NEW METHOD TRUCK DRIVING SCHOOL LTD.",
+   "campus": "NEW METHOD TRUCK DRIVING SCHOOL LTD.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "102081",
+   "college": "200504",
+   "name": "1545317 ONTARIO INC.",
+   "campus": "ONTARIO SCHOOL OF COMMERCE AND TECHNOLOGY, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204868",
+   "college": "317161",
+   "name": "PEARL FINANCE CORP.",
+   "campus": "PEARL DRIVING SCHOOL, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "170157",
+   "college": "283206",
+   "name": "PRIDE TRUCK TRAINING ACADEMY INC.",
+   "campus": "PRIDE TRUCK TRAINING ACADEMY INC.",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "172775",
+   "college": "285764",
+   "name": "PROFESSIONAL DRIVING INSTRUCTORS OF ONTARIO INC",
+   "campus": "PROFESSIONAL DRIVING INSTRUCTORS OF ONTARIO INC, BRAMPTON-UNIT 4",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "186216",
+   "college": "299045",
+   "name": "QUEENSWOOD COLLEGE OF BUSINESS HEALTH AND TECHNOLOGY INC.",
+   "campus": "QUEENSWOOD COLLEGE OF BUSINESS HEALTH AND TECHNOLOGY",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204039",
+   "college": "316501",
+   "name": "2425471 ONTARIO INC.",
+   "campus": "SANDHU TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "172516",
+   "college": "285525",
+   "name": "UV DABAS EDUCATION INC.",
+   "campus": "SPRINGFIELD COLLEGE OF HEALTHCARE, MANAGEMENT & TECHNOLOGY",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "204861",
+   "college": "317159",
+   "name": "2691713 ONTARIO INC.",
+   "campus": "SUNRISE TRUCK & FORKLIFT DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "134096",
+   "college": "200872",
+   "name": "TORONTO LEARNING INC.",
+   "campus": "SUNVIEW COLLEGE - BUSINESS TECHNOLOGY HEALTHCARE, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "205009",
+   "college": "317284",
+   "name": "2768440 ONTARIO INC.",
+   "campus": "T.DOT TRUCK DRIVING SCHOOL",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "164815",
+   "college": "277944",
+   "name": "1413734 ONTARIO INC.",
+   "campus": "TEN FOUR TRAINERS",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "102149",
+   "college": "200216",
+   "name": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE INC.",
+   "campus": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE, BRAMPTON",
+   "city": "BRAMPTON"
+  },
+  {
+   "id": "101353",
+   "college": "200485",
+   "name": "ALLANTI CORPORATION",
+   "campus": "ALLANTI SCHOOL OF HAIRSTYLING AND AESTHETICS, BRANTFORD",
+   "city": "BRANTFORD"
+  },
+  {
+   "id": "101599",
+   "college": "200249",
+   "name": "WESTERVELT COLLEGE INC.",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, BRANTFORD",
+   "city": "BRANTFORD"
+  },
+  {
+   "id": "103117",
+   "college": "201305",
+   "name": "BRANTFORD FLYING CLUB",
+   "campus": "BRANTFORD FLIGHT CENTRE, BRANTFORD",
+   "city": "BRANTFORD"
+  },
+  {
+   "id": "112951",
+   "college": "227059",
+   "name": "WINLOUGH INC",
+   "campus": "NEWCASTLE COLLEGE OF BUSINESS AND TECHNOLOGY, BRANTFORD",
+   "city": "BRANTFORD"
+  },
+  {
+   "id": "135834",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, BRANTFORD",
+   "city": "BRANTFORD"
+  },
+  {
+   "id": "158215",
+   "college": "271524",
+   "name": "2458479 ONTARIO INC.",
+   "campus": "SHALLOW CREEK ACADEMY OF HAIR DESIGN",
+   "city": "BRANTFORD"
+  },
+  {
+   "id": "109240",
+   "college": "202479",
+   "name": "SUMMIT LEARNING CENTRES INC.",
+   "campus": "SUMMIT COLLEGE, ACADEMIC AND CAREER STUDIES, BRANTFORD",
+   "city": "BRANTFORD"
+  },
+  {
+   "id": "102083",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., BROCKVILLE",
+   "city": "BROCKVILLE"
+  },
+  {
+   "id": "182577",
+   "college": "200507",
+   "name": "CHELLSEY INSTITUTE OF BEAUTY AND HEALTH INC.",
+   "campus": "CHELLSEY INSTITUTE OF BEAUTY AND HEALTH INC., BURLINGTON",
+   "city": "BURLINGTON"
+  },
+  {
+   "id": "110300",
+   "college": "222309",
+   "name": "PAULINE IDA STAVNITSKY AND EDMUND ALBERT STAVNITZKY",
+   "campus": "EDGE ACADEMY, BURLINGTON",
+   "city": "BURLINGTON"
+  },
+  {
+   "id": "152855",
+   "college": "266264",
+   "name": "HAIR XTACY ACADEMY OF HAIR DESIGN INC.",
+   "campus": "HAIR XTACY ACADEMY OF HAIR DESIGN",
+   "city": "BURLINGTON"
+  },
+  {
+   "id": "163383",
+   "college": "200869",
+   "name": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY INC.",
+   "campus": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY, BURLINGTON",
+   "city": "BURLINGTON"
+  },
+  {
+   "id": "103121",
+   "college": "201310",
+   "name": "514744 ONTARIO LIMITED",
+   "campus": "SPECTRUM AIRWAYS, MILTON",
+   "city": "BURLINGTON"
+  },
+  {
+   "id": "103092",
+   "college": "201291",
+   "name": "BRAMPTON FLYING CLUB",
+   "campus": "BRAMPTON FLIGHT CENTRE, CALEDON",
+   "city": "CALEDON"
+  },
+  {
+   "id": "174995",
+   "college": "287924",
+   "name": "PERFECT LOGISTICS INC.",
+   "campus": "PERFECT LOGISTICS INC./PERFECT TRUCK TRAINING CENTRE, CMPS-174995",
+   "city": "CALEDON"
+  },
+  {
+   "id": "204683",
+   "college": "317019",
+   "name": "BIG RIG TRUCKING SCHOOL LTD.",
+   "campus": "BIG RIG TRUCKING SCHOOL",
+   "city": "CALEDON EAST"
+  },
+  {
+   "id": "101292",
+   "college": "200089",
+   "name": "KIM RICHARDSON TRANSPORTATION SPECIALISTS INC.",
+   "campus": "KIM RICHARDSON TRANSPORTATION SPECIALISTS INC., CALEDONIA",
+   "city": "CALEDONIA"
+  },
+  {
+   "id": "113152",
+   "college": "227241",
+   "name": "1049678 ONTARIO LTD.",
+   "campus": "CANADA HEAVY EQUIPMENT COLLEGE, KITCHENER",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "101339",
+   "college": "200244",
+   "name": "THE AUTOMOTIVE TRAINING CENTRE (ONTARIO ) LTD.",
+   "campus": "CANADIAN AUTOMOTIVE AND TRUCKING INSTITUTE, CAMBRIDGE",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "139637",
+   "college": "200551",
+   "name": "HERZING INSTITUTES OF CANADA LTD.",
+   "campus": "HERZING COLLEGE, CAMBRIDGE",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "106359",
+   "college": "202600",
+   "name": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD.",
+   "campus": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD., CAMBRIDGE",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "204737",
+   "college": "287064",
+   "name": "NAGAR TRANSPORT LTD.",
+   "campus": "JC TRUCK DRIVING SCHOOL, CAMBRIDGE",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "205240",
+   "college": "317551",
+   "name": "2719549 ONTARIO INC.",
+   "campus": "PRO SKILLS DRIVING SCHOOL",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "205031",
+   "college": "317290",
+   "name": "RANGE TRUCKING INC.",
+   "campus": "RANGE TRUCK DRIVING SCHOOL, CAMBRIDGE",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "206053",
+   "college": "208165",
+   "name": "SKILLED TRADES COLLEGE OF CANADA INC.",
+   "campus": "SKILLED TRADES COLLEGE OF CANADA, CAMBRIDGE CAMPUS",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "108821",
+   "college": "202479",
+   "name": "SUMMIT LEARNING CENTRES INC.",
+   "campus": "SUMMIT COLLEGE, ACADEMIC AND CAREER STUDIES, CAMBRIDGE",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "204220",
+   "college": "316633",
+   "name": "UDRIVE TRUCK AND FORKLIFT DRIVING SCHOOL LTD.",
+   "campus": "SUN RISE TRUCK TRAINING CENTRE",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "102824",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., CAMBRIDGE",
+   "city": "CAMBRIDGE"
+  },
+  {
+   "id": "205085",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., OTTAWA WEST",
+   "city": "CARP"
+  },
+  {
+   "id": "196675",
+   "college": "200723",
+   "name": "CTS CANADIAN CAREER COLLEGE INC.",
+   "campus": "CTS CANADIAN CAREER COLLEGE",
+   "city": "CHAPLEAU"
+  },
+  {
+   "id": "102519",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, CHATHAM",
+   "city": "CHATHAM"
+  },
+  {
+   "id": "102391",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., CHATHAM",
+   "city": "CHATHAM"
+  },
+  {
+   "id": "101186",
+   "college": "200033",
+   "name": "1327913 ONTARIO INC.",
+   "campus": "GATES COLLEGE OF BUSINESS, CULINARY & HEALTHCARE, COBOURG",
+   "city": "COBOURG"
+  },
+  {
+   "id": "102747",
+   "college": "200116",
+   "name": "1002948 ONTARIO LTD.",
+   "campus": "FLAIR COLLEGE OF MANAGEMENT AND TECHNOLOGY, VAUGHAN",
+   "city": "CONCORD"
+  },
+  {
+   "id": "176036",
+   "college": "288945",
+   "name": "GREAT CANADA DRIVING SCHOOL INC.",
+   "campus": "GREAT CANADA DRIVING SCHOOL INC.",
+   "city": "CONCORD"
+  },
+  {
+   "id": "101253",
+   "college": "200065",
+   "name": "HELENE ADAMS",
+   "campus": "ELEGANCE COLLEGE OF HEALTHCARE SERVICES AND COSMETOLOGY, CORNWALL",
+   "city": "CORNWALL"
+  },
+  {
+   "id": "101531",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., CORNWALL",
+   "city": "CORNWALL"
+  },
+  {
+   "id": "204195",
+   "college": "316620",
+   "name": "ACADÉMIE SHANTHALY INC.",
+   "campus": "ACADÉMIE SHANTHALY INC.",
+   "city": "EMBRUN"
+  },
+  {
+   "id": "102673",
+   "college": "201247",
+   "name": "CANADIAN WELDING SKILLS INC.",
+   "campus": "CANADIAN WELDING SKILLS",
+   "city": "ENNISMORE"
+  },
+  {
+   "id": "204510",
+   "college": "316869",
+   "name": "AIMS PROFESSIONAL TRUCK TRAINING ACADEMY INC.",
+   "campus": "AIMS PROFESSIONAL TRUCK TRAINING ACADEMY INC.",
+   "city": "ETOBICOKE"
+  },
+  {
+   "id": "176315",
+   "college": "289224",
+   "name": "2358682 ONTARIO INC.",
+   "campus": "GG TRUCK DRIVING SCHOOL",
+   "city": "ETOBICOKE"
+  },
+  {
+   "id": "204306",
+   "college": "316734",
+   "name": "11445278 CANADA INC.",
+   "campus": "INSPIRE TRUCK DRIVING ACADEMY",
+   "city": "ETOBICOKE"
+  },
+  {
+   "id": "204678",
+   "college": "317033",
+   "name": "LIVINGWATERS COLLEGE OF HEALTHCARE INC.",
+   "campus": "LIVINGWATERS COLLEGE OF HEALTHCARE, ETOBICOKE",
+   "city": "ETOBICOKE"
+  },
+  {
+   "id": "102087",
+   "college": "200872",
+   "name": "TORONTO LEARNING INC.",
+   "campus": "SUNVIEW COLLEGE - BUSINESS TECHNOLOGY HEALTHCARE, TORONTO",
+   "city": "ETOBICOKE"
+  },
+  {
+   "id": "205163",
+   "college": "317471",
+   "name": "2818976 ONTARIO INC.",
+   "campus": "TRANS EMPIRE TRUCK DRIVING SCHOOL",
+   "city": "ETOBICOKE"
+  },
+  {
+   "id": "177235",
+   "college": "275424",
+   "name": "FORWARD LEARNING INC.",
+   "campus": "WINDSOR CAREER COLLEGE, TORONTO",
+   "city": "ETOBICOKE"
+  },
+  {
+   "id": "193637",
+   "college": "306306",
+   "name": "NORTHERN CONSTRUCTION ACADEMY INC.",
+   "campus": "NORTHERN CONSTRUCTION ACADEMY INC.",
+   "city": "GARSON"
+  },
+  {
+   "id": "204320",
+   "college": "316729",
+   "name": "FLIGHT 6IX INCORPORATED",
+   "campus": "GUELPH FLIGHT CENTRE",
+   "city": "GUELPH"
+  },
+  {
+   "id": "203931",
+   "college": "316372",
+   "name": "2692538 ONTARIO INC.",
+   "campus": "GUELPH TRUCK DRIVING SCHOOL",
+   "city": "GUELPH"
+  },
+  {
+   "id": "106919",
+   "college": "211468",
+   "name": "LA LUMA INC.",
+   "campus": "LA LUMA ACADEMY, GUELPH",
+   "city": "GUELPH"
+  },
+  {
+   "id": "190915",
+   "college": "303584",
+   "name": "LEE CALVIN KILLORAN",
+   "campus": "LJP SKILLS TRAINING",
+   "city": "GUELPH"
+  },
+  {
+   "id": "110580",
+   "college": "202479",
+   "name": "SUMMIT LEARNING CENTRES INC.",
+   "campus": "SUMMIT COLLEGE,  ACADEMIC AND CAREER STUDIES, GUELPH",
+   "city": "GUELPH"
+  },
+  {
+   "id": "101286",
+   "college": "200946",
+   "name": "RAELIN MANAGEMENT CONSULTANTS",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, HAMILTON/MAIN",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "101489",
+   "college": "200189",
+   "name": "1121308 ONTARIO INC.",
+   "campus": "AFFIRM COLLEGE OF HEALTHCARE, CULINARY ARTS, BUSINESS AND TECHNOLOGY, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "109320",
+   "college": "200215",
+   "name": "THE JOHNSON BUSINESS ACADEMY LIMITED",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "101546",
+   "college": "200222",
+   "name": "846819 ONTARIO INC.",
+   "campus": "BRUNO'S SCHOOL OF HAIR DESIGN, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "101470",
+   "college": "200179",
+   "name": "CENTRAL HEALTH INSTITUTE INC.",
+   "campus": "CENTRAL HEALTH INSTITUTE INC., HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "102244",
+   "college": "200592",
+   "name": "GRAND HEALTH ACADEMY CORPORATION",
+   "campus": "CIMT COLLEGE, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "101232",
+   "college": "200642",
+   "name": "1195110 ONTARIO INC.",
+   "campus": "HAMILTON INSTITUTE FOR HEALTH PERSONNEL, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "186476",
+   "college": "299285",
+   "name": "1435791 ONTARIO INC.",
+   "campus": "HAMILTON TRUCK TRAINING CENTRE",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "167355",
+   "college": "219666",
+   "name": "INTERNATIONAL BEAUTY INSTITUTE INC.",
+   "campus": "INTERNATIONAL BEAUTY INSTITUTE, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "152615",
+   "college": "200155",
+   "name": "MARCA SCHOOLS OF HAIR DESIGN INC.",
+   "campus": "MARCA COLLEGE OF HAIR & ESTHETICS, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "101430",
+   "college": "200161",
+   "name": "MODERN TRAINING ONTARIO INC.",
+   "campus": "MODERN TRAINING ONTARIO INC., HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "147875",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "204432",
+   "college": "316843",
+   "name": "PILOT TRUCK TRAINING ACADEMY LTD.",
+   "campus": "PILOT TRUCK TRAINING ACADEMY LTD.",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "108823",
+   "college": "202479",
+   "name": "SUMMIT LEARNING CENTRES INC.",
+   "campus": "SUMMIT COLLEGE, ACADEMIC AND CAREER STUDIES, HAMILTON MOUNTAIN",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "102212",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "102146",
+   "college": "200216",
+   "name": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE INC.",
+   "campus": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE, HAMILTON",
+   "city": "HAMILTON"
+  },
+  {
+   "id": "102119",
+   "college": "200523",
+   "name": "WCTR LTD.",
+   "campus": "NORTHERN WELDING ACADEMY, LIVELY",
+   "city": "HANMER"
+  },
+  {
+   "id": "101148",
+   "college": "200002",
+   "name": "ROBAR CENTRE FOR TRANSPORT TRAINING INC.",
+   "campus": "ROBAR CENTRE FOR TRANSPORT TRAINING, HANNON",
+   "city": "HANNON"
+  },
+  {
+   "id": "193617",
+   "college": "200705",
+   "name": "1317911 ONTARIO INC.",
+   "campus": "ONTARIO TRUCK TRAINING ACADEMY, KINGSTON",
+   "city": "KINGSTON"
+  },
+  {
+   "id": "159978",
+   "college": "238244",
+   "name": "SAINT ELIZABETH HEALTH CARE",
+   "campus": "SE CAREER COLLEGE OF HEALTH, KINGSTON CAMPUS",
+   "city": "KINGSTON"
+  },
+  {
+   "id": "102661",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., KINGSTON",
+   "city": "KINGSTON"
+  },
+  {
+   "id": "204479",
+   "college": "316857",
+   "name": "NB BROS LTD.",
+   "campus": "A2Z DRIVING SCHOOL",
+   "city": "KITCHENER"
+  },
+  {
+   "id": "101219",
+   "college": "200249",
+   "name": "WESTERVELT COLLEGE INC.",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, KITCHENER",
+   "city": "KITCHENER"
+  },
+  {
+   "id": "146254",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, KITCHENER",
+   "city": "KITCHENER"
+  },
+  {
+   "id": "119950",
+   "college": "233899",
+   "name": "7695403 CANADA INC.",
+   "campus": "TOP TOQUES INSTITUTE OF CULINARY EXCELLENCE, KITCHENER",
+   "city": "KITCHENER"
+  },
+  {
+   "id": "102147",
+   "college": "200216",
+   "name": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE INC.",
+   "campus": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE, KITCHENER CAMPUS",
+   "city": "KITCHENER"
+  },
+  {
+   "id": "101548",
+   "college": "200726",
+   "name": "LEARNING CENTRES OF WESTERN ONTARIO INC.",
+   "campus": "ALPHALOGIC CAREER COLLEGE, LONDON (ID CMPS-101548)",
+   "city": "LONDON"
+  },
+  {
+   "id": "101600",
+   "college": "200249",
+   "name": "WESTERVELT COLLEGE INC.",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, LONDON/RICHMOND",
+   "city": "LONDON"
+  },
+  {
+   "id": "204817",
+   "college": "317123",
+   "name": "11033280 CANADA INC.",
+   "campus": "CANADAWIDE TRUCK DRIVING SCHOOL",
+   "city": "LONDON"
+  },
+  {
+   "id": "101602",
+   "college": "200240",
+   "name": "HEALTH CARE VOCATIONAL CENTRES INC.",
+   "campus": "CAREER COLLEGE GROUP, LONDON/HIGHBURY",
+   "city": "LONDON"
+  },
+  {
+   "id": "168715",
+   "college": "281784",
+   "name": "DIAMOND FLIGHT CENTRE LONDON INC.",
+   "campus": "DIAMOND FLIGHT CENTRE LONDON INC.",
+   "city": "LONDON"
+  },
+  {
+   "id": "101425",
+   "college": "200159",
+   "name": "ELEGANCE SCHOOLS INC.",
+   "campus": "ELEGANCE SCHOOLS INC., LONDON",
+   "city": "LONDON"
+  },
+  {
+   "id": "204355",
+   "college": "202600",
+   "name": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD.",
+   "campus": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD., LONDON",
+   "city": "LONDON"
+  },
+  {
+   "id": "108381",
+   "college": "215501",
+   "name": "LONDON LANGUAGE INSTITUTE INC.",
+   "campus": "LONDON LANGUAGE INSTITUTE INC., LONDON",
+   "city": "LONDON"
+  },
+  {
+   "id": "101560",
+   "college": "200731",
+   "name": "O.I.A.R.T. INC.",
+   "campus": "ONTARIO INSTITUTE OF AUDIO RECORDING TECHNOLOGY, LONDON",
+   "city": "LONDON"
+  },
+  {
+   "id": "101401",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, LONDON",
+   "city": "LONDON"
+  },
+  {
+   "id": "104519",
+   "college": "205201",
+   "name": "PATHWAYS SKILL DEVELOPMENT & PLACEMENT CENTRE",
+   "campus": "PATHWAYS SKILL DEVELOPMENT & PLACEMENT CENTRE, LONDON",
+   "city": "LONDON"
+  },
+  {
+   "id": "102482",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., LONDON",
+   "city": "LONDON"
+  },
+  {
+   "id": "102148",
+   "college": "200216",
+   "name": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE INC.",
+   "campus": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE, LONDON",
+   "city": "LONDON"
+  },
+  {
+   "id": "204958",
+   "college": "275624",
+   "name": "TRUKADEMY CANADA INC.",
+   "campus": "TRUKADEMY DRIVER TRAINING ACADEMY",
+   "city": "LONDON"
+  },
+  {
+   "id": "130215",
+   "college": "244084",
+   "name": "WLIN TECHNOLOGY COMPANY LTD",
+   "campus": "CANADIAN SCITECH COLLEGE, MARKHAM",
+   "city": "MARKHAM"
+  },
+  {
+   "id": "127754",
+   "college": "241643",
+   "name": "1865787 ONTARIO LTD",
+   "campus": "CANNORTH COLLEGE OF HEALTH, BUSINESS, AND TECHNOLOGY, MARKHAM",
+   "city": "MARKHAM"
+  },
+  {
+   "id": "106421",
+   "college": "201196",
+   "name": "1458128 ONTARIO LTD.",
+   "campus": "COMPUTEK COLLEGE OF BUSINESS, HEALTHCARE & TECHNOLOGY, MARKHAM",
+   "city": "MARKHAM"
+  },
+  {
+   "id": "182995",
+   "college": "295864",
+   "name": "2574346 ONTARIO LTD.",
+   "campus": "ELITE COLLEGE OF BUSINESS AND HEALTH CARE, MAIN ST.",
+   "city": "MARKHAM"
+  },
+  {
+   "id": "142601",
+   "college": "256150",
+   "name": "B.MCDONALD & ASSOCIATES LTD.",
+   "campus": "HEALTH AND SAFETY MANAGEMENT COLLEGE, MONTECARLO",
+   "city": "MARKHAM"
+  },
+  {
+   "id": "196917",
+   "college": "309566",
+   "name": "REDWOOD BEAUTY COLLEGE INC",
+   "campus": "REDWOOD BEAUTY COLLEGE INC O/A REDWOOD BEAUTY COLLEGE",
+   "city": "MARKHAM"
+  },
+  {
+   "id": "147755",
+   "college": "261284",
+   "name": "CANADIAN TECHNICAL AND MANAGEMENT COLLEGE LTD",
+   "campus": "CANADIAN TECHNICAL AND MANAGEMENT COLLEGE, MILTON",
+   "city": "MILTON"
+  },
+  {
+   "id": "191535",
+   "college": "304184",
+   "name": "2576059 ONTARIO LIMITED",
+   "campus": "LIAISON COLLEGE AT PASQUALINO, MILTON",
+   "city": "MILTON"
+  },
+  {
+   "id": "193535",
+   "college": "306204",
+   "name": "2375741 ONTARIO INC",
+   "campus": "A1 TRANSPORTATION ACADEMY",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101480",
+   "college": "200709",
+   "name": "A1-GLOBAL HEALTH & BUSINESS COLLEGE INC.",
+   "campus": "A1-GLOBAL COLLEGE OF HEALTH, BUSINESS & TECHNOLOGY, MISSISSAUGA/DREW RD.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "189635",
+   "college": "200543",
+   "name": "ACADEMY OF APPLIED PHARMACEUTICAL SCIENCES (AAPS) INC.",
+   "campus": "ACADEMY OF APPLIED PHARMACEUTICAL SCIENCES, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102072",
+   "college": "200866",
+   "name": "1527611 ONTARIO INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, MISSISSAUGA EAST",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204196",
+   "college": "316619",
+   "name": "ACCURATE TRUCK ACADEMY INC.",
+   "campus": "ACCURATE TRUCK ACADEMY INC.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "166477",
+   "college": "279586",
+   "name": "ACE ACUMEN CORPORATION",
+   "campus": "ACUMEN COLLEGE OF BUSINESS AND TECHNOLOGY",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "137354",
+   "college": "251023",
+   "name": "2050177 ONTARIO LIMITED",
+   "campus": "AD TRUCK DRIVING SCHOOL",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "185677",
+   "college": "298506",
+   "name": "SIMDEEP TRUCKLINE INC",
+   "campus": "ADVANCE TRUCK TRAINING CENTRE",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "107041",
+   "college": "209707",
+   "name": "1693761 ONTARIO INC",
+   "campus": "AIMS COLLEGE HEALTHCARE MANAGEMENT TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101305",
+   "college": "201173",
+   "name": "6425518 CANADA INC.",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101537",
+   "college": "200215",
+   "name": "THE JOHNSON BUSINESS ACADEMY LIMITED",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "186775",
+   "college": "299584",
+   "name": "APPLIANCE TECHNICAL INSTITUTE OF CANADA INC.",
+   "campus": "APPLIANCE TECHNICAL INSTITUTE OF CANADA INC.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "106420",
+   "college": "210424",
+   "name": "2198859 ONTARIO LTD",
+   "campus": "BETA COLLEGE OF BUSINESS AND TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102844",
+   "college": "201273",
+   "name": "BIZTECH INSTITUTE INC.",
+   "campus": "BIZTECH COLLEGE OF HEALTH SCIENCES, BUSINESS AND TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "147815",
+   "college": "210144",
+   "name": "CANADIAN BEAUTY COLLEGE INC.",
+   "campus": "CANADIAN BEAUTY COLLEGE.INC., MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101303",
+   "college": "200072",
+   "name": "CANADIAN BUSINESS SCHOOL INC.",
+   "campus": "CANADIAN BUSINESS COLLEGE, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "172755",
+   "college": "201149",
+   "name": "CANADIAN COLLEGE OF BUSINESS, SCIENCE & TECHNOLOGY INC.",
+   "campus": "CANADIAN COLLEGE OF BUSINESS, SCIENCE & TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102266",
+   "college": "200604",
+   "name": "1533043 ONTARIO LTD.",
+   "campus": "CANADIAN COLLEGE OF EDUCATORS, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "148877",
+   "college": "262386",
+   "name": "HOLISTIC SOLUTIONS INC.",
+   "campus": "CANADIAN SCHOOL OF NATURAL NUTRITION",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "113590",
+   "college": "200234",
+   "name": "DIAMOND INSTITUTE OF BUSINESS AND COMPUTER TECHNOLOGY INC.",
+   "campus": "CDI COLLEGE - BUSINESS TECHNOLOGY HEALTHCARE, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "131576",
+   "college": "245364",
+   "name": "2330655 ONTARIO INC.",
+   "campus": "CENTRAL COLLEGE OF BUSINESS & TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101282",
+   "college": "200081",
+   "name": "THE CULINARY ARTS SCHOOL OF ONTARIO LTD",
+   "campus": "CHEF SCHOOL, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102090",
+   "college": "200507",
+   "name": "CHELLSEY INSTITUTE OF BEAUTY AND HEALTH INC.",
+   "campus": "CHELLSEY INSTITUTE OF BEAUTY & HEALTH INC., MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101279",
+   "college": "201034",
+   "name": "CANADIAN INSTITUTE OF TELECOMMUNICATIONS INC.",
+   "campus": "CIMT COLLEGE, MALTON",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "146554",
+   "college": "201034",
+   "name": "CANADIAN INSTITUTE OF TELECOMMUNICATIONS INC.",
+   "campus": "CIMT COLLEGE, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204668",
+   "college": "201034",
+   "name": "CANADIAN INSTITUTE OF TELECOMMUNICATIONS INC.",
+   "campus": "CIMT COLLEGE, MISSISSAUGA TRADES",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "114072",
+   "college": "200128",
+   "name": "1039810 ONTARIO LTD.",
+   "campus": "CITI COLLEGE OF CANADIAN CAREERS - MISSISSAUGA CAMPUS, MISSISSAUGA CAMPUS",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "199817",
+   "college": "312386",
+   "name": "2649488 ONTARIO INC.",
+   "campus": "COMMERCIAL TRUCK TRAINING ACADEMY",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "120093",
+   "college": "234022",
+   "name": "MARY GRACE PORRAS LANCETA",
+   "campus": "CRD COLLEGE OF HEALTH CARE, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "108580",
+   "college": "214716",
+   "name": "EPIC COLLEGE OF TECHNOLOGY INC.",
+   "campus": "EPIC COLLEGE OF TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "108720",
+   "college": "217140",
+   "name": "FUTURES CANADIAN COLLEGE OF BUSINESS, HEALTH & TECHNOLOGY INC.",
+   "campus": "FUTURES CANADIAN COLLEGE OF BUSINESS, HEALTH  AND TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102247",
+   "college": "200594",
+   "name": "GINA'S COLLEGE OF ADVANCED AESTHETICS CORPORATION",
+   "campus": "GINA'S COLLEGE OF ADVANCED AESTHETICS CORPORATION, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "205485",
+   "college": "317763",
+   "name": "9370366 CANADA INC.",
+   "campus": "GSRW TRUCK TRAINING",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "203915",
+   "college": "316258",
+   "name": "DHOTA TRANSPORT LTD.",
+   "campus": "HOLY CITY TRUCK DRIVING SCHOOL",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102339",
+   "college": "201172",
+   "name": "INSTITUTE OF MACHINE TOOL TECHNOLOGY INC.",
+   "campus": "INSTITUTE OF MACHINE TOOL TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204608",
+   "college": "316961",
+   "name": "INTELLEE INFORMATION TECHNOLOGY INC.",
+   "campus": "INTELLEE COLLEGE",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "109380",
+   "college": "219666",
+   "name": "INTERNATIONAL BEAUTY INSTITUTE INC.",
+   "campus": "INTERNATIONAL BEAUTY INSTITUTE INC., MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "205459",
+   "college": "317737",
+   "name": "KPK TRUCK DRIVING SCHOOL INC.",
+   "campus": "KPK TRUCK DRIVING SCHOOL",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101173",
+   "college": "200024",
+   "name": "ADVANCED FINANCIAL SOLUTIONS INC.",
+   "campus": "LOOKS AESTHETIC ACADEMY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "103095",
+   "college": "200155",
+   "name": "MARCA SCHOOLS OF HAIR DESIGN INC.",
+   "campus": "MARCA COLLEGE OF HAIR AND ESTHETICS, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204033",
+   "college": "316507",
+   "name": "1978 TRUCK ACADEMY INC.",
+   "campus": "MD TRUCK ACADEMY",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102241",
+   "college": "200925",
+   "name": "METALWORKS INSTITUTE INC.",
+   "campus": "METALWORKS INSTITUTE OF SOUND & MUSIC PRODUCTION, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "176755",
+   "college": "289664",
+   "name": "METRO TRUCK DRIVING SCHOOL CORPORATION",
+   "campus": "METRO TRUCK DRIVING SCHOOL",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "132297",
+   "college": "246086",
+   "name": "ANBA ABRAAM CHARITY",
+   "campus": "MISSISSAUGA CAREER COLLEGE, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102309",
+   "college": "201152",
+   "name": "MLC SOLUTIONS INC.",
+   "campus": "MLC COLLEGE OF BUSINESS, TECHNOLOGY AND HEALTHCARE, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204286",
+   "college": "201152",
+   "name": "MLC SOLUTIONS INC.",
+   "campus": "MLC COLLEGE OF BUSINESS, TECHNOLOGY AND HEALTHCARE, MLC001",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "107440",
+   "college": "212171",
+   "name": "NETSOFT COMMUNICATIONS INC.",
+   "campus": "NETSOFT COLLEGE OF TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204002",
+   "college": "316460",
+   "name": "NEW BMG TRUCK DRIVING SCHOOL LTD.",
+   "campus": "NEW BMG TRUCK DRIVING SCHOOL LTD.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "115991",
+   "college": "222109",
+   "name": "NEW PUNJAB TRUCK & FORKLIFT TRAINING SCHOOL INC",
+   "campus": "NEW PUNJAB TRUCK & FORKLIFT TRAINING SCHOOL INC, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204545",
+   "college": "227059",
+   "name": "WINLOUGH INC",
+   "campus": "NEWCASTLE COLLEGE OF BUSINESS AND TECHNOLOGY, 227059",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "153478",
+   "college": "266867",
+   "name": "NORTH AMERICAN BUSINESS INC.",
+   "campus": "NORTH AMERICAN BUSINESS COLLEGE OF SCIENCES AND LANGUAGES",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "140715",
+   "college": "254304",
+   "name": "ONTARIO COLLEGE OF BUSINESS & LAW CORP.",
+   "campus": "ONTARIO COLLEGE OF BUSINESS & TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "127396",
+   "college": "200705",
+   "name": "1317911 ONTARIO INC.",
+   "campus": "ONTARIO TRUCK TRAINING ACADEMY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "163380",
+   "college": "200869",
+   "name": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY INC.",
+   "campus": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102582",
+   "college": "201258",
+   "name": "PASSION BEAUTY ACADEMY INC.",
+   "campus": "PASSION BEAUTY ACADEMY INC., MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "205072",
+   "college": "317348",
+   "name": "PASSION TRUCK TRAINING ACADEMY INC.",
+   "campus": "PASSION TRUCK TRAINING ACADEMY",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "166135",
+   "college": "279244",
+   "name": "9511008 CANADA INC.",
+   "campus": "PEEL COLLEGE OF PROFESSIONAL STUDIES",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204866",
+   "college": "317156",
+   "name": "PHOENIX DRIVER TRAINING INC.",
+   "campus": "PHOENIX DRIVER TRAINING",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102165",
+   "college": "200031",
+   "name": "688785 ONTARIO LTD.",
+   "campus": "QUEEN'S COLLEGE OF BUSINESS, TECHNOLOGY & PUBLIC SAFETY, TORONTO",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101448",
+   "college": "200169",
+   "name": "RDS - RICHARDS DRIVING SCHOOL INC.",
+   "campus": "RDS - RICHARDS DRIVING SCHOOL INC., MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "205076",
+   "college": "317359",
+   "name": "REVOLUTION TRUCK TRAINING ACADEMY LTD.",
+   "campus": "REVOLUTION TRUCK TRAINING ACADEMY LTD.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204262",
+   "college": "316686",
+   "name": "SAFETY FIRST TRUCK DRIVER ACADEMY INC.",
+   "campus": "SAFETY FIRST TRUCK DRIVER ACADEMY INC.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "203905",
+   "college": "316261",
+   "name": "SAFEWAY TRUCK DRIVING SCHOOL INC.",
+   "campus": "SAFEWAY TRUCK DRIVING SCHOOL INC.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "127314",
+   "college": "208165",
+   "name": "SKILLED TRADES COLLEGE OF CANADA INC.",
+   "campus": "SKILLED TRADES COLLEGE OF CANADA, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204481",
+   "college": "316856",
+   "name": "STAR CANADIAN TRUCK TRAINING SCHOOL INC.",
+   "campus": "STAR CANADIAN TRUCK TRAINING SCHOOL INC.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "204038",
+   "college": "316489",
+   "name": "AMBER TRUCKING COMPANY LTD.",
+   "campus": "STAR TRUCK AND CAR DRIVING SCHOOL",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102093",
+   "college": "200872",
+   "name": "TORONTO LEARNING INC.",
+   "campus": "SUNVIEW COLLEGE - BUSINESS TECHNOLOGY HEALTHCARE, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "102286",
+   "college": "200619",
+   "name": "CANADIAN ACADEMY OF DENTAL HYGIENE INC.",
+   "campus": "THE CANADIAN ACADEMY OF DENTAL HEALTH & COMMUNITY SCIENCES, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "107961",
+   "college": "207041",
+   "name": "INNOVATIONS IN BUSINESS SOLUTIONS INC.",
+   "campus": "TORONTO INNOVATION COLLEGE, MISSISSAUGA CAMPUS (CMPS-107961)",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "174195",
+   "college": "287144",
+   "name": "TRANS CANADA TRUCK DRIVING SCHOOL INC.",
+   "campus": "TRANS CANADA TRUCK DRIVING SCHOOL INC.",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101538",
+   "college": "200216",
+   "name": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE INC.",
+   "campus": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE, MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "162455",
+   "college": "275624",
+   "name": "TRUKADEMY CANADA INC.",
+   "campus": "TRUKADEMY DRIVER TRAINING ACADEMY",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "101634",
+   "college": "201082",
+   "name": "WELDTECH TRAINING INC.",
+   "campus": "WELDTECH TRAINING INC., MISSISSAUGA",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "186136",
+   "college": "298965",
+   "name": "2559210 ONTARIO INC.",
+   "campus": "WHEELS AZ",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "173755",
+   "college": "286724",
+   "name": "2100682 ONTARIO INC.",
+   "campus": "YOUNG CANADIAN DRIVING ACADEMY",
+   "city": "MISSISSAUGA"
+  },
+  {
+   "id": "106559",
+   "college": "205822",
+   "name": "ONTARIO FIRE ACADEMY INC",
+   "campus": "ONTARIO FIRE ACADEMY, ORANGEVILLE",
+   "city": "MONO"
+  },
+  {
+   "id": "101439",
+   "college": "200164",
+   "name": "5TH WHEEL TRAINING INSTITUTE INC.",
+   "campus": "5TH WHEEL TRAINING INSTITUTE, NEW LISKEARD",
+   "city": "NEW LISKEARD"
+  },
+  {
+   "id": "109360",
+   "college": "219912",
+   "name": "2222225 ONTARIO INC.",
+   "campus": "CANADIAN BEAUTY COLLEGE, NEWMARKET",
+   "city": "NEWMARKET"
+  },
+  {
+   "id": "205900",
+   "college": "316843",
+   "name": "PILOT TRUCK TRAINING ACADEMY LTD.",
+   "campus": "PILOT TRUCK TRAINING ACADEMY LTD., NIAGARA FALLS",
+   "city": "NIAGARA FALLS"
+  },
+  {
+   "id": "104399",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, NIAGARA-ON-THE-LAKE",
+   "city": "NIAGARA-ON-THE-LAKE"
+  },
+  {
+   "id": "102930",
+   "college": "201320",
+   "name": "ST. CATHARINES FLYING CLUB",
+   "campus": "ST. CATHARINES FLYING CLUB, NIAGARA-ON-THE-LAKE",
+   "city": "NIAGARA-ON-THE-LAKE"
+  },
+  {
+   "id": "102938",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., NIAGARA-ON-THE-LAKE",
+   "city": "NIAGARA-ON-THE-LAKE"
+  },
+  {
+   "id": "101523",
+   "college": "200723",
+   "name": "CTS CANADIAN CAREER COLLEGE INC.",
+   "campus": "CTS CANADIAN CAREER COLLEGE INC., SEYMOUR - NORTH BAY",
+   "city": "NORTH BAY"
+  },
+  {
+   "id": "106662",
+   "college": "210772",
+   "name": "1791559 ONTARIO INC.",
+   "campus": "HELICOPTERS CANADA, NORTH BAY",
+   "city": "NORTH BAY"
+  },
+  {
+   "id": "102270",
+   "college": "200723",
+   "name": "CTS CANADIAN CAREER COLLEGE INC.",
+   "campus": "MODERN COLLEGE OF HAIRSTYLING & ESTHETIC, COMMERCE - NORTH BAY",
+   "city": "NORTH BAY"
+  },
+  {
+   "id": "101391",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., NORTH BAY",
+   "city": "NORTH BAY"
+  },
+  {
+   "id": "101569",
+   "college": "200734",
+   "name": "CAREER BREAKTHROUGH INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, CMPS-101569",
+   "city": "NORTH YORK"
+  },
+  {
+   "id": "198877",
+   "college": "311486",
+   "name": "ALPHA CAREER COLLEGE INC.",
+   "campus": "ALPHA CAREER COLLEGE",
+   "city": "NORTH YORK"
+  },
+  {
+   "id": "137974",
+   "college": "201149",
+   "name": "CANADIAN COLLEGE OF BUSINESS, SCIENCE & TECHNOLOGY INC.",
+   "campus": "CANADIAN COLLEGE OF BUSINESS, SCIENCE & TECHNOLOGY, NORTH YORK",
+   "city": "NORTH YORK"
+  },
+  {
+   "id": "124674",
+   "college": "200234",
+   "name": "DIAMOND INSTITUTE OF BUSINESS AND COMPUTER TECHNOLOGY INC.",
+   "campus": "CDI COLLEGE - BUSINESS TECHNOLOGY HEALTHCARE, NORTH YORK",
+   "city": "NORTH YORK"
+  },
+  {
+   "id": "116990",
+   "college": "201275",
+   "name": "1388912 ONTARIO LTD.",
+   "campus": "CJ HEALTH CARE COLLEGE, TORONTO WEST",
+   "city": "NORTH YORK"
+  },
+  {
+   "id": "204467",
+   "college": "316741",
+   "name": "DRIVINGSCHOOL.COM.BZ INC",
+   "campus": "DRIVINGSCHOOL.COM.BZ",
+   "city": "NORTH YORK"
+  },
+  {
+   "id": "203355",
+   "college": "219666",
+   "name": "INTERNATIONAL BEAUTY INSTITUTE INC.",
+   "campus": "INTERNATIONAL BEAUTY INSTITUTE, TORONTO",
+   "city": "NORTH YORK"
+  },
+  {
+   "id": "108540",
+   "college": "214934",
+   "name": "MCFRIAS CONSULTING INC.",
+   "campus": "METROCARE HEALTH ACADEMY, NORTH YORK",
+   "city": "NORTH YORK"
+  },
+  {
+   "id": "102995",
+   "college": "201297",
+   "name": "1399361 ONTARIO INC.",
+   "campus": "ABC ACCESS BUSINESS COLLEGE, TORONTO",
+   "city": "NORTH YORK , TORONTO"
+  },
+  {
+   "id": "106199",
+   "college": "204962",
+   "name": "1578922 ONTARIO INC",
+   "campus": "HALTON SKILLED TRADES ACADEMY, OAKVILLE",
+   "city": "OAKVILLE"
+  },
+  {
+   "id": "103223",
+   "college": "201338",
+   "name": "1734957 ONTARIO LTD.",
+   "campus": "OAKLEAF COLLEGE OF BUSINESS AND TECHNOLOGY, OAKVILLE",
+   "city": "OAKVILLE"
+  },
+  {
+   "id": "106379",
+   "college": "202600",
+   "name": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD.",
+   "campus": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD., ORO",
+   "city": "ORO"
+  },
+  {
+   "id": "205426",
+   "college": "317712",
+   "name": "SSL ACADEMY LTD.",
+   "campus": "ART & TECHNIQUE ACADEMY OF HAIRSTYLING AND ESTHETICS, OSHAWA",
+   "city": "OSHAWA"
+  },
+  {
+   "id": "183515",
+   "college": "202600",
+   "name": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD.",
+   "campus": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD., OSHAWA",
+   "city": "OSHAWA"
+  },
+  {
+   "id": "101467",
+   "college": "200705",
+   "name": "1317911 ONTARIO INC.",
+   "campus": "ONTARIO TRUCK TRAINING ACADEMY, OSHAWA",
+   "city": "OSHAWA"
+  },
+  {
+   "id": "103120",
+   "college": "201309",
+   "name": "TORONTO AIRWAYS INC.",
+   "campus": "TORONTO AIRWAYS INC., OSHAWA",
+   "city": "OSHAWA"
+  },
+  {
+   "id": "102272",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., WHITBY",
+   "city": "OSHAWA"
+  },
+  {
+   "id": "101618",
+   "college": "200749",
+   "name": "TRILLIUM COLLEGE INC.",
+   "campus": "TRILLIUM COLLEGE, OSHAWA",
+   "city": "OSHAWA"
+  },
+  {
+   "id": "101283",
+   "college": "200082",
+   "name": "KNOWLEDGE TRACK INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "188836",
+   "college": "200204",
+   "name": "1075675 ONTARIO INC.",
+   "campus": "ALGONQUIN CAREERS ACADEMY",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "101521",
+   "college": "200204",
+   "name": "1075675 ONTARIO INC.",
+   "campus": "ALGONQUIN CAREERS ACADEMY, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "102468",
+   "college": "201206",
+   "name": "CANADIAN NATIONAL INSTITUTE OF HEALTH INC.",
+   "campus": "CANADIAN NATIONAL INSTITUTE OF HEALTH INC., OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "102166",
+   "college": "200551",
+   "name": "HERZING INSTITUTES OF CANADA LTD.",
+   "campus": "HERZING COLLEGE, OTTAWA EAST",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "106399",
+   "college": "202600",
+   "name": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD.",
+   "campus": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD., OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "102264",
+   "college": "200603",
+   "name": "PROFUSION CULINARY ARTS INC.",
+   "campus": "LE CORDON BLEU OTTAWA CULINARY ARTS INSTITUTE, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "203940",
+   "college": "272306",
+   "name": "LIGHTHOUSE LABS INC",
+   "campus": "LIGHTHOUSE LABS, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "103046",
+   "college": "201307",
+   "name": "OTTAWA SCHOOL OF ART/ECOLE D'ART D'OTTAWA",
+   "campus": "OTTAWA SCHOOL OF ART/ECOLE D'ART D'OTTAWA, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "128858",
+   "college": "242707",
+   "name": "SCHOOL OF THE PHOTOGRAPHIC ARTS: OTTAWA",
+   "campus": "SCHOOL OF THE PHOTOGRAPHIC ARTS: OTTAWA, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "109420",
+   "college": "219827",
+   "name": "THE SCHOOL OF DANCE (OTTAWA) PRE-PROFESSIONAL PROGRAMME INC.",
+   "campus": "THE SCHOOL OF DANCE, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "101390",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "101385",
+   "college": "200134",
+   "name": "D. & R. MACINTOSH ASSOCIATES INC.",
+   "campus": "VERSAILLES ACADEMY OF MAKE-UP ARTS & ESTHETICS, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "101587",
+   "college": "200241",
+   "name": "THE WILLIS BUSINESS COLLEGE LIMITED",
+   "campus": "WILLIS COLLEGE OF BUSINESS, TECHNOLOGY, HEALTHCARE, OTTAWA",
+   "city": "OTTAWA"
+  },
+  {
+   "id": "101293",
+   "college": "200090",
+   "name": "785248 ONTARIO LTD.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE - OWEN SOUND, OWEN SOUND",
+   "city": "OWEN SOUND"
+  },
+  {
+   "id": "108180",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, OWEN SOUND",
+   "city": "OWEN SOUND"
+  },
+  {
+   "id": "101210",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., OWEN SOUND",
+   "city": "OWEN SOUND"
+  },
+  {
+   "id": "205128",
+   "college": "317416",
+   "name": "1088420 ONTARIO LIMITED",
+   "campus": "ASTAS HAIRSTYLING SCHOOL",
+   "city": "PETERBOROUGH"
+  },
+  {
+   "id": "162255",
+   "college": "200033",
+   "name": "1327913 ONTARIO INC.",
+   "campus": "GATES COLLEGE OF BUSINESS, CULINARY & HEALTHCARE, PETERBOROUGH",
+   "city": "PETERBOROUGH"
+  },
+  {
+   "id": "102427",
+   "college": "200705",
+   "name": "1317911 ONTARIO INC.",
+   "campus": "ONTARIO TRUCK TRAINING ACADEMY, PETERBOROUGH",
+   "city": "PETERBOROUGH"
+  },
+  {
+   "id": "163382",
+   "college": "200869",
+   "name": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY INC.",
+   "campus": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY, PETERBOROUGH",
+   "city": "PETERBOROUGH"
+  },
+  {
+   "id": "101388",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., PETERBOROUGH",
+   "city": "PETERBOROUGH"
+  },
+  {
+   "id": "130357",
+   "college": "244226",
+   "name": "DURHAM TRUCK & FORKLIFT DRIVING SCHOOL LTD.",
+   "campus": "DURHAM TRUCK & FORKLIFT DRIVING SCHOOL LTD., PICKERING",
+   "city": "PICKERING"
+  },
+  {
+   "id": "103175",
+   "college": "202601",
+   "name": "THE SCHOOL OF RESTORATION ARTS AT WILLOWBANK",
+   "campus": "WILLOWBANK, NIAGARA-QUEENSTON",
+   "city": "QUEENSTON"
+  },
+  {
+   "id": "204062",
+   "college": "316517",
+   "name": "2615362 ONTARIO INC.",
+   "campus": "ARAZ TRUCKING SCHOOL",
+   "city": "RICHMOND HILL"
+  },
+  {
+   "id": "202955",
+   "college": "295864",
+   "name": "2574346 ONTARIO LTD.",
+   "campus": "ELITE COLLEGE OF BUSINESS AND HEALTH CARE, LESLIE ST.",
+   "city": "RICHMOND HILL"
+  },
+  {
+   "id": "113171",
+   "college": "223770",
+   "name": "1579630 ONTARIO INC.",
+   "campus": "FLUFFY PAWS GROOMING SCHOOL, RICHMOND HILL",
+   "city": "RICHMOND HILL"
+  },
+  {
+   "id": "110840",
+   "college": "222793",
+   "name": "PET GROOMING STUDIO ACADEMY INC",
+   "campus": "PET GROOMING STUDIO ACADEMY, RICHMOND HILL",
+   "city": "RICHMOND HILL"
+  },
+  {
+   "id": "102070",
+   "college": "200865",
+   "name": "1272172 ONTARIO INC.",
+   "campus": "CAN-WELD TRAINING & TESTING CENTRE, SARNIA",
+   "city": "SARNIA"
+  },
+  {
+   "id": "102511",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, SARNIA",
+   "city": "SARNIA"
+  },
+  {
+   "id": "101451",
+   "college": "200170",
+   "name": "A.P.R. WELDING & CONSULTING CORP.",
+   "campus": "A.P.R. WELDING ACADEMY, SAULT STE. MARIE",
+   "city": "SAULT STE. MARIE"
+  },
+  {
+   "id": "106719",
+   "college": "200723",
+   "name": "CTS CANADIAN CAREER COLLEGE INC.",
+   "campus": "CTS CANADIAN CAREER COLLEGE, SAULT STE. MARIE",
+   "city": "SAULT STE. MARIE"
+  },
+  {
+   "id": "143494",
+   "college": "200033",
+   "name": "1327913 ONTARIO INC.",
+   "campus": "GATES COLLEGE OF BUSINESS, CULINARY & HEALTHCARE, SAULT STE MARIE, ON",
+   "city": "SAULT STE. MARIE"
+  },
+  {
+   "id": "205230",
+   "college": "317553",
+   "name": "NORTHERN SAFETY AND TRAINING INC.",
+   "campus": "NORTHERN SAFETY AND TRAINING INC.",
+   "city": "SAULT STE. MARIE"
+  },
+  {
+   "id": "104761",
+   "college": "201201",
+   "name": "PROGRESSIVE TRAINING CENTRE INC.",
+   "campus": "PROGRESSIVE TRAINING COLLEGE OF BUSINESS & HEALTH, SAULT STE. MARIE",
+   "city": "SAULT STE. MARIE"
+  },
+  {
+   "id": "102082",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., SAULT STE. MARIE",
+   "city": "SAULT STE. MARIE"
+  },
+  {
+   "id": "101593",
+   "college": "200245",
+   "name": "1756702 ONTARIO INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, 101593",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "113374",
+   "college": "227483",
+   "name": "ALPINE TRANSPORT SERVICE & TRUCK DRIVER TRAINING INC.",
+   "campus": "ALPINE TRUCK DRIVER TRAINING, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "102141",
+   "college": "200532",
+   "name": "CANADIAN ALL CARE INC.",
+   "campus": "CANADIAN ALL CARE COLLEGE, ALTON TOWERS-SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "105839",
+   "college": "207306",
+   "name": "UWIN PRO INC.",
+   "campus": "CANADIAN COLLEGE FOR HIGHER STUDIES, TORONTO",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "102301",
+   "college": "201149",
+   "name": "CANADIAN COLLEGE OF BUSINESS, SCIENCE & TECHNOLOGY INC.",
+   "campus": "CANADIAN COLLEGE OF BUSINESS, SCIENCE & TECHNOLOGY INC., SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "101585",
+   "college": "200240",
+   "name": "HEALTH CARE VOCATIONAL CENTRES INC.",
+   "campus": "CAREER COLLEGE GROUP, LAWRENCE AVE. E.",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "104799",
+   "college": "205280",
+   "name": "CAREFIRST SENIORS AND COMMUNITY SERVICES ASSOCIATION",
+   "campus": "CAREFIRST VOCATIONAL TRAINING CENTRE, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "113770",
+   "college": "200234",
+   "name": "DIAMOND INSTITUTE OF BUSINESS AND COMPUTER TECHNOLOGY INC.",
+   "campus": "CDI COLLEGE - BUSINESS TECHNOLOGY HEALTHCARE, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "109140",
+   "college": "218080",
+   "name": "RUPU XIAO",
+   "campus": "CERTCANA SYSTEMS INSTITUTE, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "165755",
+   "college": "201034",
+   "name": "CANADIAN INSTITUTE OF TELECOMMUNICATIONS INC.",
+   "campus": "CIMT COLLEGE, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "184115",
+   "college": "296964",
+   "name": "ELITE CANADIAN AESTHETIC & HAIR ACADEMY INC.",
+   "campus": "ELITE ROYAL INTERNATIONAL CAREER COLLEGE",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "186835",
+   "college": "200034",
+   "name": "2027927 ONTARIO INC.",
+   "campus": "EVERGREEN COLLEGE, SCARBOROUGH, 186835",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "102797",
+   "college": "202372",
+   "name": "J.A.Z. LOGISTICS INC.",
+   "campus": "J.A.Z. TRUCK, BUS & FORKLIFT DRIVING SCHOOL, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "204992",
+   "college": "317281",
+   "name": "NANAK TRUCK DRIVING SCHOOL INC.",
+   "campus": "NANAK TRUCK DRIVING SCHOOL INC.",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "104299",
+   "college": "204200",
+   "name": "NACPT PHARMA COLLEGE CORP",
+   "campus": "NORTH AMERICAN COLLEGE OF PHARMACEUTICAL TECHNOLOGY, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "204108",
+   "college": "200031",
+   "name": "688785 ONTARIO LTD.",
+   "campus": "QUEEN'S COLLEGE OF BUSINESS, TECHNOLOGY & PUBLIC SAFETY, TORONTO CAMPUS",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "135875",
+   "college": "249544",
+   "name": "TRANSBIZ INC.",
+   "campus": "TRANSBIZ TRUCK TRAINING CENTRE, CMPS-135875",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "115111",
+   "college": "200216",
+   "name": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE INC.",
+   "campus": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "154718",
+   "college": "268087",
+   "name": "YEE HONG CENTRE FOR GERIATRIC CARE",
+   "campus": "YEE HONG TRAINING AND LEARNING CENTRE",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "136375",
+   "college": "250064",
+   "name": "YOUNG WOMEN'S CHRISTIAN ASSOCIATION OF GREATER TORONTO",
+   "campus": "YWCA EDUCATION AND TRAINING INSTITUTE, SCARBOROUGH",
+   "city": "SCARBOROUGH"
+  },
+  {
+   "id": "104479",
+   "college": "205164",
+   "name": "OTTIMISTICO CORP.",
+   "campus": "CAPPA SCHOOL OF HAIRSTYLING & AESTHETICS, 56 ST. PAUL ST. - ST. CATHARINES",
+   "city": "ST. CATHARINES"
+  },
+  {
+   "id": "105059",
+   "college": "204962",
+   "name": "1578922 ONTARIO INC",
+   "campus": "NIAGARA SKILLED TRADES ACADEMY, ST. CATHARINES",
+   "city": "ST. CATHARINES"
+  },
+  {
+   "id": "122511",
+   "college": "202479",
+   "name": "SUMMIT LEARNING CENTRES INC.",
+   "campus": "SUMMIT COLLEGE, ACADEMIC AND CAREER STUDIES, ST. CATHERINES",
+   "city": "ST. CATHARINES"
+  },
+  {
+   "id": "107020",
+   "college": "200749",
+   "name": "TRILLIUM COLLEGE INC.",
+   "campus": "TRILLIUM COLLEGE, NIAGARA",
+   "city": "ST. CATHARINES"
+  },
+  {
+   "id": "103072",
+   "college": "201286",
+   "name": "ST. THOMAS FLIGHT CENTRE LTD.",
+   "campus": "ST. THOMAS FLIGHT CENTRE, LONDON",
+   "city": "ST. THOMAS"
+  },
+  {
+   "id": "164237",
+   "college": "277366",
+   "name": "FLY GENESIS INC.",
+   "campus": "GENESIS FLIGHT COLLEGE, STAYNER",
+   "city": "STAYNER"
+  },
+  {
+   "id": "146755",
+   "college": "260284",
+   "name": "ZAVCOR TRUCKING LIMITED",
+   "campus": "ZAVCOR TRAINING ACADEMY",
+   "city": "STEVENSVILLE"
+  },
+  {
+   "id": "102931",
+   "college": "201313",
+   "name": "EDUCATIONAL RESOURCE NETWORK LTD.",
+   "campus": "MONTESSORI TEACHERS COLLEGE, HAMILTON",
+   "city": "STONEY CREEK"
+  },
+  {
+   "id": "102284",
+   "college": "200617",
+   "name": "ONTARIO COLLEGE OF HEALTH & TECHNOLOGY INC.",
+   "campus": "ONTARIO COLLEGE OF HEALTH & TECHNOLOGY INC., STONEY CREEK",
+   "city": "STONEY CREEK"
+  },
+  {
+   "id": "109440",
+   "college": "219062",
+   "name": "SVS TRUCK TRAINING INC.",
+   "campus": "SVS TRUCK TRAINING INC., STONEY CREEK",
+   "city": "STONEY CREEK"
+  },
+  {
+   "id": "102229",
+   "college": "200585",
+   "name": "IVOR TRANS INC.",
+   "campus": "TRUCK TRAINING ACADEMY OF STONEY CREEK, STONEY CREEK",
+   "city": "STONEY CREEK"
+  },
+  {
+   "id": "163556",
+   "college": "276691",
+   "name": "FESTIVAL SCHOOL OF HAIRSTYLING INC.",
+   "campus": "FESTIVAL SCHOOL OF HAIRSTYLING",
+   "city": "STRATFORD"
+  },
+  {
+   "id": "103114",
+   "college": "201301",
+   "name": "STRATFORD AIR SERVICES LTD.",
+   "campus": "STRATFORD AIR SERVICES LTD., STRATFORD",
+   "city": "STRATFORD"
+  },
+  {
+   "id": "130476",
+   "college": "213713",
+   "name": "STRATFORD CHEFS SCHOOL",
+   "campus": "STRATFORD CHEFS SCHOOL, STRATFORD",
+   "city": "STRATFORD"
+  },
+  {
+   "id": "101524",
+   "college": "200723",
+   "name": "CTS CANADIAN CAREER COLLEGE INC.",
+   "campus": "CTS CANADIAN CAREER COLLEGE INC., SUDBURY",
+   "city": "SUDBURY"
+  },
+  {
+   "id": "103094",
+   "college": "200723",
+   "name": "CTS CANADIAN CAREER COLLEGE INC.",
+   "campus": "MODERN COLLEGE OF HAIRSTYLING & ESTHETIC, SUDBURY",
+   "city": "SUDBURY"
+  },
+  {
+   "id": "101389",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., SUDBURY",
+   "city": "SUDBURY"
+  },
+  {
+   "id": "103228",
+   "college": "201340",
+   "name": "CORNWALL AVIATION (1979) LTD.",
+   "campus": "CORNWALL AVIATION (1979) LTD., SUMMERSTOWN",
+   "city": "SUMMERSTOWN"
+  },
+  {
+   "id": "203747",
+   "college": "316148",
+   "name": "RUDOLF STEINER COLLEGE CANADA FOR ANTHROPOSOPHY * WALDORF EDUCATION * ARTS",
+   "campus": "RUDOLF STEINER COLLEGE CANADA FOR ANTHROPOSOPHY * WALDORF EDUCATION * ARTS, RUDOLF STEINER COLLEGE CANADA FOR ANTHROPOSOPHY*WA",
+   "city": "THORNHILL"
+  },
+  {
+   "id": "101226",
+   "college": "200052",
+   "name": "1698327 ONTARIO INC.",
+   "campus": "NU-WAVE SCHOOL OF HAIR DESIGN, THUNDER BAY",
+   "city": "THUNDER BAY"
+  },
+  {
+   "id": "110980",
+   "college": "224137",
+   "name": "TARANIS TRAINING LTD.",
+   "campus": "TARANIS TRAINING LTD., THUNDER BAY",
+   "city": "THUNDER BAY"
+  },
+  {
+   "id": "103167",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., THUNDER BAY",
+   "city": "THUNDER BAY"
+  },
+  {
+   "id": "205199",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., TIMMINS",
+   "city": "TIMMINS"
+  },
+  {
+   "id": "106519",
+   "college": "210004",
+   "name": "ABM COLLEGE OF HEALTH AND TECHNOLOGY",
+   "campus": "ABM COLLEGE OF HEALTH AND TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102158",
+   "college": "200543",
+   "name": "ACADEMY OF APPLIED PHARMACEUTICAL SCIENCES (AAPS) INC.",
+   "campus": "ACADEMY OF APPLIED PHARMACEUTICAL SCIENCES, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102942",
+   "college": "201270",
+   "name": "WORKING SKILLS CENTRE",
+   "campus": "ACADEMY OF COMPUTER & EMPLOYMENT SKILLS, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101273",
+   "college": "200075",
+   "name": "1306050 ONTARIO LTD.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, TORONTO/1123 ALBION RD.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101518",
+   "college": "200202",
+   "name": "1219024 ONTARIO INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, TORONTO/1280 FINCH AVE. W.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101594",
+   "college": "200246",
+   "name": "1241064 ONTARIO LTD.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE, TORONTO/3585 LAWRENCE AVE. E.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101558",
+   "college": "200730",
+   "name": "1069195 ONTARIO INC.",
+   "campus": "ACADEMY OF LEARNING CAREER AND BUSINESS COLLEGE-101558, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101209",
+   "college": "200044",
+   "name": "THE ACADEMY OF LOCKSMITHING INC.",
+   "campus": "ACADEMY OF LOCKSMITHING INC. (THE), TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "193958",
+   "college": "306647",
+   "name": "1695268 ONTARIO INC.",
+   "campus": "ALLWAY TRUCKING SERVICES",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101258",
+   "college": "200067",
+   "name": "ROBETECH INSTITUTE INC.",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, BLOOR STREET",
+   "city": "TORONTO"
+  },
+  {
+   "id": "148896",
+   "college": "200215",
+   "name": "THE JOHNSON BUSINESS ACADEMY LIMITED",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "159295",
+   "college": "200067",
+   "name": "ROBETECH INSTITUTE INC.",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, YONGE STREET",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101237",
+   "college": "200058",
+   "name": "S.T. EDUCATIONAL COMPUTER SERVICES LTD.",
+   "campus": "APLUS INSTITUTE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101591",
+   "college": "200244",
+   "name": "THE AUTOMOTIVE TRAINING CENTRE (ONTARIO ) LTD.",
+   "campus": "AUTOMOTIVE TRAINING CENTRE (THE), TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101578",
+   "college": "200449",
+   "name": "ANTHONY AVOLA & ASSOCIATES INC.",
+   "campus": "AVOLA COLLEGE OF HAIRSTYLING AND ESTHETICS, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "157896",
+   "college": "271225",
+   "name": "BRAINSTATION ON LP",
+   "campus": "BRAINSTATION",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103093",
+   "college": "201293",
+   "name": "CANADA'S NATIONAL BALLET SCHOOL",
+   "campus": "CANADA'S NATIONAL BALLET SCHOOL, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102609",
+   "college": "200532",
+   "name": "CANADIAN ALL CARE INC.",
+   "campus": "CANADIAN ALL CARE COLLEGE, DUFFERIN-TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "124815",
+   "college": "238744",
+   "name": "2265845 ONTARIO INC.",
+   "campus": "CANADIAN BEAUTY COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101267",
+   "college": "200072",
+   "name": "CANADIAN BUSINESS SCHOOL INC.",
+   "campus": "CANADIAN BUSINESS COLLEGE, SCARBOROUGH",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101268",
+   "college": "200072",
+   "name": "CANADIAN BUSINESS SCHOOL INC.",
+   "campus": "CANADIAN BUSINESS COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "104360",
+   "college": "204580",
+   "name": "CANADIAN CARE ACADEMY INC.",
+   "campus": "CANADIAN CARE ACADEMY INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "104659",
+   "college": "205620",
+   "name": "CANADIAN CENTRE FOR LANGUAGE AND CULTURAL STUDIES INC.",
+   "campus": "CANADIAN CENTRE FOR LANGUAGE AND CULTURAL STUDIES, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "183895",
+   "college": "296744",
+   "name": "EDUXCITE INC.",
+   "campus": "CANADIAN COLLEGE OF HEALTHCARE AND PHARMACEUTICS",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103230",
+   "college": "202770",
+   "name": "CANADIAN GEMMOLOGICAL ASSOCIATION",
+   "campus": "CANADIAN GEMMOLOGICAL ASSOCIATION, TORONTO (QUEEN STREET)",
+   "city": "TORONTO"
+  },
+  {
+   "id": "204148",
+   "college": "316273",
+   "name": "CANADIAN MUSIC AND ARTS COLLEGE INC.",
+   "campus": "CANADIAN MUSIC AND ARTS COLLEGE",
+   "city": "TORONTO"
+  },
+  {
+   "id": "148495",
+   "college": "262004",
+   "name": "ARNN TORONTO INC.",
+   "campus": "CANADIAN SCHOOL OF NATURAL NUTRITION, METRO TORONTO BRANCH",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101601",
+   "college": "200240",
+   "name": "HEALTH CARE VOCATIONAL CENTRES INC.",
+   "campus": "CAREER COLLEGE GROUP, LAWRENCE AVE. W.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101310",
+   "college": "201134",
+   "name": "CARSON DUNLOP & ASSOCIATES LTD.",
+   "campus": "CARSON DUNLOP & ASSOCIATES LTD., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "107380",
+   "college": "212892",
+   "name": "CENTRE FOR SECURITY TRAINING & MANAGEMENT INC.",
+   "campus": "CENTRE FOR SECURITY TRAINING & MANAGEMENT INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "105319",
+   "college": "206722",
+   "name": "6815464 CANADA LTD.",
+   "campus": "CESTAR COLLEGE OF BUSINESS, HEALTH AND TECHNOLOGY, TORONTO/CENTRE",
+   "city": "TORONTO"
+  },
+  {
+   "id": "203845",
+   "college": "308207",
+   "name": "CANADIAN INSTITUTE FOR CHILD AND ADOLESCENT PSYCHOANALYTIC PSYCHOTHERAPY",
+   "campus": "CICAPP",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102245",
+   "college": "200592",
+   "name": "GRAND HEALTH ACADEMY CORPORATION",
+   "campus": "CIMT COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101372",
+   "college": "200128",
+   "name": "1039810 ONTARIO LTD.",
+   "campus": "CITI COLLEGE OF CANADIAN CAREERS, TORONTO/YORK MILLS RD.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "113532",
+   "college": "227640",
+   "name": "SERVICE IN YOUR CITY INC",
+   "campus": "CITY COLLEGE OF BUSINESS HEALTH & TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102994",
+   "college": "201275",
+   "name": "1388912 ONTARIO LTD.",
+   "campus": "CJ HEALTH CARE COLLEGE, TORONTO EAST",
+   "city": "TORONTO"
+  },
+  {
+   "id": "203952",
+   "college": "316362",
+   "name": "BAKTASH DIRECT INC.",
+   "campus": "CLI COLLEGE OF BUSINESS HEALTH & TECHNOLOGY (SCARBOROUGH), (SCARBOROUGH)",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103097",
+   "college": "201294",
+   "name": "COMPLECTIONS INTERNATIONAL ACADEMY INC.",
+   "campus": "CMU COLLEGE OF MAKEUP ART AND DESIGN, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102913",
+   "college": "202401",
+   "name": "COLLEGE OF TRADITIONAL CHINESE MEDICINE & PHARMACOLOGY OF CANADA INC.",
+   "campus": "COLLEGE OF TRADITIONAL CHINESE MEDICINE CANADA, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "194438",
+   "college": "307127",
+   "name": "9853227 CANADA INC.",
+   "campus": "COMMERCIAL DRIVER TRAINING CENTRE",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102495",
+   "college": "201196",
+   "name": "1458128 ONTARIO LTD.",
+   "campus": "COMPUTEK COLLEGE OF BUSINESS, HEALTHCARE & TECHNOLOGY, TORONTO/KENNEDY RD.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102202",
+   "college": "200908",
+   "name": "OFELIA PAGUIRIGAN",
+   "campus": "DAN ROBERT COLLEGE OF HEALTH CARE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103096",
+   "college": "202618",
+   "name": "LSC INTERNATIONAL COLLEGE LTD.",
+   "campus": "EC INTERNATIONAL COLLEGE OF TEACHER TRAINING, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102239",
+   "college": "200590",
+   "name": "ELECTRO MECHANICAL SCHOOL INC.",
+   "campus": "ELECTRO MECHANICAL SCHOOL INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "204666",
+   "college": "317010",
+   "name": "EMPIRE TRUCK ACADEMY INC.",
+   "campus": "EMPIRE TRUCK ACADEMY INC.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101190",
+   "college": "200034",
+   "name": "2027927 ONTARIO INC.",
+   "campus": "EVERGREEN COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102852",
+   "college": "201276",
+   "name": "FOUNDATION FOR MONTESSORI EDUCATION",
+   "campus": "FOUNDATION FOR MONTESSORI EDUCATION, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "113610",
+   "college": "227699",
+   "name": "FREEDOM COLLEGE OF BUSINESS, HEALTHCARE AND TECHNOLOGY INC.",
+   "campus": "FREEDOM COLLEGE OF BUSINESS, HEALTHCARE AND TECHNOLOGY INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102795",
+   "college": "201262",
+   "name": "FRIENDLY LOGISTICS INC.",
+   "campus": "FRIENDLY TRUCK DRIVING SCHOOL, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101298",
+   "college": "201035",
+   "name": "GENERAL WELDING SCHOOL LTD.",
+   "campus": "GENERAL WELDING SCHOOL LTD., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101590",
+   "college": "200243",
+   "name": "THE HARRIS INST. FOR THE ARTS INC.",
+   "campus": "HARRIS INSTITUTE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "193635",
+   "college": "306304",
+   "name": "HEALTH AND BEAUTY CANADIAN COLLEGE INC.",
+   "campus": "HEALTH AND BEAUTY CANADIAN COLLEGE",
+   "city": "TORONTO"
+  },
+  {
+   "id": "139635",
+   "college": "200551",
+   "name": "HERZING INSTITUTES OF CANADA LTD.",
+   "campus": "HERZING COLLEGE, 11 KODIAK-TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103070",
+   "college": "202600",
+   "name": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD.",
+   "campus": "HI-MARK OCCUPATIONAL SKILLS TRAINING CENTRE LTD., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "107880",
+   "college": "214314",
+   "name": "2206775 ONTARIO LIMITED",
+   "campus": "HOLI HEALTH, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101512",
+   "college": "200962",
+   "name": "1472359 ONTARIO LTD.",
+   "campus": "IBT COLLEGE BUSINESS TRAVEL & TOURISM TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102176",
+   "college": "200558",
+   "name": "ILAC INTERNATIONAL COLLEGE LTD.",
+   "campus": "ILAC INTERNATIONAL COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101318",
+   "college": "200175",
+   "name": "INSTITUTE OF TECHNICAL TRADES LIMITED",
+   "campus": "INSTITUTE OF TECHNICAL TRADES LTD., TORONTO/ELLESMERE RD.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101217",
+   "college": "200047",
+   "name": "907687 ONTARIO INC.",
+   "campus": "INTERNATIONAL INSTITUTE OF TRAVEL & BUSINESS, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101468",
+   "college": "200178",
+   "name": "1472560 ONTARIO INC.",
+   "campus": "JAY'S PROFESSIONAL TRUCK TRAINING CENTRE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102723",
+   "college": "201316",
+   "name": "JRS COLLEGE OF BUSINESS AND HEALTH CARE INC.",
+   "campus": "JRS COLLEGE OF BUSINESS AND HEALTH CARE INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101551",
+   "college": "200224",
+   "name": "KIKKAWA SHIATSU SCHOOL INC.",
+   "campus": "KIKKAWA COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "159057",
+   "college": "272306",
+   "name": "LIGHTHOUSE LABS INC",
+   "campus": "LIGHTHOUSE LABS",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101419",
+   "college": "200155",
+   "name": "MARCA SCHOOLS OF HAIR DESIGN INC.",
+   "campus": "MARCA COLLEGE OF HAIR AND ESTHETICS, TORONTO (DANFORTH)",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101418",
+   "college": "200155",
+   "name": "MARCA SCHOOLS OF HAIR DESIGN INC.",
+   "campus": "MARCA COLLEGE OF HAIR AND ESTHETICS, TORONTO (DUFFERIN)",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102261",
+   "college": "201027",
+   "name": "1326318 ONTARIO INC.",
+   "campus": "METRO COLLEGE OF TECHNOLOGY, TORONTO/COLLEGE ST.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "153600",
+   "college": "266989",
+   "name": "BOSTON GROUP MEDIA LTD",
+   "campus": "MIAMI AD SCHOOL TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102902",
+   "college": "201277",
+   "name": "CANADIAN MOTHERCRAFT SOCIETY",
+   "campus": "MOTHERCRAFT COLLEGE OF EARLY CHILDHOOD EDUCATION, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102387",
+   "college": "201187",
+   "name": "NET + COMPUTER TRAINING SALES & SERVICE INC.",
+   "campus": "NETPLUS COLLEGE OF INFORMATION TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "178895",
+   "college": "291784",
+   "name": "OPTIONTRAIN INC.",
+   "campus": "OPTIONTRAIN COLLEGE OF MANAGEMENT AND TECHNOLOGY",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102067",
+   "college": "200499",
+   "name": "OSILLA INSTITUTE FOR HEALTH PERSONNEL LTD.",
+   "campus": "OSILLA INSTITUTE FOR HEALTH PERSONNEL LTD., TORONTO/BATHURST",
+   "city": "TORONTO"
+  },
+  {
+   "id": "106059",
+   "college": "200869",
+   "name": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY INC.",
+   "campus": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY INC., SCARBOROUGH",
+   "city": "TORONTO"
+  },
+  {
+   "id": "163384",
+   "college": "200869",
+   "name": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY INC.",
+   "campus": "OXFORD COLLEGE OF ARTS, BUSINESS AND TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "137495",
+   "college": "251164",
+   "name": "PEAK HEALTHCARE PRIVATE COLLEGE INC",
+   "campus": "PEAK HEALTHCARE PRIVATE COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "203997",
+   "college": "201220",
+   "name": "YEETECH TECHNOLOGY INC.",
+   "campus": "PHARMA-MEDICAL SCIENCE COLLEGE OF CANADA",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102462",
+   "college": "201220",
+   "name": "YEETECH TECHNOLOGY INC.",
+   "campus": "PHARMA-MEDICAL SCIENCE COLLEGE OF CANADA, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "147535",
+   "college": "261084",
+   "name": "PINE VALLEY DRIVING ACADEMY LTD.",
+   "campus": "PINE VALLEY DRIVING ACADEMY, ETOBICOKE",
+   "city": "TORONTO"
+  },
+  {
+   "id": "107820",
+   "college": "214475",
+   "name": "CGO HOLDINGS LTD.",
+   "campus": "PRIME INTERNATIONAL COLLEGE OF HEALTH CARE AND TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103221",
+   "college": "201201",
+   "name": "PROGRESSIVE TRAINING CENTRE INC.",
+   "campus": "PROGRESSIVE TRAINING COLLEGE OF BUSINESS & HEALTH, TORONTO/SCARBOROUGH",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101607",
+   "college": "200252",
+   "name": "PROTEGE SCHOOL INC.",
+   "campus": "PROTEGE SCHOOL, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101529",
+   "college": "200209",
+   "name": "520341 ONTARIO LTD.",
+   "campus": "RAC DIGITAL ARTS COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103109",
+   "college": "202619",
+   "name": "RANDOLPH SCHOOL OF ARTS",
+   "campus": "RANDOLPH COLLEGE FOR THE PERFORMING ARTS, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "104719",
+   "college": "205760",
+   "name": "ROYAL CANADIAN COLLEGE OF MASSAGE THERAPY INC.",
+   "campus": "ROYAL CANADIAN COLLEGE OF MASSAGE THERAPY INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101278",
+   "college": "201016",
+   "name": "S & A SPRINT DRIVING SCHOOL INC.",
+   "campus": "S & A SPRINT DRIVING SCHOOL INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "204408",
+   "college": "316828",
+   "name": "S.I.S. TRUCK DRIVING SCHOOL INC.",
+   "campus": "S.I.S. TRUCK DRIVING SCHOOL INC.",
+   "city": "TORONTO"
+  },
+  {
+   "id": "205089",
+   "college": "208165",
+   "name": "SKILLED TRADES COLLEGE OF CANADA INC.",
+   "campus": "SKILLED TRADES COLLEGE OF CANADA INC., STC - TORONTO EAST",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101343",
+   "college": "200669",
+   "name": "SUTHERLAND-CHAN SCHOOLS INC.",
+   "campus": "SUTHERLAND-CHAN SCHOOL AND TEACHING CLINIC, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101360",
+   "college": "200674",
+   "name": "2126033 ONTARIO LTD.",
+   "campus": "TAHA COLLEGE OF BEAUTY, BUSINESS, HEALTH & TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "166875",
+   "college": "279984",
+   "name": "TAMWOOD INTERNATIONAL COLLEGE LTD",
+   "campus": "TAMWOOD CAREERS",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101294",
+   "college": "200091",
+   "name": "THE COLLEGE OF SPORTS MEDIA INC.",
+   "campus": "THE COLLEGE OF SPORTS MEDIA INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "104999",
+   "college": "206441",
+   "name": "THE CREATE INSTITUTE",
+   "campus": "THE CREATE INSTITUTE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101442",
+   "college": "201116",
+   "name": "1458928 ONTARIO INC.",
+   "campus": "THE FIORIO BEAUTY ACADEMY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102881",
+   "college": "201272",
+   "name": "THE SCHOOL OF TORONTO DANCE THEATRE",
+   "campus": "THE SCHOOL OF TORONTO DANCE THEATRE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101280",
+   "college": "200079",
+   "name": "TIFFANY SCHOOL OF ADVANCED AESTHETICS AND ELECTROLYSIS INC.",
+   "campus": "TIFFANY SCHOOL OF ADVANCED AESTHETICS AND ELECTROLYSIS, THORNHILL",
+   "city": "TORONTO"
+  },
+  {
+   "id": "115596",
+   "college": "229625",
+   "name": "TORONTO ACADEMY OF ACTING FOR FILM & TELEVISION INC.",
+   "campus": "TORONTO ACADEMY OF ACTING FOR FILM & TELEVISION INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103066",
+   "college": "202580",
+   "name": "TORONTO ART THERAPY INSTITUTE",
+   "campus": "TORONTO ART THERAPY INSTITUTE (THE), TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102193",
+   "college": "200905",
+   "name": "TORONTO COLLEGE OF DENTAL HYGIENE & AUXILIARIES INC.",
+   "campus": "TORONTO COLLEGE OF DENTAL HYGIENE & AUXILIARIES INC., TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "110740",
+   "college": "200930",
+   "name": "YORKVILLE EDUCATION LP",
+   "campus": "TORONTO FILM SCHOOL, DUNDAS SQUARE CAMPUS",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102098",
+   "college": "201007",
+   "name": "ACAMEDICA INC.",
+   "campus": "TORONTO HEALTH SCHOOL",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101566",
+   "college": "200733",
+   "name": "TRANSPHARM CANADA INC.",
+   "campus": "TORONTO INSTITUTE OF PHARMACEUTICAL TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "203991",
+   "college": "221810",
+   "name": "2219876 ONTARIO LTD.",
+   "campus": "TORONTO INTERNATIONAL BUSINESS COLLEGE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "110080",
+   "college": "221810",
+   "name": "2219876 ONTARIO LTD.",
+   "campus": "TORONTO INTERNATIONAL BUSINESS COLLEGE, TORONTO CENTRAL",
+   "city": "TORONTO"
+  },
+  {
+   "id": "141054",
+   "college": "254643",
+   "name": "TORONTO SCHOOL OF MANAGEMENT INC.",
+   "campus": "TORONTO SCHOOL OF MANAGEMENT, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101759",
+   "college": "200784",
+   "name": "924468 ONTARIO INC.",
+   "campus": "TORONTO TRUCK DRIVING SCHOOL, TTDS- TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "103101",
+   "college": "201295",
+   "name": "CANADIAN CENTRE FOR SKILLS DEVELOPMENT",
+   "campus": "TRAVEL COLLEGE CANADA, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101410",
+   "college": "200148",
+   "name": "TREBAS INSTITUTE ONTARIO INC.",
+   "campus": "TREBAS INSTITUTE, TORONTO MAIN",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101541",
+   "college": "200216",
+   "name": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE INC.",
+   "campus": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102637",
+   "college": "201234",
+   "name": "TRONTARIO TRUCK DRIVING SCHOOL LTD",
+   "campus": "TRONTARIO TRUCK DRIVING SCHOOL, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102208",
+   "college": "200911",
+   "name": "CJ TRADING INTERNATIONAL INC.",
+   "campus": "VICTORIA INTERNATIONAL COLLEGE OF BUSINESS & TECHNOLOGY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "193197",
+   "college": "305846",
+   "name": "WECLOUDDATA INC.",
+   "campus": "WECLOUDDATA ACADEMY",
+   "city": "TORONTO"
+  },
+  {
+   "id": "102394",
+   "college": "201161",
+   "name": "4032322 CANADA INC.",
+   "campus": "WORLD WIDE TRUCK DRIVING & FORKLIFT SCHOOL, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "101299",
+   "college": "200094",
+   "name": "2001016 ONTARIO INC.",
+   "campus": "YORK CONSTRUCTION ACADEMY, TORONTO",
+   "city": "TORONTO"
+  },
+  {
+   "id": "204527",
+   "college": "316890",
+   "name": "YORK ENTREPRENEURSHIP DEVELOPMENT INSTITUTE",
+   "campus": "YORK ENTREPRENEURSHIP DEVELOPMENT INSTITUTE",
+   "city": "TORONTO"
+  },
+  {
+   "id": "118574",
+   "college": "232523",
+   "name": "THE AESTHETICS COLLEGE OF CANADA LTD.",
+   "campus": "CANADA EAST COLLEGE OF PROFESSIONAL STUDIES, VAUGHAN",
+   "city": "VAUGHAN"
+  },
+  {
+   "id": "106539",
+   "college": "210144",
+   "name": "CANADIAN BEAUTY COLLEGE INC.",
+   "campus": "CANADIAN BEAUTY COLLEGE, VAUGHAN",
+   "city": "VAUGHAN"
+  },
+  {
+   "id": "150035",
+   "college": "263544",
+   "name": "C.C.E.C. CANADIAN CAREER EDUCATION COLLEGE LTD",
+   "campus": "CANADIAN CAREER EDUCATION COLLEGE, VAUGHAN",
+   "city": "VAUGHAN"
+  },
+  {
+   "id": "102472",
+   "college": "201201",
+   "name": "PROGRESSIVE TRAINING CENTRE INC.",
+   "campus": "PROGRESSIVE TRAINING COLLEGE OF BUSINESS & HEALTH, VAUGHAN",
+   "city": "VAUGHAN"
+  },
+  {
+   "id": "106999",
+   "college": "208165",
+   "name": "SKILLED TRADES COLLEGE OF CANADA INC.",
+   "campus": "SKILLED TRADES COLLEGE OF CANADA, VAUGHAN CAMPUS",
+   "city": "VAUGHAN"
+  },
+  {
+   "id": "102540",
+   "college": "200164",
+   "name": "5TH WHEEL TRAINING INSTITUTE INC.",
+   "campus": "5TH WHEEL TRAINING INSTITUTE, WARWICK",
+   "city": "WARWICK"
+  },
+  {
+   "id": "102246",
+   "college": "200594",
+   "name": "GINA'S COLLEGE OF ADVANCED AESTHETICS CORPORATION",
+   "campus": "GINA'S COLLEGE OF ADVANCED AESTHETICS CORPORATION, WATERLOO",
+   "city": "WATERLOO"
+  },
+  {
+   "id": "101259",
+   "college": "200650",
+   "name": "VOILA ACADEMY OF HAIR DESIGN INC.",
+   "campus": "VOILA INSTITUTE SCHOOL OF HAIR DESIGN, CMPS-101259",
+   "city": "WATERLOO"
+  },
+  {
+   "id": "166176",
+   "college": "279285",
+   "name": "1934495 ONTARIO INC.",
+   "campus": "SOUTHWEST FIRE ACADEMY",
+   "city": "WAUBAUSHENE"
+  },
+  {
+   "id": "106299",
+   "college": "208923",
+   "name": "1786742 ONTARIO INC.",
+   "campus": "ACADEMY TRUCK DRIVING SCHOOL, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "189897",
+   "college": "200249",
+   "name": "WESTERVELT COLLEGE INC.",
+   "campus": "ANDERSON COLLEGE OF HEALTH, BUSINESS AND TECHNOLOGY, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "101314",
+   "college": "200102",
+   "name": "1214707 ONTARIO LTD.",
+   "campus": "CANADIAN COLLEGE OF HEALTH SCIENCE AND TECHNOLOGY, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "106459",
+   "college": "206241",
+   "name": "1382221 ONTARIO LIMITED",
+   "campus": "GREAT LAKES COLLEGE OF SCIENCE AND TECHNOLOGY, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "123932",
+   "college": "237841",
+   "name": "INSIGHT ADVANTAGE INC",
+   "campus": "INSIGHT ADVANTAGE INC, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "103213",
+   "college": "202647",
+   "name": "LAKEVIEW SCHOOL",
+   "campus": "LMS MONTESSORI TEACHER EDUCATION PROGRAM, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "204679",
+   "college": "311104",
+   "name": "NEW GEN TRUCK DRIVING SCHOOL LTD.",
+   "campus": "NEW GEN TRUCK DRIVING SCHOOL LTD., WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "102121",
+   "college": "200524",
+   "name": "NORTHSTAR TRUCK DRIVING SCHOOL LTD.",
+   "campus": "NORTHSTAR TRUCK DRIVING SCHOOL LTD., WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "101400",
+   "college": "200142",
+   "name": "ONTARIO DRIVING SCHOOL OF LONDON INC.",
+   "campus": "ONTARIO TRUCK DRIVING SCHOOL, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "102490",
+   "college": "200045",
+   "name": "TRANSPORT TRAINING CENTRES OF CANADA INC.",
+   "campus": "TRANSPORT TRAINING CENTRES OF CANADA INC., WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "101543",
+   "college": "200216",
+   "name": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE INC.",
+   "campus": "TRIOS COLLEGE BUSINESS TECHNOLOGY HEALTHCARE, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "162235",
+   "college": "275424",
+   "name": "FORWARD LEARNING INC.",
+   "campus": "WINDSOR CAREER COLLEGE, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "107522",
+   "college": "209845",
+   "name": "WINDSOR FLYING CLUB",
+   "campus": "WINDSOR FLYING CLUB, WINDSOR",
+   "city": "WINDSOR"
+  },
+  {
+   "id": "141438",
+   "college": "255007",
+   "name": "ALLANTI BEAUTY CORPORATION",
+   "campus": "ALLANTI BEAUTY INSTITUTE, WOODSTOCK",
+   "city": "WOODSTOCK"
+  },
+  {
+   "id": "110060",
+   "college": "221068",
+   "name": "DOGPORT ACADEMY OF DOG GROOMING",
+   "campus": "DOGPORT ACADEMY OF DOG GROOMING, WOODSTOCK",
+   "city": "WOODSTOCK"
+  }
+ ],
+ "programs": [
+  {
+   "id": "aei",
+   "title": "Binoojinyag Kinoomaadwin: Early Childhood Education",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "aei",
+   "title": "Personal Support Worker",
+   "credential": "Certificate",
+   "occupation": "Nurse aides, orderlies and patient service associates"
+  },
+  {
+   "id": "aei",
+   "title": "Practical Nursing",
+   "credential": "Diploma",
+   "occupation": "Licensed practical nurses"
+  },
+  {
+   "id": "aei",
+   "title": "Social Service Worker Indigenous Knowledge",
+   "credential": "Diploma",
+   "occupation": "Social workers"
+  },
+  {
+   "id": "aei",
+   "title": "Native Community Worker: Traditional Healing Methods",
+   "credential": "Diploma",
+   "occupation": "Social and community service workers"
+  },
+  {
+   "id": "aei",
+   "title": "Mental Health and Addictions Worker",
+   "credential": "Diploma",
+   "occupation": "Social and community service workers"
+  },
+  {
+   "id": "fnti",
+   "title": "Early Childhood Education",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "fnti",
+   "title": "Personal Support Worker",
+   "credential": "Certificate",
+   "occupation": "Nurse aides, orderlies and patient service associates"
+  },
+  {
+   "id": "fnti",
+   "title": "Practical Nursing",
+   "credential": "Diploma",
+   "occupation": "Licensed practical nurses"
+  },
+  {
+   "id": "iohahiio",
+   "title": "Early Childhood Education",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "iohahiio",
+   "title": "Personal Support Worker",
+   "credential": "Certificate",
+   "occupation": "Nurse aides, orderlies and patient service associates"
+  },
+  {
+   "id": "kenjgewin",
+   "title": "Indigenous Teacher Education Program",
+   "credential": "Undergraduate degree",
+   "occupation": "Elementary school and kindergarten teachers"
+  },
+  {
+   "id": "kenjgewin",
+   "title": "Personal Support Worker",
+   "credential": "Certificate",
+   "occupation": "Nurse aides, orderlies and patient service associates"
+  },
+  {
+   "id": "kenjgewin",
+   "title": "Practical Nursing",
+   "credential": "Diploma",
+   "occupation": "Licensed practical nurses"
+  },
+  {
+   "id": "kenjgewin",
+   "title": "Early Childhood Education – Anishinaabemowin",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "kenjgewin",
+   "title": "Additional Qualifications for Teachers (various)",
+   "credential": "Other credential",
+   "occupation": "Elementary school and kindergarten teachers"
+  },
+  {
+   "id": "osttc",
+   "title": "Early Childhood Education",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "osttc",
+   "title": "Welding Techniques (Level 1)",
+   "credential": "Certificate",
+   "occupation": "Welders and related machine operators"
+  },
+  {
+   "id": "osttc",
+   "title": "Residential Construction",
+   "credential": "Certificate",
+   "occupation": "Carpenters"
+  },
+  {
+   "id": "osttc",
+   "title": "Introduction to Metal Fabricator",
+   "credential": "Certificate",
+   "occupation": "Welders and related machine operators"
+  },
+  {
+   "id": "osttc",
+   "title": "Introduction to Information Technology",
+   "credential": "Certificate",
+   "occupation": "Information systems specialists"
+  },
+  {
+   "id": "oshki",
+   "title": "Aboriginal Bachelor of Education",
+   "credential": "Undergraduate degree",
+   "occupation": "Elementary school and kindergarten teachers"
+  },
+  {
+   "id": "oshki",
+   "title": "Indigenous Classroom Assistant",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "oshki",
+   "title": "Early Childhood Education",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "oshki",
+   "title": "Personal Support Worker",
+   "credential": "Certificate",
+   "occupation": "Nurse aides, orderlies and patient service associates"
+  },
+  {
+   "id": "oshki",
+   "title": "Practical Nursing",
+   "credential": "Diploma",
+   "occupation": "Licensed practical nurses"
+  },
+  {
+   "id": "seven-generations",
+   "title": "Personal Support Worker",
+   "credential": "Diploma",
+   "occupation": "Nurse aides, orderlies and patient service associates"
+  },
+  {
+   "id": "seven-generations",
+   "title": "Practical Nursing",
+   "credential": "Certificate",
+   "occupation": "Licensed practical nurses"
+  },
+  {
+   "id": "seven-generations",
+   "title": "Paramedic",
+   "credential": "Diploma",
+   "occupation": "Paramedical occupations"
+  },
+  {
+   "id": "seven-generations",
+   "title": "Early Childhood Education",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "seven-generations",
+   "title": "Bachelor of Science in Nursing",
+   "credential": "Undergraduate degree",
+   "occupation": "Registered nurses and registered psychiatric nurses"
+  },
+  {
+   "id": "six-nations",
+   "title": "Early Childhood Education",
+   "credential": "Diploma",
+   "occupation": "Early childhood educators and assistants"
+  },
+  {
+   "id": "six-nations",
+   "title": "Practical Nursing",
+   "credential": "Diploma",
+   "occupation": "Licensed practical nurses"
+  },
+  {
+   "id": "six-nations",
+   "title": "Practical Nursing (Personal Support Worker to Practical Nursing bridging)",
+   "credential": "Diploma",
+   "occupation": "Licensed practical nurses"
+  },
+  {
+   "id": "six-nations",
+   "title": "Personal Support Worker",
+   "credential": "Certificate",
+   "occupation": "Nurse aides, orderlies and patient service associates"
+  },
+  {
+   "id": "shingwauk",
+   "title": "Practical Nursing",
+   "credential": "Diploma",
+   "occupation": "Licensed practical nurses"
+  },
+  {
+   "id": "shingwauk",
+   "title": "Personal Support Worker",
+   "credential": "Certificate",
+   "occupation": "Nurse aides, orderlies and patient service associates"
+  }
+ ]
+}

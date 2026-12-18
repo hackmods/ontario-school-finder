@@ -15,7 +15,8 @@
   {% for item in labour.occupations %}
   {% set ontario = item.regions[1] %}
   <section id="noc-{{ item.noc }}" class="labour-section">
-    <h2>{{ item.name_fr if lang == 'fr' else item.name }} <span class="small muted">{{ _("NOC 2021") }} {{ item.noc }}</span></h2>
+    <h2>{{ item.name_fr if lang == 'fr' else item.name }} <span class="small muted">{{ _("NOC 2021") }} · {{ item.noc }}</span></h2>
+    <p><a href="{{ u('/postsecondary/careers/' ~ ('practical-nursing' if item.noc == '32101' else 'electrician') ~ '/') }}">{{ _("Explore training and credentials") }}</a></p>
     {% if item.noc == '72200' %}<p>{{ _("This occupation includes multiple electrical trades. Explore the specific 309A apprenticeship separately.") }} <a href="{{ u('/postsecondary/trades/') }}#trade-309a">{{ _("Electrician pathway") }}</a></p>{% endif %}
     <div class="labour-cards">
       <div class="card">

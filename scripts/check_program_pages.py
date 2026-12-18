@@ -232,12 +232,19 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
             _exact(errors, f"{prefix}{path} approval links", _approval_links(_links(html)),
                    Counter(prefix + approval for approval in paths))
     browse = {HUB, HUB + "coverage/", HUB + "dates/", HUB + "intakes/", HUB + "costs/", HUB + "supports/", HUB + "international/", HUB + "compare/"}
+    additions = ("careers", "careers/practical-nursing", "careers/electrician", "labour", "trades",
+                 "other-pathways", "other-pathways/indigenous-institutes", "other-pathways/career-colleges",
+                 "partner-pathways", "research", "research/landscape", "research/dictionary",
+                 "research/earnings", "research/cybersecurity")
+    browse.update(HUB + path + "/" for path in additions)
+    browse.update(HUB + "research/institutions/" + iid + "/" for iid in institutions)
     for path in sorted(browse):
         if html := read(path):
             _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
             if path == HUB:
                 targets = {prefix + root for root in groups} | {prefix + HUB + p + "/" for p in (
-                    "coverage", "shortlist", "universities", "dates", "costs", "supports", "international", "compare")}
+                    "coverage", "shortlist", "universities", "dates", "costs", "supports", "international", "compare",
+                    "careers", "other-pathways", "partner-pathways", "research")}
                 if missing := targets - set(_links(html)):
                     errors.append(f"{prefix + HUB}: missing hub links {sorted(missing)}")
     if html := read(HUB + "shortlist/"):

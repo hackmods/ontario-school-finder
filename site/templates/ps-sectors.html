@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/ps-paths.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1><p class="lede">{{ intro }}</p>
+</div></div>
+<section class="block"><div class="wrap pathway">
+{% if listing %}
+  <div class="ps-split">
+    <div>
+      <h2>{{ _("Find an institute") }}</h2>
+      <p>{{ _("Use the institute’s own site to check programs and how to apply. Where a direct link is unavailable, use the Council’s directory.") }}</p>
+      <a href="{{ directory.url }}">{{ _("Indigenous Advanced Education & Skills Council directory") }} {{ icon("ext") }}</a>
+      <p class="small muted">{{ _("Source checked") }} {{ directory.checked_on|long_date }}</p>
+    </div>
+    <div class="card">
+      <h3>{{ _("What the program list covers") }}</h3>
+      <p>{{ _("{n} records from Ontario’s March 2026 selection of programs for in-demand careers. Each institute may offer other programs. Confirm delivery and any professional recognition separately.", n=total|num) }}</p>
+      <a href="{{ file }}">{{ _("Download Ontario’s program list (CSV)") }}</a>
+      <p class="small muted">{{ _("Retrieved {date}", date=retrieved|long_date) }} · {{ _("Open Government Licence – Ontario") }}</p>
+    </div>
+  </div>
+  <div class="ps-grid" data-institutes>
+    {% for inst in listing %}
+    <article class="card" id="{{ inst.id }}">
+      <h3>{{ inst.name }}</h3>
+      <a href="{{ inst.url or directory.url }}">{{ _("Institution website") if inst.url else _("Find an institute") }} {{ icon("ext") }}</a>
+      <details><summary>{{ _("Programs in the Ontario list") }} ({{ inst.programs|length }})</summary>
+      <ul>{% for item in inst.programs %}<li><strong>{{ item.title }}</strong><br>{{ _(item.credential) }} · {{ _(item.occupation) }}</li>{% endfor %}</ul>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="ps-save"><a href="{{ u('/corrections/') }}">{{ _("Suggest a correction for an institute") }}</a></p>
+{% elif registry %}
+  <div class="ps-split">
+    <article class="card">
+      <h2>{{ _("Check registration today") }}</h2>
+      <p>{{ _("Use the provincial search to check the exact college, campus and program. Ask the college for the full cost and refund policy in writing.") }}</p>
+      <a class="btn btn-primary" href="{{ registry.url }}">{{ _("Search Ontario’s registry") }} {{ icon("ext") }}</a>
+      <p class="small muted">{{ _("Source checked") }} {{ registry.checked_on|long_date }}</p>
+    </article>
+    <article class="card">
+      <h2>{{ _("Ontario survey · 2023") }}</h2>
+      <p>{{ _("Provincial results for career colleges approved for OSAP in this survey. Closed colleges are excluded except for the default rate.") }}</p>
+      <dl class="ps-record" data-sector-rates>{% for measure, value in measures %}
+        <div><dt>{{ measure }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}</dl>
+      <p><a href="{{ file }}">{{ _("Ontario’s 2023 report (XLSX)") }}</a></p>
+      <p class="small muted">{{ _("Retrieved {date}", date=retrieved|long_date) }} · {{ _("Open Government Licence – Ontario") }}</p>
+    </article>
+  </div>
+  <h2 id="archive">{{ _("Campus directory from the 2023 report") }}</h2>
+  <p>{{ _("These historical names and identifiers help you find a record in the workbook. They cannot confirm a campus is still registered. Campus results are withheld here until the current registration can be matched.") }}</p>
+  <div class="archive-controls" hidden>
+    <label for="archive-query">{{ _("Find a 2023 college, campus, city or ID") }}</label>
+    <input id="archive-query" type="search" autocomplete="off" aria-controls="archive-list">
+    <button class="btn" type="button" id="archive-clear">{{ _("Reset filters") }}</button>
+    <span role="status">{{ _("Matching campuses") }} · <strong id="archive-count">{{ total }}</strong> / {{ total }}</span>
+  </div>
+  <div id="archive-list">
+  {% for city, sites in cities.items() %}
+    <details class="doc-sec"><summary>{{ city }} ({{ sites|length }})</summary>
+      <ul>{% for site in sites %}<li><strong>{{ site.campus }}</strong><br>{{ site.name }}<br>
+        <span class="small muted">{{ _("College") }} {{ site.college }} · {{ _("Campus") }} {{ site.id }}</span></li>{% endfor %}</ul>
+    </details>
+  {% endfor %}
+  </div>
+{% else %}
+  <div class="ps-split">
+    <a class="card ps-route" href="{{ u('/postsecondary/other-pathways/indigenous-institutes/') }}">{{ icon("users") }}
+      <h2>{{ institutes }} {{ icon("arrow") }}</h2><p>{{ _("Find an institute and explore a selection of its programs.") }}</p></a>
+    <a class="card ps-route" href="{{ u('/postsecondary/other-pathways/career-colleges/') }}">{{ icon("building") }}
+      <h2>{{ colleges }} {{ icon("arrow") }}</h2><p>{{ _("Check the provincial registry and look up historical campus records.") }}</p></a>
+    <article class="card">
+      <h2>{{ _("Adult learning") }}</h2>
+      <p>{{ _("Returning to high school? Ask your school board how prior learning and experience could count toward your diploma.") }}</p>
+      <a href="{{ 'https://www.ontario.ca/fr/page/apprentissage-des-adultes-diplome-detudes-secondaires-de-lontario' if lang == 'fr' else 'https://www.ontario.ca/page/adult-learning-ontario-high-school-diploma' }}">{{ _("Explore the Ontario high school diploma") }} {{ icon("ext") }}</a>
+    </article>
+    <article class="card">
+      <h2>{{ _("Micro-credentials") }}</h2>
+      <p>{{ _("For a short course, confirm what is assessed, who issues the credential and whether your employer or receiving institution recognizes it.") }}</p>
+      <a href="{{ micro.url }}">{{ _("Search the Micro-credential Portal") }} {{ icon("ext") }}</a>
+    </article>
+  </div>
+  <p class="small muted">{{ _("These routes are separate from the public college approval inventory.") }}</p>
+  <div class="ps-save"><a href="{{ u('/postsecondary/partner-pathways/') }}">{{ _("Transfer and admissions") }}</a><a href="{{ u('/postsecondary/careers/') }}">{{ _("Explore careers") }}</a></div>
+{% endif %}
+</div></section>
+{% endblock %}
+{% block scripts %}{% if registry %}<script type="module" src="{{ asset('js/ps-archive.js') }}"></script>{% endif %}{% endblock %}

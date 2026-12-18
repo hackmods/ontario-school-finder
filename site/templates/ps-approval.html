@@ -34,6 +34,7 @@
       <div><dt>{{ _("Ministry code") }}</dt><dd>{{ p.mtcu or _("Not published") }}</dd></div>
     </dl>
   </div>
+  {% if career %}<p><a href="{{ u(career.path) }}">{{ _("Explore careers") }} · {{ career.title }}</a></p>{% endif %}
   {% if related %}
   <h2>{{ _("Other approvals in this field") }}</h2>
   <p class="muted">{{ _("Examples with the same CIP code, in alphabetical order.") }} <a href="{{ u(p.family.path) }}">{{ p.family.title|wbr_slash }}</a></p>
