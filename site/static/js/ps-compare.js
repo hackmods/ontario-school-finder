@@ -114,7 +114,7 @@ function render(message = "") {
 async function activate(ids = null, warning = "") {
   const serial = ++request;
   const mode = form.value;
-  search.placeholder = mode === "approvals" ? t("Program, college or code") : t("Institution or campus city");
+  qs("#cmp-search-label").textContent = mode === "approvals" ? t("Program, college or code") : t("Institution or campus city");
   failed = loading = false;
   if (!lists[mode]) {
     loading = true;
@@ -147,7 +147,24 @@ function showOptions() {
   shown = pageSize;
   renderMatches();
 }
-browse.onclick = () => { showOptions(); search.focus(); };
+
+// Put the label below the sticky header so short screens still show the next choice.
+function focusPicker() {
+  search.focus({ preventScroll: true });
+  search.closest("label").scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+function renderSelection() {
+  render();
+  if (selected[form.value].length < 2) {
+    focusPicker();
+    return;
+  }
+  results.focus({ preventScroll: true });
+  qs(".cmp-toolbar").scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+browse.onclick = () => { showOptions(); focusPicker(); };
 search.addEventListener("input", showOptions);
 saved.addEventListener("change", showOptions);
 window.addEventListener("storage", event => {
@@ -167,27 +184,17 @@ matches.addEventListener("click", event => {
   const entries = selected[form.value];
   if (!item || entries.includes(item) || entries.length >= limit) return;
   entries.push(item);
-  render();
-  if (entries.length >= 2) {
-    results.focus({ preventScroll: true });
-    // Keep the actions and column headings together, below the sticky header.
-    qs(".cmp-toolbar").scrollIntoView({ block: "start", behavior: "instant" });
-  } else {
-    search.focus();
-    search.scrollIntoView({ block: "center", behavior: "instant" });
-  }
+  renderSelection();
 });
 results.addEventListener("click", event => {
   const button = event.target.closest("[data-remove]");
   if (!button) return;
   selected[form.value] = selected[form.value].filter(item => item.id !== button.dataset.remove);
-  render();
-  search.focus();
+  renderSelection();
 });
 qs("#cmp-clear").onclick = () => {
   selected[form.value] = [];
-  render();
-  search.focus();
+  renderSelection();
 };
 qs("#cmp-print").onclick = () => window.print();
 qs("#cmp-share").onclick = async () => {
