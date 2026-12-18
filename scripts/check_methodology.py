@@ -7,8 +7,27 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-meta = json.loads((root / "site" / "data" / "meta.json").read_text(encoding="utf-8"))
-sources = json.loads((root / "site" / "data" / "sources.json").read_text(encoding="utf-8"))
+
+
+def registry(directory, name):
+    return json.loads((root / "site" / directory / name).read_text(encoding="utf-8"))
+
+
+# The static generator adds independently refreshed datasets to the pipeline registry.
+# Verify the published superset without allowing a dropped pipeline record to go unnoticed.
+meta = registry("dist/data", "meta.json")
+sources = registry("dist/data", "sources.json")
+for name, original, published in (
+    ("dataset", registry("data", "meta.json")["datasets"], meta["datasets"]),
+    ("source", registry("data", "sources.json"), sources),
+):
+    for key, record in original.items():
+        if published.get(key) != record:
+            sys.exit(f"check_methodology: missing or altered pipeline {name} {key}")
+for key in ("esdc_wages", "esdc_outlook", "esdc_cops", "statcan_field_occupation",
+            "indigenous_in_demand", "career_college_kpi"):
+    if meta["datasets"].get(key, {}).get("status") != "used":
+        sys.exit(f"check_methodology: missing supplementary dataset {key}")
 page = (root / "site" / "dist" / "methodology" / "index.html").read_text(encoding="utf-8")
 table = page[page.index('id="sources"'):]
 # since the audit (#62) each dataset is a card (<li class="ds" id="dataset-<key>">) with its files nested inside, so a
