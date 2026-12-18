@@ -1,0 +1,80 @@
+const { test, expect } = require("@playwright/test");
+const data = require("../../site/data/post-secondary.json");
+const approvals = require("../../site/data/college-programs.json");
+const ROOT = "/postsecondary/research/";
+
+for (const lang of ["", "/fr"]) {
+  test("research coverage and complete sector aggregation " + (lang || "en"), async ({ page }) => {
+    await page.goto(lang + ROOT);
+    const insts = data.institutions.filter(i => i.type === "college");
+    const expected = insts.reduce((sum, inst) => sum + inst.latest.total.n, 0);
+    const total = page.locator('[data-research-measure="ministry-total"]').first();
+    await expect(total.locator('tr[data-period="2024-25"]')).toHaveAttribute("data-value", String(expected));
+    await expect(page.locator('.research-institution-grid a')).toHaveCount(data.institutions.length);
+    await page.locator("#research-sector").selectOption("college");
+    expect(await page.locator(".research-measure:visible").evaluateAll(cards =>
+      cards.every(card => card.dataset.sector === "college"))).toBeTruthy();
+    await page.locator("#research-sector").selectOption("");
+    await page.locator("#research-q").fill("noSuchMeasure");
+    await expect(page.locator(".research-measure:visible")).toHaveCount(0);
+    await page.locator("#research-q").clear();
+    for (const width of [375, 768, 1280, 1920, 2560]) {
+      await page.setViewportSize({ width, height: 850 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+      expect(await page.locator(".research-measure").evaluateAll(cards =>
+        cards.every(card => card.scrollWidth <= card.clientWidth + 1))).toBeTruthy();
+    }
+    await page.locator(".research-institution-picker summary").click();
+    await page.locator('a[href="' + lang + ROOT + 'institutions/niagara-college/"]').click();
+    const first = data.institutions.find(i => i.id === "niagara-college");
+    const enrol = page.locator('[data-research-measure="ministry-total"]');
+    await expect(enrol.locator('tr[data-period="2024-25"]')).toHaveAttribute("data-value", String(first.latest.total.n));
+    const csv = await enrol.locator('a[download]').getAttribute("href");
+    expect(csv).toMatch(/^\/data\/downloads\/postsecondary-research\//);
+    const csvResponse = await page.request.get(csv);
+    expect(csvResponse.ok()).toBe(true);
+    const text = await csvResponse.text();
+    expect(text).toContain("ontario_reference");
+    expect(text).toContain("college-enrol-2024-25");
+    expect(text).toContain(String(first.latest.total.n));
+    expect(text).toContain(String(expected));
+    const osap = page.locator('[data-research-measure="osap-rate"] a[download]');
+    const osapCsv = await (await page.request.get(await osap.getAttribute("href"))).text();
+    expect(osapCsv).toContain("osap-default-2021-colleges");
+    expect(osapCsv).not.toContain("osap-default-2023-colleges");
+  });
+
+  test("landscape and cybersecurity reconcile to current credit approvals " + (lang || "en"), async ({ page }) => {
+    const records = Object.values(approvals.colleges).flat().filter(r => !r.non_credit);
+    await page.goto(lang + ROOT + "landscape/");
+    const counts = page.locator('[data-research-measure="approval-credential"] tbody tr');
+    expect(await counts.evaluateAll(rows => rows.reduce((sum, row) => sum + Number(row.dataset.value), 0))).toBe(records.length);
+    await expect(page.locator('[data-research-measure="main-campus-city"]')).toHaveCount(2);
+    expect(await page.locator('[data-research-measure="main-campus-city"] tbody tr').evaluateAll(rows =>
+      rows.reduce((sum,row) => sum+Number(row.dataset.value),0))).toBe(data.institutions.length);
+    expect(await page.locator('[data-research-measure="main-campus-region"] tbody tr').evaluateAll(rows =>
+      rows.reduce((sum,row) => sum+Number(row.dataset.value),0))).toBe(data.institutions.length);
+    await page.goto(lang + ROOT + "cybersecurity/");
+    await expect(page.locator(".research-table tbody tr")).toHaveCount(records.filter(r => r.cip === "11.1003").length);
+    await page.goto(lang + ROOT + "earnings/");
+    const income = require("../../site/data/earnings.json").tables.two.cells["3"]["11"];
+    const field = page.locator('[data-research-measure="income-field-2-3"] tr[data-dimension="11"]');
+    await expect(field).toHaveAttribute("data-value", String(income.median));
+    const download = page.locator('[data-research-measure="income-field-2-3"] a[download]');
+    const csv = await (await page.request.get(await download.getAttribute("href"))).text();
+    expect(csv).toContain("sample_count");
+    expect(csv).toContain(String(income.median));
+    await page.goto(lang + ROOT + "dictionary/");
+    await expect(page.locator("dt").first()).toContainText("schema_version");
+  });
+}
+
+test("research remains available without scripts, with downloadable source data", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, acceptDownloads: true });
+  await page.goto(ROOT);
+  await expect(page.locator("[data-research-controls]")).toBeHidden();
+  const anchor = page.locator('[data-research-measure="ministry-total"] a[download]').first();
+  const [download] = await Promise.all([page.waitForEvent("download"), anchor.click()]);
+  expect(download.suggestedFilename()).toBe("ministry-total-college.csv");
+  await page.close();
+});

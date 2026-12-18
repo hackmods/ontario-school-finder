@@ -69,3 +69,56 @@ def test_approval_count_is_id_based_and_cybersecurity_is_exact_classification():
     assert [r["approval_id"] for r in research.cybersecurity_rows(rows)] == ["a", "b"]
     with pytest.raises(ValueError, match="Duplicate approval ID"):
         research.approval_counts(rows + [rows[0]], lambda r: r["credential"])
+
+def test_snapshot_changes_gate_and_replay():
+    source = {"id": "college-programs", "period": "2026-11", "cip_version": "2021"}
+    first = {"revision": 1, "source": source, "previous_checksums": None}
+    assert research.snapshot_change_groups(first, [first]) == []
+    second = {"revision": 2, "source": dict(source, period="2026-12"),
+              "previous_checksums": {"approvals": "abc"},
+              "changes": {"approvals": {"added": 1, "changed": 2, "returned": 0, "last_listed": 3}}}
+    groups = research.snapshot_change_groups(second, [first, second])
+    assert [r["value"] for r in groups[0]["rows"]] == [1, 2, 0, 3]
+    assert research.snapshot_change_groups(second, [first, second]) == groups
+    same_period = dict(second, source=source)
+    assert research.snapshot_change_groups(same_period, [first, same_period]) == []
+    incompatible = dict(second, source=dict(source, period="2026-12", cip_version="2026"))
+    assert research.snapshot_change_groups(incompatible, [first, incompatible]) == []
+
+
+def test_exports_are_static_same_origin_and_scoped(tmp_path):
+    sources = {"s": {"source_id": "s", "licence_status": "open", "url": "https://example.org/",
+                     "year": "2026", "retrieved": "2026-12-18", "licence": "Open"}}
+    section = research.group("sample", "Measure", "count", "college", "Total",
+                             [research.row("2026", "x", "Label", 5, "s")])
+    result = research.available_groups([section], sources, research.ROOT + "institutions/abc/", tmp_path)
+    href = result[0]["csv_url"]
+    assert href.startswith("/data/downloads/postsecondary-research/")
+    csv_file = tmp_path / href.lstrip("/")
+    with csv_file.open(encoding="utf-8-sig") as f:
+        value = next(csv.DictReader(f))
+    assert value["value"] == "5"
+    assert "data:" not in href
+
+def test_sector_totals_do_not_expose_complement():
+    members = [{"trend": [{"year": "2024-25", "total": count(50), "domestic": count(40),
+                            "international": count(10, "at_least")}]}]
+    assert research.sector_totals(members, "2024-25") == {
+        "total": 50, "domestic": None, "international": None}
+    members[0]["trend"][0]["international"] = count(10)
+    assert research.sector_totals(members, "2024-25") == {
+        "total": 50, "domestic": 40, "international": 10}
+
+
+def test_income_fields_use_verified_classification_title_fallback():
+    from types import SimpleNamespace
+    site = SimpleNamespace(earn={"quals": {"3": "Certificate"},
+        "tables": {"one": {"id": "source", "years_after": 2, "cohort": "2022",
+                           "measured": 2024, "cells": {"3": {
+                               "28": {"median": 42000, "n": 123, "why": None}}}}}},
+        cprog={"cip_titles": {"28": {"en": "Verified field", "fr": "Domaine vérifié"}}})
+    group = research.earnings_field_groups(site)[0]
+    obs = group["rows"][0]
+    assert obs["label"].endswith("28")
+    assert obs["value"] == 42000 and obs["sample_count"] == 123
+    assert obs["denominator"] is None

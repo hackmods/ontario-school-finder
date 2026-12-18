@@ -19,3 +19,8 @@
 @media (min-width:900px) { .research-institution-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (min-width:1280px) { .research-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:640px) { .research-list { columns:1; } .research-bar { grid-template-columns:minmax(65px,1fr) minmax(36px,1fr) minmax(55px,auto); } }
+.research-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:12px 0 18px; }
+.research-controls label { display:grid; gap:6px; font-size:.9rem; font-weight:650; min-width:0; }
+.research-controls :is(input,select) { width:100%; min-width:0; height:44px; border:1px solid var(--line); color:var(--ink); background:var(--surface); border-radius:var(--r-2); padding:8px 12px; font:inherit; }
+.research-controls p { grid-column:1/-1; margin:0; font-size:.9rem; color:var(--ink-2); }
+@media (min-width:768px) { .research-controls { grid-template-columns:minmax(0,2fr) minmax(0,1fr); } }
