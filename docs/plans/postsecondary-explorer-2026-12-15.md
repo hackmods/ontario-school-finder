@@ -243,4 +243,13 @@ The international directory uses the Ministry’s historical counts, including s
 
 Institution comparisons show location, available language information and links for admissions, fees and student services. Within a sector, comparable college indicators or university survey results appear with the matched Ontario reference and period. Mixed sectors show descriptive rows only. Approval comparisons retain the college, credential, field, APS and classification codes with the dated Ministry source and a reminder to verify delivery.
 
-Next is **4A, the careers pilot**.
+## Tiers 4–6 implementation · December 18, 2026
+
+The [draft implementation](https://github.com/hackmods/ontario-school-finder/pull/94) adds 61 indexed routes per language. The public-college inventory stays separate from other sectors.
+
+- **4A–4C.** Nursing and electrical pathways link to six matching approvals, the relevant authorities, observed field-to-job associations, [wages, outlooks and apprenticeship history](../ps-labour.md). The trade provider locator needs licensed campus-level evidence.
+- **4D.** The [sector pilot](../ps-pathways.md) covers the nine Indigenous Institutes, Ontario’s selected program subset, an archival campus search for career colleges, and links to adult learning and microcredentials. Current registration and campus outcomes await a dated, matched registry. Institute feedback remains open.
+- **5.** [Research](../postsecondary-research.md) adds provincial tables, 47 institution pages, the program landscape, a cybersecurity example, graduate earnings and a dictionary. It exports only permitted rows. Approval changes require a second comparable snapshot. Finance and application demand remain official source links while definitions and reuse terms are reviewed.
+- **6.** The [partner feed process](../partner-feeds.md) validates separate agreements, snapshots, reviewer evidence, corrections, freshness and revocation. The public guide works without any approved feed. All four pilot classes used synthetic data and published zero records.
+
+**Next operational steps.** Secure written terms and a sample from one college, rehearse acceptance and withdrawal in isolation, then establish the daily refresh and removal process before enabling public data. In parallel, confirm the career-college registration source, seek institute review, and recheck blocked catalogue links. No provider contact or sign-off has occurred.
