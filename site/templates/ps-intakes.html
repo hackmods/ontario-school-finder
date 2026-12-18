@@ -6,6 +6,7 @@
   <h1>{{ heading }}</h1>
   <p class="lede">{{ _("Selected programs for Ontario high school applicants. Check the official page for changes before you apply.") }}</p>
   <div class="chips">{% for row in offerings %}<a class="chip" href="#{{ row.id }}">{{ row.name }}</a>{% endfor %}
+    <a class="chip" href="{{ u('/postsecondary/partner-pathways/') }}#programs">{{ _("Transfer and admissions") }}</a>
     <a class="chip" href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a>
   </div>
   <span role="status" class="small" data-ps-message></span>

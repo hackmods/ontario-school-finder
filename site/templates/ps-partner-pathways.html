@@ -41,13 +41,13 @@
   {% set deliveries = {"in-person": _("In person"), "online": _("Online"), "hybrid": _("Hybrid"), "unknown": _("Delivery unknown")} %}
   {% set languages = {"en": _("English"), "fr": _("French"), "bilingual": _("English and French"), "other": _("Other language"), "unknown": _("Language unknown")} %}
   {% for category, rows in records.items() %}{% if rows %}
-    <h3>{{ labels[category] }}</h3>
+    <h3 hidden data-partner-heading="{{ category }}">{{ labels[category] }}</h3>
     {% if category != "transfers" %}<label hidden data-partner-filter><input type="checkbox" data-partner-available="{{ category }}"> {{ _("Show applications reported open") }}</label>{% endif %}
     <div class="partner-records" data-partner-group="{{ category }}">
     {% for row in rows %}
-      <article class="card" data-partner-row data-current="{{ 'yes' if row.current else 'no' }}"
+      <article class="card" data-partner-row hidden data-checked="{{ row.checked }}" data-current="{{ 'yes' if row.current else 'no' }}"
         data-valid="{{ row.effective_through }}" data-agreement="{{ row.agreement_expires }}" data-archive="{{ 'yes' if row.archive_allowed else 'no' }}"
-        data-open-from="{{ row.applications_from if row.status == 'open' else '' }}" data-open-to="{{ row.applications_until if row.status == 'open' else '' }}" {% if not row.archive_allowed %}hidden{% endif %}>
+        data-open-from="{{ row.applications_from if row.status == 'open' else '' }}" data-open-to="{{ row.applications_until if row.status == 'open' else '' }}">
         {% if category == "transfers" %}
           <h4>{{ row.origin.title[lang] }} → {{ row.receiving.title[lang] }}</h4>
           <p><a href="{{ u(row.origin.institution_path) }}">{{ row.origin.institution_name }}</a> → <a href="{{ u(row.receiving.institution_path) }}">{{ row.receiving.institution_name }}</a></p>
@@ -74,7 +74,7 @@
         <a href="{{ row.official_url }}" rel="noopener">{{ _("Official program information") }}</a>
       </article>
     {% endfor %}
-    <p class="note" data-partner-none hidden>{{ _("No current records match this filter. Check the official catalogues above.") }}</p>
+    <p class="note" role="status" data-partner-none hidden>{{ _("No current records match this filter. Check the official catalogues above.") }}</p>
     </div>
   {% endif %}{% endfor %}
   {% endif %}

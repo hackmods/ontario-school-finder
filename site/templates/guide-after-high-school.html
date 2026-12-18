@@ -11,7 +11,7 @@
 <p class="small guide-jump">{{ _("On this page:") }} <a href="#how-many">{{ _("how many go on") }}</a>{% if ladder %} · <a href="#earnings">{{ _("what graduates earn") }}</a>{% endif %}{% if appr %} · <a href="#apprenticeships">{{ _("apprenticeships") }}</a>{% endif %}{% if tuition %} · <a href="#costs">{{ _("tuition") }}</a>{% endif %} · <a href="#transfer">{{ _("transferring") }}</a></p>
 
 <h2 id="paths">{{ _("The paths") }}</h2>
-{% if has_programs %}<p><a href="{{ u('/postsecondary/supports/') }}">{{ _("Student support directory") }}</a> · <a href="{{ u('/postsecondary/international/') }}">{{ _("International student directory") }}</a></p>{% endif %}
+{% if has_programs %}<p><a href="{{ u('/postsecondary/careers/') }}">{{ _("Explore careers") }}</a> · <a href="{{ u('/postsecondary/supports/') }}">{{ _("Student support directory") }}</a> · <a href="{{ u('/postsecondary/international/') }}">{{ _("International student directory") }}</a></p>{% endif %}
 <ul>
   <li>{{ _h('<strong>College.</strong> Ontario has {n} public colleges. <a href="{url}">Each one, with its campuses and the figures Ontario publishes for it</a>.', n=n_college, url=u('/colleges-universities/') ~ '#colleges') }}</li>
   <li>{{ _h('<strong>University.</strong> Ontario has {n} public universities. <a href="{url}">Each one, with its campuses</a>.', n=n_univ, url=u('/colleges-universities/') ~ '#universities') }}</li>
@@ -66,6 +66,7 @@
 
 {% if ladder %}
 <h2 id="earnings">{{ _("What graduates earn, by credential") }}</h2>
+{% if has_programs %}<p><a href="{{ u('/postsecondary/research/earnings/') }}">{{ _("Graduate earnings by field") }}</a></p>{% endif %}
 <p>{{ _("The median employment income of Ontario graduates who reported employment income, two and ten years after they graduated, by the credential they earned. These are all Ontario graduates with that credential, in every field and at every institution, not those of any one school, college or university.") }}</p>
 <div class="table-wrap"><table class="ps-ladder">
   <caption class="visually-hidden">{{ _("Median employment income of Ontario graduates two and ten years after graduating, by credential") }}</caption>
@@ -80,6 +81,7 @@
 
 {% if appr %}
 <h2 id="apprenticeships">{{ _("Apprenticeships in Ontario, {year}", year=appr.year) }}</h2>
+{% if has_programs %}<p><a href="{{ u('/postsecondary/trades/') }}#trade-history">{{ _("Trade-group history") }}</a> · <a href="{{ u('/postsecondary/labour/') }}">{{ _("Wages and outlooks") }}</a></p>{% endif %}
 <p>{{ _("An apprenticeship is paid, on-the-job training in a skilled trade, with some classroom study, that ends in a certificate. The college and university figures above and below don’t cover it. Statistics Canada counts the apprenticeships Ontario registered, and the certificates it granted, in {year}.", year=appr.year) }}</p>
 <div class="table-wrap"><table class="ps-appr">
   <caption class="visually-hidden">{{ _("Apprenticeship registrations and certifications in Ontario, {year}", year=appr.year) }}</caption>
@@ -122,6 +124,7 @@
 
 <h2 id="transfer">{{ _("Can I transfer later?") }}</h2>
 {{ transfer_link() }}
+{% if has_programs %}<p><a href="{{ u('/postsecondary/partner-pathways/') }}#transfers">{{ _("Transfer and admissions") }}</a></p>{% endif %}
 
 <h2 id="sources">{{ _("Sources") }}</h2>
 <ul class="guide-sources">

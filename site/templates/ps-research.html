@@ -48,9 +48,12 @@
     </tr>
     {% endfor %}</tbody>
   </table></div>
+  {% if s.key.startswith('osap-') and s.exported < s.rows|length %}
+  <p class="small muted credit-line">{{ _("Source: OSAP default rates and Repayment Assistance Plan usage rates, Ontario Ministry of Colleges and Universities. © King’s Printer for Ontario. Reproduced for non-commercial use; the figures are shown as published.") }}</p>
+  {% endif %}
   <ul class="research-sources small">
     {% for src in s.sources %}
-    <li id="research-source-{{ index }}-{{ src.source_id }}"><a href="{{ src.landing or src.url }}">{{ src.title }}</a> · {{ src.year or src.release or src.retrieved|long_date }} · {{ _("Retrieved") }} {{ src.retrieved|long_date }} · <a href="{{ src.licence_url }}">{{ src.licence }}</a></li>
+    <li id="research-source-{{ index }}-{{ src.source_id }}"><a href="{{ src.landing or src.url }}">{{ src.title }}</a> · {{ src.year or src.release or src.retrieved|long_date }} · {{ _("Retrieved") }} {{ src.retrieved|long_date }} · <a href="{{ src.licence_url }}">{{ _(src.licence) }}</a></li>
     {% endfor %}
   </ul>
 </section>
@@ -88,6 +91,7 @@
         {% if 'all' in sections|map(attribute='sector')|list %}<option value="all">{{ _("All sectors together") }}</option>{% endif %}
       </select>
     </label>{% endif %}
+    <button class="btn btn-sm" id="research-reset" type="button">{{ _("Reset filters") }}</button>
     <p role="status" data-research-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No matches. Try another search.') }}"></p>
   </div>
   <p class="note">{{ _("The sources use different populations and periods. Compare only values in the same table and read its source definition.") }}</p>
@@ -95,6 +99,9 @@
     {% for s in sections %}{{ table(s, loop.index) }}{% endfor %}
   </div>
 </div></section>
+{% endif %}
+{% if not sections and not dictionary and programs is not defined %}
+<section class="block"><div class="wrap"><p class="note">{{ _("No research tables are available for this selection.") }} <a href="{{ u('/postsecondary/research/') }}">{{ _("Provincial overview") }}</a></p></div></section>
 {% endif %}
 {% if landscape and not has_changes %}
 <section class="block"><div class="wrap"><p class="note">{{ _("Approval changes will appear once a second comparable snapshot is reviewed. The first complete list establishes the baseline.") }}</p></div></section>
@@ -104,10 +111,11 @@
   <h2>{{ _("Current credit approvals") }} · {{ programs|length|num }}</h2>
   <p class="note">{{ _("A field classification does not establish current delivery or a cybersecurity occupation. Historical university enrolment is reported at broader field levels.") }}</p>
   <p class="small"><a href="{{ u('/postsecondary/fields/2021/11/') }}">{{ _("College fields of study") }}</a> · <a href="{{ u('/postsecondary/universities/fields/11/') }}">{{ _("Universities by field of study") }}</a></p>
-  <div class="table-wrap"><table class="research-table stack-table">
+  {% if programs %}<div class="table-wrap"><table class="research-table stack-table">
     <thead><tr><th scope="col">{{ _("Program") }}</th><th scope="col">{{ _("College") }}</th><th scope="col">{{ _("Credential") }}</th><th scope="col">{{ _("College code (APS)") }}</th></tr></thead>
     <tbody>{% for p in programs %}<tr><th scope="row"><a href="{{ u(p.path) }}">{{ p.title }}</a></th><td data-label="{{ _('College') }}">{{ p.college }}</td><td data-label="{{ _('Credential') }}">{{ p.cred.title }}</td><td data-label="{{ _('College code (APS)') }}">{{ p.aps }}</td></tr>{% endfor %}</tbody>
   </table></div>
+  {% else %}<p class="note">{{ _("No current credit approvals match this field.") }}</p>{% endif %}
   <p class="small muted">{{ _("Ministry approval list · {date}", date=program_date) }} · <a href="{{ source.url }}">{{ _("Source") }}</a></p>
 </div></section>
 {% endif %}

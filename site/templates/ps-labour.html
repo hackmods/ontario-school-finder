@@ -80,7 +80,7 @@
   {% endfor %}
   <section id="labour-sources" class="labour-section">
     <h2>{{ _("Sources and interpretation") }}</h2>
-    <p>{{ _("All three pilot files use NOC 2021. No historical NOC editions are combined. Wages and projections have different units and periods. Historical graduate earnings are available in the education guide.") }} <a href="{{ u('/guides/after-high-school/') }}">{{ _("After high school") }}</a></p>
+    <p>{{ _("All three pilot files use NOC 2021. No historical NOC editions are combined. Wages and projections have different units and periods. Historical graduate earnings are available in the education guide.") }} <a href="{{ u('/guides/after-high-school/') }}">{{ _("After high school") }}</a> · <a href="{{ u('/postsecondary/research/earnings/') }}">{{ _("Graduate earnings by field") }}</a></p>
     <ul class="labour-sources">
       {% for key, label in [('wages', _('ESDC wages')), ('outlook', _('ESDC three-year employment outlooks')), ('cops', _('Canadian Occupational Projection System'))] %}
       {% set src = labour.sources[key] %}

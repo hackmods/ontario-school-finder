@@ -17,7 +17,10 @@ for (const lang of ["", "/fr"]) {
     await page.locator("#research-sector").selectOption("");
     await page.locator("#research-q").fill("noSuchMeasure");
     await expect(page.locator(".research-measure:visible")).toHaveCount(0);
-    await page.locator("#research-q").clear();
+    await page.locator("#research-reset").click();
+    await expect(page.locator("#research-q")).toBeFocused();
+    await expect(page.locator("#research-q")).toHaveValue("");
+    await expect(page.locator(".research-measure:visible")).toHaveCount(await page.locator(".research-measure").count());
     for (const width of [375, 768, 1280, 1920, 2560]) {
       await page.setViewportSize({ width, height: 850 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
@@ -38,6 +41,8 @@ for (const lang of ["", "/fr"]) {
     expect(text).toContain("college-enrol-2024-25");
     expect(text).toContain(String(first.latest.total.n));
     expect(text).toContain(String(expected));
+    const credit = page.locator('[data-research-measure="osap-rate"] .credit-line');
+    await expect(credit).toContainText(lang ? "Imprimeur du Roi" : "King’s Printer");
     const osap = page.locator('[data-research-measure="osap-rate"] a[download]');
     const osapCsv = await (await page.request.get(await osap.getAttribute("href"))).text();
     expect(osapCsv).toContain("osap-default-2021-colleges");
@@ -113,3 +118,33 @@ test("research numbers stay on one line and align under their headings", async (
     }
   }
 });
+
+for (const prefix of ["", "/fr"]) {
+  test("profile, guide and download routes " + (prefix || "en"), async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    const root = prefix + "/postsecondary/";
+    const link = path => page.locator('main a[href="' + root + path + '"]').first();
+    for (const [sector, id] of [["college", "niagara-college"], ["university", "university-of-waterloo"]]) {
+      const profile = prefix + "/" + sector + "/" + id + "/";
+      await page.goto(profile);
+      await link("research/institutions/" + id + "/").click();
+      await expect(page.locator(".research-measure").first()).toBeVisible();
+      await page.locator('main a[href="' + profile + '"]').first().click();
+      await expect(page).toHaveURL(profile);
+    }
+    await page.goto(prefix + "/guides/after-high-school/");
+    for (const path of ["careers/", "research/earnings/", "trades/#trade-history", "labour/", "partner-pathways/#transfers"]) {
+      await expect(link(path)).toBeVisible();
+    }
+    await link("trades/#trade-history").click();
+    await expect(page.locator("#trade-history")).toBeVisible();
+    await page.goto(root + "intakes/");
+    await link("partner-pathways/#programs").click();
+    await expect(page.locator("#programs")).toBeVisible();
+    await page.goto(prefix + "/data/");
+    await expect(page.locator("#non-commercial")).toContainText(prefix ? "pages de recherche" : "research pages");
+    await link("research/dictionary/").click();
+    await expect(page.locator(".research-dictionary")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

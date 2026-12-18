@@ -3,7 +3,7 @@
   "Home": "Accueil",
   "Data": "Données",
   "Download the data": "Télécharger les données",
-  "Open data in, open data out. Everything on this site is available as CSV and JSON, with a source id on every row.": "Données ouvertes en entrée, données ouvertes en sortie. Tout ce qui figure sur ce site est offert en CSV et en JSON, avec un identifiant de source sur chaque ligne.",
+  "Download open data as CSV and JSON. Check the source and licence for each file.": "Téléchargez les données ouvertes en formats CSV et JSON. Consultez la source et la licence de chaque fichier.",
   "Data files": "Fichiers de données",
   "Licence and attribution": "Licence et attribution",
   "The CSV downloads come from data published under the <a href=\"https://www.ontario.ca/page/open-government-licence-ontario\" rel=\"noopener\">Open Government Licence – Ontario</a> (including EQAO’s open data, used under licence) and the <a href=\"https://www.statcan.gc.ca/en/reference/licence\" rel=\"noopener\">Statistics Canada Open Licence</a>. If you reuse these files, please keep the source ids and include the attribution text in the box.": "Les fichiers CSV proviennent de données publiées sous la <a href=\"https://www.ontario.ca/page/open-government-licence-ontario\" rel=\"noopener\">Licence du gouvernement ouvert – Ontario</a> (y compris les données ouvertes de l’OQRE, utilisées sous licence) et la <a href=\"https://www.statcan.gc.ca/en/reference/licence\" rel=\"noopener\">Licence ouverte de Statistique Canada</a>. Si vous réutilisez ces fichiers, conservez les identifiants de source et incluez le texte d’attribution de l’encadré. Ce texte reste en anglais, pour que vous puissiez le copier tel quel.",

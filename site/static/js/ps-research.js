@@ -20,6 +20,12 @@ if (controls) {
   };
   query.addEventListener("input", update);
   sector?.addEventListener("change", update);
+  controls.querySelector("#research-reset").addEventListener("click", () => {
+    query.value = "";
+    if (sector) sector.value = "";
+    update();
+    query.focus();
+  });
   controls.hidden = false;
   update();
 }
