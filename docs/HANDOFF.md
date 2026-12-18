@@ -3,7 +3,9 @@
 Start with [PLAYBOOK.md](PLAYBOOK.md): the standards, the sources already wired, the two-reader workflow for hand-read
 facts, the calculations this site makes, the traps that cost time, and the scripts worth knowing.
 
-State at the end of 2026-11-27: PRs #1–#30 merged. To deploy from the main checkout:
+**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). PR #94 is live. Recheck the two pilot intakes by December 23, 2026.
+
+### Publishing from the main checkout
 
 1. `caprover list` should show `captain-01`; if not, `caprover login -u https://captain.behind7proxies.com -n captain-01`
    (asks for the CapRover password; the CLI sign-in expires after a while).
@@ -11,22 +13,20 @@ State at the end of 2026-11-27: PRs #1–#30 merged. To deploy from the main che
 3. Check `https://ontarioschoolfinder.ca/build.json` shows the new build time and `/fr/` loads. `caprover deploy`
    can exit 0 after deploying nothing (an expired sign-in, a refused upload), so always check `build.json`.
 
-The built site is about 1.8 GB with the French pages; `deploy.sh` ships it as one `site.tar.xz` of about 55 MB
-(as `.tar.gz` it was 316 MB, which CapRover refused with 413). The repo is **public** with no licence (all rights
-reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (it
-passed on 2026-11-27). The browser suite also runs against production:
+The publisher packages the site with xz. The December 18 deployment archive was about 153 MB. An earlier 316 MB gzip archive was rejected with HTTP 413. The repo is **public** with no licence (all rights
+reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (last verified December 18, 2026). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
-## Postsecondary release and draft work · December 18, 2026
+## Postsecondary releases · December 18, 2026
 
 [PR #93](https://github.com/hackmods/ontario-school-finder/pull/93) merged at `397dfea`. The live build stamp matched `2026-12-18T10:23:06` and 25,454 pages. Both languages passed checks on six live routes each. At 320 × 568, the comparison picker kept the next choice and program label visible. Adding a third item, removing one, clearing the list and switching modes worked. Four served JS and CSS assets matched the release.
 
-[Draft PR #94](https://github.com/hackmods/ontario-school-finder/pull/94) is separate from that release. Its cached-data build generated 25,576 pages with 235 indexed postsecondary browse routes per language and 4,544 current credit approvals. All 3,502 strings had French entries. The final Python suite passed 782 tests and five subtests. The browser run passed 456 tests and skipped two optional external-link checks. The final export audit confirmed that both languages have 526 linked CSVs and 4,915 matching observations. The published methodology passed its check against all 52 dataset entries.
+[PR #94](https://github.com/hackmods/ontario-school-finder/pull/94) merged at `48e35bb` and shipped as `2026-12-18T16:35:43` with 25,576 pages. The merged build passed 782 Python tests and five subtests, 458 browser tests and all 3,517 translation checks. Two optional external-link checks were skipped. Production verification covered 32 routes and nine matching file hashes. See the [release record](plans/postsecondary-handoff-2026-12-18.md) for the export audit and refresh schedule.
 
 - [Pathways](ps-pathways.md) and [labour](ps-labour.md) document the evidence, publication boundaries and refresh owners. Maintain the career-college archive separately from current registration and seek institute feedback before expanding coverage.
 - [Research](postsecondary-research.md) documents each measure and its export rights. The next comparable Ministry release can activate approval changes. Independently verify the period, denominator and permission for any new finance or application data.
 - [Partner feeds](partner-feeds.md) covers private storage, validation, approval, expiry and removal. The four synthetic examples produced zero public rows. Obtain written terms and a reviewed sample before activation. ONTransfer and the Ontario Colleges portal still need a human link check.
-- Before release, review French wording and assistive-technology behaviour with human readers. The responsive checks include desktop numeric alignment and narrow screens. See [French research tables](../evidence/ps-research-fr-1280.png) and [mobile archive search](../evidence/ps-archive-390.png).
+- Human checks still open include reviewing French wording and assistive-technology behaviour with human readers. The responsive checks include desktop numeric alignment and narrow screens. See [French research tables](../evidence/ps-research-fr-1280.png) and [mobile archive search](../evidence/ps-archive-390.png).
 
 ## Postsecondary comparison (2026-12-17)
 
@@ -35,8 +35,6 @@ The final Tier 3 planning feature is the [comparison page](../site/templates/ps-
 The Tier 3E cached-data check passed 735 Python tests and 434 browser tests, with the two optional slow external-link checks skipped. The build produced 25,454 pages and 174 indexed browse pages per language. All 137 published graduate results and their provincial references matched in English and French. Three long program titles fit at 320–2560 px and rendered in Letter-size PDFs.
 
 PRs #90 and #91 merged in that order. For phone regressions check both languages at 320 px, including the first choice, Show more, the second choice, and the filtered directory jump. Measure the text of every option against the space inside its select. Page width alone misses clipped native fields. The #92 review build passed 735 Python and 436 browser tests using the verified data. Only the two optional external-link tests were skipped.
-
-The next planned package is **4A, the careers pilot**.
 
 ## Student services and international applicants (2026-12-17)
 

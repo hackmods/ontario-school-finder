@@ -94,7 +94,7 @@ From the repo root, activate the project environment. Check the Ministry list on
 
 - `pipeline/ps_discovery.py` defines the shared eligibility rule. The school proximity record names a permanent campus ID. A counted-with campus points at its parent by ID as well as by name. Historical campus headcounts stay on profiles.
 - `site/data/college-programs.json` retains the normalized and source credential, approval ID, source list month, full CIP, snapshot revision, changes and coverage. The public CSV retains non-credit rows with a credit flag. Only credit approvals enter the finder. The official [Ontario standards directory](https://www.ontario.ca/page/college-program-standards) is link-only pending reuse review.
-- `pipeline/ps_catalogue.py` writes `site/data/post-secondary-evidence.json` for maintainers. It records publisher versions and licences, checksums, permitted outputs, fee purposes and review dates, and enrolment observations. Its academic program groups begin with an individual approval and accept multiple approvals only with evidence of a shared identity. The optional offering, intake and classification relationships are empty without a reviewed source. No feed integration ships in this release.
+- `pipeline/ps_catalogue.py` writes `site/data/post-secondary-evidence.json` for maintainers. It records publisher versions and licences, checksums, permitted outputs, fee purposes and review dates, and enrolment observations. Its academic program groups begin with an individual approval and accept multiple approvals only with evidence of a shared identity. The optional offering, intake and classification relationships are empty without a reviewed source. The [partner guide and private feed process](partner-feeds.md) are separate. No real partner records were active at the December 18 release.
 - Ministry headcounts sum visible source cells. Suppressed components make an observed sum a lower bound. Fully suppressed, counted-with and unpublished values have separate reasons. The college workbook specifies full-time fall students. University figures are fall headcounts. PSIS counts fall program enrolments, and its independently rounded published totals are preserved.
 - The hub, field and credential lists, paged results and approval records are static HTML. Search loads the compact index on demand. The postsecondary shortlist uses `osf-ps-saved-v1` and stores only item keys and fallback labels. Its bilingual index loads on the shortlist page. Browser geolocation stays in memory. A blocked store disables persistence while browsing and official links remain usable.
 
@@ -149,12 +149,16 @@ file's spelling). After any refresh: `python -m pipeline.build`, `python site/ge
 `python -m pytest pipeline/tests/test_postsecondary.py pipeline/tests/test_ps_more.py` (the built-data gates
 need the fresh build).
 
-## Not listed yet (ready next steps)
+## Separate sectors and remaining coverage
 
-- **Indigenous Institutes** (Indigenous Institutes Act, 2017; the Indigenous Advanced Education and Skills Council
-  lists them). Six Nations Polytechnic is in the OSAP workbook and set aside in `ignore` for now.
-- **Private career colleges**: the Ministry's open list of registered private career colleges and their campuses.
+The [December 18 handoff](plans/postsecondary-handoff-2026-12-18.md) records the release and next reviews. Keep these populations separate from the 47 public colleges and universities.
+
+- **Indigenous Institutes** have a [directory](https://ontarioschoolfinder.ca/postsecondary/other-pathways/indigenous-institutes/) with nine institutions and a selected program list. Six Nations Polytechnic stays outside the public-college OSAP population.
+- **Career colleges** have a [2023 archive](https://ontarioschoolfinder.ca/postsecondary/other-pathways/career-colleges/). A dated registration match is still needed for current status and campus results.
+
+Remaining gaps include the following sites and institutions.
+
 - **School boards' adult and continuing education** sites.
 - **Dominican University College** had no 2024-25 enrolment and is set aside (`ignore`).
 
-The owner approved separate directories for Indigenous Institutes and career colleges in Tier 4. Other sectors still need a scope decision. Each needs its own terminology and evidence before publication.
+Additional sectors still need a scope decision, appropriate terminology and supporting evidence.

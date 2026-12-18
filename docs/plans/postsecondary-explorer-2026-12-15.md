@@ -195,7 +195,7 @@ Track permissions separately for storage, display and redistribution. Keep unkno
 
 ## 8. Implementation and release evidence
 
-The implementation is in [draft PR 80](https://github.com/hackmods/ontario-school-finder/pull/80). It covers Tiers 0–2 in one branch. The [English hub](../../evidence/ps-hub-1280.png) and [French diploma page](../../evidence/ps-approval-fr-390.png) show the two main entry points. Publication and external outreach remain separate.
+[PR #80](https://github.com/hackmods/ontario-school-finder/pull/80) shipped Tiers 0–2. This table records that initial snapshot. See the [December 18 handoff](postsecondary-handoff-2026-12-18.md) for the latest release and follow-ups. The [English hub](../../evidence/ps-hub-1280.png) and [French diploma page](../../evidence/ps-approval-fr-390.png) show the two main entry points. Publication and external outreach remain separate.
 
 | Check | Result on this candidate |
 |---|---|
@@ -245,7 +245,7 @@ Institution comparisons show location, available language information and links 
 
 ## Tiers 4–6 implementation · December 18, 2026
 
-The [draft implementation](https://github.com/hackmods/ontario-school-finder/pull/94) adds 61 indexed routes per language. The public-college inventory stays separate from other sectors.
+[PR #94](https://github.com/hackmods/ontario-school-finder/pull/94) shipped at `48e35bb` and added 61 indexed routes per language. The [production handoff](postsecondary-handoff-2026-12-18.md) records the final checks and maintenance queue. The public-college inventory stays separate from other sectors.
 
 - **4A–4C.** Nursing and electrical pathways link to six matching approvals, the relevant authorities, observed field-to-job associations, [wages, outlooks and apprenticeship history](../ps-labour.md). The trade provider locator needs licensed campus-level evidence.
 - **4D.** The [sector pilot](../ps-pathways.md) covers the nine Indigenous Institutes, Ontario’s selected program subset, an archival campus search for career colleges, and links to adult learning and microcredentials. Current registration and campus outcomes await a dated, matched registry. Institute feedback remains open.
