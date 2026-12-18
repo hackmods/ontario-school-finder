@@ -43,6 +43,7 @@ import family  # noqa: E402
 import i18n  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import explorer  # noqa: E402
+import ps_methodology  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402
@@ -363,6 +364,7 @@ class Site:
         self.meta = load(DATA / "meta.json")
         self.meta["data_updated_human"] = human_date(self.meta.get("data_updated"))
         self.sources = load(DATA / "sources.json")
+        ps_methodology.augment(self.meta, self.sources)
         self.index = load(DATA / "schools-index.json")
         self.boards_index = load(DATA / "boards-index.json")
         self.fsa_index = load(DATA / "fsa-index.json")
@@ -2077,7 +2079,7 @@ class Site:
             self.ps_index()
             self.ps_programs_page()
             if self.cprog:
-                self.explorer_paths = explorer.render(self)
+                self.explorer_paths = explorer.render(self, output_dir=DIST)
         self.first_nation_pages()
         self.guides()
         self.render("404.html", "404.html", title=_("Page not found"), page_kind="404", path="/404.html")
@@ -2276,6 +2278,8 @@ def main() -> int:
     (HERE / "i18n" / "missing-fr.txt").write_text("".join(m + "\n" for m in missing), encoding="utf-8")
     site.set_lang("en")
     copy_static_and_data()
+    for filename, records in (("meta.json", site.meta), ("sources.json", site.sources)):
+        (DIST / "data" / filename).write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (DIST / "static" / "og").mkdir(parents=True, exist_ok=True)
     (DIST / "static" / "og" / "manifest.json").write_text(json.dumps({"cards": site.cards}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     site.index_with_board_lists()

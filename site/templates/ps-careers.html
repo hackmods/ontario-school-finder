@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/ps-paths.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ intro }}</p>
+</div></div>
+<section class="block"><div class="wrap pathway">
+{% if careers %}
+  <div class="ps-split">
+  {% for key, item in careers.items() %}
+    <a class="card ps-route" href="{{ u(item.path) }}">
+      {{ icon("book" if key == "nursing" else "layers") }}
+      <h2>{{ item.title }} {{ icon("arrow") }}</h2><p>{{ item.intro }}</p>
+      <p class="small">{{ _("Occupation group") }} · {{ "CNP" if lang == "fr" else "NOC" }} 2021 · {{ item.noc }}</p>
+    </a>
+  {% endfor %}
+  </div>
+  <h2>{{ _("Before choosing a program") }}</h2>
+  <div class="ps-grid">
+    <article class="card"><h3>{{ _("Check the requirements") }}</h3>
+      <p>{{ _("Start with the regulator or trade authority. Ask whether the exact program, campus and dates meet its requirements.") }}</p>
+      <a href="{{ u('/postsecondary/trades/') }}">{{ _("Explore apprenticeships") }}</a>
+    </article>
+    <article class="card"><h3>{{ _("Check the labour market") }}</h3>
+      <p>{{ _("Compare pay and outlooks by region. The occupation group can include several jobs.") }}</p>
+      <a href="{{ u('/postsecondary/labour/') }}">{{ _("Wages and outlooks") }}</a>
+    </article>
+    <article class="card"><h3>{{ _("Explore other routes") }}</h3>
+      <p>{{ _("Check short courses, adult learning, Indigenous Institutes and career colleges separately.") }}</p>
+      <a href="{{ u('/postsecondary/other-pathways/') }}">{{ _("More ways to study") }}</a>
+    </article>
+  </div>
+{% else %}
+  {% set nursing = career == "nursing" %}
+  <div class="ps-split">
+    <article class="card">
+      <p class="eyebrow">{{ _("Ontario requirements") }}</p>
+      {% if nursing %}
+      <h2>{{ _("Check the practical nursing diploma") }}</h2>
+      <p>{{ _("The College of Nurses of Ontario (CNO) lists programs that meet its education requirement. You must also meet the other registration requirements.") }}</p>
+      <a href="{{ authority.url }}">{{ _("Check the CNO program list") }} {{ icon("ext") }}</a>
+      {% else %}
+      <h2>{{ _("Check trade 309A") }}</h2>
+      <p>{{ _("Skilled Trades Ontario lists the apprenticeship and certifying exam for this compulsory trade. Check your route with the trade authority before enrolling.") }}</p>
+      <a href="{{ authority.url }}">{{ _("Read the trade requirements") }} {{ icon("ext") }}</a>
+      {% if lang == "fr" %}<p><a href="{{ trade_directory }}">Répertoire des métiers en français</a></p>{% endif %}
+      <p><a href="{{ u('/postsecondary/trades/') }}#trade-309a">{{ _("Apprenticeship steps and history") }}</a></p>
+      {% endif %}
+      <p class="small muted">{{ _("Source checked") }} {{ authority.checked_on|long_date }}</p>
+    </article>
+    <article class="card" data-observation>
+      <p class="eyebrow">{{ _("Canada · 2021 Census") }}</p>
+      <h2>{{ _("Where graduates worked") }}</h2>
+      <p>{{ _("Among workers trained in this field, the following shares worked in this occupation group.") }}</p>
+      <p class="small">{{ "CPE" if lang == "fr" else "CIP" }} 2021 · {{ detail.cip }} → {{ "CNP" if lang == "fr" else "NOC" }} 2021 · {{ detail.noc }}</p>
+      <dl class="ps-record">
+        <div><dt>{{ _("Men") }}</dt><dd>{{ pct(detail.men) }}</dd></div>
+        <div><dt>{{ _("Women") }}</dt><dd>{{ pct(detail.women) if detail.women is not none else _("Not published") }}</dd></div>
+      </dl>
+      <p class="small">{{ _("Ages 25 to 34, employed May 2–8, 2021, with a Canadian college or CEGEP certificate or diploma of at least one year. These national figures cannot predict an individual job or a college’s results.") }}</p>
+      <a class="small" href="{{ detail.study.url }}">{{ _("Statistics Canada · Tables A.1 and A.2") }}</a>
+    </article>
+  </div>
+  <h2>{{ _("College programs to explore") }}</h2>
+  {% if nursing %}
+    <p>{{ _("These examples pair a Ministry diploma record with a college on the CNO list. The regulator lists the diploma by college, without the Ministry approval ID. Confirm your specific campus and intake. A certificate with a similar name is a different credential.") }}</p>
+  {% else %}
+    <p>{{ _("These electrical techniques certificates are suggestions for exploring the field. A college approval does not establish apprenticeship credit, a sponsor or a training location.") }}</p>
+  {% endif %}
+  <div class="ps-grid">
+  {% for example in detail.examples %}
+    {% set p = example.program %}
+    <article class="card" data-example="{{ p.approval_id }}">
+      <h3><a href="{{ u(p.path) }}">{{ p.title }}</a></h3>
+      <p><a href="{{ u('/college/' ~ p.college_id ~ '/') }}">{{ p.college }}</a></p>
+      <p class="small"><a href="{{ u(p.cred.path) }}">{{ p.cred.title }}</a> · APS {{ p.aps }}</p>
+      <a class="small" href="{{ u(p.family.path) }}">{{ p.field|wbr_slash }}</a>
+      {% if nursing %}<p class="small"><a href="{{ example.review.url }}">{{ _("CNO diploma listing checked") }} {{ example.review.checked_on|long_date }}</a></p>{% endif %}
+    </article>
+  {% else %}
+    <p>{{ _("No current example has a unique match. Check the authority’s list directly.") }}</p>
+  {% endfor %}
+  </div>
+  <p class="small muted"><a href="{{ source.url }}">{{ _("Ministry approval list · {date}", date=date) }}</a> · {{ _("Retrieved {date}", date=source.retrieved|long_date) }}</p>
+  <div class="ps-save">
+    <a class="btn btn-primary" href="{{ u('/postsecondary/labour/') }}#noc-{{ detail.noc }}">{{ _("Check regional pay and outlooks") }} {{ icon("arrow") }}</a>
+    <a href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a>
+    <a href="{{ u('/postsecondary/other-pathways/indigenous-institutes/') }}">{{ _("Indigenous Institutes") }}</a>
+  </div>
+{% endif %}
+</div></section>
+{% endblock %}

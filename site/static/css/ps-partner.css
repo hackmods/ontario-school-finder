@@ -1,0 +1,9 @@
+.partner-grid,.partner-records { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr)); }
+.partner-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%, 320px),1fr)); }
+.partner-guide ol { margin-bottom: 0; padding-left:1.25rem; }
+.partner-guide li + li { margin-top:.7rem; }
+.partner-guide h2,.partner-records h4 { margin-top:0; }
+.partner-records { margin:1rem 0 1.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%, 325px),1fr)); }
+.partner-records > article { overflow-wrap:anywhere; }
+.partner-records > .note { grid-column:1/-1; }
+[data-partner-filter] { display:inline-flex; gap:.5rem; align-items:center; }

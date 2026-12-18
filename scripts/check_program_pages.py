@@ -1,5 +1,6 @@
 """Check college approvals and university discovery against their separate source inventories."""
 from collections import Counter, defaultdict
+import csv
 from html import unescape
 import json
 import os
@@ -232,12 +233,19 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
             _exact(errors, f"{prefix}{path} approval links", _approval_links(_links(html)),
                    Counter(prefix + approval for approval in paths))
     browse = {HUB, HUB + "coverage/", HUB + "dates/", HUB + "intakes/", HUB + "costs/", HUB + "supports/", HUB + "international/", HUB + "compare/"}
+    additions = ("careers", "careers/practical-nursing", "careers/electrician", "labour", "trades",
+                 "other-pathways", "other-pathways/indigenous-institutes", "other-pathways/career-colleges",
+                 "partner-pathways", "research", "research/landscape", "research/dictionary",
+                 "research/earnings", "research/cybersecurity")
+    browse.update(HUB + path + "/" for path in additions)
+    browse.update(HUB + "research/institutions/" + iid + "/" for iid in institutions)
     for path in sorted(browse):
         if html := read(path):
             _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
             if path == HUB:
                 targets = {prefix + root for root in groups} | {prefix + HUB + p + "/" for p in (
-                    "coverage", "shortlist", "universities", "dates", "costs", "supports", "international", "compare")}
+                    "coverage", "shortlist", "universities", "dates", "costs", "supports", "international", "compare",
+                    "careers", "other-pathways", "partner-pathways", "research")}
                 if missing := targets - set(_links(html)):
                     errors.append(f"{prefix + HUB}: missing hub links {sorted(missing)}")
     if html := read(HUB + "shortlist/"):
@@ -298,6 +306,48 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
     return browse
 
 
+def _research_downloads(dist, sources):
+    """Check the actual static files, including orphaned exports from earlier builds."""
+    directory = dist / "data/downloads/postsecondary-research"
+    observations = {}
+    for lang, prefix in LANGUAGES.items():
+        root = directory / lang
+        files = {file.relative_to(root).as_posix(): file for file in root.rglob("*.csv")}
+        if not files:
+            raise ValueError(f"{lang}: no research downloads")
+        linked = set()
+        pages = dist / (prefix + HUB + "research").lstrip("/")
+        for page in pages.rglob("index.html"):
+            for url in _links(page.read_text(encoding="utf-8")):
+                if url.endswith(".csv"):
+                    linked.add(url.removeprefix(f"/data/downloads/postsecondary-research/{lang}/"))
+        if linked != files.keys():
+            raise ValueError(f"{lang}: missing or unlinked research downloads {sorted(linked ^ files.keys())[:5]}")
+        measurements = Counter()
+        for name, file in files.items():
+            with file.open(encoding="utf-8-sig", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            if not rows:
+                raise ValueError(f"Empty file: {name}")
+            for row in rows:
+                source = sources[row["source_id"]]
+                if (source.get("licence_status") != "open"
+                        or any(not row[key] or row[key] != source[key] for key in ("licence", "licence_url", "retrieved"))
+                        or row["source_url"] != (source.get("landing") or source["url"])
+                        or not row["source_version"] or row["source_version"] != str(source.get("release") or source.get("year"))
+                        or not row["period"]
+                        or (not row["value"] and not row["missing_reason"])):
+                    raise ValueError(f"{name}: check permission or metadata for {row['source_id']}")
+                if any(value.lstrip().startswith(("=", "+", "@", "-")) for value in row.values()):
+                    raise ValueError(f"{name}: unsafe spreadsheet cell")
+                # Localized column labels and ordering differ. Each observation must still agree.
+                measurements[name, tuple(row[k] for k in row if k not in ("dimension_label", "population"))] += 1
+        observations[lang] = measurements
+    if observations["en"] != observations["fr"]:
+        raise ValueError("Bilingual research CSV observations differ")
+    print(f"research downloads: {len(files)} files and {sum(measurements.values()):,} rows per language  ok")
+
+
 def _check_indexes(errors, dist, active, archived, credential_order):
     data_dir = dist / "data"
     search = json.loads((data_dir / "college-programs-index.json").read_text(encoding="utf-8"))
@@ -346,7 +396,7 @@ def _inventory(data):
 
 
 def check(root):
-    """Return whether all Tier 2 page checks passed, with a short report."""
+    """Check postsecondary routes, indexes, research exports and links."""
     dist = root / "site" / "dist"
     data_dir = root / "site" / "data"
     origin = os.environ.get("SITE_URL", "https://ontarioschoolfinder.ca").rstrip("/")
@@ -361,6 +411,7 @@ def check(root):
         for lang in LANGUAGES:
             browse = _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions,
                                      french if lang == "fr" else {}, data["source"], sources)
+        _research_downloads(dist, sources)
         _check_sitemaps(errors, dist, origin, set(active), browse)
         _check_indexes(errors, dist, active, archived, data["source"]["credential_order"])
     except (OSError, ValueError, KeyError, IndexError, ET.ParseError) as error:

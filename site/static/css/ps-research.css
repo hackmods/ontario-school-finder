@@ -1,0 +1,38 @@
+.research-intro,.research-dictionary { max-width: 78ch; }
+.research-institution-grid,.research-grid { display:grid; gap:16px; grid-template-columns:minmax(0,1fr); }
+.research-grid .research-measure { min-width:0; }
+.research-measure h3 { margin-top:0; }
+.research-list { columns:2; padding-left:18px; }
+.research-list li { padding:5px 0; break-inside:avoid; overflow-wrap:anywhere; }
+.research-sources { padding-left:20px; overflow-wrap:anywhere; }
+.research-table { width:100%; }
+.research-table thead th { white-space:normal; }
+.research-table :is(td,th) { overflow-wrap:normal; }
+.research-table tbody td:is(.n,:nth-child(2)) { white-space:nowrap; }
+.research-table tbody td.n .cell-note { white-space:normal; }
+.research-table tbody td > a.ref { white-space:normal; overflow-wrap:anywhere; }
+@media (max-width:840px) {
+  .research-table.stack-table thead { display:none; }
+  .research-table.stack-table :is(tbody,tr,th,td) { display:block; }
+  .research-table.stack-table tr { padding:12px 14px; border-bottom:1px solid var(--line); }
+  .research-table.stack-table tr :is(th,td) { border:0; text-align:left; padding:3px 0; white-space:normal; overflow-wrap:anywhere; }
+  .research-table.stack-table td[data-label]::before { content:attr(data-label) ": "; color:var(--ink-3); font-weight:600; font-size:.85rem; }
+  .research-table.stack-table td.n .cell-note { display:inline; text-align:left; }
+}
+.research-table .n { font-variant-numeric:tabular-nums; }
+.research-bars { display:grid; gap:7px; margin:16px 0; }
+.research-bar { display:grid; grid-template-columns:minmax(0,1fr) minmax(65px,3fr) 9ch; align-items:center; gap:8px; font-size:.88rem; }
+.research-bar > span { overflow-wrap:anywhere; }
+.research-bar b { white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }
+.research-track { height:.75rem; background:var(--line); border-radius:var(--r-2); }
+.research-track span { display:block; height:100%; border-radius:inherit; background:var(--brand); }
+.research-dictionary dd { margin-bottom:14px; overflow-wrap:anywhere; }
+.research-dictionary dt { font-weight:700; overflow-wrap:anywhere; }
+@media (min-width:900px) { .research-institution-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) { .research-list { columns:1; } .research-bar { grid-template-columns:minmax(65px,1fr) minmax(36px,1fr) 9ch; } }
+.research-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:12px 0 18px; }
+.research-controls label { display:grid; gap:6px; font-size:.9rem; font-weight:650; min-width:0; }
+.research-controls :is(input,select) { width:100%; min-width:0; height:44px; border:1px solid var(--line); color:var(--ink); background:var(--surface); border-radius:var(--r-2); padding:8px 12px; font:inherit; }
+#research-reset { justify-self:start; align-self:end; }
+.research-controls p { grid-column:1/-1; margin:0; font-size:.9rem; color:var(--ink-2); }
+@media (min-width:768px) { .research-controls { grid-template-columns:minmax(0,2fr) minmax(15rem,1fr) auto; } }

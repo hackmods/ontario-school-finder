@@ -876,3 +876,11 @@ The visitor chooses institutions or college program approvals and controls colum
 ### Phone layout review · 2026-12-17
 
 Keep short topic labels in the two directories and full service names on the destination links. Show the filtered count at the controls and offer a direct jump to the list. Comparison choices expand in groups of six in the page flow because a fixed-height picker clipped long titles. Keep the first selection visible by name and bring the controls and table headings into view after the second selection.
+
+## Postsecondary pathways and research · December 18, 2026
+
+- Occupation links use three distinct kinds of evidence. National field-to-job observations, Ontario professional requirements and editorial program suggestions answer different questions. Reverse links require the same unambiguous current approval used on the career page.
+- Keep Indigenous Institute records and the career-college archive outside the Ministry public-college totals. An archive ID alone cannot establish registration. Use the province’s own survey-population figure for each sector KPI.
+- Show source-specific populations and units beside the research tables. Compare only compatible periods. Empty values keep a reason. Open rows can be downloaded, while restricted sources remain display-only. Check the generated bilingual files during the build.
+- Full-width research tables keep multi-digit figures, dates and percentages intact. On narrow screens each cell carries its heading. The regression test measures numeric edges against column headings.
+- Provider permissions, audience, campus and term are independent. Keep approval and review material private. Only accepted rows within agreement scope can reach a public page. The application filter additionally checks the Ontario calendar date. Operators must rebuild after changes and withdraw expired publication rights promptly.

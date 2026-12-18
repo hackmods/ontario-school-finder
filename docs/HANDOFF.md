@@ -17,6 +17,17 @@ reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is th
 passed on 2026-11-27). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Postsecondary release and draft work · December 18, 2026
+
+[PR #93](https://github.com/hackmods/ontario-school-finder/pull/93) merged at `397dfea`. The live build stamp matched `2026-12-18T10:23:06` and 25,454 pages. Both languages passed checks on six live routes each. At 320 × 568, the comparison picker kept the next choice and program label visible. Adding a third item, removing one, clearing the list and switching modes worked. Four served JS and CSS assets matched the release.
+
+[Draft PR #94](https://github.com/hackmods/ontario-school-finder/pull/94) is separate from that release. Its cached-data build generated 25,576 pages with 235 indexed postsecondary browse routes per language and 4,544 current credit approvals. All 3,502 strings had French entries. The final Python suite passed 782 tests and five subtests. The browser run passed 456 tests and skipped two optional external-link checks. The final export audit confirmed that both languages have 526 linked CSVs and 4,915 matching observations. The published methodology passed its check against all 52 dataset entries.
+
+- [Pathways](ps-pathways.md) and [labour](ps-labour.md) document the evidence, publication boundaries and refresh owners. Maintain the career-college archive separately from current registration and seek institute feedback before expanding coverage.
+- [Research](postsecondary-research.md) documents each measure and its export rights. The next comparable Ministry release can activate approval changes. Independently verify the period, denominator and permission for any new finance or application data.
+- [Partner feeds](partner-feeds.md) covers private storage, validation, approval, expiry and removal. The four synthetic examples produced zero public rows. Obtain written terms and a reviewed sample before activation. ONTransfer and the Ontario Colleges portal still need a human link check.
+- Before release, review French wording and assistive-technology behaviour with human readers. The responsive checks include desktop numeric alignment and narrow screens. See [French research tables](../evidence/ps-research-fr-1280.png) and [mobile archive search](../evidence/ps-archive-390.png).
+
 ## Postsecondary comparison (2026-12-17)
 
 The final Tier 3 planning feature is the [comparison page](../site/templates/ps-compare.html). Test `?institutions=niagara-college,algonquin-college` and `?approvals=approval-003514,approval-001012` on both language routes. Keep the seven-element program index rows in sync with `ps-compare.js` and `programs.js`. Review source, period, cohort and sector definitions before adding a new measure. Run `tests/e2e/ps-comparison.spec.js` together with shortlist, alignment and guidance report tests. Screen-reader review, physical printing and French editorial review remain human checks.

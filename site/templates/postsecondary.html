@@ -344,6 +344,7 @@
   <div class="wrap">
     <h2>{{ _("Institutional data") }}</h2>
     <div class="chips">
+      {% if has_programs %}<a class="chip" href="{{ u('/postsecondary/research/institutions/' ~ inst.id ~ '/') }}">{{ _("Institution research") }}</a>{% endif %}
       <a class="chip" href="#students">{{ _("Enrolment") }}</a>
       {% if study %}<a class="chip" href="#study">{{ _("What students study") }}</a>{% endif %}
       {% if inst.osap %}<a class="chip" href="#osap">{{ _("Student loans") }}</a>{% endif %}

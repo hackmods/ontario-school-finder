@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/ps-partner.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1><p class="lede">{{ intro }}</p>
+  <div class="chips"><a class="chip" href="#programs">{{ _("Program intakes") }}</a><a class="chip" href="#transfers">{{ _("Transfer credit") }}</a><a class="chip" href="#learning">{{ _("Continuing education") }}</a></div>
+</div></div>
+<section class="block"><div class="wrap partner-grid">
+  <article class="card partner-guide" id="programs">
+    <h2>{{ _("Program intakes") }}</h2>
+    <p>{{ _("Check the program, campus, start date and application status for your applicant group.") }}</p>
+    <ol><li><a href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a> · <a href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a></li>
+      <li><a href="https://www.ontariocolleges.ca/" rel="noopener">ontariocolleges.ca</a> · <a href="https://ouinfo.ca/{% if lang == 'fr' %}fr/{% endif %}" rel="noopener">OUInfo</a></li>
+      <li><a href="{{ u('/postsecondary/intakes/') }}">{{ _("Program intakes and requirements") }}</a> · <a href="{{ u('/postsecondary/dates/') }}">{{ _("Application dates") }}</a></li></ol>
+  </article>
+  <article class="card partner-guide" id="transfers">
+    <h2>{{ _("Transfer credit") }}</h2>
+    <p>{{ _("Record your original program, intended destination, completed courses and grades before asking for a transfer assessment.") }}</p>
+    <ol><li><a href="https://www.ontransfer.ca/" rel="noopener">ONTransfer</a> · {{ _("Look for a pathway between the two programs.") }}</li>
+      <li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a> · {{ _("Ask the receiving institution about conditions, deadlines and required documents.") }}</li>
+      <li>{{ _("Request the receiving institution’s written decision before making plans based on credit or admission.") }}</li></ol>
+  </article>
+  <article class="card partner-guide" id="learning">
+    <h2>{{ _("Continuing education") }}</h2>
+    <p>{{ _("Explore shorter training and check delivery, prerequisites, fees and recognition with the institution.") }}</p>
+    <ol><li><a href="https://microlearnontario.ca/" rel="noopener">{{ _("Ontario Micro-credentials Portal") }}</a> · <a href="https://learnonline.ecampusontario.ca/" rel="noopener">{{ _("eCampusOntario Courses Portal") }}</a></li>
+      <li><a href="{{ u('/postsecondary/credentials/') }}">{{ _("Credentials") }}</a> · <a href="{{ u('/postsecondary/universities/non-degree/') }}">{{ _("Non-degree programs") }}</a></li>
+      <li><a href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a> · {{ _("Ask the provider about funding and registration deadlines.") }}</li></ol>
+  </article>
+</div></section>
+<section class="block"><div class="wrap">
+  <h2>{{ _("Verified partner information") }}</h2>
+  <p class="block-intro">{{ _("Coverage depends on the providers who supply reviewed records and authorize display. Check the official institution link before applying or requesting credit.") }}</p>
+  <noscript><p class="note">{{ _("Use the official links for current details. Date-sensitive partner information requires JavaScript.") }}</p></noscript>
+  {% set total = records.offerings|length + records.transfers|length + records.learning|length %}
+  {% if not total %}<p class="note" data-partner-empty>{{ _("There are currently no verified partner feed records. Use the catalogues and institution links above.") }}</p>{% else %}
+  {% set labels = {"offerings": _("Program intakes"), "transfers": _("Transfer credit"), "learning": _("Continuing education")} %}
+  {% set statuses = {"open": _("Open when checked"), "closed": _("Closed when checked"), "waitlisted": _("Waitlisted when checked"), "suspended": _("Suspended when checked"), "unknown": _("Status unknown")} %}
+  {% set audiences = {"domestic": _("Domestic applicants"), "international": _("International applicants"), "all": _("All applicant groups")} %}
+  {% set deliveries = {"in-person": _("In person"), "online": _("Online"), "hybrid": _("Hybrid"), "unknown": _("Delivery unknown")} %}
+  {% set languages = {"en": _("English"), "fr": _("French"), "bilingual": _("English and French"), "other": _("Other language"), "unknown": _("Language unknown")} %}
+  {% for category, rows in records.items() %}{% if rows %}
+    <h3 hidden data-partner-heading="{{ category }}">{{ labels[category] }}</h3>
+    {% if category != "transfers" %}<label hidden data-partner-filter><input type="checkbox" data-partner-available="{{ category }}"> {{ _("Show applications reported open") }}</label>{% endif %}
+    <div class="partner-records" data-partner-group="{{ category }}">
+    {% for row in rows %}
+      <article class="card" data-partner-row hidden data-checked="{{ row.checked }}" data-current="{{ 'yes' if row.current else 'no' }}"
+        data-valid="{{ row.effective_through }}" data-agreement="{{ row.agreement_expires }}" data-archive="{{ 'yes' if row.archive_allowed else 'no' }}"
+        data-open-from="{{ row.applications_from if row.status == 'open' else '' }}" data-open-to="{{ row.applications_until if row.status == 'open' else '' }}">
+        {% if category == "transfers" %}
+          <h4>{{ row.origin.title[lang] }} → {{ row.receiving.title[lang] }}</h4>
+          <p><a href="{{ u(row.origin.institution_path) }}">{{ row.origin.institution_name }}</a> → <a href="{{ u(row.receiving.institution_path) }}">{{ row.receiving.institution_name }}</a></p>
+          <div hidden data-partner-current>{% if row.current %}<p>{{ row.conditions[lang] }}</p><p>{{ _("Applicable from {date} through {end}", date=row.valid_from|long_date, end=row.valid_through|long_date) }}</p>{% endif %}</div>
+          <p><a href="{{ row.decision_url }}" rel="noopener">{{ _("Receiving institution’s decision information") }}</a></p>
+        {% else %}
+          <h4>{{ row.program.title[lang] }}</h4>
+          <p><a href="{{ u(row.program.institution_path) }}">{{ row.program.institution_name }}</a>{% if row.program.approval %} · <a href="{{ u('/colleges-universities/programs/' + row.program.approval + '/') }}">{{ _("Approval record") }}</a>{% endif %}</p>
+          <div hidden data-partner-current>{% if row.current %}
+            <p class="badge" data-partner-open hidden>{{ _("Application period reported open") }}</p>
+            <dl class="ps-record">
+              <div><dt>{{ _("Application status") }}</dt><dd>{{ statuses[row.status] }}</dd></div>
+              <div><dt>{{ _("Campus") }}</dt><dd>{{ row.campus_name or deliveries[row.delivery] }}</dd></div>
+              <div><dt>{{ _("Delivery") }}</dt><dd>{{ deliveries[row.delivery] }} · {{ languages[row.language] }}</dd></div>
+              <div><dt>{{ _("Applicant group") }}</dt><dd>{{ audiences[row.audience] }}</dd></div>
+              <div><dt>{{ _("Start date") }}</dt><dd>{{ row.starts|long_date }}</dd></div>
+              <div><dt>{{ _("Application dates") }}</dt><dd>{{ row.applications_from|long_date }} – {{ row.applications_until|long_date }}</dd></div>
+            </dl>
+            <p><strong>{{ _("Entry requirements") }}</strong> {{ row.admission[lang] }}</p>
+            <p><strong>{{ _("Fees and financial aid") }}</strong> {{ row.tuition[lang] }}</p>
+          {% endif %}</div>
+        {% endif %}
+        <p class="small muted">{{ _("Checked {date}", date=row.checked|long_date) }} · <span data-partner-recheck>{{ _("Check current information with the institution.") }}</span><span data-partner-current hidden>{{ _("Evidence valid through {date}", date=row.effective_through|long_date) }}</span></p>
+        <a href="{{ row.official_url }}" rel="noopener">{{ _("Official program information") }}</a>
+      </article>
+    {% endfor %}
+    <p class="note" role="status" data-partner-none hidden>{{ _("No current records match this filter. Check the official catalogues above.") }}</p>
+    </div>
+  {% endif %}{% endfor %}
+  {% endif %}
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/ps-partner.js') }}"></script>{% endblock %}

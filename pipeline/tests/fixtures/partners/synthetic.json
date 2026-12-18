@@ -1,0 +1,499 @@
+{
+  "institutions": {
+    "fixture-college": {
+      "id": "fixture-college",
+      "type": "college",
+      "name": "Fixture college",
+      "website": "https://college.example.invalid/",
+      "campuses": [
+        {
+          "campus_id": "campus-fixture-a",
+          "name": "Campus A",
+          "status": "open"
+        },
+        {
+          "campus_id": "campus-fixture-b",
+          "name": "Campus B",
+          "status": "open"
+        }
+      ]
+    },
+    "fixture-university": {
+      "id": "fixture-university",
+      "type": "university",
+      "name": "Fixture university",
+      "website": "https://university.example.invalid/",
+      "campuses": [
+        {
+          "campus_id": "campus-fixture-u",
+          "name": "Campus U",
+          "status": "open"
+        }
+      ]
+    }
+  },
+  "colleges": {
+    "fixture-college": [
+      {
+        "approval_id": "approval-fixture-a",
+        "non_credit": false
+      }
+    ]
+  },
+  "bundles": [
+    {
+      "agreement": {
+        "schema_version": 1,
+        "provider": "fixture-college",
+        "kind": "college",
+        "institutions": [
+          "fixture-college"
+        ],
+        "contract_ref": "SYNTHETIC TEST ONLY",
+        "contact": "fixture@example.invalid",
+        "removal": "Fixture withdrawal",
+        "effective": "2026-01-01",
+        "expires": "2028-01-01",
+        "cadence_days": 14,
+        "permissions": {
+          "storage": true,
+          "display": true,
+          "archive": true,
+          "export": false
+        },
+        "synthetic": true,
+        "source_domains": [
+          "college.example.invalid"
+        ]
+      },
+      "snapshot": {
+        "schema_version": 1,
+        "provider": "fixture-college",
+        "snapshot_id": "fixture-1",
+        "as_of": "2026-12-18",
+        "rows": [
+          {
+            "id": "001",
+            "valid_from": "2026-12-01",
+            "valid_through": "2027-01-01",
+            "official_url": "https://college.example.invalid/",
+            "program": {
+              "institution": "fixture-college",
+              "program_id": "001",
+              "approval": "approval-fixture-a",
+              "title": {
+                "en": "Example diploma",
+                "fr": "Diplôme fictif"
+              }
+            },
+            "campus": "campus-fixture-a",
+            "delivery": "in-person",
+            "language": "en",
+            "audience": "domestic",
+            "starts": "2027-09-01",
+            "applications_from": "2026-12-01",
+            "applications_until": "2027-08-01",
+            "status": "open",
+            "admission": {
+              "en": "Fixture entry",
+              "fr": "Admission fictive"
+            },
+            "tuition": {
+              "en": "Example tuition",
+              "fr": "Droits fictifs"
+            }
+          },
+          {
+            "id": "002",
+            "valid_from": "2026-12-01",
+            "valid_through": "2027-01-01",
+            "official_url": "https://college.example.invalid/",
+            "program": {
+              "institution": "fixture-college",
+              "program_id": "001",
+              "approval": "approval-fixture-a",
+              "title": {
+                "en": "Example diploma",
+                "fr": "Diplôme fictif"
+              }
+            },
+            "campus": "campus-fixture-a",
+            "delivery": "in-person",
+            "language": "en",
+            "audience": "international",
+            "starts": "2027-09-01",
+            "applications_from": "2026-12-01",
+            "applications_until": "2027-08-01",
+            "status": "closed",
+            "admission": {
+              "en": "Fixture entry",
+              "fr": "Admission fictive"
+            },
+            "tuition": {
+              "en": "Example tuition",
+              "fr": "Droits fictifs"
+            }
+          },
+          {
+            "id": "003",
+            "valid_from": "2026-12-01",
+            "valid_through": "2027-01-01",
+            "official_url": "https://college.example.invalid/",
+            "program": {
+              "institution": "fixture-college",
+              "program_id": "001",
+              "approval": "approval-fixture-a",
+              "title": {
+                "en": "Example diploma",
+                "fr": "Diplôme fictif"
+              }
+            },
+            "campus": "campus-fixture-b",
+            "delivery": "in-person",
+            "language": "en",
+            "audience": "domestic",
+            "starts": "2027-09-01",
+            "applications_from": "2026-12-01",
+            "applications_until": "2027-08-01",
+            "status": "waitlisted",
+            "admission": {
+              "en": "Fixture entry",
+              "fr": "Admission fictive"
+            },
+            "tuition": {
+              "en": "Example tuition",
+              "fr": "Droits fictifs"
+            }
+          },
+          {
+            "id": "004",
+            "valid_from": "2026-12-01",
+            "valid_through": "2026-12-15",
+            "official_url": "https://college.example.invalid/",
+            "program": {
+              "institution": "fixture-college",
+              "program_id": "001",
+              "approval": "approval-fixture-a",
+              "title": {
+                "en": "Example diploma",
+                "fr": "Diplôme fictif"
+              }
+            },
+            "campus": "campus-fixture-b",
+            "delivery": "in-person",
+            "language": "en",
+            "audience": "international",
+            "starts": "2027-09-01",
+            "applications_from": "2026-12-01",
+            "applications_until": "2027-08-01",
+            "status": "open",
+            "admission": {
+              "en": "Fixture entry",
+              "fr": "Admission fictive"
+            },
+            "tuition": {
+              "en": "Example tuition",
+              "fr": "Droits fictifs"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agreement": {
+        "schema_version": 1,
+        "provider": "fixture-university",
+        "kind": "university",
+        "institutions": [
+          "fixture-university"
+        ],
+        "contract_ref": "SYNTHETIC TEST ONLY",
+        "contact": "fixture@example.invalid",
+        "removal": "Fixture withdrawal",
+        "effective": "2026-01-01",
+        "expires": "2028-01-01",
+        "cadence_days": 14,
+        "permissions": {
+          "storage": true,
+          "display": true,
+          "archive": true,
+          "export": false
+        },
+        "synthetic": true,
+        "source_domains": [
+          "university.example.invalid"
+        ]
+      },
+      "snapshot": {
+        "schema_version": 1,
+        "provider": "fixture-university",
+        "snapshot_id": "fixture-1",
+        "as_of": "2026-12-18",
+        "rows": [
+          {
+            "id": "001",
+            "valid_from": "2026-12-01",
+            "valid_through": "2027-01-01",
+            "official_url": "https://university.example.invalid/",
+            "program": {
+              "institution": "fixture-university",
+              "program_id": "002",
+              "approval": null,
+              "title": {
+                "en": "Example degree",
+                "fr": "Grade fictif"
+              }
+            },
+            "campus": "campus-fixture-u",
+            "delivery": "in-person",
+            "language": "en",
+            "audience": "all",
+            "starts": "2027-09-01",
+            "applications_from": "2026-12-01",
+            "applications_until": "2027-08-01",
+            "status": "open",
+            "admission": {
+              "en": "Fixture entry",
+              "fr": "Admission fictive"
+            },
+            "tuition": {
+              "en": "Example tuition",
+              "fr": "Droits fictifs"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agreement": {
+        "schema_version": 1,
+        "provider": "fixture-transfer",
+        "kind": "transfer",
+        "institutions": [
+          "fixture-college",
+          "fixture-university"
+        ],
+        "contract_ref": "SYNTHETIC TEST ONLY",
+        "contact": "fixture@example.invalid",
+        "removal": "Fixture withdrawal",
+        "effective": "2026-01-01",
+        "expires": "2028-01-01",
+        "cadence_days": 14,
+        "permissions": {
+          "storage": true,
+          "display": true,
+          "archive": true,
+          "export": false
+        },
+        "synthetic": true,
+        "source_domains": [
+          "college.example.invalid",
+          "university.example.invalid"
+        ]
+      },
+      "snapshot": {
+        "schema_version": 1,
+        "provider": "fixture-transfer",
+        "snapshot_id": "fixture-1",
+        "as_of": "2026-12-18",
+        "rows": [
+          {
+            "id": "001",
+            "valid_from": "2026-12-01",
+            "valid_through": "2027-01-01",
+            "official_url": "https://college.example.invalid/",
+            "origin": {
+              "institution": "fixture-college",
+              "program_id": "001",
+              "approval": "approval-fixture-a",
+              "title": {
+                "en": "Example diploma",
+                "fr": "Diplôme fictif"
+              }
+            },
+            "receiving": {
+              "institution": "fixture-university",
+              "program_id": "002",
+              "approval": null,
+              "title": {
+                "en": "Example degree",
+                "fr": "Grade fictif"
+              }
+            },
+            "conditions": {
+              "en": "Ask the receiving institution for a decision.",
+              "fr": "Demandez une décision à l’établissement d’accueil."
+            },
+            "decision_url": "https://university.example.invalid/"
+          }
+        ]
+      }
+    },
+    {
+      "agreement": {
+        "schema_version": 1,
+        "provider": "fixture-lifelong",
+        "kind": "lifelong",
+        "institutions": [
+          "fixture-college"
+        ],
+        "contract_ref": "SYNTHETIC TEST ONLY",
+        "contact": "fixture@example.invalid",
+        "removal": "Fixture withdrawal",
+        "effective": "2026-01-01",
+        "expires": "2028-01-01",
+        "cadence_days": 14,
+        "permissions": {
+          "storage": true,
+          "display": true,
+          "archive": true,
+          "export": false
+        },
+        "synthetic": true,
+        "source_domains": [
+          "college.example.invalid"
+        ]
+      },
+      "snapshot": {
+        "schema_version": 1,
+        "provider": "fixture-lifelong",
+        "snapshot_id": "fixture-1",
+        "as_of": "2026-12-18",
+        "rows": [
+          {
+            "id": "001",
+            "valid_from": "2026-12-01",
+            "valid_through": "2027-01-01",
+            "official_url": "https://college.example.invalid/",
+            "program": {
+              "institution": "fixture-college",
+              "program_id": "003",
+              "approval": null,
+              "title": {
+                "en": "Example short course",
+                "fr": "Cours fictif"
+              }
+            },
+            "campus": "campus-fixture-a",
+            "delivery": "in-person",
+            "language": "en",
+            "audience": "all",
+            "starts": "2027-09-01",
+            "applications_from": "2026-12-01",
+            "applications_until": "2027-08-01",
+            "status": "open",
+            "admission": {
+              "en": "Fixture entry",
+              "fr": "Admission fictive"
+            },
+            "tuition": {
+              "en": "Example tuition",
+              "fr": "Droits fictifs"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "corrected": {
+    "schema_version": 1,
+    "provider": "fixture-college",
+    "snapshot_id": "fixture-2",
+    "as_of": "2026-12-19",
+    "rows": [
+      {
+        "id": "001",
+        "valid_from": "2026-12-01",
+        "valid_through": "2027-01-01",
+        "official_url": "https://college.example.invalid/",
+        "program": {
+          "institution": "fixture-college",
+          "program_id": "001",
+          "approval": "approval-fixture-a",
+          "title": {
+            "en": "Example diploma",
+            "fr": "Diplôme fictif"
+          }
+        },
+        "campus": "campus-fixture-a",
+        "delivery": "in-person",
+        "language": "en",
+        "audience": "domestic",
+        "starts": "2027-09-01",
+        "applications_from": "2026-12-01",
+        "applications_until": "2027-08-01",
+        "status": "closed",
+        "admission": {
+          "en": "Fixture entry",
+          "fr": "Admission fictive"
+        },
+        "tuition": {
+          "en": "Example tuition",
+          "fr": "Droits fictifs"
+        }
+      },
+      {
+        "id": "002",
+        "valid_from": "2026-12-01",
+        "valid_through": "2027-01-01",
+        "official_url": "https://college.example.invalid/",
+        "program": {
+          "institution": "fixture-college",
+          "program_id": "001",
+          "approval": "approval-fixture-a",
+          "title": {
+            "en": "Example diploma",
+            "fr": "Diplôme fictif"
+          }
+        },
+        "campus": "campus-fixture-a",
+        "delivery": "in-person",
+        "language": "en",
+        "audience": "international",
+        "starts": "2027-09-01",
+        "applications_from": "2026-12-01",
+        "applications_until": "2027-08-01",
+        "status": "closed",
+        "admission": {
+          "en": "Fixture entry",
+          "fr": "Admission fictive"
+        },
+        "tuition": {
+          "en": "Example tuition",
+          "fr": "Droits fictifs"
+        }
+      },
+      {
+        "id": "003",
+        "valid_from": "2026-12-01",
+        "valid_through": "2027-01-01",
+        "official_url": "https://college.example.invalid/",
+        "program": {
+          "institution": "fixture-college",
+          "program_id": "001",
+          "approval": "approval-fixture-a",
+          "title": {
+            "en": "Example diploma",
+            "fr": "Diplôme fictif"
+          }
+        },
+        "campus": "campus-fixture-b",
+        "delivery": "in-person",
+        "language": "en",
+        "audience": "domestic",
+        "starts": "2027-09-01",
+        "applications_from": "2026-12-01",
+        "applications_until": "2027-08-01",
+        "status": "waitlisted",
+        "admission": {
+          "en": "Fixture entry",
+          "fr": "Admission fictive"
+        },
+        "tuition": {
+          "en": "Example tuition",
+          "fr": "Droits fictifs"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/ps-research.css') }}">{% endblock %}
+{% macro value(n, unit, reason='') %}
+  {% if n is none %}<span class="cell-note">{% if reason == "suppressed" %}{{ _("Suppressed") }}{% elif reason == "incomplete_coverage" %}{{ _("Incomplete coverage") }}{% else %}{{ _("Not published") }}{% endif %}</span>
+  {% else %}{% if reason == "at_least" %}≥ {% endif %}{{ n|money if unit == "cad_2024" else n|num }}{% if unit == "percent" %}{{ pc }}{% endif %}{% endif %}
+{% endmacro %}
+{% macro table(s, index) %}
+<section class="card research-measure" id="measure-{{ index }}" data-research-measure="{{ s.key }}" data-sector="{{ s.sector }}">
+  <h3>{{ s.title }}</h3>
+  <p class="small muted">{{ s.scope }}{% if s.unit == 'cad_2024' %} · {{ _("2024 constant dollars") }}{% endif %}</p>
+  {% if s.intro %}<p class="research-intro">{{ s.intro }}</p>{% endif %}
+  {% if s.csv_url %}
+    <p><a class="btn btn-sm" download="{{ s.key }}-{{ s.sector }}{{ '-' ~ s.institution if s.institution else '' }}.csv" href="{{ s.csv_url }}">{{ _("Download CSV") }}</a>{% if s.exported < s.rows|length %} <span class="small muted">{{ _("Download includes open-licence rows only.") }}</span>{% endif %}</p>
+  {% else %}<p class="small muted">{{ _("Download unavailable under the recorded source terms.") }}</p>{% endif %}
+  {% if s.key == 'ministry-total' or s.key.startswith('earnings-') %}
+    {% set values = s.rows|selectattr('value', 'number')|map(attribute='value')|list %}{% set maximum = values|max if values else 0 %}
+    {% if maximum %}
+      <div class="research-bars" aria-hidden="true">
+        {% for r in s.rows if r.value is number %}
+          <div class="research-bar"><span>{{ r.period if s.key == 'ministry-total' else r.label }}</span><div class="research-track"><span style="width:{{ (r.value*100/maximum)|round(2) }}%"></span></div><b>{{ value(r.value,s.unit,r.missing) }}</b></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+  <div class="table-wrap"><table class="stack-table research-table">
+    <caption class="visually-hidden">{{ s.title }}</caption>
+    <thead><tr>
+      <th scope="col">{{ _("Measure or category") }}</th>
+      <th scope="col">{{ _("Period") }}</th>
+      {% if s.with_cohort %}<th scope="col">{{ _("Graduating cohort") }}</th>{% endif %}
+      <th scope="col" class="n">{{ _("Value") }}</th>
+      {% if s.with_reference %}<th scope="col" class="n">{{ _("Ontario reference") }}</th>{% endif %}
+      {% if s.with_denominator %}<th scope="col" class="n">{{ _("Published or reference count") }}</th>{% endif %}
+      {% if s.with_sample %}<th scope="col" class="n">{{ _("Sample count") }}</th>{% endif %}
+      <th scope="col">{{ _("Source") }}</th>
+    </tr></thead>
+    <tbody>{% for r in s.rows %}
+    <tr data-period="{{ r.period }}" data-value="{{ r.value if r.value is not none else '' }}" data-dimension="{{ r.dimension }}">
+      <th scope="row">{{ r.label|wbr_slash }}</th>
+      <td data-label="{{ _('Period') }}">{{ r.period or '—' }}</td>
+      {% if s.with_cohort %}<td data-label="{{ _('Graduating cohort') }}">{{ r.cohort or '—' }}</td>{% endif %}
+      <td class="n" data-label="{{ _('Value') }}">{{ value(r.value,s.unit,r.missing) }}</td>
+      {% if s.with_reference %}<td class="n" data-label="{{ _('Ontario reference') }}">{{ value(r.reference,s.unit) }}</td>{% endif %}
+      {% if s.with_denominator %}<td class="n" data-label="{{ _('Published or reference count') }}">{{ value(r.denominator,'count') }}</td>{% endif %}
+      {% if s.with_sample %}<td class="n" data-label="{{ _('Sample count') }}">{{ value(r.sample_count,'count') }}</td>{% endif %}
+      <td data-label="{{ _('Source') }}"><a class="ref" href="#research-source-{{ index }}-{{ r.source }}">{{ r.source }}</a></td>
+    </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% if s.key.startswith('osap-') and s.exported < s.rows|length %}
+  <p class="small muted credit-line">{{ _("Source: OSAP default rates and Repayment Assistance Plan usage rates, Ontario Ministry of Colleges and Universities. © King’s Printer for Ontario. Reproduced for non-commercial use; the figures are shown as published.") }}</p>
+  {% endif %}
+  <ul class="research-sources small">
+    {% for src in s.sources %}
+    <li id="research-source-{{ index }}-{{ src.source_id }}"><a href="{{ src.landing or src.url }}">{{ src.title }}</a> · {{ src.year or src.release or src.retrieved|long_date }} · {{ _("Retrieved") }} {{ src.retrieved|long_date }} · <a href="{{ src.licence_url }}">{{ _(src.licence) }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endmacro %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ intro }}</p>
+  <div class="chips">{% for item in nav %}<a class="chip" {% if item.path == current %}aria-current="page"{% endif %} href="{{ u(item.path) }}">{{ item.label }}</a>{% endfor %}</div>
+  {% if profile %}<p><a href="{{ u(profile) }}">{{ _("View institution profile") }}</a></p>{% endif %}
+</div></div>
+{% if institutions is defined %}
+<section class="block"><div class="wrap">
+  <h2>{{ _("Institution research") }}</h2>
+  <p>{{ _("Choose an institution to see its own observations beside the matching Ontario series.") }}</p>
+  <details class="doc-sec research-institution-picker"><summary>{{ _("Browse institutions") }} <span class="badge">{{ institutions|length|num }}</span></summary>
+  <div class="research-institution-grid">
+    {% for sector in ('college','university') %}
+      <div class="card"><h3>{{ _("Colleges") if sector == "college" else _("Universities") }}</h3>
+      <ul class="research-list">{% for i in institutions if i.sector == sector %}<li><a href="{{ u(i.path) }}">{{ i.name }}</a></li>{% endfor %}</ul></div>
+    {% endfor %}
+  </div></details>
+</div></section>
+{% endif %}
+{% if sections %}
+<section class="block" data-research-tables><div class="wrap">
+  <h2>{{ _("Research tables") }}</h2>
+  <div class="research-controls card" data-research-controls hidden>
+    <label>{{ _("Find a measure") }}<input type="search" id="research-q" autocomplete="off"></label>
+    {% if sections|map(attribute='sector')|unique|list|length > 1 %}
+    <label>{{ _("Institution type") }}
+      <select id="research-sector"><option value="">{{ _("All institutions") }}</option>
+        <option value="college">{{ _("Colleges") }}</option><option value="university">{{ _("Universities") }}</option>
+        {% if 'all' in sections|map(attribute='sector')|list %}<option value="all">{{ _("All sectors together") }}</option>{% endif %}
+      </select>
+    </label>{% endif %}
+    <button class="btn btn-sm" id="research-reset" type="button">{{ _("Reset filters") }}</button>
+    <p role="status" data-research-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No matches. Try another search.') }}"></p>
+  </div>
+  <p class="note">{{ _("The sources use different populations and periods. Compare only values in the same table and read its source definition.") }}</p>
+  <div class="research-grid">
+    {% for s in sections %}{{ table(s, loop.index) }}{% endfor %}
+  </div>
+</div></section>
+{% endif %}
+{% if not sections and not dictionary and programs is not defined %}
+<section class="block"><div class="wrap"><p class="note">{{ _("No research tables are available for this selection.") }} <a href="{{ u('/postsecondary/research/') }}">{{ _("Provincial overview") }}</a></p></div></section>
+{% endif %}
+{% if landscape and not has_changes %}
+<section class="block"><div class="wrap"><p class="note">{{ _("Approval changes will appear once a second comparable snapshot is reviewed. The first complete list establishes the baseline.") }}</p></div></section>
+{% endif %}
+{% if programs is defined %}
+<section class="block"><div class="wrap">
+  <h2>{{ _("Current credit approvals") }} · {{ programs|length|num }}</h2>
+  <p class="note">{{ _("A field classification does not establish current delivery or a cybersecurity occupation. Historical university enrolment is reported at broader field levels.") }}</p>
+  <p class="small"><a href="{{ u('/postsecondary/fields/2021/11/') }}">{{ _("College fields of study") }}</a> · <a href="{{ u('/postsecondary/universities/fields/11/') }}">{{ _("Universities by field of study") }}</a></p>
+  {% if programs %}<div class="table-wrap"><table class="research-table stack-table">
+    <thead><tr><th scope="col">{{ _("Program") }}</th><th scope="col">{{ _("College") }}</th><th scope="col">{{ _("Credential") }}</th><th scope="col">{{ _("College code (APS)") }}</th></tr></thead>
+    <tbody>{% for p in programs %}<tr><th scope="row"><a href="{{ u(p.path) }}">{{ p.title }}</a></th><td data-label="{{ _('College') }}">{{ p.college }}</td><td data-label="{{ _('Credential') }}">{{ p.cred.title }}</td><td data-label="{{ _('College code (APS)') }}">{{ p.aps }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="note">{{ _("No current credit approvals match this field.") }}</p>{% endif %}
+  <p class="small muted">{{ _("Ministry approval list · {date}", date=program_date) }} · <a href="{{ source.url }}">{{ _("Source") }}</a></p>
+</div></section>
+{% endif %}
+{% if dictionary %}
+<section class="block"><div class="wrap research-dictionary">
+  <h2>{{ _("CSV format") }}</h2>
+  <dl>
+    <dt>schema_version, measure, dimension, dimension_label</dt><dd>{{ _("Schema version, stable measure key, category code and translated label.") }}</dd>
+    <dt>sector, geography, institution_id, period, cohort, population</dt><dd>{{ _("Population, geography, institution ID where applicable, observation period and graduating cohort where reported.") }}</dd>
+    <dt>unit, value, ontario_reference</dt><dd>{{ _("Unit, observed value and compatible published or complete Ontario reference. Empty cells are unavailable.") }}</dd>
+    <dt>missing_reason, numerator, denominator, sample_count</dt><dd>{{ _("Missing reason, published numerators, denominators and sample counts when available.") }}</dd>
+    <dt>source_id, source_url, source_version, retrieved, licence, licence_url</dt><dd>{{ _("Source identifier, link, release or year, retrieval date and licence terms.") }}</dd>
+  </dl>
+  <h2>{{ _("Missing and suppressed values") }}</h2>
+  <ul>
+    <li><code>at_least</code> · {{ _("The published figure is a lower bound.") }}</li>
+    <li><code>suppressed</code> · {{ _("The source withholds the observation.") }}</li>
+    <li><code>incomplete_coverage</code> · {{ _("At least one institution lacks an exact observation for this total.") }}</li>
+    <li><code>not_published</code> · {{ _("The observation is unavailable in the source.") }}</li>
+  </ul>
+  <h2>{{ _("Scope and refresh") }}</h2>
+  <p>{{ _("Approval counts describe Ministry records, not seats. Institution geography uses main campuses. Enrolment, graduate records and historical earnings have separate source definitions.") }}</p>
+  <p>{{ _("Finance and admissions demand remain outside this release until source terms, fiscal periods, accounting basis and population definitions are validated. Approval changes require a second comparable snapshot.") }}</p>
+  <h2>{{ _("Further research on finance and admissions demand") }}</h2>
+  <ul>
+    <li><a href="https://www150.statcan.gc.ca/t1/tbl1/{{ lang }}/tv.action?pid=3710002801">{{ _("Statistics Canada college revenues") }}</a></li>
+    <li><a href="https://www150.statcan.gc.ca/t1/tbl1/{{ lang }}/tv.action?pid=3710002901">{{ _("Statistics Canada college expenditures") }}</a></li>
+    <li><a href="{{ 'https://fao-on.org/fr/rapport/governmentspendingtrends/' if lang == 'fr' else 'https://fao-on.org/en/report/governmentspendingtrends/' }}">{{ _("Financial Accountability Office sector spending trends") }}</a></li>
+    <li><a href="https://www.ouac.on.ca/statistics/">{{ _("OUAC application statistics (English)") }}</a></li>
+  </ul>
+  <p class="small muted">{{ _("Source links reviewed December 18, 2026. Application submissions, unique applicants, confirmations and enrolments are separate measures. The linked finance figures use a separate fiscal population.") }}</p>
+  <p><a href="{{ u('/methodology/') }}">{{ _("Methodology") }}</a> · <a href="{{ u('/postsecondary/coverage/') }}">{{ _("Coverage") }}</a></p>
+</div></section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{{ asset('js/ps-research.js') }}"></script>{% endblock %}

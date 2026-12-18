@@ -22,7 +22,7 @@ const date = di >= 0 ? rest[di + 1] : new Date().toISOString().slice(0, 10);
 // student-resources first.json second.json --date YYYY-MM-DD replaces the full reviewed snapshot.
 // Keep the two readings outside the public site. A rejected or missing second reading must be
 // resolved or removed from both inputs before writing the snapshot.
-if (kind === "student-resources" && list && rest[0]) {
+if (["student-resources", "career-sources", "sector-sources", "observed-sources"].includes(kind) && list && rest[0]) {
   const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
   const first = read(list), second = read(rest[0]);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !first.length || first.length !== second.length ||
@@ -41,13 +41,13 @@ if (kind === "student-resources" && list && rest[0]) {
     return { id, kind, url, read: date, read_by: "first reader", checked_on: date, checked_by: "second reader" };
   });
   links.sort((a, b) => a.id.localeCompare(b.id) || a.kind.localeCompare(b.kind));
-  const output = path.join(ROOT, "site/post-secondary/student-resources.json");
+  const output = path.join(ROOT, "site/post-secondary", kind + ".json");
   fs.writeFileSync(output, "[\n" + links.map((r) => " " + JSON.stringify(r)).join(",\n") + "\n]\n");
-  console.log("Wrote", links.length, "confirmed student resources");
+  console.log("Wrote", links.length, "confirmed", kind);
   process.exit(0);
 }
 if (!["fees", "campus-kpi", "university-links", "institution-links"].includes(kind) || !list) {
-  console.error("usage: node scripts/two-reader-merge.mjs fees|campus-kpi|institution-links|student-resources first.json [second.json] [--date YYYY-MM-DD]");
+  console.error("usage: node scripts/two-reader-merge.mjs fees|campus-kpi|institution-links|student-resources|career-sources|sector-sources|observed-sources first.json [second.json] [--date YYYY-MM-DD]");
   process.exit(2);
 }
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`--date must be YYYY-MM-DD, found ${date}`);

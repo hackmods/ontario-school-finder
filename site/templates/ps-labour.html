@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/ps-labour.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ description }}</p>
+  <div class="labour-nav">
+    {% for item in labour.occupations %}<a class="chip" href="#noc-{{ item.noc }}">{{ _("Practical nursing") if item.noc == '32101' else _("Electricians") }}</a>{% endfor %}
+    <a class="chip" href="{{ u('/postsecondary/trades/') }}">{{ _("Apprenticeships") }}</a>
+  </div>
+</div></div>
+<div class="block labour-context"><div class="wrap">
+  <p class="note">{{ _("Occupation figures describe workers in a National Occupational Classification (NOC 2021) group. They are neither graduate outcomes nor promises of a particular job or salary after a program.") }}</p>
+  {% for item in labour.occupations %}
+  {% set ontario = item.regions[1] %}
+  <section id="noc-{{ item.noc }}" class="labour-section">
+    <h2>{{ item.name_fr if lang == 'fr' else item.name }} <span class="small muted">{{ _("NOC 2021") }} · {{ item.noc }}</span></h2>
+    <p><a href="{{ u('/postsecondary/careers/' ~ ('practical-nursing' if item.noc == '32101' else 'electrician') ~ '/') }}">{{ _("Explore training and credentials") }}</a></p>
+    {% if item.noc == '72200' %}<p>{{ _("This occupation includes multiple electrical trades. Explore the specific 309A apprenticeship separately.") }} <a href="{{ u('/postsecondary/trades/') }}#trade-309a">{{ _("Electrician pathway") }}</a></p>{% endif %}
+    <div class="labour-cards">
+      <div class="card">
+        <h3>{{ _("Ontario median hourly wage") }}</h3>
+        <strong class="labour-stat">{{ ontario.median|num(2) }} {{ _("CAD/h") }}</strong>
+        <p>{{ _("Observed wages") }} · {{ ontario.period }} · {{ _("Ontario") }}</p>
+      </div>
+      <div class="card">
+        <h3>{{ _("Ontario employment outlook") }}</h3>
+        <strong class="labour-stat">{{ _(ontario.outlook) }}</strong>
+        <p>{{ labour.sources.outlook.period }} · {{ _("Ontario") }}</p>
+      </div>
+      <div class="card">
+        <h3>{{ _("Projected job openings in Canada") }}</h3>
+        <strong class="labour-stat">{{ item.projection.openings|num }}</strong>
+        <p>{{ labour.sources.cops.period }} · {{ _("Canada") }}</p>
+      </div>
+    </div>
+    <h3>{{ _("Wages by economic region") }}</h3>
+    <p>{{ _("Low, median and high wages are hourly amounts in Canadian dollars from the 2026 wage release. Each row provides its geographic coverage and underlying observation period.") }}</p>
+    <div class="table-wrap"><table class="labour-table stack-table">
+      <caption>{{ _("Observed wages, Canada and Ontario economic regions") }}</caption>
+      <thead><tr>
+        <th scope="col">{{ _("Geography") }}</th>
+        <th scope="col" class="n">{{ _("Low") }}</th>
+        <th scope="col" class="n">{{ _("Median") }}</th>
+        <th scope="col" class="n">{{ _("High") }}</th>
+        <th scope="col">{{ _("Period and survey") }}</th>
+      </tr></thead>
+      <tbody>{% for row in item.regions %}<tr data-wage-region="{{ row.region }}">
+        <th scope="row">{{ (row.name_fr if lang == 'fr' else row.name)|replace('--',' – ') }}</th>
+        {% if row.median is not none %}
+        <td class="n" data-label="{{ _('Low') }}">{{ row.low|num(2) }}</td><td class="n" data-label="{{ _('Median') }}">{{ row.median|num(2) }}</td><td class="n" data-label="{{ _('High') }}">{{ row.high|num(2) }}</td>
+        <td data-label="{{ _('Period and survey') }}">{{ row.period }} · {{ row.survey_fr if lang == 'fr' else row.survey }}</td>
+        {% else %}
+        {% for label in [_('Low'), _('Median'), _('High')] %}<td class="n" data-label="{{ label }}">—</td>{% endfor %}
+        <td data-label="{{ _('Period and survey') }}">{{ _("Not published due to data limitations. Use the Ontario estimate for provincial context.") }}</td>
+        {% endif %}
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    <h3>{{ _("Ontario outlooks by economic region") }}</h3>
+    <p>{{ _("These three-year ratings describe regional employment prospects for {period}. Check the source for updates.", period=labour.sources.outlook.period) }}</p>
+    <div class="table-wrap"><table class="labour-table stack-table">
+      <caption>{{ _("ESDC employment outlook ratings") }}</caption>
+      <thead><tr><th scope="col">{{ _("Geography") }}</th><th scope="col">{{ _("Employment outlook") }}</th></tr></thead>
+      <tbody>{% for row in item.regions if row.outlook is not none %}<tr data-outlook-region="{{ row.region }}"><th scope="row">{{ (row.name_fr if lang == 'fr' else row.name)|replace('--',' – ') }}</th><td data-label="{{ _('Employment outlook') }}">{{ _(row.outlook) }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <h3>{{ _("National projections, {period}", period=labour.sources.cops.period) }}</h3>
+    <p>{{ _("The Canadian Occupational Projection System models job openings and job seekers across Canada over a ten-year horizon. Ontario and regional forecasts use a separate source and time period.") }}</p>
+    <div class="table-wrap"><table class="labour-table stack-table">
+      <caption>{{ _("Canadian occupational projections") }}</caption>
+      <thead><tr><th scope="col">{{ _("Indicator") }}</th><th scope="col" class="n">{{ _("Canada") }}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">{{ _("Employment in 2025") }}</th><td class="n" data-label="{{ _('Canada') }}">{{ item.projection.employment|num }}</td></tr>
+        <tr><th scope="row">{{ _("Projected job openings") }}</th><td class="n" data-label="{{ _('Canada') }}">{{ item.projection.openings|num }}</td></tr>
+        <tr><th scope="row">{{ _("Projected job seekers") }}</th><td class="n" data-label="{{ _('Canada') }}">{{ item.projection.seekers|num }}</td></tr>
+        <tr><th scope="row">{{ _("Projected labour market condition") }}</th><td data-label="{{ _('Canada') }}">{{ _(item.projection.condition) }}</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  {% endfor %}
+  <section id="labour-sources" class="labour-section">
+    <h2>{{ _("Sources and interpretation") }}</h2>
+    <p>{{ _("All three pilot files use NOC 2021. No historical NOC editions are combined. Wages and projections have different units and periods. Historical graduate earnings are available in the education guide.") }} <a href="{{ u('/guides/after-high-school/') }}">{{ _("After high school") }}</a> · <a href="{{ u('/postsecondary/research/earnings/') }}">{{ _("Graduate earnings by field") }}</a></p>
+    <ul class="labour-sources">
+      {% for key, label in [('wages', _('ESDC wages')), ('outlook', _('ESDC three-year employment outlooks')), ('cops', _('Canadian Occupational Projection System'))] %}
+      {% set src = labour.sources[key] %}
+      <li><a href="{{ src.url }}" rel="noopener">{{ label }}</a> · {{ src.period }} · {{ _("Release date") }} {{ src.release }} · <a href="{{ src.download }}" rel="noopener">{{ _("Original dataset") }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="small muted">{{ _("Employment and Social Development Canada. Contains information licensed under the Open Government Licence – Canada.") }} <a href="{{ labour.license }}" rel="noopener">{{ _("Licence") }}</a></p>
+  </section>
+</div></div>
+{% endblock %}

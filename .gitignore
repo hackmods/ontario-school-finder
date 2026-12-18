@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 node_modules/
 pipeline/cache/
+/.partner-private/
 site/data/
 site/dist/
 test-results/
