@@ -1,0 +1,21 @@
+[
+ {"id":"aei","kind":"homepage","url":"https://aeipostsecondary.ca/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"aei","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"fnti","kind":"homepage","url":"https://www.fnti.net/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"fnti","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"iaesc","kind":"directory","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"iohahiio","kind":"homepage","url":"https://iohahiioeducationtraininginstitute.org/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"iohahiio","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"kenjgewin","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"micro","kind":"directory","url":"https://microlearnontario.ca/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"oshki","kind":"homepage","url":"https://www.oshki.ca/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"oshki","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"osttc","kind":"homepage","url":"https://osttc.com/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"osttc","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"registry","kind":"directory","url":"https://www.pcc.tcu.gov.on.ca/PARISSearchWeb/search.xhtml","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"seven-generations","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"shingwauk","kind":"homepage","url":"https://shingwauku.org/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"shingwauk","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"six-nations","kind":"homepage","url":"https://www.snpolytechnic.com/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"},
+ {"id":"six-nations","kind":"institute","url":"https://iaesc.ca/community/indigenous-institutes/","read":"2026-12-18","read_by":"first reader","checked_on":"2026-12-18","checked_by":"second reader"}
+]
