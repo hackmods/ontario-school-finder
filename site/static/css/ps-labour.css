@@ -1,0 +1,19 @@
+.labour-nav { display: flex; gap: .625rem; flex-wrap: wrap; margin-top: 1rem; }
+.labour-context .labour-section { margin: 2.5rem 0; scroll-margin-top: 1rem; }
+.labour-section h2 { max-width: 64rem; }
+.labour-section h3 { margin-top: 1.5rem; }
+.labour-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1rem 0; }
+.labour-cards .card { display: flex; flex-direction: column; padding: 1rem; min-width: 0; }
+.labour-cards h3, .labour-trade h3 { font-size: 1rem; margin: 0 0 .75rem; }
+.labour-stat { font-size: clamp(1.35rem, 2.5vw, 1.75rem); font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
+.labour-cards p { margin: .5rem 0 0; }
+.labour-table { width: 100%; }
+.labour-table caption { text-align: left; font-weight: 600; padding-block: .65rem; }
+.labour-table :is(th,td) { white-space: normal; vertical-align: top; overflow-wrap: anywhere; }
+.labour-table .n { text-align: right; font-variant-numeric: tabular-nums; }
+.labour-detail { margin: .65rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: var(--r-2); }
+.labour-detail summary { font-weight: 600; cursor: pointer; }
+.labour-trade { padding: 1rem; }
+.labour-trade .btn { white-space: normal; }
+.labour-sources { overflow-wrap: anywhere; }
+@media print { .labour-nav { display: none; } .labour-detail { break-inside: avoid; } }

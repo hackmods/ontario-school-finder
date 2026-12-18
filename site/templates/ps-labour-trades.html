@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_guidance-pathways.html" import high_school_pathways with context %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/ps-labour.css') }}">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ description }}</p>
+  <div class="labour-nav">
+    <a class="chip" href="#trade-309a">{{ _("Electrician pathway") }}</a>
+    <a class="chip" href="#trade-history">{{ _("Trade-group history") }}</a>
+    <a class="chip" href="#school-pathways">{{ _("High school pathways") }}</a>
+  </div>
+</div></div>
+<div class="block labour-context"><div class="wrap">
+  <section id="trade-309a" class="labour-section">
+    <h2>{{ _("Electrician – construction and maintenance") }} (309A)</h2>
+    <div class="card labour-trade">
+      <h3>{{ _("Training and certification") }}</h3>
+      <p>{{ _("Skilled Trades Ontario identifies 309A as a compulsory trade with an apprenticeship program and a certifying examination. The Interprovincial Red Seal title is Construction Electrician.") }}</p>
+      <p><a class="btn main" href="https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/" rel="noopener">{{ _("Official 309A trade requirements") }}</a></p>
+      {% if lang == 'fr' %}<p><a href="https://www.skilledtradesontario.ca/fr/renseignements-sur-les-metiers/" rel="noopener">{{ _("Skilled Trades Ontario trade list") }}</a></p>{% endif %}
+      <p class="small muted">{{ _("Trade information reviewed December 18, 2026. Confirm current requirements with the trade authority.") }}</p>
+      <p>{{ _("Applicants should consult the trade authority about apprenticeship registration, a sponsor, the examination and certification.") }}</p>
+      <p><a href="{{ u('/postsecondary/labour/') }}#noc-72200">{{ _("Electrician occupation data") }}</a> · {{ _("The NOC group is broader than this trade code.") }}</p>
+    </div>
+    <div class="note">
+      <h3>{{ _("Finding training") }}</h3>
+      <p>{{ _("No trade-by-campus training provider has been verified for this pilot. Ask Skilled Trades Ontario which training delivery agencies are approved for 309A and confirm your start date before enrolling.") }}</p>
+    </div>
+  </section>
+  <section id="trade-history" class="labour-section">
+    <h2>{{ _("Trade-group history") }} · {{ trades.years[0] }}–{{ trades.years[-1] }}</h2>
+    {% set last = trades.series[0].rows[-1] %}
+    <div class="labour-cards">
+      <div class="card"><h3>{{ _("Registrations") }}</h3><strong class="labour-stat">{{ last.registrations|num }}</strong><p>{{ _("All trades, Ontario") }} · {{ last.year }}</p></div>
+      <div class="card"><h3>{{ _("Certifications") }}</h3><strong class="labour-stat">{{ last.certifications|num }}</strong><p>{{ _("All trades, Ontario") }} · {{ last.year }}</p></div>
+    </div>
+    <p>{{ _("Registrations include apprentices already registered at the start of the year, new registrations and reinstatements. Certifications count records granted during each calendar year. Neither measure counts unique people or provides a completion rate.") }}</p>
+    <p class="small muted">{{ _("Statistics Canada randomly rounds each count to a multiple of three. Its major trade groups use NOC 2021 and do not directly identify individual Ontario trade codes or split Red Seal trades from other trades.") }}</p>
+    {% for group in trades.series %}
+    <details class="labour-detail" id="trade-group-{{ group.id }}"{% if group.id in [1, 6] %} open{% endif %}>
+      <summary>{{ _(group.name) }}</summary>
+      {% if group.id == 6 %}<p>{{ _("This broad statistical group covers electricians. It cannot establish the number of 309A apprentices or certificates.") }}</p>{% endif %}
+      <div class="table-wrap"><table class="labour-table stack-table">
+        <caption>{{ _(group.name) }} · {{ _("Ontario") }}</caption>
+        <thead><tr><th scope="col">{{ _("Year") }}</th><th scope="col" class="n">{{ _("Registrations") }}</th><th scope="col" class="n">{{ _("Certifications") }}</th></tr></thead>
+        <tbody>{% for row in group.rows %}<tr>
+          <th scope="row">{{ row.year }}</th>
+          <td class="n" data-label="{{ _('Registrations') }}">{% if row.registrations is not none %}{{ row.registrations|num }}{% else %}{{ _("Not published") }}{% endif %}</td>
+          <td class="n" data-label="{{ _('Certifications') }}">{% if row.certifications is not none %}{{ row.certifications|num }}{% else %}{{ _("Not published") }}{% endif %}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+    {% endfor %}
+    <p>{{ _("Sources") }} · <a href="{{ trades.sources[0].url }}" rel="noopener">{{ _("Registrations") }} (37-10-0219-01)</a> · <a href="{{ trades.sources[1].url }}" rel="noopener">{{ _("Certifications") }} (37-10-0220-01)</a>. {{ _("Statistics Canada Open Licence") }} <a href="{{ trades.license }}" rel="noopener">{{ _("Licence") }}</a>.</p>
+  </section>
+  <section id="school-pathways" class="labour-section">
+    <h2>{{ _("High school pathways") }}</h2>
+    {{ high_school_pathways() }}
+  </section>
+</div></div>
+{% endblock %}
