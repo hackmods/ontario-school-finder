@@ -62,7 +62,7 @@ for (const lang of ["", "/fr"]) {
   });
 
   test("mobile choices stay readable and the comparison comes into view " + (lang || "en"), async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
+    await page.setViewportSize({ width: 320, height: 568 });
     await page.goto(lang + route);
     const choices = page.locator("[data-add]");
     await expect(choices).toHaveCount(6);
@@ -73,11 +73,33 @@ for (const lang of ["", "/fr"]) {
     expect(await page.locator("#cmp-matches").evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
     await choices.first().click();
     await expect(page.locator("#cmp-status")).toContainText("Algoma");
+    await expect(choices.first()).toBeInViewport({ ratio: 1 });
     await choices.first().click();
     await expect(page.locator("#cmp-results")).toBeFocused();
     await expect(page.locator(".cmp-toolbar")).toBeInViewport({ ratio: 1 });
     await expect(page.locator("#cmp-results thead").first()).toBeInViewport({ ratio: 1 });
     await expect(page.locator("#cmp-results tbody tr").first()).toBeInViewport();
+
+    const search = page.locator("#cmp-search");
+    await page.locator("#cmp-browse").click();
+    await expect(search).toBeFocused();
+    await expect(choices.first()).toBeInViewport({ ratio: 1 });
+    await choices.first().press("Enter");
+    await page.locator("[data-remove]").first().click();
+    await expect(page.locator("#cmp-results")).toBeFocused();
+    await expect(page.locator("#cmp-results thead").first()).toBeInViewport({ ratio: 1 });
+    await page.locator("[data-remove]").first().click();
+    await expect(search).toBeFocused();
+    await expect(choices.first()).toBeInViewport({ ratio: 1 });
+    await page.locator("#cmp-clear").click();
+    await expect(choices.first()).toBeInViewport({ ratio: 1 });
+
+    await page.locator("#cmp-kind").selectOption("approvals");
+    await choices.first().click();
+    const label = lang ? "Programme, collège ou code" : "Program, college or code";
+    await expect(search).toHaveAccessibleName(label);
+    await expect(page.getByText(label, { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(choices.first()).toBeInViewport({ ratio: 1 });
   });
 
   test("approval IDs distinguish programs without institutional outcomes " + (lang || "en"), async ({ page }) => {
