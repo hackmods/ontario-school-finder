@@ -1,0 +1,1277 @@
+{
+  "geography": "Ontario",
+  "years": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "classification": "RAIS major trade groups, NOC 2021",
+  "license": "https://www.statcan.gc.ca/en/reference/licence",
+  "sources": [
+    {
+      "id": "statcan-37100219",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710021901",
+      "retrieved": "2026-12-18",
+      "sha256": "d228b384e1f776f7a75169f3623b3adac5d2cee66a9c7928ad4b967c6a395e35"
+    },
+    {
+      "id": "statcan-37100220",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710022001",
+      "retrieved": "2026-12-18",
+      "sha256": "413143e7d4fb427461186c138227a3924cfaef1b0690e02b4c88b941dafc5c98"
+    }
+  ],
+  "series": [
+    {
+      "id": 1,
+      "name": "Total major trade groups",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 91329,
+          "registrations_why": null,
+          "certifications": 5052,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 98184,
+          "registrations_why": null,
+          "certifications": 9273,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 106764,
+          "registrations_why": null,
+          "certifications": 8796,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 113166,
+          "registrations_why": null,
+          "certifications": 8751,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 121659,
+          "registrations_why": null,
+          "certifications": 8499,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 122346,
+          "registrations_why": null,
+          "certifications": 7854,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Automotive service",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 17196,
+          "registrations_why": null,
+          "certifications": 984,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 17784,
+          "registrations_why": null,
+          "certifications": 1950,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 18747,
+          "registrations_why": null,
+          "certifications": 1650,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 19260,
+          "registrations_why": null,
+          "certifications": 1638,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 20829,
+          "registrations_why": null,
+          "certifications": 1482,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 21645,
+          "registrations_why": null,
+          "certifications": 1428,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Carpenters",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 7071,
+          "registrations_why": null,
+          "certifications": 204,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 8043,
+          "registrations_why": null,
+          "certifications": 411,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 9135,
+          "registrations_why": null,
+          "certifications": 312,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 10161,
+          "registrations_why": null,
+          "certifications": 369,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 10887,
+          "registrations_why": null,
+          "certifications": 414,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 9420,
+          "registrations_why": null,
+          "certifications": 384,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Early childhood educators and assistants",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 3144,
+          "registrations_why": null,
+          "certifications": 222,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 3189,
+          "registrations_why": null,
+          "certifications": 405,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 3258,
+          "registrations_why": null,
+          "certifications": 342,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 3366,
+          "registrations_why": null,
+          "certifications": 309,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 3621,
+          "registrations_why": null,
+          "certifications": 213,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 3774,
+          "registrations_why": null,
+          "certifications": 204,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Community and social service workers",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 690,
+          "registrations_why": null,
+          "certifications": 30,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 777,
+          "registrations_why": null,
+          "certifications": 48,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 789,
+          "registrations_why": null,
+          "certifications": 45,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 831,
+          "registrations_why": null,
+          "certifications": 51,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 831,
+          "registrations_why": null,
+          "certifications": 27,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 894,
+          "registrations_why": null,
+          "certifications": 36,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Electricians",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 18204,
+          "registrations_why": null,
+          "certifications": 1203,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 19833,
+          "registrations_why": null,
+          "certifications": 2589,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 21585,
+          "registrations_why": null,
+          "certifications": 2562,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 22176,
+          "registrations_why": null,
+          "certifications": 2232,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 23808,
+          "registrations_why": null,
+          "certifications": 2079,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 23883,
+          "registrations_why": null,
+          "certifications": 1839,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Electronics and instrumentation",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 669,
+          "registrations_why": null,
+          "certifications": 21,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 654,
+          "registrations_why": null,
+          "certifications": 81,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 612,
+          "registrations_why": null,
+          "certifications": 84,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 576,
+          "registrations_why": null,
+          "certifications": 51,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 546,
+          "registrations_why": null,
+          "certifications": 24,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 537,
+          "registrations_why": null,
+          "certifications": 12,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Exterior finishing",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 1527,
+          "registrations_why": null,
+          "certifications": 42,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 1635,
+          "registrations_why": null,
+          "certifications": 72,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 1842,
+          "registrations_why": null,
+          "certifications": 57,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 2049,
+          "registrations_why": null,
+          "certifications": 54,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 2226,
+          "registrations_why": null,
+          "certifications": 45,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 2346,
+          "registrations_why": null,
+          "certifications": 36,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Food service",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 1536,
+          "registrations_why": null,
+          "certifications": 42,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 1524,
+          "registrations_why": null,
+          "certifications": 75,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 1623,
+          "registrations_why": null,
+          "certifications": 72,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 1668,
+          "registrations_why": null,
+          "certifications": 48,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 1740,
+          "registrations_why": null,
+          "certifications": 48,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 1809,
+          "registrations_why": null,
+          "certifications": 30,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Hairstylists and estheticians",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 4833,
+          "registrations_why": null,
+          "certifications": 423,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 4668,
+          "registrations_why": null,
+          "certifications": 228,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 5025,
+          "registrations_why": null,
+          "certifications": 381,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 5328,
+          "registrations_why": null,
+          "certifications": 531,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 5766,
+          "registrations_why": null,
+          "certifications": 627,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 5685,
+          "registrations_why": null,
+          "certifications": 537,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Heavy duty equipment mechanics",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 1815,
+          "registrations_why": null,
+          "certifications": 102,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 1956,
+          "registrations_why": null,
+          "certifications": 201,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 2139,
+          "registrations_why": null,
+          "certifications": 180,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 2220,
+          "registrations_why": null,
+          "certifications": 162,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 2406,
+          "registrations_why": null,
+          "certifications": 177,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 2448,
+          "registrations_why": null,
+          "certifications": 147,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Heavy equipment and crane operators",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 2643,
+          "registrations_why": null,
+          "certifications": 111,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 3114,
+          "registrations_why": null,
+          "certifications": 213,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 3306,
+          "registrations_why": null,
+          "certifications": 159,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 3699,
+          "registrations_why": null,
+          "certifications": 189,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 4002,
+          "registrations_why": null,
+          "certifications": 192,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 4329,
+          "registrations_why": null,
+          "certifications": 153,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Interior finishing",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 2565,
+          "registrations_why": null,
+          "certifications": 75,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 2790,
+          "registrations_why": null,
+          "certifications": 180,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 3042,
+          "registrations_why": null,
+          "certifications": 117,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 3489,
+          "registrations_why": null,
+          "certifications": 99,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 4098,
+          "registrations_why": null,
+          "certifications": 93,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 4020,
+          "registrations_why": null,
+          "certifications": 120,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Landscape and horticulture technicians and specialists",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 1107,
+          "registrations_why": null,
+          "certifications": 39,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 1218,
+          "registrations_why": null,
+          "certifications": 42,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 1329,
+          "registrations_why": null,
+          "certifications": 108,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 1374,
+          "registrations_why": null,
+          "certifications": 54,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 1497,
+          "registrations_why": null,
+          "certifications": 60,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 1533,
+          "registrations_why": null,
+          "certifications": 48,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Machinists",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 2457,
+          "registrations_why": null,
+          "certifications": 60,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 2499,
+          "registrations_why": null,
+          "certifications": 225,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 2562,
+          "registrations_why": null,
+          "certifications": 153,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 2514,
+          "registrations_why": null,
+          "certifications": 129,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 2568,
+          "registrations_why": null,
+          "certifications": 135,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 2460,
+          "registrations_why": null,
+          "certifications": 126,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Metal workers (other)",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 1926,
+          "registrations_why": null,
+          "certifications": 141,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 2178,
+          "registrations_why": null,
+          "certifications": 183,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 2454,
+          "registrations_why": null,
+          "certifications": 234,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 2619,
+          "registrations_why": null,
+          "certifications": 225,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 2694,
+          "registrations_why": null,
+          "certifications": 330,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 2640,
+          "registrations_why": null,
+          "certifications": 225,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Millwrights",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 4401,
+          "registrations_why": null,
+          "certifications": 267,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 4956,
+          "registrations_why": null,
+          "certifications": 642,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 5673,
+          "registrations_why": null,
+          "certifications": 570,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 6444,
+          "registrations_why": null,
+          "certifications": 675,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 6948,
+          "registrations_why": null,
+          "certifications": 444,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 7029,
+          "registrations_why": null,
+          "certifications": 516,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Oil and gas well drillers, servicers, testers and related workers",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": null,
+          "registrations_why": "not_available",
+          "certifications": null,
+          "certifications_why": "not_available"
+        },
+        {
+          "year": "2021",
+          "registrations": null,
+          "registrations_why": "not_available",
+          "certifications": null,
+          "certifications_why": "not_available"
+        },
+        {
+          "year": "2022",
+          "registrations": null,
+          "registrations_why": "not_available",
+          "certifications": null,
+          "certifications_why": "not_available"
+        },
+        {
+          "year": "2023",
+          "registrations": null,
+          "registrations_why": "not_available",
+          "certifications": null,
+          "certifications_why": "not_available"
+        },
+        {
+          "year": "2024",
+          "registrations": null,
+          "registrations_why": "not_available",
+          "certifications": null,
+          "certifications_why": "not_available"
+        },
+        {
+          "year": "2025",
+          "registrations": null,
+          "registrations_why": "not_available",
+          "certifications": null,
+          "certifications_why": "not_available"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Plumbers, pipefitters and steamfitters",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 8220,
+          "registrations_why": null,
+          "certifications": 480,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 9315,
+          "registrations_why": null,
+          "certifications": 870,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 10410,
+          "registrations_why": null,
+          "certifications": 822,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 11106,
+          "registrations_why": null,
+          "certifications": 879,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 11868,
+          "registrations_why": null,
+          "certifications": 960,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 12126,
+          "registrations_why": null,
+          "certifications": 939,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Refrigeration and air conditioning mechanics",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 3612,
+          "registrations_why": null,
+          "certifications": 222,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 3912,
+          "registrations_why": null,
+          "certifications": 297,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 4290,
+          "registrations_why": null,
+          "certifications": 375,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 4626,
+          "registrations_why": null,
+          "certifications": 447,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 4986,
+          "registrations_why": null,
+          "certifications": 537,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 5049,
+          "registrations_why": null,
+          "certifications": 468,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Sheet metal workers",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 2850,
+          "registrations_why": null,
+          "certifications": 123,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 3123,
+          "registrations_why": null,
+          "certifications": 267,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 3342,
+          "registrations_why": null,
+          "certifications": 336,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 3423,
+          "registrations_why": null,
+          "certifications": 300,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 3615,
+          "registrations_why": null,
+          "certifications": 276,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 3669,
+          "registrations_why": null,
+          "certifications": 270,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "User support technicians",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 75,
+          "registrations_why": null,
+          "certifications": null,
+          "certifications_why": "not_available"
+        },
+        {
+          "year": "2021",
+          "registrations": 120,
+          "registrations_why": null,
+          "certifications": 3,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 186,
+          "registrations_why": null,
+          "certifications": null,
+          "certifications_why": "not_available"
+        },
+        {
+          "year": "2023",
+          "registrations": 183,
+          "registrations_why": null,
+          "certifications": 21,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 186,
+          "registrations_why": null,
+          "certifications": 27,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 180,
+          "registrations_why": null,
+          "certifications": 42,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Welders",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 1155,
+          "registrations_why": null,
+          "certifications": 45,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 1203,
+          "registrations_why": null,
+          "certifications": 90,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 1425,
+          "registrations_why": null,
+          "certifications": 66,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 1587,
+          "registrations_why": null,
+          "certifications": 63,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 1833,
+          "registrations_why": null,
+          "certifications": 51,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 1992,
+          "registrations_why": null,
+          "certifications": 60,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Stationary engineers and power plant operators",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 111,
+          "registrations_why": null,
+          "certifications": 21,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 84,
+          "registrations_why": null,
+          "certifications": 15,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 72,
+          "registrations_why": null,
+          "certifications": 9,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 72,
+          "registrations_why": null,
+          "certifications": 6,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 72,
+          "registrations_why": null,
+          "certifications": 6,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 72,
+          "registrations_why": null,
+          "certifications": null,
+          "certifications_why": "not_available"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Construction workers (other)",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 1893,
+          "registrations_why": null,
+          "certifications": 84,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 2148,
+          "registrations_why": null,
+          "certifications": 108,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 2448,
+          "registrations_why": null,
+          "certifications": 87,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 2844,
+          "registrations_why": null,
+          "certifications": 141,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 3120,
+          "registrations_why": null,
+          "certifications": 165,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 3279,
+          "registrations_why": null,
+          "certifications": 123,
+          "certifications_why": null
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Other major trade groups",
+      "rows": [
+        {
+          "year": "2020",
+          "registrations": 1623,
+          "registrations_why": null,
+          "certifications": 111,
+          "certifications_why": null
+        },
+        {
+          "year": "2021",
+          "registrations": 1458,
+          "registrations_why": null,
+          "certifications": 84,
+          "certifications_why": null
+        },
+        {
+          "year": "2022",
+          "registrations": 1476,
+          "registrations_why": null,
+          "certifications": 78,
+          "certifications_why": null
+        },
+        {
+          "year": "2023",
+          "registrations": 1542,
+          "registrations_why": null,
+          "certifications": 87,
+          "certifications_why": null
+        },
+        {
+          "year": "2024",
+          "registrations": 1506,
+          "registrations_why": null,
+          "certifications": 93,
+          "certifications_why": null
+        },
+        {
+          "year": "2025",
+          "registrations": 1527,
+          "registrations_why": null,
+          "certifications": 111,
+          "certifications_why": null
+        }
+      ]
+    }
+  ]
+}
