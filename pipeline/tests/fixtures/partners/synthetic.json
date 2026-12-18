@@ -61,7 +61,10 @@
           "archive": true,
           "export": false
         },
-        "synthetic": true
+        "synthetic": true,
+        "source_domains": [
+          "college.example.invalid"
+        ]
       },
       "snapshot": {
         "schema_version": 1,
@@ -216,7 +219,10 @@
           "archive": true,
           "export": false
         },
-        "synthetic": true
+        "synthetic": true,
+        "source_domains": [
+          "university.example.invalid"
+        ]
       },
       "snapshot": {
         "schema_version": 1,
@@ -279,7 +285,11 @@
           "archive": true,
           "export": false
         },
-        "synthetic": true
+        "synthetic": true,
+        "source_domains": [
+          "college.example.invalid",
+          "university.example.invalid"
+        ]
       },
       "snapshot": {
         "schema_version": 1,
@@ -339,7 +349,10 @@
           "archive": true,
           "export": false
         },
-        "synthetic": true
+        "synthetic": true,
+        "source_domains": [
+          "college.example.invalid"
+        ]
       },
       "snapshot": {
         "schema_version": 1,

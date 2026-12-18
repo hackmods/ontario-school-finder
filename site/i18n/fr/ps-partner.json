@@ -27,7 +27,6 @@
   "Other language": "Autre langue",
   "Language unknown": "Langue inconnue",
   "Show applications reported open": "Afficher les demandes indiquées comme ouvertes",
-  "Applicable from {date}": "Applicable à compter du {date}",
   "Receiving institution’s decision information": "Renseignements sur la décision de l’établissement d’accueil",
   "Approval record": "Fiche d’approbation",
   "Application period reported open": "Période de demande indiquée comme ouverte",
@@ -37,5 +36,8 @@
   "Check current information with the institution.": "Vérifiez les renseignements actuels auprès de l’établissement.",
   "Evidence valid through {date}": "Renseignements valides jusqu’au {date}",
   "Official program information": "Renseignements officiels sur le programme",
-  "No current records match this filter. Check the official catalogues above.": "Aucun dossier actuel ne correspond à ce filtre. Consultez les catalogues officiels ci-dessus."
+  "No current records match this filter. Check the official catalogues above.": "Aucun dossier actuel ne correspond à ce filtre. Consultez les catalogues officiels ci-dessus.",
+  "Use the official links for current details. Date-sensitive partner information requires JavaScript.": "Consultez les liens officiels pour les renseignements actuels. Les renseignements datés des partenaires nécessitent JavaScript.",
+  "eCampusOntario Courses Portal": "Portail de cours d’eCampusOntario",
+  "Applicable from {date} through {end}": "Applicable du {date} au {end}"
 }

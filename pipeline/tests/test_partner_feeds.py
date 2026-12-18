@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 
 from pipeline.partner_feeds import (
-    PartnerError, accept, changes, project, public_records, read, review_payload,
-    revoke, validate_snapshot, write_atomic,
+    PartnerError, accept, changes, identity_hash, project, provider_lock, public_records,
+    read, review_payload, revoke, snapshot_hash, validate_snapshot, write_atomic,
 )
 
 
@@ -45,7 +45,8 @@ def test_all_four_provider_classes_validate_and_synthetic_cannot_publish(sample,
         a, s = item["agreement"], item["snapshot"]
         validate_snapshot(a, s, *sources(sample))
         item["review"] = review(a, s)
-        item["ledger"] = {}
+        item["ledger"] = {row["id"]: identity_hash(a["kind"], row) for row in s["rows"]}
+        item["snapshots"] = {s["snapshot_id"]: snapshot_hash(s)}
         assert project(item, *sources(sample), TODAY) == []
         with pytest.raises(PartnerError, match="synthetic"):
             accept(a, s, item["review"], *sources(sample), tmp_path, TODAY)
@@ -162,3 +163,80 @@ def test_stable_identity_is_retained_across_removal(sample, tmp_path):
     reappear["rows"].append(row)
     with pytest.raises(PartnerError, match="historical stable ID"):
         accept(a, reappear, review(a, reappear, next_day), *sources(sample), tmp_path, next_day)
+
+
+
+def test_overlap_and_ambiguous_program_mapping(sample):
+    a, s, _ = bundle(sample, 2)
+    row = deepcopy(s["rows"][0])
+    row["id"] = "another"
+    row["valid_from"] = "2026-12-02"
+    s["rows"].append(row)
+    with pytest.raises(PartnerError, match="overlapping transfer periods"):
+        validate_snapshot(a, s, *sources(sample))
+
+    a, s, _ = bundle(sample)
+    sample["colleges"]["fixture-college"].append({"approval_id": "second", "non_credit": False})
+    s["rows"][1]["program"]["approval"] = "second"
+    with pytest.raises(PartnerError, match="multiple approvals"):
+        validate_snapshot(a, s, *sources(sample))
+
+
+def test_concurrent_mutations_and_untampered_snapshot(sample, tmp_path):
+    a, s, r = bundle(sample)
+    with provider_lock(tmp_path, a["provider"]):
+        with pytest.raises(PartnerError, match="write already in progress"):
+            accept(a, s, r, *sources(sample), tmp_path, TODAY)
+    accept(a, s, r, *sources(sample), tmp_path, TODAY)
+    path = tmp_path / (a["provider"] + ".json")
+    saved = read(path)
+    saved["ledger"]["001"] = "0" * 64
+    write_atomic(path, saved)
+    with pytest.raises(PartnerError, match="invalid current identity ledger"):
+        public_records(*sources(sample), directory=tmp_path, today=TODAY)
+
+def test_catalogue_changes_withhold_only_affected_rows(sample, tmp_path):
+    a, s, r = bundle(sample)
+    accept(a, s, r, *sources(sample), tmp_path, TODAY)
+    sample["institutions"]["fixture-college"]["campuses"][1]["status"] = "ended"
+    rows = public_records(*sources(sample), directory=tmp_path, today=TODAY)["offerings"]
+    assert {row["id"] for row in rows} == {"001", "002"}
+    sample["colleges"]["fixture-college"].clear()
+    assert not public_records(*sources(sample), directory=tmp_path, today=TODAY)["offerings"]
+
+def test_public_template_renders_live_and_archive_shapes(sample):
+    from jinja2 import ChoiceLoader, DictLoader, Environment, FileSystemLoader, select_autoescape
+
+    template_dir = DATA.parents[4] / "site" / "templates"
+    env = Environment(loader=ChoiceLoader([
+        DictLoader({"base.html": "{% block head %}{% endblock %}{% block main %}{% endblock %}{% block scripts %}{% endblock %}",
+                    "_ps-trail.html": ""}),
+        FileSystemLoader(template_dir),
+    ]), autoescape=select_autoescape())
+    env.globals.update(asset=lambda x: x, u=lambda x: x,
+                       _=lambda text, **kwargs: text.format(**kwargs))
+    env.filters["long_date"] = str
+    rows = {"offerings": [], "transfers": [], "learning": []}
+    for index, category in [(0, "offerings"), (2, "transfers"), (3, "learning")]:
+        a, s, r = bundle(sample, index)
+        projected = project({"agreement": a, "snapshot": s, "review": review(a, s)}, *sources(sample), TODAY)
+        if category == "transfers":
+            archived = deepcopy(s)
+            archived["rows"][0]["valid_through"] = "2026-12-17"
+            projected += project({"agreement": a, "snapshot": archived, "review": review(a, archived)},
+                                 *sources(sample), TODAY)
+        for row in projected:
+            for key in (["origin", "receiving"] if category == "transfers" else ["program"]):
+                row[key].update(institution_name="Fixture institution", institution_path="/fixture/")
+            row["campus_name"] = "Fixture campus"
+        rows[category].extend(projected)
+    for lang in ("en", "fr"):
+        result = env.get_template("ps-partner-pathways.html").render(
+            lang=lang, heading="Test", intro="Test", records=rows)
+        assert "data-partner-row" in result
+        assert "data-partner-open hidden" in result
+        assert "data-current=\"no\"" in result
+        assert "fixture provider review" not in result
+        assert "Applicable from 2026-12-01 through 2027-01-01" in result
+        if lang == "en":
+            assert result.count("Ask the receiving institution for a decision.") == 1

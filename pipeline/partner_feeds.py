@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 import json
@@ -13,7 +14,8 @@ from urllib.parse import urlsplit
 from . import config
 from .application_dates import TORONTO
 
-DIRECTORY = config.PIPELINE / "cache" / "partners"
+PRIVATE_ROOT = config.ROOT / ".partner-private"
+DIRECTORY = PRIVATE_ROOT / "accepted"
 CLASSES = {"college": "offerings", "university": "offerings",
            "transfer": "transfers", "lifelong": "learning"}
 AUDIENCES = {"domestic", "international", "all"}
@@ -22,6 +24,15 @@ STATUSES = {"open", "closed", "waitlisted", "suspended", "unknown"}
 
 class PartnerError(ValueError):
     """A private feed or its authorization needs review."""
+
+
+class CatalogueMismatch(PartnerError):
+    """A reviewed record no longer matches the current site catalogue."""
+
+
+def catalogue_require(condition, message):
+    if not condition:
+        raise CatalogueMismatch(message)
 
 
 def require(condition, message):
@@ -79,16 +90,22 @@ def domain(inst):
 
 def validate_agreement(agreement, institutions):
     keys(agreement, "schema_version provider kind institutions contract_ref contact removal "
-                    "effective expires cadence_days permissions synthetic", "agreement")
+                    "effective expires cadence_days permissions synthetic source_domains", "agreement")
     require(agreement["schema_version"] == 1, "agreement: unsupported schema")
     identifier(agreement["provider"], "provider")
     require(agreement["kind"] in CLASSES, "agreement: unsupported provider class")
     owners = agreement["institutions"]
-    require(isinstance(owners, list) and owners and len(set(owners)) == len(owners)
-            and all(owner in institutions for owner in owners), "agreement: invalid institution scope")
+    require(isinstance(owners, list) and owners and len(set(owners)) == len(owners),
+            "agreement: invalid institution scope")
+    catalogue_require(all(owner in institutions for owner in owners), "agreement: unknown institution in scope")
     if agreement["kind"] in {"college", "university"}:
-        require(len(owners) == 1 and institutions[owners[0]]["type"] == agreement["kind"],
-                "agreement: expected one institution in the matching sector")
+        require(len(owners) == 1, "agreement: expected one institution")
+        catalogue_require(institutions[owners[0]]["type"] == agreement["kind"],
+                          "agreement: expected institution in matching sector")
+    hosts = agreement["source_domains"]
+    require(isinstance(hosts, list) and hosts and len(set(hosts)) == len(hosts)
+            and all(isinstance(host, str) and re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", host)
+                    for host in hosts), "agreement: explicit source domains required")
     for field in ("contract_ref", "contact", "removal"):
         nonempty(agreement[field], field)
     require(day(agreement["effective"], "effective") <= day(agreement["expires"], "expires"),
@@ -114,8 +131,8 @@ def validate_program(program, institutions, colleges, scope, *, credit=True):
     if approval is not None:
         identifier(approval, "college approval")
         matches = [p for p in colleges.get(owner, []) if p["approval_id"] == approval and not p["non_credit"]]
-        require(institutions[owner]["type"] == "college" and len(matches) == 1,
-                "program: missing or ambiguous college approval")
+        catalogue_require(institutions[owner]["type"] == "college" and len(matches) == 1,
+                          "program: missing or ambiguous college approval")
 
 
 def validate_row(row, agreement, institutions, colleges):
@@ -130,8 +147,7 @@ def validate_row(row, agreement, institutions, colleges):
         owner = row["receiving"]["institution"]
         bilingual(row["conditions"], "transfer conditions")
         official_url(row["decision_url"], [domain(institutions[owner])], "receiving decision")
-        official_url(row["official_url"], [domain(institutions[item]) for item in agreement["institutions"]],
-                     "transfer official URL")
+        official_url(row["official_url"], agreement["source_domains"], "transfer official URL")
     else:
         keys(row, common + " program campus delivery language audience starts applications_from "
                          "applications_until status admission tuition", "offering")
@@ -146,14 +162,15 @@ def validate_row(row, agreement, institutions, colleges):
         if row["campus"] is not None:
             matches = [c for c in institutions[owner]["campuses"] if c.get("campus_id") == row["campus"]
                        and c.get("status") == "open"]
-            require(len(matches) == 1, "offering: missing or ambiguous open campus")
+            catalogue_require(len(matches) == 1, "offering: missing or ambiguous open campus")
         else:
             require(row["delivery"] in {"online", "unknown"}, "offering: campus required for campus delivery")
         starts = day(row["starts"], "term start")
         opening = day(row["applications_from"], "application start")
         closing = day(row["applications_until"], "application end")
         require(opening <= closing <= starts, "offering: invalid application window")
-        official_url(row["official_url"], [domain(institutions[owner])], "offering official URL")
+        official_url(row["official_url"], [domain(institutions[owner])] if kind != "lifelong"
+                     else agreement["source_domains"], "offering official URL")
     identifier(row["id"], "row")
     require(day(row["valid_from"], "valid from") <= day(row["valid_through"], "valid through"),
             "row: invalid evidence period")
@@ -169,8 +186,7 @@ def identity(kind, row):
     return (kind, program_identity(row["program"]), row["campus"], row["starts"], row["audience"])
 
 
-def validate_snapshot(agreement, snapshot, institutions, colleges):
-    validate_agreement(agreement, institutions)
+def validate_snapshot_header(agreement, snapshot):
     keys(snapshot, "schema_version provider snapshot_id as_of rows", "snapshot")
     require(snapshot["schema_version"] == 1 and snapshot["provider"] == agreement["provider"],
             "snapshot: provider or schema mismatch")
@@ -179,10 +195,38 @@ def validate_snapshot(agreement, snapshot, institutions, colleges):
     require(day(agreement["effective"], "effective") <= seen_date <= day(agreement["expires"], "expires"),
             "snapshot: outside agreement period")
     require(isinstance(snapshot["rows"], list), "snapshot: expected full row list")
-    seen_ids, seen_identities = set(), set()
+
+
+def validate_snapshot(agreement, snapshot, institutions, colleges, *, allow_retired=False):
+    validate_snapshot_header(agreement, snapshot)
+    try:
+        validate_agreement(agreement, institutions)
+    except CatalogueMismatch:
+        if allow_retired:
+            return None
+        raise
+    seen_ids, seen_identities, program_mappings, transfer_periods = set(), set(), {}, {}
+    retired = set()
     for row in snapshot["rows"]:
-        validate_row(row, agreement, institutions, colleges)
+        try:
+            validate_row(row, agreement, institutions, colleges)
+        except CatalogueMismatch:
+            if not allow_retired:
+                raise
+            retired.add(row["id"])
         item = identity(agreement["kind"], row)
+        programs = (row["origin"], row["receiving"]) if agreement["kind"] == "transfer" else (row["program"],)
+        for program in programs:
+            key = (program["institution"], program["program_id"])
+            approval = program["approval"]
+            require(program_mappings.setdefault(key, approval) == approval,
+                    "snapshot: provider program ID matches multiple approvals")
+        if agreement["kind"] == "transfer":
+            start, end = day(row["valid_from"], "valid from"), day(row["valid_through"], "valid through")
+            periods = transfer_periods.setdefault(item[:-1], [])
+            require(all(end < first or start > last for first, last in periods),
+                    "snapshot: overlapping transfer periods")
+            periods.append((start, end))
         require(row["id"] not in seen_ids and item not in seen_identities, "snapshot: duplicate ID or scope")
         seen_ids.add(row["id"])
         seen_identities.add(item)
@@ -192,6 +236,7 @@ def validate_snapshot(agreement, snapshot, institutions, colleges):
                 require(item[:-1] + ("domestic",) not in seen_identities
                         and item[:-1] + ("international",) not in seen_identities,
                         "snapshot: overlapping applicant scopes")
+    return retired
 
 
 def changes(kind, previous, candidate):
@@ -239,8 +284,11 @@ def validate_review(agreement, snapshot, review, today):
 
 def project(bundle, institutions, colleges, today, *, exporting=False):
     agreement, snapshot, review = (bundle[k] for k in ("agreement", "snapshot", "review"))
-    validate_snapshot(agreement, snapshot, institutions, colleges)
+    # The accepted candidate was reconciled in full; verify its bound review at every build.
     validate_review(agreement, snapshot, review, today)
+    unavailable = validate_snapshot(agreement, snapshot, institutions, colleges, allow_retired=True)
+    if unavailable is None:
+        return []
     perms = agreement["permissions"]
     if (agreement["synthetic"] or not perms["display"] or (exporting and not perms["export"])
             or not day(agreement["effective"], "effective") <= today <= day(agreement["expires"], "expires")):
@@ -248,6 +296,9 @@ def project(bundle, institutions, colleges, today, *, exporting=False):
     fresh_until = day(snapshot["as_of"], "snapshot date") + timedelta(days=agreement["cadence_days"])
     records = []
     for row in snapshot["rows"]:
+        if row["id"] in unavailable:
+            # A retired approval or campus never produces active information.
+            continue
         start = day(row["valid_from"], "valid from")
         end = min(day(row["valid_through"], "valid through"), fresh_until,
                   day(agreement["expires"], "expires"))
@@ -306,7 +357,29 @@ def identity_hash(kind, row):
     return sha256(json.dumps(identity(kind, row), separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+@contextmanager
+def provider_lock(directory, provider):
+    """Serialize writes to a provider's accepted bundle, including its revocation."""
+    identifier(provider, "provider")
+    directory.mkdir(parents=True, exist_ok=True)
+    lock = directory / (provider + ".lock")
+    try:
+        with lock.open("x", encoding="utf-8") as handle:
+            handle.write(datetime.now(TORONTO).isoformat())
+    except FileExistsError as error:
+        raise PartnerError("provider write already in progress") from error
+    try:
+        yield
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 def accept(agreement, snapshot, review, institutions, colleges, directory, today):
+    with provider_lock(directory, agreement["provider"]):
+        return accept_locked(agreement, snapshot, review, institutions, colleges, directory, today)
+
+
+def accept_locked(agreement, snapshot, review, institutions, colleges, directory, today):
     validate_snapshot(agreement, snapshot, institutions, colleges)
     validate_review(agreement, snapshot, review, today)
     require(not agreement["synthetic"], "synthetic snapshots cannot be accepted")
@@ -317,9 +390,17 @@ def accept(agreement, snapshot, review, institutions, colleges, directory, today
             "snapshot: too old to accept")
     path = accepted_path(directory, agreement["provider"])
     prior = read(path) if path.exists() else {}
+    report, ledger, snapshots = reconcile(agreement, snapshot, prior)
+    write_atomic(path, {"agreement": agreement, "snapshot": snapshot, "review": review,
+                        "ledger": ledger, "snapshots": snapshots})
+    return report
+
+
+def reconcile(agreement, snapshot, prior):
     require("revoked" not in prior, "provider revoked; use a new agreement and provider ID")
     if prior:
         require(prior["agreement"]["kind"] == agreement["kind"], "provider class changed")
+        validate_ledger(prior)
     report = changes(agreement["kind"], prior.get("snapshot"), snapshot)
     ledger = dict(prior.get("ledger", {}))
     by_scope = {scope: item for item, scope in ledger.items()}
@@ -328,15 +409,37 @@ def accept(agreement, snapshot, review, institutions, colleges, directory, today
         require(ledger.get(item, scope) == scope and by_scope.get(scope, item) == item,
                 f"snapshot: historical stable ID or scope conflict ({item})")
         ledger[item] = scope
-    write_atomic(path, {"agreement": agreement, "snapshot": snapshot, "review": review, "ledger": ledger})
-    return report
+    snapshots = dict(prior.get("snapshots", {}))
+    payload = snapshot_hash(snapshot)
+    require(snapshots.get(snapshot["snapshot_id"], payload) == payload, "snapshot: historical snapshot ID reused")
+    snapshots[snapshot["snapshot_id"]] = payload
+    return report, ledger, snapshots
+
+
+def snapshot_hash(snapshot):
+    return sha256(json.dumps(snapshot, ensure_ascii=False, sort_keys=True,
+                             separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def validate_ledger(bundle):
+    keys(bundle, "agreement snapshot review ledger snapshots", "accepted bundle")
+    kind, snapshot = bundle["agreement"]["kind"], bundle["snapshot"]
+    ledger, snapshots = bundle["ledger"], bundle["snapshots"]
+    require(isinstance(ledger, dict) and len(set(ledger.values())) == len(ledger)
+            and all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) for value in ledger.values()),
+            "accepted bundle: invalid historic identity ledger")
+    for row in snapshot["rows"]:
+        require(ledger.get(row["id"]) == identity_hash(kind, row), "accepted bundle: invalid current identity ledger")
+    require(isinstance(snapshots, dict) and snapshots.get(snapshot["snapshot_id"]) == snapshot_hash(snapshot),
+            "accepted bundle: invalid snapshot history")
 
 
 def revoke(directory, provider, reason, today):
     path = accepted_path(directory, provider)
-    require(path.exists(), "provider does not exist")
     nonempty(reason, "revocation reason")
-    write_atomic(path, {"revoked": today.isoformat(), "reason": reason, "provider": provider})
+    with provider_lock(directory, provider):
+        require(path.exists(), "provider does not exist")
+        write_atomic(path, {"revoked": today.isoformat(), "reason": reason, "provider": provider})
 
 
 def public_records(institutions, colleges, *, today=None, directory=None, exporting=False):
@@ -347,7 +450,7 @@ def public_records(institutions, colleges, *, today=None, directory=None, export
         bundle = read(path)
         if "revoked" in bundle:
             continue
-        keys(bundle, "agreement snapshot review ledger", "accepted bundle")
+        validate_ledger(bundle)
         agreement = bundle["agreement"]
         require(path == accepted_path(directory, agreement["provider"]), "provider filename mismatch")
         records = project(bundle, institutions, colleges, today, exporting=exporting)
@@ -371,11 +474,29 @@ def main(argv=None):
     remove.add_argument("reason")
     commands.add_parser("status")
     commands.add_parser("export")
+    commands.add_parser("pilot", help="validate the packaged fictional examples without accepting them")
     args = parser.parse_args(argv)
     try:
-        require(args.directory.resolve().is_relative_to((config.PIPELINE / "cache").resolve()),
-                "private directory must be inside ignored pipeline/cache")
+        require(args.directory.resolve().is_relative_to(PRIVATE_ROOT.resolve()),
+                "private directory must be inside ignored .partner-private")
         today = today_date()
+        if args.command == "pilot":
+            fixture = read(config.PIPELINE / "tests" / "fixtures" / "partners" / "synthetic.json")
+            reports = []
+            for item in fixture["bundles"]:
+                agreement, snapshot = item["agreement"], item["snapshot"]
+                require(agreement["synthetic"], "pilot fixture must be synthetic")
+                validate_snapshot(agreement, snapshot, fixture["institutions"], fixture["colleges"])
+                reports.append({"class": agreement["kind"], "rows": len(snapshot["rows"]),
+                                "digest": review_payload(agreement, snapshot)})
+            initial = fixture["bundles"][0]["snapshot"]
+            corrected = fixture["corrected"]
+            validate_snapshot(fixture["bundles"][0]["agreement"], corrected,
+                              fixture["institutions"], fixture["colleges"])
+            print(json.dumps({"synthetic": True, "providers": reports,
+                              "correction": changes("college", initial, corrected),
+                              "published_rows": 0}, indent=2))
+            return 0
         if args.command == "revoke":
             revoke(args.directory, args.provider, args.reason, today)
             return 0
@@ -385,12 +506,15 @@ def main(argv=None):
             agreement, snapshot = read(args.agreement), read(args.snapshot)
             validate_snapshot(agreement, snapshot, institutions, colleges)
             if args.command == "accept":
+                require(all(p.resolve().is_relative_to(PRIVATE_ROOT.resolve())
+                            for p in (args.agreement, args.snapshot, args.review)),
+                        "acceptance inputs must be under ignored .partner-private")
                 report = accept(agreement, snapshot, read(args.review), institutions, colleges, args.directory, today)
             else:
                 path = accepted_path(args.directory, agreement["provider"])
                 prior = read(path) if path.exists() else {}
-                require("revoked" not in prior, "provider has been revoked")
-                report = changes(agreement["kind"], prior.get("snapshot"), snapshot)
+                require(day(snapshot["as_of"], "snapshot date") <= today, "snapshot: a future snapshot is invalid")
+                report, _, _ = reconcile(agreement, snapshot, prior)
             result = {"digest": review_payload(agreement, snapshot), "changes": report}
         elif args.command == "status":
             current = public_records(institutions, colleges, directory=args.directory, today=today)
