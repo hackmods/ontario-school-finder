@@ -34,6 +34,12 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 - When the Ministry adds or renames a sector, add its code to `pipeline/shsm_sectors.py` and its French name to `site/i18n/fr/`.
 - At 320 px, the French Toronto DSB page is 4 px too wide because of the button that finds which school serves an address. It was like that before this work.
 
+**Stage 3, university data.** Open items:
+- Ask the University of Ottawa or Algonquin College whether the four nursing rows (Woodroffe, Pembroke, RPN - Woodroffe and Bridging Path. ALG OTT) are Algonquin partnerships. They aren't labelled as such now.
+- Some program names are kept though their meaning is unclear: Queen's "Special Graduate Studies" and "Special Law", McMaster "Transition Student-…", Lakehead "SS.*", Ottawa "SpGrd-…" and Waterloo "… Post Degree".
+- `in_school_building` in `pipeline/build.py` loops over a set and sorts by name only, so `fsa/K8P.json` and `fsa/N0G.json` can change order between runs. This predates the audit.
+- `site/post-secondary/identity-ledger.json` is at revision 2. Only Brescia's campus record changed.
+
 ## Postsecondary releases · December 18, 2026
 
 [PR #93](https://github.com/hackmods/ontario-school-finder/pull/93) merged at `397dfea`. The live build stamp matched `2026-12-18T10:23:06` and 25,454 pages. Both languages passed checks on six live routes each. At 320 × 568, the comparison picker kept the next choice and program label visible. Adding a third item, removing one, clearing the list and switching modes worked. Four served JS and CSS assets matched the release.

@@ -4792,6 +4792,42 @@
         }
       },
       "reviews": {}
+    },
+    {
+      "revision": 2,
+      "source": {
+        "id": "college-programs",
+        "listed": "November 2026",
+        "period": "2026-11",
+        "cip_version": "2021",
+        "title": "Ontario public college programs: postsecondary field of study table",
+        "url": "https://data.ontario.ca/dataset/7219841a-892c-4cbd-ad01-1c702af7cfc6/resource/85feae9f-47d7-4ea4-8e30-445c401d7378/download/ontario_public_college_programs_postsecondary_field_of_study_table_november.xlsx"
+      },
+      "checksums": {
+        "approvals": "555f0e8bacb29f58ff883fa7ab7faa5155bfff535c3eba7f635464e7dffecfb6",
+        "campuses": "8a13dee9dff6e1fffa04d4a3030315b50146dfae8bd02ce472d5edb97b12bb77"
+      },
+      "previous_checksums": {
+        "approvals": "555f0e8bacb29f58ff883fa7ab7faa5155bfff535c3eba7f635464e7dffecfb6",
+        "campuses": "82434cae2ad21a82471446eb737a16725377fc9e621fece7c6ffe3ab8bd50c38"
+      },
+      "changes": {
+        "approvals": {
+          "added": [],
+          "changed": [],
+          "returned": [],
+          "last_listed": []
+        },
+        "campuses": {
+          "added": [],
+          "changed": [
+            "campus-000188"
+          ],
+          "returned": [],
+          "last_listed": []
+        }
+      },
+      "reviews": {}
     }
   ],
   "campuses": {
@@ -4982,7 +5018,7 @@
     "campus-000185": {"aliases":[["location","125 st. patrick street | stratford"],["mcu","stratford - digital media"],["name","stratford - digital media"]],"counted_with_campus_id":null,"first_revision":1,"institution_id":"university-of-waterloo","last_revision":null,"row":{"address":"125 St. Patrick Street","affiliated":false,"city":"Stratford","kind":"campus","mcu":"Stratford - Digital Media","name":"Stratford - Digital Media","partner_name":null,"postal_code":"N5A 0C1","source":{"read":"2026-12-08","url":"https://uwaterloo.ca/stratford-campus/"},"status":"open","status_source":null}},
     "campus-000186": {"aliases":[["location","200 university avenue west | waterloo"],["mcu","university of waterloo"],["name","university of waterloo"]],"counted_with_campus_id":null,"first_revision":1,"institution_id":"university-of-waterloo","last_revision":null,"row":{"address":"200 University Avenue West","affiliated":false,"city":"Waterloo","kind":"main","mcu":"University of Waterloo","name":"University of Waterloo","partner_name":null,"postal_code":"N2L 3G1","source":{"read":"2026-12-08","url":"https://uwaterloo.ca/"},"status":"open","status_source":null}},
     "campus-000187": {"aliases":[["location","401 sunset avenue | windsor"],["mcu","university of windsor"],["name","university of windsor"]],"counted_with_campus_id":null,"first_revision":1,"institution_id":"university-of-windsor","last_revision":null,"row":{"address":"401 Sunset Avenue","affiliated":false,"city":"Windsor","kind":"main","mcu":"University of Windsor","name":"University of Windsor","partner_name":null,"postal_code":"N9B 3P4","source":{"read":"2026-12-08","url":"https://www.uwindsor.ca/contact"},"status":"open","status_source":null}},
-    "campus-000188": {"aliases":[["mcu","brescia university college"],["name","brescia university college"]],"counted_with_campus_id":null,"first_revision":1,"institution_id":"western-university","last_revision":null,"row":{"address":null,"affiliated":true,"city":"London","kind":"campus","mcu":"Brescia University College","name":"Brescia University College","partner_name":null,"postal_code":null,"source":null,"status":"open","status_source":null}},
+    "campus-000188": {"aliases":[["mcu","brescia university college"],["name","brescia university college"]],"counted_with_campus_id":null,"first_revision":1,"institution_id":"western-university","last_revision":null,"row":{"address":null,"affiliated":true,"city":"London","kind":"campus","mcu":"Brescia University College","name":"Brescia University College","partner_name":null,"postal_code":null,"source":null,"status":"ended","status_source":{"checked_by":"agent (second reader, 2026-12-18)","checked_on":"2026-12-18","read":"2026-12-18","read_by":"agent (first reader, 2026-12-18)","url":"https://www.uwo.ca/about/whoweare/history.html"}}},
     "campus-000189": {"aliases":[["location","1349 western road | london"],["mcu","huron university college"],["name","huron university college"]],"counted_with_campus_id":null,"first_revision":1,"institution_id":"western-university","last_revision":null,"row":{"address":"1349 Western Road","affiliated":true,"city":"London","kind":"campus","mcu":"Huron University College","name":"Huron University College","partner_name":null,"postal_code":"N6G 1H3","source":{"read":"2026-12-08","url":"https://huronu.ca/"},"status":"open","status_source":null}},
     "campus-000190": {"aliases":[["location","266 epworth ave. | london"],["mcu","king's university college"],["name","king's university college"]],"counted_with_campus_id":null,"first_revision":1,"institution_id":"western-university","last_revision":null,"row":{"address":"266 Epworth Ave.","affiliated":true,"city":"London","kind":"campus","mcu":"King's University College","name":"King's University College","partner_name":null,"postal_code":"N6A 2M3","source":{"read":"2026-12-08","url":"https://www.kings.uwo.ca/"},"status":"open","status_source":null}},
     "campus-000191": {"aliases":[["location","1151 richmond street | london"],["mcu","university of western ontario"],["name","university of western ontario"]],"counted_with_campus_id":null,"first_revision":1,"institution_id":"western-university","last_revision":null,"row":{"address":"1151 Richmond Street","affiliated":false,"city":"London","kind":"main","mcu":"University of Western Ontario","name":"University of Western Ontario","partner_name":null,"postal_code":"N6A 3K7","source":{"read":"2026-12-08","url":"https://www.uwo.ca/"},"status":"open","status_source":null}},

@@ -926,3 +926,15 @@ Keep short topic labels in the two directories and full service names on the des
 - A sector that none of the results has stays selected and shows 0 schools, so a filter is never hidden. "Nearest" searches look at the 60 closest schools, so the note links to the sector's page, which can sort its whole list by distance.
 - A board with no school on the list gets no link and no statement about it.
 - The page build stops if `site/data/shsm.json` is missing. It used to skip the guide.
+
+## University subjects and student mix · December 18, 2026
+
+`pipeline/ps_subjects.py` reads the enrolment workbook the site already uses and writes `site/data/university-subjects.json`, latest year only.
+
+- A count says who studied something in that year, never that a program is open.
+- `*` means fewer than 10 students. It stays null, and a sum that skips one says "at least". A zero row is dropped.
+- Series 60 and 61 are residencies. Their counts have no study level, because the file calls nearly all of them undergraduate. Series 53 (college preparation) and 89 (not reported) are not subjects.
+- A code that isn't in the NN.NNNN form is not a subject, but its first two digits still count toward the field.
+- Names that mean "no program here" (exchange, visiting, non-degree) are left out by an exact list read from the file, never by a pattern. The eight programs run with a college are an exact list too. A new year's file needs both lists read again.
+- Shares (year 1, age 25 and over) divide by the Status sheet's headcount, because each sheet hides its own small cells. Year 1 students are never called an entering class.
+- Brescia University College is recorded as ended: Western's history page says it integrated with Western on May 1, 2024. Two readers agreed. The site doesn't say it was dissolved.
