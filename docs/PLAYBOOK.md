@@ -103,8 +103,9 @@ add a fixture pytest (changed columns → `SchemaChanged`; `x`/`..`/`F` → `Non
 - **Partner-campus share** = partner-campus students ÷ all students, latest year, only when that year's campus rows add
   up to the Status total; sentence shown above 25% (`PARTNER_SHARE_PCT`). Niagara College 2024-25: 5,142 of 15,298 = 34%.
 - **Earnings pairing**: credential → StatCan qualification (certificate 3, diploma and advanced diploma 4, graduate
-  certificate 5, bachelor's 7, master's 11); the three largest CIP families with a published figure. Labelled
-  "Calculated by this site"; the pairing awaits a second reader.
+  certificate 5, bachelor's 7, master's 11), confirmed by a second reader on 2026-12-18; only the advanced diploma is an
+  inference. A college profile shows its three largest CIP families with a published figure, each in the category that most
+  of its programs there belong to (a tie goes to the lower one). Labelled as this site's own matching.
 - **Tuition check**: each by-field table's "Total, field of study" must equal the matching level in 37-10-0045-01, or the
   build stops.
 - **Municipality groups** (`site/cities.py`, `municipality_groups`): places whose schools give the same municipality in
