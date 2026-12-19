@@ -34,7 +34,7 @@ def load(lang: str, *, prefix: str | None = None) -> dict[str, str]:
             continue
         for k, v in json.loads(p.read_text(encoding="utf-8")).items():
             if not k.startswith("_") and v:
-                out[k] = v
+                out[k] = v.replace("« ", "«\u00a0").replace(" »", "\u00a0»")  # a line never breaks between « and its word
     return out
 
 

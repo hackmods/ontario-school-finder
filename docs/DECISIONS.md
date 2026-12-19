@@ -453,6 +453,13 @@ Full rules and the permission log: [permissions.md](permissions.md).
 - Checks: `tests/e2e/large-screens.spec.js` (one column on every kind of page, in both languages, with a real
   scrollbar; `--wrap` set once) and `tests/e2e/long-pages-2.spec.js` (the menu and the footer).
 
+## Figures sit under their headings (2026-12-19)
+- City pages showed the counts left of "Elementary" and "Secondary": the rule that right-aligns them named `.glance`, a class no page has. A measurement of 4,980 tables found the same kind of fault in five more places: walking distances and data coverage (small tables), tuition, sortable tables, the job projection condition, and rows that stack on a phone.
+- **Sortable headings:** the button fills its cell and takes the cells' own side padding from `--cell-l` and `--cell-r`, which are set beside each padding rule. Change them together. The sort arrow sits beside the label, so sorting doesn't lift one heading above the others.
+- **Stacked rows on a phone:** the row has the side padding and its cells have none, every line is left-aligned, and rows aren't banded, because the band would stripe the cells. A new stacked table needs its class added to that one rule.
+- **Charts:** opening "Show the numbers" widens the card, so the chart stops at 680 px. Before, its labels grew to 32 px and the last one ran past the card.
+- `tests/e2e/ui-tables.spec.js` measures the text in 11 kinds of page, in both languages and at two widths. A check of `text-align` alone would have missed the padding faults.
+
 ## Site-wide audit, step 4: college programs (2026-12-10)
 
 Plan: [plans/audit-2026-12-10.md](plans/audit-2026-12-10.md) §F (F3, F5, F6 and the bridge). Data half (F2) landed

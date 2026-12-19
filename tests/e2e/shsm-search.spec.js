@@ -182,3 +182,28 @@ test("near a place, a sector is found among every school, not only the 60 neares
   await expect(page).toHaveURL(new RegExp("/search/\\?sector=" + slug(hidden) + "$"));
   await ctx.close();
 });
+
+test("a filter button keeps keyboard focus when the results redraw", async ({ page }) => {
+  await page.goto(`/search/?q=${CITY}`);
+  for (const [f, v] of [["level", "S"], ["prog", "sh"]]) {
+    const chip = page.locator(`[data-f="${f}"][data-v="${v}"]`);
+    await chip.focus();
+    await page.keyboard.press("Enter");
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+    await expect(chip).toBeFocused();
+  }
+});
+
+test("the map's note, the glossary and the guidance list lead to the SHSM guide, in both languages", async ({ page }) => {
+  for (const pre of ["", "/fr"]) {
+    const link = `a[href="${pre}/guides/shsm/"]`;
+    await page.goto(`${pre}/map/`);
+    await page.locator('[data-prog="sh"]').click();
+    await expect(page.locator(`[data-about="sh"] ${link}`)).toBeVisible();
+    await page.goto(`${pre}/glossary/`);
+    await expect(page.locator(`article.gl-term ${link}`)).toHaveCount(1);
+    await expect(page.locator(`article.gl-term a[href="${pre}/postsecondary/universities/subjects/"]`)).toHaveCount(1);
+    await page.goto(`${pre}/guides/after-high-school/`);
+    await expect(page.locator(`li:has(a[href*="ontario.ca"]) ${link}`)).toHaveCount(1);
+  }
+});

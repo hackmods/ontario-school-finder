@@ -95,11 +95,11 @@
     <div class="table-wrap board-table-wrap apib-wrap"><table class="board-table apib-table" data-sortable data-apib="public">
       <caption class="visually-hidden">{{ _("Publicly funded schools with AP or IB, by school board") }}</caption>
       <thead><tr>
-        <th scope="col" data-sort="text"><button type="button">{{ _("School") }}</button></th>
-        <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School board") }}</button></th>
-        <th scope="col" data-sort="text"><button type="button">{{ _("City or town") }}</button></th>
-        <th scope="col" data-sort="num"><button type="button">{{ _("AP courses ({year})", year=ap_year) }}</button></th>
-        <th scope="col" data-sort="text"><button type="button">{{ _("IB programmes") }}</button></th>
+        <th scope="col" data-sort="text"><button type="button"><span>{{ _("School") }}</span></button></th>
+        <th scope="col" data-sort="text" aria-sort="ascending"><button type="button"><span>{{ _("School board") }}</span></button></th>
+        <th scope="col" data-sort="text"><button type="button"><span>{{ _("City or town") }}</span></button></th>
+        <th scope="col" data-sort="num"><button type="button"><span>{{ _("AP courses ({year})", year=ap_year) }}</span></button></th>
+        <th scope="col" data-sort="text"><button type="button"><span>{{ _("IB programmes") }}</span></button></th>
       </tr></thead>
       <tbody>
       {% for r in apib %}
@@ -122,10 +122,10 @@
     <div class="table-wrap board-table-wrap apib-wrap"><table class="board-table apib-table" data-sortable data-apib="private">
       <caption class="visually-hidden">{{ _("Private schools with AP or IB") }}</caption>
       <thead><tr>
-        <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School") }}</button></th>
-        <th scope="col" data-sort="text"><button type="button">{{ _("City or town") }}</button></th>
-        <th scope="col" data-sort="num"><button type="button">{{ _("AP courses ({year})", year=ap_year) }}</button></th>
-        <th scope="col" data-sort="text"><button type="button">{{ _("IB programmes") }}</button></th>
+        <th scope="col" data-sort="text" aria-sort="ascending"><button type="button"><span>{{ _("School") }}</span></button></th>
+        <th scope="col" data-sort="text"><button type="button"><span>{{ _("City or town") }}</span></button></th>
+        <th scope="col" data-sort="num"><button type="button"><span>{{ _("AP courses ({year})", year=ap_year) }}</span></button></th>
+        <th scope="col" data-sort="text"><button type="button"><span>{{ _("IB programmes") }}</span></button></th>
       </tr></thead>
       <tbody>
       {% for r in apib_private %}

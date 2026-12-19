@@ -3,7 +3,7 @@
 Start with [PLAYBOOK.md](PLAYBOOK.md): the standards, the sources already wired, the two-reader workflow for hand-read
 facts, the calculations this site makes, the traps that cost time, and the scripts worth knowing.
 
-**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). PR #94 is live. Recheck the two pilot intakes by December 23, 2026.
+**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). The nine audit 3 pull requests went live on December 19 (see [Audit 3](#audit-3-december-18-2026)). Recheck the two pilot intakes by December 23, 2026.
 
 ### Publishing from the main checkout
 
@@ -14,12 +14,16 @@ facts, the calculations this site makes, the traps that cost time, and the scrip
    can exit 0 after deploying nothing (an expired sign-in, a refused upload), so always check `build.json`.
 
 The publisher packages the site with xz. The December 18 deployment archive was about 153 MB. An earlier 316 MB gzip archive was rejected with HTTP 413. The repo is **public** with no licence (all rights
-reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (last verified December 18, 2026). The browser suite also runs against production:
+reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (last verified December 19, 2026). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
 ## Audit 3 (December 18, 2026)
 
 The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.
+
+**Release.** #104 (page width and section menu) and #96 to #103 merged on December 19, 2026, ending at `7b6bc31`, and shipped as build `2026-12-19T02:47:21` with 26,162 pages. On that merge, 912 Python tests and 552 browser tests passed, with the counts, French and methodology checks. The two slow link checks are off by default. On the live site, 37 pages and five stylesheets and scripts matched the tested build byte for byte.
+
+**After the release:** tables and charts were realigned (see "Figures sit under their headings" in [DECISIONS](DECISIONS.md)). The map's SHSM note, the glossary and the guidance list now link to the SHSM guide, and the glossary's field of study entry links to the subject directory.
 
 **Stage 1, corrections.** Open items:
 - Read street addresses for the Indigenous Institutes before giving them pins.
@@ -29,10 +33,8 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 **Stage 2, SHSM.** Open items:
 - The list is for 2025-26. Update it when the Ministry posts 2026-27, and check whether the two unmatched schools are in the school list by then.
 - The "red seal" detail in the map's SHSM note needs a person to read the Ministry's page, because ontario.ca refuses automated reading.
-- `site/explorer.py` sorts accented names after Z on French pages. `site/shsm.py` has an accent-free sort to copy.
-- The map credit says "Data from" in English on French pages.
+- The map credit says "Data from" in English on French pages. That text comes from the map provider with its tiles, not from this site.
 - When the Ministry adds or renames a sector, add its code to `pipeline/shsm_sectors.py` and its French name to `site/i18n/fr/`.
-- At 320 px, the French Toronto DSB page is 4 px too wide because of the button that finds which school serves an address. It was like that before this work.
 
 **Stage 3, university data.** Open items:
 - Ask the University of Ottawa or Algonquin College whether the four nursing rows (Woodroffe, Pembroke, RPN - Woodroffe and Bridging Path. ALG OTT) are Algonquin partnerships. They aren't labelled as such now.
@@ -43,7 +45,6 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 
 **Stage 3, subject directory.** Open items:
 - "UTSC" and "UTM" need a sourced alias before search can use them. Glendon and Ridgetown aren't search names, because the records don't list them as affiliated colleges.
-- The French field pages can break a line between « and the field's name.
 
 **Stage 5, approval pages.** Open items:
 - Six colleges have no search link. George Brown and Humber refuse automated reading, Confederation has no working address, and Boréal, Fanshawe and Sault disallow the search address in `robots.txt`.
@@ -58,7 +59,6 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 **Stage 4, comparison and directory cards.** Open items:
 - The French wording of the compare rows and the directory cards hasn't been reviewed by a person.
 - The Publications Ontario reply about OSAP figures also covers the OSAP rows on the compare page.
-- On the search page, the level, language, system and program buttons lose keyboard focus when the results redraw. This is older than the audit.
 
 ## Postsecondary releases · December 18, 2026
 

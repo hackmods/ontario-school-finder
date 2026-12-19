@@ -121,3 +121,16 @@ def test_plan_dates_follow_the_language():
         assert generate.date_text("October 31, 2023") == "October 31, 2023" and generate.grades_text("JK-8") == "JK-8"
     finally:
         i18n.use("en")
+
+
+def test_french_quotes_never_break_from_their_words():
+    """« and » are separated from the quoted words by a no-break space, whichever space a fragment was typed with."""
+    loaded = i18n.load("fr")
+    assert any("«\u00a0" in v for v in loaded.values())
+    assert not [k for k, v in loaded.items() if "« " in v or " »" in v]
+
+
+def test_explorer_lists_sort_accents_with_their_letter():
+    import explorer
+    names = ["Zoologie", "Énergie", "Environnement", "Économie", "Droit"]
+    assert sorted(names, key=explorer.alpha) == ["Droit", "Économie", "Énergie", "Environnement", "Zoologie"]

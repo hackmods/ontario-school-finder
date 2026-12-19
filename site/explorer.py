@@ -2,7 +2,6 @@
 from collections import Counter, defaultdict
 from datetime import datetime
 import re
-import unicodedata
 
 import display
 import partner_routes
@@ -16,6 +15,7 @@ import ps_subjects_pages
 import i18n
 from i18n import _
 from pipeline.ps_discovery import discoverable
+from shsm import alpha
 
 HUB = "/postsecondary/"
 PROGRAMS = "/colleges-universities/programs/"
@@ -24,10 +24,6 @@ CREDENTIALS = HUB + "credentials/"
 PAGE_SIZE = 90
 UNIVERSITIES = HUB + "universities/"
 NON_DEGREE = UNIVERSITIES + "non-degree/"
-
-
-def alpha(s):
-    return unicodedata.normalize("NFKD", s).casefold()
 
 
 def fields(data):

@@ -128,3 +128,168 @@ test("Shared search styling leaves standalone controls framed", async ({ page })
   await expect(page.locator("#pg-q")).toBeVisible();
   await expect(page.locator("#pg-q")).not.toHaveCSS("border-top-width", "0px");
 });
+
+// Owner review 2026-12-19: on city pages the figures sat left of their headings, because the rule that right-aligns them
+// named a class that didn't exist. The same kind of slip was on walking-distance, coverage, tuition and sortable tables.
+// Measures the text itself, not the cells: what a reader sees is where the words and figures start and end.
+const FIGURE_PAGES = [
+  "/city/arnprior/", "/city/thunder-bay/", "/school/456110/", "/board/B28070/", "/board/B66150/",
+  "/college/algonquin-college/", "/university/algoma-university/", "/postsecondary/labour/", "/postsecondary/coverage/",
+  "/guides/ap-ib-schools/", "/guides/french-immersion-by-board/",
+];
+
+async function offHeadings(page) {
+  return page.evaluate(() => {
+    document.querySelectorAll("details").forEach((d) => (d.open = true));
+    const hidden = (el) => el.closest(".sr-only, .visually-hidden, [hidden]");
+    const box = (cell) => {
+      let left = Infinity, right = -Infinity;
+      const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.data.trim() || hidden(n.parentElement)) continue;
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        for (const q of r.getClientRects()) if (q.width) { left = Math.min(left, q.left); right = Math.max(right, q.right); }
+      }
+      return right > left ? { left, right } : null;
+    };
+    const bad = [];
+    for (const t of document.querySelectorAll("main table")) {
+      if (!t.offsetParent || !t.tHead || t.tHead.rows.length !== 1 || t.querySelector("[colspan], [rowspan]")) continue;
+      // stacked on a phone, with a label in each cell: no columns to line up
+      if (getComputedStyle(t.tHead.rows[0]).display !== "table-row" || getComputedStyle(t.tHead).position === "absolute") continue;
+      for (const [i, th] of [...t.tHead.rows[0].cells].entries()) {
+        const h = box(th);
+        if (!h) continue;
+        for (const row of [...t.tBodies[0].rows].filter((r) => r.offsetParent).slice(0, 8)) {
+          const cell = row.cells[i];
+          const b = cell && cell.classList.contains("n") && box(cell);
+          // a badge has its own padding inside the cell
+          if (b && Math.abs(b.right - h.right) > (cell.querySelector(".code, .badge") ? 12 : 2)) {
+            bad.push(`${t.className || "table"} "${th.innerText.trim()}" ${Math.round(h.right)} over "${cell.innerText.trim()}" ${Math.round(b.right)}`);
+            break;
+          }
+        }
+      }
+    }
+    return bad;
+  });
+}
+
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  for (const lang of ["", "/fr"]) {
+    test(`${w}px${lang}: a column of figures ends where its heading ends`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      for (const p of FIGURE_PAGES) {
+        await page.goto(lang + p);
+        expect(await offHeadings(page), lang + p).toEqual([]);
+      }
+    });
+  }
+}
+
+test("city table: the counts are right-aligned under Elementary and Secondary, and row lines run the full width", async ({ page }) => {
+  await page.goto("/city/arnprior/");
+  const rows = await page.locator(".city-glance tbody tr").evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((c) => {
+    const s = getComputedStyle(c);
+    return [s.borderBottomStyle, s.verticalAlign, c.cellIndex ? s.textAlign : "right"].join(" ");
+  })));
+  expect(rows.length).toBeGreaterThan(1);
+  for (const r of rows) for (const c of r) expect(c).toBe("solid middle right");
+});
+
+test("sorting a board table keeps every heading on its figures, and the arrow beside the label", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/board/B66150/");
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+  const head = page.locator(".board-table").first().locator("thead th.n").first();
+  // the label's place inside its own heading cell, so scrolling doesn't count
+  const place = () => head.evaluate((th) => {
+    const a = th.getBoundingClientRect(), b = th.querySelector("button > span").getBoundingClientRect();
+    return [a.right - b.right, a.bottom - b.bottom].map(Math.round);
+  });
+  const before = await place();
+  await head.locator("button").click();
+  await expect(head).toHaveAttribute("aria-sort", "descending");
+  expect(await place()).toEqual(before);
+  expect(await offHeadings(page)).toEqual([]);
+});
+
+test("phones: the three figures of a school's context row share a line, however their labels wrap", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const p of ["/school/456110/", "/fr/school/456110/"]) {
+    await page.goto(p);
+    const rows = await page.locator(".ctx-table tbody tr").evaluateAll((trs) => {
+      document.querySelectorAll("details").forEach((d) => (d.open = true));
+      // the figure's own text: the cells stretch to one height, so their edges match even when the figures don't
+      return trs.map((tr) => [...tr.querySelectorAll("td")].map((c) => {
+        const r = document.createRange();
+        r.selectNodeContents(c);
+        return Math.round(r.getBoundingClientRect().bottom);
+      }));
+    });
+    expect(rows.length, p).toBeGreaterThan(0);
+    for (const r of rows) expect(Math.max(...r) - Math.min(...r), p).toBeLessThanOrEqual(1);
+  }
+});
+
+// a stacked row is one block: its name and every labelled line start at the same place, and only the row has a line under it
+test("phones: the lines of a stacked row start at the same edge", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const p of ["/postsecondary/labour/", "/fr/postsecondary/labour/", "/college/algonquin-college/", "/guides/after-high-school/", "/postsecondary/research/cybersecurity/"]) {
+    await page.goto(p);
+    const { rows, bad } = await page.evaluate(() => {
+      document.querySelectorAll("details").forEach((d) => (d.open = true));
+      const bad = [];
+      let rows = 0;
+      for (const tr of document.querySelectorAll("main :is(.stack-table, .ps-campuses) tbody tr")) {
+        if (!tr.offsetParent) continue;
+        rows++;
+        const edge = tr.getBoundingClientRect().left + parseFloat(getComputedStyle(tr).paddingLeft);
+        for (const cell of tr.cells) {
+          if (!cell.offsetParent || !cell.innerText.trim()) continue;
+          const s = getComputedStyle(cell);
+          const left = cell.getBoundingClientRect().left + parseFloat(s.paddingLeft);
+          if (Math.abs(left - edge) > 1 || !["left", "start"].includes(s.textAlign) || s.borderBottomWidth !== "0px") bad.push(`"${cell.innerText.trim().slice(0, 40)}" ${Math.round(left - edge)}px ${s.textAlign} ${s.borderBottomWidth}`);
+        }
+      }
+      return { rows, bad };
+    });
+    expect(rows, p).toBeGreaterThan(0);
+    expect(bad, p).toEqual([]);
+  }
+});
+
+test("phones: each line of a guide's list starts at the same edge", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const p of ["/guides/ap-ib-schools/", "/guides/french-immersion-by-board/", "/fr/guides/french-immersion-by-board/"]) {
+    await page.goto(p);
+    const lefts = await page.locator("table[data-sortable] tbody tr").first().evaluate((tr) =>
+      [tr.cells[0], tr.cells[1]].map((c) => Math.round(c.getBoundingClientRect().left + parseFloat(getComputedStyle(c).paddingLeft))));
+    expect(lefts[0], p).toBe(lefts[1]);
+  }
+});
+
+test("opening a chart's numbers never blows the chart up or pushes a label out of its card", async ({ page }) => {
+  for (const w of [1280, 1920]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    for (const p of ["/college/algonquin-college/", "/fr/university/algoma-university/"]) {
+      await page.goto(p);
+      const bad = await page.evaluate(() => {
+        document.querySelectorAll("details").forEach((d) => (d.open = true));
+        const out = [];
+        for (const svg of document.querySelectorAll("main .chart svg")) {
+          if (!svg.getBoundingClientRect().width) continue;
+          const card = (svg.closest(".card") || svg.closest(".chart")).getBoundingClientRect();
+          for (const t of svg.querySelectorAll("text")) {
+            const r = t.getBoundingClientRect();
+            const size = parseFloat(getComputedStyle(t).fontSize) * svg.getScreenCTM().a;
+            if (size > 18 || r.right > card.right + 1 || r.left < card.left - 1) out.push(`${t.textContent} ${Math.round(size)}px, ${Math.round(r.right - card.right)} past`);
+          }
+        }
+        return out;
+      });
+      expect(bad, `${p} at ${w}`).toEqual([]);
+    }
+  }
+});
