@@ -727,6 +727,7 @@ def _build(clean: bool = False) -> dict:
         "shsm_matched": sum(1 for s in schools if s["programs"]["shsm"]),
         "shsm_unmatched": sorted(set(shsm["rows"]) - known),
     }
+    shsm_file = loaders.shsm_summary(sr, shsm, {s["bsid"]: s["board_number"] for s in schools})
 
     # ---------------- class sizes (matched by board + school name) ----------------
     log("class sizes: matching class lists to schools by name")
@@ -1033,6 +1034,7 @@ def _build(clean: bool = False) -> dict:
     ps_earnings.write(config.OUT, earn)
     ps_tuition.write(config.OUT, tuition)
     ps_apprenticeship.write(config.OUT, apprenticeships)
+    (config.OUT / "shsm.json").write_text(json.dumps(shsm_file, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
     priv = config.ROOT / "site" / "private-schools.json"

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{%- import "_guide.html" as g with context -%}
+{%- import "_shsm.html" as m with context -%}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+{{ g.head(title, intro) }}
+
+<section class="block"><div class="wrap">
+  <div class="stat-strip">
+    <div><b>{{ cards|length }}</b><span>{{ _("sectors") }}</span></div>
+    <div><b>{{ listed.schools|num }}</b><span>{{ _("high schools on the {year} list", year=listed.year) }}</span></div>
+    <div><b>{{ boards|length }}</b><span>{{ _("school boards") }}</span></div>
+  </div>
+  <div class="shsm-about">
+    <p>{{ _("Choose a sector to see every school that lists it, on a map and by school board.") }}
+      <a href="{{ 'https://www.ontario.ca/fr/page/majeure-haute-specialisation' if lang == 'fr' else 'https://www.ontario.ca/page/specialist-high-skills-major' }}" rel="noopener">{{ _("Read the Ministry’s page about the SHSM") }}</a></p>
+    {{ m.caution(listed.year) }}
+  </div>
+</div></section>
+
+<section class="block" id="sectors" data-shsm-hub aria-labelledby="sectors-title"><div class="wrap">
+  <h2 id="sectors-title">{{ _("Sectors, A to Z") }}</h2>
+  <div class="list-filter" data-shsm-controls hidden>
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="shsm-q">{{ _("Find a sector") }}</label>
+      <input id="shsm-q" type="search" autocomplete="off" placeholder="{{ _('Find a sector') }}" data-shsm-q>
+    </div></div>
+    {{ m.board_select(boards) }}
+    <button class="btn btn-sm" type="button" data-shsm-reset hidden>{{ _("Show all sectors") }}</button>
+  </div>
+  <p class="shsm-status" role="status" data-shsm-count></p>
+  <div class="shsm-grid">
+    {% for c in cards %}
+    <a class="card guide-card" href="{{ u('/guides/shsm/' ~ c.slug ~ '/') }}" data-sector="{{ c.name }}" data-boards="{% for b in c.boards %}{{ b.number }}:{{ b.rows|length }}{{ '|' if not loop.last }}{% endfor %}">
+      <h3>{{ c.name }}</h3><p><span data-n>{{ _("1 school") if c.n == 1 else _("{n} schools", n=c.n|num) }}</span><span data-b> · {{ _("1 board") if c.boards|length == 1 else _("{n} boards", n=c.boards|length) }}</span></p></a>
+    {% endfor %}
+  </div>
+</div></section>
+
+{{ m.sources(source, listed) }}
+{{ g.more(guides) }}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/shsm.js') }}"></script>{% endblock %}

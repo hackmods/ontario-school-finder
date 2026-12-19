@@ -44,6 +44,7 @@ import i18n  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import explorer  # noqa: E402
 import ps_methodology  # noqa: E402
+import shsm  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402
@@ -1901,6 +1902,7 @@ class Site:
                           _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
         self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
+        self.guide_slugs += shsm.render(self, listing)  # adds its card to the list
         self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
                     description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, AP and IB schools, and what comes after high school."))
         for slug, tpl, title, desc in pages:
