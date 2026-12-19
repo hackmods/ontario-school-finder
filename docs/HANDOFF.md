@@ -23,7 +23,9 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 
 **Release.** #104 (page width and section menu) and #96 to #103 merged on December 19, 2026, ending at `7b6bc31`, and shipped as build `2026-12-19T02:47:21` with 26,162 pages. On that merge, 912 Python tests and 552 browser tests passed, with the counts, French and methodology checks. The two slow link checks are off by default. On the live site, 37 pages and five stylesheets and scripts matched the tested build byte for byte.
 
-**After the release:** tables and charts were realigned (see "Figures sit under their headings" in [DECISIONS](DECISIONS.md)). The map's SHSM note, the glossary and the guidance list now link to the SHSM guide, and the glossary's field of study entry links to the subject directory.
+**Second release, the same day.** #105 merged as `0d914c8` and shipped as build `2026-12-19T11:09:13`, also 26,162 pages. On that merge, 915 Python tests and 564 browser tests passed, with the counts, French and methodology checks. Tables and charts were realigned (see "Figures sit under their headings" in [DECISIONS](DECISIONS.md)). The map's SHSM note, the glossary and the guidance list now link to the SHSM guide, and the glossary's field of study entry links to the subject directory. On the live site, 55 pages and five stylesheets and scripts matched the tested build byte for byte.
+
+**The map's filters, fixed after that release.** The level and program buttons and the area choices on `/map/` did nothing until `site/static/js/explore.js` loaded, so a very early press was lost (it failed the SHSM link test once on the live French map). `theme.js` now remembers the last button pressed in each `data-early` group, and `explore.js` presses it again once it runs; it also reads the chosen area instead of assuming none. `tests/e2e/map-early.spec.js` holds the script back to check this. Other pages' filter buttons (board schools, AP and IB guide, home page) are also wired by scripts that load late. They haven't been tested for this.
 
 **Stage 1, corrections.** Open items:
 - Read street addresses for the Indigenous Institutes before giving them pins.
