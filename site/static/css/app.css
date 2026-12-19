@@ -470,6 +470,7 @@ a.hero-art:hover .hero-go { text-decoration: underline; }
   .chart svg.v-narrow { display: block; }
 }
 /* charts in a card: the card-sized copy from 460px wide, the phone copy below */
+.chart svg.v-md { max-width: 680px; margin-inline: auto; }  /* a card grows to the full row when its numbers are opened; the chart and its labels don't */
 .chart svg.v-sm { display: none; }
 @container (max-width: 460px) {
   .chart svg.v-md { display: none; }
@@ -784,7 +785,7 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 @media (max-width: 640px) {
   .ctx-table caption { padding-bottom: 4px; }
   .ctx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .ctx-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .ctx-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; padding: 14px; border-bottom: 1px solid var(--line); }
   .ctx-table tbody tr:hover td { background: none; }
   .ctx-table tbody th { grid-column: 1 / -1; border: 0; padding: 0 0 8px; }
   .ctx-table tbody td { border: 0; padding: 0; text-align: left; font-size: 1rem; font-weight: 650; }
@@ -828,7 +829,7 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 .src-box .src-set .yrs a, .src-grid a { display: inline-flex; align-items: center; min-height: 32px; color: var(--brand); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; text-underline-offset: 3px; }
 .src-box .src-grid { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .8rem; margin: 2px 0; }
 .src-box .src-row > * { min-width: 0; }
-.src-box .src-grid th, .src-grid td { padding: 0 8px 0 0; text-align: left; font-weight: 500; color: var(--ink-3); border: 0; }
+.src-box .src-grid th, .src-grid td { padding: 0 8px 0 0; vertical-align: baseline; text-align: left; font-weight: 500; color: var(--ink-3); border: 0; }
 .src-box .src-grid tbody th { color: var(--ink-2); padding-right: 12px; }
 .src-box .src-grid-row { align-items: flex-start; }
 .src-box .src-list li:target, .src-set .yrs a:target, .src-grid a:target { outline: 2px solid var(--brand); outline-offset: 2px; background: var(--brand-tint); border-radius: 4px; }
@@ -991,7 +992,8 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 .rec-missing { margin: 0; }
 table.mini { margin: 8px 0 0; font-size: .86rem; border-collapse: collapse; }
 table.mini th, table.mini td { padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 450; }
-table.mini td.n { text-align: right; font-variant-numeric: tabular-nums; }
+table.mini .n { text-align: right; font-variant-numeric: tabular-nums; }
+table.mini tr > :last-child { padding-right: 0; }
 table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); padding-bottom: 2px; }
 .note-inline { padding: 8px 10px; border-radius: var(--r-1); background: var(--warn-tint); margin: 0 0 10px; }
 .sq-table th[scope=row] { font-weight: 500; }
@@ -1034,7 +1036,6 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .sq-wording { font-weight: 600; }
 .sq-years { width: 100%; margin: 6px 0 8px; }
 .sq-years th[scope=col] { text-transform: none; letter-spacing: 0; font-size: .76rem; font-weight: 600; color: var(--ink-3); vertical-align: bottom; line-height: 1.2; }
-.sq-years th[scope=col].n { text-align: right; }
 .sq-years th[scope=row] { white-space: nowrap; }
 .sq-years th, .sq-years td { padding-right: 0; padding-left: 8px; }
 .sq-years th:first-child { padding-left: 0; }
@@ -1083,10 +1084,10 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .city-glance { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .city-glance h2 { font-size: 1.1rem; margin: 0; }
 .city-glance table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.city-glance th, .glance td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.city-glance :is(th, td) { padding: 7px 0 7px 10px; vertical-align: middle; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
 .city-glance th:first-child { text-align: left; padding-left: 0; font-weight: 500; }
-.city-glance thead th { font-size: .74rem; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; }
-.city-glance tfoot th, .glance tfoot td { border-bottom: 0; font-weight: 700; }
+.city-glance thead th { background: none; font-size: .74rem; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; }
+.city-glance tfoot :is(th:first-child, td) { border-bottom: 0; font-weight: 700; }
 .city-glance td a { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; padding: 0 6px; margin: -7px -6px -7px 0; border-radius: 6px; font-weight: 650; }
 .city-glance .badge { white-space: normal; text-align: left; }
 .city-glance tbody th { padding-top: 10px; padding-bottom: 10px; }
@@ -1126,7 +1127,7 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 }
 .ps-share col.c-n { width: 4.8em; }
 .ps-share .n { text-align: right; white-space: nowrap; padding-right: 0; }
-.ps-share thead th { font-size: .76rem; text-transform: none; letter-spacing: normal; font-weight: 650; white-space: normal; }
+.ps-share thead th { background: none; font-size: .76rem; text-transform: none; letter-spacing: normal; font-weight: 650; white-space: normal; }
 @media (max-width: 959px) { #study .ps-kpis { grid-template-columns: minmax(0, 1fr); } }
 /* A longer definition or missing-data note must not push one plot below its neighbour. */
 .ps-kpis > [data-outcome] { display: flex; flex-direction: column; min-width: 0; }
@@ -1189,7 +1190,7 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 @media (max-width: 719px) {
   .ps-campuses thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .ps-campuses, .ps-campuses tbody, .ps-campuses tr, .ps-campuses th, .ps-campuses td { display: block; }
-  .ps-campuses tr { padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .ps-campuses tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
   .ps-campuses th, .ps-campuses td { padding: 0; border: 0; }
   .ps-campuses td { margin-top: 6px; }
   .ps-campuses td.n { text-align: left; }
@@ -1248,15 +1249,20 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 .board-table-wrap { max-height: 78vh; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface); }
 .board-table { font-size: .88rem; }
 .board-table thead th { position: sticky; top: 0; z-index: 2; padding: 0; vertical-align: bottom; white-space: normal; text-transform: none; letter-spacing: 0; }
-.board-table thead th:not([data-sort]) { padding: 8px 10px; font-size: .78rem; }
-.board-table thead button { all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; min-height: 48px; padding: 6px 10px; cursor: pointer; font-size: .78rem; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
+.board-table thead th:not([data-sort]) { padding: 6px var(--cell-r, 10px) 6px var(--cell-l, 10px); font-size: .78rem; line-height: 1.2; }
+.table-wrap > table.board-table > thead > tr > th[data-sort] { padding: 0; }  /* the button fills the cell, with the cells' own side padding (--cell-l, --cell-r) */
+.board-table thead button { all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; min-height: 48px; padding: 6px var(--cell-r, 10px) 6px var(--cell-l, 10px); cursor: pointer; font-size: .78rem; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
 .board-table thead th.n button { align-items: flex-end; text-align: right; }
 .board-table thead button small { display: block; font-weight: 500; color: var(--ink-3); font-size: .72rem; }
 .board-table thead button:hover { background: var(--surface-2); color: var(--ink); }
 .board-table thead button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .board-table thead th[aria-sort] button { color: var(--brand); }
-.board-table thead th[aria-sort="ascending"] button::after { content: "▲"; font-size: .6rem; }
-.board-table thead th[aria-sort="descending"] button::after { content: "▼"; font-size: .6rem; }
+/* the arrow sits beside the label (before it over figures), so sorting never lifts one heading above the others */
+.board-table thead button > span::before, .board-table thead button > span::after { font-size: .6rem; }
+.board-table thead th[aria-sort="ascending"]:not(.n) button > span::after { content: "\a0▲"; }
+.board-table thead th[aria-sort="descending"]:not(.n) button > span::after { content: "\a0▼"; }
+.board-table thead th.n[aria-sort="ascending"] button > span::before { content: "▲\a0"; }
+.board-table thead th.n[aria-sort="descending"] button > span::before { content: "▼\a0"; }
 .board-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); font-weight: 600; min-width: 190px; max-width: 280px; }
 .board-table thead th:first-child { left: 0; z-index: 3; }
 .board-table tbody tr:hover th, .board-table tbody tr:hover td { background: var(--surface-2); }
@@ -1664,8 +1670,9 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 /* H1: Ontario average tuition (degree programs): level of study down, student status across */
 .ps-tuition { width: 100%; border-collapse: collapse; }
 .ps-tuition th, .ps-tuition td { padding: 8px 0 8px 10px; border-top: 1px solid var(--line); vertical-align: baseline; font-weight: 500; }
-.ps-tuition thead th, .ps-tuition thead td { border-top: 0; font-size: .82rem; color: var(--ink-2); padding-top: 0; text-transform: none; letter-spacing: 0; white-space: normal; font-weight: 600; }
-.ps-tuition th[scope=row] { padding-left: 0; text-align: left; font-weight: 650; }
+.ps-tuition thead th, .ps-tuition thead td { background: none; border-top: 0; font-size: .82rem; color: var(--ink-2); padding-top: 0; text-transform: none; letter-spacing: 0; white-space: normal; font-weight: 600; }
+.ps-tuition th:first-child { padding-left: 0; }
+.ps-tuition th[scope=row] { text-align: left; font-weight: 650; }
 .ps-tuition .big { font-size: 1.15rem; white-space: nowrap; }
 .ps-tuition thead td { border-bottom: 1px solid var(--line-2); }
 .ps-costs { align-items: start; }
@@ -1726,8 +1733,8 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .table-wrap > table > tbody > tr:hover > * { background: var(--row-hover); }
 .table-wrap > table.mini > tbody > tr > * { background: none; }
 .table-wrap > table > tbody > tr:last-child > * { border-bottom: 0; }
-.table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :first-child { padding-left: 14px; }
-.table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :last-child { padding-right: 14px; }
+.table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :first-child { padding-left: 14px; --cell-l: 14px; }
+.table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :last-child { padding-right: 14px; --cell-r: 14px; }
 .table-wrap > table > caption:not(.visually-hidden) { padding: 11px 14px 9px; color: var(--ink); font-weight: 600; font-size: .86rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .board-table thead button:hover { background: var(--surface-3); }
 /* a table in a narrow card (EQAO charts sit three across, college charts two) tightens its cells before it has to scroll */
@@ -1736,13 +1743,15 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 @container (max-width: 440px) { .table-wrap > table:not(.mini) td > a.ref { white-space: normal; padding: 0 4px; text-align: center; } }
 @container (max-width: 600px) {
   .table-wrap > table:not(.mini) { font-size: .83rem; }
-  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > * { padding-left: 5px; padding-right: 5px; }
-  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :first-child { padding-left: 9px; }
-  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :last-child { padding-right: 9px; }
+  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > * { padding-left: 5px; padding-right: 5px; --cell-l: 5px; --cell-r: 5px; }
+  .table-wrap > table:not(.mini) td :is(small, .small) { font-size: .9em; }  /* "(50)" stays smaller than the figure before it */
+  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :first-child { padding-left: 9px; --cell-l: 9px; }
+  .table-wrap > table:not(.mini) > :is(thead, tbody) > tr > :last-child { padding-right: 9px; --cell-r: 9px; }
 }
 @media (max-width: 640px) {  /* stacked rows: one block per row, no banding (it would stripe the cells, not the row) */
   .table-wrap > .stack-table > tbody > tr { padding: 12px 14px; }
-  .table-wrap > .stack-table > tbody > tr > * { padding-left: 0; padding-right: 0; background: none; }
+  /* the row has the side padding, so every line in it starts at the same edge. table, :not(.mini) and :is(th, td) keep this ahead of the cell padding above */
+  .table-wrap > table:is(.stack-table, .ctx-table, .ps-campuses, .ps-year-table, .apib-table, .fi-table):not(.mini) > tbody > tr > :is(th, td) { padding-left: 0; padding-right: 0; background: none; }
   .table-wrap > .stack-table > tbody > tr:last-child { border-bottom: 0; }
 }
 /* search: each row of filter chips says what it filters, like the Grade and Order boxes below them */
@@ -1750,7 +1759,7 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .filter-row > .filter-label { padding-top: 10px; font-size: .85rem; font-weight: 600; color: var(--ink-3); }
 @media (max-width: 640px) { .filter-row { grid-template-columns: minmax(0, 1fr); } .filter-row > .filter-label { padding-top: 0; } }
 /* the three-column cards from 1,800 px are about 306 px: a little smaller type and padding keeps a five-column table inside */
-@container (max-width: 340px) { .table-wrap > table:not(.mini) { font-size: .78rem; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > * { padding-left: 4px; padding-right: 4px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :first-child { padding-left: 8px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :last-child { padding-right: 8px; } }
+@container (max-width: 340px) { .table-wrap > table:not(.mini) { font-size: .78rem; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > * { padding-left: 4px; padding-right: 4px; --cell-l: 4px; --cell-r: 4px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :first-child { padding-left: 8px; --cell-l: 8px; } .table-wrap > table:not(.mini) > :is(thead,tbody) > tr > :last-child { padding-right: 8px; --cell-r: 8px; } }
 /* a source label such as "table 37-10-0281-01, Ontario, two years after graduation" wraps at its spaces on a phone
    (its years are non-breaking already: nobreak_years); kept on one line it pushed the page 16 px wide */
 @media (max-width: 640px) { .src-row .p.nowrap { white-space: normal; } }
@@ -1894,6 +1903,9 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
   .fi-table thead button { justify-content: center; padding: 8px 0; }
   .fi-table tbody tr { display: block; padding: 14px; border-bottom: 1px solid var(--line); }
   .fi-table tbody th, .fi-table tbody td { position: static; display: block; padding: 4px 0; border: 0; max-width: none; background: transparent; }
+  .table-wrap > table.fi-table:not(.mini) > thead > tr > th { background: none; border: 0; }
+  .fi-table thead tr { background: var(--surface-2); border-bottom: 1px solid var(--line-2); }
+  .fi-table thead button { --cell-l: 0px; --cell-r: 0px; }
   .fi-table tbody th { font-size: 1rem; }
   .fi-table td::before { content: attr(data-label) " · "; color: var(--ink-3); font-size: .86rem; font-weight: 500; }
 }

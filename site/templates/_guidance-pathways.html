@@ -6,7 +6,7 @@
 <p>{{ _("Ask your school’s guidance counsellor which options are available to you, what you need to qualify and when to sign up.") }}</p>
 <ul>
   <li><a href="{{ 'https://www.ontario.ca/fr/page/majeure-haute-specialisation' if lang == 'fr' else 'https://www.ontario.ca/page/specialist-high-skills-major' }}" rel="noopener">{{ _("Specialist High Skills Major (SHSM)") }}</a>
-    <br>{{ _("Focus on a career sector while working toward your high school diploma.") }}</li>
+    <br>{{ _("Focus on a career sector while working toward your high school diploma.") }} <a href="{{ u('/guides/shsm/') }}">{{ _("Find high schools by SHSM sector") }}</a></li>
   <li><a href="{{ 'https://www.ontario.ca/fr/page/programme-dapprentissage-pour-les-jeunes-de-lontario' if lang == 'fr' else 'https://www.ontario.ca/page/ontario-youth-apprenticeship-program' }}" rel="noopener">{{ _("Ontario Youth Apprenticeship Program (OYAP)") }}</a>
     <br>{{ _("Earn co-op credits through a skilled trades placement if you qualify.") }}</li>
   <li><a href="{{ 'https://www.ontario.ca/fr/page/programmes-double-reconnaissance-de-credit' if lang == 'fr' else 'https://www.ontario.ca/page/dual-credit-programs' }}" rel="noopener">{{ _("Dual credit programs") }}</a>

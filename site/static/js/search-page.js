@@ -171,6 +171,7 @@ function render(extraTop = "") {
       }
       shown = 30;
       render(extraTop);
+      qs(`[data-f="${b.dataset.f}"][data-v="${b.dataset.v}"]`, root)?.focus(); // the redraw replaced the chip that was pressed
     });
   }
   qs("[data-more]", root)?.addEventListener("click", () => {

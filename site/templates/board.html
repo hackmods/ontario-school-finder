@@ -274,14 +274,14 @@
     <div class="table-wrap board-table-wrap"><table class="board-table" data-sortable>
       <caption class="visually-hidden">{{ _("{level} schools in {board}", level=_(lv.key|capitalize), board=b.name) }}</caption>
       <thead><tr>
-        <th scope="col" data-sort="text" aria-sort="ascending"><button type="button">{{ _("School") }}</button></th>
-        <th scope="col" data-sort="text"><button type="button">{{ _("City or town") }}</button></th>
+        <th scope="col" data-sort="text" aria-sort="ascending"><button type="button"><span>{{ _("School") }}</span></button></th>
+        <th scope="col" data-sort="text"><button type="button"><span>{{ _("City or town") }}</span></button></th>
         <th scope="col">{{ _("Grades") }}</th>
-        <th scope="col" class="n" data-sort="num"><button type="button">{{ _("Students") }}{% if table.enrol_year %}<small>{{ table.enrol_year|nobreak_years }}</small>{% endif %}</button></th>
-        {% for a in lv.cols %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _(table.labels[a][0]) }}<small>{{ _(table.labels[a][1]) }}</small></button></th>{% endfor %}
-        {% if lv.key == "elementary" %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _("Primary class size") }}{% if table.class_year %}<small>{{ table.class_year|nobreak_years }}</small>{% endif %}</button></th>{% endif %}
-        {% if table.has_capacity %}<th scope="col" class="n" data-sort="num"><button type="button">{{ _("Capacity") }}<small>{{ _("board plan") }}</small></button></th>
-        <th scope="col" class="n" data-sort="num"><button type="button">{{ _("Full") }}</button></th>{% endif %}
+        <th scope="col" class="n" data-sort="num"><button type="button"><span>{{ _("Students") }}</span>{% if table.enrol_year %}<small>{{ table.enrol_year|nobreak_years }}</small>{% endif %}</button></th>
+        {% for a in lv.cols %}<th scope="col" class="n" data-sort="num"><button type="button"><span>{{ _(table.labels[a][0]) }}</span><small>{{ _(table.labels[a][1]) }}</small></button></th>{% endfor %}
+        {% if lv.key == "elementary" %}<th scope="col" class="n" data-sort="num"><button type="button"><span>{{ _("Primary class size") }}</span>{% if table.class_year %}<small>{{ table.class_year|nobreak_years }}</small>{% endif %}</button></th>{% endif %}
+        {% if table.has_capacity %}<th scope="col" class="n" data-sort="num"><button type="button"><span>{{ _("Capacity") }}</span><small>{{ _("board plan") }}</small></button></th>
+        <th scope="col" class="n" data-sort="num"><button type="button"><span>{{ _("Full") }}</span></button></th>{% endif %}
       </tr></thead>
       <tbody>
       {% for r in lv.rows %}
