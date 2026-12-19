@@ -4635,8 +4635,14 @@
      "kind": "campus",
      "partner_name": null,
      "affiliated": true,
-     "status": "open",
-     "status_source": null,
+     "status": "ended",
+     "status_source": {
+      "url": "https://www.uwo.ca/about/whoweare/history.html",
+      "read": "2026-12-18",
+      "read_by": "agent (first reader, 2026-12-18)",
+      "checked_by": "agent (second reader, 2026-12-18)",
+      "checked_on": "2026-12-18"
+     },
      "address": null,
      "city": "London",
      "postal_code": null,

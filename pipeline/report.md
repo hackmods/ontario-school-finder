@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-16 02:13 UTC in 592 s.
+Generated 2026-12-19 03:54 UTC in 641 s.
 
 ## Output
 
@@ -44,7 +44,7 @@ Where a record differs from the Ministry's list (check whether the Ministry chan
 - Institutions: **47** (24 colleges, 23 universities), enrolment year 2024-25
 - Campuses: **200**; placed on the map: **129**; addresses from the energy file: 33
 - By kind: at-other-institution 15, campus 98, main 47, online 5, outside-ontario 1, partner 25, unclear 9
-- Secondary schools given a nearest college and university campus: 957; answers measured to a campus's postal area because it has no pin yet: 74
+- Secondary schools given a nearest college and university campus: 957; answers measured to a campus's postal area because it has no pin yet: 75
 - Records last checked: 2026-12-09
 
 Campuses with a confirmed address but no map pin:
@@ -114,7 +114,6 @@ Open campuses with no confirmed address yet (listed, no pin):
 - st-clair-college: ACE Acumen Academy - Toronto (partner)
 - university-of-toronto: Regis College (campus)
 - university-of-toronto: Trinity College (Theology only) (campus)
-- western-university: Brescia University College (campus)
 - wilfrid-laurier-university: Waterloo Lutheran Seminary (campus)
 
 Campuses closed, closing or paused (listed with a note, no pin):
@@ -131,6 +130,7 @@ Campuses closed, closing or paused (listed with a note, no pin):
 - seneca-polytechnic: Markham Campus (Seneca International Academy) (ended)
 - sheridan-college: Canadian College of Technology and Trades (CCTT) (closing)
 - st-lawrence-college: Alpha International Academy (ended)
+- western-university: Brescia University College (ended)
 
 Left out of the mcu file on purpose:
 
@@ -151,6 +151,22 @@ Left out of the statcan file on purpose:
 - Ridgetown College: A University of Guelph campus that Statistics Canada reports on its own; Guelph's Statistics Canada figures leave it out.
 - Collège d'Alfred: A former University of Guelph campus with no students in the Ministry's 2024-25 file; Statistics Canada keeps it for earlier years.
 - King's College: King's University College, affiliated with Western University: Statistics Canada counts its full-time teaching staff apart from Western's, while Western's student counts include it.
+
+## University subjects and program names
+
+- Year 2024-25. Subject rows: 2845 (2294 published, 409 suppressed, 142 zero); program rows: 6285 (2981 published, 2819 suppressed, 485 zero)
+- Subjects: **499** (272 at two or more universities); left out because every count is suppressed: 62
+- Residencies (series 60 and 61): 92; left out because every count is suppressed: 59
+- Series 53, not a subject: 1 published, 0 suppressed, 0 zero
+- Series 89, not a subject: 3 published, 2 suppressed, 2 zero
+- Program names: 2940 published, 2765 suppressed; left out as not a program: 41 published, 54 suppressed; added up because cleaning made them identical: 0
+- Programs that name a college: 8
+
+Codes not in NN.NNNN form (skipped as subjects, counted in their field):
+
+- `14.05`: 0 published, 0 suppressed, 1 zero
+- `14.08`: 0 published, 0 suppressed, 1 zero
+- `45.`: 0 published, 1 suppressed, 0 zero
 
 ## Records per source
 
@@ -230,9 +246,9 @@ Left out of the statcan file on purpose:
 | nar-2026-06 | 6218990 | Ontario addresses with a building point | 2026-12-16 | https://www150.statcan.gc.ca/n1/pub/46-26-0002/2022001/202606.zip |
 | transitions-provincial-2026 | 7 | Grade 9 cohorts (Ontario) | 2026-12-10 | https://data.ontario.ca/dataset/66561997-d844-454d-bb0c-dbca0a8af7aa/resource/d3f40ea8-0823-4c58-8bed-46aa4585b832/download/open_data_-_prov_-_english_-_july_2026.txt |
 | transitions-regional-2026 | 5 | regions (latest cohort) | 2026-12-10 | https://data.ontario.ca/dataset/66561997-d844-454d-bb0c-dbca0a8af7aa/resource/f650b325-3eab-4349-80cb-8983ecd42a02/download/open_data_-_reg_-_english_-_july_2026.txt |
-| college-enrol-2024-25 | 24 | public colleges (campuses checked against the records) | 2026-12-16 | https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx |
-| univ-enrol-2024-25 | 23 | public universities (campuses checked against the records) | 2026-12-16 | https://data.ontario.ca/dataset/45ccffe6-4ef7-4e21-8206-ef430faf6092/resource/59b71ef5-e837-4dc7-a7f4-e4921815871c/download/university_enrolment_headcount_2024-25.xlsx |
-| bps-energy-2024 | 33 | campus addresses taken from a named building row | 2026-12-16 | https://data.ontario.ca/dataset/5e976319-9769-4f77-aab9-d170e0131efe/resource/b6b569cf-5d3a-4b96-9972-ea428c316278/download/2024_final_data_set.xlsx |
+| college-enrol-2024-25 | 24 | public colleges (campuses checked against the records) | 2026-12-10 | https://data.ontario.ca/dataset/e9634682-b9dc-46a6-99b4-e17c86e00190/resource/07fdeefd-fe44-4df8-bd7d-5419a79f90ec/download/college_enrolment_headcount_2024-25.xlsx |
+| univ-enrol-2024-25 | 23 | public universities (campuses checked against the records) | 2026-12-10 | https://data.ontario.ca/dataset/45ccffe6-4ef7-4e21-8206-ef430faf6092/resource/59b71ef5-e837-4dc7-a7f4-e4921815871c/download/university_enrolment_headcount_2024-25.xlsx |
+| bps-energy-2024 | 33 | campus addresses taken from a named building row | 2026-12-10 | https://data.ontario.ca/dataset/5e976319-9769-4f77-aab9-d170e0131efe/resource/b6b569cf-5d3a-4b96-9972-ea428c316278/download/2024_final_data_set.xlsx |
 | ps-records | 200 | campuses in the hand-kept records | 2026-12-08 | https://github.com/hackmods/ontario-school-finder/blob/main/site/post-secondary/institutions.json |
 | private-contact-2026-11 | 52 | First Nation schools on the Ministry's private school list | 2026-12-04 | https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx |
 | nrcan-reserves-on | 53 | reserves with a First Nation school on this site | 2026-12-04 | https://proxyinternet.nrcan-rncan.gc.ca/arcgis/rest/services/CLSS-SATC/CLSS_Administrative_Boundaries/MapServer/0 |
@@ -302,8 +318,48 @@ Left out of the statcan file on purpose:
   - 926359 Rosemount - U Turn School: 3.3 km off; now at 151 Weber Street South, City Of Waterloo, Ontario
   - 809381 St Joseph Catholic Elementary School: 1.4 km off; now at 388 Whites Hill Avenue, City Of Markham, Ontario
   - 820733 St Luke Learning Centre: 1.6 km off; now at 301 Barrhill Road, City Of Vaughan, Ontario
+- Moved to their street address because source coordinates were over 1 km from it (pipeline/school-points.json: the address register and the geolocator agree on the address): 39
+  - 490822 Boreal French Immersion Public School: 1.44 km off; now at 232 Northern Ave E, Sault Ste. Marie
+  - 529826 St Edmunds Public School: 1.99 km off; now at 21 Centennial Dr, Northern Bruce Peninsula (Tobermory)
+  - 762756 Sacred Heart Catholic Elementary School: 5.8 km off; now at 180 Grandville Cir, Brant (Paris)
+  - 791938 St Francis de Sales Separate School: 1.73 km off; now at 4 Ross St, Smiths Falls
+  - 726176 St Matthew Catholic Secondary School: 1.36 km off; now at 323 Augustus St, Cornwall
+  - 765428 St. Matthew Catholic Elementary School: 1.37 km off; now at 323 Augustus St, Cornwall
+  - 342322 École élémentaire Dyane-Adam: 3.07 km off; now at 500 Cedar Hedge Rd, Milton
+  - 148026 École publique de Marathon: 1.16 km off; now at 21 Chisholm Trail, Marathon
+  - 786470 École élémentaire Saint-Denis: 1.43 km off; now at 1200 Ramsey View Crt, Greater Sudbury (Sudbury)
+  - 907472 École secondaire publique Mille-Iles: 2.87 km off; now at 158 Patrick St, Kingston
+  - 946940 Timiskaming District Secondary School: 8.89 km off; now at 90 Niven St, Temiskaming Shores (New Liskeard)
+  - 050571 Timiskaming District Secondary School (Elementary): 8.89 km off; now at 90 Niven St, Temiskaming Shores (New Liskeard)
+  - 905585 Durham Alternative Secondary School: 1.41 km off; now at 240 Simcoe St S, Oshawa
+  - 192880 Confederation Elementary School: 1.41 km off; now at 34 Norman St, Brantford
+  - 145602 Lakewood Elementary School: 1.82 km off; now at 713 St. George St, Norfolk County (Port Dover)
+  - 362379 East Mersea Public School: 2.49 km off; now at 547 Mersea Road 21, Leamington (Wheatley)
+  - 222119 Ford City Public School: 1.13 km off; now at 4195 Milloy St, Windsor
+  - 147362 West Gate Public School: 1.14 km off; now at 1275 Campbell Ave, Windsor
+  - 854336 St. Thomas Catholic Elementary School: 1.61 km off; now at 170 Skinner Rd, Hamilton (Waterdown)
+  - 403334 North Cavan Public School: 1.4 km off; now at 2001 County Road 10, Cavan Monaghan (Cavan)
+  - 403350 North Shore Public School: 1.34 km off; now at 42 Pinecrest Ave, Otonabee-South Monaghan (Keene)
+  - 412180 Norwood District Intermediate School: 5.43 km off; now at 44 Elm St, Asphodel-Norwood (Norwood)
+  - 891274 Alexander Mackenzie Secondary School: 2.93 km off; now at 1257 Michigan Ave, Sarnia
+  - 538922 Storrington Public School: 3.06 km off; now at 4576 Battersea Rd, South Frontenac (Battersea)
+  - 901385 Chippewa Secondary School: 1.72 km off; now at 539 Chippewa St W, North Bay
+  - 823783 St Martin Catholic Elementary School: 1.18 km off; now at 18 Streamside Dr, West Lincoln (Smithville)
+  - 506613 Peel Alternative - South Elementary: 1.61 km off; now at 1500 Ogden Ave, Mississauga
+  - 761361 PVNC Online Catholic School: 4.53 km off; now at 260 Angeline St N, Kawartha Lakes (Lindsay)
+  - 383058 Nestor Falls Public School: 1.02 km off; now at 11 School Rd, Sioux Narrows-Nestor Falls (Nestor Falls)
+  - 456756 Chris Hadfield Public School: 1.98 km off; now at 211 West Park Ave, Bradford West Gwillimbury (Bradford)
+  - 930113 North Middlesex District High School: 23.59 km off; now at 100 Main St, Lucan Biddulph (Lucan)
+  - 952524 Caring and Safe School 4: 8.23 km off; now at 540 Jones Ave, Toronto
+  - 911070 Frank Oke Secondary School: 1.13 km off; now at 500 Alliance Ave, Toronto (York)
+  - 915166 Native Learning Centre East: 1.03 km off; now at 405 Guildwood Pkwy, Toronto (Scarborough)
+  - 158764 Ecole Guelph Lake Public School: 3.88 km off; now at 595 Watson Pkwy N, Guelph
+  - 868286 St Don Bosco Catholic Secondary School: 41.63 km off; now at 77 Young St, Kitchener
+  - 803189 St John Brebeuf Catholic School: 7.1 km off; now at 30 Millwood Rd, Erin
+  - 874374 Wellington Catholic Online School: 2.3 km off; now at 225 Speedvale Ave E, Guelph
+  - 634565 Windham Ridge Public School: 1.82 km off; now at 32 Red Cardinal Trail, Richmond Hill
   - geocoded 992038 TVO/Independent Learning Centre (INTERPOLATED_POSITION)
-- Left where the Ministry put them, over 1 km outside their own postal area, because the geolocator did not confirm the street address: 53
+- Left where the Ministry put them, over 1 km outside their own postal area, because the geolocator did not confirm the street address: 52
   - 834301 St. Genevieve Catholic School/Ecole Catholique Sainte-Genevieve: 2.6 km off; no street-level answer
   - 023549 Académie Alexandre-Dumas: 2.5 km off; the geolocator's answers are on another street: 255 Scarborough Road, City Of Toronto, Ontario
   - 310415 École intermédiaire Ronald-Marion: 1.2 km off; the answer on its street is outside its postal area: 2235 Brock Road, City Of Pickering, Ontario
@@ -353,7 +409,6 @@ Left out of the statcan file on purpose:
   - 096502 Glenbrook Elementary School: 17.8 km off; the answer on its street is outside its postal area: 300 Fiddle Park Lane, Town Of Shelburne, Ontario
   - 223735 Hyland Heights Elementary School: 18.4 km off; no street-level answer
   - 690767 Blessed Sacrament Catholic Elementary School: 4.9 km off; the answer on its street is outside its postal area: 367 The Country Way, City Of Kitchener, Ontario
-  - 868286 St Don Bosco Catholic Secondary School: 42.3 km off; the answer on its street is outside its postal area: 77 Young Street, City Of Kitchener, Ontario
   - 454734 Giinawind Public School: 3.4 km off; no street-level answer
   - 771520 St Anne Secondary School: 1.4 km off; no street-level answer
   - 814080 St Raphael the Archangel Catholic Elementary School: 7.9 km off; the answer on its street is outside its postal area: 131 Ravineview Drive, City Of Vaughan, Ontario
@@ -505,7 +560,7 @@ Not placed (92; another 287 had no street-level answer at all):
 
 ## FSA check (postal code vs. the FSA polygon containing the school's point)
 
-- Checked: 4945; matching: 4725 (**95.55%**); mismatches: 220
+- Checked: 4945; matching: 4726 (**95.57%**); mismatches: 219
 
 | bsid | school | postal-code FSA | polygon FSA |
 |---|---|---|---|
@@ -540,7 +595,6 @@ Not placed (92; another 287 had no street-level answer at all):
 | 730327 | École élémentaire catholique Sainte-Marguerite-Bourgeoys | N4T | N4S |
 | 912662 | École secondaire publique Gisèle-Lalonde | K4A | K4B |
 | 904945 | École secondaire publique Louis-Riel | K1B | K0A |
-| 907472 | École secondaire publique Mille-Iles | K7K | K7M |
 | 215970 | École élémentaire publique Gisèle-Lalonde | K4A | K4B |
 | 323187 | École élémentaire publique Louis-Riel | K1B | K0A |
 | 164852 | École élémentaire publique Marie-Curie | K1V | K1H |
@@ -552,7 +606,6 @@ Not placed (92; another 287 had no street-level answer at all):
 | 706418 | Blessed Michael J. McGivney Catholic Elementary School | L5R | L6R |
 | 736228 | St. Oscar Romero School | L5M | L6V |
 | 798258 | St Isaac Jogues Catholic School | L1V | L1X |
-| 905585 | Durham Alternative Secondary School | L1H | L1J |
 | 124745 | Kedron Public School | L1H | L1K |
 | 313050 | Lincoln Alexander Public School | L1S | L1T |
 | 260975 | Maamawi iyaawag Public School | L1H | L1L |
@@ -560,6 +613,7 @@ Not placed (92; another 287 had no street-level answer at all):
 | 569216 | Valley View Public School | L1X | L0H |
 | 577049 | Village Union Public School | L1J | L1H |
 | 090816 | Central Public School | N3W | N3T |
+| 222119 | Ford City Public School | N8Y | N8W |
 | 203009 | Frank W Begley Public School | N9A | N8Y |
 | 283347 | John Campbell Public School | N8W | N8X |
 | 452734 | Legacy Oak Trail Public School | N9A | N9J |
@@ -667,7 +721,7 @@ Not placed (92; another 287 had no street-level answer at all):
 | 890120 | Avondale Secondary Alternative School | M2N | M2M |
 | 043753 | Bennington Heights Elementary School | M4G | M4W |
 | 050679 | Blake Street Junior Public School | M4J | M4K |
-| 952524 | Caring and Safe School 4 | M6P | M6H |
+| 952524 | Caring and Safe School 4 | M6P | M4J |
 | 146978 | Downsview Public School | M3M | M3K |
 | 014001 | Downtown Alternative School | M5E | M5A |
 | 156132 | East Alternative School of Toronto | M4J | M4K |
@@ -704,11 +758,11 @@ Not placed (92; another 287 had no street-level answer at all):
 | 690767 | Blessed Sacrament Catholic Elementary School | N2B | N2E |
 | 732320 | Monsignor Doyle Catholic Secondary School | N1R | N1P |
 | 776726 | St Benedict Catholic Secondary School | N1R | N1T |
-| 868286 | St Don Bosco Catholic Secondary School | N2H | N4S |
 | 836303 | St Nicholas Catholic Elementary School | N2V | N2T |
 | 910350 | Forest Heights Collegiate Institute | N2M | N2N |
 | 454734 | Giinawind Public School | N1S | N1T |
 | 109487 | Moffat Creek Public School | N1P | N1R |
+| 874374 | Wellington Catholic Online School | N1H | N1E |
 | 688363 | Assumption College School | N9C | N9B |
 | 801101 | Assumption Middle School | N9C | N9B |
 | 689622 | Corpus Christi Catholic Middle School | N8Y | N8S |
@@ -773,14 +827,14 @@ Codes are stored as `null` with a flag, never as 0.
 ## Map layers
 
 - FSA polygons: 520 (1225 KB)
-- Approximate board areas: 75 boards (1624 KB)
+- Approximate board areas: 75 boards (1625 KB)
 - Nearest-school areas english-catholic|elementary: 1114 cells for 1115 schools (1 shared buildings), 1523 KB
 - Nearest-school areas english-catholic|secondary: 202 cells for 202 schools (0 shared buildings), 939 KB
-- Nearest-school areas english-public|elementary: 2402 cells for 2413 schools (11 shared buildings), 2034 KB
+- Nearest-school areas english-public|elementary: 2402 cells for 2413 schools (11 shared buildings), 2035 KB
 - Nearest-school areas english-public|secondary: 491 cells for 492 schools (1 shared buildings), 1239 KB
 - Nearest-school areas french-catholic|elementary: 260 cells for 260 schools (0 shared buildings), 1132 KB
 - Nearest-school areas french-catholic|secondary: 66 cells for 66 schools (0 shared buildings), 870 KB
-- Nearest-school areas french-public|elementary: 126 cells for 126 schools (0 shared buildings), 942 KB
+- Nearest-school areas french-public|elementary: 126 cells for 126 schools (0 shared buildings), 939 KB
 - Nearest-school areas french-public|secondary: 47 cells for 47 schools (0 shared buildings), 833 KB
 
 ## Class sizes (matched to schools by board and school name)
@@ -932,7 +986,7 @@ Drawn only for regular schools families attend by neighbourhood. Not drawn: imme
 
 ## Licences of the files used
 
-© King’s Printer for Ontario: reproduced for non-commercial use, as published: 6 files; Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Ontario law: reproduced accurately, © King’s Printer for Ontario: 1 files; Published openly by the government, no licence stated: 1 files; Open licence: 97 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
+© King’s Printer for Ontario: reproduced for non-commercial use, as published: 6 files; Facts from a public list, no licence stated: only which schools offer the program is copied: 3 files; Ontario law: reproduced accurately, © King’s Printer for Ontario: 1 files; Published openly by the government, no licence stated: 1 files; Open licence: 98 files; No licence stated: shown while we ask the publisher for permission, removed on request: 13 files
 
 ## Programs (French as a second language, SHSM)
 
