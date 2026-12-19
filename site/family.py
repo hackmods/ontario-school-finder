@@ -217,8 +217,8 @@ GLOSSARY = [
      "def": "The median employment income of Ontario graduates who reported employment income, two and ten years after they graduated, by the credential they earned. These are all Ontario graduates with that credential, in every field and at every institution, not those of any one school, college or university.",
      "from": "Guide: After high school, “What graduates earn, by credential”", "see": [("After high school", "/guides/after-high-school/#earnings", False)]},
     {"key": "indigenous-institutes", "chip": "Indigenous Institutes", "group": "post-secondary", "abbr": None, "term": "Indigenous Institutes and private career colleges",
-     "def": "Separate kinds of institution with their own public lists. This site doesn’t list them yet.",
-     "from": "Colleges and universities", "see": [("Colleges and universities", "/colleges-universities/", False)]},
+     "def": "Indigenous Institutes are Indigenous-governed institutions, listed on this site apart from the public colleges and universities. Private career colleges are a separate kind of institution: check a college and its program in Ontario’s registry. This site’s map shows neither.",
+     "from": "Colleges and universities", "see": [("Indigenous Institutes", "/postsecondary/other-pathways/indigenous-institutes/", False), ("Career colleges", "/postsecondary/other-pathways/career-colleges/", False)]},
 ]
 
 
