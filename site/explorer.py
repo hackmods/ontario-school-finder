@@ -11,6 +11,7 @@ import ps_labour
 import ps_paths
 import ps_program_search
 import ps_research
+import ps_subjects_pages
 import i18n
 from i18n import _
 from pipeline.ps_discovery import discoverable
@@ -83,6 +84,7 @@ def university_pages(site, hub, paths):
     subjects = sorted(groups.values(), key=lambda g: alpha(g["title"]))
     for group in subjects:
         group["members"].sort(key=lambda x: alpha(x["name"]))
+    ps_subjects_pages.extend_fields(site, subjects)
     coverage = dict(universities=len(universities), fields=len(groups), programs=len(programs),
                     years=sorted({u["year"] for u in universities if u["count"]}),
                     listed=sum(bool(u["inst"]["non_degree"]) for u in universities))
@@ -105,6 +107,7 @@ def university_pages(site, hub, paths):
         record[lang] = _("University field · {field}", field=group["title"])
         page(group["path"], group["title"], _("Ontario universities with reported enrolment in {field}.", field=group["title"]),
              group=group, universities=group["members"])
+    ps_subjects_pages.render(site, (hub, HUB), (title, UNIVERSITIES), paths, subjects)
     page(NON_DEGREE, nd_title, _("Ontario lists selected programs that universities identified for classification. Ask the university about dates, location and admission."),
          programs=programs, universities=[u for u in universities if u["inst"]["non_degree"]])
     return coverage
@@ -236,6 +239,7 @@ def render(site, output_dir=None):
     cards = [
         ("building", _("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
         ("book", _("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
+        ("search", _("Find a university subject"), _("Search subjects by name or code to see which universities reported students."), ps_subjects_pages.ROOT),
         ("layers", credential_title, _("Explore certificates, diplomas and degrees."), CREDENTIALS),
         ("map", _("Explore careers"), _("Follow nursing and electrician pathways and check local wages."), ps_paths.CAREERS),
         ("school", _("More ways to study"), _("Explore Indigenous Institutes, career colleges and short courses."), ps_paths.OTHER),

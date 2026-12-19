@@ -1,16 +1,6 @@
 {% extends "base.html" %}
-{% from "_academic-link.html" import academic_link %}
+{% from "_ps-subjects.html" import list_search as search, headcount, residents, university_links, subject_list %}
 {% from "_icons.html" import icon %}
-{% macro search(id, label) %}
-<div class="list-filter" hidden data-filter-controls>
-  <div class="search search-sm"><div class="search-box">
-    {{ icon("search", "lead") }}
-    <label class="visually-hidden" for="{{ id }}">{{ label }}</label>
-    <input id="{{ id }}" type="search" placeholder="{{ label }}" autocomplete="off" data-filter-input>
-  </div></div>
-  <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No matches. Try another search.') }}"></span>
-</div>
-{% endmacro %}
 {% block main %}
 <div class="page-head"><div class="wrap">
   {% include "_ps-trail.html" %}
@@ -19,6 +9,7 @@
   <p class="lede">{{ intro }}</p>
   {% if subjects %}
   <div class="chips">
+    <a class="chip" href="{{ u(root) }}subjects/">{{ _("Find a university subject") }}</a>
     <a class="chip" href="#institutions">{{ _("University websites") }} · {{ summary.universities }}</a>
     <a class="chip" href="{{ u(non_degree) }}">{{ _("Non-degree programs") }} · {{ summary.programs }}</a>
   </div>
@@ -66,27 +57,51 @@
   {% endfor %}
 </div></section>
 {% else %}
+{% if group and group.subjects %}
+<section class="block" id="field-subjects"><div class="wrap">
+  <h2>{{ _("Subjects in this field") }} <span class="badge">{{ group.subjects|length }}</span></h2>
+  {{ subject_list(group.subjects, "subject-q", 12) }}
+</div></section>
+{% endif %}
+{% if group and group.specialties %}
+<section class="block" id="field-specialties"><div class="wrap">
+  <h2>{{ _("Specialties in this field") }} <span class="badge">{{ group.specialties|length }}</span></h2>
+  <dl class="ps-record">
+    {% for s in group.specialties %}
+    <div data-specialty="{{ s.code }}">
+      <dt>{{ s.title|wbr_slash }}</dt>
+      <dd>{% for uni in s.members %}<a href="{{ u(uni.path) }}">{{ uni.name }}</a> · {{ residents(uni.count, group.members[0].year) }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</div></section>
+{% endif %}
 <section class="block" id="institutions" data-filter><div class="wrap">
   <h2>{{ _("Universities") if group else _("University websites") }} <span class="badge">{{ universities|length }}</span></h2>
-  <p class="block-intro">{{ _("Historical enrolment covers undergraduate and graduate students. We omit unpublished counts and unknown fields. A missing university may still teach the subject.") }}</p>
+  <p class="block-intro">{{ _("These counts cover residents and fellows. We omit unpublished counts. A missing university may still train residents in this field.") if group and group.residency else _("Historical enrolment covers undergraduate and graduate students. We omit unpublished counts and unknown fields. A missing university may still teach the subject.") }}</p>
   {{ search("university-q", _("Find a university")) }}
+  {% if group and group.levels %}
+  <div class="chips" role="group" aria-label="{{ _('Level of study') }}" hidden data-filter-controls data-filter-chips data-level-chips data-start="{{ group.start }}">
+    {% for level in group.levels %}<button class="chip" type="button" data-value="{{ level.key }}" aria-pressed="false">{{ level.label }}</button>
+    {% endfor %}<button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("All students") }}</button>
+  </div>
+  {% endif %}
   <div class="ps-grid{% if group %} ps-by-field{% endif %}">
     {% for uni in universities %}
     {% set inst = uni.inst %}
-    <article id="{{ inst.id }}" class="card" data-university="{{ inst.id }}" data-filter-item="{{ uni.name }} {{ inst.name }} {{ inst.aliases|join(' ') }}">
+    <article id="{{ inst.id }}" class="card" data-university="{{ inst.id }}"{% if group and group.levels %} data-filter-tags="{{ uni.levels|map(attribute='key')|join(' ') }}"{% endif %} data-filter-item="{{ uni.name }} {{ inst.name }} {{ inst.aliases|join(' ') }}">
       <h3><a href="{{ u(uni.path) }}">{{ uni.name }}</a></h3>
       {% if group %}
-        {% set field = uni.enrolment %}
-        <p><a class="tnum" href="{{ uni.source.landing }}">{{ _("At least {n} students in {year}", n=field.n|num, year=uni.year) if field.note == "at_least" else _("{n} students in {year}", n=field.n|num, year=uni.year) }}</a></p>
+        <div>
+          <p data-level-count=""><a class="tnum" href="{{ uni.source.landing }}">{{ residents(uni.enrolment, uni.year) if group.residency else headcount(uni.enrolment, uni.year) }}</a></p>
+          {% for level in uni.levels %}<p class="small" data-level-count="{{ level.key }}">{{ level.label }} · <span class="tnum">{{ headcount(level.count, uni.year) }}</span></p>{% endfor %}
+        </div>
       {% else %}
         {% if uni.count %}<p><a href="{{ uni.source.landing }}">{{ _("Fields with published counts in {year} · {n}", year=uni.year, n=uni.count) }}</a></p>
         {% else %}<p>{{ _("No published field counts") }}</p>{% endif %}
         {% if inst.non_degree %}<p><a href="{{ u(non_degree) }}#{{ inst.id }}">{{ _("Non-degree programs") }} · {{ inst.non_degree|length }}</a></p>{% endif %}
       {% endif %}
-      <div class="chips">
-        {{ academic_link(inst) }}
-        {% if inst.admissions_url %}<a class="chip" href="{{ inst.admissions_url }}">{{ _("Admissions") }}</a>{% else %}<a class="chip" href="{{ inst.website }}">{{ _("University website") }}</a>{% endif %}
-      </div>
+      {{ university_links(inst, group and group.residency) }}
       {% if group %}<div class="chips">
         <button class="chip" type="button" hidden data-ps-save data-kind="field" data-id="{{ uni.pair_id }}" data-label="{{ uni.pair_label }}" aria-label="{{ _('Save this field at {name}', name=uni.name) }}">{{ _("Save to shortlist") }}</button>
         {% for row in intakes if row.institution == inst.id and row.field == group.code %}
@@ -107,4 +122,4 @@
   </div>
 </div></section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/ps-levels.js' if group and group.levels else 'js/filter.js') }}"></script>{% endblock %}

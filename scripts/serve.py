@@ -43,13 +43,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().send_head()
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # the default of 5 refuses connections when the browser tests open many at once
+
+
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8078
     root = sys.argv[2] if len(sys.argv) > 2 else str(Path(__file__).resolve().parent.parent / "site" / "dist")
     rmap = Path(root) / "redirects.map"
     if rmap.exists():  # lines like "/private-school/663492/ /school/663492/;"
         Handler.moved = dict(line.rstrip(";").split()[:2] for line in rmap.read_text(encoding="utf-8").splitlines() if line.strip())
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=root))
+    server = Server(("127.0.0.1", port), functools.partial(Handler, directory=root))
     print(f"serving {root} on http://127.0.0.1:{port}", flush=True)
     server.serve_forever()
 

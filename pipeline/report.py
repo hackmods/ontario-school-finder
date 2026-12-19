@@ -36,6 +36,7 @@ class Report:
         self.proximity: Counter = Counter()
         self.first_nation: dict = {}
         self.post_secondary: dict = {}
+        self.university_subjects: list[str] = []
         self.elapsed = 0
 
     def count(self, source_id: str, n: int, what: str) -> None:
@@ -105,6 +106,8 @@ class Report:
                 L += [f"- {x['id']}: {x['campus']} ({x['status']})" for x in ps["not_open"]] + [""]
             for k, items in ps["ignored"].items():
                 L += [f"Left out of the {k} file on purpose:", ""] + [f"- {x['name']}: {x['why']}" for x in items] + [""]
+
+        L += self.university_subjects
 
         L += ["## Records per source", "", "| source_id | records | what | retrieved | URL |", "|---|---:|---|---|---|"]
         for sid, n, what in self.counts:

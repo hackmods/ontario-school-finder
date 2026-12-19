@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import addresses, boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_catalogue, ps_discovery, ps_earnings, ps_identity, ps_tuition, report, sources, transitions, university_non_degree
+from . import addresses, boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_catalogue, ps_discovery, ps_earnings, ps_identity, ps_subjects, ps_tuition, report, shsm_sectors, sources, transitions, university_non_degree
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -325,6 +325,7 @@ def _build(clean: bool = False) -> dict:
     rep.count(sources.FSL_RESOURCE["id"], fsl["stats"]["schools"], "English-language schools with French program flags")
     log(f"loading {sources.SHSM_RESOURCE['id']} (Specialist High Skills Majors)")
     shsm = loaders.load_shsm(sources.SHSM_RESOURCE)
+    shsm_sectors.check(p["sector"] for progs in shsm["rows"].values() for p in progs)
     rep.count(sources.SHSM_RESOURCE["id"], shsm["stats"]["programs"], f"SHSM programs at {shsm['stats']['schools']} schools")
     log(f"loading {sources.AP_RESOURCE['id']} (Advanced Placement)")
     ap = loaders.load_ap_ledger(sources.AP_RESOURCE)
@@ -727,6 +728,7 @@ def _build(clean: bool = False) -> dict:
         "shsm_matched": sum(1 for s in schools if s["programs"]["shsm"]),
         "shsm_unmatched": sorted(set(shsm["rows"]) - known),
     }
+    shsm_file = loaders.shsm_summary(sr, shsm, {s["bsid"]: s["board_number"] for s in schools})
 
     # ---------------- class sizes (matched by board + school name) ----------------
     log("class sizes: matching class lists to schools by name")
@@ -841,6 +843,7 @@ def _build(clean: bool = False) -> dict:
     log("colleges and universities")
     ps = postsecondary.build(fsa_gdf, log=log)
     university_non_degree.attach(ps["institutions"], log=log)
+    subjects = ps_subjects.build(ps["institutions"], log=log)
     log("transitions to postsecondary education")
     tr = transitions.build(log=log)
     cprog = college_programs.build(log=log)
@@ -1032,7 +1035,10 @@ def _build(clean: bool = False) -> dict:
     college_programs.write(config.OUT, cprog)
     ps_earnings.write(config.OUT, earn)
     ps_tuition.write(config.OUT, tuition)
+    ps_subjects.write(config.OUT, subjects)
+    rep.university_subjects = ps_subjects.report_lines(subjects)
     ps_apprenticeship.write(config.OUT, apprenticeships)
+    (config.OUT / "shsm.json").write_text(json.dumps(shsm_file, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
     priv = config.ROOT / "site" / "private-schools.json"
@@ -1212,6 +1218,8 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         "fi": 1 if (s["programs"]["fsl"] or {}).get("immersion") else None,
         "ef": 1 if (s["programs"]["fsl"] or {}).get("extended") else None,
         "sh": len(s["programs"]["shsm"]["sectors"]) if s["programs"]["shsm"] else None,
+        # which sectors those are ("bu,hw": pipeline/shsm_sectors.py)
+        "ss": shsm_sectors.encode(p["sector"] for p in s["programs"]["shsm"]["sectors"]) if s["programs"]["shsm"] else None,
         # authorized AP courses this school year; IB programmes offered ("MYP,DP")
         "ap": len(s["programs"]["ap"]["courses"]) if s["programs"]["ap"] else None,
         "ib": ",".join(s["programs"]["ib"]["programmes"]) if s["programs"]["ib"] else None,
@@ -1226,7 +1234,7 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
         "pk": "c" if s.get("point_kind") in ("community", "postal") else None,
     } for s in sorted(schools, key=lambda s: s["name"])]
     for r in idx:  # program flags only where true: most schools have none, so don't ship thousands of nulls
-        for k in ("fi", "ef", "sh", "ap", "ib", "cc", "ba", "eo", "a", "pk"):
+        for k in ("fi", "ef", "sh", "ss", "ap", "ib", "cc", "ba", "eo", "a", "pk"):
             if r[k] is None:
                 del r[k]
     dump(out / "schools-index.json", idx)

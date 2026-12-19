@@ -892,3 +892,42 @@ Keep short topic labels in the two directories and full service names on the des
 - Approval pages say what the Ministry's record proves ("Approved by the Ministry") and what to ask the college. `scripts/check_program_pages.py` requires that wording in both languages.
 - A campus whose own sourced language differs from its institution's is named in the profile header.
 - A page doesn't say that every institution publishes something unless someone has read it. Point families to the institution's site instead.
+
+## SHSM guide · December 18, 2026
+
+- `/guides/shsm/` and its 19 sector pages come from the Ministry's SHSM program list. `pipeline/loaders.py` writes the file's totals and unmatched schools to `site/data/shsm.json`.
+- Every row of the list appears once. A school that isn't in the Ministry's school list is named without a link, never dropped. It gets a board number only when the other schools under that board name all share one.
+- The only orders are A to Z and nearest. The years a program has run are shown, but never sorted or filtered by, so they can't read as a score.
+- The pages say a school is on the list for a given school year, never that it offers the program now. The French says "figure dans la liste", not "offre".
+- A typed address is placed on this site. It is never sent, stored or added to the page's address. `?board=` is the only filter kept there.
+- A sector's address comes from its English name in both languages. Two sectors with the same address stop the build.
+- The site doesn't match SHSM sectors to college programs (decision D1 in the plan).
+
+## SHSM links and search · December 19, 2026
+
+- Sector codes live only in `pipeline/shsm_sectors.py`. The pipeline writes them to `schools-index.json` (`ss`) and stops on a sector it doesn't know. A code is never reused for another sector.
+- Search filters by one sector at a time (`?sector=`). Nothing sorts or filters by the number of sectors or by years running.
+- A sector that none of the results has stays selected and shows 0 schools, so a filter is never hidden. "Nearest" searches look at the 60 closest schools, so the note links to the sector's page, which can sort its whole list by distance.
+- A board with no school on the list gets no link and no statement about it.
+- The page build stops if `site/data/shsm.json` is missing. It used to skip the guide.
+
+## University subjects and student mix · December 18, 2026
+
+`pipeline/ps_subjects.py` reads the enrolment workbook the site already uses and writes `site/data/university-subjects.json`, latest year only.
+
+- A count says who studied something in that year, never that a program is open.
+- `*` means fewer than 10 students. It stays null, and a sum that skips one says "at least". A zero row is dropped.
+- Series 60 and 61 are residencies. Their counts have no study level, because the file calls nearly all of them undergraduate. Series 53 (college preparation) and 89 (not reported) are not subjects.
+- A code that isn't in the NN.NNNN form is not a subject, but its first two digits still count toward the field.
+- Names that mean "no program here" (exchange, visiting, non-degree) are left out by an exact list read from the file, never by a pattern. The eight programs run with a college are an exact list too. A new year's file needs both lists read again.
+- Shares (year 1, age 25 and over) divide by the Status sheet's headcount, because each sheet hides its own small cells. Year 1 students are never called an entering class.
+- Brescia University College is recorded as ended: Western's history page says it integrated with Western on May 1, 2024. Two readers agreed. The site doesn't say it was dissolved.
+
+## University subject directory · December 19, 2026
+
+- A subject gets a page when at least two universities have a published count. With only one, the list links to that university's profile (`#study`).
+- A subject page also names the universities that reported students elsewhere in the field, and says a university that isn't listed may still teach the subject. Universities can report similar programs under different codes: the University of Toronto uses 14.4701 where others use 14.1001.
+- The pages say who reported students in a past year, never which programs are open. `scripts/check_program_pages.py` rejects words such as "open" or "available" outside that note.
+- Undergraduate and graduate counts stay apart. Residents and fellows have no study level, and aren't all medical: the file includes dental and pharmacy residencies.
+- Series 53 (college preparation) has a field page with one total, but no subjects.
+- Affiliated colleges can be found by name in search. They rank below schools unless the search also says "college" or "university", because many schools share their names.

@@ -32,6 +32,9 @@ EARNINGS_CATEGORY = {"Certificate": "3", "Diploma": "4", "Advanced Diploma": "4"
 EARNINGS_NOTE = {"4": "This covers two-year diplomas and three-year advanced diplomas together.",
                  "5": "This covers graduate certificates and other programs taken after a certificate or diploma.",
                  "7": "This covers bachelor’s degrees from colleges and universities together."}
+SUBJECTS_CAUTION = "Universities that reported students in these subjects in {year}. It doesn’t show which programs are open or what they require. Check with the university."
+SUBJECT_CAUTION = SUBJECTS_CAUTION.replace("these subjects", "this subject")
+DELIVERY_CLAIM = re.compile(r"\b(?:open|opens|closed|closes|accept\w*|availab\w*|offer\w*|ouvert\w*|fermée?s?|disponib\w*|offert\w*)\b", re.I)
 ARCHIVE_NOTICE = "Last listed in {date}. The latest list does not include this record. Ask the college about its status."
 
 
@@ -134,7 +137,95 @@ def _check_sitemaps(errors, dist, origin, approved, browse):
     _exact(errors, "sitemap partitions", checked, set(partitions))
 
 
-def _university_routes(errors, dist, origin, lang, institutions, read, sources):
+def _text(markup):
+    return " ".join(unescape(re.sub(r"<[^>]+>", " ", markup.replace("<wbr>", ""))).split())
+
+
+def _count_text(cell, lang):
+    """A headcount as a page must print it: never a suppressed count as a number. _text() turns no-break spaces plain."""
+    if cell["n"] is None:
+        return "Fewer than 10 " if lang == "en" else "Moins de 10 "
+    n = f"{cell['n']:,}" if lang == "en" else f"{cell['n']:,}".replace(",", " ")
+    lead = {"en": "At least ", "fr": "Au moins "}[lang] if cell["note"] == "at_least" else ""
+    return lead + n + " "
+
+
+def _subject_routes(errors, lang, data, read, origin, messages, sources):
+    """The subject directory, and a page for each subject with a published count at two or more universities."""
+    prefix = LANGUAGES[lang]
+    root = HUB + "universities/subjects/"
+    levels = ("undergraduate", "graduate")
+
+    def has_count(row):
+        return any((row[level] or {}).get("n") for level in levels)
+
+    targets = {}
+    for code, subject in data["subjects"].items():
+        known = [row["id"] for row in subject["rows"] if has_count(row)]
+        targets[code] = root + code.replace(".", "-") + "/" if len(known) > 1 else f"/university/{known[0]}/#study"
+    pages = {path: code for code, path in targets.items() if path.startswith(root)}
+    landing = sources[data["source_id"]]["landing"]
+    licence = re.compile(r'<a href="%s">.*?</a>' % re.escape(sources[data["source_id"]]["licence_url"]), re.S)
+
+    def main(path, caution):
+        html = read(path)
+        _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
+        body = html.partition("<main")[2].partition("</main>")[0]
+        wanted = " ".join(messages.get(caution, caution).format(year=data["year"]).split())
+        text = _text(licence.sub("", body))  # the licence is called "Open Government Licence"
+        if text.count(wanted) != 1:
+            errors.append(f"{prefix}{path}: expected the availability caution once")
+        if claim := DELIVERY_CLAIM.search(text.replace(wanted, "")):
+            errors.append(f"{prefix}{path}: says {claim.group()!r} outside the caution")
+        if UNSUPPORTED_FIELDS.search(html) or _approval_links(set(_links(html))) or landing not in _links(body):
+            errors.append(f"{prefix}{path}: unexpected delivery claim, or no source link")
+        return body
+
+    rows = re.findall(r'<li data-subject="([^"]+)"[^>]*>(.*?)</li>', main(root, SUBJECTS_CAUTION), re.S)
+    _exact(errors, prefix + root, Counter((code, *_links(row)) for code, row in rows),
+           Counter((code, prefix + path) for code, path in targets.items()))
+    for code, row in rows:
+        if data["subjects"][code][lang] not in _text(row):
+            errors.append(f"{prefix}{root}: {code} isn't shown under its title in the file")
+    for path, code in pages.items():
+        subject = data["subjects"][code]
+        body = main(path, SUBJECT_CAUTION)
+        if subject[lang] != _text(body.partition("<h1>")[2].partition("</h1>")[0]):
+            errors.append(f"{prefix}{path}: the heading isn't the title in the file")
+        sections = dict(re.findall(r'<section [^>]*data-level="([^"]+)"[^>]*>(.*?)</section>', body, re.S))
+        _exact(errors, f"{prefix}{path} levels", set(sections), {level for level in levels if any(r[level] for r in subject["rows"])})
+        for level, section in sections.items():
+            cards = re.findall(r'<article [^>]*data-subject-university="([^"]+)"[^>]*>(.*?)</article>', section, re.S)
+            cells = {row["id"]: row[level] for row in subject["rows"] if row.get(level)}
+            _exact(errors, f"{prefix}{path} {level}", Counter(iid for iid, _ in cards), Counter(cells.keys()))
+            for iid, card in cards:
+                text = _text(card.partition("</h3>")[2])
+                if iid in cells and not (text.startswith(_count_text(cells[iid], lang)) and data["year"] in text
+                                         and prefix + f"/university/{iid}/" in _links(card)):
+                    errors.append(f"{prefix}{path}: wrong {level} count, year or profile link for {iid}")
+        field = {row["id"] for row in data["fields"][subject["series"]]}
+        _exact(errors, f"{prefix}{path} elsewhere", Counter(re.findall(r'data-elsewhere="([^"]+)"', body)),
+               Counter(field - {row["id"] for row in subject["rows"]}))
+        if prefix + HUB + f"universities/fields/{subject['series']}/" not in _links(body):
+            errors.append(f"{prefix}{path}: no link up to the field")
+    return {root, *pages}
+
+
+def _field_levels(errors, route, code, html, data):
+    """Undergraduate and graduate counts apart; medical residents never under either."""
+    shown = set(re.findall(r'data-level-count="([a-z]+)"|<button [^>]*data-value="([a-z]+)"', html))
+    found = {a or b for a, b in shown}
+    rows = {row["id"]: row for row in data["fields"].get(code, ())}
+    if any("residents" in row for row in rows.values()):
+        if found or re.search(r"undergraduate|premier cycle", _text(html.partition("<main")[2].partition("</main>")[0]), re.I):
+            errors.append(f"{route}: medical residents can't have an undergraduate or graduate label")
+        return
+    for iid, card in re.findall(r'<article [^>]*data-university="([^"]+)"[^>]*>(.*?)</article>', html, re.S):
+        _exact(errors, f"{route} levels for {iid}", set(re.findall(r'data-level-count="([a-z]+)"', card)),
+               {level for level in ("undergraduate", "graduate") if rows.get(iid, {}).get(level)})
+
+
+def _university_routes(errors, dist, origin, lang, institutions, read, sources, subjects, messages):
     prefix = LANGUAGES[lang]
     root = HUB + "universities/"
     non_degree = root + "non-degree/"
@@ -150,7 +241,8 @@ def _university_routes(errors, dist, origin, lang, institutions, read, sources):
         for program in inst["non_degree"]:
             classified[iid + "/" + program["id"]] = program
     routes = set(members) | {non_degree}
-    _exact(errors, prefix + root, _html_routes(dist, prefix + root), {prefix + path for path in routes})
+    subject_routes = _subject_routes(errors, lang, subjects, read, origin, messages, sources)
+    _exact(errors, prefix + root, _html_routes(dist, prefix + root), {prefix + path for path in routes | subject_routes})
     for path in sorted(routes):
         html = read(path)
         _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
@@ -169,12 +261,15 @@ def _university_routes(errors, dist, origin, lang, institutions, read, sources):
             continue
         cards = re.findall(r'<article [^>]*data-university="([^"]+)"[^>]*>(.*?)</article>', html, re.S)
         _exact(errors, prefix + path, Counter(iid for iid, _ in cards), Counter(members[path]))
-        if path == root and any(prefix + p not in links for p in routes - {root}):
+        if path == root and any(prefix + p not in links for p in (routes - {root}) | {root + "subjects/"}):
             errors.append(f"{prefix}{root}: missing university browse links")
+        if path.startswith(root + "fields/"):
+            _field_levels(errors, prefix + path, path.split("/")[-2], html, subjects)
         for iid, card in cards:
             inst = institutions[iid]
             required = {prefix + "/university/" + iid + "/", inst["admissions_url"] or inst["website"]}
-            if inst.get("academic_resource"):
+            residency = any("residents" in row for row in subjects["fields"].get(path.split("/")[-2], ()))
+            if inst.get("academic_resource") and not (residency and inst["academic_resource"]["kind"] == "programs"):
                 required.add(inst["academic_resource"]["url"])
             detail = inst.get("detail")
             if detail and any(r["n"] and r["code"] != "89" for r in detail["fields"]):
@@ -183,7 +278,7 @@ def _university_routes(errors, dist, origin, lang, institutions, read, sources):
                     errors.append(f"{prefix}{path}: missing enrolment year for {iid}")
             if missing := required - set(_links(card)):
                 errors.append(f"{prefix}{path}: missing {iid} links {missing}")
-    return routes
+    return routes | subject_routes
 
 
 def _check_earnings(errors, route, copy, row, retired, cells, messages):
@@ -208,7 +303,7 @@ def _check_earnings(errors, route, copy, row, retired, cells, messages):
     return int(median is not None)
 
 
-def _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions, messages, source, sources, cells):
+def _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions, messages, source, sources, subjects, cells):
     prefix = LANGUAGES[lang]
     titles = set()
     figures = 0
@@ -280,7 +375,7 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
             _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
             if path == HUB:
                 targets = {prefix + root for root in groups} | {prefix + HUB + p + "/" for p in (
-                    "coverage", "shortlist", "universities", "dates", "costs", "supports", "international", "compare",
+                    "coverage", "shortlist", "universities", "universities/subjects", "dates", "costs", "supports", "international", "compare",
                     "careers", "other-pathways", "partner-pathways", "research")}
                 if missing := targets - set(_links(html)):
                     errors.append(f"{prefix + HUB}: missing hub links {sorted(missing)}")
@@ -324,7 +419,7 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
         browse.update(tree)
         _exact(errors, f"{prefix}{root} generated browse pages", _html_routes(dist, prefix + root),
                {prefix + path for path in tree})
-    browse.update(_university_routes(errors, dist, origin, lang, institutions, read, sources))
+    browse.update(_university_routes(errors, dist, origin, lang, institutions, read, sources, subjects, messages))
     # Check internal links, including the next-step anchors on institution pages.
     anchors = {}
     for href, referring in internal_links.items():
@@ -443,13 +538,14 @@ def check(root):
         sources = json.loads((data_dir / "sources.json").read_text(encoding="utf-8"))
         cells = json.loads((data_dir / "earnings.json").read_text(encoding="utf-8"))["tables"]["two"]["cells"]
         institutions = {inst["id"]: inst for inst in postsecondary["institutions"]}
+        subjects = json.loads((data_dir / "university-subjects.json").read_text(encoding="utf-8"))
         french = {}
         for fragment in sorted((root / "site" / "i18n" / "fr").glob("*.json")):  # the wording can live in any fragment
             french.update(json.loads(fragment.read_text(encoding="utf-8")))
         active, archived, owners, groups = _inventory(data)
         for lang in LANGUAGES:
             browse = _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions,
-                                     french if lang == "fr" else {}, data["source"], sources, cells)
+                                     french if lang == "fr" else {}, data["source"], sources, subjects, cells)
         _research_downloads(dist, sources)
         _check_sitemaps(errors, dist, origin, set(active), browse)
         _check_indexes(errors, dist, active, archived, data["source"]["credential_order"])
