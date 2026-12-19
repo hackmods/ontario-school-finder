@@ -951,3 +951,13 @@ Keep short topic labels in the two directories and full service names on the des
 - **Year 1** is "Undergraduates in year 1 of study", never "entering class" or "new students".
 - **Further study and job match** are Ontario-wide results of the graduate survey. The card says they aren't that university's.
 - **Programs with a college** are listed only where the program's own name in the Ministry's file names the college.
+
+## Comparing institutions, and directory cards · December 19, 2026
+
+- **Figures section:** the compare page shows students, studies and OSAP figures only when every choice is in the same sector. A row needs the same source, period, population and Ontario figure for at least two choices.
+- **Values** come from the same code as the profiles (`site/ps_facts.py`), so a comparison can't differ from a profile. Each figure links to the profile section that explains it.
+- **Change in headcount** names its first and last year. It reads "Not published" when the first year's total leaves out a hidden count, because the difference could then be too high or too low.
+- **Nothing is ranked.** Rows keep a fixed order, and the choices keep the order the visitor picked.
+- **Graduation rates stay on the profiles** (decision D2 in the audit 3 plan). One Ontario figure for very different programs would read as a ranking.
+- **OSAP rows** keep the Crown credit beside them and stay out of downloads and copied text.
+- **Directory cards** show the same facts in the same order on every card, A to Z, and a missing one reads "Not published". A university's largest subjects are named without counts and leave out residents.
