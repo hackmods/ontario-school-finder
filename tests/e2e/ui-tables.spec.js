@@ -221,7 +221,12 @@ test("phones: the three figures of a school's context row share a line, however 
     await page.goto(p);
     const rows = await page.locator(".ctx-table tbody tr").evaluateAll((trs) => {
       document.querySelectorAll("details").forEach((d) => (d.open = true));
-      return trs.map((tr) => [...tr.querySelectorAll("td")].map((c) => Math.round(c.getBoundingClientRect().bottom)));
+      // the figure's own text: the cells stretch to one height, so their edges match even when the figures don't
+      return trs.map((tr) => [...tr.querySelectorAll("td")].map((c) => {
+        const r = document.createRange();
+        r.selectNodeContents(c);
+        return Math.round(r.getBoundingClientRect().bottom);
+      }));
     });
     expect(rows.length, p).toBeGreaterThan(0);
     for (const r of rows) expect(Math.max(...r) - Math.min(...r), p).toBeLessThanOrEqual(1);
