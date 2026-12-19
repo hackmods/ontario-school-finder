@@ -931,3 +931,12 @@ Keep short topic labels in the two directories and full service names on the des
 - Undergraduate and graduate counts stay apart. Residents and fellows have no study level, and aren't all medical: the file includes dental and pharmacy residencies.
 - Series 53 (college preparation) has a field page with one total, but no subjects.
 - Affiliated colleges can be found by name in search. They rank below schools unless the search also says "college" or "university", because many schools share their names.
+
+## Earnings and search links on approval pages · December 19, 2026
+
+- **Label:** the figure is for all Ontario graduates in that field and credential category, not the college's or the program's. The page says so beside the number.
+- **One reader:** profiles and approval pages get a figure from the same function, `site/ps_earnings_view.py`, so they can't disagree. A missing figure says why. No page falls back to another field, another credential or "all fields".
+- **Category (corrected):** a college's main category in a field is counted by Statistics Canada's category, not by the Ministry's credential name. Diplomas and advanced diplomas share one category, and counting them apart could let a smaller category win. A tie goes to the lower category. This changed 16 of the 72 figures on college profiles.
+- **Pairing:** putting advanced diplomas in the diploma category is the only pairing that is our inference.
+- **Search links:** 18 colleges have one, each checked by two readers. The link carries the approval's title without codes, credentials or part-time markers. A college without a link shows its website alone, and the page doesn't say a search is missing.
+- **Address rules:** a search link must use https, stay on the college's own domain, hold one `{q}` and carry no tracking. The build stops otherwise.
