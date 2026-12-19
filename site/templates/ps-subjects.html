@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_ps-subjects.html" import headcount, university_links, subject_list, source_line %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading|wbr_slash }}</h1>
+  {% if subjects %}
+  <p class="lede">{{ _("Universities that reported students in these subjects in {year}. It doesn’t show which programs are open or what they require. Check with the university.", year=year) }}</p>
+  <div class="chips">
+    <a class="chip" href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a>
+    {% for g in residencies %}<a class="chip" href="{{ u(g.path) }}">{{ g.title|wbr_slash }}</a>{% endfor %}
+  </div>
+  {% else %}
+  <p class="lede">{{ _("Universities that reported students in this subject in {year}. It doesn’t show which programs are open or what they require. Check with the university.", year=year) }}</p>
+  <p>{{ _("CIP") }} {{ code }} · <a href="{{ u(field.path) }}">{{ field.title|wbr_slash }}</a></p>
+  {% if sections|length > 1 %}<div class="chips">
+    {% for s in sections %}<a class="chip" href="#{{ s.key }}">{{ s.label }} · {{ s.rows|length }}</a>{% endfor %}
+  </div>{% endif %}
+  {% endif %}
+</div></div>
+
+{% if subjects %}
+<section class="block" id="subjects"><div class="wrap">
+  <h2>{{ _("{n} subjects", n=subjects|length) }} · {{ year }}</h2>
+  <p class="block-intro">{{ _("A subject reported by one university links to that university’s profile. A university that isn’t named may still teach the subject, because universities can report similar programs under different codes.") }}</p>
+  {{ subject_list(subjects, "subject-q", 30, show_field=true) }}
+  {{ source_line(source, year) }}
+</div></section>
+{% else %}
+{% for s in sections %}
+<section class="block" id="{{ s.key }}" data-level="{{ s.key }}"><div class="wrap">
+  <h2>{{ s.label }} <span class="badge">{{ s.rows|length }}</span></h2>
+  {% if loop.first %}<p class="block-intro">{{ _("A university that isn’t listed may still teach this subject. Universities can report similar programs under different codes.") }}</p>{% endif %}
+  <div class="ps-grid">
+    {% for uni in s.rows %}
+    <article class="card" data-subject-university="{{ uni.inst.id }}">
+      <h3><a href="{{ u(uni.path) }}">{{ uni.name }}</a></h3>
+      <p class="tnum">{{ headcount(uni.count, year) }}</p>
+      {{ university_links(uni.inst) }}
+    </article>
+    {% endfor %}
+  </div>
+</div></section>
+{% endfor %}
+{% if elsewhere %}
+<section class="block" id="elsewhere"><div class="wrap">
+  <h2>{{ _("Elsewhere in {field}", field=field.title)|wbr_slash }}</h2>
+  <p class="block-intro">{{ _("These universities reported students in other subjects of the same field. Some of their programs may cover this one.") }}</p>
+  <dl class="ps-record">
+    {% for uni in elsewhere %}
+    <div data-elsewhere="{{ uni.inst.id }}">
+      <dt><a href="{{ u(uni.path) }}">{{ uni.name }}</a></dt>
+      <dd>{% for s in uni.subjects %}<a href="{{ u(s.href) }}">{{ s.title|wbr_slash }}</a>{% if not loop.last %} · {% endif %}{% else %}{{ _("Subject not given in the Ministry’s file") if uni.counted else _("Fewer than 10 students in {year}", year=year) }}{% endfor %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</div></section>
+{% endif %}
+{% if others %}
+<section class="block" id="field-subjects"><div class="wrap">
+  <h2>{{ _("Other subjects in this field") }}</h2>
+  {{ subject_list(others, "subject-q", 12) }}
+</div></section>
+{% endif %}
+<section class="block"><div class="wrap">{{ source_line(source, year) }}</div></section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}

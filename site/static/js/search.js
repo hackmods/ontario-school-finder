@@ -19,8 +19,8 @@ const PS_GENERIC = new Set(["college", "colleges", "university", "universities",
 export function searchPostSecondary(list, q) {
   const words = norm(q).split(/[^a-z0-9]+/).filter(Boolean);
   const real = words.filter((w) => !PS_GENERIC.has(w));
-  if (!words.length || norm(q).length < 3) return { names: [], places: [], generic: false };
-  if (!real.length) return { names: [], places: [], generic: true };
+  if (!words.length || norm(q).length < 3) return { names: [], places: [], campuses: [], generic: false };
+  if (!real.length) return { names: [], places: [], campuses: [], generic: true };
   const starts = (text) => { const ws = norm(text).split(/[^a-z0-9]+/); return real.every((w) => ws.some((x) => x.startsWith(w))); };
   const qn = real.join(" ");
   const hit = (x) => x && (starts(x) || norm(x).includes(qn));
@@ -29,7 +29,10 @@ export function searchPostSecondary(list, q) {
   // the institution's towns is a place match, so "Kingston" keeps the schools first
   const names = list.filter((r) => [r.n, r.nf].some(hit) || (hit(r.a) && !isPlace(r)));
   const places = list.filter((r) => !names.includes(r) && isPlace(r));
-  return { names, places, generic: false };
+  // r.u: a university's affiliated colleges ("Huron University College"), each a result of its own. Many schools share
+  // these names, so they come first only when the words also say it is a college or university.
+  const campuses = list.flatMap((r) => (r.u || []).filter(starts).map((name) => ({ r, name })));
+  return { names, places, campuses, campusFirst: campuses.length > 0 && words.length > real.length, generic: false };
 }
 
 export function acronym(name) {
@@ -206,14 +209,19 @@ class Combobox {
     const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length ? searchPostSecondary(this.ps, q) : null;
     const addPs = () => {
       const fr = document.documentElement.lang.startsWith("fr");
-      for (const r of [...ps.names, ...ps.places].slice(0, 3)) {
+      for (const r of [...ps.names, ...ps.campuses, ...ps.places].slice(0, 3)) {
+        if (r.r) {
+          add("Colleges and universities", { href: u(`/university/${r.r.id}/#campuses`), icon: "school", t: highlight(r.name, res.qn),
+            s: esc(`${t("Affiliated college")} · ${fr && r.r.nf ? r.r.nf : r.r.n}`) });
+          continue;
+        }
         const name = fr && r.nf ? r.nf : r.n;
         add("Colleges and universities", { href: u(`/${r.t === "c" ? "college" : "university"}/${r.id}/`), icon: "school", t: highlight(name, res.qn),
           s: esc([r.t === "c" ? t("Public college") : t("Public university"), (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · ")) });
       }
       if (ps.generic) add("Colleges and universities", { href: u("/colleges-universities/"), icon: "school", t: t("All colleges and universities"), s: t("Ontario’s public colleges and universities, A to Z") });
     };
-    const psFirst = ps && (ps.names.length || ps.generic);
+    const psFirst = ps && (ps.names.length || ps.campusFirst || ps.generic);
     if (psFirst) addPs();
     for (const r of res.schools.slice(0, res.kind === "text" ? 7 : 5)) {
       add("Schools", { href: u(`/school/${r.id}/`), icon: "school", t: highlight(r.n, res.qn), s: esc(schoolSub(r)), id: r.id, name: r.n });
