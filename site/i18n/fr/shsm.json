@@ -32,5 +32,7 @@
   "Show all, A to Z": "Tout afficher, de A à Z",
   "The years are how long the program has run at the school, from the Ministry’s list.": "Le nombre d’années indique depuis combien de temps le programme est offert à l’école, selon la liste du ministère.",
   "This school isn’t in the Ministry’s school list this site uses, so it has no page here.": "Cette école ne figure pas dans la liste des écoles du ministère utilisée par ce site. Elle n’a donc pas de page ici.",
-  "Other sectors": "Autres secteurs"
+  "Other sectors": "Autres secteurs",
+  "Find high schools by SHSM sector": "Trouver une école secondaire par secteur de la MHS",
+  "The new Specialist High Skills Major guide has a page for each of the 19 sectors, with every school on the Ministry’s 2025-26 list. Filter by school board or language, or put the schools nearest your postal code or address first.": "Le nouveau guide de la Majeure Haute Spécialisation consacre une page à chacun des 19 secteurs, avec toutes les écoles de la liste 2025-26 du ministère. Filtrez par conseil scolaire ou par langue, ou affichez d’abord les écoles les plus proches de votre code postal ou de votre adresse."
 }
