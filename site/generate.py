@@ -43,6 +43,7 @@ import family  # noqa: E402
 import i18n  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import explorer  # noqa: E402
+import ps_earnings_view  # noqa: E402
 import ps_methodology  # noqa: E402
 import ps_paths  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
@@ -1512,22 +1513,7 @@ class Site:
         return month_year((self.sources.get(source_id or "") or {}).get("published"))
 
     def ps_earnings_view(self, inst: dict) -> dict | None:
-        e = inst.get("earnings")
-        if not e or not e["lines"]:
-            return None
-        fr = i18n.CURRENT.lang == "fr"
-        lines = []
-        for x in e["lines"]:
-            if x["median"] is not None:
-                note = None
-            elif x["why"] == "suppressed":
-                note = _("Statistics Canada does not publish this figure: too few graduates.")
-            else:
-                note = _("Statistics Canada does not publish this figure.")
-            lines.append({**x, "field_label": x["field_fr"] if fr else x["field"], "credential_label": _(self.EARN_A[x["qual"]]), "note": note})
-        return {**e, "lines": lines, "published_label": self.ps_published(e["source_id"]), "n_skipped": len(e["skipped"])}
-
-
+        return ps_earnings_view.profile(self, inst)
 
     def tuition_view(self) -> dict | None:
         """Ontario's average tuition for degree programs (Statistics Canada), the latest academic year: undergraduate and graduate, Canadian

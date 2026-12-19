@@ -22,6 +22,16 @@ PAGER = re.compile(r'<nav\b[^>]*class="ps-pager"[^>]*>(.*?)</nav>', re.S)
 UNSUPPORTED_FIELDS = re.compile(r'"(?:educationalProgramMode|courseMode|courseSchedule|applicationStartDate|applicationDeadline)"\s*:')
 APPROVAL_NOTICE = "Approved by the Ministry"
 APPROVAL_ADVICE = "Ask the college whether it’s taking students this year."
+EARNINGS_BADGE = "All Ontario graduates in this field, not this program"
+EARNINGS = re.compile(r'<div data-outcome="earnings"[^>]*>(.*?)</div>', re.S)
+EARNINGS_FIGURE = re.compile(r'<strong class="tnum big">([^<]+)</strong>')
+# Statistics Canada's category for each Ministry credential, and the note that goes with the category. Kept apart from the
+# site's own table on purpose, so a change there has to be made here too.
+EARNINGS_CATEGORY = {"Certificate": "3", "Diploma": "4", "Advanced Diploma": "4", "Graduate Certificate": "5",
+                     "Bachelor's degree (Baccalaureate)": "7", "Master's degree": "11"}
+EARNINGS_NOTE = {"4": "This covers two-year diplomas and three-year advanced diplomas together.",
+                 "5": "This covers graduate certificates and other programs taken after a certificate or diploma.",
+                 "7": "This covers bachelor’s degrees from colleges and universities together."}
 ARCHIVE_NOTICE = "Last listed in {date}. The latest list does not include this record. Ask the college about its status."
 
 
@@ -176,9 +186,32 @@ def _university_routes(errors, dist, origin, lang, institutions, read, sources):
     return routes
 
 
-def _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions, messages, source, sources):
+def _check_earnings(errors, route, copy, row, retired, cells, messages):
+    """The figure is the table's own for this field and category, with its badge and note; anything else shows no figure."""
+    blocks = EARNINGS.findall(copy)
+    figures = EARNINGS_FIGURE.findall(copy)
+    category = None if retired else EARNINGS_CATEGORY.get(row["credential"])
+    field = row["cip"][:2]
+    if category is None or not any(field in fields for fields in cells.values()):
+        if blocks or figures:
+            errors.append(f"{route}: earnings shown for an archived record, an unpaired credential or a field the table doesn't carry")
+        return 0
+    median = cells.get(category, {}).get(field, {}).get("median")
+    shown = [int(re.sub(r"\D", "", figure)) for figure in figures]
+    if len(blocks) != 1 or shown != ([] if median is None else [median]):
+        errors.append(f"{route}: earnings show {shown} in {len(blocks)} sections, expected {median}")
+        return 0
+    if median is not None:
+        for wording in filter(None, (EARNINGS_BADGE, EARNINGS_NOTE.get(category))):
+            if messages.get(wording, wording) not in blocks[0]:
+                errors.append(f"{route}: earnings figure without {wording!r}")
+    return int(median is not None)
+
+
+def _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions, messages, source, sources, cells):
     prefix = LANGUAGES[lang]
     titles = set()
+    figures = 0
     internal_links = {}
 
     def read(path):
@@ -216,6 +249,7 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
         if prefix + f"/college/{row['college_id']}/" not in page_links:
             errors.append(f"{route}: missing owning college profile link")
         copy = unescape(html)
+        figures += _check_earnings(errors, route, copy, row, retired, cells, messages)
         if retired:
             wording = messages.get(ARCHIVE_NOTICE, ARCHIVE_NOTICE).split("{date}", 1)[1]
             if wording not in copy or messages.get(APPROVAL_NOTICE, APPROVAL_NOTICE) in copy or college["website"] not in page_links:
@@ -227,6 +261,8 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
                 errors.append(f"{route}: approval details must make intake and delivery verification explicit")
             if (college.get("admissions_url") or college["website"]) not in page_links or source["url"] not in page_links:
                 errors.append(f"{route}: missing official admissions or Ministry source link")
+    if not figures:
+        errors.append(f"{prefix}{PROGRAMS}: no approval page shows an earnings figure")
     for college_id, paths in owners.items():
         path = f"/college/{college_id}/"
         if html := read(path):
@@ -405,6 +441,7 @@ def check(root):
         data = json.loads((data_dir / "college-programs.json").read_text(encoding="utf-8"))
         postsecondary = json.loads((data_dir / "post-secondary.json").read_text(encoding="utf-8"))
         sources = json.loads((data_dir / "sources.json").read_text(encoding="utf-8"))
+        cells = json.loads((data_dir / "earnings.json").read_text(encoding="utf-8"))["tables"]["two"]["cells"]
         institutions = {inst["id"]: inst for inst in postsecondary["institutions"]}
         french = {}
         for fragment in sorted((root / "site" / "i18n" / "fr").glob("*.json")):  # the wording can live in any fragment
@@ -412,7 +449,7 @@ def check(root):
         active, archived, owners, groups = _inventory(data)
         for lang in LANGUAGES:
             browse = _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions,
-                                     french if lang == "fr" else {}, data["source"], sources)
+                                     french if lang == "fr" else {}, data["source"], sources, cells)
         _research_downloads(dist, sources)
         _check_sitemaps(errors, dist, origin, set(active), browse)
         _check_indexes(errors, dist, active, archived, data["source"]["credential_order"])

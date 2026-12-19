@@ -6,8 +6,10 @@ import unicodedata
 
 import display
 import partner_routes
+import ps_earnings_view
 import ps_labour
 import ps_paths
+import ps_program_search
 import ps_research
 import i18n
 from i18n import _
@@ -297,6 +299,7 @@ def render(site, output_dir=None):
                      _("Approved college programs in Ontario · {title}", title=title), heading=heading, group=g,
                      items=items[start:start + PAGE_SIZE], pages=pages, current=index + 1)
 
+    earnings, searches = ps_earnings_view.for_approvals(site), ps_program_search.load(site.ps)
     for p in approvals:
         paths["college-programs"].append(p["path"])
         same = by_cip[p["cip"]]
@@ -307,7 +310,8 @@ def render(site, output_dir=None):
              sector="college", institution=inst["id"])
         page(p["path"], label, "ps-approval", "ps-approval.html", [(hub, HUB), (search, PROGRAMS), (p["title"], None)],
              _("{program} at {college}. Check the credential, field and approval record with the college.", program=p["title"], college=p["college"]),
-             p=p, inst=inst, related=related, label=label, career=related_careers.get(p["approval_id"]))
+             p=p, inst=inst, related=related, label=label, career=related_careers.get(p["approval_id"]),
+             earn=earnings.get((p["credential"], p["cip"][:2])), program_search=ps_program_search.link(searches.get(inst["id"]), p, lang))
     for row in data["retired"]:
         inst = site.ps[row["college_id"]]
         path = PROGRAMS + row["approval_id"] + "/"
