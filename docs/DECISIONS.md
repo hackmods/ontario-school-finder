@@ -938,3 +938,12 @@ Keep short topic labels in the two directories and full service names on the des
 - Names that mean "no program here" (exchange, visiting, non-degree) are left out by an exact list read from the file, never by a pattern. The eight programs run with a college are an exact list too. A new year's file needs both lists read again.
 - Shares (year 1, age 25 and over) divide by the Status sheet's headcount, because each sheet hides its own small cells. Year 1 students are never called an entering class.
 - Brescia University College is recorded as ended: Western's history page says it integrated with Western on May 1, 2024. Two readers agreed. The site doesn't say it was dissolved.
+
+## University subject directory · December 19, 2026
+
+- A subject gets a page when at least two universities have a published count. With only one, the list links to that university's profile (`#study`).
+- A subject page also names the universities that reported students elsewhere in the field, and says a university that isn't listed may still teach the subject. Universities can report similar programs under different codes: the University of Toronto uses 14.4701 where others use 14.1001.
+- The pages say who reported students in a past year, never which programs are open. `scripts/check_program_pages.py` rejects words such as "open" or "available" outside that note.
+- Undergraduate and graduate counts stay apart. Residents and fellows have no study level, and aren't all medical: the file includes dental and pharmacy residencies.
+- Series 53 (college preparation) has a field page with one total, but no subjects.
+- Affiliated colleges can be found by name in search. They rank below schools unless the search also says "college" or "university", because many schools share their names.

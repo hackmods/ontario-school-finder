@@ -45,6 +45,7 @@ sys.path.insert(0, str(HERE.parent))
 import explorer  # noqa: E402
 import ps_methodology  # noqa: E402
 import ps_paths  # noqa: E402
+import ps_subjects_pages  # noqa: E402
 import shsm  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
@@ -1805,10 +1806,11 @@ class Site:
         out = []
         for i in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
             places = sorted({c["city"] for c in i["campuses"] if c.get("city") and discoverable(c)})
-            out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": " · ".join(x for x in [i.get("legal_name")] + list(i.get("aliases") or []) if x) or None, "p": places})
+            out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": " · ".join(x for x in [i.get("legal_name")] + list(i.get("aliases") or []) if x) or None, "p": places,
+                        "u": ps_subjects_pages.campus_names(i) if i["type"] == "university" else None})
         for r in out:
-            for k in ("nf", "a"):
-                if r[k] is None:
+            for k in ("nf", "a", "u"):
+                if not r[k]:
                     del r[k]
         return out
 
