@@ -215,6 +215,46 @@ test("sorting a board table keeps every heading on its figures, and the arrow be
   expect(await offHeadings(page)).toEqual([]);
 });
 
+test("phones: the three figures of a school's context row share a line, however their labels wrap", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const p of ["/school/456110/", "/fr/school/456110/"]) {
+    await page.goto(p);
+    const rows = await page.locator(".ctx-table tbody tr").evaluateAll((trs) => {
+      document.querySelectorAll("details").forEach((d) => (d.open = true));
+      return trs.map((tr) => [...tr.querySelectorAll("td")].map((c) => Math.round(c.getBoundingClientRect().bottom)));
+    });
+    expect(rows.length, p).toBeGreaterThan(0);
+    for (const r of rows) expect(Math.max(...r) - Math.min(...r), p).toBeLessThanOrEqual(1);
+  }
+});
+
+// a stacked row is one block: its name and every labelled line start at the same place, and only the row has a line under it
+test("phones: the lines of a stacked row start at the same edge", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const p of ["/postsecondary/labour/", "/fr/postsecondary/labour/", "/college/algonquin-college/", "/guides/after-high-school/", "/postsecondary/research/cybersecurity/"]) {
+    await page.goto(p);
+    const { rows, bad } = await page.evaluate(() => {
+      document.querySelectorAll("details").forEach((d) => (d.open = true));
+      const bad = [];
+      let rows = 0;
+      for (const tr of document.querySelectorAll("main :is(.stack-table, .ps-campuses) tbody tr")) {
+        if (!tr.offsetParent) continue;
+        rows++;
+        const edge = tr.getBoundingClientRect().left + parseFloat(getComputedStyle(tr).paddingLeft);
+        for (const cell of tr.cells) {
+          if (!cell.offsetParent || !cell.innerText.trim()) continue;
+          const s = getComputedStyle(cell);
+          const left = cell.getBoundingClientRect().left + parseFloat(s.paddingLeft);
+          if (Math.abs(left - edge) > 1 || !["left", "start"].includes(s.textAlign) || s.borderBottomWidth !== "0px") bad.push(`"${cell.innerText.trim().slice(0, 40)}" ${Math.round(left - edge)}px ${s.textAlign} ${s.borderBottomWidth}`);
+        }
+      }
+      return { rows, bad };
+    });
+    expect(rows, p).toBeGreaterThan(0);
+    expect(bad, p).toEqual([]);
+  }
+});
+
 test("phones: each line of a guide's list starts at the same edge", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const p of ["/guides/ap-ib-schools/", "/guides/french-immersion-by-board/", "/fr/guides/french-immersion-by-board/"]) {

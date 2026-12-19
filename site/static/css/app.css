@@ -785,7 +785,7 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 @media (max-width: 640px) {
   .ctx-table caption { padding-bottom: 4px; }
   .ctx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .ctx-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; padding: 14px; border-bottom: 1px solid var(--line); }
+  .ctx-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 2px 12px; padding: 14px; border-bottom: 1px solid var(--line); }
   .ctx-table tbody tr:hover td { background: none; }
   .ctx-table tbody th { grid-column: 1 / -1; border: 0; padding: 0 0 8px; }
   .ctx-table tbody td { border: 0; padding: 0; text-align: left; font-size: 1rem; font-weight: 650; }
@@ -1751,7 +1751,8 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 @media (max-width: 640px) {  /* stacked rows: one block per row, no banding (it would stripe the cells, not the row) */
   .table-wrap > .stack-table > tbody > tr { padding: 12px 14px; }
   /* the row has the side padding, so every line in it starts at the same edge. table, :not(.mini) and :is(th, td) keep this ahead of the cell padding above */
-  .table-wrap > table:is(.stack-table, .ctx-table, .ps-campuses, .ps-year-table, .apib-table, .fi-table):not(.mini) > tbody > tr > :is(th, td) { padding-left: 0; padding-right: 0; background: none; }
+  .table-wrap > table:is(.stack-table, .ctx-table, .ps-campuses, .ps-year-table, .apib-table, .fi-table):not(.mini) > tbody > tr > :is(th, td) { padding-left: 0; padding-right: 0; border: 0; background: none; text-align: left; }
+  .table-wrap > .stack-table > tbody > tr > th { display: block; }
   .table-wrap > .stack-table > tbody > tr:last-child { border-bottom: 0; }
 }
 /* search: each row of filter chips says what it filters, like the Grade and Order boxes below them */
