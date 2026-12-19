@@ -1,8 +1,9 @@
 # Security
 
 Ontario School Finder is a static website: there are no accounts, no database, no forms that store
-anything, and no cookies. Searches by address go from your browser straight to the Government of
-Canada's geolocation service; "Use my location" never leaves your device.
+anything, and no cookies. Address search runs in your browser. Only an address or postal code it can't
+place goes from your browser straight to the Government of Canada's geolocation service. "Use my
+location" never leaves your device, and shortlists are saved only in your own browser.
 
 ## Reporting a problem
 

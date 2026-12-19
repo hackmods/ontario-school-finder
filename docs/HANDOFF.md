@@ -351,13 +351,10 @@ Maintenance these add:
   `caprover api … /user/apps/appData/ontario-schools/logs` shows whether Bingbot has reached the site. The log still
   keeps no user agents, referrers or query strings.
 
-## Site-wide audit of 2026-12-10 (in progress)
+## Site-wide audit of 2026-12-10 (all 11 steps merged, #58 to #68)
 
 Plan: [plans/site-audit-2026-12.md](plans/site-audit-2026-12.md) (11 PRs, one per step; the audit itself is
-[plans/audit-2026-12-10.md](plans/audit-2026-12-10.md)). Steps 1 (layout and source boxes, PR #58) and 2 (data
-fixes) are drafts stacked in order: merge step 1 first, then retarget step 2 to `main` before step 1's branch is
-deleted, or GitHub closes it. Step 3 (licences, `feat/audit-licences`) is stacked on step 2. Steps 4 and 5
-(college programs and program search) are PR #59 on `feat/college-programs`. Licence rules and the permission log:
+[plans/audit-2026-12-10.md](plans/audit-2026-12-10.md)). Licence rules and the permission log:
 [permissions.md](permissions.md). The owner's own items
 (J1-J10: the .com domain, permission emails, pages that refuse automated reading, the French review) are listed
 with what each one unblocks in the plan's "Waiting for the owner" table.
