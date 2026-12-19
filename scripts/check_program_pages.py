@@ -20,8 +20,8 @@ TAG = re.compile(r"<(link|meta|a|html)\b([^>]+)>", re.I)
 ATTR = re.compile(r"""([\w:-]+)=(?:"([^"]*)"|'([^']*)')""")
 PAGER = re.compile(r'<nav\b[^>]*class="ps-pager"[^>]*>(.*?)</nav>', re.S)
 UNSUPPORTED_FIELDS = re.compile(r'"(?:educationalProgramMode|courseMode|courseSchedule|applicationStartDate|applicationDeadline)"\s*:')
-APPROVAL_NOTICE = "Approved · current intake unverified"
-APPROVAL_ADVICE = "The college can offer this program. Ask which campuses teach it, how it is delivered, what it costs and whether applications are open."
+APPROVAL_NOTICE = "Approved by the Ministry"
+APPROVAL_ADVICE = "Ask the college whether it’s taking students this year."
 ARCHIVE_NOTICE = "Last listed in {date}. The latest list does not include this record. Ask the college about its status."
 
 
@@ -406,7 +406,9 @@ def check(root):
         postsecondary = json.loads((data_dir / "post-secondary.json").read_text(encoding="utf-8"))
         sources = json.loads((data_dir / "sources.json").read_text(encoding="utf-8"))
         institutions = {inst["id"]: inst for inst in postsecondary["institutions"]}
-        french = json.loads((root / "site" / "i18n" / "fr" / "ps-explorer.json").read_text(encoding="utf-8"))
+        french = {}
+        for fragment in sorted((root / "site" / "i18n" / "fr").glob("*.json")):  # the wording can live in any fragment
+            french.update(json.loads(fragment.read_text(encoding="utf-8")))
         active, archived, owners, groups = _inventory(data)
         for lang in LANGUAGES:
             browse = _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions,

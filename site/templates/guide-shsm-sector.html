@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{%- import "_shsm.html" as m with context -%}
+{%- from "_icons.html" import icon, sysbadge -%}
+{%- macro facts(r) -%}
+{{ r.city or "" }}{% if r.language %}{% if r.city %} · {% endif %}{{ _(("in " ~ r.language)) }}{% endif %}{% if r.years is not none %} · <span class="nowrap">{{ _("running 1 year") if r.years == 1 else _("running {n} years", n=r.years) }}</span>{% endif %}
+{%- endmacro -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/guides/') }}">{{ _("Guides") }}</a></li><li><a href="{{ u('/guides/shsm/') }}">{{ hub }}</a></li><li aria-current="page">{{ sector.name }}</li></ol>
+  <div class="head-meta"><span class="badge">{{ listed.year }}</span></div>
+  <h1>{{ _("{sector} (SHSM)", sector=sector.name) }}</h1>
+  <p class="lede" style="margin:0">{{ _("1 Ontario high school lists this Specialist High Skills Major for {year}.", year=listed.year) if sector.n == 1 else _("{n} Ontario high schools at {b} school boards list this Specialist High Skills Major for {year}.", n=sector.n|num, b=sector.boards|length, year=listed.year) if sector.boards|length > 1 else _("{n} Ontario high schools at 1 school board list this Specialist High Skills Major for {year}.", n=sector.n|num, year=listed.year) }}</p>
+</div></div>
+
+<div data-shsm-sector>
+<section class="block"><div class="wrap ps-top">
+  <div>
+    {{ m.caution(listed.year) }}
+    <div class="shsm-controls" data-shsm-controls hidden>
+      <form class="shsm-near" data-shsm-near role="search" aria-label="{{ _('Nearest first') }}">
+        <label class="pg-field-label" for="shsm-at"><strong>{{ _("Find the nearest schools") }}</strong></label>
+        <div class="search search-sm"><div class="search-box">
+          <input id="shsm-at" type="search" autocomplete="off" spellcheck="false" placeholder="{{ _('Postal code or address') }}" data-near-input>
+          <button class="icon-btn" type="submit" aria-label="{{ _('Show the nearest schools first') }}">{{ icon("search") }}</button>
+        </div></div>
+        <button class="btn btn-sm" type="button" data-shsm-locate>{{ icon("locate") }}{{ _("Use my location") }}</button>
+      </form>
+      <div class="ps-controls">
+        {% if languages|length > 1 %}
+        <div class="chips" role="group" aria-label="{{ _('Language') }}" data-shsm-lang>
+          <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("Any language") }}</button>
+          {% for l in languages %}<button class="chip" type="button" data-value="{{ l }}" aria-pressed="false">{{ _(l) }}</button>{% endfor %}
+        </div>
+        {% endif %}
+        <div class="chips" role="group" aria-label="{{ _('Order') }}" data-shsm-sort>
+          <button class="chip on" type="button" data-sort="az" aria-pressed="true">{{ _("A to Z") }}</button>
+          <button class="chip" type="button" data-sort="near" aria-pressed="false">{{ _("Nearest first") }}</button>
+        </div>
+        {{ m.board_select(board_options) }}
+      </div>
+      <p class="shsm-status" role="status" data-shsm-note></p>
+      <div data-shsm-choices></div>
+    </div>
+  </div>
+  <div>
+    <div class="map-shell">
+      <div class="map" data-map="shsm" aria-label="{{ _('Map of schools on the {sector} SHSM list', sector=sector.name) }}"></div>
+      <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript. The list below works without it.") }}</div></div>
+    </div>
+    {% if no_page or no_pin %}<p class="small muted" style="margin:6px 0 0">{{ _("1 school on the list has no pin on the map.") if no_page + no_pin == 1 else _("{n} schools on the list have no pin on the map.", n=no_page + no_pin) }}</p>{% endif %}
+    <script type="application/json" id="map-data">{{ map_json|safe }}</script>
+  </div>
+</div></section>
+
+<section class="block" aria-labelledby="schools" style="padding-top:0"><div class="wrap">
+  <h2 id="schools" tabindex="-1">{{ _("Schools") }}</h2>
+  <div class="shsm-bar" data-shsm-bar hidden><p class="shsm-status" role="status" data-shsm-count></p>
+    <button class="btn btn-sm" type="button" data-shsm-reset hidden>{{ _("Show all, A to Z") }}</button></div>
+  <p class="small muted" style="margin:0;max-width:72ch">{{ _("The years are how long the program has run at the school, from the Ministry’s list.") }}</p>
+  <ul class="tiles" data-shsm-flat hidden></ul>
+  {% for b in sector.boards %}
+  <div class="city-group" data-board="{{ b.number }}">
+    <h3>{% if b.linked %}<a href="{{ u('/board/' ~ b.number ~ '/') }}" data-board-name>{{ b.name }}</a>{% else %}<span data-board-name>{{ b.name }}</span>{% endif %} <span class="muted small" style="font-weight:500">(<span data-board-n>{{ b.rows|length }}</span>)</span>{% if b.system %} {{ sysbadge(b.system, meta.systems[b.system]) }}{% endif %}</h3>
+    <ul class="tiles">{% for r in b.rows %}
+      <li data-school="{{ r.id }}" data-lang="{{ r.language or '' }}">
+        {%- if r.href %}<a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ facts(r) }}</span></span>{{ icon("chev", "chev") }}</a>
+        {%- else %}<div class="row-link shsm-plain"><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{% if r.board_given != b.name %}{{ r.board_given }} · {% endif %}{{ facts(r) }}</span><span class="s" style="display:block">{{ _("This school isn’t in the Ministry’s school list this site uses, so it has no page here.") }}</span></span></div>{% endif %}</li>
+    {% endfor %}</ul>
+  </div>
+  {% endfor %}
+</div></section>
+</div>
+
+<section class="block" aria-labelledby="others"><div class="wrap">
+  <h2 id="others">{{ _("Other sectors") }}</h2>
+  <ul class="chips shsm-others">{% for c in others %}<li><a class="chip-link" href="{{ u('/guides/shsm/' ~ c.slug ~ '/') }}">{{ c.name }} <span>{{ c.n|num }}</span></a></li>{% endfor %}</ul>
+</div></section>
+
+{{ m.sources(source, listed) }}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/shsm.js') }}"></script>{% endblock %}

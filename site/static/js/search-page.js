@@ -19,7 +19,11 @@ if (input && matchMedia("(max-width: 480px)").matches) input.placeholder = t("Sc
 const GEOCODER = `https://www.geolocator.api.geo.ca/geolocation/${LANG}/locate`;
 let lastGeocode = 0;
 
-const filters = { level: "all", lang: "all", sys: "all", prog: "all", grade: params.get("grade") || "all" };
+const filters = { level: "all", lang: "all", sys: "all", prog: "all", grade: params.get("grade") || "all", sector: "all" };
+// the SHSM sectors, A to Z: c = the code in the search index (ss), s = the sector page's address, n = the name
+const SHSM = JSON.parse(qs("#shsm-sectors")?.textContent || '{"sectors":[]}');
+const asked = SHSM.sectors.find((x) => x.s === params.get("sector"));
+if (asked) Object.assign(filters, { prog: "sh", sector: asked.c }); // an address with a sector is a search for SHSM schools
 // program filters use flags from the search index: fi = French Immersion (Ministry list), fb = French Immersion
 // (the board's own list), ef/eb = Extended French (Ministry / board list), sh = SHSM sectors
 // ap/ib = AP courses (College Board Ledger) / IB programmes (IB Schools of Ontario), apb/ibb = the board's own list
@@ -46,9 +50,20 @@ const gradeState = (r) => {
   return g == null ? "unknown" : g.includes(filters.grade) ? "yes" : "no";
 };
 
-function applyFilters(rows, { withFN = false } = {}) {
+const hasSector = (r, code) => !!r.ss && r.ss.split(",").includes(code);
+
+// keep a choice in the address so the results can be shared or bookmarked
+function keep(key, value) {
+  const p = new URLSearchParams(location.search);
+  if (value) p.set(key, value);
+  else p.delete(key);
+  history.replaceState(null, "", `${location.pathname}${p.toString() ? `?${p}` : ""}`);
+}
+
+function applyFilters(rows, { withFN = false, anySector = false } = {}) {
   return rows.filter(
     (r) => (withFN || fnShown(r)) && levelMatches(filters.level, r.l) && (filters.lang === "all" || r.lang === filters.lang) && (filters.sys === "all" || r.sys === filters.sys) && (filters.prog === "all" || PROGRAMS[filters.prog](r))
+      && (anySector || filters.sector === "all" || hasSector(r, filters.sector))
       && (gradeState(r) === "yes" || (showUnknownGrades && gradeState(r) === "unknown")),
   );
 }
@@ -65,6 +80,14 @@ function sorted(rows) {
 function gradeSelect() {
   const opts = [["all", t("Any grade")], ...GRADE_ORDER.map((g) => [g, t(gradeName(g))])];
   return `<label class="sel"><span>${t("Grade")}</span><select data-grade>${opts.map(([v, name]) => `<option value="${v}"${filters.grade === v ? " selected" : ""}>${esc(name)}</option>`).join("")}</select></label>`;
+}
+
+// the sectors of the schools the other filters leave, and the one chosen even when they leave none of its schools
+function sectorSelect() {
+  if (filters.prog !== "sh") return "";
+  const rows = applyFilters(base, { anySector: true });
+  const opts = [["all", t("Any sector")], ...SHSM.sectors.filter((x) => x.c === filters.sector || rows.some((r) => hasSector(r, x.c))).map((x) => [x.c, x.n])];
+  return `<label class="sel shsm-sector"><span>${t("Sector")}</span><select data-sector>${opts.map(([v, name]) => `<option value="${v}"${filters.sector === v ? " selected" : ""}>${esc(name)}</option>`).join("")}</select></label>`;
 }
 
 function sortSelect() {
@@ -99,15 +122,18 @@ function render(extraTop = "") {
     : includeFN && filters.sys === "all" && base.some((r) => !inDefaultSearch(r)) ? `<p class="small muted" style="margin:0">${t("First Nation schools are included.")} <button class="linkish" type="button" data-fn>${t("Leave them out")}</button></p>` : "";
   const gradeNote = filters.grade === "all" ? "" : `<p class="small muted" style="margin:0">${t("Showing schools whose Ministry grade range includes {grade}. Check with the school: grades can change, and a program may start in a later grade.", { grade: esc(t(gradeName(filters.grade)).toLowerCase()) })}${unknown ? ` ${unknownNote(unknown)} <button class="linkish" type="button" data-unknown>${unknownBtn(unknown)}</button>` : ""}</p>`;
   const sysOpts = [["all", t("All systems")], ...Object.entries(SYSTEMS).filter(([k]) => base.some((r) => r.sys === k)).map(([k, v]) => [k, t(v)])];
-  const progOpts = [["all", t("All programs")], ["fi", t("French Immersion")], ["ef", t("Extended French")], ["sh", t("Specialist High Skills Major")], ["ap", t("Advanced Placement (AP)")], ["ib", t("International Baccalaureate (IB)")], ["cc", t("Child care in the building")], ["ba", t("Before- or after-school care")], ["eo", t("EarlyON in the building")]].filter(([k]) => k === "all" || base.some((r) => PROGRAMS[k](r)));
+  const progOpts = [["all", t("All programs")], ["fi", t("French Immersion")], ["ef", t("Extended French")], ["sh", t("Specialist High Skills Major")], ["ap", t("Advanced Placement (AP)")], ["ib", t("International Baccalaureate (IB)")], ["cc", t("Child care in the building")], ["ba", t("Before- or after-school care")], ["eo", t("EarlyON in the building")]].filter(([k]) => k === "all" || k === filters.prog || base.some((r) => PROGRAMS[k](r)));
+  const sector = SHSM.sectors.find((x) => x.c === filters.sector);
+  const sectorNote = sector ? `<p class="small muted" style="margin:0" data-sector-note>${t("Ask the school whether the program is running and has room.")} <a href="${u(`/guides/shsm/${sector.s}/`)}">${t("Every school on the {year} {sector} list", { year: SHSM.year, sector: esc(sector.n) })}</a></p>` : "";
   root.innerHTML = `${extraTop}
     ${base.length ? `<div class="toolbar"><h2 style="margin:0;font-size:1.25rem">${heading}</h2><span class="results-count" data-count>${rows.length === 1 ? t("1 school") : t("{n} schools", { n: num(rows.length) })}</span></div>
-    <div style="display:grid;gap:10px;margin-bottom:14px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:14px">
       ${chipGroup("level", t("Level"), [["all", t("All levels")], ["E", t("Elementary")], ["S", t("Secondary")]])}
       ${base.some((r) => r.lang === "F") ? chipGroup("lang", t("Language"), [["all", t("English and French")], ["E", t("English")], ["F", t("French")]]) : ""}
       ${sysOpts.length > 2 ? chipGroup("sys", t("System"), sysOpts) : ""}
       ${progOpts.length > 1 ? chipGroup("prog", t("Programs"), progOpts) : ""}
-      <div class="sel-row">${gradeSelect()}${sortSelect()}</div>
+      <div class="sel-row">${sectorSelect()}${gradeSelect()}${sortSelect()}</div>
+      ${sectorNote}
       ${gradeNote}
       ${fnNote}
     </div>
@@ -121,6 +147,10 @@ function render(extraTop = "") {
   for (const b of qsa("[data-f]", root)) {
     b.addEventListener("click", () => {
       filters[b.dataset.f] = b.dataset.v;
+      if (filters.prog !== "sh" && filters.sector !== "all") {
+        filters.sector = "all";
+        keep("sector", "");
+      }
       shown = 30;
       render(extraTop);
     });
@@ -132,13 +162,16 @@ function render(extraTop = "") {
   qs("[data-grade]", root)?.addEventListener("change", (e) => {
     filters.grade = e.target.value;
     shown = 30;
-    // keep the grade in the address so the results can be shared or bookmarked
-    const p = new URLSearchParams(location.search);
-    if (filters.grade === "all") p.delete("grade");
-    else p.set("grade", filters.grade);
-    history.replaceState(null, "", `${location.pathname}${p.toString() ? `?${p}` : ""}`);
+    keep("grade", filters.grade === "all" ? "" : filters.grade);
     render(extraTop);
     qs("[data-grade]", root)?.focus();
+  });
+  qs("[data-sector]", root)?.addEventListener("change", (e) => {
+    filters.sector = e.target.value;
+    shown = 30;
+    keep("sector", SHSM.sectors.find((x) => x.c === filters.sector)?.s);
+    render(extraTop);
+    qs("[data-sector]", root)?.focus();
   });
   qs("[data-sort]", root)?.addEventListener("change", (e) => {
     sortBy = e.target.value;
@@ -147,11 +180,7 @@ function render(extraTop = "") {
   });
   qs("[data-fn]", root)?.addEventListener("click", () => {
     includeFN = !includeFN;
-    // keep the choice in the address so the results can be shared or bookmarked
-    const p = new URLSearchParams(location.search);
-    if (includeFN) p.set("fn", "1");
-    else p.delete("fn");
-    history.replaceState(null, "", `${location.pathname}${p.toString() ? `?${p}` : ""}`);
+    keep("fn", includeFN ? "1" : "");
     shown = 30;
     render(extraTop);
     qs("[data-fn]", root)?.focus();

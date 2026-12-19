@@ -8,6 +8,17 @@ from pipeline import career_paths as cp, sector_history as history
 HUB = "/postsecondary/"
 CAREERS = HUB + "careers/"
 OTHER = HUB + "other-pathways/"
+INSTITUTES = OTHER + "indigenous-institutes/"
+
+
+def institute_list(sector=None):
+    """The Indigenous Institutes A to Z, each with its own site while that link's two readings are current."""
+    sector = sector or cp.evidence("sector", cp.SECTOR)
+    rows = []
+    for iid, (name, _domain) in cp.INSTITUTES.items():
+        link = sector.get((iid, "homepage"))
+        rows.append(dict(id=iid, name=name, url=link["url"] if link and link["current"] else None))
+    return sorted(rows, key=lambda r: r["name"].casefold())
 
 
 def render(site, page, hub, paths, approvals):
@@ -50,12 +61,8 @@ def render(site, page, hub, paths, approvals):
     colleges = _("Career colleges")
     add(OTHER, other, _("Find Indigenous Institutes, check a career college, finish high school or explore short courses."),
         "ps-sectors.html", institutes=institutes, colleges=colleges, micro=sector["micro", "directory"])
-    listing = []
-    for iid, (name, _domain) in cp.INSTITUTES.items():
-        link = sector.get((iid, "homepage"))
-        listing.append(dict(id=iid, name=name, url=link["url"] if link and link["current"] else None,
-                            programs=[r for r in data["programs"] if r["id"] == iid]))
-    add(OTHER + "indigenous-institutes/", institutes,
+    listing = [dict(inst, programs=[r for r in data["programs"] if r["id"] == inst["id"]]) for inst in institute_list(sector)]
+    add(INSTITUTES, institutes,
         _("Explore Ontario’s Indigenous Institutes and a selection of programs linked to in-demand careers."),
         "ps-sectors.html", (other, OTHER), directory=sector["iaesc", "directory"], listing=listing,
         file=data["sources"][0], retrieved=data["retrieved"], total=len(data["programs"]))

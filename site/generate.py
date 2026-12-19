@@ -44,6 +44,8 @@ import i18n  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import explorer  # noqa: E402
 import ps_methodology  # noqa: E402
+import ps_paths  # noqa: E402
+import shsm  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402
@@ -395,6 +397,7 @@ class Site:
         self.fsas = {p.stem: load(p) for p in (DATA / "fsa").glob("*.json")}
         self.cities = cities.build(self.schools)
         self.peers = similar.build(self.schools)
+        self.shsm = shsm.load(self.schools)
         self.load_private()
         self.load_postsecondary()
         tp = DATA / "transitions.json"
@@ -431,6 +434,7 @@ class Site:
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
         self.env.filters.update(num=lambda v, d=None: "" if isinstance(v, Undefined) else i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
+        self.env.globals["shsm_paths"] = self.shsm["path"]
         # the "After high school" guide is built only with its figures and the colleges and universities list
         self.env.globals["student_guides"] = getattr(self, "student_guides", {})
         self.env.globals["support_kinds"] = SUPPORT
@@ -1127,6 +1131,7 @@ class Site:
         places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
         board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
         self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools), building=self.info.board_building(schools),
+                    shsm_schools=self.shsm["boards"].get(b["number"], 0), shsm_year=self.shsm["listed"]["year"],
                     card={"file": f"b/{b['number']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": b["name"],
                           "s": _("1 school") if len(schools) == 1 else _("{n} schools", n=i18n.num(len(schools))), "m": _(b.get("system_label") or ""), "sys": b.get("system")},
                     crumbs=[(_("School boards"), "/boards/"), (b["name"], None)],
@@ -1721,6 +1726,8 @@ class Site:
                 pins.append({"id": c["campus_id"], "n": c["name"], "sys": "other", "x": c["lon"], "y": c["lat"], "in": True, "main": c["kind"] == "main",
                              "ps": t[0], "c": _(self.PS_KIND[c["kind"]])})
         listed = [c for c in campuses if c["kind"] in self.PS_PIN_KINDS]
+        # a campus that teaches in another language than its institution is named in the page header (York: Glendon)
+        other_language = [c for c in campuses if c["status"] == "open" and c.get("language_source") and c.get("language") not in (None, inst.get("language"))]
         other_sites = [c for c in campuses if c["kind"] not in self.PS_PIN_KINDS]
         alt = [a for a in (inst.get("aliases") or []) if a != name]
         ld = {"@context": "https://schema.org", "@type": "CollegeOrUniversity", "name": name, "legalName": inst.get("legal_name"),
@@ -1757,7 +1764,7 @@ class Site:
                     links=self.student_links[inst["id"]],
                     osap_programs=[{**p, "label": _(p["program"]) if inst["type"] == "university" else p["program"]} for p in ((inst.get("osap") or {}).get("programs") or [])],
                     aliases=[a for a in (inst.get("aliases") or []) if a not in (name, inst.get("legal_name"))],
-                    campuses=listed, other_sites=other_sites, ps_meta=self.ps_meta, src=self.sources,
+                    campuses=listed, other_sites=other_sites, other_language=other_language, ps_meta=self.ps_meta, src=self.sources,
                     unpinned=[c for c in listed if c["status"] == "open" and not c["pin"]], programs=self.ps_programs_view(inst),
                     map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins, "maxZoom": 13}, separators=(",", ":")).replace("</", "<\\/"))
 
@@ -1772,6 +1779,8 @@ class Site:
                                                                  "tags": f"{t} {'french' if i.get('language') in ('French', 'bilingual') else ''}".strip(),
                                                                  "pins": " ".join(f"{c['lon']:.4f},{c['lat']:.4f}" for c in i["campuses"]
                                                                                   if mapped(c))} for i in items]})
+        # Indigenous Institutes: no profile page here, so a row goes to the institute's own site, or to its entry on their list page
+        institutes = [{"name": r["name"], "url": r["url"], "href": f"{ps_paths.INSTITUTES}#{r['id']}"} for r in ps_paths.institute_list()] if self.cprog else []
         by_city = defaultdict(list)
         for slug, rows in self.ps_by_city.items():
             for r in rows:
@@ -1785,7 +1794,7 @@ class Site:
                     uniq.append(r)
             places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": self.ps_rows(uniq)})
         self.render("colleges-universities/index.html", "postsecondary-index.html", title=_("Colleges and universities in Ontario"), page_kind="post-secondary-index",
-                    crumbs=[(_("Colleges and universities"), None)], groups=groups, places=places, ps_meta=self.ps_meta, has_programs=bool(self.cprog),
+                    crumbs=[(_("Colleges and universities"), None)], groups=groups, institutes=institutes, institutes_path=ps_paths.INSTITUTES, places=places, ps_meta=self.ps_meta, has_programs=bool(self.cprog),
                     n_campuses=sum(1 for i in self.ps.values() for c in i["campuses"] if discoverable(c)),
                     n_pins=sum(1 for i in self.ps.values() for c in i["campuses"] if mapped(c)),
                     n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),
@@ -1901,6 +1910,7 @@ class Site:
                           _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
         self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
+        self.guide_slugs += shsm.render(self, listing)  # adds its card to the list
         self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
                     description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, AP and IB schools, and what comes after high school."))
         for slug, tpl, title, desc in pages:
@@ -2015,7 +2025,8 @@ class Site:
         self.render("areas/index.html", "areas.html", title=_("Postal areas"), page_kind="areas", crumbs=[(_("Postal areas"), None)],
                     groups=[{"letter": k, "label": _(REGION_LABEL.get(k, "")), "entries": v} for k, v in sorted(areas.items())],
                     description=_("Every Ontario forward sortation area (first three characters of a postal code) with its schools."))
-        self.render("search/index.html", "search.html", title=_("Search"), page_kind="search")
+        self.render("search/index.html", "search.html", title=_("Search"), page_kind="search",
+                    shsm_json=json.dumps(shsm.search_sectors(self.shsm), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
         self.render("compare/index.html", "compare.html", title=_("Compare schools"), page_kind="compare")
         self.render("map/index.html", "map.html", title=_("Map"), page_kind="map", map=True,
                     systems=[(k, self.meta["systems"][k]) for k in SYSTEM_ORDER],

@@ -28,8 +28,9 @@ for (const [kind, url] of [["college", COLLEGE], ["university", UNIVERSITY]]) {
     await expect(costs.locator("#aid a", { hasText: "Fees at " })).toHaveCount(1);
     await expect(costs.locator("#aid a", { hasText: "Fees at " })).toHaveAttribute("href", /^https:\/\//);
     await expect(costs).toContainText("checked by a second reader on");
-    if (kind === "college") await expect(costs).toContainText("Most college programs are diplomas or certificates");
-    else await expect(costs).not.toContainText("Most college programs are diplomas");
+    await expect(tuition.locator("summary")).toHaveText(kind === "college" ? "Ontario average for degree programs" : "Average tuition in Ontario degree programs");
+    if (kind === "college") await expect(tuition).toContainText("This average doesn’t apply to diplomas or certificates.");
+    else await expect(tuition).not.toContainText("diplomas or certificates");
     expect(await noSpill(page)).toBe(true);
   });
 }
@@ -48,6 +49,7 @@ test("the costs block fits a phone and is in French", async ({ page }) => {
   expect(await noSpill(page)).toBe(true);
   await page.goto("/fr" + COLLEGE);
   await expect(page.locator("#costs h2")).toHaveText("Frais et aide financière");
+  await expect(page.locator("#costs #tuition summary")).toHaveText("Moyenne ontarienne pour les programmes menant à un grade");
   await page.locator("#costs #tuition summary").click();
   await expect(page.locator("#costs #tuition .period").first()).toContainText("Moyenne ontarienne");
   expect(await noSpill(page)).toBe(true);

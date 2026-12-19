@@ -884,3 +884,29 @@ Keep short topic labels in the two directories and full service names on the des
 - Show source-specific populations and units beside the research tables. Compare only compatible periods. Empty values keep a reason. Open rows can be downloaded, while restricted sources remain display-only. Check the generated bilingual files during the build.
 - Full-width research tables keep multi-digit figures, dates and percentages intact. On narrow screens each cell carries its heading. The regression test measures numeric edges against column headings.
 - Provider permissions, audience, campus and term are independent. Keep approval and review material private. Only accepted rows within agreement scope can reach a public page. The application filter additionally checks the Ontario calendar date. Operators must rebuild after changes and withdraw expired publication rights promptly.
+
+## Audit 3 corrections · December 18, 2026
+
+- Indigenous Institutes are a separate group on `/colleges-universities/`, never counted in the 24 colleges or 23 universities. A name links to the institute's own site only while its two readings are current, and otherwise to its entry on the list page. They get pins once their addresses are read. This replaces the December 14 note about a disabled map row.
+- The school compare tray never shows on a postsecondary page, so every `page_kind` there must start with `ps-` or `post-secondary`. A browser test checks one page in each route family.
+- Approval pages say what the Ministry's record proves ("Approved by the Ministry") and what to ask the college. `scripts/check_program_pages.py` requires that wording in both languages.
+- A campus whose own sourced language differs from its institution's is named in the profile header.
+- A page doesn't say that every institution publishes something unless someone has read it. Point families to the institution's site instead.
+
+## SHSM guide · December 18, 2026
+
+- `/guides/shsm/` and its 19 sector pages come from the Ministry's SHSM program list. `pipeline/loaders.py` writes the file's totals and unmatched schools to `site/data/shsm.json`.
+- Every row of the list appears once. A school that isn't in the Ministry's school list is named without a link, never dropped. It gets a board number only when the other schools under that board name all share one.
+- The only orders are A to Z and nearest. The years a program has run are shown, but never sorted or filtered by, so they can't read as a score.
+- The pages say a school is on the list for a given school year, never that it offers the program now. The French says "figure dans la liste", not "offre".
+- A typed address is placed on this site. It is never sent, stored or added to the page's address. `?board=` is the only filter kept there.
+- A sector's address comes from its English name in both languages. Two sectors with the same address stop the build.
+- The site doesn't match SHSM sectors to college programs (decision D1 in the plan).
+
+## SHSM links and search · December 19, 2026
+
+- Sector codes live only in `pipeline/shsm_sectors.py`. The pipeline writes them to `schools-index.json` (`ss`) and stops on a sector it doesn't know. A code is never reused for another sector.
+- Search filters by one sector at a time (`?sector=`). Nothing sorts or filters by the number of sectors or by years running.
+- A sector that none of the results has stays selected and shows 0 schools, so a filter is never hidden. "Nearest" searches look at the 60 closest schools, so the note links to the sector's page, which can sort its whole list by distance.
+- A board with no school on the list gets no link and no statement about it.
+- The page build stops if `site/data/shsm.json` is missing. It used to skip the guide.

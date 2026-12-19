@@ -28,20 +28,22 @@
       {% if has_programs %}<li><a class="chip" href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a></li>{% endif %}
       <li><a class="chip" href="#colleges">{{ _("Colleges") }} <span class="muted">{{ n_college }}</span></a></li>
       <li><a class="chip" href="#universities">{{ _("Universities") }} <span class="muted">{{ n_univ }}</span></a></li>
+      {% if institutes %}<li><a class="chip" href="#institutes">{{ _("Indigenous Institutes") }} <span class="muted">{{ institutes|length }}</span></a></li>{% endif %}
       <li><a class="chip" href="#places">{{ _("By city or town") }}</a></li>
     </ul>
     <div class="list-filter">
       <div class="search search-sm"><div class="search-box">
-        <label class="visually-hidden" for="psf">{{ _("Find a college, university or place") }}</label>
-        <input id="psf" type="search" placeholder="{{ _('Find a college, university or place') }}" autocomplete="off" data-filter-input>
+        <label class="visually-hidden" for="psf">{{ _("Find an institution or place") }}</label>
+        <input id="psf" type="search" placeholder="{{ _('Find an institution or place') }}" autocomplete="off" data-filter-input>
       </div></div>
-      <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No college or university in the list matches that.') }}"></span>
+      <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No institution in the list matches that.') }}"></span>
     </div>
     <div class="ps-controls" data-ps-controls hidden>
       <div class="chips" role="group" aria-label="{{ _('Show') }}" data-filter-chips>
         <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("All") }}</button>
         <button class="chip" type="button" data-value="college" aria-pressed="false">{{ _("Colleges") }}</button>
         <button class="chip" type="button" data-value="university" aria-pressed="false">{{ _("Universities") }}</button>
+        {% if institutes %}<button class="chip" type="button" data-value="institute" aria-pressed="false">{{ _("Indigenous Institutes") }}</button>{% endif %}
       </div>
       <div class="chips" role="group" aria-label="{{ _('Language') }}" data-filter-chips>
         <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("Any language") }}</button>
@@ -71,6 +73,15 @@
     {% endfor %}</ul>
   </div>
   {% endfor %}
+  {% if institutes %}
+  <div class="city-group" data-filter-group id="institutes">
+    <h2 style="font-size:1.2rem">{{ _("Indigenous Institutes") }} <span class="muted small" style="font-weight:500">({{ institutes|length }})</span></h2>
+    <p class="small muted" style="margin:0">{{ _h('Indigenous-governed institutions, counted apart from the public colleges and universities and not on the map yet. <a href="{url}">See their programs and how to check them</a>.', url=u(institutes_path)) }}</p>
+    <ul class="tiles">{% for r in institutes %}
+      <li data-filter-item="{{ r.name }} {{ _('Indigenous Institutes') }}" data-filter-tags="institute"><a class="row-link" href="{{ r.url or u(r.href) }}"{% if r.url %} rel="noopener"{% endif %}><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ _("Institution website") if r.url else _("Details on this site") }}</span></span>{{ icon("ext" if r.url else "chev", "chev") }}</a></li>
+    {% endfor %}</ul>
+  </div>
+  {% endif %}
   <div data-filter-hide class="city-group" id="places">
     <h2 style="font-size:1.2rem;margin-top:28px">{{ _("By city or town") }} <span class="muted small" style="font-weight:500">({{ places|length }})</span></h2>
     <p class="small muted" style="margin:0">{{ _("Every place with a campus whose address is confirmed, including partner campuses.") }}</p>
@@ -87,7 +98,7 @@
   </div>
   <div class="small muted" style="margin-top:24px;max-width:86ch">
     <p>{{ _h('Every Ontario high school page names the nearest college campus and the nearest university campus, as the crow flies. <a href="{url}">How this list is made</a>.', url=u('/methodology/') ~ '#post-secondary') }}</p>
-    <p>{{ _("Not listed yet: Indigenous Institutes, private career colleges and school boards’ adult and continuing education. They are separate kinds of institution with their own public lists.") }}</p>
+    <p>{{ _h('Private career colleges and school boards’ adult and continuing education are not in this list or on the map. <a href="{url}">More ways to study</a> has the official places to check them.', url=u('/postsecondary/other-pathways/')) }}</p>
     <p>{{ _("Institutions and campuses as the Ministry of Colleges and Universities names them in its {year} enrolment files; campus addresses checked by hand on {date}.", year=ps_meta.latest_year, date=ps_meta.verified) }} <a href="{{ u('/data/') }}#post-secondary">{{ _("Download the list (CSV)") }}</a></p>
   </div>
 </div></section>
