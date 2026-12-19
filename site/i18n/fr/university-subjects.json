@@ -24,5 +24,7 @@
   "At least {n} residents and fellows in {year}": "Au moins {n} résidents et boursiers cliniques en {year}",
   "{n} residents and fellows in {year}": "{n} résidents et boursiers cliniques en {year}",
   "These counts cover residents and fellows. We omit unpublished counts. A missing university may still train residents in this field.": "Ces effectifs portent sur les résidents et les boursiers cliniques. Les effectifs non publiés sont exclus. Une université absente de la liste peut tout de même former des résidents dans ce domaine.",
-  "Source: <a href=\"{url}\">{title}</a>": "Source : <a href=\"{url}\">{title}</a>"
+  "Source: <a href=\"{url}\">{title}</a>": "Source : <a href=\"{url}\">{title}</a>",
+  "Look up a university subject": "Trouver une matière universitaire",
+  "Search 499 university subjects by name or code, and see which Ontario universities reported students in each one in 2024-25. Field pages now show undergraduate and graduate students separately.": "Cherchez parmi 499 matières universitaires par nom ou par code et voyez quelles universités de l’Ontario ont déclaré des étudiants dans chacune en 2024-2025. Les pages par domaine présentent maintenant séparément les étudiants de premier cycle et des cycles supérieurs."
 }

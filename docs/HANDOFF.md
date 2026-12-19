@@ -40,6 +40,10 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 - `in_school_building` in `pipeline/build.py` loops over a set and sorts by name only, so `fsa/K8P.json` and `fsa/N0G.json` can change order between runs. This predates the audit.
 - `site/post-secondary/identity-ledger.json` is at revision 2. Only Brescia's campus record changed.
 
+**Stage 3, subject directory.** Open items:
+- "UTSC" and "UTM" need a sourced alias before search can use them. Glendon and Ridgetown aren't search names, because the records don't list them as affiliated colleges.
+- The French field pages can break a line between « and the field's name.
+
 ## Postsecondary releases · December 18, 2026
 
 [PR #93](https://github.com/hackmods/ontario-school-finder/pull/93) merged at `397dfea`. The live build stamp matched `2026-12-18T10:23:06` and 25,454 pages. Both languages passed checks on six live routes each. At 320 × 568, the comparison picker kept the next choice and program label visible. Adding a third item, removing one, clearing the list and switching modes worked. Four served JS and CSS assets matched the release.
