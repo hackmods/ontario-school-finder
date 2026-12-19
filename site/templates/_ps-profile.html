@@ -1,6 +1,6 @@
 {#- Parts of a college or university profile built by site/ps_profile.py. Import "with context". -#}
 {%- macro source(id) -%}<a class="ref" href="#src-{{ id }}">{{ _("source") }}</a>{%- endmacro -%}
-{%- macro students(x) -%}{% if x.n is none %}{{ _("Fewer than 10") }}{% else %}{% if x.note == "at_least" %}{{ _("at least") }} {% endif %}{{ x.n|num }}{% endif %}{%- endmacro -%}
+{%- macro students(x) -%}{% if x.note == "unpublished" %}{{ _("Not published") }}{% elif x.n is none %}{{ _("Fewer than 10") }}{% else %}{% if x.note == "at_least" %}{{ _("at least") }} {% endif %}{{ x.n|num }}{% endif %}{%- endmacro -%}
 
 {#- The sections, each followed by its own headings. app.js shows the second list only for the section on screen. #}
 {% macro page_menu(sections) %}
@@ -84,14 +84,14 @@
 </div>
 {% endmacro %}
 
-{#- A share that may be a minimum, too small to round above zero, or hidden. #}
-{% macro share_cell(v, at_least) -%}
-{% if v is none %}{{ _("Fewer than 10") }}{% else %}{% if at_least %}<span class="ps-min">{{ _("at least") }}</span> <br>{% endif %}{{ _("under {p}", p=pct(0.1)) if v == 0 else pct(v) }}{% endif %}
+{#- A share that may be a minimum ("at_least"), of a total that is one ("about"), too small to round above zero, or hidden. #}
+{% macro share_cell(v, note) -%}
+{% if v is none %}{{ _("Not published") if note == "unpublished" else _("Fewer than 10") }}{% else %}{% if note in ("at_least", "about") %}<span class="ps-min">{{ _("at least") if note == "at_least" else _("about") }}</span> <br>{% endif %}{{ _("under {p}", p=pct(0.1)) if v == 0 else pct(v) }}{% endif %}
 {%- endmacro %}
 {% macro student_rows(rows) %}
 {% for x in rows %}<tr>
   <th scope="row"><span class="ps-share-label"><span>{{ x.label }}</span><span class="ps-bar" aria-hidden="true"><i style="width:{{ [x.pct or 0, 100]|min }}%"></i><b style="left:{{ [x.ontario, 100]|min }}%"></b></span></span></th>
-  <td class="n tnum ps-wrap">{{ share_cell(x.pct, x.note == "at_least") }}</td><td class="n muted tnum ps-wrap">{{ share_cell(x.ontario, x.ontario_at_least) }}</td>
+  <td class="n tnum ps-wrap">{{ share_cell(x.pct, x.note) }}</td><td class="n muted tnum ps-wrap">{{ share_cell(x.ontario, "at_least" if x.ontario_at_least) }}</td>
 </tr>{% endfor %}
 {% endmacro %}
 

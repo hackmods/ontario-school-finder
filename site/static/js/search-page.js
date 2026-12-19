@@ -30,6 +30,7 @@ if (asked) Object.assign(filters, { prog: "sh", sector: asked.c }); // an addres
 const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba || r.bab, eo: (r) => r.eo };
 let base = [];
 let distances = null;
+let everyone = null; // every school, nearest first, when the results are around a point
 let heading = "";
 let shown = 30;
 let mapRows = [];
@@ -60,6 +61,20 @@ function keep(key, value) {
   history.replaceState(null, "", `${location.pathname}${p.toString() ? `?${p}` : ""}`);
 }
 
+// The 60 schools nearest to a point. A chosen sector picks first: few schools have any one sector, so the nearest 60 of
+// every kind can hold none, though one is a little farther away.
+const NEAR = 60;
+function closest() {
+  if (!everyone) return;
+  base = (filters.sector === "all" ? everyone : everyone.filter((r) => hasSector(r, filters.sector))).slice(0, NEAR);
+  distances = new Map(base.map((r) => [r.id, r.d]));
+}
+
+function around(rows, at) {
+  everyone = nearest(rows, at, { limit: Infinity });
+  closest();
+}
+
 function applyFilters(rows, { withFN = false, anySector = false } = {}) {
   return rows.filter(
     (r) => (withFN || fnShown(r)) && levelMatches(filters.level, r.l) && (filters.lang === "all" || r.lang === filters.lang) && (filters.sys === "all" || r.sys === filters.sys) && (filters.prog === "all" || PROGRAMS[filters.prog](r))
@@ -85,7 +100,7 @@ function gradeSelect() {
 // the sectors of the schools the other filters leave, and the one chosen even when they leave none of its schools
 function sectorSelect() {
   if (filters.prog !== "sh") return "";
-  const rows = applyFilters(base, { anySector: true });
+  const rows = applyFilters(everyone || base, { anySector: true });
   const opts = [["all", t("Any sector")], ...SHSM.sectors.filter((x) => x.c === filters.sector || rows.some((r) => hasSector(r, x.c))).map((x) => [x.c, x.n])];
   return `<label class="sel shsm-sector"><span>${t("Sector")}</span><select data-sector>${opts.map(([v, name]) => `<option value="${v}"${filters.sector === v ? " selected" : ""}>${esc(name)}</option>`).join("")}</select></label>`;
 }
@@ -150,6 +165,7 @@ function render(extraTop = "") {
       if (filters.prog !== "sh" && filters.sector !== "all") {
         filters.sector = "all";
         keep("sector", "");
+        closest();
       }
       shown = 30;
       render(extraTop);
@@ -168,6 +184,7 @@ function render(extraTop = "") {
   });
   qs("[data-sector]", root)?.addEventListener("change", (e) => {
     filters.sector = e.target.value;
+    closest();
     shown = 30;
     keep("sector", SHSM.sectors.find((x) => x.c === filters.sector)?.s);
     render(extraTop);
@@ -277,9 +294,7 @@ async function postalNearGeocoder(code) {
   if (!hit) return empty(t("We couldn’t place “{text}”. Try the first 3 characters of the postal code, or your street address.", { text: esc(code) }));
   const at = hit.geometry.coordinates;
   const rows = await loadIndex();
-  const near = nearest(rows, at, { limit: 60 });
-  distances = new Map(near.map((r) => [r.id, r.d]));
-  base = near;
+  around(rows, at);
   textSearch = false;
   const centroid = /CENTROID/.test(hit.qualifier || "") || String(hit.title || "").replace(/\s/g, "").length < 6;
   heading = centroid ? t("Schools nearest to the centre of postal area {fsa}", { fsa: esc(code.slice(0, 3)) }) : t("Schools nearest to {place}", { place: esc(code) });
@@ -294,9 +309,7 @@ async function postalNearGeocoder(code) {
 // when the point is too rough to say), and a note.
 async function showNear(at, { heading: h, note, card: withCard = true }) {
   const rows = await loadIndex();
-  const near = nearest(rows, at, { limit: 60 });
-  distances = new Map(near.map((r) => [r.id, r.d]));
-  base = near;
+  around(rows, at);
   textSearch = false;
   heading = h;
   const card = withCard ? await areaCard(at, withCard === true ? false : withCard) : "";
@@ -338,9 +351,7 @@ async function addressSearchGeocoder(text) {
   if (!hit) return empty(t("We couldn’t find “{text}” in Ontario. Try adding the town, or search by postal code.", { text: esc(text) }));
   const at = hit.geometry.coordinates;
   const rows = await loadIndex();
-  const near = nearest(rows, at, { limit: 60 });
-  distances = new Map(near.map((r) => [r.id, r.d]));
-  base = near;
+  around(rows, at);
   heading = t("Schools nearest to {place}", { place: esc(hit.title) });
   const exact = /POSITION|ADDRESS/i.test(hit.qualifier || "");
   const card = exact ? await areaCard(at) : "";
@@ -392,9 +403,7 @@ qs("[data-near-me]")?.addEventListener("click", async (e) => {
   btn.disabled = true;
   try {
     const { at, rows } = await locate(qs("[data-near-status]"));
-    const near = nearest(rows, at, { limit: 60 });
-    distances = new Map(near.map((r) => [r.id, r.d]));
-    base = near;
+    around(rows, at);
     heading = t("Schools nearest to you");
     history.replaceState(null, "", u("/search/"));
     if (input) input.value = "";

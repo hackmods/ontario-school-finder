@@ -114,9 +114,10 @@ class Count:
         raise fetch.SchemaChanged(f"{where}: expected a headcount or '*', found {v!r}")
 
     def out(self) -> dict:
-        """{"n": total or None, "note": None | "at_least" (some parts suppressed) | "suppressed" (all of it)}"""
+        """{"n": total or None, "note": None | "at_least" (some parts suppressed) | "suppressed" (one hidden count, so fewer
+        than 10) | "unpublished" (several hidden counts, which can add up to 10 or more)}"""
         if self.suppressed and not self.n:
-            return {"n": None, "note": "suppressed"}
+            return {"n": None, "note": "suppressed" if self.suppressed == 1 else "unpublished"}
         return {"n": self.n, "note": "at_least" if self.suppressed else None}
 
     def seen(self) -> bool:

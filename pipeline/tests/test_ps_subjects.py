@@ -254,7 +254,8 @@ def test_fields_agree_with_the_profiles(data, records):
     assert set(mine) == set(theirs)
     for key, cells in mine.items():
         n, hidden = sum(c["n"] or 0 for c in cells), any(c["note"] for c in cells)
-        note = None if not hidden else "at_least" if n else "suppressed"
+        alone = [c["note"] for c in cells] == ["suppressed"]  # two hidden levels together are no longer fewer than 10
+        note = None if not hidden else "at_least" if n else "suppressed" if alone else "unpublished"
         assert (n or None, note) == (theirs[key]["n"], theirs[key]["note"]), key
 
 
@@ -295,7 +296,7 @@ def test_year_1_age_and_credentials_match_the_workbook(data, book):
     for uid, u in data["universities"].items():
         for key, by in parts.items():
             x, n = u[key], _n(by[uid])
-            assert x["n"] == (n or None) and x["note"] == (None if "*" not in by[uid] else "at_least" if n else "suppressed")
+            assert x["n"] == (n or None) and x["note"] == (None if "*" not in by[uid] else "at_least" if n else "suppressed" if by[uid].count("*") == 1 else "unpublished")
             assert x["pct"] == (round(100 * n / _n(whole[uid]), 1) if n else None)
             assert x["ontario_pct"] == round(100 * sum(_n(v) for v in by.values()) / total, 1)
         for x in u["credentials"]:

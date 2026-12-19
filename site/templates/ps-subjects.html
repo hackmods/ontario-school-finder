@@ -50,7 +50,7 @@
     {% for uni in elsewhere %}
     <div data-elsewhere="{{ uni.inst.id }}">
       <dt><a href="{{ u(uni.path) }}">{{ uni.name }}</a></dt>
-      <dd>{% for s in uni.subjects %}<a href="{{ u(s.href) }}">{{ s.title|wbr_slash }}</a>{% if not loop.last %} · {% endif %}{% else %}{{ _("Subject not given in the Ministry’s file") if uni.counted else _("Fewer than 10 students in {year}", year=year) }}{% endfor %}</dd>
+      <dd>{% for s in uni.subjects %}<a href="{{ u(s.href) }}">{{ s.title|wbr_slash }}</a>{% if not loop.last %} · {% endif %}{% else %}{{ _("Subject not given in the Ministry’s file") if uni.counted else _("Count not published for {year}", year=year) }}{% endfor %}</dd>
     </div>
     {% endfor %}
   </dl>

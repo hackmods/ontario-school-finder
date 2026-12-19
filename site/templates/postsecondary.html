@@ -17,7 +17,7 @@
 {%- macro share_row(x, ontario) -%}
 <tr>
   <th scope="row"><span class="ps-share-label"><span>{{ x.label|wbr_slash }}</span>{{ bar(x.pct, ontario) }}</span></th>
-  <td class="n tnum{% if x.pct is none %} ps-wrap{% endif %}">{% if x.pct is none %}{{ _("Not published") }}{% else %}{{ sh(x.pct) }}{% endif %}</td><td class="n muted tnum">{{ sh(ontario) }}</td>
+  <td class="n tnum{% if x.pct is none or x.about %} ps-wrap{% endif %}">{% if x.pct is none %}{{ _("Not published") }}{% else %}{% if x.about %}<span class="ps-min">{{ _("about") }}</span> {% endif %}{{ sh(x.pct) }}{% endif %}</td><td class="n muted tnum">{{ sh(ontario) }}</td>
 </tr>
 {%- endmacro -%}
 {%- macro period(text) -%}<span class="period">{{ text }}</span>{%- endmacro -%}

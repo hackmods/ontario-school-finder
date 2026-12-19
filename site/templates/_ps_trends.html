@@ -1,6 +1,6 @@
 {#- College pages: students each year split into own and partner campuses (audit step 8, G6), and a partner campus's own published KPIs (G5).
     Both are macros so a test can render them with a fixture. Nothing here is a ranking. -#}
-{%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
+{%- macro count(c) -%}{% if c.n is none %}<span class="muted">{{ _("not published") if c.note == "unpublished" else _("fewer than 10") }}</span>{% else %}{% if c.note == "at_least" %}{{ _("at least") }} {% endif %}{{ c.n|num }}{% endif %}{%- endmacro -%}
 
 {#- One panel per view (All / Domestic / International). Without JavaScript every panel shows, each under its own heading; ps-trends.js shows one at a time. -#}
 {%- macro trend_split(tv, name, source_id) -%}

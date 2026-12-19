@@ -21,6 +21,8 @@ def test_a_suppressed_count_is_none_never_zero_and_a_partly_suppressed_total_is_
     c = ps.Count()
     c.add("*", "t")
     assert c.out() == {"n": None, "note": "suppressed"}
+    c.add("*", "t")  # two hidden counts can add up to 18, so together they aren't "fewer than 10"
+    assert c.out() == {"n": None, "note": "unpublished"}
     c.add(12, "t")
     assert c.out() == {"n": 12, "note": "at_least"}
     d = ps.Count()

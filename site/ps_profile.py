@@ -54,19 +54,22 @@ def names_lang(inst: dict) -> str | None:
 
 
 def _students(data: dict, uid: str, inst: dict) -> dict:
-    """Shares beside Ontario's. Ontario's sum skips the same suppressed counts, so it is a minimum when any university's is."""
+    """Shares beside Ontario's. Ontario's sum skips the same suppressed counts, so it is a minimum when any university's is.
+    Where this university's own total leaves out a hidden count, its shares are "about": the total they divide by is too small."""
     unis, mine = data["universities"], data["universities"][uid]
+    partial = inst["latest"]["total"]["note"] == "at_least"
+    partial_undergraduates = ((inst.get("detail") or {}).get("levels") or {}).get("Undergraduate", {}).get("note") == "at_least"
 
-    def row(label, cell, everyone):
-        return {"label": label, "pct": cell["pct"], "note": cell["note"], "ontario": cell["ontario_pct"],
+    def row(label, cell, everyone, about):
+        return {"label": label, "pct": cell["pct"], "note": "about" if about and cell["pct"] is not None else cell["note"], "ontario": cell["ontario_pct"],
                 "ontario_at_least": any(c and c["note"] for c in everyone)}
 
     held = [{c["key"]: c for c in u["credentials"]} for u in unis.values()]
     return {
-        "undergraduates": [row(_("Undergraduates in year 1 of study"), mine["first_year"], [u["first_year"] for u in unis.values()]),
-                           row(_("Undergraduates aged 25 and older"), mine["age_25_plus"], [u["age_25_plus"] for u in unis.values()])],
-        "credentials": [row(_(CREDENTIALS[c["key"]]), c, [h.get(c["key"]) for h in held]) for c in mine["credentials"]],
-        "approximate": inst["latest"]["total"]["note"] == "at_least",
+        "undergraduates": [row(_("Undergraduates in year 1 of study"), mine["first_year"], [u["first_year"] for u in unis.values()], partial_undergraduates),
+                           row(_("Undergraduates aged 25 and older"), mine["age_25_plus"], [u["age_25_plus"] for u in unis.values()], partial_undergraduates)],
+        "credentials": [row(_(CREDENTIALS[c["key"]]), c, [h.get(c["key"]) for h in held], partial) for c in mine["credentials"]],
+        "approximate": partial,
     }
 
 
