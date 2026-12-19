@@ -1153,6 +1153,13 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
   :is(#study, #students) .data-table table:has(th:nth-child(4)) th.n { display: flex; align-items: end; justify-content: end; text-align: right; }
 }
 .ps-share .ps-share-h { padding-top: 10px; font-weight: 650; color: var(--ink-2); font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; }
+.ps-counts col.c-count { width: 7.5em; }
+.ps-counts thead .n { white-space: normal; }
+.ps-share .ps-wrap { white-space: normal; }
+.ps-min { font-size: .76rem; line-height: 1.2; }
+.ps-part { margin-top: 28px; }
+.ps-part .table-box h4 { margin: 14px 0 0; }
+.ps-part .table-box h4:first-child { margin-top: 0; }
 .ps-bar { position: relative; display: block; height: 10px; border-radius: 999px; background: var(--surface-2); min-width: 0; }
 .ps-bar i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
 .ps-bar b { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink-3); transform: translateX(-1px); }
@@ -1399,6 +1406,15 @@ a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; co
 /* A1: the section tabs wrap onto a second line on wide screens instead of hiding "Questions" and "Sources" past
    an edge with no scrollbar; narrower screens keep the sideways strip, with fade edges and arrow buttons */
 @media (min-width: 1200px) { .subnav .wrap { flex-wrap: wrap; overflow: visible; } }
+/* profiles: a section's own headings follow it in the strip, only while that section is on screen (app.js), so the
+   bar stays one line high. Without JavaScript every heading is in the strip. */
+.subnav-sub { display: flex; flex: none; gap: inherit; }
+.subnav-sub a { font-weight: 500; font-size: .84rem; }
+.subnav a.parent { color: var(--ink); }
+@media (max-width: 1759.98px) {
+  .subnav:has(.subnav-sub) .wrap { flex-wrap: nowrap; overflow-x: auto; }
+  .subnav.is-nested .subnav-sub:not(.open) { display: none; }
+}
 .subnav-arrow { display: none; position: absolute; top: 0; bottom: 0; z-index: 2; width: 44px; border: 0; padding: 0; background: none; color: var(--ink-2); cursor: pointer; }
 .subnav-arrow svg { width: 18px; height: 18px; }
 .subnav-arrow:hover { color: var(--brand); }
@@ -1573,6 +1589,8 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
   .subnav .wrap { max-width: none; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; overflow: visible; gap: 0; padding: 0 20px 0 12px; }
   .subnav a { min-height: 34px; padding: 0 12px; border-bottom: 0; border-right: 3px solid transparent; text-align: right; font-size: .86rem; white-space: normal; }
   .subnav a.active { border-right-color: var(--brand); }
+  .subnav-sub { flex-direction: column; align-items: flex-end; }
+  .subnav-sub a { min-height: 28px; padding-right: 24px; font-size: .8rem; }
   .subnav-arrow { display: none !important; }
   .subnav ~ .doc .doc-aside { top: calc(var(--header-h) + 24px); }
   :root:has(nav.subnav:not([hidden])) { --subnav-h: 0px; }

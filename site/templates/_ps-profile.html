@@ -1,0 +1,105 @@
+{#- Parts of a college or university profile built by site/ps_profile.py. Import "with context". -#}
+{%- macro source(id) -%}<a class="ref" href="#src-{{ id }}">{{ _("source") }}</a>{%- endmacro -%}
+{%- macro students(x) -%}{% if x.n is none %}{{ _("Fewer than 10") }}{% else %}{% if x.note == "at_least" %}{{ _("at least") }} {% endif %}{{ x.n|num }}{% endif %}{%- endmacro -%}
+
+{#- The sections, each followed by its own headings. app.js shows the second list only for the section on screen. #}
+{% macro page_menu(sections) %}
+<nav class="subnav" aria-label="{{ _('On this page') }}">
+  <div class="wrap">
+    {% for s in sections %}
+    <a href="#{{ s.id }}">{{ s.label }}</a>
+    {% if s.subs %}<span class="subnav-sub" role="group" aria-label="{{ s.label }}">{% for x in s.subs %}<a href="#{{ x.id }}">{{ x.label }}</a>{% endfor %}</span>{% endif %}
+    {% endfor %}
+  </div>
+</nav>
+{% endmacro %}
+
+{% macro count_rows(rows, heading, year, head_hidden=false) %}
+<table class="ps-share ps-counts"><colgroup><col><col class="c-count"></colgroup>
+<thead{% if head_hidden %} class="visually-hidden"{% endif %}><tr><th scope="col">{{ heading }}</th><th scope="col" class="n">{{ _("Students in {year}", year=year)|nobreak_years }}</th></tr></thead>
+<tbody>{% for x in rows %}<tr data-code="{{ x.code }}"><th scope="row">{% if x.path and has_programs %}<a href="{{ u(x.path) }}">{{ x.label|wbr_slash }}</a>{% else %}{{ x.label|wbr_slash }}{% endif %}</th><td class="n tnum">{{ students(x) }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endmacro %}
+
+{% macro count_card(key, title, list, heading, all_label, year) %}
+<div class="card" data-subjects="{{ key }}">
+  <h4>{{ title }}</h4>
+  {{ count_rows(list.top, heading, year) }}
+  {% if list.rest %}<details class="data-table"><summary>{{ all_label }}</summary>{{ count_rows(list.rest, heading, year, true) }}</details>{% endif %}
+  {{ caller() if caller }}
+</div>
+{% endmacro %}
+
+{% macro subjects(p, name, year, source_id) %}
+<div id="subjects">
+  <h3>{{ _("Subjects") }}</h3>
+  <p class="block-intro">{{ _("Subjects with students at {name} in fall {year}, largest first. This list doesn’t show which programs are open. Check with the university.", name=name, year=year)|nobreak_years }} {{ source(source_id) }}</p>
+  <div class="grid ps-kpis">
+    {% for g in p.levels %}{{ count_card(g.key, g.label, g, _("Subject"), _("Show all {n} subjects", n=g.n|num), year) }}{% endfor %}
+    {% if p.residencies %}{% call count_card("residents", _("Residencies and fellowships"), p.residencies, _("Residency or fellowship"), _("Show all {n} residencies and fellowships", n=p.residencies.n|num), year) %}
+    <p class="small muted" style="margin:6px 0 0">{{ _("Residents and fellows are health professionals in specialty training. They aren’t counted in the lists of subjects.") }}</p>
+    {% endcall %}{% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro program_names(p, name, year, source_id) %}
+<div id="program-names" class="ps-part">
+  <h3>{{ _("Program names") }}</h3>
+  <p class="block-intro">{{ _("Names as {name} reported them for fall {year}. Some are cut short or are the university’s own codes.", name=name, year=year)|nobreak_years }}{% if p.residencies %} {{ _("The Ministry’s file lists nearly all residencies and fellowships as undergraduate, so their names are under that heading.") }}{% endif %} {{ source(source_id) }}</p>
+  {% if p.programs %}
+  <details class="card table-box" data-names="published">
+    <summary>{{ _("Show the {n} program names", n=p.n_programs|num) }}</summary>
+    <div class="table-box-body">
+    {% for g in p.programs %}
+    <h4>{{ g.label }}</h4>
+    <ul class="ps-prog-list">{% for x in g.rows %}<li><span class="t"{% if p.names_lang %} lang="{{ p.names_lang }}"{% endif %}>{{ x.name }}</span><span class="f muted">{{ _("at least {n} enrolled", n=x.n|num) if x.note == "at_least" else _("{n} enrolled", n=x.n|num) }}</span></li>{% endfor %}</ul>
+    {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+  {% if p.n_hidden %}
+  <p style="margin:16px 0 0">{{ _("1 more program name has fewer than 10 students.") if p.n_hidden == 1 else _("{n} more program names have fewer than 10 students each.", n=p.n_hidden|num) }}</p>
+  <details class="card table-box" data-names="hidden">
+    <summary>{{ _("Show the names with fewer than 10 students") }}</summary>
+    <div class="table-box-body">
+    {% for g in p.hidden %}
+    <h4>{{ g.label }}</h4>
+    <ul class="ps-prog-list"{% if p.names_lang %} lang="{{ p.names_lang }}"{% endif %}>{% for x in g.rows %}<li>{{ x.name }}</li>{% endfor %}</ul>
+    {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro partner_card(rows, college, year, source_id) %}
+<div id="partnerships" class="ps-part">
+  <h3>{{ _("Programs with a university") if college else _("Programs with a college") }}</h3>
+  <p class="block-intro">{{ _("As named in the Ministry’s file for {year}. Students are counted at the university. Ask the university where the program is taught and how to apply.", year=year)|nobreak_years }} {{ source(source_id) }}</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">{{ _("Program") }}</th><th scope="col">{{ _("University") if college else _("College") }}</th><th scope="col" class="n">{{ _("Students in {year}", year=year)|nobreak_years }}</th></tr></thead>
+    <tbody>{% for x in rows %}<tr><th scope="row">{{ x.name }}</th><td><a href="{{ u(x.path) }}">{{ x.partner }}</a></td><td class="n tnum">{{ students(x) }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endmacro %}
+
+{#- A share that may be a minimum, too small to round above zero, or hidden. #}
+{% macro share_cell(v, at_least) -%}
+{% if v is none %}{{ _("Fewer than 10") }}{% else %}{% if at_least %}<span class="ps-min">{{ _("at least") }}</span> <br>{% endif %}{{ _("under {p}", p=pct(0.1)) if v == 0 else pct(v) }}{% endif %}
+{%- endmacro %}
+{% macro student_rows(rows) %}
+{% for x in rows %}<tr>
+  <th scope="row"><span class="ps-share-label"><span>{{ x.label }}</span><span class="ps-bar" aria-hidden="true"><i style="width:{{ [x.pct or 0, 100]|min }}%"></i><b style="left:{{ [x.ontario, 100]|min }}%"></b></span></span></th>
+  <td class="n tnum ps-wrap">{{ share_cell(x.pct, x.note == "at_least") }}</td><td class="n muted tnum ps-wrap">{{ share_cell(x.ontario, x.ontario_at_least) }}</td>
+</tr>{% endfor %}
+{% endmacro %}
+
+{% macro ontario_survey(s, published) %}
+<div class="card" id="further-study" data-outcome="survey" style="margin:16px 0 12px">
+  <h3 style="font-size:1rem">{{ _("Further study and job match") }}</h3>
+  <p style="margin:0 0 6px"><span class="period">{{ _("graduates of {year}, published {month}", year=s.graduates, month=published) }}</span> <span class="badge badge-wrap">{{ _("All Ontario universities, not this one") }}</span></p>
+  <p style="margin:0">{{ _h('Two years after graduating in {year}, <strong class="tnum">{study}</strong> of Ontario graduates who answered were in school, full-time or part-time. Of those with a job or a job offer, <strong class="tnum">{related}</strong> said the work was closely or somewhat related to their program.', year=s.graduates, study=pct(s.further_study.pct), related=pct(s.related.pct)) }}</p>
+  <p class="small muted" style="margin:6px 0 0">{{ _("Calculated by this site from the answer counts in the Ontario University Graduate Survey ({survey}).", survey=_(s.survey)) }} {{ source(s.source_id) }}</p>
+</div>
+{% endmacro %}

@@ -69,6 +69,38 @@ def test_ougs_x_is_suppressed_and_fractions_become_percent():
         ps.parse_ougs([r for r in _ougs_rows() if not (r and str(r[0]).startswith(ps.OUGS_TITLES["two_years"]))], "ougs")
 
 
+def _answers(key, counts):
+    """One question as the workbook lays it out: 6 months, then 2 years."""
+    _, question, answers, _take = ps.OUGS_QUESTIONS[key]
+    rows = [(question, None, None, None, None, None), ("8/23.", question, "6 Months", None, "2 Years", None), (None, None, "n", "%", "n", "%")]
+    return rows + [(None, a, 1, 0.1, n, 0.1) for a, n in zip([*answers, "Total responses"], counts)]
+
+
+def _answer_sheets(study=(30, 10, 160, 200), related=(50, 25, 20, 5, 100)):
+    return {"Additional Schooling": _answers("further_study", study), "Paid Employment": _answers("related", related)}
+
+
+TITLE = "2022-23 Ontario University Graduate Survey: Results for 2020-2021 Graduates"
+
+
+def test_ougs_ontario_answers_are_the_two_year_counts():
+    t = ps.parse_ougs_answers(_answer_sheets(), TITLE, "ougs", "2022-23 survey")
+    assert t == {"graduates": "2020-21", "further_study": {"n": 40, "of": 200, "pct": 20.0}, "related": {"n": 75, "of": 100, "pct": 75.0}}
+
+
+def test_ougs_answers_stop_the_build_when_the_file_changes():
+    renamed = _answer_sheets()
+    renamed["Paid Employment"][3] = (None, "Very related", 1, 0.1, 50, 0.1)
+    moved = _answer_sheets()
+    moved["Additional Schooling"][1] = (None, ps.OUGS_QUESTIONS["further_study"][1], "2 Years", None, "6 Months", None)
+    gone = {**_answer_sheets(), "Paid Employment": []}
+    for sheets in (renamed, moved, gone, _answer_sheets(study=(30, 10, 160, 201)), _answer_sheets(related=(50, "x", 20, 5, 100))):
+        with pytest.raises(fetch.SchemaChanged):
+            ps.parse_ougs_answers(sheets, TITLE, "ougs", "2022-23 survey")
+    with pytest.raises(fetch.SchemaChanged):
+        ps.parse_ougs_answers(_answer_sheets(), TITLE, "ougs", "2023-24 survey")
+
+
 OSAP_HEAD = ("Institution ", " 2023 Canada-Ontario Integrated Student Loan Default Rate (2)/(1)", "2023 RAP Usage Rate (3)/(1)",
              "2023 RAP Usage/Canada-Ontario Integrated Student Loan Default Rate (4)/(1)", "(1) # of Canada-Ontario Integrated Student Loan Recipients in 2020-21")
 
@@ -229,8 +261,8 @@ def test_every_institution_names_only_sources_in_the_sources_table(built):
     ids = {r["id"] for r in sources.all_resources()}
     for inst in built["institutions"]:
         used = {inst["enrolment_source"]} | {m["source_id"] for m in (inst["kpi"] or {}).values()}
-        if inst["ougs"]:
-            used.add(inst["ougs"]["source_id"])
+        if inst["type"] == "university":
+            used.add(built["ougs_ontario"]["source_id"])
         if inst["osap"]:
             used |= {r["source_id"] for r in inst["osap"]["series"]}
         for k in ("detail", "psis_enrol", "psis_grads", "ucass"):
@@ -238,6 +270,15 @@ def test_every_institution_names_only_sources_in_the_sources_table(built):
                 used.add(inst[k]["source_id"])
         assert used <= ids and used <= set(src), (inst["id"], used - set(src))
         assert used <= {s["source_id"] for s in inst["sources"]}, inst["id"]
+
+
+@needs_build
+def test_the_ontario_survey_answers_read_by_hand(built):
+    """Additional Schooling and Paid Employment sheets, '2 Years' columns, read on 2026-12-18."""
+    o = built["ougs_ontario"]
+    assert (o["graduates"], o["survey"]) == ("2020-21", "2022-23 survey")
+    assert (o["further_study"]["n"], o["further_study"]["of"]) == (6369 + 1504, 30456)
+    assert (o["related"]["n"], o["related"]["of"]) == (12006 + 7714, 25264)
 
 
 @needs_build
