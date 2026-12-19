@@ -161,8 +161,18 @@ if (sub.length && "IntersectionObserver" in window) {
   const map = new Map(sub.map((a) => [a.getAttribute("href").slice(1), a]));
   const strip = qs(".subnav .wrap");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  // A nested menu (college and university profiles): the strip shows only the current section's own headings.
+  const groups = qsa(".subnav-sub");
+  const nav = qs(".subnav");
+  if (groups.length) nav.classList.add("is-nested");
   const mark = (a) => {
     sub.forEach((x) => x.classList.toggle("active", x === a));
+    groups.forEach((g) => {
+      const open = g.contains(a) || g.previousElementSibling === a;
+      g.classList.toggle("open", open);
+      g.previousElementSibling.classList.toggle("parent", open && g.contains(a));
+    });
+    if (groups.length) strip.dispatchEvent(new Event("scroll")); // the arrows and faded edges measure again
     // keep the current section visible in the strip on phones
     if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
   };
@@ -178,16 +188,25 @@ if (sub.length && "IntersectionObserver" in window) {
     if (held) hold();
     else if (current && !current.classList.contains("active")) mark(current);
   }, { passive: true });
+  // A heading's part sits inside its section, so both can be in the band: the one that starts lowest is the
+  // closest match, and the section takes over again when its part leaves.
+  const inBand = new Set();
   const io = new IntersectionObserver(
     (entries) => {
-      for (const en of entries) {
-        if (en.isIntersecting) {
-          const a = map.get(en.target.id);
-          if (!a) continue;
-          current = a;
-          if (!held) mark(a);
-        }
+      entries.forEach((en) => inBand[en.isIntersecting ? "add" : "delete"](en.target));
+      let best = null;
+      let top = -Infinity;
+      for (const id of map.keys()) {
+        const el = document.getElementById(id);
+        if (!inBand.has(el)) continue;
+        const y = el.getBoundingClientRect().top;
+        if (y > top + 1) { best = el; top = y; }
       }
+      if (!best) return;
+      const a = map.get(best.id);
+      if (a === current && a.classList.contains("active")) return;
+      current = a;
+      if (!held) mark(a);
     },
     { rootMargin: "-40% 0px -55% 0px" },
   );

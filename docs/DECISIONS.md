@@ -923,7 +923,7 @@ Keep short topic labels in the two directories and full service names on the des
 
 - Sector codes live only in `pipeline/shsm_sectors.py`. The pipeline writes them to `schools-index.json` (`ss`) and stops on a sector it doesn't know. A code is never reused for another sector.
 - Search filters by one sector at a time (`?sector=`). Nothing sorts or filters by the number of sectors or by years running.
-- A sector that none of the results has stays selected and shows 0 schools, so a filter is never hidden. "Nearest" searches look at the 60 closest schools, so the note links to the sector's page, which can sort its whole list by distance.
+- A sector that none of the results has stays selected and shows 0 schools, so a filter is never hidden. A "nearest" search shows the 60 closest schools; with a sector chosen, it shows the 60 closest schools on that sector's list.
 - A board with no school on the list gets no link and no statement about it.
 - The page build stops if `site/data/shsm.json` is missing. It used to skip the guide.
 
@@ -932,7 +932,7 @@ Keep short topic labels in the two directories and full service names on the des
 `pipeline/ps_subjects.py` reads the enrolment workbook the site already uses and writes `site/data/university-subjects.json`, latest year only.
 
 - A count says who studied something in that year, never that a program is open.
-- `*` means fewer than 10 students. It stays null, and a sum that skips one says "at least". A zero row is dropped.
+- `*` means fewer than 10 students. It stays null, and a sum that skips one says "at least". Several hidden counts added together can come to 10 or more, so they read "Count not published", never "fewer than 10". A zero row is dropped.
 - Series 60 and 61 are residencies. Their counts have no study level, because the file calls nearly all of them undergraduate. Series 53 (college preparation) and 89 (not reported) are not subjects.
 - A code that isn't in the NN.NNNN form is not a subject, but its first two digits still count toward the field.
 - Names that mean "no program here" (exchange, visiting, non-degree) are left out by an exact list read from the file, never by a pattern. The eight programs run with a college are an exact list too. A new year's file needs both lists read again.
@@ -956,3 +956,14 @@ Keep short topic labels in the two directories and full service names on the des
 - **Pairing:** putting advanced diplomas in the diploma category is the only pairing that is our inference.
 - **Search links:** 18 colleges have one, each checked by two readers. The link carries the approval's title without codes, credentials or part-time markers. A college without a link shows its website alone, and the page doesn't say a search is missing.
 - **Address rules:** a search link must use https, stay on the college's own domain, hold one `{q}` and carry no tracking. The build stops otherwise.
+
+## University profiles · December 19, 2026
+
+- **Subjects:** undergraduate and graduate subjects are separate lists, largest first. A subject links to a page only when at least two universities published a count for it.
+- **Residents and fellows** have their own list, and the page never calls them all medical. The Ministry's file counts nearly all of them as undergraduates (only Western has any under graduate), so the undergraduate, year 1 and age shares include them. The six profiles with residents say so.
+- **Hidden study level (corrected):** when one level's count is hidden, the other level shows no share. NOSM University read "100% undergraduate" because its graduate count isn't in the total.
+- **Program names** are shown as reported and never translated. They carry a language for screen readers only where the whole university teaches in one language.
+- **"At least"** goes with any share whose count skips a hidden cell, Ontario's included. **"About"** replaces it where the university's own total also leaves out a hidden count (NOSM, Nipissing, Hearst), because the share can then be too high or too low.
+- **Year 1** is "Undergraduates in year 1 of study", never "entering class" or "new students".
+- **Further study and job match** are Ontario-wide results of the graduate survey. The card says they aren't that university's.
+- **Programs with a college** are listed only where the program's own name in the Ministry's file names the college.

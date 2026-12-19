@@ -154,11 +154,12 @@ function sector(root) {
     drawMap();
   }
 
+  let from = ""; // the note that goes with the point, for when the list is put back in this order
   function sortFrom(point, message) {
     at = point;
     near = true;
     choices.replaceChildren();
-    if (message) note.textContent = message;
+    note.textContent = from = message;
     apply();
   }
 
@@ -210,7 +211,7 @@ function sector(root) {
       const here = await position(note);
       if (me !== asked) return;
       input.value = "";
-      sortFrom(here);
+      sortFrom(here, t("Nearest first from your location, in a straight line."));
     } catch {
       /* near.js has said why */
     }
@@ -219,7 +220,7 @@ function sector(root) {
     b.addEventListener("click", () => {
       if (b.dataset.sort === "near") {
         if (!at || input.value.trim()) sortFromText(input.value);
-        else sortFrom(at, t("Nearest first from your location, in a straight line."));
+        else sortFrom(at, from);
         return;
       }
       asked++;

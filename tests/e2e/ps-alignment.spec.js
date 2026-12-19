@@ -56,11 +56,11 @@ for (const lang of ["", "/fr"]) {
 
     await page.goto(lang + "/university/university-of-waterloo/");
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator(".ps-share")).toHaveCount(2);
+    await expect(page.locator(".ps-share:not(.ps-counts)")).toHaveCount(2);
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       await checkRows(page.locator('[data-outcome="ougs"]'), ["strong.tnum", ".legend-inline", ".chart", "summary"]);
-      for (const table of await page.locator(".ps-share").all()) {
+      for (const table of await page.locator(".ps-share:not(.ps-counts)").all()) {
         const errors = await table.evaluate((el) => {
           const textBox = (cell) => {
             const range = document.createRange();
@@ -80,8 +80,8 @@ for (const lang of ["", "/fr"]) {
         });
         expect(errors, "numeric columns at " + width).toEqual([]);
       }
-      if (width === 375 || width === 1280) await checkNumbers(page, "#study .ps-kpis .data-table");
-      if (lang && width === 375) await page.locator(".ps-share").first().screenshot({ path: "evidence/ps-fields-fr-375.png" });
+      if (width === 375 || width === 1280) await checkNumbers(page, "#study .data-table:has(.table-wrap)");
+      if (lang && width === 375) await page.locator(".ps-share:not(.ps-counts)").first().screenshot({ path: "evidence/ps-fields-fr-375.png" });
     }
 
     await page.goto(lang + "/postsecondary/universities/fields/14/");

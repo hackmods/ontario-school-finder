@@ -213,3 +213,18 @@ test("A field with no undergraduates starts on all students", async ({ page }) =
   await expect(page.locator('[data-level-chips] button[aria-pressed="true"]')).toHaveAttribute("data-value", "");
   await expect(page.locator("[data-university]:visible")).not.toHaveCount(0);
 });
+
+test("several hidden counts together read as not published, never as fewer than 10", async ({ page }) => {
+  // only a university with a published count at its other level has a card in the field
+  const cells = Object.entries(file.fields).flatMap(([code, rows]) => rows.filter(counted)
+    .flatMap((r) => ["undergraduate", "graduate"].filter((k) => r[k]?.note === "unpublished").map(() => [code, r.id])));
+  expect(cells.length).toBeGreaterThan(0);
+  for (const [pre, yes, no] of [["", /Count not published for 2024/, /Fewer than 10/], ["/fr", /Effectif non publié pour 2024/, /Moins de 10/]]) {
+    for (const [code, id] of cells) {
+      await page.goto(pre + fieldPage(code));
+      const card = page.locator(`[data-university="${id}"]`);
+      await expect(card, `${code} ${id}`).toContainText(yes);
+      await expect(card, `${code} ${id}`).not.toContainText(no);
+    }
+  }
+});

@@ -14,13 +14,15 @@
 {% endmacro %}
 
 {% macro headcount(count, year) -%}
-  {%- if count.n is none %}{{ _("Fewer than 10 students in {year}", year=year) }}
+  {%- if count.note == "unpublished" %}{{ _("Count not published for {year}", year=year) }}
+  {%- elif count.n is none %}{{ _("Fewer than 10 students in {year}", year=year) }}
   {%- elif count.note == "at_least" %}{{ _("At least {n} students in {year}", n=count.n|num, year=year) }}
   {%- else %}{{ _("{n} students in {year}", n=count.n|num, year=year) }}{% endif -%}
 {%- endmacro %}
 
 {% macro residents(count, year) -%}
-  {%- if count.n is none %}{{ _("Fewer than 10 residents and fellows in {year}", year=year) }}
+  {%- if count.note == "unpublished" %}{{ _("Count not published for {year}", year=year) }}
+  {%- elif count.n is none %}{{ _("Fewer than 10 residents and fellows in {year}", year=year) }}
   {%- elif count.note == "at_least" %}{{ _("At least {n} residents and fellows in {year}", n=count.n|num, year=year) }}
   {%- else %}{{ _("{n} residents and fellows in {year}", n=count.n|num, year=year) }}{% endif -%}
 {%- endmacro %}
@@ -44,7 +46,7 @@
       <li data-subject="{{ s.code }}"{% if long %} data-filter-item="{{ s.terms }}"{% endif %}>
         <a class="row-link" href="{{ u(s.href) }}"><span class="main">
           <span class="t">{{ s.title|wbr_slash }}</span>
-          <span class="s">{% if show_field %}{{ s.field|wbr_slash }} · {% endif %}{{ _("CIP") }}&nbsp;{{ s.code }} · {% if not s.only %}{{ _("{n} universities", n=s.n) }}{% elif s.hidden %}{{ _("{name} · Fewer than 10 students: {others}", name=s.only, others=s.hidden|join(", ")) }}{% else %}{{ s.only }}{% endif %}</span>
+          <span class="s">{% if show_field %}{{ s.field|wbr_slash }} · {% endif %}{{ _("CIP") }}&nbsp;{{ s.code }} · {% if not s.only %}{{ _("{n} universities", n=s.n) }}{% elif s.hidden %}{{ _("{name} · Count not published: {others}", name=s.only, others=s.hidden|join(", ")) }}{% else %}{{ s.only }}{% endif %}</span>
         </span>{{ icon("arrow", "chev") }}</a>
       </li>
     {% endfor %}

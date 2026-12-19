@@ -59,6 +59,13 @@ UNIV_SHEETS = {
 KPI_HEADER_RE = re.compile(r"^(\d{4}) to (\d{4}) KPI \((\d{4}) to (\d{4}) Grads\)$")
 OUGS_TITLES = {"six_months": "Graduate Employment Rates Six Months after Graduation by Institution",
                "two_years": "Graduate Employment Rates Two Years after Graduation by Institution"}
+# Two of the survey's Ontario-wide questions: (sheet, question, every answer in order, the answers the page adds up)
+OUGS_QUESTIONS = {
+    "further_study": ("Additional Schooling", "Were you attending school?",
+                      ["Yes - Going to school full-time", "Yes - Going to school part-time", "Not in school"], 2),
+    "related": ("Paid Employment", "How closely was your work related to the subject matter of the program of study?",
+                ["Closely related", "Somewhat related", "Not related at all", "Do not know"], 2),
+}
 OSAP_TOTALS = {"ONTARIO COLLEGES TOTAL": "college", "ONTARIO UNIVERSITIES TOTAL": "university"}
 BPS_COLUMNS = ["Organization", "Property Name", "Address", "City", "Postal Code"]
 
@@ -107,9 +114,10 @@ class Count:
         raise fetch.SchemaChanged(f"{where}: expected a headcount or '*', found {v!r}")
 
     def out(self) -> dict:
-        """{"n": total or None, "note": None | "at_least" (some parts suppressed) | "suppressed" (all of it)}"""
+        """{"n": total or None, "note": None | "at_least" (some parts suppressed) | "suppressed" (one hidden count, so fewer
+        than 10) | "unpublished" (several hidden counts, which can add up to 10 or more)}"""
         if self.suppressed and not self.n:
-            return {"n": None, "note": "suppressed"}
+            return {"n": None, "note": "suppressed" if self.suppressed == 1 else "unpublished"}
         return {"n": self.n, "note": "at_least" if self.suppressed else None}
 
     def seen(self) -> bool:
@@ -258,6 +266,31 @@ def parse_ougs(rows: list[tuple], source_id: str) -> dict:
     return out
 
 
+def parse_ougs_answers(sheets: dict[str, list[tuple]], title: str, source_id: str, survey: str) -> dict:
+    """Two provincial answers, two years after graduating -> {"graduates": "2020-21", "further_study"|"related": {n, of, pct}}.
+    The file gives no figure by university for either. Shares come from the counts: the file's own are whole percents."""
+    m = re.fullmatch(r"(\d{4}-\d{2}) Ontario University Graduate Survey: Results for (\d{4}-\d{4}) Graduates", str(title).strip())
+    if not m or not survey.startswith(m[1]):
+        raise fetch.SchemaChanged(f"{source_id}: expected the {survey} results and their graduating year, found {title!r}")
+    out = {"graduates": year_label(m[2])}
+    for key, (sheet, question, answers, take) in OUGS_QUESTIONS.items():
+        where, rows = f"{source_id} {sheet}/{question}", sheets[sheet]
+        start = next((i for i, r in enumerate(rows) if len(r) > 5 and str(r[1]).strip() == question), None)
+        if start is None or len(rows) < start + 3 + len(answers):
+            raise fetch.SchemaChanged(f"{where}: expected this question and its answers")
+        if (rows[start][2], rows[start][4]) != ("6 Months", "2 Years") or list(rows[start + 1][2:6]) != ["n", "%", "n", "%"]:
+            raise fetch.SchemaChanged(f"{where}: expected counts at 6 months and 2 years, found {rows[start]} and {rows[start + 1]}")
+        table = rows[start + 2: start + 3 + len(answers)]
+        if [str(r[1]).strip() for r in table] != [*answers, "Total responses"]:
+            raise fetch.SchemaChanged(f"{where}: unexpected answers {[r[1] for r in table]}")
+        counts = [_whole(r[4]) for r in table]
+        if None in counts or not counts[-1] or sum(counts[:-1]) != counts[-1]:
+            raise fetch.SchemaChanged(f"{where}: the answers at 2 years don't add up to the total: {counts}")
+        n, of = sum(counts[:take]), counts[-1]
+        out[key] = {"n": n, "of": of, "pct": round(100 * n / of, 1)}
+    return out
+
+
 def load_ougs() -> dict:
     res = sources.OUGS_RESOURCE
     path = fetch.download(res["id"], res["url"], expect="xlsx")
@@ -266,8 +299,15 @@ def load_ougs() -> dict:
     if not name:
         raise fetch.SchemaChanged(f"{res['id']}: expected a sheet named 'Summary (...)', found {wb.sheetnames}")
     rows = list(wb[name].iter_rows(values_only=True))
+    rate = next((n for n in wb.sheetnames if n.endswith("Graduate Employment Rate")), None)
+    wanted = {q[0] for q in OUGS_QUESTIONS.values()}
+    if not rate or not wanted <= set(wb.sheetnames):
+        raise fetch.SchemaChanged(f"{res['id']}: expected sheets {sorted(wanted)} and '... Graduate Employment Rate', found {wb.sheetnames}")
+    title = next(wb[rate].iter_rows(values_only=True))[0]
+    answers = parse_ougs_answers({n: list(wb[n].iter_rows(values_only=True)) for n in wanted}, title, res["id"], res["year"])
     wb.close()
-    return {**parse_ougs(rows, res["id"]), "source_id": res["id"], "survey": res["year"]}
+    meta = {"source_id": res["id"], "survey": res["year"]}
+    return {**parse_ougs(rows, res["id"]), **meta, "ontario": {**answers, **meta}}
 
 
 def _whole(v) -> int | None:
@@ -1053,6 +1093,7 @@ def build(fsa_gdf, log=print) -> dict:
                               if not c["address"] and discoverable(c)), key=lambda x: (x["id"], x["campus"])),
         "unplaced": unplaced, "beside": beside, "beside_limit_m": BESIDE_M, "not_open": sorted(({"id": i["id"], "campus": c["name"], "status": c["status"]} for i in out for c in i["campuses"] if c["status"] != "open"), key=lambda x: x["id"]),
         "ignored": records.get("ignore") or {}, "latest_year": mcu["college"]["latest"], "records_verified": records.get("verified"),
+        "ougs_ontario": ougs["ontario"],
         "by_kind": dict(Counter(c["kind"] for c in camps)),
     }
     log(f"  colleges and universities: {len(out)} institutions, {len(camps)} campuses, {report['pins']} placed on the map, {len(unplaced)} not placed")
@@ -1113,8 +1154,8 @@ def finish(institutions: list[dict], src_table: dict) -> None:
             used.add(sources.BPS_ENERGY_RESOURCE["id"])
         for m in (inst["kpi"] or {}).values():
             used.add(m["source_id"])
-        if inst["ougs"]:
-            used.add(inst["ougs"]["source_id"])
+        if inst["type"] == "university":
+            used.add(sources.OUGS_RESOURCE["id"])  # its Ontario-wide answers are on every university's page
         if inst["osap"]:
             used.update(r["source_id"] for r in inst["osap"]["series"])
             if inst["osap"].get("programs_source"):
@@ -1138,6 +1179,7 @@ def finish(institutions: list[dict], src_table: dict) -> None:
 def write(out_dir, geo_dir, institutions: list[dict], near: dict, report: dict) -> None:
     """post-secondary.json (pages), the campus map layer, and a CSV download."""
     data = {"latest_year": report["latest_year"], "verified": report["records_verified"], "institutions": institutions, "near": near,
+            "ougs_ontario": report["ougs_ontario"],
             "osap_ontario": {t: next((i["osap"]["ontario"] for i in institutions if i["type"] == t and i["osap"]), None) for t in TYPES}}
     (out_dir / "post-secondary.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     from shapely.geometry import Point

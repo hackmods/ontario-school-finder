@@ -406,7 +406,7 @@ DATASETS: dict[str, dict] = {
         "landing": DATA_ON + "ontario-university-graduate-survey",
         "ckan_id": "ontario-university-graduate-survey",
         "licence": OGL_ON,
-        "used_for": "Added for families: the share of each university's graduates employed six months and two years after graduating, next to all Ontario universities, graduating years 2010 to 2020.",
+        "used_for": "Added for families: the share of each university's graduates employed six months and two years after graduating, next to all Ontario universities, graduating years 2010 to 2020; and, for all of Ontario, the shares in school and in work related to their program two years after graduating.",
         "status": "used",
         "licence_status": "open",
         "cadence": "Yearly in the past; the 2022-23 survey (2020 graduates) is the latest published",

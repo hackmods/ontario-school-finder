@@ -46,6 +46,7 @@ import explorer  # noqa: E402
 import ps_earnings_view  # noqa: E402
 import ps_methodology  # noqa: E402
 import ps_paths  # noqa: E402
+import ps_profile  # noqa: E402
 import ps_subjects_pages  # noqa: E402
 import shsm  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
@@ -1428,12 +1429,20 @@ class Site:
             out["gender"] = [{"label": _(lab), **d["gender"][k], "ontario": d["gender_ontario"][k]} for k, lab in self.PS_GENDER]
             out["tongue"] = [{"label": _(lab), **d["tongue"][k], "ontario": d["tongue_ontario"][k]} for k, lab in self.PS_TONGUE]
             out["levels"] = [{"label": _(lab), **d["levels"][k], "ontario": d["levels_ontario"][k]} for k, lab in (("Undergraduate", "Undergraduate"), ("Graduate", "Graduate"))]
+            if any(x["n"] is None for x in out["levels"]):  # a hidden level isn't in the total, so the other one would read 100%
+                out["levels"] = [{**x, "pct": None} for x in out["levels"]]
+            elif any(x["note"] for x in out["levels"]):  # the total leaves out a hidden count
+                out["levels"] = [{**x, "about": True} for x in out["levels"]]
             out["countries"] = [{"label": c["fr"] if fr else c["en"], "n": c["n"]} for c in d["countries"]]
         if g:
             out["grad_levels"] = [{"label": _(lab), "n": g["levels"][k]} for k, lab in self.PS_LEVELS.items() if g["levels"].get(k)]
             out["grad_groups"] = [{"label": _(lab), "n": g["groups"][k], "pct": round(100 * g["groups"][k] / g["total"], 1) if g["groups"].get(k) and g["total"] else None}
                                   for k, lab in self.PS_GROUPS if g["groups"].get(k)]
         return out
+
+    @staticmethod
+    def ps_hidden(note: str | None) -> str | None:
+        return {"suppressed": _("fewer than 10"), "unpublished": _("not published")}.get(note)
 
     def ps_staff_view(self, inst: dict) -> dict | None:
         u = inst.get("ucass")
@@ -1452,6 +1461,8 @@ class Site:
         self.tuition = load(tp) if tp.exists() else None  # Statistics Canada's Ontario tuition averages, degree programs (pipeline/ps_tuition.py)
         ap = DATA / "apprenticeships.json"
         self.apprenticeships = load(ap) if ap.exists() else None  # Statistics Canada RAIS: Ontario apprenticeship registrations and certifications (pipeline/ps_apprenticeship.py)
+        sp = DATA / "university-subjects.json"
+        self.subjects = load(sp) if sp.exists() else None  # university subjects and program names (pipeline/ps_subjects.py)
         p = DATA / "post-secondary.json"
         if not p.exists():
             return
@@ -1464,7 +1475,7 @@ class Site:
         self.intakes = reviewed_intakes(load(HERE / "post-secondary" / "intakes.json"), self.ps,
                                         self.cprog["colleges"]) if self.cprog else []
         self.ps_near = j["near"]
-        self.ps_meta = {k: j.get(k) for k in ("latest_year", "verified", "osap_ontario")}
+        self.ps_meta = {k: j.get(k) for k in ("latest_year", "verified", "osap_ontario", "ougs_ontario")}
         for inst in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
             for c in inst["campuses"]:
                 if not discoverable(c) or not c["address"]:
@@ -1668,11 +1679,11 @@ class Site:
             return None
         labels = {"own": _("Own campuses"), "partner": _("Partner campuses"), "other": _("Other sites"), "total_only": _("total only: no campus detail for this year")}
         all_pts = [{"year": y["year"], "total": y["total"]["n"], "split": y["split"], "own": y["own"], "partner": y["partner"], "other": y["other"],
-                    "code": _("fewer than 10") if y["total"]["note"] == "suppressed" else None} for y in sp["years"]]
+                    "code": self.ps_hidden(y["total"]["note"])} for y in sp["years"]]
         panels = [{"key": "all", "label": _("All students"), "svg": charts.wide_stacked_bar_chart(all_pts, title=_("Students at {name} each year, own and partner campuses", name=name), labels=labels)}]
         for key, label in (("domestic", _("Domestic students")), ("international", _("International students"))):
             rows = [{"year": r["year"], "value": r[key]} for r in inst["trend"]]
-            pts = [{"year": r["year"], "value": r["value"]["n"], "code": _("fewer than 10") if r["value"]["note"] == "suppressed" else None} for r in rows]
+            pts = [{"year": r["year"], "value": r["value"]["n"], "code": self.ps_hidden(r["value"]["note"])} for r in rows]
             panels.append({"key": key, "label": label, "rows": rows, "svg": charts.wide_bar_chart(pts, title=_("{kind} at {name} each year", kind=label, name=name))})
         share = sp["share"]
         return {"panels": panels, "years": sp["years"], "any_other": sp["any_other"], "all_split": sp["all_split"],
@@ -1683,7 +1694,7 @@ class Site:
         href = self.ps_href(inst)
         main = next((c for c in inst["campuses"] if c["kind"] == "main" and discoverable(c)), {})
         # enrolment by year: a bar per year, a suppressed year drawn as an empty outline (never a zero)
-        pts = [{"year": r["year"], "value": r["total"]["n"], "code": _("fewer than 10") if r["total"]["note"] == "suppressed" else None} for r in inst["trend"]]
+        pts = [{"year": r["year"], "value": r["total"]["n"], "code": self.ps_hidden(r["total"]["note"])} for r in inst["trend"]]
         enrol_svg = charts.wide_bar_chart(pts, title=_("Students at {name} each year", name=name))
         trend_view = self.ps_trend_view(inst, name)
         kpis = []
@@ -1737,6 +1748,12 @@ class Site:
             ld["geo"] = {"@type": "GeoCoordinates", "latitude": main["lat"], "longitude": main["lon"]}
         kind_name = _("Public college") if t == "college" else _("Public university")
         where = main.get("city") or ""
+        study, staff, earn, tuition, programs = (self.ps_study_view(inst), self.ps_staff_view(inst), self.ps_earnings_view(inst), self.tuition_view(),
+                                                 self.ps_programs_view(inst))
+        profile, partners = ps_profile.view(self, inst), ps_profile.partnerships(self, inst)
+        survey = self.ps_meta["ougs_ontario"] if t == "university" else None
+        menu = ps_profile.menu(college=t == "college", programs=programs, partners=partners, former=any(c["status"] != "open" for c in campuses), tuition=tuition,
+                               kpis=kpis, ougs=ougs, survey=survey, kpi_page=inst.get("kpi_page"), earn=earn, study=study, profile=profile, staff=staff)
         self.render(f"{t}/{inst['id']}/index.html", "postsecondary.html", page_kind="post-secondary", map=bool(pins),
                     title=_("{name} ({kind})", name=name, kind=kind_name.lower() if i18n.CURRENT.lang == "en" else kind_name),
                     description=clip(_("{name}, a public {type} in Ontario: its campuses, students and what they study, graduate outcomes and OSAP loan repayment, each from Ontario’s and Statistics Canada’s published data.",
@@ -1744,7 +1761,9 @@ class Site:
                     crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, trend_view=trend_view, kpis=kpis, ougs=ougs,
-                    study=self.ps_study_view(inst), staff=self.ps_staff_view(inst), earn=self.ps_earnings_view(inst), tuition=self.tuition_view(), fees=inst.get("fees"),
+                    study=study, staff=staff, earn=earn, tuition=tuition, page_menu=menu, profile=profile, partners=partners, ougs_ontario=survey, page_sources=ps_profile.page_sources(self, inst, partners),
+                    survey_published=self.ps_published((survey or {}).get("source_id")),
+                    subjects_year=(self.subjects or {}).get("year"), subjects_source=(self.subjects or {}).get("source_id"), fees=inst.get("fees"),
                     kpi_published=self.ps_published(((inst.get("kpi") or {}).get("employment") or {}).get("source_id")),
                     ougs_published=self.ps_published((inst.get("ougs") or {}).get("source_id")),
                     kpi_page=inst.get("kpi_page"), osap_last=self.ps_osap_last(inst), osap_saved=month_year((self.sources.get(((inst.get("osap") or {}).get("source_id")) or "") or {}).get("saved")), sma_url=self.SMA_URL, dli_url=self.student_guides["dli-" + i18n.CURRENT.lang]["url"],
@@ -1752,7 +1771,7 @@ class Site:
                     osap_programs=[{**p, "label": _(p["program"]) if inst["type"] == "university" else p["program"]} for p in ((inst.get("osap") or {}).get("programs") or [])],
                     aliases=[a for a in (inst.get("aliases") or []) if a not in (name, inst.get("legal_name"))],
                     campuses=listed, other_sites=other_sites, other_language=other_language, ps_meta=self.ps_meta, src=self.sources,
-                    unpinned=[c for c in listed if c["status"] == "open" and not c["pin"]], programs=self.ps_programs_view(inst),
+                    unpinned=[c for c in listed if c["status"] == "open" and not c["pin"]], programs=programs,
                     map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins, "maxZoom": 13}, separators=(",", ":")).replace("</", "<\\/"))
 
     def ps_index(self) -> None:
