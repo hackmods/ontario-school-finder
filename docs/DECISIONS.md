@@ -940,3 +940,14 @@ Keep short topic labels in the two directories and full service names on the des
 - **Pairing:** putting advanced diplomas in the diploma category is the only pairing that is our inference.
 - **Search links:** 18 colleges have one, each checked by two readers. The link carries the approval's title without codes, credentials or part-time markers. A college without a link shows its website alone, and the page doesn't say a search is missing.
 - **Address rules:** a search link must use https, stay on the college's own domain, hold one `{q}` and carry no tracking. The build stops otherwise.
+
+## University profiles · December 19, 2026
+
+- **Subjects:** undergraduate and graduate subjects are separate lists, largest first. A subject links to a page only when at least two universities published a count for it.
+- **Residents and fellows** have their own list, and the page never calls them all medical. The Ministry's file counts nearly all of them as undergraduates (only Western has any under graduate), so the undergraduate, year 1 and age shares include them. The six profiles with residents say so.
+- **Hidden study level (corrected):** when one level's count is hidden, the other level shows no share. NOSM University read "100% undergraduate" because its graduate count isn't in the total.
+- **Program names** are shown as reported and never translated. They carry a language for screen readers only where the whole university teaches in one language.
+- **"At least"** goes with any share whose count skips a hidden cell, Ontario's included.
+- **Year 1** is "Undergraduates in year 1 of study", never "entering class" or "new students".
+- **Further study and job match** are Ontario-wide results of the graduate survey. The card says they aren't that university's.
+- **Programs with a college** are listed only where the program's own name in the Ministry's file names the college.
