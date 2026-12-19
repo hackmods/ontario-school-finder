@@ -46,6 +46,7 @@ import explorer  # noqa: E402
 import ps_methodology  # noqa: E402
 import ps_paths  # noqa: E402
 import ps_subjects_pages  # noqa: E402
+import shsm  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402
@@ -397,6 +398,7 @@ class Site:
         self.fsas = {p.stem: load(p) for p in (DATA / "fsa").glob("*.json")}
         self.cities = cities.build(self.schools)
         self.peers = similar.build(self.schools)
+        self.shsm = shsm.load(self.schools)
         self.load_private()
         self.load_postsecondary()
         tp = DATA / "transitions.json"
@@ -433,6 +435,7 @@ class Site:
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
         self.env.filters.update(num=lambda v, d=None: "" if isinstance(v, Undefined) else i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
+        self.env.globals["shsm_paths"] = self.shsm["path"]
         # the "After high school" guide is built only with its figures and the colleges and universities list
         self.env.globals["student_guides"] = getattr(self, "student_guides", {})
         self.env.globals["support_kinds"] = SUPPORT
@@ -1129,6 +1132,7 @@ class Site:
         places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
         board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
         self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools), building=self.info.board_building(schools),
+                    shsm_schools=self.shsm["boards"].get(b["number"], 0), shsm_year=self.shsm["listed"]["year"],
                     card={"file": f"b/{b['number']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": b["name"],
                           "s": _("1 school") if len(schools) == 1 else _("{n} schools", n=i18n.num(len(schools))), "m": _(b.get("system_label") or ""), "sys": b.get("system")},
                     crumbs=[(_("School boards"), "/boards/"), (b["name"], None)],
@@ -1908,6 +1912,7 @@ class Site:
                           _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
         self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
+        self.guide_slugs += shsm.render(self, listing)  # adds its card to the list
         self.render("guides/index.html", "guides.html", title=_("Guides for families"), page_kind="guides", crumbs=[(_("Guides"), None)], guides=listing,
                     description=_("Short, plain-language guides to Ontario school data: reading EQAO results, comparing schools fairly, French Immersion entry grades by board, AP and IB schools, and what comes after high school."))
         for slug, tpl, title, desc in pages:
@@ -2022,7 +2027,8 @@ class Site:
         self.render("areas/index.html", "areas.html", title=_("Postal areas"), page_kind="areas", crumbs=[(_("Postal areas"), None)],
                     groups=[{"letter": k, "label": _(REGION_LABEL.get(k, "")), "entries": v} for k, v in sorted(areas.items())],
                     description=_("Every Ontario forward sortation area (first three characters of a postal code) with its schools."))
-        self.render("search/index.html", "search.html", title=_("Search"), page_kind="search")
+        self.render("search/index.html", "search.html", title=_("Search"), page_kind="search",
+                    shsm_json=json.dumps(shsm.search_sectors(self.shsm), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
         self.render("compare/index.html", "compare.html", title=_("Compare schools"), page_kind="compare")
         self.render("map/index.html", "map.html", title=_("Map"), page_kind="map", map=True,
                     systems=[(k, self.meta["systems"][k]) for k in SYSTEM_ORDER],

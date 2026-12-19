@@ -691,11 +691,12 @@ def load_fsl(res: dict) -> dict:
 # ---------------------------------------------------------------------------
 # 15. Specialist High Skills Major programs
 # ---------------------------------------------------------------------------
-SHSM_COLS = ["Board_Name", "Sector", "School_Name", "MIDENT", "Language"]
+SHSM_COLS = ["Board_Name", "Sector", "School_Name", "MIDENT", "City", "Language"]
 
 
 def load_shsm(res: dict) -> dict:
-    """bsid -> [{sector, years, language}] where ``years`` is how many years the program has run."""
+    """bsid -> [{sector, years, language}] where ``years`` is how many years the program has run, and ``listed``:
+    bsid -> the school's name, city and board as this file gives them (for a school the school list leaves out)."""
     path = fetch.download(res["id"], res["url"], expect="csv")
     raw = path.read_bytes()
     try:
@@ -707,7 +708,7 @@ def load_shsm(res: dict) -> dict:
     age_col = next((h for h in header if h.startswith("Age_of_Program")), None)
     require_columns(res["id"], header, SHSM_COLS + [age_col or "Age_of_Program_in_<school year>"])
     idx = {h: i for i, h in enumerate(header)}
-    rows, stats = {}, Counter()
+    rows, listed, stats = {}, {}, Counter()
     for r in table[1:]:
         bsid = school_number(r[idx["MIDENT"]])
         sector = parse.clean_text(r[idx["Sector"]])
@@ -720,11 +721,26 @@ def load_shsm(res: dict) -> dict:
             "years": int(age) if age.isdigit() else None,
             "language": parse.clean_text(r[idx["Language"]]),
         })
+        listed.setdefault(bsid, {k: parse.clean_text(r[idx[c]]) for k, c in (("name", "School_Name"), ("city", "City"), ("board", "Board_Name"))})
         stats["programs"] += 1
     for progs in rows.values():
         progs.sort(key=lambda p: p["sector"])
     stats["schools"] = len(rows)
-    return {"rows": rows, "stats": dict(stats)}
+    return {"rows": rows, "listed": listed, "stats": dict(stats)}
+
+
+def shsm_summary(res: dict, shsm: dict, board_of: dict[str, str | None]) -> dict:
+    """site/data/shsm.json: the file's totals, and the schools it lists that the school list (``board_of``: school
+    number -> board number) doesn't have, so that no row is dropped. The file names a board but gives no number: an
+    unmatched school takes the number of the board's other schools, when they all agree on one."""
+    numbers = {}
+    for bsid, s in shsm["listed"].items():
+        if board_of.get(bsid):
+            numbers.setdefault(s["board"], set()).add(board_of[bsid])
+    number = lambda board: next(iter(numbers[board])) if len(numbers.get(board, ())) == 1 else None  # noqa: E731
+    return {"year": res["year"], "source_id": res["id"], "rows": shsm["stats"]["programs"], "schools": shsm["stats"]["schools"],
+            "unmatched": [{"number": bsid, **shsm["listed"][bsid], "board_number": number(shsm["listed"][bsid]["board"]), "sectors": shsm["rows"][bsid]}
+                          for bsid in sorted(set(shsm["rows"]) - set(board_of))]}
 
 
 # ---------------------------------------------------------------------------

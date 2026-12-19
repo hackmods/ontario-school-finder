@@ -174,6 +174,30 @@ def test_shsm_loader_needs_the_program_age_column(raw_dir):
     with pytest.raises(SchemaChanged):
         loaders.load_shsm({"id": "shsm-test", "url": "https://example.invalid"})
 
+    (raw_dir / "shsm-test.csv").write_text("Board_Name,Sector,School_Name,MIDENT,Language,Age_of_Program_in_25-26\nA,B,C,123456,English,2\n", encoding="utf-8")
+    with pytest.raises(SchemaChanged, match="City"):
+        loaders.load_shsm({"id": "shsm-test", "url": "https://example.invalid"})
+
+
+def test_shsm_summary_keeps_schools_the_school_list_leaves_out(raw_dir):
+    (raw_dir / "shsm-test.csv").write_text(
+        "Board_Name,Sector,School_Name,MIDENT,City,Language,Age_of_Program_in_25-26\n"
+        "York CDSB,Sports,Known HS,111111,Aurora,English,3\n"
+        "York CDSB,Health and Wellness,New HS,222222,Whitchurch-Stouffville ,English,1\n"
+        "Split DSB,Sports,First SS,333333,A,English,3\n"
+        "Split DSB,Sports,Second SS,444444,B,English,3\n"
+        "Split DSB,Sports,Third SS,555555,C,English,3\n", encoding="utf-8")
+    res = {"id": "shsm-test", "year": "2025-26", "url": "https://example.invalid"}
+    out = loaders.shsm_summary(res, loaders.load_shsm(res), {"111111": "B1", "333333": "B2", "444444": "B3"})
+    assert (out["year"], out["source_id"], out["rows"], out["schools"]) == ("2025-26", "shsm-test", 5, 5)
+    assert out["unmatched"] == [
+        {"number": "222222", "name": "New HS", "city": "Whitchurch-Stouffville", "board": "York CDSB", "board_number": "B1",
+         "sectors": [{"sector": "Health and Wellness", "years": 1, "language": "English"}]},
+        # its board's name covers two board numbers, so none is guessed
+        {"number": "555555", "name": "Third SS", "city": "C", "board": "Split DSB", "board_number": None,
+         "sectors": [{"sector": "Sports", "years": 3, "language": "English"}]},
+    ]
+
 
 def _ap_snapshot(tmp_path, monkeypatch, rows, year="2026-27"):
     import json as _json
