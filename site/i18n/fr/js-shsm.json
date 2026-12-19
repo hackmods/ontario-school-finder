@@ -1,0 +1,19 @@
+{
+  "Showing {n} of {total} sectors": "Secteurs affichés : {n} sur {total}",
+  "No sector matches that.": "Aucun secteur ne correspond.",
+  "That school board has no SHSM on the list. Showing every sector.": "Ce conseil scolaire n’a aucune MHS dans la liste. Tous les secteurs sont affichés.",
+  "Showing {n} of {total} schools": "Écoles affichées : {n} sur {total}",
+  "No school matches both filters.": "Aucune école ne correspond aux deux filtres.",
+  "1 has no map location and comes last.": "1 n’a pas d’emplacement sur la carte et vient en dernier.",
+  "{n} have no map location and come last.": "{n} n’ont pas d’emplacement sur la carte et viennent en dernier.",
+  "Type a postal code or street address, or use your location.": "Saisissez un code postal ou une adresse, ou utilisez votre position.",
+  "Looking that up…": "Recherche en cours…",
+  "Nearest first from {place}, in a straight line.": "Les plus proches d’abord à partir de {place}, à vol d’oiseau.",
+  "Nearest first from your location, in a straight line.": "Les plus proches d’abord à partir de votre position, à vol d’oiseau.",
+  "A rural postal code covers a wide area, so distances are approximate.": "Un code postal rural couvre un grand secteur; les distances sont donc approximatives.",
+  "That house number is placed only roughly.": "Ce numéro de rue n’est situé qu’approximativement.",
+  "More than one street matches. Choose yours:": "Plusieurs rues correspondent. Choisissez la vôtre :",
+  "Address search isn’t available right now. Try your location.": "La recherche d’adresse n’est pas disponible en ce moment. Essayez votre position.",
+  "We couldn’t place that. Try a full postal code, or a street address with the town.": "Nous n’avons pas pu situer ce lieu. Essayez un code postal complet, ou une adresse avec la ville.",
+  "That school board has no school listed in this sector. Showing every board.": "Ce conseil scolaire n’a aucune école dans la liste de ce secteur. Tous les conseils sont affichés."
+}

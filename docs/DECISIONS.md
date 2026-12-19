@@ -908,3 +908,13 @@ Keep short topic labels in the two directories and full service names on the des
 - Approval pages say what the Ministry's record proves ("Approved by the Ministry") and what to ask the college. `scripts/check_program_pages.py` requires that wording in both languages.
 - A campus whose own sourced language differs from its institution's is named in the profile header.
 - A page doesn't say that every institution publishes something unless someone has read it. Point families to the institution's site instead.
+
+## SHSM guide · December 18, 2026
+
+- `/guides/shsm/` and its 19 sector pages come from the Ministry's SHSM program list. `pipeline/loaders.py` writes the file's totals and unmatched schools to `site/data/shsm.json`.
+- Every row of the list appears once. A school that isn't in the Ministry's school list is named without a link, never dropped. It gets a board number only when the other schools under that board name all share one.
+- The only orders are A to Z and nearest. The years a program has run are shown, but never sorted or filtered by, so they can't read as a score.
+- The pages say a school is on the list for a given school year, never that it offers the program now. The French says "figure dans la liste", not "offre".
+- A typed address is placed on this site. It is never sent, stored or added to the page's address. `?board=` is the only filter kept there.
+- A sector's address comes from its English name in both languages. Two sectors with the same address stop the build.
+- The site doesn't match SHSM sectors to college programs (decision D1 in the plan).

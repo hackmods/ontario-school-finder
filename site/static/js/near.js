@@ -27,7 +27,7 @@ function showFailure(statusEl, key) {
   statusEl.innerHTML = `<strong>${head}</strong> ${help} <button type="button" class="link-btn" data-postal-fallback>${t("Type a postal code instead")}</button>`;
   statusEl.querySelector("[data-postal-fallback]").addEventListener("click", () => {
     // the page's own search box first; the header one is hidden on phones
-    const input = ["#q", "#sq", "#hq"].map((s) => document.querySelector(s)).find((el) => el && el.getClientRects().length);
+    const input = ["[data-near-input]", "#q", "#sq", "#hq"].map((s) => document.querySelector(s)).find((el) => el && el.getClientRects().length);
     if (!input) return;
     input.placeholder = t("Postal code, like K7L 3N6");
     input.focus({ preventScroll: true });
@@ -35,7 +35,8 @@ function showFailure(statusEl, key) {
   });
 }
 
-export function locate(statusEl) {
+/** The browser's position as [lon, lat]; the reason shows in statusEl when there is none. */
+export function position(statusEl) {
   return new Promise((resolve, reject) => {
     if (!("geolocation" in navigator)) {
       showFailure(statusEl, "unsupported");
@@ -47,11 +48,11 @@ export function locate(statusEl) {
     }
     statusEl && (statusEl.textContent = t("Asking your browser for your location…"));
     navigator.geolocation.getCurrentPosition(
-      async (pos) => {
+      (pos) => {
         const at = [pos.coords.longitude, pos.coords.latitude];
         const inOntario = at[1] > 41.6 && at[1] < 57 && at[0] > -95.2 && at[0] < -74.3;
         statusEl && (statusEl.textContent = inOntario ? t("Showing the schools closest to you.") : t("You seem to be outside Ontario, so these are the closest Ontario schools."));
-        resolve({ at, rows: await loadIndex() });
+        resolve(at);
       },
       (err) => {
         showFailure(statusEl, err.code);
@@ -60,4 +61,10 @@ export function locate(statusEl) {
       { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 },
     );
   });
+}
+
+/** The position, with the school index to sort by it. */
+export async function locate(statusEl) {
+  const at = await position(statusEl);
+  return { at, rows: await loadIndex() };
 }
