@@ -1,0 +1,16 @@
+{# What Ontario graduates in one field earned, as ps_earnings_view.py reads it. `earn` holds the class, income year and month published. #}
+{%- macro earnings_line(x, earn, href) -%}
+<p style="margin:0 0 6px"><span class="period">{{ _("graduating class of {y}, published {month}", y=earn.cohort, month=earn.published_label) }}</span></p>
+{% if x.median is not none %}
+<p style="margin:0">{{ _h('Ontario graduates with {credential} in {field} earned a median of <strong class="tnum big">{amount}</strong> two years after graduating ({cohort}).', credential=x.credential_label, field=x.field_label, amount=x.median|money, cohort=_("class of {y}, income in {m}, in 2024 dollars", y=earn.cohort, m=earn.measured)) }} <a class="ref" href="{{ href }}">{{ _("source") }}</a></p>
+{% else %}
+<p style="margin:0">{{ _("Ontario graduates with {credential} in {field}:", credential=x.credential_label, field=x.field_label) }} <strong>{{ x.note }}</strong> <a class="ref" href="{{ href }}">{{ _("source") }}</a></p>
+{% endif %}
+{%- endmacro -%}
+{%- macro earnings_scope(x) -%}
+{% if x.median is none %}
+{% elif x.qual == 4 %}{{ _("This covers two-year diplomas and three-year advanced diplomas together.") }}
+{% elif x.qual == 5 %}{{ _("This covers graduate certificates and other programs taken after a certificate or diploma.") }}
+{% elif x.qual == 7 %}{{ _("This covers bachelor’s degrees from colleges and universities together.") }}
+{% endif %}
+{%- endmacro -%}

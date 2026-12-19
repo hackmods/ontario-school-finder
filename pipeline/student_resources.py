@@ -14,6 +14,14 @@ SHARED = {f"{key}-{lang}": host for key, host in (
 SHARED["guide"] = "www.transitionresourceguide.ca"
 
 
+def reviewed_by_two(key, row, today):
+    """Two different named readers, in order, neither in the future."""
+    names = {row[k].strip().casefold() for k in ("read_by", "checked_by")}
+    if (len(names) != 2 or "" in names
+            or not date.fromisoformat(row["read"]) <= date.fromisoformat(row["checked_on"]) <= today):
+        raise ValueError(f"{key}: two dated reviews required")
+
+
 def reviewed(rows, institutions, today=None):
     today = today or datetime.now(TORONTO).date()
     indexed = {owner: {} for owner in institutions}
@@ -23,10 +31,7 @@ def reviewed(rows, institutions, today=None):
         key = f"{owner}/{kind}"
         if owner not in indexed or kind in indexed[owner]:
             raise ValueError(f"{key}: unknown institution or duplicate resource")
-        names = {row[k].strip().casefold() for k in ("read_by", "checked_by")}
-        if (len(names) != 2 or "" in names
-                or not date.fromisoformat(row["read"]) <= date.fromisoformat(row["checked_on"]) <= today):
-            raise ValueError(f"{key}: two dated reviews required")
+        reviewed_by_two(key, row, today)
         url = urlsplit(row["url"])
         if (url.scheme != "https" or not url.hostname or url.username is not None or url.port is not None
                 or any(c.isspace() or c == "\\" for c in row["url"])):

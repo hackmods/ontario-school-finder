@@ -100,6 +100,46 @@ def test_a_college_line_takes_its_three_largest_fields_and_the_credential_most_c
     assert e["lines"][2]["median"] == 50000
 
 
+def _college(counts):
+    cell = {"median": 50000, "why": None, "n": 10}
+    data = {"tables": {"two": {"cells": {q: {"51": cell} for q in ("3", "4", "5", "7", "11")}}}}
+    programs = [{"cip": "51.0101", "credential": c, "non_credit": False} for c, n in counts.items() for _ in range(n)]
+    return pe.for_college(data, programs, {"51": {"en": "Health", "fr": "Santé"}})["lines"][0]
+
+
+def test_diplomas_and_advanced_diplomas_are_counted_as_the_one_category_they_share():
+    line = _college({"Certificate": 11, "Diploma": 7, "Advanced Diploma": 6})  # Cambrian's health programs
+    assert (line["qual"], line["credential_programs"]) == (4, 13)
+    assert _college({"Certificate": 14, "Diploma": 7, "Advanced Diploma": 6})["qual"] == 3
+
+
+def test_a_tie_goes_to_the_lower_category_whatever_the_order_of_the_list():
+    for counts in ({"Graduate Certificate": 5, "Diploma": 3, "Advanced Diploma": 2}, {"Diploma": 3, "Advanced Diploma": 2, "Graduate Certificate": 5}):
+        assert _college(counts)["qual"] == 4
+
+
+PROGRAMS = ROOT / "site" / "data" / "college-programs.json"
+PS = ROOT / "site" / "data" / "post-secondary.json"
+
+
+@pytest.mark.skipif(not (PROGRAMS.exists() and PS.exists()), reason="needs built site/data")
+def test_every_built_college_line_shows_its_most_common_category():
+    colleges = json.loads(PROGRAMS.read_text(encoding="utf-8"))["colleges"]
+    built = {i["id"]: i for i in json.loads(PS.read_text(encoding="utf-8"))["institutions"]}
+    category = {"Certificate": 3, "Diploma": 4, "Advanced Diploma": 4, "Graduate Certificate": 5, "Bachelor's degree (Baccalaureate)": 7, "Master's degree": 11}
+    checked = 0
+    for iid, rows in colleges.items():
+        for line in (built[iid].get("earnings") or {"lines": []})["lines"]:
+            have = [category[r["credential"]] for r in rows if not r["non_credit"] and r["cip"][:2] == line["code"]]
+            most = max(have.count(q) for q in have)
+            assert line["qual"] == min(q for q in have if have.count(q) == most), (iid, line["code"])
+            assert line["credential_programs"] == most
+            checked += 1
+    assert checked >= 60
+    cambrian = {x["code"]: x["qual"] for x in built["cambrian-college"]["earnings"]["lines"]}
+    assert cambrian["51"] == 4
+
+
 def test_a_missing_cell_is_none_with_a_reason_not_zero():
     data = {"tables": {"two": {"cells": {}}}}
     line = pe._line(data, "52", 4, {}, {"en": "B", "fr": "B"})

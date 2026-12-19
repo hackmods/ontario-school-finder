@@ -44,6 +44,11 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 - "UTSC" and "UTM" need a sourced alias before search can use them. Glendon and Ridgetown aren't search names, because the records don't list them as affiliated colleges.
 - The French field pages can break a line between « and the field's name.
 
+**Stage 5, approval pages.** Open items:
+- Six colleges have no search link. George Brown and Humber refuse automated reading, Confederation has no working address, and Boréal, Fanshawe and Sault disallow the search address in `robots.txt`.
+- Search links can break when a college redesigns its site. Recheck them with the other postsecondary links.
+- A person should try a few La Cité searches, starting with Business Administration. Its Ministry title in French is a narrow one about small business, so that search may find nothing.
+
 ## Postsecondary releases · December 18, 2026
 
 [PR #93](https://github.com/hackmods/ontario-school-finder/pull/93) merged at `397dfea`. The live build stamp matched `2026-12-18T10:23:06` and 25,454 pages. Both languages passed checks on six live routes each. At 320 × 568, the comparison picker kept the next choice and program label visible. Adding a third item, removing one, clearing the list and switching modes worked. Four served JS and CSS assets matched the release.
@@ -645,8 +650,8 @@ Reviewed and not worth doing now (2026-11-26):
 - Built: StatCan earnings tables as source `statcan_earnings`, earnings block on college and university pages,
   credential ladder in the After high school guide, period badges (I8 test), `kpi_page` record mechanism.
 - Owner items: (1) OUGS site needs a form POST plus session, not read; (2) J5: KPI pages for brocku.ca and uottawa.ca
-  are for a person to read (brief in docs/board-info-briefs/ps-kpi-pages.md); (3) the college credential pairing needs a
-  second reader; (4) OSAP publishes no date for its default rates; (5) plan docs on feat/audit-licences, status rows 6 and 7
+  are for a person to read (brief in docs/board-info-briefs/ps-kpi-pages.md); (3) done 2026-12-18: a second reader
+  confirmed the college credential pairing; (4) OSAP publishes no date for its default rates; (5) plan docs on feat/audit-licences, status rows 6 and 7
   here may conflict on merge.
 
 ## Costs and the index (2026-12-10, audit step 7)

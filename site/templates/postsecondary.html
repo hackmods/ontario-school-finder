@@ -320,22 +320,19 @@
     <p class="small muted">{{ _h('<strong>Graduation rates by university.</strong> The only Ministry file with them, the <a href="{url}" rel="noopener">Strategic Mandate Agreement data</a>, stops at 2018-19, so this site doesn’t copy its rates. Check the university’s own site for newer ones.', url=sma_url) }}</p>
     {% endif %}
     {% if earn %}
+    {% from "_ps-earnings.html" import earnings_line, earnings_scope %}
     <h3 id="earnings" style="margin-top:28px">{{ _("What graduates in these fields earn") }}</h3>
     <p class="block-intro"><span class="badge badge-wrap">{{ _("All Ontario graduates in this field, not this institution’s") }}</span></p>
     <ul class="ps-earn">
     {% for x in earn.lines %}
       <li data-outcome="earnings">
-        <p style="margin:0 0 6px">{{ period(_("graduating class of {y}, published {month}", y=earn.cohort, month=earn.published_label)) }}</p>
-        {% if x.median is not none %}
-        <p style="margin:0">{{ _h('Ontario graduates with {credential} in {field} earned a median of <strong class="tnum big">{amount}</strong> two years after graduating ({cohort}).', credential=x.credential_label, field=x.field_label, amount=x.median|money, cohort=_("class of {y}, income in {m}, in 2024 dollars", y=earn.cohort, m=earn.measured)) }} <a class="ref" href="#src-{{ earn.source_id }}">{{ _("source") }}</a></p>
-        {% else %}
-        <p style="margin:0">{{ _("Ontario graduates with {credential} in {field}:", credential=x.credential_label, field=x.field_label) }} <strong>{{ x.note }}</strong> <a class="ref" href="#src-{{ earn.source_id }}">{{ _("source") }}</a></p>
-        {% endif %}
+        {{ earnings_line(x, earn, "#src-" ~ earn.source_id) }}
+        {% if college and x.median is not none and earnings_scope(x)|trim %}<p class="small muted" style="margin:4px 0 0">{{ earnings_scope(x) }}</p>{% endif %}
         <p class="small muted" style="margin:4px 0 0">{% if earn.basis == "programs" %}{{ _("{n} of this college’s {total} approved programs are in this field.", n=x.programs, total=x.of_programs) }}{% else %}{{ _("{p} of this university’s students are in this field.", p=pct(x.share_pct)) }}{% endif %}</p>
       </li>
     {% endfor %}
     </ul>
-    <p class="small muted">{{ _("Calculated by this site from Statistics Canada’s table of Ontario graduates’ earnings: the three fields with the most {things} here that the table reports separately, each matched to Statistics Canada’s category for {match}. The figure is the median employment income of Ontario graduates who reported employment income that year, in 2024 dollars rounded to the nearest $100, leaving out graduates who were full-time students that year. Many things besides the field and the credential shape what a graduate earns, and graduates of one institution may earn more or less than all Ontario graduates.", things=_("approved programs") if college else _("enrolled students"), match=_("the credential most common among this college’s approved programs in that field") if college else _("an undergraduate degree")) }} <a class="ref" href="#src-{{ earn.source_id }}">{{ _("source") }}</a></p>
+    <p class="small muted">{{ _("Calculated by this site from Statistics Canada’s table of Ontario graduates’ earnings: the three fields with the most {things} here that the table reports separately, each matched to Statistics Canada’s category for {match}. The figure is the median employment income of Ontario graduates who reported employment income that year, in 2024 dollars rounded to the nearest $100, leaving out graduates who were full-time students that year. Many things besides the field and the credential shape what a graduate earns, and graduates of one institution may earn more or less than all Ontario graduates.", things=_("approved programs") if college else _("enrolled students"), match=_("the credential most common among this college’s approved programs in that field (diplomas and advanced diplomas are counted together, and a tie goes to the category Statistics Canada lists first)") if college else _("undergraduate degrees")) }} <a class="ref" href="#src-{{ earn.source_id }}">{{ _("source") }}</a></p>
     {% endif %}
   </div>
 </section>
