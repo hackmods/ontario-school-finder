@@ -1,5 +1,5 @@
 // Runs on every page: menu, theme, compare tray, and search boxes.
-import { store, qs, qsa, t, u } from "./lib.js";
+import { store, qs, qsa, t, u, earlyPress } from "./lib.js";
 import { getCompare, setCompare, toggleCompare } from "./compare-store.js";
 import { getShortlist, toggleShortlist, recordViewed } from "./shortlist-store.js";
 
@@ -28,7 +28,8 @@ for (const width of [1060, 1160]) {
   matchMedia(`(min-width: ${width}px)`).addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 }
 // back/forward cache: a page restored with the menu open would come back dimmed and stuck
-addEventListener("pageshow", () => setMenu(false));
+addEventListener("pageshow", (e) => { if (e.persisted) setMenu(false); });
+earlyPress(toggle)?.click(); // tapped before this script loaded (on French pages that can be after the page counts as loaded)
 
 // ---- header "Browse" menu: closes on Escape (focus back to its button) and on a tap or click outside it
 const browse = qs("[data-nav-browse]");

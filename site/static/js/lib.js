@@ -195,9 +195,9 @@ export const icon = (name) => {
 export const qs = (s, r = document) => r.querySelector(s);
 export const qsa = (s, r = document) => [...r.querySelectorAll(s)];
 // Buttons show before the script that runs them has loaded, and theme.js remembers the last one pressed in a
-// [data-early] group. Call this once the group's buttons work, then click what it returns (null = none was pressed).
+// [data-early] group, or a lone button marked that way. Call this once the group's buttons work, then click what it returns (null = none was pressed).
 export function earlyPress(group) {
-  const b = group?.querySelector("[data-pressed]") || null;
+  const b = group?.matches("[data-pressed]") ? group : group?.querySelector("[data-pressed]") || null;
   group?.removeAttribute("data-early");
   b?.removeAttribute("data-pressed");
   return b;

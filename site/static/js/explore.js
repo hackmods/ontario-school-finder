@@ -180,7 +180,7 @@ geo("post-secondary.geojson").then((fc) => {
 qs("[data-area-level]")?.addEventListener("change", drawArea);
 
 // filters pressed before this script loaded; taken first, so the link's own press isn't one
-const early = qsa("[data-early]").map(earlyPress);
+const early = qsa(".map-filters [data-early]").map(earlyPress);
 // a link can open the map on one program (/map/?prog=ap, from the AP and IB guide); a filter pressed early wins over it
 const startProg = new URLSearchParams(location.search).get("prog");
 if (startProg && startProg !== "all") qsa("[data-prog]").find((b) => b.dataset.prog === startProg)?.click();

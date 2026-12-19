@@ -27,6 +27,7 @@ for (const pre of ["", "/fr"]) {
     const secondary = page.locator('[data-filter="secondary"]');
     const table = page.locator("table[data-sortable]").first();
     const heading = table.locator('thead th[data-sort="num"]').first();
+    await page.locator("#table > summary").click(); // the table is folded away until opened, which needs no script
     await heading.locator("button").click();
     await page.locator('[data-filter="elementary"]').click();
     await secondary.focus();
@@ -152,4 +153,26 @@ test("on a search already under way, an early 'Use my location' comes after it, 
   await expect(heading).toHaveText("Schools nearest to you");
   await expect(page).toHaveURL(/\/search\/$/);
   await expect(page.locator("#sq")).toHaveValue("");
+});
+
+// The release check of #106 lost a tap on the French city page: scripts there wait for the French wording, which can
+// arrive after the browser's load event.
+test.describe("phone menu", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  for (const [path, script] of [["/city/acton/", "app"], ["/fr/city/acton/", "app"], ["/fr/city/acton/", "i18n-fr"]]) {
+    test(`${path}: a tap on the menu button before ${script}.js arrives opens the menu, and it stays open`, async ({ page }) => {
+      const release = await openEarly(page, path, script);
+      const toggle = page.locator("[data-menu-toggle]");
+      const box = await toggle.boundingBox();
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      release();
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+      await page.waitForLoadState("load");
+      await page.waitForTimeout(500); // the page finishing its load must not close it again
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    });
+  }
 });
