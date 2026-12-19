@@ -12,13 +12,13 @@
   <aside class="map-panel" aria-label="{{ _('Map layers and legend') }}">
    <div class="map-filters">
     <h2>{{ _("Schools") }}</h2>
-    <div class="chips" role="group" aria-label="{{ _('Level') }}" data-level-filter>
+    <div class="chips" role="group" aria-label="{{ _('Level') }}" data-level-filter data-early>
       <button class="chip on" type="button" data-level="all" aria-pressed="true">{{ _("All") }}</button>
       <button class="chip" type="button" data-level="E" aria-pressed="false">{{ _("Elementary") }}</button>
       <button class="chip" type="button" data-level="S" aria-pressed="false">{{ _("Secondary") }}</button>
     </div>
     <p class="chips-label" id="prog-label">{{ _("Program") }}</p>
-    <div class="chips" role="group" aria-labelledby="prog-label" data-prog-filter>
+    <div class="chips" role="group" aria-labelledby="prog-label" data-prog-filter data-early>
       <button class="chip on" type="button" data-prog="all" aria-pressed="true">{{ _("Any program") }}</button>
       <button class="chip" type="button" data-prog="fi" aria-pressed="false">{{ _("French Immersion") }}</button>
       <button class="chip" type="button" data-prog="ef" aria-pressed="false">{{ _("Extended French") }}</button>

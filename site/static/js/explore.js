@@ -4,7 +4,7 @@ import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, s
 
 const container = qs('[data-map="explore"]');
 // every system starts ticked, First Nation schools included (they were off until 2026-12-14): the boxes say what shows
-const state = { level: "all", prog: "all", systems: new Set(qsa("[data-system]").filter((x) => x.checked).map((x) => x.dataset.system)), area: "none" };
+const state = { level: "all", prog: "all", systems: new Set(qsa("[data-system]").filter((x) => x.checked).map((x) => x.dataset.system)), area: qs('input[name="area"]:checked')?.value || "none" };
 // the same program flags as search: fi/ef = Ministry FSL list, fb/eb = the board's own Immersion / Extended French list
 const PROG_FILTERS = {
   fi: ["any", [">", ["get", "fi"], 0], [">", ["get", "fb"], 0]],
@@ -179,9 +179,17 @@ geo("post-secondary.geojson").then((fc) => {
 }).catch(() => {});
 qs("[data-area-level]")?.addEventListener("change", drawArea);
 
-// a link can open the map on one program (/map/?prog=ap, from the AP and IB guide)
+// filters pressed before this script loaded (theme.js remembered them); taken first, so the link's own press isn't one
+const early = qsa("[data-early]").map((g) => {
+  const b = qs("[data-pressed]", g);
+  g.removeAttribute("data-early");
+  b?.removeAttribute("data-pressed");
+  return b;
+});
+// a link can open the map on one program (/map/?prog=ap, from the AP and IB guide); a filter pressed early wins over it
 const startProg = new URLSearchParams(location.search).get("prog");
 if (startProg && startProg !== "all") qsa("[data-prog]").find((b) => b.dataset.prog === startProg)?.click();
+for (const b of early) b?.click();
 
 // the count needs only the index, not the map, so it shows straight away
 loadIndex().then((rows) => { allRows = rows; showCount(); }).catch(() => {});
