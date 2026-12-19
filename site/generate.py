@@ -46,6 +46,7 @@ import explorer  # noqa: E402
 import ps_earnings_view  # noqa: E402
 import ps_methodology  # noqa: E402
 import ps_paths  # noqa: E402
+import ps_facts  # noqa: E402
 import ps_profile  # noqa: E402
 import ps_subjects_pages  # noqa: E402
 import shsm  # noqa: E402
@@ -1769,13 +1770,12 @@ class Site:
                     map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins, "maxZoom": 13}, separators=(",", ":")).replace("</", "<\\/"))
 
     def ps_index(self) -> None:
-        groups = []
+        groups, facts = [], ps_facts.cards(self)
         for t, label in (("college", _("Colleges")), ("university", _("Universities"))):
             items = sorted((i for i in self.ps.values() if i["type"] == t), key=lambda i: plain(self.ps_name(i)))
             # pins: every open campus with a pin (the place its address was found), for the "Near me" sort; tags: the sourced language field only
-            groups.append({"type": t, "label": label, "rows": [{"href": self.ps_href(i), "name": self.ps_name(i),
-                                                                 "city": next((c["city"] for c in i["campuses"] if c["kind"] == "main" and discoverable(c)), None),
-                                                                 "language": i.get("language"),
+            groups.append({"type": t, "label": label, "sources": ps_facts.card_sources(self, t),
+                           "rows": [{"href": self.ps_href(i), "name": self.ps_name(i), "facts": facts[i["id"]],
                                                                  "tags": f"{t} {'french' if i.get('language') in ('French', 'bilingual') else ''}".strip(),
                                                                  "pins": " ".join(f"{c['lon']:.4f},{c['lat']:.4f}" for c in i["campuses"]
                                                                                   if mapped(c))} for i in items]})

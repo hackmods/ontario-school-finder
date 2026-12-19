@@ -29,7 +29,7 @@ async function mapReady(page, sel) {
 }
 
 test.describe("Colleges and universities list", () => {
-  test("A to Z by kind, no figures in the list, and says what isn't listed", async ({ page }) => {
+  test("A to Z by kind, the same facts on every card, and says what isn't listed", async ({ page }) => {
     const errors = watch(page);
     await page.goto("/colleges-universities/");
     await expect(page.locator("h1")).toHaveText("Colleges and universities in Ontario");
@@ -39,8 +39,9 @@ test.describe("Colleges and universities list", () => {
       await expect(page.locator(`${id} h2`)).toContainText(`(${n})`);
       const sorted = [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
       expect(names).toEqual(sorted);
-      // a list, not a table of numbers: no figure in any row
-      for (const s of await page.locator(`${id} li`).allTextContents()) expect(s).not.toMatch(/\d/);
+      const labels = await page.locator(`${id} li[data-filter-item]`).evaluateAll((all) => all.map((li) => [...li.querySelectorAll("dt")].map((d) => d.textContent.trim()).join("|")));
+      const facts = { "#colleges": /^City\|Approved programs\|Fall headcount, \d{4}.\d{2}$/, "#universities": /^City\|Fall headcount, \d{4}.\d{2}\|Largest subjects$/, "#institutes": /^$/ }[id];
+      for (const s of labels) expect(s).toMatch(facts);
     }
     await expect(page.locator("main")).toContainText("never ranked");
     await expect(page.locator(".lede")).toContainText("24 public colleges and 23 public universities");

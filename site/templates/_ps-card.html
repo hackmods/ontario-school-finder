@@ -1,0 +1,25 @@
+{#- The facts on a college or university card (site/ps_facts.py): the same ones in the same order on every card of a list.
+    ps-index.js adds the distance to the line with class "s". -#}
+{% macro card_facts(f) %}
+{% set college = f.type == "college" %}
+<dl class="ps-facts">
+  <div><dt class="visually-hidden">{{ _("City") }}</dt><dd class="s">{{ f.city or _("Not published") }}{% if f.language == "French" %} · {{ _("in French") }}{% elif f.language == "bilingual" %} · {{ _("English and French") }}{% endif %}</dd></div>
+  {% if college %}<div><dt>{{ _("Approved programs") }}</dt><dd class="tnum" data-fact="programs">{{ f.programs|num if f.programs else _("Not published") }}</dd></div>{% endif %}
+  <div><dt>{{ _("Fall headcount, {year}", year=f.year)|nobreak_years }}</dt><dd class="tnum" data-fact="headcount">
+    {%- if f.headcount.n is none %}{{ _("Not published") }}{% else %}{% if f.headcount.note == "at_least" %}{{ _("at least") }} {% endif %}{{ f.headcount.n|num }}{% endif -%}
+  </dd></div>
+  {% if not college %}<div><dt>{{ _("Largest subjects") }}</dt><dd data-fact="subjects">
+    {%- if f.subjects %}<ul>{% for s in f.subjects %}<li>{% if s.href %}<a href="{{ u(s.href) }}">{{ s.label|wbr_slash }}</a>{% else %}{{ s.label|wbr_slash }}{% endif %}</li>{% endfor %}</ul>{% else %}{{ _("Not published") }}{% endif -%}
+  </dd></div>{% endif %}
+</dl>
+{% endmacro %}
+
+{% macro card_note(s) %}
+<p class="small muted ps-facts-note">
+{%- if s.type == "college" %}
+{%- if s.programs %}{{ _h('Approved programs: <a href="{url}">the Ministry’s list, {date}</a>.', url=s.programs.url, date=s.date) }} {% endif %}
+{{- _h('Fall headcount: full-time students, from <a href="{url}">the Ministry’s enrolment file</a>.', url=s.enrolment.landing) }}
+{%- else %}
+{{- _h('Headcount and subjects: <a href="{url}">the Ministry’s enrolment file</a>. This site finds the largest subjects by adding the undergraduate and graduate students, without residents and fellows. They don’t show which programs are open.', url=s.enrolment.landing) }}
+{%- endif %}</p>
+{% endmacro %}

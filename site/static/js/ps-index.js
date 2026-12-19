@@ -28,7 +28,7 @@ if (controls) {
   status.hidden = false;
   const idle = status.textContent;
   const sortBtns = [...controls.querySelectorAll("[data-sort]")];
-  const lists = [...root.querySelectorAll("[data-filter-group] ul")];
+  const lists = [...root.querySelectorAll("[data-filter-group] > ul")];
   const rows = lists.map((ul) => [...ul.children].map((li, i) => ({
     li,
     i,

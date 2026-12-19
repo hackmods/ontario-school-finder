@@ -7,6 +7,7 @@ import unicodedata
 import display
 import partner_routes
 import ps_earnings_view
+import ps_facts
 import ps_labour
 import ps_paths
 import ps_program_search
@@ -81,6 +82,9 @@ def university_pages(site, hub, paths):
 
     universities.sort(key=lambda x: alpha(x["name"]))
     programs.sort(key=lambda p: (alpha(p["title"]), alpha(p["university"]["name"])))
+    facts = ps_facts.cards(site)
+    for uni in universities:
+        uni["facts"] = facts[uni["inst"]["id"]]
     subjects = sorted(groups.values(), key=lambda g: alpha(g["title"]))
     for group in subjects:
         group["members"].sort(key=lambda x: alpha(x["name"]))
@@ -100,7 +104,7 @@ def university_pages(site, hub, paths):
                     root=UNIVERSITIES, non_degree=NON_DEGREE, summary=coverage, **ctx)
 
     page(UNIVERSITIES, title, _("Choose a field to see where students studied it. Check current programs and entry requirements with each university."),
-         subjects=subjects, universities=universities)
+         subjects=subjects, universities=universities, card_sources=ps_facts.card_sources(site, "university"))
     for group in subjects:
         key = "field:university-" + group["code"]
         record = site.saved_index.setdefault(key, dict(path=group["path"], source=group["source"], sector="university"))
@@ -114,7 +118,7 @@ def university_pages(site, hub, paths):
 
 
 def comparison_data(site, directory):
-    """Only public profile facts and sector-wide series with a provincial reference."""
+    """Only public profile facts, the figure rows of ps_facts.py and sector-wide series with a provincial reference."""
     colleges = [{"key": key, "label": _(label), "definition": _(definition)}
                 for key, label, definition in site.PS_KPI]
     universities = [
@@ -142,10 +146,11 @@ def comparison_data(site, directory):
         schools.append(dict(id=inst["id"], title=item["name"], path=item["path"], sector=inst["type"],
                             aliases=[inst["name"], inst.get("name_fr") or "", *(inst.get("aliases") or [])],
                             main=main.get("city"), cities=cities, language=language, outcomes=outcomes,
+                            figures=ps_facts.figures(site, inst), residents=ps_facts.has_residents(site, inst),
                             calculator=(inst.get("fees") or {}).get("calculator_url"),
                             accessibility=item["links"].get("accessibility", {}).get("url"),
                             housing=item["links"].get("housing", {}).get("url")))
-    return dict(schools=schools, college=colleges, university=universities)
+    return dict(schools=schools, college=colleges, university=universities, figures=ps_facts.definitions())
 
 
 def render(site, output_dir=None):

@@ -1809,10 +1809,23 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .ps-grid :is([data-university], [data-record]) > :is(p, h3) { margin: 0; }
 @supports (grid-template-rows: subgrid) {
   .ps-grid :is([data-university], [data-record]) { grid-row: span 4; grid-template-rows: subgrid; }
+  .ps-grid [data-university]:has(.ps-facts) { grid-row: span 5; }
   .ps-by-field [data-university] [aria-pressed="true"] { background: var(--brand-tint); color: var(--brand); }
 }
 [data-level-chips] { margin: 8px 0 16px; }
 [data-subject-university] .chips { margin-top: 10px; }
+/* the facts on a college or university card: label, then value */
+.ps-facts { margin: 0; display: grid; gap: 4px; align-content: start; font-size: .88rem; }
+.ps-facts > div { display: flex; flex-wrap: wrap; gap: 0 8px; min-width: 0; }
+.ps-facts dt { color: var(--ink-2); }
+.ps-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ps-facts dd.tnum { font-weight: 650; }
+.ps-facts dd ul { list-style: none; margin: 0; padding: 0; }
+.ps-facts dd li { padding-block: 3px; }
+.ps-facts [data-fact="subjects"] { flex-basis: 100%; }
+.ps-facts-note { margin: 4px 0 8px; max-width: 86ch; }
+.tiles .ps-facts { padding: 0 2px 12px; }
+.tiles li:has(.ps-facts) .row-link { min-height: 44px; padding-bottom: 4px; }
 .ps-route { text-decoration: none; color: var(--ink); }
 @media (min-width: 1100px) {
   .page-ps-hub .ps-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }

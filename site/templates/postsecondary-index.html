@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon -%}
+{%- from "_ps-card.html" import card_facts, card_note -%}
 {% block main %}
 <div class="page-head"><div class="wrap">
   <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Colleges and universities") }}</li></ol>
@@ -68,8 +69,10 @@
   {% for g in groups %}
   <div class="city-group" data-filter-group id="{{ 'colleges' if g.type == 'college' else 'universities' }}">
     <h2 style="font-size:1.2rem">{{ g.label }} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h2>
+    {{ card_note(g.sources) }}
     <ul class="tiles">{% for r in g.rows %}
-      <li data-filter-item="{{ r.name }} {{ r.city or '' }}" data-filter-tags="{{ r.tags }}"{% if r.pins %} data-pins="{{ r.pins }}"{% endif %}><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ r.city or "" }}{% if r.language == "French" %} · {{ _("in French") }}{% elif r.language == "bilingual" %} · {{ _("English and French") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+      <li data-filter-item="{{ r.name }} {{ r.facts.city or '' }}" data-filter-tags="{{ r.tags }}"{% if r.pins %} data-pins="{{ r.pins }}"{% endif %}><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span></span>{{ icon("chev", "chev") }}</a>
+        {{ card_facts(r.facts) }}</li>
     {% endfor %}</ul>
   </div>
   {% endfor %}

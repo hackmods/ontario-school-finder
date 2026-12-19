@@ -17,7 +17,7 @@ if (!files.length) {
   files = [
     ...fs.readdirSync(path.join(ROOT, "site/templates")).map((f) => `site/templates/${f}`),
     ...fs.readdirSync(path.join(ROOT, "site/static/js")).filter((f) => f.endsWith(".js") && f !== "i18n-fr.js").map((f) => `site/static/js/${f}`),
-    "site/generate.py", "site/charts.py", "site/explorer.py", "site/family.py", "site/partner_routes.py", "site/ps_earnings_view.py", "site/ps_labour.py", "site/ps_paths.py", "site/ps_profile.py", "site/ps_research.py", "site/ps_subjects_pages.py", "site/shsm.py",
+    "site/generate.py", "site/charts.py", "site/explorer.py", "site/family.py", "site/partner_routes.py", "site/ps_earnings_view.py", "site/ps_facts.py", "site/ps_labour.py", "site/ps_paths.py", "site/ps_profile.py", "site/ps_research.py", "site/ps_subjects_pages.py", "site/shsm.py",
   ];
 }
 // a string literal in double quotes, single quotes or backticks (no ${} inside a translatable backtick string)

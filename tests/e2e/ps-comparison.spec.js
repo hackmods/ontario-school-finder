@@ -300,3 +300,146 @@ test("every postsecondary page has a page kind the tray rule knows", async ({ re
     expect(await (await request.get(path)).text(), path).toMatch(/<body class="page-(ps-|post-secondary)/);
   }
 });
+
+// ---- figure rows (site/ps_facts.py)
+const three = ["university-of-waterloo", "carleton-university", "queens-university"];
+const squash = (s) => s.replace(/[\s\u2011]+/g, " ").trim();
+const figureRows = (page) => page.locator("[data-figures] tbody tr").evaluateAll((rows) => rows.map((tr) => ({
+  label: tr.querySelector("th").firstChild.textContent,
+  header: tr.querySelector("th").textContent,
+  cells: [...tr.querySelectorAll("td > span")].map((td) => ({ text: td.textContent, links: [...td.querySelectorAll("a")].map((a) => ({ href: a.getAttribute("href"), text: a.textContent })) })),
+})));
+
+for (const lang of ["", "/fr"]) {
+  test("figure rows equal the profiles they link to " + (lang || "en"), async ({ page }) => {
+    const fmt = (n) => n.toLocaleString(lang ? "fr-CA" : "en-CA");
+    for (const [ids, atLeast] of [[three, 10], [["algonquin-college", "northern-college"], 5]]) {
+      await page.goto(lang + route + "?institutions=" + ids.join(","));
+      await selected(page, ids);
+      const rows = await figureRows(page);
+      expect(rows.length).toBeGreaterThanOrEqual(atLeast);
+      expect(rows.map((r) => r.label).join(" ")).not.toMatch(/graduation|diplomation/i);
+      expect(rows[0].cells.map((c) => squash(c.text))).toEqual(ids.map((id) => squash(fmt(institutions.find((i) => i.id === id).latest.total.n))));
+      const links = rows.flatMap((r) => r.cells.flatMap((c) => c.links.map((l) => ({ ...l, label: r.label }))));
+      for (const l of links) expect(l.href.startsWith(lang + "/")).toBe(true);
+      const profiles = links.filter((l) => l.href.includes("#"));
+      expect(profiles.length).toBeGreaterThanOrEqual((atLeast - 1) * ids.length - 1);
+      const texts = await page.evaluate(async (all) => {
+        const docs = {};
+        return Promise.all(all.map(async ({ href }) => {
+          const [path, hash] = href.split("#");
+          const html = await (docs[path] ??= fetch(path).then((r) => r.text()));
+          return new DOMParser().parseFromString(html, "text/html").getElementById(hash)?.textContent ?? null;
+        }));
+      }, profiles);
+      const worked = [rows[1].label, lang ? "Part des étudiants internationaux" : "International share"]; // worked out here, not printed on the profile
+      profiles.forEach((l, i) => {
+        expect(texts[i], l.href).not.toBeNull();
+        if (!worked.includes(l.label)) expect(squash(texts[i]), l.label + " " + l.href).toContain(squash(l.text));
+      });
+      for (const l of links.filter((x) => !x.href.includes("#"))) expect((await page.request.get(l.href)).status(), l.href).toBe(200);
+      // the Crown credit stands with the OSAP rows, on paper too, and nothing here downloads
+      const credit = page.locator("[data-osap-credit]");
+      await expect(credit).toContainText(lang ? "Imprimeur du Roi" : "King’s Printer");
+      await expect(page.locator("main a[download], main a[href$='.csv']")).toHaveCount(0);
+      await page.emulateMedia({ media: "print" });
+      await expect(credit).toBeVisible();
+      await expect(page.locator("[data-figures] table").first()).toBeVisible();
+      await page.emulateMedia({ media: "screen" });
+    }
+  });
+
+  test("figure rows fit and align right at every width " + (lang || "en"), async ({ page }) => {
+    await page.goto(lang + route + "?institutions=" + three.join(","));
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 768, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + "px").toBe(true);
+      const off = await page.locator("[data-figures]").evaluate((section) => [...section.querySelectorAll("tbody td")].flatMap((td) => {
+        const box = td.getBoundingClientRect(), edge = box.right - parseFloat(getComputedStyle(td).paddingRight) - parseFloat(getComputedStyle(td).borderRightWidth);
+        return [...td.querySelectorAll("a")].map((a) => {
+          const range = document.createRange();
+          range.selectNodeContents(a);
+          return Math.abs(range.getBoundingClientRect().right - edge);
+        });
+      }));
+      expect(Math.max(...off), width + "px").toBeLessThanOrEqual(1.5);
+    }
+  });
+
+  test("gaps read Not published and a different period drops the row " + (lang || "en"), async ({ page }) => {
+    const gap = lang ? "Non publié" : "Not published", min = lang ? "au moins" : "at least";
+    const label = (rows, key) => rows.find((r) => r.label === key);
+    const change = lang ? "Variation de l’effectif à l’automne" : "Change in fall headcount";
+    await page.goto(lang + route + "?institutions=nosm-university,nipissing-university,universite-de-l-ontario-francais");
+    let rows = await figureRows(page);
+    expect(label(rows, change)).toBeUndefined(); // the Université de l’Ontario français starts in 2021-22
+    expect(rows[0].cells[0].text).toMatch(new RegExp("^" + min));
+    // Nipissing's total leaves out a hidden count, so its share is approximate and the note says which university that is
+    const intl = label(rows, lang ? "Part des étudiants internationaux" : "International share");
+    expect(intl.cells[0].text).toBe(gap);
+    expect(intl.cells[1].text).toMatch(new RegExp("^" + (lang ? "environ" : "about") + " "));
+    expect(intl.cells[2].text).toMatch(/^\d/);
+    await expect(page.locator("[data-figures]")).toContainText(lang ? "Nipissing University : le total exclut" : "Nipissing University: the total leaves out");
+    const osap = rows.at(-2);
+    expect(squash(osap.cells[0].text)).toBe(lang ? "0 %" : "0%");
+    expect(osap.cells[2].text).toBe(gap);
+    for (const c of rows.flatMap((r) => r.cells)) expect(squash(c.text)).not.toMatch(/^([-—–]|null|NaN|undefined|)$/);
+    await expect(page.locator("[data-figures]")).toContainText(lang ? "Certains chiffres sont omis" : "Some figures are left out");
+    await expect(page.locator("[data-figures]")).toContainText(lang ? "les résidents et les boursiers" : "residents and fellows");
+    await page.goto(lang + route + "?institutions=nosm-university,nipissing-university");
+    rows = await figureRows(page);
+    expect(squash(label(rows, change).cells[0].text)).toMatch(new RegExp("^" + min + " \\+\\d+ ?" + min + " \\+[\\d.,]+ ?%$")); // the percentage is a minimum too
+    expect(label(rows, change).cells[1].text).toBe(gap);
+    // neither has OSAP figures, so there is no loan table and no credit for one
+    await page.goto(lang + route + "?institutions=universite-de-hearst,universite-de-l-ontario-francais");
+    await expect(page.locator("[data-figures] table")).toHaveCount(1);
+    await expect(page.locator("[data-osap-credit]")).toHaveCount(0);
+    await page.goto(lang + route + "?institutions=niagara-college,carleton-university");
+    await selected(page, ["niagara-college", "carleton-university"]);
+    await expect(page.locator("[data-figures]")).toHaveCount(0);
+    await expect(page.locator("[data-remove]")).toHaveCount(2);
+  });
+}
+
+test("a figure row needs one source, period, population and Ontario figure", async ({ page }) => {
+  await page.route("**/postsecondary/compare/**", async (r) => {
+    if (!r.request().isNavigationRequest()) return r.continue();
+    const response = await r.fetch();
+    const body = (await response.text()).replace(/(<template id="cmp-data">)(.*?)(<\/template>)/s, (_, start, json, end) => {
+      const data = JSON.parse(json);
+      const f = data.schools.find((s) => s.id === three[1]).figures;
+      f.headcount.source = "other-file";
+      f.undergraduate.ontario += 1;
+      f.credentials.period = "2019";
+      f.osap_default.population = "other";
+      f.first_year.ontario_at_least = true;
+      return start + JSON.stringify(data) + end;
+    });
+    await r.fulfill({ response, body });
+  });
+  await page.goto(route + "?institutions=" + three.join(","));
+  const labels = (await figureRows(page)).map((r) => r.label);
+  for (const gone of ["Fall headcount", "Undergraduate share", "Credentials awarded", "OSAP loan default rate", "Undergraduates in year 1 of study"]) expect(labels).not.toContain(gone);
+  for (const kept of ["International share", "Credentials in STEM fields", "Used the Repayment Assistance Plan"]) expect(labels).toContain(kept);
+});
+
+for (const lang of ["", "/fr"]) {
+  test("both university lists show the same facts in the same order " + (lang || "en"), async ({ page }) => {
+    const facts = (sel) => page.locator(sel).evaluateAll((all) => all.map((el) => [el.querySelector(".t, h3").textContent.trim(), el.querySelector(".ps-facts").textContent.replace(/\s+/g, " ").trim()]));
+    await page.goto(lang + "/colleges-universities/");
+    const list = await facts("#universities li[data-filter-item]");
+    await page.goto(lang + "/postsecondary/universities/");
+    expect(await facts("[data-university]")).toEqual(list);
+    expect(list).toHaveLength(23);
+    const hrefs = await page.locator('[data-fact="subjects"] a').evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")))]);
+    for (const href of hrefs) expect((await page.request.get(href.split("#")[0])).status(), href).toBe(200);
+    for (const width of [320, 375, 768, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ["/colleges-universities/", "/postsecondary/universities/"]) {
+        await page.goto(lang + path);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + " " + width).toBe(true);
+      }
+    }
+  });
+}

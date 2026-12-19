@@ -77,7 +77,7 @@ const percent = n => num(n, { maximumFractionDigits: 1 }) + (LANG === "fr" ? "\u
 function outcomes(entries, definitions) {
   const sector = entries[0].sector;
   if (entries.some(item => item.sector !== sector)) {
-    return `<p class="note">${esc(t("Colleges and universities use different surveys. Choose institutions in one sector to compare outcomes."))}</p>`;
+    return `<p class="note">${esc(t("Colleges and universities are counted and surveyed differently. Choose institutions in one sector to compare figures and outcomes."))}</p>`;
   }
   const college = sector === "college";
   const rows = [], notes = [];
@@ -110,7 +110,71 @@ function outcomes(entries, definitions) {
     ${notes.length ? `<details><summary>${esc(t("How to read these measures"))}</summary><ul>${notes.join("")}</ul></details>` : ""}</section>`;
 }
 
+// The same rule as compatible() for the figure rows: every institution that has a record must share the source, period,
+// population and Ontario figure. Not every figure has an Ontario value, so having none is a match too.
+const BASIS = ["source", "period", "population", "ontario", "ontario_at_least"];
+function sameBasis(figures) {
+  const supplied = figures.filter(Boolean);
+  const first = supplied[0];
+  if (supplied.length < 2 || !first.source || !first.period || !first.population) return null;
+  return supplied.every(f => BASIS.every(key => f[key] === first[key])) ? first : null;
+}
+
+const signed = (n, text) => (n > 0 ? "+" : n < 0 ? "\u2212" : "") + text;
+const FORMAT = {
+  count: f => num(f.value),
+  ratio: f => num(f.value, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  percent: f => percent(f.value),
+  change: f => signed(f.value, num(Math.abs(f.value))),
+};
+const noted = (note, text) => note === "at_least" ? `<span class="cmp-min">${esc(t("at least"))}</span> ${text}`
+  : note === "about" ? `<span class="cmp-min">${esc(t("about"))}</span> ${text}` : text;
+
+function figures(entries, definitions) {
+  const sector = entries[0].sector;
+  if (entries.some(item => item.sector !== sector)) return "";
+  const rows = { main: [], osap: [] };
+  const province = sector === "college" ? t("All Ontario colleges") : t("All Ontario universities");
+  for (const { key, label, kind, hash, osap } of definitions[sector]) {
+    const ref = sameBasis(entries.map(item => item.figures[key]));
+    if (!ref) continue;
+    const ontario = ref.ontario === undefined ? ""
+      : `<span>${esc(province)} · ${noted(ref.ontario_at_least && "at_least", FORMAT[kind]({ value: ref.ontario }))}</span>`;
+    const header = `${esc(label)}<span>${esc([ref.population, ref.period.replace(/(\d{4})-(\d)/g, "$1\u2011$2"), ref.by].join(" · "))}</span>${ontario}`;
+    rows[osap ? "osap" : "main"].push(row(entries, header, item => {
+      const f = item.figures[key];
+      if (f && kind === "fields" && f.value.length) {
+        return `<ul class="cmp-fields">${f.value.map(x => `<li>${x.path ? link(x.path, x.label) : esc(x.label)}</li>`).join("")}</ul>`;
+      }
+      if (!f || !Number.isFinite(f.value)) return esc(t("Not published"));
+      const share = kind === "change" && Number.isFinite(f.pct)
+        ? `<small>${noted(f.note, signed(f.pct, percent(Math.abs(f.pct))))}</small>` : "";
+      return noted(f.note, `<a href="${esc(u(item.path))}#${esc(hash)}">${FORMAT[kind](f)}</a>`) + share;
+    }, true));
+  }
+  if (!rows.main.length && !rows.osap.length) return "";
+  const college = sector === "college";
+  const heading = college ? t("College students") : t("Students and studies");
+  const approximate = entries.filter(item => Object.values(item.figures).some(f => f.note === "about" && Number.isFinite(f.value))).map(title);
+  const notes = [
+    college ? t("This site calculated the international share and the change in headcount from the Ministry’s counts.")
+      : t("This site calculated the shares, the change in headcount and the enrolments for each teacher from published counts. “At least” means counts under 10 are hidden."),
+    approximate.length && t("{names}: the total leaves out a hidden count, so a share marked “about” could be a little higher or lower.", { names: approximate.join(", ") }),
+    entries.some(item => item.residents) && t("The Ministry’s file counts nearly all residents and fellows as undergraduates, so the undergraduate shares include them, for Ontario too."),
+    rows.main.length + rows.osap.length < definitions[sector].length
+      && t("Some figures are left out because the source, period, population or Ontario figure doesn’t match for at least two choices."),
+  ].filter(Boolean);
+  const loans = t("Student loans (OSAP)");
+  return `<section data-figures><h2>${esc(heading)}</h2>
+    <p>${esc(t("Select a figure to see its definition and source in the institution’s profile."))}</p>
+    ${rows.main.length ? table(entries, heading, rows.main) : ""}
+    ${notes.map(note => `<p class="small muted">${esc(note)}</p>`).join("")}
+    ${rows.osap.length ? `<h3>${esc(loans)}</h3>${table(entries, loans, rows.osap)}
+      <p class="small muted" data-osap-credit>${esc(definitions.credit)}</p>` : ""}</section>`;
+}
+
 export function comparison(entries, approvals, definitions) {
   if (!entries.length) return "";
-  return facts(entries, approvals) + (!approvals && entries.length > 1 ? outcomes(entries, definitions) : "");
+  return facts(entries, approvals)
+    + (!approvals && entries.length > 1 ? figures(entries, definitions.figures) + outcomes(entries, definitions) : "");
 }
