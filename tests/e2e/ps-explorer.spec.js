@@ -11,7 +11,8 @@ const storage = "osf-ps-saved-v1";
 
 for (const lang of ["", "/fr"]) {
   test("Browse both Nursing approvals without scripts " + (lang || "EN"), async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false });
+    // reduced motion: with scripts off, a click made while the page is still gliding to a section never finishes
+    const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto(lang + "/");
     await page.locator("main .ps-home").click();
