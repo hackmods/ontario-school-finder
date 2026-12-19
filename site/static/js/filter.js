@@ -7,7 +7,7 @@
 // data-filter-tags include the pressed value ("" = any). The input's data-placeholder-short replaces a
 // placeholder that would be cut off in a phone-width box.
 // Without this script the full list is simply shown.
-import { norm, num, debounce } from "./lib.js";
+import { norm, num, debounce, earlyPress } from "./lib.js";
 
 for (const root of document.querySelectorAll("[data-filter]")) {
   const input = root.querySelector("[data-filter-input]");
@@ -82,4 +82,5 @@ for (const root of document.querySelectorAll("[data-filter]")) {
   }
   root.addEventListener("sorted", apply); // sort.js reorders rows: the cap follows the new order
   if (input.value || limited.length) apply(); // text typed before the script loaded, or restored by the browser; caps
+  for (const g of chipGroups) earlyPress(g)?.click();
 }

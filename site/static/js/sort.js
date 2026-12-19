@@ -1,6 +1,8 @@
 // Sortable tables: <table data-sortable> whose column headings hold a <button> inside <th data-sort="text|num">.
 // Each cell carries its sort value in data-v (empty = no figure; those rows always sort last).
 // Without this script the table is simply shown in its built order (A to Z).
+import { earlyPress } from "./lib.js";
+
 const LANG = document.documentElement.lang.startsWith("fr") ? "fr" : "en";
 const collator = new Intl.Collator(LANG, { sensitivity: "base", numeric: true });
 
@@ -25,4 +27,5 @@ for (const table of document.querySelectorAll("table[data-sortable]")) {
 
     });
   });
+  earlyPress(table.tHead)?.click();
 }

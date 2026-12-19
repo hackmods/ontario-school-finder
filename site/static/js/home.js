@@ -1,5 +1,5 @@
 // Home page: "Use my location", quick-try buttons, and the map picture that answers the search box.
-import { qs, qsa, loadIndex, t, u, num } from "./lib.js";
+import { qs, qsa, loadIndex, t, u, num, earlyPress } from "./lib.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
 import { inDefaultSearch } from "./search.js";
@@ -180,3 +180,7 @@ box?.addEventListener("osf:results", (e) => {
   });
 });
 box?.addEventListener("osf:active", (e) => heroMap?.focus(e.detail?.id));
+
+// "Use my location" or an example pressed before this script loaded; an example never replaces what was typed since
+const early = earlyPress(qs(".search-actions"));
+if (early && !(early.dataset.try && input.value)) early.click();

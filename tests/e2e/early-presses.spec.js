@@ -1,0 +1,119 @@
+// Owner request 2026-12-19, after the map (map-early.spec.js): buttons on board, guide and home pages also show before the
+// scripts that run them have loaded, and a press in that gap was lost. These tests hold those scripts back on purpose.
+const { test, expect } = require("@playwright/test");
+
+// opens the page with the named scripts waiting; call the returned function to let them through
+async function openEarly(page, path, scripts) {
+  let release;
+  const held = new Promise((r) => (release = r));
+  await page.route(new RegExp(`/static/js/(${scripts})\\.js`), async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto(path, { waitUntil: "commit" });
+  await expect(page.locator(".site-footer")).toBeAttached(); // the whole page is there, only its scripts aren't
+  return release;
+}
+
+// a column's sort values from top to bottom, without the empty ones (no figure: those rows always come last)
+const column = (table, n) => table.locator("tbody tr").evaluateAll((rows, i) => rows.map((r) => r.cells[i].dataset.v ?? "").filter(Boolean), n);
+const falling = (values) => values.map(Number).every((v, i, all) => !i || all[i - 1] >= v);
+
+for (const pre of ["", "/fr"]) {
+  const lang = pre || "/en";
+
+  test(`${lang}: a board's level button and column heading pressed early still count`, async ({ page }) => {
+    const release = await openEarly(page, `${pre}/board/B66150/`, "board|sort");
+    const secondary = page.locator('[data-filter="secondary"]');
+    const table = page.locator("table[data-sortable]").first();
+    const heading = table.locator('thead th[data-sort="num"]').first();
+    await heading.locator("button").click();
+    await page.locator('[data-filter="elementary"]').click();
+    await secondary.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator('[data-filter="all"]')).toHaveAttribute("aria-pressed", "true"); // nothing has run yet
+    await expect(heading).not.toHaveAttribute("aria-sort", /./);
+    release();
+    await expect(secondary).toHaveAttribute("aria-pressed", "true");
+    await expect(secondary).toBeFocused();
+    await expect(page.locator('[data-filter][aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator('[data-filter-list] li[data-level="elementary"]:visible')).toHaveCount(0);
+    expect(await page.locator('[data-filter-list] li[data-level="secondary"]:visible').count()).toBeGreaterThan(0);
+    await expect(heading).toHaveAttribute("aria-sort", "descending"); // one press, as if the script had been there
+    const figures = await column(table, await heading.evaluate((th) => th.cellIndex));
+    expect(figures.length).toBeGreaterThan(3);
+    expect(falling(figures)).toBe(true);
+    await expect(page.locator("[data-pressed], [data-early]")).toHaveCount(0);
+  });
+
+  test(`${lang}: the AP and IB guide's program button and column heading pressed early still count`, async ({ page }) => {
+    const release = await openEarly(page, `${pre}/guides/ap-ib-schools/`, "sort|filter");
+    const ib = page.locator('[data-filter-chips] [data-value="ib"]');
+    const table = page.locator('table[data-apib="public"]');
+    const heading = table.locator('thead th[data-sort="num"]');
+    await ib.click();
+    await heading.locator("button").click();
+    await expect(ib).toHaveAttribute("aria-pressed", "false");
+    release();
+    await expect(ib).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-filter-status]")).not.toBeEmpty();
+    const shown = await page.locator("[data-filter-item]:visible").evaluateAll((rows) => rows.map((r) => r.dataset.filterTags.split(" ").includes("ib")));
+    expect(shown.length).toBeGreaterThan(0);
+    expect(shown.every(Boolean)).toBe(true);
+    await expect(heading).toHaveAttribute("aria-sort", "descending");
+    expect(falling(await column(table, await heading.evaluate((th) => th.cellIndex)))).toBe(true);
+    // the other table's headings weren't pressed, so it keeps its order
+    await expect(page.locator('table[data-apib="private"] thead th').first()).toHaveAttribute("aria-sort", "ascending");
+  });
+
+  test(`${lang}: the French Immersion guide's column heading pressed early still counts`, async ({ page }) => {
+    const release = await openEarly(page, `${pre}/guides/french-immersion-by-board/`, "sort|filter");
+    const heading = page.locator('.fi-table thead th[data-sort="num"]');
+    await heading.locator("button").click();
+    release();
+    await expect(heading).toHaveAttribute("aria-sort", "descending");
+    expect(falling(await column(page.locator(".fi-table"), 1))).toBe(true);
+  });
+
+  test(`${lang}: an example search pressed early on the home page fills the box and shows suggestions`, async ({ page }) => {
+    const release = await openEarly(page, `${pre}/`, "home");
+    await page.locator('[data-try="Toronto"]').click();
+    await expect(page.locator("#q")).toHaveValue("");
+    release();
+    await expect(page.locator("#q")).toHaveValue("Toronto");
+    await expect(page.locator("#q-list")).toBeVisible();
+  });
+}
+
+test("text typed early in a board's school filter counts, together with an early level", async ({ page }) => {
+  const release = await openEarly(page, "/board/B66150/", "board|sort");
+  const row = page.locator('[data-filter-list] li[data-level="elementary"]').first();
+  const name = (await row.locator(".t").textContent()).trim();
+  await page.locator("[data-filter-text]").fill(name);
+  await page.locator('[data-filter="elementary"]').click();
+  release();
+  await expect(page.locator('[data-filter="elementary"]')).toHaveAttribute("aria-pressed", "true");
+  const left = await page.locator("[data-filter-list] li[data-level]:visible .t").allTextContents();
+  expect(left.length).toBeGreaterThan(0);
+  expect(left.every((n) => n.toLowerCase().includes(name.toLowerCase()))).toBe(true);
+});
+
+test("on the home page an early example never replaces what was typed after it", async ({ page }) => {
+  const release = await openEarly(page, "/", "home");
+  await page.locator('[data-try="Toronto"]').click();
+  await page.locator("#q").fill("Kingston");
+  release();
+  await expect(page.locator(".search-actions")).not.toHaveAttribute("data-early", /.*/); // the script has taken over
+  await expect(page.locator("#q")).toHaveValue("Kingston");
+});
+
+test("'Use my location' pressed early lists the nearest schools", async ({ page, context }) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 43.6532, longitude: -79.3832 });
+  const release = await openEarly(page, "/", "home");
+  await page.locator("[data-near-me]").click();
+  await expect(page.locator("[data-near-results]")).toBeHidden();
+  release();
+  await expect(page.locator("[data-near-results]")).toBeVisible();
+  await expect(page.locator("[data-near-list] > *")).toHaveCount(12);
+});

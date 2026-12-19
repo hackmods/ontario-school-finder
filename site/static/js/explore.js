@@ -1,5 +1,5 @@
 // /map/ — every school, with optional area layers. Each layer is labelled with exactly what it is.
-import { qs, qsa, loadIndex, dataUrl, num, t, levelMatches } from "./lib.js";
+import { qs, qsa, loadIndex, dataUrl, num, t, levelMatches, earlyPress } from "./lib.js";
 import { lazyMap, addSchoolLayer, addArea, removeArea, pointsFC, LAYER_COLORS, setSchoolFilter, addCommunities, addCampuses, removeCampuses } from "./maps.js";
 
 const container = qs('[data-map="explore"]');
@@ -179,13 +179,8 @@ geo("post-secondary.geojson").then((fc) => {
 }).catch(() => {});
 qs("[data-area-level]")?.addEventListener("change", drawArea);
 
-// filters pressed before this script loaded (theme.js remembered them); taken first, so the link's own press isn't one
-const early = qsa("[data-early]").map((g) => {
-  const b = qs("[data-pressed]", g);
-  g.removeAttribute("data-early");
-  b?.removeAttribute("data-pressed");
-  return b;
-});
+// filters pressed before this script loaded; taken first, so the link's own press isn't one
+const early = qsa("[data-early]").map(earlyPress);
 // a link can open the map on one program (/map/?prog=ap, from the AP and IB guide); a filter pressed early wins over it
 const startProg = new URLSearchParams(location.search).get("prog");
 if (startProg && startProg !== "all") qsa("[data-prog]").find((b) => b.dataset.prog === startProg)?.click();

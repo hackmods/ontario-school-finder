@@ -1,6 +1,6 @@
 // Board page: map of the board's schools with its approximate area, and the school list filter.
 import { lazyMap, readMapData, addSchoolLayer, addArea, pointsFC, boundsOf, LAYER_COLORS } from "./maps.js";
-import { qsa, qs, norm, dataUrl } from "./lib.js";
+import { qsa, qs, norm, dataUrl, earlyPress } from "./lib.js";
 
 const data = readMapData();
 const container = document.querySelector('[data-map="board"]');
@@ -50,4 +50,6 @@ if (list) {
     });
   }
   text?.addEventListener("input", apply);
+  if (text?.value) apply(); // typed before this script loaded, or restored by the browser
+  earlyPress(qs("[data-filter-group]"))?.click();
 }
