@@ -397,6 +397,7 @@ class Site:
         self.fsas = {p.stem: load(p) for p in (DATA / "fsa").glob("*.json")}
         self.cities = cities.build(self.schools)
         self.peers = similar.build(self.schools)
+        self.shsm = shsm.load(self.schools)
         self.load_private()
         self.load_postsecondary()
         tp = DATA / "transitions.json"
@@ -433,6 +434,7 @@ class Site:
         # numbers in the page's language: 1,234 / 1 234 (pc is the percent sign, spaced in French)
         self.env.filters.update(num=lambda v, d=None: "" if isinstance(v, Undefined) else i18n.num(v, d), money=lambda v: i18n.money(v))
         self.env.globals["pc"] = "%"
+        self.env.globals["shsm_paths"] = self.shsm["path"]
         # the "After high school" guide is built only with its figures and the colleges and universities list
         self.env.globals["student_guides"] = getattr(self, "student_guides", {})
         self.env.globals["support_kinds"] = SUPPORT
@@ -1129,6 +1131,7 @@ class Site:
         places = Counter(cities.slug(s["city"]) for s in self.schools.values() if s["board_number"] == b["number"])
         board_places = [{"slug": k, "name": self.cities[k]["name"], "count": n} for k, n in sorted(places.items(), key=lambda kv: kv[0]) if k in self.cities]
         self.render(f"board/{b['number']}/index.html", "board.html", title=b["name"], page_kind="board", map=True, board_places=board_places, table=self.board_table(b, schools), building=self.info.board_building(schools),
+                    shsm_schools=self.shsm["boards"].get(b["number"], 0), shsm_year=self.shsm["listed"]["year"],
                     card={"file": f"b/{b['number']}" + ("" if i18n.CURRENT.lang == "en" else f"-{i18n.CURRENT.lang}"), "t": b["name"],
                           "s": _("1 school") if len(schools) == 1 else _("{n} schools", n=i18n.num(len(schools))), "m": _(b.get("system_label") or ""), "sys": b.get("system")},
                     crumbs=[(_("School boards"), "/boards/"), (b["name"], None)],
@@ -2022,7 +2025,8 @@ class Site:
         self.render("areas/index.html", "areas.html", title=_("Postal areas"), page_kind="areas", crumbs=[(_("Postal areas"), None)],
                     groups=[{"letter": k, "label": _(REGION_LABEL.get(k, "")), "entries": v} for k, v in sorted(areas.items())],
                     description=_("Every Ontario forward sortation area (first three characters of a postal code) with its schools."))
-        self.render("search/index.html", "search.html", title=_("Search"), page_kind="search")
+        self.render("search/index.html", "search.html", title=_("Search"), page_kind="search",
+                    shsm_json=json.dumps(shsm.search_sectors(self.shsm), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
         self.render("compare/index.html", "compare.html", title=_("Compare schools"), page_kind="compare")
         self.render("map/index.html", "map.html", title=_("Map"), page_kind="map", map=True,
                     systems=[(k, self.meta["systems"][k]) for k in SYSTEM_ORDER],

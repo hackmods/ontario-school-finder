@@ -179,9 +179,10 @@
         {% if shsm %}
         <p class="small muted" style="margin:0 0 10px">{{ _("A focus on one career sector through a bundle of courses, industry certifications and work experience, recorded on the diploma.") }}</p>
         <ul class="chips shsm-list">
-          {% for p in shsm.sectors %}<li class="chip-static">{{ _(p.sector) }}{% if p.years %}<span class="muted"> · {{ _("1 year") if p.years == 1 else _("{n} years", n=p.years) }}</span>{% endif %}{% if p.language and p.language != s.language %}<span class="muted"> · {{ _(("in " ~ p.language)) }}</span>{% endif %}</li>{% endfor %}
+          {% for p in shsm.sectors %}<li><a class="chip-static" href="{{ u('/guides/shsm/' ~ shsm_paths[p.sector] ~ '/') }}"><span>{{ _(p.sector) }}{% if p.years %}<span class="muted"> · {{ _("1 year") if p.years == 1 else _("{n} years", n=p.years) }}</span>{% endif %}{% if p.language and p.language != s.language %}<span class="muted"> · {{ _(("in " ~ p.language)) }}</span>{% endif %}</span></a></li>{% endfor %}
         </ul>
-        <p class="small muted" style="margin:10px 0 0">{{ _("1 sector in {year}; the number of years each program has run.", year=shsm.year) if shsm.sectors|length == 1 else _("{n} sectors in {year}; the number of years each program has run.", n=shsm.sectors|length, year=shsm.year) }} <a class="ref" href="#src-{{ shsm.source_id }}">{{ _("source") }}</a></p>
+        <p class="small" style="margin:10px 0 0"><a href="{{ u('/guides/shsm/') }}">{{ _("All sectors and schools on the SHSM list") }}</a></p>
+        <p class="small muted" style="margin:4px 0 0">{{ _("1 sector in {year}; the number of years each program has run.", year=shsm.year) if shsm.sectors|length == 1 else _("{n} sectors in {year}; the number of years each program has run.", n=shsm.sectors|length, year=shsm.year) }} <a class="ref" href="#src-{{ shsm.source_id }}">{{ _("source") }}</a></p>
         {% else %}
         <p class="muted" style="margin:0">{{ _("No Specialist High Skills Major programs are listed for this school in 2025-26.") }}</p>
         {% endif %}

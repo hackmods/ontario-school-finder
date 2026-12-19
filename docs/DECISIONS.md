@@ -918,3 +918,11 @@ Keep short topic labels in the two directories and full service names on the des
 - A typed address is placed on this site. It is never sent, stored or added to the page's address. `?board=` is the only filter kept there.
 - A sector's address comes from its English name in both languages. Two sectors with the same address stop the build.
 - The site doesn't match SHSM sectors to college programs (decision D1 in the plan).
+
+## SHSM links and search · December 19, 2026
+
+- Sector codes live only in `pipeline/shsm_sectors.py`. The pipeline writes them to `schools-index.json` (`ss`) and stops on a sector it doesn't know. A code is never reused for another sector.
+- Search filters by one sector at a time (`?sector=`). Nothing sorts or filters by the number of sectors or by years running.
+- A sector that none of the results has stays selected and shows 0 schools, so a filter is never hidden. "Nearest" searches look at the 60 closest schools, so the note links to the sector's page, which can sort its whole list by distance.
+- A board with no school on the list gets no link and no statement about it.
+- The page build stops if `site/data/shsm.json` is missing. It used to skip the guide.

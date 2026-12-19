@@ -3,6 +3,8 @@
 {%- from "_supervision.html" import supervision_badge, supervision_note -%}
 {%- from "_sources.html" import source_groups -%}
 {%- from "_sq.html" import sq_section, sq_method with context -%}
+{# a board with none gets nothing: the list not naming a school doesn't prove it has no program #}
+{% macro shsm_link() %}{% if shsm_schools %}<p class="small" style="margin:10px 0 0"><a href="{{ u('/guides/shsm/') }}?board={{ b.number }}">{{ _("1 school on the {year} Specialist High Skills Major (SHSM) list", year=shsm_year) if shsm_schools == 1 else _("{n} schools on the {year} Specialist High Skills Major (SHSM) list", n=shsm_schools, year=shsm_year) }}</a></p>{% endif %}{% endmacro %}
 {% block main %}
 <div class="page-head">
   <div class="wrap">
@@ -130,7 +132,7 @@
     <p class="block-intro">{{ _("Collected by hand from {board}’s own pages, each linked and dated. Every school page of this board shows the items that apply to it. Published rules are kept apart from decisions made case by case.", board=b.name) }}</p>
     <div class="cards">
       <div class="card"><h3>{{ icon("info", "card-ic") }}{{ _("Registering and getting in") }}</h3>{{ records(T.get("registration", []) + T.get("address_lookup", []) + T.get("transfer", []) + T.get("transportation", [])) }}</div>
-      <div class="card"><h3>{{ icon("school", "card-ic") }}{{ _("Programs") }}</h3>{{ records(T.get("program", [])) }}</div>
+      <div class="card"><h3>{{ icon("school", "card-ic") }}{{ _("Programs") }}</h3>{{ records(T.get("program", [])) }}{{ shsm_link() }}</div>
       <div class="card"><h3>{{ icon("child", "card-ic") }}{{ _("Learning supports") }}</h3>{{ records(T.get("special_education", []) + T.get("seac", []) + T.get("accessibility", []) + T.get("newcomer", [])) }}</div>
       {% if building and (building.special_ed or building.before_after) %}
       <div class="card" id="in-building">
@@ -221,6 +223,7 @@
 <section class="block" id="schools">
   <div class="wrap">
     <h2>{{ _("All {n} schools", n=b.schools|length) }}</h2>
+    {% if not (board_info and board_info.topics) %}{{ shsm_link() }}{% endif %}
     <div class="toolbar">
       <div class="chips" role="group" aria-label="{{ _('Filter by level') }}" data-filter-group>
         <button class="chip on" type="button" data-filter="all" aria-pressed="true">{{ _("All") }}</button>
