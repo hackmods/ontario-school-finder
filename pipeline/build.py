@@ -17,7 +17,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import addresses, boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_catalogue, ps_discovery, ps_earnings, ps_identity, ps_tuition, report, sources, transitions, university_non_degree
+from . import addresses, boundaries, college_programs, config, eras, fetch, first_nation, geo, geocoding, loaders, parse, postsecondary, programs, ps_apprenticeship, ps_catalogue, ps_discovery, ps_earnings, ps_identity, ps_subjects, ps_tuition, report, sources, transitions, university_non_degree
 from .fetch import SourceUnavailable
 
 LEVELS = {"Elementary": "elementary", "Secondary": "secondary"}
@@ -841,6 +841,7 @@ def _build(clean: bool = False) -> dict:
     log("colleges and universities")
     ps = postsecondary.build(fsa_gdf, log=log)
     university_non_degree.attach(ps["institutions"], log=log)
+    subjects = ps_subjects.build(ps["institutions"], log=log)
     log("transitions to postsecondary education")
     tr = transitions.build(log=log)
     cprog = college_programs.build(log=log)
@@ -1032,6 +1033,8 @@ def _build(clean: bool = False) -> dict:
     college_programs.write(config.OUT, cprog)
     ps_earnings.write(config.OUT, earn)
     ps_tuition.write(config.OUT, tuition)
+    ps_subjects.write(config.OUT, subjects)
+    rep.university_subjects = ps_subjects.report_lines(subjects)
     ps_apprenticeship.write(config.OUT, apprenticeships)
     (config.OUT / "private-programs.json").write_text(json.dumps(private_programs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rep.elapsed = round(time.time() - t0)
