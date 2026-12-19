@@ -415,7 +415,7 @@
           <thead><tr><th scope="col">{{ _("Field of study") }}</th><th scope="col" class="n">{{ _("Students") }}</th><th scope="col" class="n">{{ _("Share") }}</th><th scope="col" class="n">{{ _("All Ontario universities") }}</th></tr></thead>
           <tbody>{% for x in study.fields_all %}<tr><th scope="row">{% if x.path and has_programs %}<a href="{{ u(x.path) }}">{{ x.label }}</a>{% else %}{{ x.label }}{% endif %}</th><td class="n">{{ count(x) }}</td><td class="n">{{ sh(x.pct) }}</td><td class="n">{{ sh(x.ontario_pct) }}</td></tr>{% endfor %}</tbody>
         </table></div></details>
-        <p class="small muted" style="margin:6px 0 0">{{ _("Undergraduate and graduate students together. A field with fewer than 10 students is not published.") }} <a class="ref" href="#src-{{ d.source_id }}">{{ _("source") }}</a></p>
+        <p class="small muted" style="margin:6px 0 0">{{ _("Undergraduate and graduate students together. A field with fewer than 10 students is not published.") }}{% if study.fields_approximate %} {{ _("Hidden counts are left out, so these shares are approximate.") }}{% endif %} <a class="ref" href="#src-{{ d.source_id }}">{{ _("source") }}</a></p>
       </div>
       <div class="card" id="who-studies">
         <h3 style="font-size:1rem">{{ _("Who the students are") }}</h3>
@@ -437,6 +437,7 @@
         </table>
         {% if study.countries %}<p class="small" style="margin:10px 0 0"><strong>{{ _("Most common citizenships other than Canadian:") }}</strong> {% for c in study.countries %}{{ c.label }} ({{ c.n|num }}){{ ", " if not loop.last }}{% endfor %}.</p>
         <p class="small muted" style="margin:2px 0 0">{{ _("Counts students by citizenship, so permanent residents are included; countries with fewer than 10 students are not published.") }}</p>{% endif %}
+        {% if study.mix_approximate %}<p class="small muted" style="margin:6px 0 0">{{ _("Some counts by gender or mother tongue are hidden, so those shares are approximate.") }}</p>{% endif %}
         {% if profile %}<p class="small muted" style="margin:6px 0 0">{{ _("Year of study, age and credential shares are calculated by this site from the Ministry’s headcounts. “At least” means counts under 10 are hidden.") }}{% if profile.students.approximate %} {{ _("This university’s total also leaves out a hidden count, so its shares are approximate.") }}{% endif %}</p>{% endif %}
         {% if profile and profile.residencies %}<p class="small muted" data-residents style="margin:6px 0 0">{{ _("The Ministry’s file counts nearly all residents and fellows as undergraduates, so the undergraduate shares include them, for Ontario too.") }}</p>{% endif %}
         <p class="small muted" style="margin:6px 0 0">{{ _("Grey figures and marks: all Ontario universities.") }} <a class="ref" href="#src-{{ d.source_id }}">{{ _("source") }}</a></p>

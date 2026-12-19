@@ -114,6 +114,9 @@ test("year 1, age and credentials sit beside Ontario, with at least or about whe
     const inst = PS.institutions.find((i) => i.id === id);
     const lead = (note, whole) => (whole === "at_least" ? "about " : note === "at_least" ? "at least " : "");
     const undergrads = inst.detail.levels.Undergraduate.note;
+    const hides = (rows) => Object.values(rows).some((x) => x.note);
+    await expect(page.getByText("Hidden counts are left out, so these shares are approximate."), id).toHaveCount(hides(inst.detail.fields) ? 1 : 0);
+    await expect(page.getByText("Some counts by gender or mother tongue are hidden"), id).toHaveCount(hides(inst.detail.gender) || hides(inst.detail.tongue) ? 1 : 0);
     expect(await cells("Undergraduates in year 1 of study"), id).toEqual([lead(u.first_year.note, undergrads) + pct(u.first_year.pct), pct(u.first_year.ontario_pct)]);
     const low = lead(u.age_25_plus.note, undergrads);
     expect(await cells("Undergraduates aged 25 and older"), id).toEqual([low + pct(u.age_25_plus.pct), "at least " + pct(u.age_25_plus.ontario_pct)]);

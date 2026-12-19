@@ -137,7 +137,7 @@ test("near a place, a sector is found among every school, not only the 60 neares
   const rad = Math.PI / 180;
   const km = (r) => 12742 * Math.asin(Math.sqrt(Math.sin(((r.y - at.latitude) * rad) / 2) ** 2 + Math.cos(r.y * rad) * Math.cos(at.latitude * rad) * Math.sin(((r.x - at.longitude) * rad) / 2) ** 2));
   const near = (rows) => rows.filter((r) => r.x != null).sort((a, b) => km(a) - km(b));
-  const order = near(index.filter((r) => r.sh)).map((r) => ({ ...r, sectors: sectorsOf(r.id) }));
+  const order = near(index.filter((r) => r.sh && r.sys !== "first-nation")).map((r) => ({ ...r, sectors: sectorsOf(r.id) }));
   const nearest60 = new Set(near([...index]).slice(0, 60).map((r) => r.id));
   // the closest sector that none of the 60 nearest schools has: the case that used to show nothing
   const seen = new Set(order.filter((r) => nearest60.has(r.id)).flatMap((r) => r.sectors));
@@ -159,5 +159,26 @@ test("near a place, a sector is found among every school, not only the 60 neares
   expect(await count(page)).toBe(Math.min(60, withSector.length));
   await menu.selectOption({ index: 0 }); // any sector: the nearest 60 of every kind again
   expect(await count(page)).toBe(few);
+  // every sector on the menu has a school under the other filters, and a filter in use keeps its button
+  for (const [group, value, keepsTo] of [["sys", "french-public", (r) => r.sys === "french-public"], ["lang", "F", (r) => r.lang === "F"]]) {
+    await menu.selectOption({ label: hidden });
+    const chip = page.locator(`[data-f="${group}"][data-v="${value}"]`);
+    if (!(await chip.count())) await menu.selectOption({ label: "Business" });
+    await chip.click();
+    const rows = order.filter(keepsTo);
+    expect(await menu.locator("option").allTextContents()).toEqual(expect.arrayContaining(["Business"]));
+    for (const s of (await menu.locator("option").allTextContents()).slice(1)) {
+      const want = rows.filter((r) => r.sectors.includes(s));
+      await menu.selectOption({ label: s });
+      await expect(chip, s).toHaveAttribute("aria-pressed", "true");
+      expect(await count(page), s).toBe(Math.min(60, want.length));
+      if (want.length) await expect(page.locator(".results-list .list li").first().locator(`a[href$="/school/${want[0].id}/"]`), s).toHaveCount(1);
+    }
+    await page.locator(`[data-f="${group}"][data-v="all"]`).click();
+  }
+  // the location isn't in the address, but the sector is, and it stays there when the location is used again
+  await menu.selectOption({ label: hidden });
+  await page.locator("[data-near-me]").click();
+  await expect(page).toHaveURL(new RegExp("/search/\\?sector=" + slug(hidden) + "$"));
   await ctx.close();
 });

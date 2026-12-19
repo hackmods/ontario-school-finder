@@ -1,0 +1,14 @@
+{
+  "at least": "au moins",
+  "College students": "Étudiants des collèges",
+  "Students and studies": "Étudiants et études",
+  "Student loans (OSAP)": "Prêts étudiants (RAFEO)",
+  "Colleges and universities are counted and surveyed differently. Choose institutions in one sector to compare figures and outcomes.": "Les effectifs et les enquêtes diffèrent entre les collèges et les universités. Choisissez des établissements du même secteur pour comparer les chiffres et les résultats.",
+  "Select a figure to see its definition and source in the institution’s profile.": "Sélectionnez un chiffre pour consulter sa définition et sa source dans le profil de l’établissement.",
+  "This site calculated the international share and the change in headcount from the Ministry’s counts.": "Ce site a calculé la part des étudiants internationaux et la variation de l’effectif à partir des nombres du ministère.",
+  "This site calculated the shares, the change in headcount and the enrolments for each teacher from published counts. “At least” means counts under 10 are hidden.": "Ce site a calculé les parts, la variation de l’effectif et le nombre d’inscriptions par membre du corps professoral à partir de nombres publiés. « Au moins » signifie que les nombres inférieurs à 10 sont masqués.",
+  "about": "environ",
+  "{names}: the total leaves out a hidden count, so a share marked “about” could be a little higher or lower.": "{names} : le total exclut un nombre masqué. Une part précédée de « environ » peut donc être un peu plus élevée ou plus faible.",
+  "The Ministry’s file counts nearly all residents and fellows as undergraduates, so the undergraduate shares include them, for Ontario too.": "Le fichier du ministère compte presque tous les résidents et les boursiers cliniques parmi les étudiants de premier cycle. Les parts du premier cycle les incluent donc, y compris pour l’Ontario.",
+  "Some figures are left out because the source, period, population or Ontario figure isn’t the same for every choice, or because only one choice has the figure.": "Certains chiffres sont omis parce que la source, la période, la population ou le chiffre pour l’Ontario n’est pas le même pour tous les choix, ou parce qu’un seul choix a ce chiffre."
+}

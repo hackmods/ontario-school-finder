@@ -4,7 +4,7 @@
 // The only orders are A to Z and nearest: the years a program has run are shown, never sorted or filtered by.
 import { qs, qsa, t, num, norm, km, fmtKm, debounce, esc } from "./lib.js";
 import { lazyMap, readMapData, addSchoolLayer, setSchoolFilter, pointsFC, boundsOf } from "./maps.js";
-import { position } from "./near.js";
+import { position, inOntario } from "./near.js";
 import { placeAddress, placePostal } from "./address-search.js";
 
 const schools = (n) => (n === 1 ? t("1 school") : t("{n} schools", { n: num(n) }));
@@ -154,12 +154,14 @@ function sector(root) {
     drawMap();
   }
 
+  let said = ""; // the last note from this page: near.js writes its own there too, even when a location arrives too late
+  const say = (text) => { note.textContent = said = text; };
   let from = ""; // the note that goes with the point, for when the list is put back in this order
   function sortFrom(point, message) {
     at = point;
     near = true;
     choices.replaceChildren();
-    note.textContent = from = message;
+    say(from = message);
     apply();
   }
 
@@ -168,11 +170,11 @@ function sector(root) {
     const me = ++asked;
     choices.replaceChildren();
     if (!q) {
-      note.textContent = t("Type a postal code or street address, or use your location.");
+      say(t("Type a postal code or street address, or use your location."));
       input.focus();
       return;
     }
-    note.textContent = t("Looking that up…");
+    say(t("Looking that up…"));
     const code = q.toUpperCase().replace(/[\s-]+/g, "");
     const postal = /^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(code);
     const r = postal ? await placePostal(code) : await placeAddress(q);
@@ -186,7 +188,7 @@ function sector(root) {
       return sortFrom([r.lon, r.lat], r.status === "approx" ? `${line(r.label)} ${t("That house number is placed only roughly.")}` : line(r.label));
     }
     if (!postal && r.status === "choices") {
-      note.textContent = t("More than one street matches. Choose yours:");
+      say(t("More than one street matches. Choose yours:"));
       choices.innerHTML = `<ul class="chips">${r.choices.slice(0, 8).map((c) => `<li><button class="chip" type="button">${esc(c.label)}</button></li>`).join("")}</ul>`;
       for (const b of qsa("button", choices)) {
         b.addEventListener("click", () => {
@@ -197,7 +199,7 @@ function sector(root) {
       return;
     }
     // the order on screen stays as it was: say only what went wrong
-    note.textContent = !postal && r.status === "unavailable" ? t("Address search isn’t available right now. Try your location.") : t("We couldn’t place that. Try a full postal code, or a street address with the town.");
+    say(!postal && r.status === "unavailable" ? t("Address search isn’t available right now. Try your location.") : t("We couldn’t place that. Try a full postal code, or a street address with the town."));
   }
 
   qs("[data-shsm-near]", root).addEventListener("submit", (e) => {
@@ -209,11 +211,12 @@ function sector(root) {
     choices.replaceChildren();
     try {
       const here = await position(note);
-      if (me !== asked) return;
+      if (me !== asked) return say(said);
       input.value = "";
-      sortFrom(here, t("Nearest first from your location, in a straight line."));
+      const line = t("Nearest first from your location, in a straight line.");
+      sortFrom(here, inOntario(here) ? line : `${t("You seem to be outside Ontario, so these are the closest Ontario schools.")} ${line}`);
     } catch {
-      /* near.js has said why */
+      if (me !== asked) say(said); // otherwise near.js has said why
     }
   });
   for (const b of sortBtns) {
@@ -225,7 +228,7 @@ function sector(root) {
       }
       asked++;
       near = false;
-      note.textContent = "";
+      say("");
       choices.replaceChildren();
       apply();
     });
@@ -238,7 +241,7 @@ function sector(root) {
   }
   select.addEventListener("change", () => {
     boardToAddress(select.value);
-    if (!near) note.textContent = "";
+    if (!near) say("");
     apply();
   });
   reset.addEventListener("click", () => {
@@ -248,14 +251,14 @@ function sector(root) {
     lang = "";
     select.value = "";
     input.value = "";
-    note.textContent = "";
+    say("");
     choices.replaceChildren();
     boardToAddress("");
     apply();
     qs("#schools", root).focus({ preventScroll: true }); // the button has just hidden itself
   });
 
-  if (boardFromAddress(select)) note.textContent = t("That school board has no school listed in this sector. Showing every board.");
+  if (boardFromAddress(select)) say(t("That school board has no school listed in this sector. Showing every board."));
   qs("[data-shsm-controls]", root).hidden = false;
   qs("[data-shsm-bar]", root).hidden = false;
   apply();

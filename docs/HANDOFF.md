@@ -55,6 +55,11 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 - University profiles are 20% to 25% taller on a phone than before (Toronto: 17,090 to 20,663 px).
 - The French wording of the university pages hasn't been reviewed by a person.
 
+**Stage 4, comparison and directory cards.** Open items:
+- The French wording of the compare rows and the directory cards hasn't been reviewed by a person.
+- The Publications Ontario reply about OSAP figures also covers the OSAP rows on the compare page.
+- On the search page, the level, language, system and program buttons lose keyboard focus when the results redraw. This is older than the audit.
+
 ## Postsecondary releases · December 18, 2026
 
 [PR #93](https://github.com/hackmods/ontario-school-finder/pull/93) merged at `397dfea`. The live build stamp matched `2026-12-18T10:23:06` and 25,454 pages. Both languages passed checks on six live routes each. At 320 × 568, the comparison picker kept the next choice and program label visible. Adding a third item, removing one, clearing the list and switching modes worked. Four served JS and CSS assets matched the release.

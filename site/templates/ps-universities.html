@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_ps-subjects.html" import list_search as search, headcount, residents, university_links, subject_list %}
 {% from "_icons.html" import icon %}
+{% from "_ps-card.html" import card_facts, card_note %}
 {% block main %}
 <div class="page-head"><div class="wrap">
   {% include "_ps-trail.html" %}
@@ -79,6 +80,7 @@
 <section class="block" id="institutions" data-filter><div class="wrap">
   <h2>{{ _("Universities") if group else _("University websites") }} <span class="badge">{{ universities|length }}</span></h2>
   <p class="block-intro">{{ _("These counts cover residents and fellows. We omit unpublished counts. A missing university may still train residents in this field.") if group and group.residency else _("Historical enrolment covers undergraduate and graduate students. We omit unpublished counts and unknown fields. A missing university may still teach the subject.") }}</p>
+  {% if not group %}{{ card_note(card_sources) }}{% endif %}
   {{ search("university-q", _("Find a university")) }}
   {% if group and group.levels %}
   <div class="chips" role="group" aria-label="{{ _('Level of study') }}" hidden data-filter-controls data-filter-chips data-level-chips data-start="{{ group.start }}">
@@ -97,6 +99,7 @@
           {% for level in uni.levels %}<p class="small" data-level-count="{{ level.key }}">{{ level.label }} · <span class="tnum">{{ headcount(level.count, uni.year) }}</span></p>{% endfor %}
         </div>
       {% else %}
+        {{ card_facts(uni.facts) }}
         {% if uni.count %}<p><a href="{{ uni.source.landing }}">{{ _("Fields with published counts in {year} · {n}", year=uni.year, n=uni.count) }}</a></p>
         {% else %}<p>{{ _("No published field counts") }}</p>{% endif %}
         {% if inst.non_degree %}<p><a href="{{ u(non_degree) }}#{{ inst.id }}">{{ _("Non-degree programs") }} · {{ inst.non_degree|length }}</a></p>{% endif %}

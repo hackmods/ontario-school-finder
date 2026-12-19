@@ -193,3 +193,32 @@ test("the map draws the schools shown", async ({ page, context }) => {
   await page.locator("[data-shsm-board]").selectOption(board);
   await expect.poll(filter).toBe(of("Mining").filter((r) => r.board === board && r.x != null).length);
 });
+
+test("outside Ontario the note says so, and a location that arrives late changes nothing", async ({ browser, baseURL }) => {
+  const away = await browser.newContext({ baseURL, permissions: ["geolocation"], geolocation: { latitude: 45.5, longitude: -73.57 } });
+  const page = await away.newPage();
+  await page.goto(url("Mining"));
+  await page.locator("[data-shsm-locate]").click();
+  await expect(page.locator("[data-shsm-note]")).toHaveText("You seem to be outside Ontario, so these are the closest Ontario schools. Nearest first from your location, in a straight line.");
+  await away.close();
+  const slow = await browser.newContext({ baseURL });
+  await slow.addInitScript(() => {
+    window.arrive = null;
+    navigator.geolocation.getCurrentPosition = (ok, no) => { window.arrive = { ok: () => ok({ coords: { longitude: -81.01, latitude: 46.49 } }), no: () => no({ code: 3 }) }; };
+  });
+  const p2 = await slow.newPage();
+  for (const end of ["ok", "no"]) {
+    await p2.goto(url("Mining"));
+    await p2.locator("[data-shsm-locate]").click();
+    await expect(p2.locator("[data-shsm-note]")).toContainText("Asking your browser");
+    await p2.locator("[data-near-input]").fill("K7L 2Z3");
+    await p2.locator("[data-near-input]").press("Enter");
+    await expect(p2.locator("[data-shsm-note]")).toContainText("Nearest first from K7L 2Z3");
+    const before = await shown(p2);
+    await p2.evaluate((k) => window.arrive[k](), end);
+    await p2.evaluate(() => new Promise((r) => setTimeout(r, 50)));
+    await expect(p2.locator("[data-shsm-note]")).toContainText("Nearest first from K7L 2Z3");
+    expect(await shown(p2)).toEqual(before);
+  }
+  await slow.close();
+});
