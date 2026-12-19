@@ -1,22 +1,37 @@
 # Ontario School Finder
 
-A free, fast, ad-free website where parents can find Ontario's publicly funded schools by name, city, postal code or street address, and see each school's public results **in context** — next to its board and the province, over several years — with a link to every original source.
+A free, fast, ad-free website where parents can find Ontario's publicly funded schools by name, city, postal code or street address, and see each school's public results **in context** — next to its board and the province, over several years — with a link to every original source. It also covers First Nation schools, private schools, and Ontario's public colleges and universities, each listed apart.
 
-- No accounts, ads, tracking cookies or analytics. The only third-party requests are map tiles (OpenFreeMap) and, only when you search an address, the Government of Canada's geolocation service.
+- No accounts, ads, tracking cookies or analytics. Address search runs in your browser, on files built from Statistics Canada's National Address Register. The only third-party requests are map tiles (OpenFreeMap) and, only for an address or postal code those files can't place, the Government of Canada's geolocation service.
+- Your shortlists stay in your own browser.
 - No rankings and no single score. Withheld or missing values are labelled, never shown as 0.
 - Every page is pre-generated static HTML, so it is fast, cheap to host, shareable, and the core facts work without JavaScript.
 
 **Live at [ontarioschoolfinder.ca](https://ontarioschoolfinder.ca).** Not affiliated with EQAO, the Ministry of Education or any school board.
 
-![Ontario School Finder home page: search box, map of every school, and counts of schools, boards and postal areas](evidence/brand-home-1280-light.png)
+![Ontario School Finder home page: the menu, the search box and a map of southern Ontario with a dot for each school](evidence/brand-home-1280-light.png)
 
-What's on it:
+What's on it (counts from the December 19, 2026 build, 26,162 pages in all):
 
-- **A page for every school** (4,945): EQAO results since 2016-17 next to the board and Ontario medians, enrolment since 2011-12, students by grade, class sizes, French and SHSM programs, student context, child care and EarlyON nearby, the nearest schools, and its attendance area (the board's official boundary where one is published, otherwise a clearly labelled estimate).
-- **Board pages** (84) with official board results, spending per student and other context, and **postal-area pages** (522) with census figures and every school inside.
-- **Compare** up to six schools on every measure, with a share link, CSV download and print layout.
+**Schools**
+
+- **A page for every publicly funded school** (4,945): EQAO results since 2016-17 next to the board and Ontario medians, enrolment since 2011-12, students by grade, class sizes, French, AP, IB and SHSM programs, student context, child care and EarlyON nearby, the nearest schools and campuses, and its attendance area (the board's official boundary where one is published, otherwise a clearly labelled estimate).
+- **First Nation schools** (75), with pages of their own. Ontario publishes no results for them, so none are shown or estimated.
+- **A private school directory** (1,593), kept apart and never compared.
+- **Board pages** (84) with official board results, spending per student and other context, plus **city and town pages** (715) and **postal-area pages** (522) with census figures.
+- **Compare** up to six schools on every measure, with a share link, CSV download and print layout, and a **shortlist** saved only in your browser.
 - **A province-wide map** with filters and labelled area layers, and **search** by name, city, postal code, street address or your location (never stored or sent).
-- **How it works** (`/methodology/`) lists every source with its licence, retrieval date and how each number is built.
+- **Guides**: EQAO results, comparing schools without rankings, French Immersion entry by board, AP and IB schools, SHSM sectors, and what comes after high school.
+
+**Colleges and universities**
+
+- **A page for each public college** (24) **and public university** (23): campuses, enrolment, graduate outcomes and OSAP loan default rates. Nine Indigenous Institutes are listed too.
+- **Approved college programs** and **university subjects**, searchable by name or field. "Approved" is never shown as "offered".
+- **Planning tools**: application dates, a costs and aid planner, a comparison, a postsecondary shortlist with a guidance report to print, and pages on careers, trades and transfer.
+
+**The whole site**
+
+- **How it works** (`/methodology/`) lists every source with its licence, retrieval date and how each number is built. There is also a glossary, data downloads and a What's new page.
 - **In English and French**: every page also exists at `/fr/…`, with an EN/FR switch. The French is a machine
   translation, labelled as unreviewed on every page; English is the reference. Translations live in
   `site/i18n/fr/*.json` (interface) and `site/board-info/fr/` (board records); see [docs/i18n-brief.md](docs/i18n-brief.md).
@@ -27,13 +42,15 @@ What's on it:
 pipeline/   Python: download the public datasets, validate every column, clean, join, build map layers
             -> site/data/*.json + site/data/geo/*.geojson + pipeline/report.md
 site/       Python page generator (Jinja templates) + vanilla JS/CSS + self-hosted MapLibre GL
-            -> site/dist/ (one page per school, board and postal area)
+            -> site/dist/ (one page per school, board, city, postal area, college and university, in both languages)
 tests/e2e/  Playwright tests and evidence screenshots
 deploy/     nginx config (strict CSP, caching, gzip) for the Docker image
 check.sh    the definition of done: clean rebuild + every test + screenshots
 ```
 
 ### Data sources
+
+The main sources. `/methodology/` on the site lists every file, with its licence and the date it was retrieved.
 
 | # | Source | Used for | Licence |
 |---|--------|----------|---------|
@@ -61,7 +78,16 @@ check.sh    the definition of done: clean rebuild + every test + screenshots
 | 24 | Ontario Regulation 261/19 (Reciprocal Education Approach), Table 1 | the First Nation schools a student can attend under the Reciprocal Education Approach, transcribed by hand | Reproduced under the King’s Printer for Ontario’s permission; not an official version |
 | 25 | College Board *AP Course Ledger* (2026-27, read in a browser 2026-12-03) | which schools have authorized Advanced Placement courses, and which courses; a dated snapshot in [pipeline/programs/](pipeline/programs) | **No licence stated**: only the facts (which school, which course) are copied |
 | 26 | *IB Schools of Ontario* member list | which schools offer International Baccalaureate programmes (Primary Years, Middle Years, Diploma, Career-related) | **No licence stated**: only the facts are copied |
-| — | Hand-checked board pages: 64 of 72 district school boards plus school authorities ([site/board-info/](site/board-info), [docs/board-info.md](docs/board-info.md)) | registration, address lookup, Immersion entry, boards' own AP and IB lists ([docs/program-sources.md](docs/program-sources.md)), transfers, transportation rules, special education, accessibility, plans, involvement | Linked and summarised, not copied |
+| — | Statistics Canada *National Address Register* (June 2026, Ontario) | address and postal code search in the browser | Statistics Canada Open Licence |
+| — | Ontario *Transitions to postsecondary education* (2026) | what students do after high school, by region | OGL – Ontario |
+| — | Ontario *College enrolment* and *University enrolment* (2012-13 to 2024-25) | enrolment at each college and university | OGL – Ontario |
+| — | Ontario college *Key Performance Indicators* (2015-16 to 2022-23) and *Ontario university graduate survey* (2022-23) | graduate outcomes | OGL – Ontario |
+| — | Ontario *OSAP default rates* (2021 to 2023) | loan default rates by institution and program | OGL – Ontario for 2021; later files reproduced under the King's Printer for Ontario's non-commercial terms |
+| — | Ontario *public college programs* (Nov 2026) and *university non-degree program classifications* (May 2025) | which programs each institution is approved to offer | OGL – Ontario |
+| — | Statistics Canada postsecondary tables: enrolment, graduates, teaching staff, tuition, graduate earnings and apprenticeship, plus the program classification (CIP 2021) | college, university and trades context | Statistics Canada Open Licence |
+| — | Ontario *broader public sector energy use* (2024) | some campus addresses | OGL – Ontario |
+| — | Colleges' and universities' own pages, read by hand ([docs/post-secondary.md](docs/post-secondary.md)) | campuses, contacts, dates and services | **No licence stated**: only facts are copied, each with its page and date read |
+| — | Hand-checked board pages: 64 of 72 district school boards plus 11 of 12 school authorities ([site/board-info/](site/board-info), [docs/board-info.md](docs/board-info.md)) | registration, address lookup, Immersion entry, boards' own AP and IB lists ([docs/program-sources.md](docs/program-sources.md)), transfers, transportation rules, special education, accessibility, plans, involvement | Linked and summarised, not copied |
 
 EQAO results are split into two eras that are never joined: EQAO started new trend lines in 2021-22, so charts, "change since" sentences and Compare use 2021-22 onward, and 2016-17 to 2018-19 are listed separately ([pipeline/eras.py](pipeline/eras.py)).
 
@@ -73,13 +99,14 @@ Field Guide is the selected trillium logo. All three retro designs, editable SVG
 
 ## Run it
 
-Requirements: Python 3.11+ (tested on 3.14), Node 18+ (only for Playwright tests), Git Bash on Windows.
+Requirements: Python 3.11+ (tested on 3.14), Node (tested on 24; it builds the address search files and share pictures as well as running the tests), Git Bash on Windows. The first run downloads a 1.7 GB address file.
 
 ```bash
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt     # .venv/bin/pip on macOS/Linux
-npm install                                        # Playwright (uses an installed Chromium)
-./check.sh                                         # full clean rebuild + tests + screenshots (~10 min)
+npm install                                        # Playwright
+npx playwright install chromium                    # the browser the tests and share pictures use
+./check.sh                                         # full clean rebuild + tests + screenshots
 ```
 
 Quicker loops:
@@ -87,7 +114,7 @@ Quicker loops:
 ```bash
 .venv/Scripts/python -m pipeline.build        # reuse downloaded files in pipeline/cache
 .venv/Scripts/python site/generate.py         # rebuild pages only
-SKIP_PIPELINE=1 ./check.sh                    # tests + screenshots on the current data
+SKIP_PIPELINE=1 ./check.sh                    # tests + screenshots on the current data (allow 25 minutes)
 .venv/Scripts/python scripts/serve.py 8078    # preview site/dist (serves .mjs modules correctly)
 SLOW=1 npx playwright test tests/e2e/links.slow.spec.js   # check external source links
 ```
@@ -101,8 +128,8 @@ so every rebuild includes it. To rebuild pages and deploy in one step: `bash scr
 The site is a folder of static files. It is served by nginx in a small Docker image on CapRover:
 
 ```bash
-./check.sh                      # or build without tests
-./deploy.sh ontario-schools     # packs site/dist into one archive, builds the nginx image on CapRover
+./check.sh                      # the definition of done; there is no CI
+bash scripts/publish.sh         # run from main: rebuilds, checks the counts, deploys, waits for the live site to show the new build
 ```
 
 Live at **https://ontarioschoolfinder.ca** (CapRover app `ontario-schools`, also reachable at ontario-schools.behind7proxies.com). DNS is on Cloudflare: apex and `www` are A records to the CapRover server, **DNS only** (not proxied) so CapRover can issue Let's Encrypt certificates. There is no wildcard record, and a CAA record limits certificates to Let's Encrypt (plus the authorities Cloudflare adds for its own edge certificate). CapRover's own "Force HTTPS" and "redirect domain" settings must stay **off** for the app: the site's nginx sends http, `www` and the behind7proxies address to the https apex in one 301, and CapRover's versions add a temporary 302 through `http://`. If they are turned back on, re-run the script below. To (re)attach the domain, enable HTTPS, redirect `www` and the behind7proxies address to the apex, rebuild canonical URLs and deploy:
@@ -117,8 +144,14 @@ It also works on any static host (GitHub Pages, Cloudflare Pages) by publishing 
 
 Run the pipeline again. It re-downloads every source, checks every column it reads, and **stops with an expected-vs-found message if a file changes** instead of guessing. New yearly files are added in `pipeline/sources.py` (one line each).
 
-See [docs/DECISIONS.md](docs/DECISIONS.md) for where this build departs from the original brief ([docs/idea.md](docs/idea.md)) and why,
-and [docs/HANDOFF.md](docs/HANDOFF.md) for open items and lessons learned (read it before changing the pipeline or deploying).
+## Documentation
+
+There is no wiki: everything is in [docs/](docs), so it changes with the code.
+
+- [PLAYBOOK](docs/PLAYBOOK.md): standards, sources already wired, calculations and useful scripts. Start here.
+- [HANDOFF](docs/HANDOFF.md): releases, open items and lessons learned. Read it before changing the pipeline or deploying.
+- [DECISIONS](docs/DECISIONS.md): where this build departs from the original brief ([idea.md](docs/idea.md)), and why.
+- [Colleges and universities](docs/post-secondary.md), [First Nation schools](docs/first-nation.md), [board records](docs/board-info.md), [attendance boundaries](docs/attendance-boundaries.md) and [permissions](docs/permissions.md).
 
 ## Corrections, issues and security
 

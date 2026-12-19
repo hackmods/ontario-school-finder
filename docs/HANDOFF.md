@@ -25,7 +25,9 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 
 **Second release, the same day.** #105 merged as `0d914c8` and shipped as build `2026-12-19T11:09:13`, also 26,162 pages. On that merge, 915 Python tests and 564 browser tests passed, with the counts, French and methodology checks. Tables and charts were realigned (see "Figures sit under their headings" in [DECISIONS](DECISIONS.md)). The map's SHSM note, the glossary and the guidance list now link to the SHSM guide, and the glossary's field of study entry links to the subject directory. On the live site, 55 pages and five stylesheets and scripts matched the tested build byte for byte.
 
-**The map's filters, fixed after that release.** The level and program buttons and the area choices on `/map/` did nothing until `site/static/js/explore.js` loaded, so a very early press was lost (it failed the SHSM link test once on the live French map). `theme.js` now remembers the last button pressed in each `data-early` group, and `explore.js` presses it again once it runs; it also reads the chosen area instead of assuming none. `tests/e2e/map-early.spec.js` holds the script back to check this.
+**Third release, the same day.** #106 and #107 merged, ending at `49b7450`, and shipped together as build `2026-12-19T13:42:36`, 26,162 pages. On the build from `main`, 917 Python tests and 585 browser tests passed, with the counts, French and methodology checks. On the live site, 55 pages and 5 stylesheets and scripts matched byte for byte, and 76 browser tests passed. It holds the two fixes below.
+
+**The map's filters.** The level and program buttons and the area choices on `/map/` did nothing until `site/static/js/explore.js` loaded, so a very early press was lost (it failed the SHSM link test once on the live French map). `theme.js` now remembers the last button pressed in each `data-early` group, and `explore.js` presses it again once it runs; it also reads the chosen area instead of assuming none. `tests/e2e/map-early.spec.js` holds the script back to check this.
 
 **The same gap on board, guide, home and search pages.** The level buttons and sortable headings on board pages, the program buttons and headings on the AP and IB guide, the headings on the French Immersion guide, "Use my location" on the home and search pages, the home page's example searches, and the phone menu button on every page now count when pressed early. On French pages every script waits for `i18n-fr.js`, so the gap there can last past the browser's load event: that lost a tap in the release check of #106. On `/search/` the location waits for the page's own search, whose results would otherwise replace it. Mark a group of buttons, or a lone button, `data-early` and call `earlyPress` (in `lib.js`) once they work. The SHSM guides and the college and university list hide their controls until their script is ready, so they don't need it. `tests/e2e/early-presses.spec.js` holds the scripts back to check this.
 
@@ -351,13 +353,10 @@ Maintenance these add:
   `caprover api … /user/apps/appData/ontario-schools/logs` shows whether Bingbot has reached the site. The log still
   keeps no user agents, referrers or query strings.
 
-## Site-wide audit of 2026-12-10 (in progress)
+## Site-wide audit of 2026-12-10 (all 11 steps merged, #58 to #68)
 
 Plan: [plans/site-audit-2026-12.md](plans/site-audit-2026-12.md) (11 PRs, one per step; the audit itself is
-[plans/audit-2026-12-10.md](plans/audit-2026-12-10.md)). Steps 1 (layout and source boxes, PR #58) and 2 (data
-fixes) are drafts stacked in order: merge step 1 first, then retarget step 2 to `main` before step 1's branch is
-deleted, or GitHub closes it. Step 3 (licences, `feat/audit-licences`) is stacked on step 2. Steps 4 and 5
-(college programs and program search) are PR #59 on `feat/college-programs`. Licence rules and the permission log:
+[plans/audit-2026-12-10.md](plans/audit-2026-12-10.md)). Licence rules and the permission log:
 [permissions.md](permissions.md). The owner's own items
 (J1-J10: the .com domain, permission emails, pages that refuse automated reading, the French review) are listed
 with what each one unblocks in the plan's "Waiting for the owner" table.
