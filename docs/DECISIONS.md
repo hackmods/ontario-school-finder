@@ -432,10 +432,26 @@ Full rules and the permission log: [permissions.md](permissions.md).
   board's buildings" summary stays visible.
 - **From 1,760 px the tab strip becomes a contents rail** in the left margin (fixed, right-aligned to the content,
   active section marked), and data pages (school, board, Compare, How it works, colleges and universities) widen to
-  `min(1,480 px, 100vw − 440 px)` so the rail always has 220 px (A1 step 4, A10). Prose keeps its measure. Chosen over
-  1,600 px because at 1,600 the margin beside a 1,320 px page is 140 px, too narrow for the labels.
+  `min(1,480 px, 100vw − 440 px)` (every page since 2026-12-19, see "One page width" below) so the rail always has
+  220 px (A1 step 4, A10). Prose keeps its measure. Chosen over 1,600 px because at 1,600 the margin beside a
+  1,320 px page is 140 px, too narrow for the labels.
 - Checks: `tests/e2e/long-pages-2.spec.js` (rail clear of content and unclipped at 1,760, 1,920 and 2,560 px; folded
   sections open from links; table box opens from its tab).
+
+## One page width, and the section menu stops above the footer (2026-12-19)
+
+- **Every page, its header and its footer share one column.** Since step 11 of the site-wide audit, five kinds of page
+  grew to 1,480 px from a 1,760 px window while the others stayed at 1,320 px. The header and footer use the same
+  column, so the logo and footer moved 80 px between pages. `--wrap` is now set once, in `:root`: 1,320 px, growing to
+  1,480 px. Chosen over 1,320 px everywhere because school, board and comparison tables use the room. Running text
+  keeps its own limit, so lines don't get longer.
+- **Nothing else may move the column.** The scrollbar always shows, because pages too short to scroll sat about 7 px
+  to the right. The "page not found" page keeps the side margins it had lost. The map still fills the window; its
+  header and footer use the column.
+- **The section menu ends with the page.** It was fixed to the window, so it lay over the footer. It now sits in a
+  column as tall as the page's content and sticks inside it.
+- Checks: `tests/e2e/large-screens.spec.js` (one column on every kind of page, in both languages, with a real
+  scrollbar; `--wrap` set once) and `tests/e2e/long-pages-2.spec.js` (the menu and the footer).
 
 ## Site-wide audit, step 4: college programs (2026-12-10)
 

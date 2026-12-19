@@ -54,7 +54,9 @@
   --r-1: 8px;
   --r-2: 14px;
   --r-3: 22px;
-  --wrap: 1320px;
+  /* One column for every page, its header and its footer. From 1,760 px it grows to 1,480 px but leaves about 220 px
+     on each side, which holds the section menu. Don't set it per page: the logo and footer would jump between pages. */
+  --wrap: clamp(1320px, 100vw - 440px, 1480px);
   --gutter: clamp(16px, 4vw, 32px);
   --header-h: 64px;
   --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -138,7 +140,8 @@
 /* `hidden` always wins. A rule like `.head-actions { display: flex }` used to show an element the script had hidden
    (the empty shortlist kept its "Compare these" button). One rule here instead of a `.x[hidden]` beside each. */
 [hidden]:not([hidden="until-found"]) { display: none !important; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--subnav-h, 0px) + 16px); }
+/* the scrollbar always shows, so a page too short to scroll keeps the same column as the rest */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-y: scroll; scroll-padding-top: calc(var(--header-h) + var(--subnav-h, 0px) + 16px); }
 /* A link lands 16 px below whatever sticks at the top: the header, plus the section tabs where a page has them.
    --subnav-h is the tabs' height: one line until app.js measures it (French tabs wrap onto two lines on some
    screens), 0 where they are the contents list in the left margin. Targets add only their own extra room
@@ -683,7 +686,7 @@ label { font-weight: 600; font-size: .88rem; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 12px 0; }
 .results-count { color: var(--ink-3); font-size: .9rem; }
 .loading { color: var(--ink-3); padding: 24px 0; }
-.not-found { text-align: center; padding: 80px 0; }
+.not-found { text-align: center; padding-block: 80px; }
 .fade-in { animation: fade .35s ease both; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -1565,12 +1568,13 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .table-box > summary::before { content: "+"; flex: none; align-self: center; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); font-weight: 700; }
 .table-box[open] > summary::before { content: "−"; }
 .table-box-body { padding: 0 16px 16px; }
-/* data pages use more of a very wide screen (A10); the margin left over holds the contents rail */
+/* on very wide screens the margin beside the page (--wrap) holds the contents rail (A10) */
 @media (min-width: 1760px) {
-  .page-school, .page-board, .page-compare, .page-methodology, .page-post-secondary { --wrap: min(1480px, calc(100vw - 440px)); }
-  /* the tab strip becomes a sticky contents list in the left margin (A1 step 4) */
-  .subnav { position: fixed; top: calc(var(--header-h) + 24px); left: 0; width: calc((100vw - var(--wrap)) / 2); max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; z-index: 20; }
-  .subnav .wrap { max-width: none; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; overflow: visible; gap: 0; padding: 0 20px 0 12px; }
+  /* the tab strip becomes a sticky contents list in the left margin (A1 step 4). Its column is as tall as the page's
+     content, so the list stops where the content ends and never runs over the footer. */
+  main { position: relative; }
+  .subnav { position: absolute; top: 24px; bottom: 0; left: 0; width: calc((100vw - var(--wrap)) / 2); pointer-events: none; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; z-index: 20; }
+  .subnav .wrap { position: sticky; top: calc(var(--header-h) + 24px); max-width: none; max-height: calc(100vh - var(--header-h) - 48px); flex-direction: column; flex-wrap: nowrap; align-items: flex-end; overflow: hidden auto; scrollbar-width: thin; pointer-events: auto; gap: 0; padding: 0 20px 0 12px; }
   .subnav a { min-height: 34px; padding: 0 12px; border-bottom: 0; border-right: 3px solid transparent; text-align: right; font-size: .86rem; white-space: normal; }
   .subnav a.active { border-right-color: var(--brand); }
   .subnav-arrow { display: none !important; }

@@ -14,7 +14,7 @@ for (const [w, h] of [[1760, 1000], [1920, 1080], [2560, 1440]]) {
         const links = [...document.querySelectorAll(".subnav a")].map((a) => a.getBoundingClientRect());
         const content = document.querySelector("main .wrap, .page-head .wrap").getBoundingClientRect();
         return {
-          pos: getComputedStyle(document.querySelector(".subnav")).position,
+          pos: getComputedStyle(document.querySelector(".subnav .wrap")).position,
           minLeft: Math.min(...links.map((r) => r.left)),
           maxRight: Math.max(...links.map((r) => r.right)),
           contentLeft: content.left,
@@ -22,7 +22,7 @@ for (const [w, h] of [[1760, 1000], [1920, 1080], [2560, 1440]]) {
           spill: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         };
       });
-      expect(m.pos, path).toBe("fixed");
+      expect(m.pos, path).toBe("sticky");
       expect(m.minLeft, path).toBeGreaterThanOrEqual(0);
       expect(m.maxRight, `${path}: rail stays left of the content`).toBeLessThanOrEqual(m.contentLeft + 1);
       expect(m.spill, path).toBe(false);
@@ -99,3 +99,33 @@ test("the section tabs sit on one line at 1280 px", async ({ page }) => {
   const tops = await page.evaluate(() => [...new Set([...document.querySelectorAll(".subnav a")].map((a) => Math.round(a.getBoundingClientRect().top)))]);
   expect(tops.length).toBe(1);
 });
+
+// The rail used to be fixed to the window, so at the end of a page it lay over the footer.
+for (const pre of ["", "/fr"]) {
+  test(`the contents rail follows the page, then stops above the footer ${pre || "/en"}`, async ({ page }) => {
+    for (const [w, h] of [[1760, 1000], [1920, 1080], [2560, 1440], [1920, 620]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const path of [`/school/${SCHOOL}/`, `/board/${BOARD}/`, "/city/niagara-falls/", "/methodology/", "/university/western-university/", "/college/algonquin-college/", "/for-first-nations/"]) {
+        const where = `${pre}${path} at ${w}x${h}`;
+        await page.goto(pre + path);
+        await page.evaluate(() => document.fonts.ready);
+        const at = (y) => page.evaluate(async (to) => {
+          scrollTo({ top: to === "end" ? document.documentElement.scrollHeight : to, behavior: "instant" });
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const links = [...document.querySelectorAll(".subnav a")].map((a) => a.getBoundingClientRect());
+          const list = document.querySelector(".subnav .wrap").getBoundingClientRect();
+          return { first: links[0].top, end: Math.min(links.at(-1).bottom, list.bottom), header: document.querySelector(".site-header").getBoundingClientRect().bottom, footer: document.querySelector(".site-footer").getBoundingClientRect().top, view: innerHeight, long: document.querySelector("main").offsetHeight > 2.5 * innerHeight };
+        }, y);
+        const start = await at(0);
+        expect(start.first, where).toBeGreaterThanOrEqual(start.header);
+        const middle = await at(h);
+        if (middle.long) {
+          expect(Math.abs(middle.first - middle.header - 24), where + ", part way down").toBeLessThanOrEqual(2);
+          expect(middle.end, where + ", part way down").toBeLessThanOrEqual(middle.view);
+        }
+        const end = await at("end");
+        expect(end.end, where + ", at the end").toBeLessThanOrEqual(end.footer);
+      }
+    }
+  });
+}
