@@ -33,7 +33,7 @@ test("every university lists exactly the subjects and counts in the data, reside
 });
 
 test("residents include pharmacy and dentistry, so the card never calls them medical", async ({ page }) => {
-  for (const [lang, title, note] of [["", "Residencies and fellowships", "Residents and fellows are health professionals in specialty training."], ["/fr", "Résidences et stages de perfectionnement", "Les résidents et les boursiers sont des professionnels de la santé en formation spécialisée."]]) {
+  for (const [lang, title, note] of [["", "Residencies and fellowships", "Residents and fellows are health professionals in specialty training."], ["/fr", "Résidences et stages de perfectionnement", "Les résidents et les boursiers cliniques sont des professionnels de la santé en formation spécialisée."]]) {
     await page.goto(`${lang}/university/university-of-toronto/`);
     const card = page.locator('[data-subjects="residents"]');
     await expect(card.locator("h4")).toHaveText(title);
@@ -104,20 +104,27 @@ test("programs with a college are on both profiles and nowhere else", async ({ p
   expect(rows).toBe(2 * DATA.partnerships.length);
 });
 
-test("year 1, age and credentials sit beside Ontario, with at least where a count is hidden", async ({ page }) => {
+test("year 1, age and credentials sit beside Ontario, with at least or about where a count is hidden", async ({ page }) => {
   for (const id of UNIS) {
     await page.goto(`/university/${id}/`, { waitUntil: "domcontentloaded" });
     const u = DATA.universities[id];
     const cells = async (label) => (await page.locator("#who-studies tr", { has: page.getByText(label, { exact: true }) }).locator("td").allTextContents()).map((s) => s.trim().replace(/\s+/g, " "));
     const pct = (n) => `${n}%`;
-    expect(await cells("Undergraduates in year 1 of study"), id).toEqual([pct(u.first_year.pct), pct(u.first_year.ontario_pct)]);
-    const low = u.age_25_plus.note === "at_least" ? "at least " : "";
+    // a share of a total that leaves out a hidden count can be too high or too low
+    const inst = PS.institutions.find((i) => i.id === id);
+    const lead = (note, whole) => (whole === "at_least" ? "about " : note === "at_least" ? "at least " : "");
+    const undergrads = inst.detail.levels.Undergraduate.note;
+    expect(await cells("Undergraduates in year 1 of study"), id).toEqual([lead(u.first_year.note, undergrads) + pct(u.first_year.pct), pct(u.first_year.ontario_pct)]);
+    const low = lead(u.age_25_plus.note, undergrads);
     expect(await cells("Undergraduates aged 25 and older"), id).toEqual([low + pct(u.age_25_plus.pct), "at least " + pct(u.age_25_plus.ontario_pct)]);
     const degree = u.credentials.find((c) => c.key === "degree");
-    expect((await cells("Degree"))[0], id).toBe((degree.note === "at_least" ? "at least " : "") + pct(degree.pct));
+    expect((await cells("Degree"))[0], id).toBe(lead(degree.note, inst.latest.total.note) + pct(degree.pct));
   }
   await page.goto("/university/nosm-university/");
   await expect(page.locator("#who-studies")).toContainText("its shares are approximate");
+  await expect(page.locator("#who-studies")).not.toContainText(/at least\s+78/);
+  await page.goto("/fr/university/nipissing-university/");
+  for (const i of [1, 2]) await expect(page.locator("#who-studies tbody tr").nth(i).locator("td").first()).toHaveText(/^environ\s+\d/);
 });
 
 test("the survey line is Ontario's, dated, on universities only", async ({ page }) => {

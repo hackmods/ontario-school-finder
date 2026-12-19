@@ -37,8 +37,9 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 **Stage 3, university data.** Open items:
 - Ask the University of Ottawa or Algonquin College whether the four nursing rows (Woodroffe, Pembroke, RPN - Woodroffe and Bridging Path. ALG OTT) are Algonquin partnerships. They aren't labelled as such now.
 - Some program names are kept though their meaning is unclear: Queen's "Special Graduate Studies" and "Special Law", McMaster "Transition Student-…", Lakehead "SS.*", Ottawa "SpGrd-…" and Waterloo "… Post Degree".
-- `in_school_building` in `pipeline/build.py` loops over a set and sorts by name only, so `fsa/K8P.json` and `fsa/N0G.json` can change order between runs. This predates the audit.
+- When two schools share a building, `in_school_building` in `pipeline/build.py` loops over a set, so the school that a child care centre links to on a postal-area page can change between runs (seen in K8P, L9T, N0G and N0H). Sorting the set would fix it. This predates the audit.
 - `site/post-secondary/identity-ledger.json` is at revision 2. Only Brescia's campus record changed.
+- The workbook's study year code "99" isn't explained in its notes. Those students count as undergraduates in the year 1 share but not as year 1 (Western 1,057, Toronto Metropolitan 660, McMaster 494). Ask the Ministry what the code means.
 
 **Stage 3, subject directory.** Open items:
 - "UTSC" and "UTM" need a sourced alias before search can use them. Glendon and Ridgetown aren't search names, because the records don't list them as affiliated colleges.
@@ -47,6 +48,7 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 **Stage 5, approval pages.** Open items:
 - Six colleges have no search link. George Brown and Humber refuse automated reading, Confederation has no working address, and Boréal, Fanshawe and Sault disallow the search address in `robots.txt`.
 - Search links can break when a college redesigns its site. Recheck them with the other postsecondary links.
+- College search links keep the words "bilingual" (20 titles) and "core" (4 titles), which may make a college's own search find nothing. A person should try a few.
 - A person should try a few La Cité searches, starting with Business Administration. Its Ministry title in French is a narrow one about small business, so that search may find nothing.
 
 **Stage 3, university profiles.** Open items:

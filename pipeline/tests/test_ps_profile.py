@@ -82,6 +82,18 @@ def test_ontario_is_a_minimum_when_any_university_hides_a_count():
     assert (year1["ontario_at_least"], older["ontario_at_least"], older["note"]) == (False, True, None)
 
 
+def test_a_share_is_about_when_the_universitys_own_total_leaves_out_a_hidden_count():
+    s = _site()
+    uni, cells = s.ps["a"], s.subjects["universities"]["a"]
+    cells["age_25_plus"] = _share(20, "at_least", pct=20.0)
+    notes = lambda: [x["note"] for x in pp.view(s, uni)["students"]["undergraduates"]]  # noqa: E731
+    assert notes() == [None, "at_least"]
+    uni["detail"] = {"levels": {"Undergraduate": {"n": 100, "note": "at_least"}}}
+    assert notes() == ["about", "about"]
+    cells["age_25_plus"] = _share(None, "suppressed")
+    assert notes() == ["about", "suppressed"]
+
+
 def test_a_partnership_shows_on_both_sides_and_nowhere_else():
     s = _site()
     assert [(r["partner"], r["path"], r["n"]) for r in pp.partnerships(s, s.ps["a"])] == [("C", "/college/c/", 50)]

@@ -131,3 +131,33 @@ test("a board page leads to the guide for that board, and a board with none has 
   await page.goto(`/board/${none.n}/`);
   await expect(page.locator('a[href^="/guides/shsm/"]')).toHaveCount(0);
 });
+
+test("near a place, a sector is found among every school, not only the 60 nearest of all kinds", async ({ browser, baseURL }) => {
+  const at = { latitude: 43.645, longitude: -79.395 }; // central Toronto
+  const rad = Math.PI / 180;
+  const km = (r) => 12742 * Math.asin(Math.sqrt(Math.sin(((r.y - at.latitude) * rad) / 2) ** 2 + Math.cos(r.y * rad) * Math.cos(at.latitude * rad) * Math.sin(((r.x - at.longitude) * rad) / 2) ** 2));
+  const near = (rows) => rows.filter((r) => r.x != null).sort((a, b) => km(a) - km(b));
+  const order = near(index.filter((r) => r.sh)).map((r) => ({ ...r, sectors: sectorsOf(r.id) }));
+  const nearest60 = new Set(near([...index]).slice(0, 60).map((r) => r.id));
+  // the closest sector that none of the 60 nearest schools has: the case that used to show nothing
+  const seen = new Set(order.filter((r) => nearest60.has(r.id)).flatMap((r) => r.sectors));
+  const hidden = order.flatMap((r) => r.sectors).find((s) => !seen.has(s));
+  expect(hidden).toBeTruthy();
+  const withSector = order.filter((r) => r.sectors.includes(hidden));
+  const ctx = await browser.newContext({ baseURL, permissions: ["geolocation"], geolocation: at });
+  await ctx.route("https://tiles.openfreemap.org/**", (r) => r.abort());
+  const page = await ctx.newPage();
+  await page.goto("/search/");
+  await page.locator("[data-near-me]").click();
+  await program(page, "sh").click();
+  const few = await count(page);
+  const menu = page.locator("[data-sector]");
+  expect(await menu.locator("option").count()).toBe(1 + new Set(index.filter((r) => r.sh).flatMap((r) => sectorsOf(r.id))).size);
+  await menu.selectOption({ label: hidden });
+  const first = page.locator(".results-list .list li").first();
+  await expect(first.locator(`a[href$="/school/${withSector[0].id}/"]`)).toHaveCount(1);
+  expect(await count(page)).toBe(Math.min(60, withSector.length));
+  await menu.selectOption({ index: 0 }); // any sector: the nearest 60 of every kind again
+  expect(await count(page)).toBe(few);
+  await ctx.close();
+});

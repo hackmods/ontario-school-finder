@@ -143,6 +143,8 @@ def _text(markup):
 
 def _count_text(cell, lang):
     """A headcount as a page must print it: never a suppressed count as a number. _text() turns no-break spaces plain."""
+    if cell["note"] == "unpublished":  # several hidden counts together
+        return "Count not published " if lang == "en" else "Effectif non publié "
     if cell["n"] is None:
         return "Fewer than 10 " if lang == "en" else "Moins de 10 "
     n = f"{cell['n']:,}" if lang == "en" else f"{cell['n']:,}".replace(",", " ")

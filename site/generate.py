@@ -1432,12 +1432,18 @@ class Site:
             out["levels"] = [{"label": _(lab), **d["levels"][k], "ontario": d["levels_ontario"][k]} for k, lab in (("Undergraduate", "Undergraduate"), ("Graduate", "Graduate"))]
             if any(x["n"] is None for x in out["levels"]):  # a hidden level isn't in the total, so the other one would read 100%
                 out["levels"] = [{**x, "pct": None} for x in out["levels"]]
+            elif any(x["note"] for x in out["levels"]):  # the total leaves out a hidden count
+                out["levels"] = [{**x, "about": True} for x in out["levels"]]
             out["countries"] = [{"label": c["fr"] if fr else c["en"], "n": c["n"]} for c in d["countries"]]
         if g:
             out["grad_levels"] = [{"label": _(lab), "n": g["levels"][k]} for k, lab in self.PS_LEVELS.items() if g["levels"].get(k)]
             out["grad_groups"] = [{"label": _(lab), "n": g["groups"][k], "pct": round(100 * g["groups"][k] / g["total"], 1) if g["groups"].get(k) and g["total"] else None}
                                   for k, lab in self.PS_GROUPS if g["groups"].get(k)]
         return out
+
+    @staticmethod
+    def ps_hidden(note: str | None) -> str | None:
+        return {"suppressed": _("fewer than 10"), "unpublished": _("not published")}.get(note)
 
     def ps_staff_view(self, inst: dict) -> dict | None:
         u = inst.get("ucass")
@@ -1674,11 +1680,11 @@ class Site:
             return None
         labels = {"own": _("Own campuses"), "partner": _("Partner campuses"), "other": _("Other sites"), "total_only": _("total only: no campus detail for this year")}
         all_pts = [{"year": y["year"], "total": y["total"]["n"], "split": y["split"], "own": y["own"], "partner": y["partner"], "other": y["other"],
-                    "code": _("fewer than 10") if y["total"]["note"] == "suppressed" else None} for y in sp["years"]]
+                    "code": self.ps_hidden(y["total"]["note"])} for y in sp["years"]]
         panels = [{"key": "all", "label": _("All students"), "svg": charts.wide_stacked_bar_chart(all_pts, title=_("Students at {name} each year, own and partner campuses", name=name), labels=labels)}]
         for key, label in (("domestic", _("Domestic students")), ("international", _("International students"))):
             rows = [{"year": r["year"], "value": r[key]} for r in inst["trend"]]
-            pts = [{"year": r["year"], "value": r["value"]["n"], "code": _("fewer than 10") if r["value"]["note"] == "suppressed" else None} for r in rows]
+            pts = [{"year": r["year"], "value": r["value"]["n"], "code": self.ps_hidden(r["value"]["note"])} for r in rows]
             panels.append({"key": key, "label": label, "rows": rows, "svg": charts.wide_bar_chart(pts, title=_("{kind} at {name} each year", kind=label, name=name))})
         share = sp["share"]
         return {"panels": panels, "years": sp["years"], "any_other": sp["any_other"], "all_split": sp["all_split"],
@@ -1689,7 +1695,7 @@ class Site:
         href = self.ps_href(inst)
         main = next((c for c in inst["campuses"] if c["kind"] == "main" and discoverable(c)), {})
         # enrolment by year: a bar per year, a suppressed year drawn as an empty outline (never a zero)
-        pts = [{"year": r["year"], "value": r["total"]["n"], "code": _("fewer than 10") if r["total"]["note"] == "suppressed" else None} for r in inst["trend"]]
+        pts = [{"year": r["year"], "value": r["total"]["n"], "code": self.ps_hidden(r["total"]["note"])} for r in inst["trend"]]
         enrol_svg = charts.wide_bar_chart(pts, title=_("Students at {name} each year", name=name))
         trend_view = self.ps_trend_view(inst, name)
         kpis = []

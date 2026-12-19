@@ -138,6 +138,17 @@ test("nearest first from the browser's location, and a refusal says why", async 
   expect((await shown(page))[0]).toBe(nearestIds(of("Mining"), { x: -81.01, y: 46.49 })[0]);
   await page.locator('[data-sort="az"]').click();
   await expect(page.locator("[data-shsm-flat]")).toBeHidden();
+  await page.locator('[data-sort="near"]').click();
+  await expect(page.locator("[data-shsm-note]")).toHaveText("Nearest first from your location, in a straight line.");
+  // the note names the place the distances are measured from, even after the box is cleared
+  await page.locator("[data-near-input]").fill("K7L 2Z3");
+  await page.locator("[data-near-input]").press("Enter");
+  await expect(page.locator("[data-shsm-note]")).toContainText("Nearest first from K7L 2Z3");
+  const kingston = await shown(page);
+  await page.locator("[data-near-input]").fill("");
+  await page.locator('[data-sort="near"]').click();
+  await expect(page.locator("[data-shsm-note]")).toContainText("Nearest first from K7L 2Z3");
+  expect(await shown(page)).toEqual(kingston);
   await ok.close();
   const no = await browser.newContext({ baseURL, permissions: [] });
   const p2 = await no.newPage();
