@@ -25,4 +25,5 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ asset('js/search-page.js') }}"></script>{% endblock %}
+{% block scripts %}<script type="application/json" id="shsm-sectors">{{ shsm_json|safe }}</script>
+<script type="module" src="{{ asset('js/search-page.js') }}"></script>{% endblock %}

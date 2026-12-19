@@ -1,0 +1,133 @@
+// SHSM links from school and board pages, and the sector choice on the search page. Expected numbers come from site/data.
+const { test, expect } = require("@playwright/test");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const DATA = path.join(__dirname, "..", "..", "site", "data");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
+const index = read("schools-index.json");
+const sectorsOf = (id) => read(`schools/${id}.json`).programs.shsm.sectors.map((p) => p.sector);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const CITY = "Ottawa";
+// one city's schools, as a text search for it finds them: in the city, or with its name in theirs
+const local = index.filter((r) => r.sys !== "first-nation" && `${r.n} ${r.c}`.toLowerCase().split(/[^a-z]+/).some((w) => w.startsWith(CITY.toLowerCase())));
+const shsm = local.filter((r) => r.sh).map((r) => ({ id: r.id, sectors: sectorsOf(r.id) }));
+const present = [...new Set(shsm.flatMap((r) => r.sectors))];
+const SECTOR = "Health and Wellness";
+const expected = shsm.filter((r) => r.sectors.includes(SECTOR)).length;
+const ABSENT = [...new Set(index.filter((r) => r.sh).flatMap((r) => sectorsOf(r.id)))].find((s) => !present.includes(s));
+const TEXT = {
+  "": { any: "Any sector", sector: SECTOR, ask: "Ask the school whether the program is running and has room." },
+  "/fr": { any: "Tous les secteurs", sector: "Santé et bien-être", ask: "Demandez à l’école si le programme est offert actuellement et s’il reste des places." },
+};
+const count = async (page) => Number((await page.locator("[data-count]").innerText()).replace(/\D/g, ""));
+const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+const program = (page, key) => page.locator(`[data-f="prog"][data-v="${key}"]`);
+
+// the map's tiles are not what is tested here
+test.beforeEach(async ({ context }) => { await context.route("https://tiles.openfreemap.org/**", (r) => r.abort()); });
+
+for (const pre of ["", "/fr"]) {
+  const words = TEXT[pre], at = `${pre}/search/?q=${CITY}`, select = "[data-sector]";
+
+  test(`${pre || "/en"}: a sector narrows the search, stays in the address and goes with the program`, async ({ page }) => {
+    expect(expected).toBeGreaterThan(0);
+    expect(expected).toBeLessThan(shsm.length);
+    await page.goto(at);
+    await expect(page.locator("[data-count]")).toBeVisible();
+    await expect(page.locator(select)).toHaveCount(0);
+    const everything = await count(page);
+    await program(page, "sh").click();
+    expect(await count(page)).toBe(shsm.length);
+    const names = await page.locator(`${select} option`).allInnerTexts();
+    expect(names[0]).toBe(words.any);
+    expect(names.slice(1)).toHaveLength(present.length);
+    expect(names.slice(1)).toEqual([...names.slice(1)].sort((a, b) => a.localeCompare(b, pre ? "fr" : "en")));
+
+    await page.selectOption(select, { label: words.sector });
+    await expect(page).toHaveURL(new RegExp(`[?&]sector=${slug(SECTOR)}(&|$)`));
+    expect(await count(page)).toBe(expected);
+    await expect(page.locator(select)).toBeFocused();
+    await expect(page.locator("[data-sector-note]")).toHaveCount(1);
+    await expect(page.locator("[data-sector-note]")).toContainText(words.ask);
+    await expect(page.locator("[data-sector-note] a")).toHaveAttribute("href", `${pre}/guides/shsm/${slug(SECTOR)}/`);
+
+    await page.reload();
+    await expect(page.locator(`${select} option:checked`)).toHaveText(words.sector);
+    await expect(program(page, "sh")).toHaveAttribute("aria-pressed", "true");
+    expect(await count(page)).toBe(expected);
+
+    await program(page, "ib").click();
+    await expect(page.locator(select)).toHaveCount(0);
+    await expect(page.locator("[data-sector-note]")).toHaveCount(0);
+    await expect(page).not.toHaveURL(/sector=/);
+    await program(page, "all").click();
+    expect(await count(page)).toBe(everything);
+    await program(page, "sh").click();  // the earlier sector doesn't come back
+    expect(await count(page)).toBe(shsm.length);
+  });
+
+  test(`${pre || "/en"}: "Any sector" and an unknown sector leave the results whole`, async ({ page }) => {
+    await page.goto(`${at}&sector=${slug(SECTOR)}&grade=10`);
+    await expect(page.locator(select)).toBeVisible();
+    await page.selectOption(select, "all");
+    await expect(page).not.toHaveURL(/sector=/);
+    await expect(page).toHaveURL(/grade=10/);
+    await expect(page.locator(select)).toBeFocused();
+    await page.goto(at);
+    await expect(page.locator("[data-count]")).toBeVisible();
+    const everything = await count(page);
+    for (const bad of ["space-mining", "hw", ""]) {
+      await page.goto(`${at}&sector=${bad}`);
+      await expect(page.locator("[data-count]")).toBeVisible();
+      expect(await count(page)).toBe(everything);
+      await expect(page.locator(select)).toHaveCount(0);
+    }
+  });
+
+  test(`${pre || "/en"}: the sector choice, school chips and board link fit a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`${at}&sector=${slug("Justice, Community Safety and Emergency Services")}`);
+    await expect(page.locator(select)).toBeVisible();
+    for (const width of [320, 375, 768, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 812 });
+      expect(await fits(page), `${width} px`).toBe(true);
+    }
+    await page.setViewportSize({ width: 375, height: 812 });
+    // the school with the most sectors
+    const most = shsm.reduce((a, b) => (b.sectors.length > a.sectors.length ? b : a));
+    await page.goto(`${pre}/school/${most.id}/`);
+    const chips = page.locator("#programs .shsm-list a");
+    expect((await chips.evaluateAll((els) => els.map((e) => e.getAttribute("href")))).sort()).toEqual(most.sectors.map((s) => `${pre}/guides/shsm/${slug(s)}/`).sort());
+    for (const box of await chips.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(box).toBeGreaterThanOrEqual(44);
+    expect(await fits(page)).toBe(true);
+    await chips.first().click();
+    await expect(page.locator(`[data-school="${most.id}"]`)).toHaveCount(1);
+  });
+}
+
+test("a sector none of the results has says so, and can be undone", async ({ page }) => {
+  test.skip(!ABSENT, "every sector is in this city");
+  await page.goto(`/search/?q=${CITY}&sector=${slug(ABSENT)}`);
+  await expect(page.locator("[data-count]")).toBeVisible();
+  expect(await count(page)).toBe(0);
+  await expect(page.locator("[data-sector] option:checked")).toHaveText(ABSENT);
+  await page.selectOption("[data-sector]", "all");
+  expect(await count(page)).toBe(shsm.length);
+});
+
+test("a board page leads to the guide for that board, and a board with none has no link", async ({ page }) => {
+  const at = new Map();
+  for (const r of index.filter((x) => x.sh)) at.set(r.b, (at.get(r.b) || new Set()).add(r.id));
+  for (const s of read("shsm.json").unmatched) at.get(s.board_number).add(s.number);
+  const has = (b) => page.locator(`a[href="/guides/shsm/?board=${b}"]`);
+  for (const b of ["B66052", read("shsm.json").unmatched[0].board_number]) {
+    await page.goto(`/board/${b}/`);
+    await expect(has(b)).toContainText(new RegExp(`^${at.get(b).size} schools? `));
+  }
+  await has(read("shsm.json").unmatched[0].board_number).click();
+  await expect(page.locator("[data-shsm-board]")).toHaveValue(read("shsm.json").unmatched[0].board_number);
+  const none = read("boards-index.json").find((b) => !at.has(b.n));
+  await page.goto(`/board/${none.n}/`);
+  await expect(page.locator('a[href^="/guides/shsm/"]')).toHaveCount(0);
+});

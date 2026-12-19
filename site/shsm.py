@@ -8,6 +8,7 @@ import cities
 import family
 import i18n
 from i18n import _
+from pipeline.shsm_sectors import CODES
 
 HUB = "/guides/shsm/"
 DATA = Path(__file__).resolve().parent / "data" / "shsm.json"
@@ -56,13 +57,28 @@ def by_board(rows):
     return sorted(out, key=lambda b: alpha(b["name"]))
 
 
+def load(schools):
+    """What the guide, the school and board pages and search share, so that they give the same addresses and counts."""
+    if not DATA.exists():
+        raise SystemExit("site/data/shsm.json is missing: run the pipeline first")
+    listed = json.loads(DATA.read_text(encoding="utf-8"))
+    found = sectors(schools, listed)
+    at = defaultdict(set)
+    for rows in found.values():
+        for r in rows:
+            at[r["board"]].add(r["id"])
+    return dict(listed=listed, found=found, path=slugs(found), boards={board: len(ids) for board, ids in at.items()})
+
+
+def search_sectors(shared):
+    """The sectors for the search page's script, A to Z in the page's language: code in the index, address and name."""
+    return {"year": shared["listed"]["year"], "sectors": [{"c": CODES[name], "s": shared["path"][name], "n": _(name)}
+                                                          for name in sorted(shared["found"], key=lambda name: alpha(_(name)))]}
+
+
 def render(site, listing):
     """Adds the guide's card to ``listing`` and returns the slugs under /guides/ for the sitemap."""
-    if not DATA.exists():
-        return []
-    listed = json.loads(DATA.read_text(encoding="utf-8"))
-    found = sectors(site.schools, listed)
-    path = slugs(found)
+    listed, found, path = (site.shsm[k] for k in ("listed", "found", "path"))
     title = _("Specialist High Skills Major (SHSM)")
     desc = _("Find the Ontario high schools that list a Specialist High Skills Major in each career sector, by school board or nearest first.")
     guides = list(listing)

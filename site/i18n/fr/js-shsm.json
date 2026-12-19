@@ -1,4 +1,8 @@
 {
+  "Sector": "Secteur",
+  "Any sector": "Tous les secteurs",
+  "Ask the school whether the program is running and has room.": "Demandez à l’école si le programme est offert actuellement et s’il reste des places.",
+  "Every school on the {year} {sector} list": "Toutes les écoles de la liste {year} : {sector}",
   "Showing {n} of {total} sectors": "Secteurs affichés : {n} sur {total}",
   "No sector matches that.": "Aucun secteur ne correspond.",
   "That school board has no SHSM on the list. Showing every sector.": "Ce conseil scolaire n’a aucune MHS dans la liste. Tous les secteurs sont affichés.",

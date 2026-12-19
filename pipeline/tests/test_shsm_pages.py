@@ -10,7 +10,7 @@ from collections import Counter
 
 import pytest
 
-from pipeline import config
+from pipeline import config, shsm_sectors
 
 sys.path.insert(0, str(config.ROOT / "site"))
 import shsm  # noqa: E402
@@ -100,5 +100,67 @@ def test_french_says_listed_where_english_does():
     """The file proves a school is on the list, not that it offers the program now. Only the years running may say "offert"."""
     for name in ("shsm.json", "js-shsm.json"):
         for en, fr in json.loads((config.ROOT / "site" / "i18n" / "fr" / name).read_text(encoding="utf-8")).items():
-            if not en.startswith(("running ", "The years are", "<strong>Ask")):
+            if not en.startswith(("running ", "The years are", "<strong>Ask", "Ask the school")):
                 assert not re.search(r"\boffr|\boffert", fr), fr
+
+
+def test_an_unknown_sector_stops_the_build():
+    codes = list(shsm_sectors.CODES.values())
+    assert len(set(codes)) == len(codes) and all(re.fullmatch(r"[a-z]{2}", c) for c in codes)
+    shsm_sectors.check(["Sports", "Mining"])
+    with pytest.raises(SystemExit, match="Space Mining"):
+        shsm_sectors.check(["Sports", "Space Mining"])
+    with pytest.raises(SystemExit, match="Space Mining"):
+        shsm_sectors.encode(["Space Mining"])
+
+
+def test_the_search_index_names_each_school_s_sectors(pairs):
+    want = {}
+    for number, sector, linked in pairs:
+        if linked:
+            want.setdefault(number, set()).add(sector)
+    names = {code: name for name, code in shsm_sectors.CODES.items()}
+    order = list(names)
+    files = [DATA / "schools-index.json", DIST / "data" / "schools-index.json"]  # the built one gets the boards' own lists added
+    for f in files:
+        if not f.exists():
+            continue
+        seen = {}
+        for r in json.loads(f.read_text(encoding="utf-8")):
+            assert ("ss" in r) == ("sh" in r) == (r["id"] in want), r["id"]
+            if "ss" in r:
+                codes = r["ss"].split(",")
+                assert codes == sorted(codes, key=order.index) and r["sh"] == len(codes) == len(want[r["id"]]), r["id"]
+                seen[r["id"]] = {names[c] for c in codes}
+        assert seen == want
+
+
+@pytest.mark.parametrize("lang", ["", "fr/"])
+def test_school_and_board_pages_link_to_the_guide(lang, pairs):
+    hub = DIST / lang / "guides" / "shsm"
+    if not (hub / "index.html").exists():
+        pytest.skip("build the site first")
+    pre = f"/{lang}guides/shsm/"
+    built = {p.parent.name for p in hub.glob("*/index.html")}
+    want = {}
+    for number, sector, linked in pairs:
+        want.setdefault(number, set()).add(shsm.slugs([sector])[sector])
+    for f in (DIST / lang / "school").glob("*/index.html"):
+        links = re.findall(rf'<a class="chip-static" href="{pre}([a-z0-9-]+)/">', f.read_text(encoding="utf-8"))
+        assert len(links) == len(set(links)) and set(links) == want.get(f.parent.name, set()), f.parent.name
+        assert set(links) <= built
+    # the schools the guide's own pages put under each board, whatever sector
+    at = {}
+    for slug in built:
+        page = (hub / slug / "index.html").read_text(encoding="utf-8")
+        for block in page.split('<div class="city-group" data-board="')[1:]:
+            at.setdefault(block.split('"', 1)[0], set()).update(re.findall(r'<li data-school="([^"]+)"', block))
+    options = set(re.findall(r'<option value="([^"]+)"', re.search(r"<select data-shsm-board.*?</select>", (hub / "index.html").read_text(encoding="utf-8"), re.S)[0]))
+    boards = {}
+    for f in (DIST / lang / "board").glob("*/index.html"):
+        found = re.findall(rf'<a href="{pre}\?board=([^"]+)">(\d+) ', f.read_text(encoding="utf-8"))
+        assert len(found) <= 1, f.parent.name
+        if found:
+            assert found[0][0] == f.parent.name
+            boards[f.parent.name] = int(found[0][1])
+    assert boards == {k: len(v) for k, v in at.items()} and set(boards) == options

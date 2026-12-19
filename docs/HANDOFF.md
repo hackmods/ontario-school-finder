@@ -31,6 +31,8 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 - The "red seal" detail in the map's SHSM note needs a person to read the Ministry's page, because ontario.ca refuses automated reading.
 - `site/explorer.py` sorts accented names after Z on French pages. `site/shsm.py` has an accent-free sort to copy.
 - The map credit says "Data from" in English on French pages.
+- When the Ministry adds or renames a sector, add its code to `pipeline/shsm_sectors.py` and its French name to `site/i18n/fr/`.
+- At 320 px, the French Toronto DSB page is 4 px too wide because of the button that finds which school serves an address. It was like that before this work.
 
 ## Postsecondary releases · December 18, 2026
 
