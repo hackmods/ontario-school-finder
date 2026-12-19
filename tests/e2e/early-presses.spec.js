@@ -1,4 +1,4 @@
-// Owner request 2026-12-19, after the map (map-early.spec.js): buttons on board, guide and home pages also show before the
+// Owner request 2026-12-19, after the map (map-early.spec.js): buttons on board, guide, home and search pages also show before the
 // scripts that run them have loaded, and a press in that gap was lost. These tests hold those scripts back on purpose.
 const { test, expect } = require("@playwright/test");
 
@@ -116,4 +116,40 @@ test("'Use my location' pressed early lists the nearest schools", async ({ page,
   release();
   await expect(page.locator("[data-near-results]")).toBeVisible();
   await expect(page.locator("[data-near-list] > *")).toHaveCount(12);
+});
+
+for (const [pre, nearest] of [["", "Schools nearest to you"], ["/fr", null]]) {
+  test(`${pre || "/en"}: 'Use my location' pressed early on the search page lists the nearest schools`, async ({ page, context }) => {
+    await context.grantPermissions(["geolocation"]);
+    await context.setGeolocation({ latitude: 45.4215, longitude: -75.6972 }); // Ottawa
+    const release = await openEarly(page, `${pre}/search/`, "search-page");
+    await page.locator("[data-near-me]").click();
+    await expect(page.locator(".results-list")).toHaveCount(0);
+    release();
+    await expect(page.locator(".results-list .list li").first()).toBeVisible();
+    if (nearest) await expect(page.locator("[data-results] h2").first()).toHaveText(nearest);
+    await expect(page.locator("[data-early], [data-pressed]")).toHaveCount(0);
+  });
+}
+
+test("on a search already under way, an early 'Use my location' comes after it, so the search never replaces it", async ({ page, context }) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 45.4215, longitude: -75.6972 }); // Ottawa
+  // the page's own search needs the list of boards and the location doesn't: a slow list would let the search finish last
+  let boards = 0;
+  await page.route(/\/data\/boards-index\.json/, async (route) => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.continue();
+    boards++;
+  });
+  const release = await openEarly(page, "/search/?q=Toronto", "search-page");
+  await page.locator("[data-near-me]").click();
+  release();
+  const heading = page.locator("[data-results] .toolbar h2");
+  await expect.poll(() => boards).toBeGreaterThan(0);
+  await expect(heading).toHaveText("Schools nearest to you");
+  await page.waitForTimeout(1000); // and it stays: nothing arrives later to replace it
+  await expect(heading).toHaveText("Schools nearest to you");
+  await expect(page).toHaveURL(/\/search\/$/);
+  await expect(page.locator("#sq")).toHaveValue("");
 });

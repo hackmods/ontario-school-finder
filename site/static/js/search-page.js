@@ -1,6 +1,6 @@
 // /search/ page: full results with filters, "near me", and address search: placed on this site from the address index
 // (address-search.js); only what the index can't place goes to the NRCan Geolocation Service.
-import { qs, qsa, esc, icon, loadIndex, loadBoards, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG, levelMatches } from "./lib.js";
+import { qs, qsa, esc, icon, loadIndex, loadBoards, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
 import { searchAll, looksLikeAddress, inDefaultSearch } from "./search.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
@@ -420,4 +420,6 @@ qs("[data-near-me]")?.addEventListener("click", async (e) => {
   }
 });
 
-run();
+// "Use my location" pressed before this script loaded: it waits for the page's own search, whose results would replace it
+const early = earlyPress(qs(".search-actions"));
+run().finally(() => early?.click());
