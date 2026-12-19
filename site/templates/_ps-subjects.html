@@ -1,0 +1,59 @@
+{#- Shared by the university field pages (ps-universities.html) and the subject pages (ps-subjects.html). -#}
+{% from "_academic-link.html" import academic_link %}
+{% from "_icons.html" import icon %}
+
+{% macro list_search(id, label) %}
+<div class="list-filter" hidden data-filter-controls>
+  <div class="search search-sm"><div class="search-box">
+    {{ icon("search", "lead") }}
+    <label class="visually-hidden" for="{{ id }}">{{ label }}</label>
+    <input id="{{ id }}" type="search" placeholder="{{ label }}" autocomplete="off" data-filter-input>
+  </div></div>
+  <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No matches. Try another search.') }}"></span>
+</div>
+{% endmacro %}
+
+{% macro headcount(count, year) -%}
+  {%- if count.n is none %}{{ _("Fewer than 10 students in {year}", year=year) }}
+  {%- elif count.note == "at_least" %}{{ _("At least {n} students in {year}", n=count.n|num, year=year) }}
+  {%- else %}{{ _("{n} students in {year}", n=count.n|num, year=year) }}{% endif -%}
+{%- endmacro %}
+
+{% macro residents(count, year) -%}
+  {%- if count.n is none %}{{ _("Fewer than 10 residents and fellows in {year}", year=year) }}
+  {%- elif count.note == "at_least" %}{{ _("At least {n} residents and fellows in {year}", n=count.n|num, year=year) }}
+  {%- else %}{{ _("{n} residents and fellows in {year}", n=count.n|num, year=year) }}{% endif -%}
+{%- endmacro %}
+
+{#- residency: leaves out a link labelled "Undergraduate programs", which says nothing about medical residents. -#}
+{% macro university_links(inst, residency=false) %}
+<div class="chips">
+  {% if not (residency and inst.academic_resource and inst.academic_resource.kind == "programs") %}{{ academic_link(inst) }}{% endif %}
+  {% if inst.admissions_url %}<a class="chip" href="{{ inst.admissions_url }}">{{ _("Admissions") }}</a>{% else %}<a class="chip" href="{{ inst.website }}">{{ _("University website") }}</a>{% endif %}
+</div>
+{% endmacro %}
+
+{#- Subjects as rows: a search box once the list is long, and only the first rows on a phone until it is opened. -#}
+{% macro subject_list(rows, id, limit, show_field=false) %}
+{% set long = rows|length > 12 %}
+<div{% if long %} data-filter{% endif %}>
+  {% if long %}{{ list_search(id, _("Find a subject or code")) }}{% endif %}
+  <div{% if long %} data-filter-group data-filter-limit="{{ limit }}" data-filter-limit-media="(max-width: 640px)"{% endif %}>
+    <ul class="tiles pg-results">
+    {% for s in rows %}
+      <li data-subject="{{ s.code }}"{% if long %} data-filter-item="{{ s.terms }}"{% endif %}>
+        <a class="row-link" href="{{ u(s.href) }}"><span class="main">
+          <span class="t">{{ s.title|wbr_slash }}</span>
+          <span class="s">{% if show_field %}{{ s.field|wbr_slash }} · {% endif %}{{ _("CIP") }}&nbsp;{{ s.code }} · {% if not s.only %}{{ _("{n} universities", n=s.n) }}{% elif s.hidden %}{{ _("{name} · Fewer than 10 students: {others}", name=s.only, others=s.hidden|join(", ")) }}{% else %}{{ s.only }}{% endif %}</span>
+        </span>{{ icon("arrow", "chev") }}</a>
+      </li>
+    {% endfor %}
+    </ul>
+    {% if long %}<button class="btn btn-sm apib-more" type="button" data-filter-more hidden>{{ _("Show all {n} subjects", n=rows|length) }}</button>{% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro source_line(source, year) %}
+<p class="small muted">{{ _h('Source: <a href="{url}">{title}</a>', url=source.landing, title=source.title) }} · {{ year }} · <a href="{{ source.licence_url }}">{{ _(source.licence) }}</a></p>
+{% endmacro %}

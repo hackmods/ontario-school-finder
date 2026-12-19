@@ -53,7 +53,7 @@
       <ul>
         <li><label class="layer-toggle"><input type="checkbox" data-campuses="c"><span class="lab"><span class="sw-dot sw-campus" style="display:inline-block;vertical-align:-2px;margin:0 6px 0 0"></span>{{ _("Public college campuses") }}</span><span class="muted small" data-campus-count="c"></span></label></li>
         <li><label class="layer-toggle"><input type="checkbox" data-campuses="u"><span class="lab"><span class="sw-dot sw-campus sw-campus-u" style="display:inline-block;vertical-align:-2px;margin:0 6px 0 0"></span>{{ _("Public university campuses") }}</span><span class="muted small" data-campus-count="u"></span></label></li>
-        <li class="off"><label class="layer-toggle" style="cursor:default"><input type="checkbox" disabled><span><span class="lab">{{ _("Indigenous Institutes") }}</span><span class="exp" style="display:block">{{ _("Not listed on this site yet.") }}</span></span><span></span></label></li>
+        <li><div class="layer-toggle" style="cursor:default"><span></span><span><a class="lab" href="{{ u('/postsecondary/other-pathways/indigenous-institutes/') }}">{{ _("Indigenous Institutes") }}</a><span class="exp" style="display:block">{{ _("Listed on this site, but not on the map yet.") }}</span></span><span></span></div></li>
       </ul>
       <p class="small muted" style="margin:4px 0 12px">{{ _("Campuses with a confirmed address only. They are not schools and are never counted with them.") }} <a href="{{ u('/colleges-universities/') }}">{{ _("The list") }}</a></p>
       <h3>{{ _("Areas (choose one)") }}</h3>

@@ -152,11 +152,13 @@ def for_college(data: dict, programs: list[dict], titles: dict) -> dict | None:
             continue
         if len(lines) == LINES:
             break
-        creds: dict[str, int] = {}
+        # counted by Statistics Canada's category: diplomas and advanced diplomas share one, and apart each can lose to a smaller category
+        quals: dict[int, int] = {}
         for p in fam[code]:
-            creds[p["credential"]] = creds.get(p["credential"], 0) + 1
-        best = sorted(creds, key=lambda c: (-creds[c], CRED_QUAL.get(c, 99)))[0]
-        lines.append(_line(data, code, CRED_QUAL[best], {"programs": len(fam[code]), "of_programs": len(rows), "credential_programs": creds[best]}, titles[code]))
+            q = CRED_QUAL[p["credential"]]
+            quals[q] = quals.get(q, 0) + 1
+        best = min(quals, key=lambda q: (-quals[q], q))
+        lines.append(_line(data, code, best, {"programs": len(fam[code]), "of_programs": len(rows), "credential_programs": quals[best]}, titles[code]))
     return {"basis": "programs", "lines": lines, "skipped": skipped} if lines else None
 
 

@@ -1,0 +1,26 @@
+{# Shared by the SHSM guide and its sector pages. #}
+{%- from "_icons.html" import icon -%}
+{% macro caution(year) %}
+<div class="note">{{ icon("info") }}<div><p>{{ _h("<strong>Ask the school first.</strong> This list is for {year}. Ask whether the program is running now and has room.", year=year) }}</p></div></div>
+{% endmacro %}
+
+{# the same control on both pages, so a board picked on one carries to the other as ?board= #}
+{% macro board_select(boards) %}
+<label class="sel shsm-board"><span>{{ _("School board") }}</span><select data-shsm-board autocomplete="off">
+  <option value="">{{ _("All boards") }}</option>
+  {% for number, name in boards %}<option value="{{ number }}">{{ name }}</option>{% endfor %}
+</select></label>
+{% endmacro %}
+
+{% macro sources(source, listed) %}
+<section class="block" aria-labelledby="sources"><div class="wrap">
+  <h2 id="sources">{{ _("Sources") }}</h2>
+  <ul class="guide-sources">
+    <li><a href="{{ source.landing }}" rel="noopener">{{ _("Specialist High Skills Major (SHSM) program list") }}</a> <span class="muted">· {{ _("{year} school year. Ontario Ministry of Education, Open Government Licence – Ontario, downloaded {date}", year=listed.year, date=source.retrieved|long_date) }}</span></li>
+  </ul>
+  <p class="small muted" style="max-width:72ch">{{ _("The list has {rows} programs at {schools} schools.", rows=listed.rows|num, schools=listed.schools|num) }}
+    {%- if listed.unmatched|length == 1 %} {{ _("1 of those schools isn’t in the Ministry’s school list this site uses. It is named here without a link.") }}
+    {%- elif listed.unmatched %} {{ _("{n} of those schools aren’t in the Ministry’s school list this site uses. They are named here without a link.", n=listed.unmatched|length) }}{% endif %}
+    {{ _h('If something here is wrong, <a href="{url}">tell us</a>.', url=u('/corrections/')) }}</p>
+</div></section>
+{% endmacro %}

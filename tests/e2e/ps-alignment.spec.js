@@ -88,7 +88,7 @@ for (const lang of ["", "/fr"]) {
     await page.evaluate(() => document.fonts.ready);
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
-      await checkRows(page.locator("[data-university]"), [".tnum", ".chips"]);
+      await checkRows(page.locator("[data-university]:visible"), ["[data-level-count]:not([hidden])", ".chips"]);
     }
   });
 }

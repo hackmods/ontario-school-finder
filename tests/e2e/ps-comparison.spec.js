@@ -258,3 +258,45 @@ test("approval mode uses saved IDs, ignores stored labels and distinguishes the 
   await selected(page, [approvalIds[0], approvalIds[2]]);
   await expect(page.locator("#cmp-approval-note")).toContainText("Approval does not confirm delivery");
 });
+
+for (const lang of ["", "/fr"]) {
+  test("the school compare tray stays off postsecondary pages and comes back on a school page " + (lang || "en"), async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(lang + "/school/456110/");
+    await page.evaluate(() => localStorage.setItem("osf-compare", JSON.stringify([{ id: "456110", name: "Prince Philip Public School" }])));
+    const tray = page.locator("[data-compare-tray]");
+    for (const path of [route, "/college/niagara-college/", "/university/york-university/", "/colleges-universities/programs/" + approvalIds[0] + "/", "/colleges-universities/", "/colleges-universities/programs/", "/postsecondary/"]) {
+      await page.goto(lang + path);
+      await expect(page.locator("[data-compare-count]").first()).toHaveText("1"); // app.js has run and the school is still saved
+      await expect(tray).toBeHidden();
+      await expect(page.locator("body")).not.toHaveClass(/has-tray/);
+      // no fixed element lies over a button, wherever the page is scrolled to bring that button to the bottom edge
+      const covered = await page.evaluate(() => {
+        const fixed = [...document.querySelectorAll("body *")].filter((el) => getComputedStyle(el).position === "fixed" && el.checkVisibility({ visibilityProperty: true }));
+        return [...document.querySelectorAll("main button, main .btn")].filter((b) => b.checkVisibility({ visibilityProperty: true })).filter((b) => {
+          b.scrollIntoView({ block: "end", behavior: "instant" });
+          const r = b.getBoundingClientRect();
+          return fixed.some((el) => {
+            const q = el.getBoundingClientRect();
+            return !el.contains(b) && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top;
+          });
+        }).map((b) => b.outerHTML.slice(0, 120));
+      });
+      expect(covered, path).toEqual([]);
+    }
+    await page.goto(lang + "/school/456110/");
+    await expect(tray).toBeVisible();
+    await expect(page.locator("body")).toHaveClass(/has-tray/);
+  });
+}
+
+test("every postsecondary page has a page kind the tray rule knows", async ({ request }) => {
+  const xml = await (await request.get("/sitemaps/program-browse-en.xml")).text();
+  const paths = [...xml.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  // one page per route family (/postsecondary/<family>/<page>): the hundreds of field pages share one template
+  const families = [...new Map(paths.map((p) => [p.split("/").slice(0, 3).join("/") + (p.split("/").length > 4), p])).values()];
+  expect(families.length).toBeGreaterThan(15);
+  for (const path of [...families, "/postsecondary/shortlist/", "/colleges-universities/", "/colleges-universities/programs/"]) {
+    expect(await (await request.get(path)).text(), path).toMatch(/<body class="page-(ps-|post-secondary)/);
+  }
+});

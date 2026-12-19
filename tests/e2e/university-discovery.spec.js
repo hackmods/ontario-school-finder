@@ -15,6 +15,9 @@ for (const lang of ["", "/fr"]) {
     await page.goto(index);
     await expect(page.locator("[data-university]")).toHaveCount(universities.length);
     await expect(page.locator('a[href$="/fields/89/"]')).toHaveCount(0);
+    // a university in the non-degree list links to its records; the others say nothing about it
+    await expect(page.locator('[data-university] a[href*="' + classified + '#"]')).toHaveCount(universities.filter((u) => u.non_degree.length).length);
+    await expect(page.locator("main")).not.toContainText(lang ? "Absente de la liste" : "Outside the non-degree list");
     await page.locator("#field-q").fill("genie");
     await expect(page.locator('main a[href="' + field + '"]')).toBeVisible();
     await expect(page.locator('.pg-results li[hidden]').first()).toBeAttached();
@@ -22,7 +25,7 @@ for (const lang of ["", "/fr"]) {
     await expect(page.locator("[data-university]")).toHaveCount(matches.length);
     for (const uni of matches) {
       const row = uni.detail.fields.find((f) => f.code === code);
-      const value = page.locator('[data-university="' + uni.id + '"] .tnum');
+      const value = page.locator('[data-university="' + uni.id + '"] [data-level-count=""] .tnum');
       const text = (await value.innerText()).replace(/[\s,]/g, "");
       expect(text).toContain(String(row.n) + (lang ? "étudiantsen" : "studentsin") + uni.detail.year);
       expect(/^(Aumoins|Atleast)/.test(text)).toBe(row.note === "at_least");
@@ -30,7 +33,7 @@ for (const lang of ["", "/fr"]) {
     }
     await page.locator("#university-q").fill("unmatched-student-query");
     await expect(page.locator("[data-university]:visible")).toHaveCount(0);
-    await expect(page.locator("[data-filter-status]")).not.toBeEmpty();
+    await expect(page.locator("#institutions [data-filter-status]")).not.toBeEmpty();
     await page.locator("#university-q").fill("waterloo");
     const card = page.locator("[data-university]:visible");
     await expect(card).toHaveCount(1);

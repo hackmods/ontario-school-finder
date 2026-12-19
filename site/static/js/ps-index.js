@@ -87,7 +87,8 @@ if (controls) {
         }
         pressed("near");
         apply("near");
-        status.textContent = t("Nearest first, as the crow flies to each one’s closest campus on the map. An institution with no campus on the map yet comes last.");
+        status.textContent = t("Nearest first, as the crow flies to each one’s closest campus on the map. An institution with no campus on the map yet comes last.")
+          + (root.querySelector("#institutes") ? ` ${t("Indigenous Institutes are not on the map yet, so they stay A to Z.")}` : "");
       } else {
         pressed("az");
         apply("az");

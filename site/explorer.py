@@ -6,9 +6,12 @@ import unicodedata
 
 import display
 import partner_routes
+import ps_earnings_view
 import ps_labour
 import ps_paths
+import ps_program_search
 import ps_research
+import ps_subjects_pages
 import i18n
 from i18n import _
 from pipeline.ps_discovery import discoverable
@@ -81,6 +84,7 @@ def university_pages(site, hub, paths):
     subjects = sorted(groups.values(), key=lambda g: alpha(g["title"]))
     for group in subjects:
         group["members"].sort(key=lambda x: alpha(x["name"]))
+    ps_subjects_pages.extend_fields(site, subjects)
     coverage = dict(universities=len(universities), fields=len(groups), programs=len(programs),
                     years=sorted({u["year"] for u in universities if u["count"]}),
                     listed=sum(bool(u["inst"]["non_degree"]) for u in universities))
@@ -103,6 +107,7 @@ def university_pages(site, hub, paths):
         record[lang] = _("University field · {field}", field=group["title"])
         page(group["path"], group["title"], _("Ontario universities with reported enrolment in {field}.", field=group["title"]),
              group=group, universities=group["members"])
+    ps_subjects_pages.render(site, (hub, HUB), (title, UNIVERSITIES), paths, subjects)
     page(NON_DEGREE, nd_title, _("Ontario lists selected programs that universities identified for classification. Ask the university about dates, location and admission."),
          programs=programs, universities=[u for u in universities if u["inst"]["non_degree"]])
     return coverage
@@ -234,6 +239,7 @@ def render(site, output_dir=None):
     cards = [
         ("building", _("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
         ("book", _("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
+        ("search", _("Find a university subject"), _("Search subjects by name or code to see which universities reported students."), ps_subjects_pages.ROOT),
         ("layers", credential_title, _("Explore certificates, diplomas and degrees."), CREDENTIALS),
         ("map", _("Explore careers"), _("Follow nursing and electrician pathways and check local wages."), ps_paths.CAREERS),
         ("school", _("More ways to study"), _("Explore Indigenous Institutes, career colleges and short courses."), ps_paths.OTHER),
@@ -297,6 +303,7 @@ def render(site, output_dir=None):
                      _("Approved college programs in Ontario · {title}", title=title), heading=heading, group=g,
                      items=items[start:start + PAGE_SIZE], pages=pages, current=index + 1)
 
+    earnings, searches = ps_earnings_view.for_approvals(site), ps_program_search.load(site.ps)
     for p in approvals:
         paths["college-programs"].append(p["path"])
         same = by_cip[p["cip"]]
@@ -307,7 +314,8 @@ def render(site, output_dir=None):
              sector="college", institution=inst["id"])
         page(p["path"], label, "ps-approval", "ps-approval.html", [(hub, HUB), (search, PROGRAMS), (p["title"], None)],
              _("{program} at {college}. Check the credential, field and approval record with the college.", program=p["title"], college=p["college"]),
-             p=p, inst=inst, related=related, label=label, career=related_careers.get(p["approval_id"]))
+             p=p, inst=inst, related=related, label=label, career=related_careers.get(p["approval_id"]),
+             earn=earnings.get((p["credential"], p["cip"][:2])), program_search=ps_program_search.link(searches.get(inst["id"]), p, lang))
     for row in data["retired"]:
         inst = site.ps[row["college_id"]]
         path = PROGRAMS + row["approval_id"] + "/"

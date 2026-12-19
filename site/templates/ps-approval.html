@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
+{% from "_ps-earnings.html" import earnings_line, earnings_scope %}
 {% block head %}{% if last %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
 {% block main %}
 <div class="page-head"><div class="wrap">
@@ -18,9 +19,12 @@
     <div class="card">
       <p class="eyebrow">{{ _("Ministry approval list · {date}", date=date) }}</p>
       {% set intake = intakes|selectattr("approval", "defined")|selectattr("approval", "equalto", p.approval_id)|first %}
-      <h2>{{ _("Approved · current intake unverified") }}</h2>
-      <p>{{ _("The college can offer this program. Ask which campuses teach it, how it is delivered, what it costs and whether applications are open.") }}</p>
+      <h2>{{ _("Approved by the Ministry") }}</h2>
+      <p>{{ _("Ask the college whether it’s taking students this year.") }}</p>
       <div class="ps-save"><a class="btn btn-primary" href="{{ inst.admissions_url or inst.website }}">{{ _("Check with the college") }}{{ icon("ext") }}</a>
+      {% if program_search %}<a class="btn btn-wrap" data-program-search href="{{ program_search.url }}" rel="noopener">{{ _("Find this program on the college’s site") if program_search.kind == "program" else _("Search the college’s site") }}{{ icon("ext") }}</a>
+      <span class="small muted">{{ _("The college may use a slightly different name.") }}</span>{% endif %}</div>
+      <div class="ps-save">
       {% if intake %}<a href="{{ u('/postsecondary/intakes/') }}#{{ intake.id }}">{{ _("Program intakes and requirements") }} · {{ intake.term }}</a>{% endif %}
       <a href="{{ u('/postsecondary/dates/') }}?{% if intake %}offering={{ intake.id }}{% else %}institution={{ inst.id }}{% endif %}">{{ _("Postsecondary application dates") }}</a>
       <a href="{{ u('/postsecondary/costs/') }}?institution={{ inst.id }}">{{ _("Costs and aid planner") }}</a>
@@ -35,6 +39,16 @@
     </dl>
   </div>
   {% if career %}<p><a href="{{ u(career.path) }}">{{ _("Explore careers") }} · {{ career.title }}</a></p>{% endif %}
+  {% if earn %}
+  <div data-outcome="earnings" style="margin-bottom:28px">
+    <h2 id="earnings">{{ _("What graduates in this field earn") }}</h2>
+    {% if earn.median is not none %}<p class="block-intro"><span class="badge badge-wrap">{{ _("All Ontario graduates in this field, not this program") }}</span></p>{% endif %}
+    <ul class="ps-earn"><li>
+      {{ earnings_line(earn, earn, earn.landing) }}
+      {% if earn.median is not none %}<p class="small muted" style="margin:4px 0 0">{{ earnings_scope(earn) }} {{ _("This site matched the program’s credential and field to Statistics Canada’s categories.") }}</p>{% endif %}
+    </li></ul>
+  </div>
+  {% endif %}
   {% if related %}
   <h2>{{ _("Other approvals in this field") }}</h2>
   <p class="muted">{{ _("Examples with the same CIP code, in alphabetical order.") }} <a href="{{ u(p.family.path) }}">{{ p.family.title|wbr_slash }}</a></p>
