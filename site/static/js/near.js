@@ -36,6 +36,9 @@ function showFailure(statusEl, key) {
 }
 
 /** The browser's position as [lon, lat]; the reason shows in statusEl when there is none. */
+/** Roughly: the box around the province, so a point just across a border can count as inside. */
+export const inOntario = (at) => at[1] > 41.6 && at[1] < 57 && at[0] > -95.2 && at[0] < -74.3;
+
 export function position(statusEl) {
   return new Promise((resolve, reject) => {
     if (!("geolocation" in navigator)) {
@@ -50,8 +53,7 @@ export function position(statusEl) {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const at = [pos.coords.longitude, pos.coords.latitude];
-        const inOntario = at[1] > 41.6 && at[1] < 57 && at[0] > -95.2 && at[0] < -74.3;
-        statusEl && (statusEl.textContent = inOntario ? t("Showing the schools closest to you.") : t("You seem to be outside Ontario, so these are the closest Ontario schools."));
+        statusEl && (statusEl.textContent = inOntario(at) ? t("Showing the schools closest to you.") : t("You seem to be outside Ontario, so these are the closest Ontario schools."));
         resolve(at);
       },
       (err) => {

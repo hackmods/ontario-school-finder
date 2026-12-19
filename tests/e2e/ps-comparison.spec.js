@@ -188,7 +188,7 @@ test("bad IDs and incompatible survey results never produce spurious values", as
   await expect(page.locator("#cmp-status")).toContainText("left out");
   await expect(page.locator("[data-outcomes]")).toContainText("Unavailable");
   await page.goto(route + "?institutions=nosm-university,carleton-university");
-  await expect(page.locator("#cmp-results")).toContainText("omitted");
+  await expect(page.locator("#cmp-results")).toContainText("Some outcomes are left out because");
   await expect(page.locator("[data-outcomes]")).toHaveCount(0);
   await page.goto(route + "?institutions=niagara-college&approvals=approval-003514");
   await expect(page.locator("#cmp-status")).toContainText("Use one list");
@@ -385,7 +385,7 @@ for (const lang of ["", "/fr"]) {
     expect(squash(osap.cells[0].text)).toBe(lang ? "0 %" : "0%");
     expect(osap.cells[2].text).toBe(gap);
     for (const c of rows.flatMap((r) => r.cells)) expect(squash(c.text)).not.toMatch(/^([-—–]|null|NaN|undefined|)$/);
-    await expect(page.locator("[data-figures]")).toContainText(lang ? "Certains chiffres sont omis" : "Some figures are left out");
+    await expect(page.locator("[data-figures]")).toContainText(lang ? "n’est pas le même pour tous les choix" : "isn’t the same for every choice");
     await expect(page.locator("[data-figures]")).toContainText(lang ? "les résidents et les boursiers" : "residents and fellows");
     await page.goto(lang + route + "?institutions=nosm-university,nipissing-university");
     rows = await figureRows(page);

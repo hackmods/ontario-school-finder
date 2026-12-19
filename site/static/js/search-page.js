@@ -61,12 +61,12 @@ function keep(key, value) {
   history.replaceState(null, "", `${location.pathname}${p.toString() ? `?${p}` : ""}`);
 }
 
-// The 60 schools nearest to a point. A chosen sector picks first: few schools have any one sector, so the nearest 60 of
-// every kind can hold none, though one is a little farther away.
+// The 60 schools nearest to a point. With a sector chosen, the filters pick first: few schools have any one sector, so the
+// nearest 60 of every kind can hold none, though one is a little farther away.
 const NEAR = 60;
 function closest() {
   if (!everyone) return;
-  base = (filters.sector === "all" ? everyone : everyone.filter((r) => hasSector(r, filters.sector))).slice(0, NEAR);
+  base = (filters.sector === "all" ? everyone : applyFilters(everyone, { withFN: true, withUnknown: true })).slice(0, NEAR);
   distances = new Map(base.map((r) => [r.id, r.d]));
 }
 
@@ -75,11 +75,11 @@ function around(rows, at) {
   closest();
 }
 
-function applyFilters(rows, { withFN = false, anySector = false } = {}) {
+function applyFilters(rows, { withFN = false, anySector = false, withUnknown = false } = {}) {
   return rows.filter(
     (r) => (withFN || fnShown(r)) && levelMatches(filters.level, r.l) && (filters.lang === "all" || r.lang === filters.lang) && (filters.sys === "all" || r.sys === filters.sys) && (filters.prog === "all" || PROGRAMS[filters.prog](r))
       && (anySector || filters.sector === "all" || hasSector(r, filters.sector))
-      && (gradeState(r) === "yes" || (showUnknownGrades && gradeState(r) === "unknown")),
+      && (gradeState(r) === "yes" || ((showUnknownGrades || withUnknown) && gradeState(r) === "unknown")),
   );
 }
 
@@ -129,6 +129,7 @@ function unknownBtn(n) {
 }
 
 function render(extraTop = "") {
+  closest();
   const rows = sorted(applyFilters(base));
   const unknown = filters.grade === "all" ? 0 : base.filter((r) => gradeState(r) === "unknown").length;
   // how many First Nation schools the other filters would show, for the note that offers them
@@ -136,7 +137,9 @@ function render(extraTop = "") {
   const fnNote = fnHidden ? `<p class="small muted" style="margin:0">${fnHidden === 1 ? t("1 First Nation school also matches. First Nation schools are left out of search unless you ask for them.") : t("{n} First Nation schools also match. First Nation schools are left out of search unless you ask for them.", { n: num(fnHidden) })} <button class="linkish" type="button" data-fn>${fnHidden === 1 ? t("Show it") : t("Show them")}</button></p>`
     : includeFN && filters.sys === "all" && base.some((r) => !inDefaultSearch(r)) ? `<p class="small muted" style="margin:0">${t("First Nation schools are included.")} <button class="linkish" type="button" data-fn>${t("Leave them out")}</button></p>` : "";
   const gradeNote = filters.grade === "all" ? "" : `<p class="small muted" style="margin:0">${t("Showing schools whose Ministry grade range includes {grade}. Check with the school: grades can change, and a program may start in a later grade.", { grade: esc(t(gradeName(filters.grade)).toLowerCase()) })}${unknown ? ` ${unknownNote(unknown)} <button class="linkish" type="button" data-unknown>${unknownBtn(unknown)}</button>` : ""}</p>`;
-  const sysOpts = [["all", t("All systems")], ...Object.entries(SYSTEMS).filter(([k]) => base.some((r) => r.sys === k)).map(([k, v]) => [k, t(v)])];
+  // the schools the language and system buttons speak for; a button in use is always shown
+  const pool = everyone && filters.sector !== "all" ? everyone.filter((r) => hasSector(r, filters.sector)) : base;
+  const sysOpts = [["all", t("All systems")], ...Object.entries(SYSTEMS).filter(([k]) => k === filters.sys || pool.some((r) => r.sys === k)).map(([k, v]) => [k, t(v)])];
   const progOpts = [["all", t("All programs")], ["fi", t("French Immersion")], ["ef", t("Extended French")], ["sh", t("Specialist High Skills Major")], ["ap", t("Advanced Placement (AP)")], ["ib", t("International Baccalaureate (IB)")], ["cc", t("Child care in the building")], ["ba", t("Before- or after-school care")], ["eo", t("EarlyON in the building")]].filter(([k]) => k === "all" || k === filters.prog || base.some((r) => PROGRAMS[k](r)));
   const sector = SHSM.sectors.find((x) => x.c === filters.sector);
   const sectorNote = sector ? `<p class="small muted" style="margin:0" data-sector-note>${t("Ask the school whether the program is running and has room.")} <a href="${u(`/guides/shsm/${sector.s}/`)}">${t("Every school on the {year} {sector} list", { year: SHSM.year, sector: esc(sector.n) })}</a></p>` : "";
@@ -144,7 +147,7 @@ function render(extraTop = "") {
     ${base.length ? `<div class="toolbar"><h2 style="margin:0;font-size:1.25rem">${heading}</h2><span class="results-count" data-count>${rows.length === 1 ? t("1 school") : t("{n} schools", { n: num(rows.length) })}</span></div>
     <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:14px">
       ${chipGroup("level", t("Level"), [["all", t("All levels")], ["E", t("Elementary")], ["S", t("Secondary")]])}
-      ${base.some((r) => r.lang === "F") ? chipGroup("lang", t("Language"), [["all", t("English and French")], ["E", t("English")], ["F", t("French")]]) : ""}
+      ${filters.lang !== "all" || pool.some((r) => r.lang === "F") ? chipGroup("lang", t("Language"), [["all", t("English and French")], ["E", t("English")], ["F", t("French")]]) : ""}
       ${sysOpts.length > 2 ? chipGroup("sys", t("System"), sysOpts) : ""}
       ${progOpts.length > 1 ? chipGroup("prog", t("Programs"), progOpts) : ""}
       <div class="sel-row">${sectorSelect()}${gradeSelect()}${sortSelect()}</div>
@@ -165,7 +168,6 @@ function render(extraTop = "") {
       if (filters.prog !== "sh" && filters.sector !== "all") {
         filters.sector = "all";
         keep("sector", "");
-        closest();
       }
       shown = 30;
       render(extraTop);
@@ -184,7 +186,6 @@ function render(extraTop = "") {
   });
   qs("[data-sector]", root)?.addEventListener("change", (e) => {
     filters.sector = e.target.value;
-    closest();
     shown = 30;
     keep("sector", SHSM.sectors.find((x) => x.c === filters.sector)?.s);
     render(extraTop);
@@ -405,7 +406,10 @@ qs("[data-near-me]")?.addEventListener("click", async (e) => {
     const { at, rows } = await locate(qs("[data-near-status]"));
     around(rows, at);
     heading = t("Schools nearest to you");
-    history.replaceState(null, "", u("/search/"));
+    history.replaceState(null, "", u("/search/")); // the filters stay on, so they stay in the address too
+    keep("sector", SHSM.sectors.find((x) => x.c === filters.sector)?.s);
+    keep("grade", filters.grade === "all" ? "" : filters.grade);
+    keep("fn", includeFN ? "1" : "");
     if (input) input.value = "";
     render(`<div class="note" style="margin-bottom:16px"><div><p>${t("Your location stays in this tab only. Distances are straight lines; the closest school is not always your designated school.")}</p></div></div>`);
   } catch {

@@ -907,7 +907,7 @@ Keep short topic labels in the two directories and full service names on the des
 
 - Sector codes live only in `pipeline/shsm_sectors.py`. The pipeline writes them to `schools-index.json` (`ss`) and stops on a sector it doesn't know. A code is never reused for another sector.
 - Search filters by one sector at a time (`?sector=`). Nothing sorts or filters by the number of sectors or by years running.
-- A sector that none of the results has stays selected and shows 0 schools, so a filter is never hidden. A "nearest" search shows the 60 closest schools; with a sector chosen, it shows the 60 closest schools on that sector's list.
+- A sector that none of the results has stays selected and shows 0 schools, so a filter is never hidden. A "nearest" search shows the 60 closest schools; with a sector chosen, it shows the 60 closest schools on that sector's list that the other filters keep.
 - A board with no school on the list gets no link and no statement about it.
 - The page build stops if `site/data/shsm.json` is missing. It used to skip the guide.
 
@@ -947,14 +947,14 @@ Keep short topic labels in the two directories and full service names on the des
 - **Residents and fellows** have their own list, and the page never calls them all medical. The Ministry's file counts nearly all of them as undergraduates (only Western has any under graduate), so the undergraduate, year 1 and age shares include them. The six profiles with residents say so.
 - **Hidden study level (corrected):** when one level's count is hidden, the other level shows no share. NOSM University read "100% undergraduate" because its graduate count isn't in the total.
 - **Program names** are shown as reported and never translated. They carry a language for screen readers only where the whole university teaches in one language.
-- **"At least"** goes with any share whose count skips a hidden cell, Ontario's included. **"About"** replaces it where the university's own total also leaves out a hidden count (NOSM, Nipissing, Hearst), because the share can then be too high or too low.
+- **"At least"** goes with any share whose count skips a hidden cell, Ontario's included. **"About"** replaces it where the university's own total also leaves out a hidden count (NOSM, Nipissing, Hearst), because the share can then be too high or too low. The field, gender and mother-tongue lists say once, under the list, that their shares are approximate.
 - **Year 1** is "Undergraduates in year 1 of study", never "entering class" or "new students".
 - **Further study and job match** are Ontario-wide results of the graduate survey. The card says they aren't that university's.
 - **Programs with a college** are listed only where the program's own name in the Ministry's file names the college.
 
 ## Comparing institutions, and directory cards · December 19, 2026
 
-- **Figures section:** the compare page shows students, studies and OSAP figures only when every choice is in the same sector. A row needs the same source, period, population and Ontario figure for at least two choices.
+- **Figures section:** the compare page shows students, studies and OSAP figures only when every choice is in the same sector. A row needs at least two choices with the figure, and the same source, period, population and Ontario figure for every choice that has it.
 - **Values** come from the same code as the profiles (`site/ps_facts.py`), so a comparison can't differ from a profile. Each figure links to the profile section that explains it.
 - **Change in headcount** names its first and last year. It reads "Not published" when the first year's total leaves out a hidden count, because the difference could then be too high or too low.
 - **Nothing is ranked.** Rows keep a fixed order, and the choices keep the order the visitor picked.

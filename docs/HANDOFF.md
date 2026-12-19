@@ -58,6 +58,7 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 **Stage 4, comparison and directory cards.** Open items:
 - The French wording of the compare rows and the directory cards hasn't been reviewed by a person.
 - The Publications Ontario reply about OSAP figures also covers the OSAP rows on the compare page.
+- On the search page, the level, language, system and program buttons lose keyboard focus when the results redraw. This is older than the audit.
 
 ## Postsecondary releases · December 18, 2026
 

@@ -35,6 +35,8 @@
   "Calculated by this site from the answer counts in the Ontario University Graduate Survey ({survey}).": "Calcul de ce site à partir du nombre de réponses au Sondage auprès des diplômés des universités de l’Ontario ({survey}).",
   "2022-23 survey": "sondage de 2022-2023",
   "about": "environ",
+  "Hidden counts are left out, so these shares are approximate.": "Les effectifs masqués sont exclus : ces parts sont donc approximatives.",
+  "Some counts by gender or mother tongue are hidden, so those shares are approximate.": "Certains effectifs selon le genre ou la langue maternelle sont masqués : ces parts sont donc approximatives.",
   "Fields and students": "Domaines et population étudiante",
   "Share of undergraduates": "Part des étudiants de premier cycle",
   "Type of credential, all students": "Type de titre, ensemble des étudiants",

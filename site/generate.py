@@ -1434,6 +1434,9 @@ class Site:
                 out["levels"] = [{**x, "pct": None} for x in out["levels"]]
             elif any(x["note"] for x in out["levels"]):  # the total leaves out a hidden count
                 out["levels"] = [{**x, "about": True} for x in out["levels"]]
+            # a hidden count is missing from its own share and from the total, so a share can be a little high or low
+            out["fields_approximate"] = any(x["note"] for x in fields)
+            out["mix_approximate"] = any(x["note"] for x in out["gender"] + out["tongue"])
             out["countries"] = [{"label": c["fr"] if fr else c["en"], "n": c["n"]} for c in d["countries"]]
         if g:
             out["grad_levels"] = [{"label": _(lab), "n": g["levels"][k]} for k, lab in self.PS_LEVELS.items() if g["levels"].get(k)]

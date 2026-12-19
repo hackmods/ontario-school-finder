@@ -10,5 +10,5 @@
   "about": "environ",
   "{names}: the total leaves out a hidden count, so a share marked “about” could be a little higher or lower.": "{names} : le total exclut un nombre masqué. Une part précédée de « environ » peut donc être un peu plus élevée ou plus faible.",
   "The Ministry’s file counts nearly all residents and fellows as undergraduates, so the undergraduate shares include them, for Ontario too.": "Le fichier du ministère compte presque tous les résidents et les boursiers cliniques parmi les étudiants de premier cycle. Les parts du premier cycle les incluent donc, y compris pour l’Ontario.",
-  "Some figures are left out because the source, period, population or Ontario figure doesn’t match for at least two choices.": "Certains chiffres sont omis faute d’au moins deux choix ayant la même source, la même période, la même population et le même chiffre pour l’Ontario."
+  "Some figures are left out because the source, period, population or Ontario figure isn’t the same for every choice, or because only one choice has the figure.": "Certains chiffres sont omis parce que la source, la période, la population ou le chiffre pour l’Ontario n’est pas le même pour tous les choix, ou parce qu’un seul choix a ce chiffre."
 }

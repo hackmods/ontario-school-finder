@@ -102,7 +102,7 @@ function outcomes(entries, definitions) {
   const note = college ? t("College results use Ontario’s Key Performance Indicators.")
     : t("The Ontario University Graduate Survey measures employment among graduates in the labour force.");
   const omitted = rows.length < definitions[sector].length
-    ? `<p>${esc(t("Some outcomes are omitted because the survey, period or Ontario reference does not match for at least two choices."))}</p>` : "";
+    ? `<p>${esc(t("Some outcomes are left out because the survey, period or Ontario figure isn’t the same for every choice, or because only one choice has the result."))}</p>` : "";
   if (!rows.length) return omitted;
   return `<section data-outcomes><h2>${esc(heading)}</h2>
     <p>${esc(note)} ${esc(t("Select a figure for its definition and source. These results cover the institution as a whole."))}</p>
@@ -162,7 +162,7 @@ function figures(entries, definitions) {
     approximate.length && t("{names}: the total leaves out a hidden count, so a share marked “about” could be a little higher or lower.", { names: approximate.join(", ") }),
     entries.some(item => item.residents) && t("The Ministry’s file counts nearly all residents and fellows as undergraduates, so the undergraduate shares include them, for Ontario too."),
     rows.main.length + rows.osap.length < definitions[sector].length
-      && t("Some figures are left out because the source, period, population or Ontario figure doesn’t match for at least two choices."),
+      && t("Some figures are left out because the source, period, population or Ontario figure isn’t the same for every choice, or because only one choice has the figure."),
   ].filter(Boolean);
   const loans = t("Student loans (OSAP)");
   return `<section data-figures><h2>${esc(heading)}</h2>

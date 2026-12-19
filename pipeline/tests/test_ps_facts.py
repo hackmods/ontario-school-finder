@@ -79,13 +79,14 @@ def test_shares_of_students_equal_the_data(site, rows):
         levels = inst["detail"]["levels"]
         hidden = any(x["n"] is None for x in levels.values())
         assert rows[uid]["undergraduate"].get("value") == (None if hidden else levels["Undergraduate"]["pct"]), uid
-        about = site.ps_study_view(inst)["levels"][0].get("about")  # the profile's own flag
+        about = not hidden and any(x["note"] for x in levels.values())
         assert rows[uid]["undergraduate"].get("note") == ("about" if about else None), uid
         mine = site.subjects["universities"][uid]
         shown = ps_profile.view(site, inst)["students"]["undergraduates"]
         for key, r in zip(("first_year", "age_25_plus"), shown):
             assert (rows[uid][key].get("value"), rows[uid][key].get("note")) == (mine[key]["pct"], r["note"]), (uid, key)
-            assert r["note"] in (mine[key]["note"], "about"), (uid, key)
+            whole = levels["Undergraduate"]["note"] == "at_least" and mine[key]["pct"] is not None
+            assert r["note"] == ("about" if whole else mine[key]["note"]), (uid, key)
             assert rows[uid][key]["ontario"] == mine[key]["ontario_pct"]
         fields = [f["en"] for f in inst["detail"]["fields"] if f["code"] != "89" and (f["pct"] or 0) >= 1][:5]
         assert [f["label"] for f in rows[uid]["fields"]["value"]] == fields, uid
