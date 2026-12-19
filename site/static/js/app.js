@@ -77,8 +77,10 @@ function renderCompare() {
   }
   const tray = qs("[data-compare-tray]");
   if (tray) {
-    const onComparePage = document.body.classList.contains("page-compare");
-    tray.hidden = list.length === 0 || onComparePage;
+    // Not on the compare page itself, nor on any postsecondary page (every page_kind there starts "ps-" or "post-secondary"):
+    // colleges and universities have a compare of their own. The saved schools stay in the list.
+    const noTray = /(^|\s)page-(compare(\s|$)|ps-|post-secondary)/.test(document.body.className);
+    tray.hidden = list.length === 0 || noTray;
     document.body.classList.toggle("has-tray", !tray.hidden);
     // phones get the short form: the long one was cut to "3 of 6 schools to comp…"
     const narrow = matchMedia("(max-width: 480px)").matches;

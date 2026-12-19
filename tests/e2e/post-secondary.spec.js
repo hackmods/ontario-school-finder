@@ -29,24 +29,93 @@ async function mapReady(page, sel) {
 }
 
 test.describe("Colleges and universities list", () => {
-  test("A to Z by kind, no figures in the list, and says what isn't listed yet", async ({ page }) => {
+  test("A to Z by kind, no figures in the list, and says what isn't listed", async ({ page }) => {
     const errors = watch(page);
     await page.goto("/colleges-universities/");
     await expect(page.locator("h1")).toHaveText("Colleges and universities in Ontario");
-    for (const id of ["#colleges", "#universities"]) {
+    for (const [id, n] of [["#colleges", 24], ["#universities", 23], ["#institutes", 9]]) {
       const names = await page.locator(`${id} li .t`).allTextContents();
-      expect(names.length).toBeGreaterThan(15);
+      expect(names).toHaveLength(n);
+      await expect(page.locator(`${id} h2`)).toContainText(`(${n})`);
       const sorted = [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
       expect(names).toEqual(sorted);
       // a list, not a table of numbers: no figure in any row
       for (const s of await page.locator(`${id} li`).allTextContents()) expect(s).not.toMatch(/\d/);
     }
     await expect(page.locator("main")).toContainText("never ranked");
-    await expect(page.locator("main")).toContainText("Indigenous Institutes");
+    await expect(page.locator(".lede")).toContainText("24 public colleges and 23 public universities");
     await page.fill("[data-filter-input]", "mohawk");
     await expect(page.locator('[data-filter-item]:visible a[href="/college/mohawk-college/"]')).toHaveCount(1);
     expect(errors).toEqual([]);
   });
+
+  for (const lang of ["", "/fr"]) {
+    test(`Indigenous Institutes are a group of their own, linked to a checked site or to their entry here ${lang || "/en"}`, async ({ page, context }) => {
+      const list = lang + "/postsecondary/other-pathways/indigenous-institutes/";
+      const evidence = require("../../site/post-secondary/sector-sources.json");
+      const ids = evidence.filter((r) => r.kind === "institute").map((r) => r.id);
+      const age = (r) => (Date.now() - Date.parse(r.checked_on)) / 86_400_000;
+      await context.grantPermissions(["geolocation"]);
+      await context.setGeolocation({ latitude: 43.2557, longitude: -79.8711 });
+      await page.goto(lang + "/colleges-universities/");
+      const rows = page.locator("#institutes li");
+      const hrefs = await rows.locator("a").evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+      for (const id of ids) {
+        const home = evidence.find((r) => r.id === id && r.kind === "homepage");
+        if (home && Math.abs(age(home) - 180) < 2) continue; // either answer is right on the day the reading lapses
+        expect(hrefs).toContain(home && age(home) < 180 ? home.url : `${list}#${id}`);
+      }
+      await expect(page.locator(`#institutes p a[href="${list}"]`)).toBeVisible();
+      await expect(page.locator("#institutes [data-pins]")).toHaveCount(0);
+      // the type filter shows one group; the language filter, which needs a sourced language, shows none of them
+      await page.locator('[data-value="institute"]').click();
+      await expect(rows.locator("visible=true")).toHaveCount(9);
+      await expect(page.locator("#colleges")).toBeHidden();
+      await expect(page.locator("#universities")).toBeHidden();
+      await page.locator('[data-value="french"]').click();
+      await expect(page.locator("#institutes")).toBeHidden();
+      await expect(page.locator("[data-filter-status]")).toHaveText(lang ? "Aucun établissement de la liste ne correspond à cette recherche." : "No institution in the list matches that.");
+      await page.locator("[data-ps-controls] [data-value='']").first().click();
+      await page.locator("[data-ps-controls] [data-value='']").nth(1).click();
+      await page.fill("[data-filter-input]", "kenjgewin");
+      await expect(page.locator("[data-filter-item]:visible")).toHaveCount(1);
+      await page.fill("[data-filter-input]", "");
+      // Near me: no pins, so no distance and no new order
+      await page.locator('[data-sort="near"]').click();
+      await expect(page.locator("#colleges .ps-dist").first()).toBeVisible();
+      await expect(page.locator("#institutes .ps-dist")).toHaveCount(0);
+      expect(await rows.locator("a").evaluateAll((all) => all.map((a) => a.getAttribute("href")))).toEqual(hrefs);
+      await expect(page.locator("[data-ps-status]")).toContainText(lang ? "restent donc de A à Z" : "so they stay A to Z");
+      // every link to an entry here lands on it
+      await page.goto(list);
+      for (const h of hrefs.filter((x) => x.startsWith("/"))) await expect(page.locator(h.slice(h.indexOf("#")))).toHaveCount(1);
+    });
+
+    test(`no page says the institutes are unlisted ${lang || "/en"}`, async ({ request }) => {
+      const list = `${lang}/postsecondary/other-pathways/indigenous-institutes/`;
+      for (const path of ["/map/", "/methodology/", "/glossary/", "/colleges-universities/", "/guides/after-high-school/"]) {
+        const html = await (await request.get(lang + path)).text();
+        expect(html, path).toContain(`href="${list}`);
+        expect(html, path).not.toMatch(/Not listed on this site yet|Not listed yet|are not listed yet|doesn’t list (?:them|these) yet|[Pp]as encore répertoriés|ne les répertorie pas encore/);
+      }
+    });
+
+    test(`a campus that teaches in another language is named in the header ${lang || "/en"}`, async ({ page }) => {
+      const { institutions } = require("../../site/data/post-secondary.json");
+      const differs = (i) => i.campuses.filter((c) => c.status === "open" && c.language_source && c.language && c.language !== i.language);
+      const some = institutions.filter((i) => differs(i).length);
+      expect(some.map((i) => i.id)).toContain("york-university");
+      for (const i of some) {
+        await page.goto(`${lang}/${i.type}/${i.id}/`);
+        for (const c of differs(i)) await expect(page.locator("[data-languages]")).toContainText(c.name);
+      }
+      await page.goto(lang + "/university/york-university/");
+      await expect(page.locator("[data-languages]")).toHaveText(lang ? "Enseigne en anglais · Glendon College est bilingue" : "Teaches in English · Glendon College is bilingual");
+      await page.goto(lang + UNIVERSITY);
+      await expect(page.locator("[data-languages]")).toHaveText(lang ? "Enseigne en anglais" : "Teaches in English");
+      await expect(page.locator("#outcomes")).toContainText(lang ? "s’arrête à 2018-2019" : "stops at 2018-19");
+    });
+  }
 });
 
 test.describe("An institution page", () => {
