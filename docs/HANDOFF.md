@@ -23,7 +23,9 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 
 **Release.** #104 (page width and section menu) and #96 to #103 merged on December 19, 2026, ending at `7b6bc31`, and shipped as build `2026-12-19T02:47:21` with 26,162 pages. On that merge, 912 Python tests and 552 browser tests passed, with the counts, French and methodology checks. The two slow link checks are off by default. On the live site, 37 pages and five stylesheets and scripts matched the tested build byte for byte.
 
-**After the release:** tables and charts were realigned (see "Figures sit under their headings" in [DECISIONS](DECISIONS.md)). The map's SHSM note, the glossary and the guidance list now link to the SHSM guide, and the glossary's field of study entry links to the subject directory.
+**Second release, the same day.** #105 merged as `0d914c8` and shipped as build `2026-12-19T11:09:13`, also 26,162 pages. On that merge, 915 Python tests and 564 browser tests passed, with the counts, French and methodology checks. Tables and charts were realigned (see "Figures sit under their headings" in [DECISIONS](DECISIONS.md)). The map's SHSM note, the glossary and the guidance list now link to the SHSM guide, and the glossary's field of study entry links to the subject directory. On the live site, 55 pages and five stylesheets and scripts matched the tested build byte for byte.
+
+**Open item, the map's filters.** The level and program buttons on `/map/` do nothing until `site/static/js/explore.js` loads, so a very early click is lost and has to be repeated. It predates this release. It failed the SHSM link test once against the live site (French map), and the same test then passed 10 times out of 10. Holding the script back 1.5 seconds loses the click every time. Fix the buttons and make that test wait for them.
 
 **Stage 1, corrections.** Open items:
 - Read street addresses for the Indigenous Institutes before giving them pins.
