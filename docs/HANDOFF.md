@@ -17,6 +17,15 @@ The publisher packages the site with xz. The December 18 deployment archive was 
 reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (last verified December 18, 2026). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Audit 3 (December 18, 2026)
+
+The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.
+
+**Stage 1, corrections.** Open items:
+- Read street addresses for the Indigenous Institutes before giving them pins.
+- Kenjgewin Teg and Seven Generations refused automated reading, so a person must confirm their home pages. The other seven homepage readings lapse in mid-June 2027, and the names then link to the list page.
+- Recheck the two pilot intakes by December 23 (the plan's Stage 0, not done yet).
+
 ## Postsecondary releases · December 18, 2026
 
 [PR #93](https://github.com/hackmods/ontario-school-finder/pull/93) merged at `397dfea`. The live build stamp matched `2026-12-18T10:23:06` and 25,454 pages. Both languages passed checks on six live routes each. At 320 × 568, the comparison picker kept the next choice and program label visible. Adding a third item, removing one, clearing the list and switching modes worked. Four served JS and CSS assets matched the release.

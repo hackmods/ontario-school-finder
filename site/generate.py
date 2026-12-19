@@ -44,6 +44,7 @@ import i18n  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import explorer  # noqa: E402
 import ps_methodology  # noqa: E402
+import ps_paths  # noqa: E402
 import ps_subjects_pages  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
@@ -1722,6 +1723,8 @@ class Site:
                 pins.append({"id": c["campus_id"], "n": c["name"], "sys": "other", "x": c["lon"], "y": c["lat"], "in": True, "main": c["kind"] == "main",
                              "ps": t[0], "c": _(self.PS_KIND[c["kind"]])})
         listed = [c for c in campuses if c["kind"] in self.PS_PIN_KINDS]
+        # a campus that teaches in another language than its institution is named in the page header (York: Glendon)
+        other_language = [c for c in campuses if c["status"] == "open" and c.get("language_source") and c.get("language") not in (None, inst.get("language"))]
         other_sites = [c for c in campuses if c["kind"] not in self.PS_PIN_KINDS]
         alt = [a for a in (inst.get("aliases") or []) if a != name]
         ld = {"@context": "https://schema.org", "@type": "CollegeOrUniversity", "name": name, "legalName": inst.get("legal_name"),
@@ -1758,7 +1761,7 @@ class Site:
                     links=self.student_links[inst["id"]],
                     osap_programs=[{**p, "label": _(p["program"]) if inst["type"] == "university" else p["program"]} for p in ((inst.get("osap") or {}).get("programs") or [])],
                     aliases=[a for a in (inst.get("aliases") or []) if a not in (name, inst.get("legal_name"))],
-                    campuses=listed, other_sites=other_sites, ps_meta=self.ps_meta, src=self.sources,
+                    campuses=listed, other_sites=other_sites, other_language=other_language, ps_meta=self.ps_meta, src=self.sources,
                     unpinned=[c for c in listed if c["status"] == "open" and not c["pin"]], programs=self.ps_programs_view(inst),
                     map_json=json.dumps({"fsa": name, "boundary": None, "schools": pins, "maxZoom": 13}, separators=(",", ":")).replace("</", "<\\/"))
 
@@ -1773,6 +1776,8 @@ class Site:
                                                                  "tags": f"{t} {'french' if i.get('language') in ('French', 'bilingual') else ''}".strip(),
                                                                  "pins": " ".join(f"{c['lon']:.4f},{c['lat']:.4f}" for c in i["campuses"]
                                                                                   if mapped(c))} for i in items]})
+        # Indigenous Institutes: no profile page here, so a row goes to the institute's own site, or to its entry on their list page
+        institutes = [{"name": r["name"], "url": r["url"], "href": f"{ps_paths.INSTITUTES}#{r['id']}"} for r in ps_paths.institute_list()] if self.cprog else []
         by_city = defaultdict(list)
         for slug, rows in self.ps_by_city.items():
             for r in rows:
@@ -1786,7 +1791,7 @@ class Site:
                     uniq.append(r)
             places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": self.ps_rows(uniq)})
         self.render("colleges-universities/index.html", "postsecondary-index.html", title=_("Colleges and universities in Ontario"), page_kind="post-secondary-index",
-                    crumbs=[(_("Colleges and universities"), None)], groups=groups, places=places, ps_meta=self.ps_meta, has_programs=bool(self.cprog),
+                    crumbs=[(_("Colleges and universities"), None)], groups=groups, institutes=institutes, institutes_path=ps_paths.INSTITUTES, places=places, ps_meta=self.ps_meta, has_programs=bool(self.cprog),
                     n_campuses=sum(1 for i in self.ps.values() for c in i["campuses"] if discoverable(c)),
                     n_pins=sum(1 for i in self.ps.values() for c in i["campuses"] if mapped(c)),
                     n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),

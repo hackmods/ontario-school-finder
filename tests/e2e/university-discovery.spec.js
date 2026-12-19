@@ -15,6 +15,9 @@ for (const lang of ["", "/fr"]) {
     await page.goto(index);
     await expect(page.locator("[data-university]")).toHaveCount(universities.length);
     await expect(page.locator('a[href$="/fields/89/"]')).toHaveCount(0);
+    // a university in the non-degree list links to its records; the others say nothing about it
+    await expect(page.locator('[data-university] a[href*="' + classified + '#"]')).toHaveCount(universities.filter((u) => u.non_degree.length).length);
+    await expect(page.locator("main")).not.toContainText(lang ? "Absente de la liste" : "Outside the non-degree list");
     await page.locator("#field-q").fill("genie");
     await expect(page.locator('main a[href="' + field + '"]')).toBeVisible();
     await expect(page.locator('.pg-results li[hidden]').first()).toBeAttached();

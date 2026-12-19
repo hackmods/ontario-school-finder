@@ -99,8 +99,7 @@
       {% else %}
         {% if uni.count %}<p><a href="{{ uni.source.landing }}">{{ _("Fields with published counts in {year} · {n}", year=uni.year, n=uni.count) }}</a></p>
         {% else %}<p>{{ _("No published field counts") }}</p>{% endif %}
-        {% if inst.non_degree %}<p><a href="{{ u(non_degree) }}#{{ inst.id }}">{{ _("Non-degree programs") }} · {{ inst.non_degree|length }}</a></p>
-        {% else %}<p class="small muted">{{ _("Outside the non-degree list") }}</p>{% endif %}
+        {% if inst.non_degree %}<p><a href="{{ u(non_degree) }}#{{ inst.id }}">{{ _("Non-degree programs") }} · {{ inst.non_degree|length }}</a></p>{% endif %}
       {% endif %}
       {{ university_links(inst, group and group.residency) }}
       {% if group %}<div class="chips">

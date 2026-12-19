@@ -1,6 +1,11 @@
 from datetime import date
+from pathlib import Path
+import re
+import sys
 import pytest
 from pipeline import career_paths as cp
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "site"))
 
 TODAY = date(2026, 12, 18)
 
@@ -10,6 +15,23 @@ def test_authority_and_institute_inventory():
     assert len([k for k in links if k[1] == "institute"]) == 9
     assert ("kenjgewin", "homepage") not in links
     assert cp.evidence("career", cp.CAREER, TODAY)["niagara-college", "diploma"]["current"]
+
+
+def test_institute_links_fall_back_when_a_reading_lapses():
+    import ps_paths
+    now = {r["id"]: r for r in ps_paths.institute_list(cp.evidence("sector", cp.SECTOR, TODAY))}
+    later = ps_paths.institute_list(cp.evidence("sector", cp.SECTOR, date(2027, 12, 18)))
+    assert set(now) == set(cp.INSTITUTES) and [r["name"] for r in later] == sorted(r["name"] for r in later)
+    assert now["fnti"]["url"] == "https://www.fnti.net/" and now["kenjgewin"]["url"] is None
+    assert not any(r["url"] for r in later)
+
+
+def test_no_source_says_the_institutes_are_unlisted():
+    site = Path(__file__).resolve().parents[2] / "site"
+    files = [*site.glob("*.py"), *(site / "templates").glob("*.html"), *(site / "static" / "js").glob("*.js"), *(site / "i18n" / "fr").glob("*.json")]
+    old = re.compile("Not listed on this site yet|Not listed yet|are not listed yet|doesn’t list (?:them|these) yet|[Pp]as encore répertoriés|ne les répertorie pas encore")
+    assert len(files) > 50
+    assert [f.name for f in files if old.search(f.read_text(encoding="utf-8"))] == []
 
 
 def test_independent_checks_and_ownership():

@@ -20,8 +20,8 @@ TAG = re.compile(r"<(link|meta|a|html)\b([^>]+)>", re.I)
 ATTR = re.compile(r"""([\w:-]+)=(?:"([^"]*)"|'([^']*)')""")
 PAGER = re.compile(r'<nav\b[^>]*class="ps-pager"[^>]*>(.*?)</nav>', re.S)
 UNSUPPORTED_FIELDS = re.compile(r'"(?:educationalProgramMode|courseMode|courseSchedule|applicationStartDate|applicationDeadline)"\s*:')
-APPROVAL_NOTICE = "Approved · current intake unverified"
-APPROVAL_ADVICE = "The college can offer this program. Ask which campuses teach it, how it is delivered, what it costs and whether applications are open."
+APPROVAL_NOTICE = "Approved by the Ministry"
+APPROVAL_ADVICE = "Ask the college whether it’s taking students this year."
 SUBJECTS_CAUTION = "Universities that reported students in these subjects in {year}. It doesn’t show which programs are open or what they require. Check with the university."
 SUBJECT_CAUTION = SUBJECTS_CAUTION.replace("these subjects", "this subject")
 DELIVERY_CLAIM = re.compile(r"\b(?:open|opens|closed|closes|accept\w*|availab\w*|offer\w*|ouvert\w*|fermée?s?|disponib\w*|offert\w*)\b", re.I)
@@ -503,8 +503,8 @@ def check(root):
         institutions = {inst["id"]: inst for inst in postsecondary["institutions"]}
         subjects = json.loads((data_dir / "university-subjects.json").read_text(encoding="utf-8"))
         french = {}
-        for name in ("ps-explorer", "university-subjects"):
-            french.update(json.loads((root / "site" / "i18n" / "fr" / f"{name}.json").read_text(encoding="utf-8")))
+        for fragment in sorted((root / "site" / "i18n" / "fr").glob("*.json")):  # the wording can live in any fragment
+            french.update(json.loads(fragment.read_text(encoding="utf-8")))
         active, archived, owners, groups = _inventory(data)
         for lang in LANGUAGES:
             browse = _check_language(errors, dist, origin, lang, active, archived, owners, groups, institutions,
