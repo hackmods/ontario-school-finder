@@ -225,7 +225,7 @@
     <h2>{{ _("All {n} schools", n=b.schools|length) }}</h2>
     {% if not (board_info and board_info.topics) %}{{ shsm_link() }}{% endif %}
     <div class="toolbar">
-      <div class="chips" role="group" aria-label="{{ _('Filter by level') }}" data-filter-group>
+      <div class="chips" role="group" aria-label="{{ _('Filter by level') }}" data-filter-group data-early>
         <button class="chip on" type="button" data-filter="all" aria-pressed="true">{{ _("All") }}</button>
         <button class="chip" type="button" data-filter="elementary" aria-pressed="false">{{ _("Elementary") }}</button>
         <button class="chip" type="button" data-filter="secondary" aria-pressed="false">{{ _("Secondary") }}</button>
@@ -273,7 +273,7 @@
     <h3 style="margin-top:20px">{{ _(lv.key|capitalize) }} <span class="muted small" style="font-weight:500">({{ lv.rows|length }})</span></h3>
     <div class="table-wrap board-table-wrap"><table class="board-table" data-sortable>
       <caption class="visually-hidden">{{ _("{level} schools in {board}", level=_(lv.key|capitalize), board=b.name) }}</caption>
-      <thead><tr>
+      <thead data-early><tr>
         <th scope="col" data-sort="text" aria-sort="ascending"><button type="button"><span>{{ _("School") }}</span></button></th>
         <th scope="col" data-sort="text"><button type="button"><span>{{ _("City or town") }}</span></button></th>
         <th scope="col">{{ _("Grades") }}</th>

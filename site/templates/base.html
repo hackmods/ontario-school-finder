@@ -94,7 +94,7 @@
     {#- phones: no room for both buttons beside the logo, so one link to the other language #}
     {%- set other = "fr" if lang == "en" else "en" %}
     <a class="lang-switch" href="{{ alternates[other] }}" lang="{{ other }}" hreflang="{{ other }}"><span aria-hidden="true">{{ other|upper }}</span><span class="visually-hidden">{{ "Français" if other == "fr" else "English" }}</span></a>
-    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-early data-menu-toggle>
       <span class="visually-hidden">{{ _("Menu") }}</span>{{ icon("menu") }}
     </button>
   </div>

@@ -81,7 +81,7 @@
       <label class="visually-hidden" for="apf">{{ _("Find a school, board or city") }}</label>
       <input id="apf" type="search" placeholder="{{ _('Find a school, board or city') }}" data-placeholder-short="{{ _('School, board or city') }}" autocomplete="off" data-filter-input>
     </div></div>
-    <div class="chips" role="group" aria-label="{{ _('Program') }}" data-filter-chips>
+    <div class="chips" role="group" aria-label="{{ _('Program') }}" data-filter-chips data-early>
       <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("All programs") }}</button>
       <button class="chip" type="button" data-value="ap" aria-pressed="false" title="{{ _('Advanced Placement (AP)') }}">{{ _("AP") }}</button>
       <button class="chip" type="button" data-value="ib" aria-pressed="false" title="{{ _('International Baccalaureate (IB)') }}">{{ _("IB") }}</button>
@@ -94,7 +94,7 @@
     <p class="small muted apib-note">{{ _("{n} schools, from the College Board’s AP Course Ledger, the IB Schools of Ontario member list and boards’ own lists. Select a heading to sort.", n=apib|length) }}</p>
     <div class="table-wrap board-table-wrap apib-wrap"><table class="board-table apib-table" data-sortable data-apib="public">
       <caption class="visually-hidden">{{ _("Publicly funded schools with AP or IB, by school board") }}</caption>
-      <thead><tr>
+      <thead data-early><tr>
         <th scope="col" data-sort="text"><button type="button"><span>{{ _("School") }}</span></button></th>
         <th scope="col" data-sort="text" aria-sort="ascending"><button type="button"><span>{{ _("School board") }}</span></button></th>
         <th scope="col" data-sort="text"><button type="button"><span>{{ _("City or town") }}</span></button></th>
@@ -121,7 +121,7 @@
     <p class="small muted apib-note">{{ _("{n} private schools, from the same two lists. Private schools set their own admission rules and fees; ask the school.", n=apib_private|length) }}</p>
     <div class="table-wrap board-table-wrap apib-wrap"><table class="board-table apib-table" data-sortable data-apib="private">
       <caption class="visually-hidden">{{ _("Private schools with AP or IB") }}</caption>
-      <thead><tr>
+      <thead data-early><tr>
         <th scope="col" data-sort="text" aria-sort="ascending"><button type="button"><span>{{ _("School") }}</span></button></th>
         <th scope="col" data-sort="text"><button type="button"><span>{{ _("City or town") }}</span></button></th>
         <th scope="col" data-sort="num"><button type="button"><span>{{ _("AP courses ({year})", year=ap_year) }}</span></button></th>
