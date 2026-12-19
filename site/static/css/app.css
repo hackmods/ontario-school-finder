@@ -1568,9 +1568,11 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 /* data pages use more of a very wide screen (A10); the margin left over holds the contents rail */
 @media (min-width: 1760px) {
   .page-school, .page-board, .page-compare, .page-methodology, .page-post-secondary { --wrap: min(1480px, calc(100vw - 440px)); }
-  /* the tab strip becomes a sticky contents list in the left margin (A1 step 4) */
-  .subnav { position: fixed; top: calc(var(--header-h) + 24px); left: 0; width: calc((100vw - var(--wrap)) / 2); max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; z-index: 20; }
-  .subnav .wrap { max-width: none; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; overflow: visible; gap: 0; padding: 0 20px 0 12px; }
+  /* the tab strip becomes a sticky contents list in the left margin (A1 step 4). Its column is as tall as the page's
+     content, so the list stops where the content ends and never runs over the footer. */
+  main { position: relative; }
+  .subnav { position: absolute; top: 24px; bottom: 0; left: 0; width: calc((100vw - var(--wrap)) / 2); pointer-events: none; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; z-index: 20; }
+  .subnav .wrap { position: sticky; top: calc(var(--header-h) + 24px); max-width: none; max-height: calc(100vh - var(--header-h) - 48px); flex-direction: column; flex-wrap: nowrap; align-items: flex-end; overflow: hidden auto; scrollbar-width: thin; pointer-events: auto; gap: 0; padding: 0 20px 0 12px; }
   .subnav a { min-height: 34px; padding: 0 12px; border-bottom: 0; border-right: 3px solid transparent; text-align: right; font-size: .86rem; white-space: normal; }
   .subnav a.active { border-right-color: var(--brand); }
   .subnav-arrow { display: none !important; }
