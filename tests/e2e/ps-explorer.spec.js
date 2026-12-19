@@ -27,7 +27,8 @@ for (const lang of ["", "/fr"]) {
       await link.click();
       await expect(page.locator("h1")).toHaveText(p.aps_title);
       for (const code of [p.aps, p.mtcu, p.cip]) await expect(page.locator(".ps-record")).toContainText(code);
-      await expect(page.locator(".ps-split h2")).toContainText(lang ? "à vérifier" : "unverified");
+      await expect(page.locator(".ps-split h2")).toHaveText(lang ? "Approuvé par le ministère" : "Approved by the Ministry");
+      await expect(page.locator(".ps-split")).toContainText(lang ? "Demandez au collège s’il accepte des étudiants cette année." : "Ask the college whether it’s taking students this year.");
       await expect(page.locator('.ps-split a[href$="#costs"]')).toHaveAttribute("href", lang + niagara + "#costs");
       await expect(page.locator(".ps-save [data-ps-save]")).toBeHidden();
       await page.goBack();

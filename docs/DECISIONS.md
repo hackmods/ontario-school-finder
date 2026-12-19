@@ -900,3 +900,11 @@ Keep short topic labels in the two directories and full service names on the des
 - Show source-specific populations and units beside the research tables. Compare only compatible periods. Empty values keep a reason. Open rows can be downloaded, while restricted sources remain display-only. Check the generated bilingual files during the build.
 - Full-width research tables keep multi-digit figures, dates and percentages intact. On narrow screens each cell carries its heading. The regression test measures numeric edges against column headings.
 - Provider permissions, audience, campus and term are independent. Keep approval and review material private. Only accepted rows within agreement scope can reach a public page. The application filter additionally checks the Ontario calendar date. Operators must rebuild after changes and withdraw expired publication rights promptly.
+
+## Audit 3 corrections · December 18, 2026
+
+- Indigenous Institutes are a separate group on `/colleges-universities/`, never counted in the 24 colleges or 23 universities. A name links to the institute's own site only while its two readings are current, and otherwise to its entry on the list page. They get pins once their addresses are read. This replaces the December 14 note about a disabled map row.
+- The school compare tray never shows on a postsecondary page, so every `page_kind` there must start with `ps-` or `post-secondary`. A browser test checks one page in each route family.
+- Approval pages say what the Ministry's record proves ("Approved by the Ministry") and what to ask the college. `scripts/check_program_pages.py` requires that wording in both languages.
+- A campus whose own sourced language differs from its institution's is named in the profile header.
+- A page doesn't say that every institution publishes something unless someone has read it. Point families to the institution's site instead.

@@ -16,7 +16,7 @@
   <li>{{ _h('<strong>College.</strong> Ontario has {n} public colleges. <a href="{url}">Each one, with its campuses and the figures Ontario publishes for it</a>.', n=n_college, url=u('/colleges-universities/') ~ '#colleges') }}</li>
   <li>{{ _h('<strong>University.</strong> Ontario has {n} public universities. <a href="{url}">Each one, with its campuses</a>.', n=n_univ, url=u('/colleges-universities/') ~ '#universities') }}</li>
   <li>{% if appr %}{{ _h('<strong>An apprenticeship.</strong> Learning a skilled trade on the job with an employer. <a href="{url}">How many Ontario apprentices there are, and in which trades</a>.', url='#apprenticeships') }}{% else %}{{ _h("<strong>An apprenticeship.</strong> Learning a skilled trade on the job with an employer.") }}{% endif %}</li>
-  <li>{{ _h("<strong>Other postsecondary education.</strong> A private career college, an Indigenous Institute, or a college or university outside Ontario. This site doesn’t list these yet.") }}</li>
+  <li>{{ _h('<strong>Other postsecondary education.</strong> A private career college, an Indigenous Institute, or a college or university outside Ontario. This site lists the <a href="{url}">Indigenous Institutes</a>, but not the others.', url=u('/postsecondary/other-pathways/indigenous-institutes/')) }}</li>
   <li>{{ _h("<strong>Work, or going on later.</strong> {p} of the students who started Grade 9 in {cohort} weren’t recorded as entering any postsecondary education within 7 years (below).", p=pct(tr.latest.measures.none.pct), cohort=tr.latest.cohort) }}</li>
 </ul>
 
