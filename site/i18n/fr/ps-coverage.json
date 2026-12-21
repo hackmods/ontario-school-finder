@@ -13,7 +13,6 @@
   "Applicants who aren’t in an Ontario high school": "Candidats qui ne fréquentent pas une école secondaire de l’Ontario",
   "Canadian applicants": "Candidats canadiens",
   "Transfer applicants": "Candidats au transfert",
-  "Most undergraduate programs": "La plupart des programmes de premier cycle",
   "Selected programs": "Certains programmes",
   "Recommended date to apply": "Date recommandée pour faire une demande",
   "Explore wages, regional employment outlooks and Canadian projections for {n} occupation groups.": "Consultez les salaires, les perspectives d’emploi régionales et les projections canadiennes pour {n} groupes professionnels.",
@@ -124,5 +123,8 @@
   "Architecture, Rotman Commerce, Computer Science, Kinesiology and some Scarborough programs": "Architecture, commerce (Rotman), informatique, kinésiologie et certains programmes de Scarborough",
   "Music": "Musique",
   "Compressed Time Frame Nursing": "Sciences infirmières accélérées",
-  "Visual Arts and Studio Arts": "Arts visuels et arts plastiques"
+  "Visual Arts and Studio Arts": "Arts visuels et arts plastiques",
+  "Most programs": "La plupart des programmes",
+  "Highly competitive programs": "Programmes très contingentés",
+  "Highly competitive programs can close after this date. Other programs can still take applications.": "Les programmes très contingentés peuvent fermer après cette date. Les autres peuvent encore accepter des demandes."
 }

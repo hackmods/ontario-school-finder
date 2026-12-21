@@ -18,12 +18,14 @@ def test_application_rollover_and_local_day():
     rows = upcoming(ledger(), INST, date(2026, 12, 21))
     assert len(rows) == len(ledger()["cycles"][0]["events"]) - 3  # three college dates from fall 2026 have passed
     assert all(r["date"] >= "2026-12-21" and r["timezone"] == "America/Toronto" for r in rows)
+    durham = ["durham-canadian-equal-consideration-2028-05", "durham-canadian-acceptance-deadline-2028-05"]
     winter_docs = "ocad-group-b-documents-2028-01"
     assert {row["id"] for row in upcoming(ledger(), INST, date(2027, 11, 19))} == {
-        "niagara-spring-documents-2028-05", winter_docs,
+        "niagara-spring-documents-2028-05", winter_docs, *durham,
     }
-    assert [row["id"] for row in upcoming(ledger(), INST, date(2027, 12, 1))] == [winter_docs]
-    assert upcoming(ledger(), INST, date(2027, 12, 2)) == []
+    assert [row["id"] for row in upcoming(ledger(), INST, date(2027, 12, 1))] == [winter_docs, *durham]
+    assert [row["id"] for row in upcoming(ledger(), INST, date(2027, 12, 2))] == durham
+    assert upcoming(ledger(), INST, date(2028, 3, 2)) == []
     assert upcoming(ledger(), INST, date(2028, 9, 1)) == []
 
 
