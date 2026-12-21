@@ -95,7 +95,7 @@
     <p role="status" data-research-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No matches. Try another search.') }}"></p>
   </div>
   <p class="note">{{ _("The sources use different populations and periods. Compare only values in the same table and read its source definition.") }}</p>
-  <div class="research-grid">
+  <div class="research-grid" data-phone-limit="10">
     {% for s in sections %}{{ table(s, loop.index) }}{% endfor %}
   </div>
 </div></section>

@@ -4,7 +4,7 @@ const { test, expect } = require("@playwright/test");
 const axe = require("axe-core");
 
 const PAGES = [
-  "/", "/search/?q=nursing", "/map/", "/boards/", "/board/66060/", "/cities/", "/city/hamilton/", "/areas/", "/fsa/L2S/", "/school/019186/",
+  "/", "/search/?q=nursing", "/map/", "/boards/", "/board/B66060/", "/cities/", "/city/hamilton/", "/areas/", "/fsa/L2S/", "/school/019186/",
   "/compare/", "/shortlist/", "/guides/", "/guides/after-high-school/", "/first-nation-schools/", "/private-schools/", "/methodology/", "/glossary/",
   "/about/", "/privacy/", "/accessibility/", "/terms/", "/corrections/", "/whats-new/",
   "/colleges-universities/", "/colleges-universities/programs/?q=nursing", "/college/niagara-college/", "/university/university-of-toronto/",

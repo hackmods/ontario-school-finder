@@ -186,6 +186,7 @@ test("the active tab follows the page down and back up, and the bar stays one li
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/university/mcmaster-university/");
   const to = (id) => page.evaluate((id) => scrollTo({ top: document.getElementById(id).getBoundingClientRect().top + scrollY - innerHeight * 0.42, behavior: "instant" }), id);
+  for (const id of ["students", "study"]) await page.locator(`#${id} h2 button`).click(); // folded on phones
   const height = await page.locator(".subnav").evaluate((n) => n.offsetHeight);
   for (const id of ["students", "study", "subjects", "program-names", "subjects", "study", "students"]) {
     await to(id);
