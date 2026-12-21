@@ -5,11 +5,11 @@
   "Also matching “{q}”:": "Correspond aussi à « {q} » :",
   "1 approved college program": "1 programme collégial approuvé",
   "{n} approved college programs": "{n} programmes collégiaux approuvés",
-  "1 university subject": "1 discipline universitaire",
-  "{n} university subjects": "{n} disciplines universitaires",
+  "1 university subject": "1 matière universitaire",
+  "{n} university subjects": "{n} matières universitaires",
   "College and university programs": "Programmes collégiaux et universitaires",
   "College programs": "Programmes collégiaux",
-  "University subjects": "Disciplines universitaires",
+  "University subjects": "Matières universitaires",
   "1 college approved to offer it": "1 collège autorisé à l’offrir",
   "{n} colleges approved to offer it": "{n} collèges autorisés à l’offrir",
   "See the approved program": "Voir le programme approuvé",
@@ -17,7 +17,7 @@
   "Approved is not the same as offered. Check with the college.": "Un programme approuvé n’est pas forcément offert. Vérifiez auprès du collège.",
   "1 university reported students": "1 université a déclaré des étudiants",
   "{n} universities reported students": "{n} universités ont déclaré des étudiants",
-  "See all {n} university subjects": "Voir les {n} disciplines universitaires",
+  "See all {n} university subjects": "Voir les {n} matières universitaires",
   "Showing results for “{q}”": "Résultats pour « {q} »",
   "Matching “{q}”": "Correspond à « {q} »"
 }
