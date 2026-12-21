@@ -48,6 +48,14 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 - When Lambton adds a year to its start months, write a reader for its program pages.
 - `python -m pipeline.college_status` prints the programs that fit no approval. Many are the college's co-op or fast-track versions of one approval. They show on the college's profile only.
 
+**Step 7, coverage.** Twelve occupations, ten hand-checked career pages, 95 dates at 22 institutions. Open items:
+- **A person to read** (the site refuses automated reading or turns AI readers away): Humber, Confederation, Canadore, George Brown, Algoma, Brock, Laurentian and Nipissing for dates, teaching language and support links; Mohawk's international fees page asks for a password.
+- **No confirmed date** at 25 institutions. Many print "February 1" with no year. Reread them in September, when next year's dates come out.
+- **Dates only one reader found, so not shown:** Fleming's and Boréal's February 1, Georgian's May 1, Fanshawe's April 1 for advanced standing, St. Lawrence's June 28 and July 28 for documents, and Trent's nursing dates. Algonquin's 2028 health assessment dates contradict each other.
+- **No teaching language yet:** Algonquin, Conestoga, Durham, Fanshawe, Fleming, Mohawk, Niagara, Ontario Tech and Windsor don't state one where the readers looked.
+- **Watch St. Lawrence and Fleming:** St. Lawrence says the two plan to merge on April 1, 2027, if approved.
+- **Police:** the chiefs' association still says recruits need postsecondary education, but the Act accepts a secondary school diploma. The page follows the Act.
+
 ## Audit 3 (December 18, 2026)
 
 The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.

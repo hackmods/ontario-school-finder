@@ -1033,3 +1033,11 @@ Keep short topic labels in the two directories and full service names on the des
 - **Missing means nothing.** A program a college doesn't list is never called closed or suspended. "Not available" (Fleming, Sheridan) is left out because neither college explains it. So are Fleming’s "Start an apprenticeship" and "Internal application required", which say who can apply and not whether a program is open.
 - **Canadian applicants' status** is the one kept where a college shows two. Mohawk and St. Clair show one for everyone, and the page says so.
 - **Fifteen colleges keep a link.** Cambrian, Boréal, Georgian, Loyalist, Sault and St. Lawrence show no status for Canadian applicants on the pages checked, and Northern shows one for international applicants only. Lambton gives months without a year. Seneca loads its statuses from another company's address and La Cité from Google Sheets, so neither is read. Canadore turns AI readers away, Confederation, George Brown and Humber refuse automated reading, and Centennial's terms forbid scraping.
+
+## More careers, dates and support links · December 21, 2026
+
+- **A career page needs three official facts:** its NOC 2021 code, what Ontario requires to do the work, and which approved programs relate to it. A requirement comes from the law or the regulator, read twice. The page says "related programs", never "programs that qualify you", unless the regulator says so.
+- **Application dates come from the institution's own admissions pages** and need two readers who found the same date. A page that says "February 1" with no year gives no date here. Audiences ("Canadian applicants", "International applicants") are shared labels, so the calendar can filter them.
+- **A refusal to either reader counts.** George Brown answered one reader and refused the other, so nothing from it is used.
+- **A teaching language needs a sentence from the institution** that says what it teaches in. An English test requirement isn't one, so Conestoga still shows none.
+- **"Pilot" is gone** from the labour pages: with twelve occupations they are a regular part of the site.
