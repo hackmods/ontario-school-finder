@@ -991,3 +991,19 @@ Keep short topic labels in the two directories and full service names on the des
 - **A campus still operating** with a planned closing (Confederation, 2027) stays `open` with a note and a `note_source`. A note's source needs two readers.
 - **Intake statuses no longer lapse after seven days.** This replaces the December 17 display limit, by the owner's decision. A status always reads "As of {date}" beside a prompt to check with the institution, and goes when its term starts. Never move the date without two new readings.
 - **2026 aid and tuition changes:** the 25% cap is on Ontario's part of OSAP only. Some pages say "of your OSAP funding", which is broader than the Laurentian and Trent wording, so the site uses the narrower one. The tuition rule comes from Fanshawe and Waterloo. The Ontario news release renders only in a browser, so no reader could check it.
+
+## College and university search · December 21, 2026
+
+- **One matcher for every list** (`site/static/js/ps-query.js`): the program search, the subject directory, the field list and the main search read a query the same way. It only decides what matches. The order stays A to Z or nearest.
+- **Everyday words are a hand-written list** in English and French ("psw", "hvac", "truck driver"). Add a pair when a real search fails. Keep each entry narrow: "law" once found St. Lawrence and "actor" found "factors", so an entry that ends in a space is a whole word, and these words look only at the program's subject, never the college's name.
+- **Words of three letters or fewer match whole words**, so "ai" and "ece" stop matching inside other words.
+- **Spelling help only when nothing matches**, and the page always says which word it used.
+- **A city picks colleges with a campus there**, with a prompt to ask which campus teaches the program. The Ministry's list has no campus for a program.
+- The main search loads the program lists only after the school results, so school searches are as fast as before.
+
+## Safeguards · December 21, 2026
+
+- **Checks run on GitHub, tests stay on your machine.** Three small scheduled jobs watch the live site: links every Monday, uptime every 30 minutes, and the age of the dated statuses on the 1st of each month. They use no secrets and publish nothing. `./check.sh` is still the definition of done.
+- **A refused link isn't a broken link.** The checker reports 404 and 410 as gone and lists 401, 403 and 429 apart for a person to open. It obeys the same rule as every reader: it never tries another way in.
+- **Accessibility is tested with axe-core** on every kind of page, in both languages, on a phone and a computer. That finds about a third of real barriers, so the accessibility page says what no one has tested yet.
+- **Privacy, accessibility and terms are their own pages**, linked in the footer. The terms page describes what the site already does. It isn't legal advice, and the owner reads it before it goes live.
