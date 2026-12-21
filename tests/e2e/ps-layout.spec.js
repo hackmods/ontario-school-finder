@@ -24,6 +24,7 @@ for (const lang of ["", "/fr"]) {
 test("the program search opens on the search box, part-time programs sort by name", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/colleges-universities/programs/");
+  await expect(page.locator("[data-pg-results] li").first()).toBeVisible();
   const box = await page.locator("[data-pg-q]").boundingBox();
   expect(box.y + box.height).toBeLessThan(844);
   const names = await page.locator("[data-pg-results] .t").allTextContents();
