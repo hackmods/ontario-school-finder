@@ -368,7 +368,10 @@ def _check_language(errors, dist, origin, lang, active, archived, owners, groups
             _exact(errors, f"{prefix}{path} approval links", _approval_links(_links(html)),
                    Counter(prefix + approval for approval in paths))
     browse = {HUB, HUB + "coverage/", HUB + "dates/", HUB + "intakes/", HUB + "costs/", HUB + "supports/", HUB + "international/", HUB + "compare/"}
-    additions = ("careers", "careers/practical-nursing", "careers/electrician", "labour", "trades",
+    additions = ("careers", "careers/practical-nursing", "careers/electrician", "careers/automotive-technician", "careers/dental-hygienist",
+                 "careers/early-childhood-educator", "careers/paramedic", "careers/personal-support-worker", "careers/plumber",
+                 "careers/police-officer", "careers/social-service-worker", "careers/software-developer", "careers/welder",
+                 "labour", "trades",
                  "other-pathways", "other-pathways/indigenous-institutes", "other-pathways/career-colleges",
                  "partner-pathways", "research", "research/landscape", "research/dictionary",
                  "research/earnings", "research/cybersecurity")

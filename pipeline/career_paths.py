@@ -76,3 +76,34 @@ def selections(approvals, sources):
             if review["current"]:
                 result[key].append(dict(program=matches[0], review=review))
     return result
+
+
+# Ten more careers (docs/DECISIONS.md, December 21, 2026): only facts two readers reached separately on official pages.
+HOSTS = ("ontario.ca", "skilledtradesontario.ca", "hscpoa.com", "college-ece.ca", "cdho.org", "cdac-cadc.ca", "ocswssw.org", "noc.esdc.gc.ca")
+
+
+def careers(today=None, path=ROOT / "careers.json", nocs=None):
+    """The reviewed careers, A to Z by id. Raises on one reader, a future date, an unofficial link or an unknown occupation."""
+    from urllib.parse import urlsplit
+    today = today or date.today()
+    rows, seen = json.loads(path.read_text(encoding="utf-8"))["careers"], set()
+    for c in rows:
+        where = f"career {c['id']}"
+        read, checked = (date.fromisoformat(c[k]) for k in ("read", "checked_on"))
+        if c["id"] in seen or not read <= checked <= today or len({c[k].strip().casefold() for k in ("read_by", "checked_by")} - {""}) != 2:
+            raise ValueError(f"{where}: two independent dated readings required, once")
+        seen.add(c["id"])
+        links = [f["url"] for f in c["facts"]] + ([c["list"]["url"]] if c["list"] else []) + ([c["authority"]["url"], c["authority"]["url_fr"]] if c["authority"] else [])
+        for u in map(urlsplit, links):
+            if u.scheme != "https" or not any(u.hostname == h or u.hostname.endswith("." + h) for h in HOSTS):
+                raise ValueError(f"{where}: not an official address: {u.geturl()}")
+        if not c["facts"] or not c["programs"] or not all(f["text"] for f in c["facts"]):
+            raise ValueError(f"{where}: no facts or no programs")
+        if nocs is not None and c["noc"] not in nocs:
+            raise ValueError(f"{where}: no wage data for NOC {c['noc']}")
+    return rows
+
+
+def related(career, approvals):
+    """Approvals in the career's field and credential. A route to look at, never proof that one meets a requirement."""
+    return [p for p in approvals if not p["non_credit"] and any(p["cip"] == r["cip"] and p["credential"] in r["credential"] for r in career["programs"])]

@@ -1,14 +1,20 @@
 """Bounded routes from an occupation to independent evidence and related study options."""
 from collections import defaultdict
+import unicodedata
 
 import i18n
 from i18n import _
-from pipeline import career_paths as cp, sector_history as history
+from pipeline import career_paths as cp, ps_labour, sector_history as history
 
 HUB = "/postsecondary/"
 CAREERS = HUB + "careers/"
 OTHER = HUB + "other-pathways/"
 INSTITUTES = OTHER + "indigenous-institutes/"
+
+
+def az(text):
+    """A to Z without accents, so "École" sorts under E."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
 
 
 def institute_list(sector=None):
@@ -48,8 +54,22 @@ def render(site, page, hub, paths, approvals):
         trail = [(hub, HUB)] + ([parent] if parent else []) + [(title, None)]
         page(path, title, "ps-paths", template, trail, text, heading=title, intro=text, **context)
 
+    labour = ps_labour.load()
+    jobs = {o["noc"]: o for o in labour["occupations"]}
+    more = cp.careers(nocs=jobs)
+    index = [dict(title=c["title"], intro=c["intro"], path=c["path"], noc=c["noc"], rule=rule) for c, rule in
+             ((careers["nursing"], _("Registration is required by law")), (careers["electrician"], _("A certificate or apprenticeship is required")))]
+    index += [dict(title=_(c["title"]), intro=_(c["intro"]), path=f"{CAREERS}{c['id']}/", noc=c["noc"], rule=_(c["rule"])) for c in more]
+    index.sort(key=lambda c: az(c["title"]))
     add(CAREERS, career, _("Choose an occupation to explore training, credentials and the people who set the requirements."),
-        "ps-careers.html", careers=careers)
+        "ps-careers.html", careers=index)
+    for c in more:
+        path, colleges = f"{CAREERS}{c['id']}/", defaultdict(list)
+        for p in cp.related(c, approvals):
+            colleges[p["college_id"], p["college"]].append(p)
+            reverse[p["approval_id"]] = dict(title=_(c["title"]), path=path)
+        add(path, _(c["title"]), _(c["intro"]), "ps-career.html", (career, CAREERS), c=c, job=jobs[c["noc"]], labour=labour,
+            colleges=[(name, cid, sorted(rows, key=lambda p: p["title"].casefold())) for (cid, name), rows in sorted(colleges.items(), key=lambda kv: az(kv[0][1]))])
     for key, item in careers.items():
         add(item["path"], item["title"], item["intro"], "ps-careers.html", (career, CAREERS),
             career=key, detail=item, authority=sources["309a", "trade"] if key == "electrician" else sources["niagara-college", "diploma"],

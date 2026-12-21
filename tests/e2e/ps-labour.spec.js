@@ -3,8 +3,10 @@ const { test, expect } = require("@playwright/test");
 for (const lang of ["", "/fr"]) {
   test("Labour pilot separates wages, regional outlooks and projections " + (lang || "en"), async ({ page }) => {
     await page.goto(lang + "/postsecondary/labour/");
-    await expect(page.locator("[data-wage-region]")).toHaveCount(26);
-    await expect(page.locator("[data-outlook-region]")).toHaveCount(24);
+    await expect(page.locator("[data-wage-region]")).toHaveCount(156);
+    await expect(page.locator("[data-outlook-region]")).toHaveCount(144);
+    await expect(page.locator("[data-labour-summary] tbody tr")).toHaveCount(12);
+    await page.locator("details.labour-detail").evaluateAll((all) => all.forEach((d) => { d.open = true; }));
     const electricians = page.locator("#noc-72200");
     const london = electricians.locator('[data-wage-region="ER3560"]');
     await expect(london).toContainText("—");

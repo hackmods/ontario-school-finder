@@ -158,6 +158,7 @@ body {
   overflow-x: clip;
 }
 img, svg { max-width: 100%; }
+:where(svg[viewBox="0 0 24 24"]) { width: 1.2em; height: 1.2em; }  /* an icon with no size of its own would fill its box; any other rule wins */
 a { color: var(--brand); text-decoration-thickness: .08em; text-underline-offset: .18em; }
 a:hover { color: var(--brand-2); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
@@ -1968,3 +1969,12 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 /* Intake statuses from colleges' own sites (docs/DECISIONS.md, December 21, 2026) */
 .ps-status-line, .pg-intake, .ps-choice-status { display: block; }
 .pg-intake { color: var(--ink); font-weight: 600; }
+
+/* The college search has six controls: one row on a wide screen, and no half-empty row between */
+@media (min-width: 640px) and (max-width: 999px) {
+  .pg-form:has(#pg-intake) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pg-form:has(#pg-intake) > .pg-field:not(.pg-q) { grid-column: span 2; }
+  .pg-form:has(#pg-intake) > .pg-field:nth-last-child(-n+2) { grid-column: span 3; }
+}
+@media (min-width: 1000px) { .pg-form:has(#pg-intake) { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)) minmax(0, .8fr); } }
+.table-wrap + [data-expired] + h2 { margin-top: 28px; }

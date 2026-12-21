@@ -11,7 +11,8 @@ from pipeline import fetch, ps_labour, ps_labour_trades
 def test_wage_occupations_outlooks_and_national_projections():
     data = ps_labour.load()
     assert data["noc_edition"] == 2021
-    nursing, electrical = data["occupations"]
+    nursing, electrical = data["occupations"][:2]
+    assert len(data["occupations"]) == 12
     assert nursing["noc"] == "32101"
     assert electrical["noc"] == "72200"
     assert nursing["regions"][1]["median"] == 33
@@ -29,6 +30,8 @@ def test_wage_occupations_outlooks_and_national_projections():
         assert rows["ER00"]["outlook"] is None
         assert rows["ER35"]["period"] == "2024-2025"
         assert len([row for row in rows.values() if row["outlook"]]) == 12
+    psw = next(o for o in data["occupations"] if o["noc"] == "33102")
+    assert psw["regions"][1]["median"] == 25 and psw["regions"][1]["outlook"] == "Good"
     london = next(row for row in electrical["regions"] if row["region"] == "ER3560")
     assert all(london[key] is None for key in ("low", "median", "high", "period"))
     assert london["outlook"] == "Moderate"

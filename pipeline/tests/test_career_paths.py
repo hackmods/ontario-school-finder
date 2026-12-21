@@ -55,3 +55,24 @@ def test_no_recommendation_for_ambiguous_retired_wrong_credential_or_stale():
         assert not cp.selections(rows, src)["nursing"]
     expired = cp.evidence("career", cp.CAREER, date(2027, 7, 1))
     assert not cp.selections([p], expired)["nursing"]
+
+
+def test_ten_careers_are_official_and_read_twice(tmp_path):
+    import json
+    from pipeline import ps_labour
+    nocs = {o["noc"] for o in ps_labour.load()["occupations"]}
+    rows = cp.careers(date(2026, 12, 21), nocs=nocs)
+    assert len(rows) == 10
+    for change in (dict(checked_by=rows[0]["read_by"]), dict(checked_on="2027-12-21"), dict(noc="99999"), dict(facts=[]), dict(programs=[]),
+                   dict(facts=[dict(text="x", url="https://ontario.ca.example.org/")]), dict(facts=[dict(text="x", url="http://www.ontario.ca/")])):
+        path = tmp_path / "careers.json"
+        path.write_text(json.dumps({"careers": [dict(rows[0], **change)]}), encoding="utf-8")
+        with pytest.raises(ValueError):
+            cp.careers(date(2026, 12, 21), path, nocs)
+
+
+def test_related_programs_need_the_field_and_the_credential():
+    career = dict(programs=[dict(cip="51.2602", credential=["Certificate"])])
+    p = dict(cip="51.2602", credential="Certificate", non_credit=False)
+    rows = [p, dict(p, credential="Diploma"), dict(p, cip="51.2603"), dict(p, non_credit=True)]
+    assert cp.related(career, rows) == [p]

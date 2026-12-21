@@ -5,7 +5,13 @@
   'ocad-portfolio': _("Applicants submitting a portfolio"),
   'york-international': _("International and out-of-province high school applicants"),
   'york-transfer-mature': _("Transfer and mature applicants"),
-  'tmu-international': _("International applicants"),
+  'ontario-high-school': _("Ontario high school applicants"),
+  'non-ontario-high-school': _("Applicants who aren’t in an Ontario high school"),
+  'canadian': _("Canadian applicants"),
+  'international': _("International applicants"),
+  'transfer': _("Transfer applicants"),
+  'most-programs': _("Most programs"),
+  'programs': _("Selected programs"),
   'queens-selected-first-year': _("First-year full-time Commerce, Health Sciences and Nursing"),
   'queens-other-first-year': _("Other first-year full-time programs"),
   'queens-nursing-ast': _("Nursing Advanced Standing Track applicants"),
@@ -19,6 +25,7 @@
 {% set milestones = {
   'application_open': _("Applications open"),
   'application_deadline': _("Application deadline"),
+  'recommended_application': _("Recommended date to apply"),
   'latest_decision': _("Latest university response for on-time applications"),
   'earliest_required_response': _("Earliest required response or financial commitment"),
   'equal_consideration': _("Equal consideration"),
@@ -90,7 +97,7 @@
     <time datetime="{{ row.date }}">{{ row.date|long_date }}</time>
     <div>
       <h3>{{ milestones[row.type] }}</h3>
-      <p class="plan-scope">{% if row.group != "group-a" %}{{ name }} · {% endif %}{{ groups[row.group] }} · {{ term(row.intake) }}</p>
+      <p class="plan-scope">{% if row.group != "group-a" %}{{ name }} · {% endif %}{{ _(row.program) if row.program else groups[row.group] }} · {{ term(row.intake) }}</p>
       <p class="plan-note">{% if row.note %}{{ _(row.note) }}{% if row.cutoff %} {{ _("Published cutoff: {time} Eastern time.", time=row.cutoff) }}{% endif %}
       {% elif row.type == 'latest_decision' %}{{ _("A response may be an offer, a refusal or a deferral.") }}
       {% elif row.type == 'earliest_required_response' %}{{ _("Your offer gives the actual deadline. You can accept earlier.") }}

@@ -26,7 +26,8 @@
       {% if after_hs_guide %}<p>{{ _h('How many Ontario students go on to college, university or an apprenticeship, and the high school programs that lead there: <a href="{url}">After high school, a guide</a>.', url=u('/guides/after-high-school/')) }}</p>{% endif %}
     </div></div>
     <ul class="jump" aria-label="{{ _('On this page') }}">
-      {% if has_programs %}<li><a class="chip" href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a></li>{% endif %}
+      {% if has_programs %}<li><a class="chip" href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a></li>
+      <li><a class="chip" href="{{ u('/postsecondary/universities/programs/') }}">{{ _("Search university programs") }}</a></li>{% endif %}
       <li><a class="chip" href="#colleges">{{ _("Colleges") }} <span class="muted">{{ n_college }}</span></a></li>
       <li><a class="chip" href="#universities">{{ _("Universities") }} <span class="muted">{{ n_univ }}</span></a></li>
       {% if institutes %}<li><a class="chip" href="#institutes">{{ _("Indigenous Institutes") }} <span class="muted">{{ institutes|length }}</span></a></li>{% endif %}

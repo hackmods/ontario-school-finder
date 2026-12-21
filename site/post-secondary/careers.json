@@ -1,0 +1,450 @@
+{
+ "careers": [
+  {
+   "id": "personal-support-worker",
+   "title": "Personal support worker",
+   "intro": "Check the certificate and the voluntary registration for personal support workers.",
+   "noc": "33102",
+   "rule": "Registration is voluntary",
+   "authority": {
+    "name": "Health and Supportive Care Providers Oversight Authority",
+    "name_fr": "Office de surveillance des fournisseurs de soins de santé et de soutien",
+    "url": "https://hscpoa.com/",
+    "url_fr": "https://hscpoa.com/fr/"
+   },
+   "facts": [
+    {
+     "text": "Registration with the authority is voluntary.",
+     "url": "https://hscpoa.com/"
+    },
+    {
+     "text": "To register with Ontario training, finish a personal support worker program that met the ministry’s requirements on or after July 1, 2014.",
+     "url": "https://hscpoa.com/applicants/ontario-psw-education/"
+    },
+    {
+     "text": "Applicants send a criminal record or vulnerable sector check from the past 12 months.",
+     "url": "https://hscpoa.com/applicants/ontario-psw-education/"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "51.2602",
+     "credential": [
+      "Certificate"
+     ]
+    }
+   ],
+   "list": {
+    "text": "See the programs the authority recognizes",
+    "url": "https://hscpoa.com/applicants/ontario-psw-education/"
+   },
+   "note": "Home support work is counted in a different occupation group (NOC 44101).",
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "early-childhood-educator",
+   "title": "Early childhood educator",
+   "intro": "Check the diploma and registration for early childhood educators.",
+   "noc": "42202",
+   "rule": "Registration is required by law",
+   "authority": {
+    "name": "College of Early Childhood Educators",
+    "name_fr": "Ordre des éducatrices et des éducateurs de la petite enfance",
+    "url": "https://college-ece.ca/",
+    "url_fr": "https://college-ece.ca/fr/"
+   },
+   "facts": [
+    {
+     "text": "Practising early childhood education requires registration with the College, with some exemptions in law.",
+     "url": "https://college-ece.ca/public/professional-regulation/"
+    },
+    {
+     "text": "Only members can use the titles early childhood educator and registered early childhood educator.",
+     "url": "https://college-ece.ca/public/professional-regulation/"
+    },
+    {
+     "text": "An early childhood education diploma from an Ontario public college meets the education requirement. So does another program the College approves.",
+     "url": "https://college-ece.ca/public/approval-of-education-programs/"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "19.0709",
+     "credential": [
+      "Diploma"
+     ]
+    }
+   ],
+   "list": {
+    "text": "See the College’s list of approved programs",
+    "url": "https://college-ece.ca/applicants/education-programs/"
+   },
+   "note": null,
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "paramedic",
+   "title": "Paramedic",
+   "intro": "Check the diploma and the provincial exam for primary care paramedics.",
+   "noc": "32102",
+   "rule": "Provincial certification is required",
+   "authority": {
+    "name": "Ontario Ministry of Health",
+    "name_fr": "Ministère de la Santé de l’Ontario",
+    "url": "https://www.ontario.ca/page/certification-and-patient-care-standards",
+    "url_fr": "https://www.ontario.ca/fr/page/accreditation-et-des-normes-de-soins-aux-patients"
+   },
+   "facts": [
+    {
+     "text": "All paramedics who practise in Ontario need the Advanced Emergency Medical Care Assistant (AEMCA) credential.",
+     "url": "https://www.ontario.ca/page/college-program-standard-paramedic"
+    },
+    {
+     "text": "Graduates of the college paramedic diploma can write the AEMCA exam.",
+     "url": "https://www.ontario.ca/page/college-program-standard-paramedic"
+    },
+    {
+     "text": "Advanced care is a further step, with its own training and exam.",
+     "url": "https://www.ontario.ca/page/certification-and-patient-care-standards"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "51.0904",
+     "credential": [
+      "Diploma"
+     ]
+    }
+   ],
+   "list": {
+    "text": "See Ontario’s list of paramedic training programs",
+    "url": "https://www.ontario.ca/page/paramedic-training-programs-ontario"
+   },
+   "note": null,
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "plumber",
+   "title": "Plumber",
+   "intro": "Check the apprenticeship and exam for Ontario trade 306A.",
+   "noc": "72300",
+   "rule": "A certificate or apprenticeship is required",
+   "authority": {
+    "name": "Skilled Trades Ontario",
+    "name_fr": "Métiers spécialisés Ontario",
+    "url": "https://www.skilledtradesontario.ca/",
+    "url_fr": "https://www.skilledtradesontario.ca/fr/"
+   },
+   "facts": [
+    {
+     "text": "You need a training agreement, a provisional certificate or a Certificate of Qualification to work in this compulsory trade.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/plumber/"
+    },
+    {
+     "text": "The apprenticeship is about 9,000 hours over five years: 8,280 on the job and 720 in school.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/plumber/"
+    },
+    {
+     "text": "Passing the certifying exam earns a Certificate of Qualification.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/plumber/"
+    },
+    {
+     "text": "Apprentices must be at least 16, meet the trade’s education requirement and have a sponsor.",
+     "url": "https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "46.0503",
+     "credential": [
+      "Certificate",
+      "Diploma"
+     ]
+    }
+   ],
+   "list": null,
+   "note": null,
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "welder",
+   "title": "Welder",
+   "intro": "Check the apprenticeship and optional certificate for Ontario trade 456A.",
+   "noc": "72106",
+   "rule": "Certification is optional",
+   "authority": {
+    "name": "Skilled Trades Ontario",
+    "name_fr": "Métiers spécialisés Ontario",
+    "url": "https://www.skilledtradesontario.ca/",
+    "url_fr": "https://www.skilledtradesontario.ca/fr/"
+   },
+   "facts": [
+    {
+     "text": "Welding isn’t a compulsory trade, so the law doesn’t require a certificate to work as a welder. An employer can still ask for one.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/welder/"
+    },
+    {
+     "text": "The apprenticeship is about 6,000 hours over three years: 5,280 on the job and 720 in school.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/welder/"
+    },
+    {
+     "text": "Passing the certifying exam earns a Certificate of Qualification.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/welder/"
+    },
+    {
+     "text": "Apprentices must be at least 16, meet the trade’s education requirement and have a sponsor.",
+     "url": "https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "48.0508",
+     "credential": [
+      "Certificate",
+      "Diploma"
+     ]
+    }
+   ],
+   "list": null,
+   "note": null,
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "automotive-technician",
+   "title": "Automotive service technician",
+   "intro": "Check the apprenticeship and exam for Ontario trade 310S.",
+   "noc": "72410",
+   "rule": "A certificate or apprenticeship is required",
+   "authority": {
+    "name": "Skilled Trades Ontario",
+    "name_fr": "Métiers spécialisés Ontario",
+    "url": "https://www.skilledtradesontario.ca/",
+    "url_fr": "https://www.skilledtradesontario.ca/fr/"
+   },
+   "facts": [
+    {
+     "text": "You need a training agreement, a provisional certificate or a Certificate of Qualification to work in this compulsory trade.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/automotive-service-technician/"
+    },
+    {
+     "text": "The apprenticeship is about 7,220 hours over four years: 6,500 on the job and 720 in school.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/automotive-service-technician/"
+    },
+    {
+     "text": "Passing the certifying exam earns a Certificate of Qualification.",
+     "url": "https://www.skilledtradesontario.ca/trade-information/automotive-service-technician/"
+    },
+    {
+     "text": "Apprentices must be at least 16, meet the trade’s education requirement and have a sponsor.",
+     "url": "https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "47.0604",
+     "credential": [
+      "Certificate",
+      "Diploma"
+     ]
+    }
+   ],
+   "list": null,
+   "note": null,
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "dental-hygienist",
+   "title": "Dental hygienist",
+   "intro": "Check the accredited program and exams for dental hygienists.",
+   "noc": "32111",
+   "rule": "Registration is required by law",
+   "authority": {
+    "name": "College of Dental Hygienists of Ontario",
+    "name_fr": "Ordre des hygiénistes dentaires de l’Ontario",
+    "url": "https://cdho.org/",
+    "url_fr": "https://cdho.org/fr/"
+   },
+   "facts": [
+    {
+     "text": "Only people registered with the College can use the title dental hygienist.",
+     "url": "https://cdho.org/dental-hygiene-clients/receiving-care-from-a-registered-dental-hygienist/"
+    },
+    {
+     "text": "The usual route is a dental hygiene program accredited in Canada or the United States when you graduate.",
+     "url": "https://cdho.org/become-a-dental-hygienist/graduates-from-accredited-educational-programs-canada-us/"
+    },
+    {
+     "text": "Applicants pass a national certification exam and the College’s jurisprudence exam.",
+     "url": "https://cdho.org/become-a-dental-hygienist/graduates-from-accredited-educational-programs-canada-us/"
+    },
+    {
+     "text": "Applicants send a police check that is no more than one year old.",
+     "url": "https://cdho.org/become-a-dental-hygienist/graduates-from-accredited-educational-programs-canada-us/"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "51.0602",
+     "credential": [
+      "Diploma",
+      "Advanced Diploma",
+      "Bachelor's degree (Baccalaureate)"
+     ]
+    }
+   ],
+   "list": {
+    "text": "Search accredited dental hygiene programs",
+    "url": "https://www.cdac-cadc.ca/find-a-program/"
+   },
+   "note": null,
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "social-service-worker",
+   "title": "Social service worker",
+   "intro": "Check the diploma and registration for social service workers.",
+   "noc": "42201",
+   "rule": "Registration is required to use the title",
+   "authority": {
+    "name": "Ontario College of Social Workers and Social Service Workers",
+    "name_fr": "Ordre des travailleurs sociaux et des techniciens en travail social de l’Ontario",
+    "url": "https://www.ocswssw.org/",
+    "url_fr": "https://www.ocswssw.org/fr/"
+   },
+   "facts": [
+    {
+     "text": "Only registrants can use the title social service worker or present themselves as one.",
+     "url": "https://www.ocswssw.org/about-us/"
+    },
+    {
+     "text": "A social service work diploma from an Ontario public college meets the education requirement. The College also reviews equivalent programs.",
+     "url": "https://www.ocswssw.org/registration-requirements/"
+    },
+    {
+     "text": "Diplomas from private career colleges don’t meet it.",
+     "url": "https://www.ocswssw.org/applicants/ontario-social-service-work-diploma/"
+    },
+    {
+     "text": "Applicants send a vulnerable sector check.",
+     "url": "https://www.ocswssw.org/registration-requirements/"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "44.0000",
+     "credential": [
+      "Diploma"
+     ]
+    }
+   ],
+   "list": {
+    "text": "See the College’s list of social service work programs",
+    "url": "https://www.ocswssw.org/ocswssw-resources/list-of-social-service-work-programs/"
+   },
+   "note": null,
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "software-developer",
+   "title": "Software developer",
+   "intro": "See the usual education and the pay for software developers.",
+   "noc": "21232",
+   "rule": "We found no licence or registration for this job",
+   "authority": null,
+   "facts": [
+    {
+     "text": "Canada’s job classification says employers usually ask for a degree in computer science, software engineering or a related field, or a college computer science program.",
+     "url": "https://noc.esdc.gc.ca/Structure/NOCProfile?GocTemplateCulture=en-CA&code=21232&version=2021.0"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "11.0201",
+     "credential": [
+      "Diploma",
+      "Advanced Diploma",
+      "Bachelor's degree (Baccalaureate)"
+     ]
+    },
+    {
+     "cip": "15.1204",
+     "credential": [
+      "Diploma",
+      "Advanced Diploma"
+     ]
+    }
+   ],
+   "list": null,
+   "note": "Software engineers are counted in a different occupation group (NOC 21231).",
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  },
+  {
+   "id": "police-officer",
+   "title": "Police officer",
+   "intro": "Check who can be appointed and where recruits train.",
+   "noc": "42100",
+   "rule": "A police service appoints officers",
+   "authority": {
+    "name": "Ontario Police College",
+    "name_fr": "Collège de police de l’Ontario",
+    "url": "https://www.ontario.ca/page/ontario-police-college",
+    "url_fr": "https://www.ontario.ca/fr/page/college-de-police-de-lontario"
+   },
+   "facts": [
+    {
+     "text": "You must be a Canadian citizen or permanent resident, at least 18 and of good character.",
+     "url": "https://www.ontario.ca/laws/statute/19c01"
+    },
+    {
+     "text": "A secondary school diploma or its equivalent meets the education requirement in law. A police service can ask for more.",
+     "url": "https://www.ontario.ca/laws/statute/19c01"
+    },
+    {
+     "text": "Recruits complete required police training.",
+     "url": "https://www.ontario.ca/laws/statute/19c01"
+    }
+   ],
+   "programs": [
+    {
+     "cip": "43.0107",
+     "credential": [
+      "Diploma"
+     ]
+    }
+   ],
+   "list": null,
+   "note": "A college policing diploma isn’t required by law, and it doesn’t replace police training.",
+   "read": "2026-12-21",
+   "read_by": "agent (first reader)",
+   "checked_on": "2026-12-21",
+   "checked_by": "agent (second reader)"
+  }
+ ]
+}

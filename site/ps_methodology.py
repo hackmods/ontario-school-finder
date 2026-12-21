@@ -56,8 +56,8 @@ def augment(meta, sources):
     labour = ps_labour.load()
     descriptions = [
         ("wages", 47, "ESDC occupational wages", "Hourly wage ranges by NOC 2021 occupation and Ontario economic region, with Canada and Ontario context.", "Yearly"),
-        ("outlook", 48, "ESDC three-year employment outlooks", "Published regional and Ontario three-year employment ratings for pilot NOC 2021 occupations.", "Yearly"),
-        ("cops", 49, "Canadian Occupational Projection System", "National ten-year job opening and job seeker projections for the pilot NOC 2021 occupations.", None),
+        ("outlook", 48, "ESDC three-year employment outlooks", "Published regional and Ontario three-year employment ratings for the NOC 2021 occupations on this site.", "Yearly"),
+        ("cops", 49, "Canadian Occupational Projection System", "National ten-year job opening and job seeker projections for the NOC 2021 occupations on this site.", None),
     ]
     for slug, number, title, note, cadence in descriptions:
         record = labour["sources"][slug]

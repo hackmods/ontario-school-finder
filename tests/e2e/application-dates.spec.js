@@ -124,6 +124,7 @@ test.describe("reviewed 2027 application dates", () => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(prefix + DATES);
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await page.locator("[data-dates-list] .limit-more").click(); // phones start with ten
       await expectEvents(page, upcoming);
       await expect(event(page, OUAC_DEADLINE)).toContainText(month);
       await expect(event(page, "mcmaster-engineering-supplementary-2027-09").locator(".plan-note"))

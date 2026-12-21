@@ -19,12 +19,15 @@ RULES = {
     "ocad-portfolio": ("university", None, {"supplementary_deadline"}),
     "york-international": ("university", None, {"application_deadline"}),
     "york-transfer-mature": ("university", None, {"application_deadline", "supplementary_deadline"}),
-    "tmu-international": ("university", None, {"equal_consideration"}),
     "queens-selected-first-year": ("university", None, {"application_deadline", "supplementary_deadline"}),
     "queens-other-first-year": ("university", None, {"application_deadline"}),
     "queens-nursing-ast": ("university", None, {"documents_deadline"}),
     "mcmaster-engineering": ("university", None, {"supplementary_deadline"}),
 }
+# Audiences any institution can have (December 21, 2026). Each date needs a note, and "programs" needs the programs' names.
+OWN = {"application_deadline", "recommended_application", "equal_consideration", "documents_deadline", "supplementary_deadline",
+       "acceptance_deadline", "earliest_required_response"}
+SHARED_GROUPS = ("most-programs", "ontario-high-school", "non-ontario-high-school", "canadian", "international", "transfer", "programs")
 
 
 # Verified admissions and faculty subdomains supplement each institution website host.
@@ -32,13 +35,17 @@ ADMISSIONS_HOSTS = {
     "ocad-university": {"admissions.ocadu.ca"},
     "mcmaster-university": {"eng.mcmaster.ca"},
     "york-university": {"futurestudents.yorku.ca"},
+    "carleton-university": {"admissions.carleton.ca"},
+    "ontario-tech-university": {"admissions.ontariotechu.ca"},
+    "universite-de-l-ontario-francais": {"uof.ca"},
+    "university-of-toronto": {"future.utoronto.ca"},
+    "western-university": {"welcome.uwo.ca"},
 }
 SCOPED_INSTITUTIONS = {
     "group-b": "ocad-university",
     "ocad-portfolio": "ocad-university",
     "york-international": "york-university",
     "york-transfer-mature": "york-university",
-    "tmu-international": "toronto-metropolitan-university",
     "queens-selected-first-year": "queens-university",
     "queens-other-first-year": "queens-university",
     "queens-nursing-ast": "queens-university",
@@ -59,7 +66,10 @@ def upcoming(data, institutions, today=None):
         for item in cycle["events"]:
             key = item["id"]
             src = cycle["sources"][item["source"]]
-            sector, host, kinds = RULES[item["group"]]
+            shared = item["group"] in SHARED_GROUPS
+            if shared and src["institution"] not in institutions:
+                raise ValueError(f"{key}: this audience needs an institution’s own date")
+            sector, host, kinds = (src["sector"], None, OWN) if shared else RULES[item["group"]]
             if item["type"] not in kinds or src["sector"] != sector:
                 raise ValueError(f"{key}: inconsistent date type or audience")
             iid = src["institution"]
@@ -67,6 +77,8 @@ def upcoming(data, institutions, today=None):
                 note = item.get("note")
                 if iid != SCOPED_INSTITUTIONS[item["group"]] or not isinstance(note, str) or not note.strip():
                     raise ValueError(f"{key}: reviewed institution and scope note required")
+            if shared and (not str(item.get("note") or "").strip() or bool(item.get("program")) != (item["group"] == "programs")):
+                raise ValueError(f"{key}: a note is required, and program names for selected programs only")
             cutoff = item.get("cutoff")
             if cutoff is not None and (item["type"] != "supplementary_deadline"
                     or not isinstance(cutoff, str) or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", cutoff)):
@@ -92,7 +104,7 @@ def upcoming(data, institutions, today=None):
             if (start not in (date(year, 9, 1), date(year + 1, 1, 1), date(year + 1, 5, 1))
                     or not date(year - 1, 1, 1) <= day < start or day.isoformat() != item["date"]):
                 raise ValueError(f"{key}: invalid intake or milestone day")
-            identity = (iid, item["group"], item["intake"], item["type"])
+            identity = (iid, item["group"], item.get("program"), item["intake"], item["type"])
             if not re.fullmatch("[a-z0-9-]+", key) or key in seen or identity in identities:
                 raise ValueError(f"{key}: invalid or duplicate application date")
             seen.add(key)

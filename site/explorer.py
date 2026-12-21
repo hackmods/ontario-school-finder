@@ -327,6 +327,8 @@ def render(site, output_dir=None):
              resource_counts=Counter(kind for item in directory for kind in item["links"]),
              degree_counts=dict(programs=sum(len(d["programs"]) for d in site.degrees.values()), listed=sum(bool(d["programs"]) for d in site.degrees.values()),
                                 linked=sum(not d["programs"] for d in site.degrees.values())),
+             status_counts=dict(programs=sum(len({(r["name"], r["credential"]) for r in d["rows"]}) for d in site.college_status.values()),
+                                colleges=sum(bool(d["rows"]) for d in site.college_status.values())),
              coverage=data["coverage"], summary=summary, **calendar, **common)
 
     for label, root, sections, lookup in [(field_title, FIELDS, groups, by_field),

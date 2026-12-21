@@ -104,6 +104,8 @@
   <p><a href="{{ u('/postsecondary/universities/non-degree/') }}">{{ _("Non-degree programs") }}</a> · {{ _("{n} records from {u} universities", n=summary.programs, u=summary.listed) }}</p>
   <h2 id="degrees"><a href="{{ u('/postsecondary/universities/programs/') }}">{{ _("Undergraduate programs at universities") }}</a></h2>
   <p>{{ _("{n} programs copied from {u} universities’ own websites by two readers. {m} universities are a link only.", n=degree_counts.programs|num, u=degree_counts.listed, m=degree_counts.linked) }}</p>
+  <h2 id="statuses"><a href="{{ u('/colleges-universities/programs/') }}">{{ _("College intake statuses") }}</a></h2>
+  <p>{{ _("{n} full-time programs with a status by start date, from {c} colleges’ own websites. The other colleges are a link only.", n=status_counts.programs|num, c=status_counts.colleges) }}</p>
   <h2>{{ _("College program approvals") }}</h2>
   <p>{{ _("{n} credit programs approved at {c} public colleges · {date}", n=n|num, c=colleges, date=date) }}</p>
   <p>{{ _("{n} credit records have no Ministry code. The finder excludes {m} non-credit records.", n=coverage.missing_ministry_code, m=coverage.non_credit) }}</p>

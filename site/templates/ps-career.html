@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/ps-paths.css') }}">{% endblock %}
+{% block main %}
+{% set ontario = job.regions[1] %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede">{{ intro }}</p>
+</div></div>
+<section class="block"><div class="wrap pathway">
+  <div class="ps-split">
+    <article class="card" data-requirements>
+      <p class="eyebrow">{{ _("Ontario requirements") }}</p>
+      <h2>{{ _(c.rule) }}</h2>
+      <ul>{% for f in c.facts %}<li>{{ _(f.text) }} <a class="small" href="{{ f.url }}" rel="noopener">{{ _("Source") }}<span class="sr-only"> {{ loop.index }}</span></a></li>{% endfor %}</ul>
+      {% if c.authority %}<p>{{ _("Check every current requirement with the authority before you enrol.") }} <a href="{{ c.authority.url_fr if lang == 'fr' else c.authority.url }}" rel="noopener">{{ c.authority.name_fr if lang == 'fr' else c.authority.name }} {{ icon("ext") }}</a></p>{% endif %}
+      <p class="small muted">{{ _("Source checked") }} {{ c.checked_on|long_date }}</p>
+    </article>
+    <article class="card" data-career-pay>
+      <p class="eyebrow">{{ _("Ontario") }} · {{ ontario.period }}</p>
+      <h2>{{ _("Pay and outlook") }}</h2>
+      <dl class="ps-record">
+        <div><dt>{{ _("Ontario median hourly wage") }}</dt><dd>{{ ontario.median|num(2) }} {{ _("CAD/h") }}</dd></div>
+        <div><dt>{{ _("Ontario employment outlook") }}, {{ labour.sources.outlook.period }}</dt><dd>{{ _(ontario.outlook) }}</dd></div>
+        <div><dt>{{ _("Projected labour market condition") }}, {{ _("Canada") }}, {{ labour.sources.cops.period }}</dt><dd>{{ _(job.projection.condition) }}</dd></div>
+      </dl>
+      <p class="small">{{ _("These figures cover everyone in the occupation group, not new graduates.") }} {{ job.name_fr if lang == 'fr' else job.name }} · {{ "CNP" if lang == "fr" else "NOC" }} 2021 · {{ c.noc }}.{% if c.note %} {{ _(c.note) }}{% endif %}</p>
+      <a href="{{ u('/postsecondary/labour/') }}#noc-{{ c.noc }}">{{ _("Check regional pay and outlooks") }} {{ icon("arrow") }}</a>
+    </article>
+  </div>
+  <h2 id="programs">{{ _("College programs to explore") }}</h2>
+  <p>{{ _("These are Ministry-approved college programs in this field. An approval isn’t proof that a program meets the requirements above or is taking students now. Ask the college about both.") }}{% if c.list %} <a href="{{ c.list.url }}" rel="noopener">{{ _(c.list.text) }} {{ icon("ext") }}</a>{% endif %}</p>
+  <div class="ps-grid" data-career-colleges>
+  {% for name, cid, rows in colleges %}
+    <article class="card">
+      <h3><a href="{{ u('/college/' ~ cid ~ '/') }}">{{ name }}</a></h3>
+      <ul>{% for p in rows %}<li><a href="{{ u(p.path) }}">{{ p.title }}</a> <span class="small muted">· {{ p.cred.title }}</span></li>{% endfor %}</ul>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="small muted"><a href="{{ source.url }}">{{ _("Ministry approval list · {date}", date=date) }}</a> · {{ _("Retrieved {date}", date=source.retrieved|long_date) }}</p>
+  <div class="ps-save">
+    <a class="btn btn-primary" href="{{ u('/colleges-universities/programs/') }}">{{ _("Search every college program") }} {{ icon("arrow") }}</a>
+    <a href="{{ u('/postsecondary/trades/') }}">{{ _("Explore apprenticeships") }}</a>
+    <a href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a>
+  </div>
+</div></section>
+{% endblock %}
