@@ -39,3 +39,4 @@
   #archive-list li { margin: 0; }
 }
 @media print { .archive-controls { display: none; } }
+[data-example] > a.small { display: inline-block; min-height: 24px; }
