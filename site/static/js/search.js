@@ -236,6 +236,15 @@ class Combobox {
     if (fnTotal) {
       add(null, { href: u(`/search/?q=${encodeURIComponent(q)}&fn=1`), icon: "search", t: fnTotal === 1 ? t("1 First Nation school matches") : t("{n} First Nation schools match", { n: num(fnTotal) }), s: t("Left out of search unless you ask for them") });
     }
+    // nothing on the school side: look for a program ("nursing"), loading that list only now
+    if (!items.length && this.mode !== "compare" && res.kind === "text" && q.length > 1) {
+      const lists = await import("./ps-programs.js").then((m) => Promise.all([m.loadPrograms(), m.loadSubjects()])).catch(() => []);
+      if (this.input.value.trim() !== q) return;
+      const [programs, subjects] = lists.map((l) => l?.search(q));
+      const say = (r) => (r.fixed ? t("Showing results for “{q}”", { q: esc(r.fixed) }) : t("Matching “{q}”", { q: esc(q) }));
+      if (programs?.topical.length) add("College and university programs", { href: u(`/colleges-universities/programs/?q=${encodeURIComponent(q)}`), icon: "school", t: programs.topical.length === 1 ? t("1 approved college program") : t("{n} approved college programs", { n: num(programs.topical.length) }), s: say(programs) });
+      if (subjects?.topical.length) add("College and university programs", { href: u(`/postsecondary/universities/subjects/?q=${encodeURIComponent(q)}`), icon: "school", t: subjects.topical.length === 1 ? t("1 university subject") : t("{n} university subjects", { n: num(subjects.topical.length) }), s: say(subjects) });
+    }
     if (!items.length) html = `<div class="empty">${t("No matches for “{q}”. Try a shorter name, a city, or the first 3 characters of a postal code.", { q: esc(q) })}</div>`;
     this.items = items;
     this.active = -1;

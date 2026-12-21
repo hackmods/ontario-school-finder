@@ -1,0 +1,205 @@
+// Reads what someone types about colleges and universities: everyday words ("psw", "hvac"), a credential ("diploma"),
+// a campus city ("Toronto") and small spelling mistakes. Used by the program search, the subject directory and /search/.
+// It only decides what matches. It never orders anything: these lists are A to Z or nearest.
+import { norm } from "./lib.js";
+
+// Everyday words -> the words the Ministry's and Statistics Canada's lists use. Each side is written as norm() leaves it.
+// A right-hand entry matches where a word starts with it, so "photograph" also finds "Photography"; one that ends in a
+// space is a whole word, so "law " doesn't find "Lawrence".
+const SAME = [
+  ["psw|preposes aux beneficiaires|preposee aux beneficiaires|preposes", "personal support worker|preposes aux services de soutien"],
+  ["rn|registered nurse|infirmiere autorisee|infirmier autorise", "registered nurs|science in nursing|sciences infirmieres"],
+  ["rpn|lpn|practical nurse|infirmiere auxiliaire|infirmier auxiliaire", "practical nurs|soins infirmiers auxiliaires"],
+  ["nurse|nurses|infirmiere|infirmier", "nursing|nurse|soins infirmiers|sciences infirmieres"],
+  ["ece|daycare|day care|preschool|early childhood educator|garderie|educatrice|educateur", "early child|petite enfance"],
+  ["ea|teachers aide|teaching assistant|education assistant", "educational assistant|educational support"],
+  ["teacher|teachers|teaching|enseignant|enseignante", "teacher|teaching|education general|enseignement"],
+  ["doctor|physician|medical school|medecin", "medicine|medecine"],
+  ["premed|pre med", "premedic|biomedical|health sciences|biology general|biological and biomedical"],
+  ["emt|ambulance|ambulancier", "paramedi|ambulanciers"],
+  ["dentist|dentiste", "dentistry|dental"],
+  ["dental hygienist|hygieniste dentaire", "dental hygiene|hygiene dentaire"],
+  ["ultrasound|sonographer|echographie", "sonograph|ultrason"],
+  ["x ray|xray|radiology|radiologist|mri", "medical radiation|radiograph|magnetic resonance"],
+  ["lab tech|lab technician", "laboratory"],
+  ["pharmacist|pharmacien", "pharmacy|pharmacie"],
+  ["physio|physiotherapist|physiotherapy|physical therapy", "physiotherap|physical therap"],
+  ["ot|occupational therapist", "occupational therap"],
+  ["massage therapist|rmt", "massage therapy"],
+  ["vet|veterinarian|vet tech|animal care|veterinaire", "veterinary|animal|veterinaire"],
+  ["counsellor|counselor|counselling|counseling", "counsel|addiction|mental health"],
+  ["social worker|travailleur social|travailleuse sociale", "social service|social work|travail social"],
+  ["cyw|cyc|youth worker", "child and youth"],
+  ["dsw", "developmental serv"],
+  ["psychologist|psychologue", "psycholog"],
+  ["lawyer|attorney|law school|avocat|avocate", "law |legal|droit "],
+  ["paralegal|parajuriste", "paralegal|parajuri"],
+  ["police foundations|police officer|policing|cop|policier|policiere|techniques policieres", "police |policier|policiere"],
+  ["firefighter|firefighting|fire fighter|pompier|pompiere", "fire"],
+  ["corrections officer|correctional officer|prison guard", "correction"],
+  ["security guard|bodyguard", "security"],
+  ["hvac|air conditioning|furnace|refrigeration mechanic|climatisation", "refrigeration|air conditioning"],
+  ["electrician|electricien|electricienne", "electrician|electrical|electricite"],
+  ["plumber|plombier|plombiere", "plumb|plomberie"],
+  ["welder|soudeur|soudeuse", "weld|soudage"],
+  ["carpenter|woodworking|charpentier|menuisier", "carpent|joinery|cabinet|charpenterie|menuiserie"],
+  ["mechanic|car mechanic|auto mechanic|mecanicien|mecanicienne", "automotive|motive power|mechanic|mecanique"],
+  ["car|cars|auto|automobile", "automotive|motive power|auto body|autobody|automobile"],
+  ["truck driver|trucker|trucking|truck driving|camionneur", "truck|heavy equipment|commercial vehicle"],
+  ["crane operator|crane", "crane|hoisting"],
+  ["machinist|cnc", "machin|cnc|tool and die"],
+  ["millwright", "millwright|industrial mechanic"],
+  ["builder|contractor", "construction|building"],
+  ["pilot|flying|flight school|pilote", "pilot|flight|aviation"],
+  ["drone|drones", "remotely piloted|remote aircraft"],
+  ["it|info tech|information tech|informatique", "information technology|computer|informatique"],
+  ["computer science|comp sci|compsci|cs", "computer science|computer programming|computer and information|informatique"],
+  ["software developer|software engineer|developer|web developer|coding|coder|programmer|programmeur|programmeuse", "software|computer program|web develop|programmation"],
+  ["ai|machine learning|ia", "artificial intelligence|machine learning|intelligence artificielle"],
+  ["cybersecurity|cyber security|hacking|cybersecurite", "cyber|information systems security|cybersecurite"],
+  ["video games|video game|game developer|jeux video", "game|jeux"],
+  ["ux|user experience", "user experience|interactive media|interaction design"],
+  ["accountant|cpa|comptable", "accounting|comptabilite"],
+  ["bookkeeper", "bookkeep|accounting"],
+  ["hr|hr manager|rh", "human resources|ressources humaines"],
+  ["secretary|receptionist|admin assistant|administrative assistant|secretaire", "office admin|administrative assistant|bureautique"],
+  ["banker|banking", "financial|finance|banking"],
+  ["entrepreneur|start a business", "entrepreneur|small business"],
+  ["realtor|real estate agent", "real estate"],
+  ["shipping|warehouse", "supply chain|logistics"],
+  ["hairdresser|hairdressing|hair stylist|barber|barbering|cosmetology|hair|coiffeur|coiffeuse", "hair|coiffure"],
+  ["makeup|make up|beauty|nails|esthetics|aesthetics|esthetique", "esthetic|aesthetic|makeup|esthetique"],
+  ["cook|cooking|chef|cuisinier|cuisiniere", "culinary|cook|chef|culinaire|cuisine"],
+  ["baker|pastry chef|patissier|boulanger", "baking|patisserie|boulangerie"],
+  ["bartender|barista", "bartend|beverage"],
+  ["brewing|beer|brewer", "brew|beer|biere"],
+  ["travel agent", "travel|tourism"],
+  ["wedding planner|event planner|event planning", "event"],
+  ["photographer|photographe", "photograph|photo |photojournal"],
+  ["filmmaker|movies|movie|cinema", "film|cinema"],
+  ["actor|acting|actress|acteur|actrice", "acting|theatre"],
+  ["musician|musicien", "music|musique"],
+  ["reporter|journalist|journaliste", "journalis"],
+  ["fashion designer", "fashion"],
+  ["architect|architecte", "architect"],
+  ["interior designer|decorator", "interior d"],
+  ["farmer|farming|agriculteur", "agricult|agricole"],
+  ["gardener|gardening|landscaper", "horticult|landscap"],
+  ["park ranger|forest ranger|conservation officer", "fish and wildlife|parks|conservation|forest"],
+  ["personal trainer|trainer|kinesiologist", "fitness|kinesiolog"],
+  ["funeral director|mortician", "funeral"],
+  ["asl|interpreter|sign language", "sign language|langue des signes|interpret"],
+  ["esl|learn english", "english for academic|english as a second|second language"],
+  ["upgrading|undecided|general studies", "general arts|liberal arts|academic foundations|preparatory"],
+  ["part time|temps partiel", "p t |part time|temps partiel"],
+  ["stem", "science|technology|engineering|mathemat"],
+  ["engineer|ingenieur|ingenieure", "engineering|genie"],
+  ["econ", "econom"], ["poli sci|polisci", "political"], ["math|maths", "mathemat"], ["bio", "biolog"], ["chem", "chemi"], ["psych", "psycholog"],
+];
+
+// credential words -> the Ministry's credential names, as the program index lists them in English
+const CREDENTIAL = [
+  ["graduate certificate|postgraduate certificate|postgraduate|post graduate|certificat detudes superieures", ["Graduate Certificate"]],
+  ["advanced diploma|diplome avance|niveau avance", ["Advanced Diploma"]],
+  ["certificate|certificates|certificat", ["Certificate", "Graduate Certificate"]],
+  ["diploma|diplomas|diplome", ["Diploma", "Advanced Diploma"]],
+  ["degree|degrees|grade universitaire", ["Bachelor’s degree (Baccalaureate)", "Master’s degree"]],
+  ["bachelor|bachelors|bachelors degree|baccalaureate|baccalaureat|bac", ["Bachelor’s degree (Baccalaureate)"]],
+  ["masters|masters degree|maitrise", ["Master’s degree"]],
+];
+
+const SKIP = new Set("a an the of in at for to and or near with how become i want be program programs programme programmes course courses class classes school schools college colleges university universities universite universites ontario de du des la le les l d en et au aux pour ou un une".split(" "));
+const LONGEST = 4;
+
+const table = (pairs, value) => new Map(pairs.flatMap(([keys, v]) => keys.split("|").map((k) => [k, value(v)])));
+const WORDS = table(SAME, (v) => v.split("|"));
+const CREDENTIALS = table(CREDENTIAL, (v) => v);
+
+/** One typed word in a padded text (" practical nursing "). A short word must be a whole word ("ai" is not in "aide"), a longer one
+    starts a word ("actor" is not in "factors") and a long one may sit anywhere ("styling" is in "hairstyling"). */
+const has = (text, w, loose) => (w.length > 5 ? text.includes(w) : w.length > 3 || loose ? text.includes(` ${w}`) : text.includes(` ${w} `) || text.includes(` ${w}s `));
+
+/** Letters added, dropped, changed or swapped between two words, up to a limit. */
+function distance(a, b, limit) {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
+  let before = [], last = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
+    }
+    if (Math.min(...row) > limit) return limit + 1;
+    [before, last] = [last, row];
+  }
+  return last[b.length];
+}
+
+/**
+ * rows: [{ text, topic?, credential?, cities? }], where text (and topic, the part that names the subject) come from pad().
+ * Returns search(q) -> { hits, fixed, city, topical }:
+ *   hits     the matching rows, in the order given
+ *   fixed    the corrected words when only a spelling correction found anything
+ *   city     the city typed, when it picked rows by campus
+ */
+export function searcher(rows) {
+  const vocabulary = new Map();
+  for (const r of rows) for (const w of r.text.split(" ")) if (w) vocabulary.set(w, (vocabulary.get(w) || 0) + 1);
+  const cities = new Map();
+  for (const r of rows) for (const c of r.cities || []) cities.set(norm(c), c);
+  const credentials = new Set(rows.map((r) => r.credential).filter(Boolean));
+
+  function terms(words) {
+    const out = [];
+    for (let i = 0; i < words.length;) {
+      let n = Math.min(LONGEST, words.length - i), phrase;
+      for (; n > 0; n--) {
+        phrase = words.slice(i, i + n).join(" ");
+        if (WORDS.has(phrase) || cities.has(phrase) || CREDENTIALS.has(phrase)) break;
+      }
+      if (n) out.push({ words: words.slice(i, i + n), same: WORDS.get(phrase) || [], city: cities.get(phrase), credential: CREDENTIALS.get(phrase) });
+      else if (!SKIP.has(words[i])) out.push({ words: [words[i]], same: [] });
+      i += n || 1;
+    }
+    if (!credentials.size) for (let i = out.length; i--;) if (out[i].credential) out.splice(i, 1);
+    // a short word nobody uses whole is a word still being typed: "nur"
+    for (const t of out) t.loose = !t.same.length && t.words.every((w) => !vocabulary.has(w) && !vocabulary.has(w + "s"));
+    return out;
+  }
+  const names = (t, r) => t.words.every((w) => has(r.text, w, t.loose)) || about(t, r);
+  const about = (t, r, text = r.topic || r.text) => t.words.every((w) => has(text, w, t.loose)) || t.same.some((s) => text.includes(` ${s}`));
+  const fits = (t, r) => names(t, r) || !!t.credential?.includes(r.credential) || !!(t.city && r.cities?.includes(t.city));
+  const find = (list) => (list.length ? rows.filter((r) => list.every((t) => fits(t, r))) : []);
+
+  function correct(word) {
+    if (word.length < 4 || /\d/.test(word)) return word;
+    const limit = word.length > 7 ? 2 : 1;
+    let best = word, low = limit + 1, used = 0;
+    const consider = (w, n) => {
+      if (w.length < 4 || w[0] !== word[0]) return;
+      const d = distance(word, w, limit);
+      if (d < low || (d === low && d <= limit && n > used)) [best, low, used] = [w, d, n];
+    };
+    for (const [w, n] of vocabulary) consider(w, n);
+    for (const key of [...WORDS.keys(), ...cities.keys(), ...CREDENTIALS.keys()]) for (const w of key.split(" ")) consider(w, 0);
+    return best;
+  }
+
+  return function search(q) {
+    const words = norm(q).split(" ").filter(Boolean);
+    let list = terms(words), hits = find(list), fixed = null;
+    if (!hits.length && list.length) {
+      const lost = new Set(list.filter((t) => !rows.some((r) => fits(t, r))).flatMap((t) => t.words));
+      const mended = words.map((w) => (lost.has(w) ? correct(w) : w));
+      if (mended.join(" ") !== words.join(" ")) {
+        const again = terms(mended), found = find(again);
+        if (found.length) [list, hits, fixed] = [again, found, mended.join(" ")];
+      }
+    }
+    // about a subject, not only a place, a credential or a college's name
+    const subject = list.filter((t) => !t.city && !t.credential);
+    return { hits, fixed, asked: list.length > 0, city: list.find((t) => t.city)?.city || null, topical: hits.filter((r) => subject.some((t) => about(t, r))) };
+  };
+}
+
+export const pad = (...parts) => ` ${norm(parts.filter(Boolean).join(" "))} `;

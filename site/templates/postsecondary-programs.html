@@ -41,9 +41,10 @@
   </form>
   <p class="small muted" style="margin:8px 0 0" role="status" hidden data-pg-status>{{ _("Nearest asks your browser for your location. It stays in this tab and is never stored or sent anywhere.") }}</p>
   <p role="status" aria-live="polite" class="pg-count" data-pg-count></p>
+  <p role="status" class="small muted" style="margin:0 0 12px" data-pg-note hidden></p>
   <ul class="tiles pg-results" data-pg-results></ul>
   <p><button type="button" class="btn" data-pg-more hidden>{{ _("Show more") }}</button></p>
-  <p class="small muted pg-foot">{{ _("Search by title, field, college or exact APS, Ministry or CIP code. Distance is to the college’s nearest mapped campus. Confirm where the program runs with the college.") }} <a href="{{ u('/data/') }}#post-secondary">{{ _("Download the list (CSV)") }}</a></p>
+  <p class="small muted pg-foot">{{ _("Search by title, field, college, campus city, credential or exact APS, Ministry or CIP code. Distance is to the college’s nearest mapped campus. Confirm where the program runs with the college.") }} <a href="{{ u('/data/') }}#post-secondary">{{ _("Download the list (CSV)") }}</a></p>
 </div></section>
 {% endblock %}
 {% block scripts %}<script type="module" src="{{ asset('js/programs.js') }}"></script>{% endblock %}

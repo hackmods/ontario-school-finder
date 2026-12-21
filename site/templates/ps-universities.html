@@ -20,7 +20,7 @@
 </div></div>
 
 {% if subjects %}
-<section class="block" data-filter><div class="wrap">
+<section class="block" data-filter data-filter-words><div class="wrap">
   <h2>{{ _("{n} fields of study", n=summary.fields) }} · {{ summary.years|join(", ") }}</h2>
   {{ search("field-q", _("Find a field or code")) }}
   <ul class="tiles pg-results">

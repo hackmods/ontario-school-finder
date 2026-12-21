@@ -38,7 +38,7 @@
 {#- Subjects as rows: a search box once the list is long, and only the first rows on a phone until it is opened. -#}
 {% macro subject_list(rows, id, limit, show_field=false) %}
 {% set long = rows|length > 12 %}
-<div{% if long %} data-filter{% endif %}>
+<div{% if long %} data-filter data-filter-words{% endif %}>
   {% if long %}{{ list_search(id, _("Find a subject or code")) }}{% endif %}
   <div{% if long %} data-filter-group data-filter-limit="{{ limit }}" data-filter-limit-media="(max-width: 640px)"{% endif %}>
     <ul class="tiles pg-results">

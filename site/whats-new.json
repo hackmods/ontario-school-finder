@@ -1,6 +1,7 @@
 {
   "_about": "Hand-kept list for /whats-new/. The page sorts by date, newest first. kind: data | pages | fix. Text is plain English; French goes in a fragment under site/i18n/fr/ keyed by the English text (the build lists any that are missing).",
   "entries": [
+    {"date":"2026-12-21", "kind":"pages", "title":"College and university search understands everyday words", "text":"Search for “psw”, “hvac”, “diploma nursing” or “toronto welding” and get the programs that fit, even with a small spelling mistake. The main search box now finds college programs and university subjects too."},
     {"date":"2026-12-21","kind":"fix","title":"Closing campuses are marked","text":"Algonquin’s Perth, Canadore’s Parry Sound, Centennial’s Story Arts Centre and Georgian’s Orillia and Muskoka campuses are closing, so they’re off the map and marked on each college’s page. Three Confederation campuses now show the college’s plan to close them in 2027."},
     {"date":"2026-12-21","kind":"pages","title":"Student aid and tuition: what changed in 2026","text":"The costs planner, the After high school guide and every college and university page now explain the lower cap on OSAP grants and how much tuition can rise."},
     {"date":"2026-12-21","kind":"fix","title":"Program statuses keep their date","text":"The two programs with intake details were checked again on December 21. Their status now stays on the page with the date it was checked, until the term starts. We also fixed admissions links for Fanshawe College and Université de l’Ontario français."},

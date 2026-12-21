@@ -71,6 +71,12 @@ def _listing(universities: dict, fields: dict) -> list[dict]:
     return sorted(out, key=lambda s: (az(s["title"]), s["code"]))
 
 
+def search_index() -> list[list]:
+    """Each subject for the site search: names in both languages, code, address and number of universities, A to Z in English."""
+    return sorted(([s["en"], s["fr"], code, subject_href(code), len(s["rows"])] for code, s in load()["subjects"].items()),
+                  key=lambda s: (az(s[0]), s[2]))
+
+
 def extend_fields(site, groups: list[dict]) -> None:
     """Adds the levels, the subjects and (series 60 and 61) the residency specialties to explorer.py's field groups."""
     data, lang = load(), i18n.CURRENT.lang
