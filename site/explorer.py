@@ -237,20 +237,37 @@ def render(site, output_dir=None):
         paths["program-browse"].append(path)
         page(path, title, "ps-" + slug, "ps-resources.html", [(hub, HUB), (title, None)], description,
              heading=title, intro=description, directory=directory, international=slug == "international")
+    search = "/colleges-universities/programs/"
+    starts = [
+        (_("I’m finishing high school"), _("Pick programs, then work back from their deadlines."), [
+            (_("After high school"), "/guides/after-high-school/"), (_("Application dates"), HUB + "dates/"), (_("Costs and aid planner"), HUB + "costs/")]),
+        (_("I’m going back to school"), _("Ask each school how it admits mature students. The rules can differ from those for high school students."), [
+            (_("Part-time college programs"), search + "?q=part+time"), (_("Short courses and other ways to study"), ps_paths.OTHER), (_("Costs and aid planner"), HUB + "costs/")]),
+        (_("I want to transfer"), _("Ask for a credit decision in writing before you pay a deposit."), [
+            (_("Transfer and admissions"), partner_routes.PATH), (_("Compare options"), HUB + "compare/"), (_("Universities by field of study"), UNIVERSITIES)]),
+        (_("I’m coming from another country"), _("Check permits, fees and language requirements before you apply."), [
+            (_("International students"), HUB + "international/"), (_("Student support directory"), HUB + "supports/"), (_("Colleges and universities"), "/colleges-universities/")]),
+    ]
     cards = [
-        ("building", _("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
-        ("book", _("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
-        ("search", _("Find a university subject"), _("Search subjects by name or code to see which universities reported students."), ps_subjects_pages.ROOT),
-        ("layers", credential_title, _("Explore certificates, diplomas and degrees."), CREDENTIALS),
-        ("map", _("Explore careers"), _("Follow nursing and electrician pathways and check local wages."), ps_paths.CAREERS),
-        ("school", _("More ways to study"), _("Explore Indigenous Institutes, career colleges and short courses."), ps_paths.OTHER),
-        ("book", _("Transfer and admissions"), _("Check credit transfer decisions and program requirements."), partner_routes.PATH),
-        ("chart", _("Ontario postsecondary research"), _("Explore provincial trends and download tables."), ps_research.ROOT),
-        ("users", supports, _("Find accessibility, student life and transition resources."), HUB + "supports/"),
-        ("globe", international, _("Check admissions, fees, enrolment and official permit resources."), HUB + "international/"),
-        ("heart", _("Postsecondary shortlist"), _("Revisit and print the choices saved on this device."), HUB + "shortlist/"),
-        ("school", _("After high school"), _("Read about apprenticeships, transfers and financial aid."), "/guides/after-high-school/"),
-        ("chart", _("Data and sources"), _("Check coverage, download the lists and review definitions."), HUB + "coverage/"),
+        (_("Find a place to study"), [
+            (_("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
+            (_("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
+            (_("Find a university subject"), _("Search subjects by name or code to see which universities reported students."), ps_subjects_pages.ROOT),
+            (_("More ways to study"), _("Explore Indigenous Institutes, career colleges and short courses."), ps_paths.OTHER)]),
+        (_("Apply"), [
+            (_("Application dates"), _("Check dates by start term, applicant group and institution."), HUB + "dates/"),
+            (_("Program intakes and requirements"), _("See entry requirements and dated application status for selected programs."), intake_path),
+            (_("Transfer and admissions"), _("Check credit transfer decisions and program requirements."), partner_routes.PATH)]),
+        (_("Costs and support"), [
+            (_("Costs and aid planner"), _("Compare living at home with moving away, with your own amounts."), HUB + "costs/"),
+            (supports, _("Find accessibility, student life and transition resources."), HUB + "supports/"),
+            (international, _("Check admissions, fees, enrolment and official permit resources."), HUB + "international/")]),
+        (_("Compare and plan"), [
+            (_("Compare options"), _("View up to three choices side by side."), HUB + "compare/"),
+            (_("Postsecondary shortlist"), _("Revisit and print the choices saved on this device."), HUB + "shortlist/"),
+            (_("Explore careers"), _("Follow the steps into a career and check local wages."), ps_paths.CAREERS),
+            (_("Ontario postsecondary research"), _("Explore provincial trends and download tables."), ps_research.ROOT),
+            (_("Data and sources"), _("Check coverage, download the lists and review definitions."), HUB + "coverage/")]),
     ]
     costs = _("Costs and aid planner")
     paths["program-browse"].append(HUB + "costs/")
@@ -283,7 +300,7 @@ def render(site, output_dir=None):
         if slug != "shortlist/":
             paths["program-browse"].append(path)
         trail = [(hub, HUB), (title, None)] if slug else [(hub, None)]
-        page(path, title, kind, "ps-hub.html", trail, intro, heading=title, intro=intro, cards=cards,
+        page(path, title, kind, "ps-hub.html", trail, intro, heading=title, intro=intro, cards=cards, starts=starts,
              resource_counts=Counter(kind for item in directory for kind in item["links"]),
              coverage=data["coverage"], summary=summary, **calendar, **common)
 

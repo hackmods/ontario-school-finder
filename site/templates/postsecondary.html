@@ -63,7 +63,7 @@
 {%- set former_sites = (campuses + other_sites)|rejectattr("status", "equalto", "open")|list %}
 <div class="page-head">
   <div class="wrap">
-    <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a></li><li aria-current="page">{{ name }}</li></ol>
+    <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li>{% if has_programs %}<li><a href="{{ u('/postsecondary/') }}">{{ _("Postsecondary") }}</a></li>{% endif %}<li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a></li><li aria-current="page">{{ name }}</li></ol>
     <div class="head-meta"><span class="badge">{{ kind_name }}</span>{% if inst.language or other_language %}<span class="badge" data-languages>{% if inst.language %}{{ _("Teaches in French") if inst.language == "French" else (_("Bilingual") if inst.language == "bilingual" else _("Teaches in English")) }}{% endif %}{% for c in other_language %}{{ " · " if inst.language or not loop.first }}{{ _("{campus} teaches in French", campus=c.name) if c.language == "French" else (_("{campus} is bilingual", campus=c.name) if c.language == "bilingual" else _("{campus} teaches in English", campus=c.name)) }}{% endfor %}</span>{% endif %}</div>
     <h1>{{ name }}</h1>
     {% if inst.legal_name %}<p class="muted" style="margin:0">{{ _("Legal name: {name}", name=inst.legal_name) }}</p>{% endif %}
@@ -213,7 +213,7 @@
   </div>
 </section>
 
-<section class="block" id="student-support">
+<section class="block" id="student-support" data-fold>
   <div class="wrap">
     <h2>{{ _("Student support") }}</h2>
     <p class="block-intro">{{ _("Only checked links appear. A missing link means we have not verified a page for that service. Ask the institution about your campus.") }}</p>
@@ -231,7 +231,7 @@
   </div>
 </section>
 
-<section class="block" id="international">
+<section class="block" id="international" data-fold>
   <div class="wrap">
     <h2>{{ _("International students") }}</h2>
     <p class="block-intro">{{ _("Confirm that your program and campus accept international applicants for your term. Ask about language requirements, deposits, insurance and refund deadlines.") }}</p>
@@ -254,7 +254,7 @@
   </div>
 </section>
 
-<section class="block" id="outcomes">
+<section class="block" id="outcomes" data-fold>
   <div class="wrap">
     <h2>{{ _("Graduate outcomes") }}</h2>
     {% if college %}
@@ -328,7 +328,7 @@
   </div>
 </section>
 
-<section class="block" id="institutional-data">
+<section class="block" id="institutional-data" data-fold>
   <div class="wrap">
     <h2>{{ _("Institutional data") }}</h2>
     <div class="chips">
@@ -369,7 +369,7 @@
   </div>
 </section>
 
-<section class="block" id="students">
+<section class="block" id="students" data-fold>
   <div class="wrap">
     <h2>{{ _("Students each year") }}</h2>
     <p class="block-intro">{% if college %}{{ _("Full-time students in the fall at all of {name}’s campuses, from 2012-13. International students are those who pay international fees.", name=name) }}{% else %}{{ _("Ministry fall headcount at {name}, from 2012-13. It includes undergraduate and graduate students at all campuses and affiliated colleges.", name=name) }}{% endif %}</p>
@@ -393,7 +393,7 @@
 </section>
 
 {% if study %}
-<section class="block" id="study">
+<section class="block" id="study" data-fold>
   <div class="wrap">
     <h2>{{ _("What students study") }}</h2>
     {% set d = study.detail %}{% set g = study.grads %}
@@ -465,7 +465,7 @@
 
 <section class="block">
   <div class="wrap ps-pair">
-   <div id="osap">
+   <div id="osap" data-fold>
     <h2>{{ _("Student loan default rate (OSAP)") }}</h2>
     {% set o = inst.osap %}
     {% if o %}
@@ -492,7 +492,7 @@
     {% endif %}
    </div>
    {% if staff %}
-   <div id="staff">
+   <div id="staff" data-fold>
     <h2>{{ _("Full-time teaching staff") }}</h2>
     <div class="card">
       <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ staff.staff.all|num }}</strong> <span class="muted">{{ _("full-time teaching staff in {year}", year=staff.year|replace("/", "-")) }}</span></p>
@@ -503,12 +503,12 @@
     </div>
    </div>
    {% elif not college %}
-   <div id="staff">
+   <div id="staff" data-fold>
     <h2>{{ _("Full-time teaching staff") }}</h2>
     <p class="muted">{{ _("{name} is not in Statistics Canada’s survey of full-time teaching staff at universities.", name=name) }}</p>
    </div>
    {% endif %}
-   <div id="not-published">
+   <div id="not-published" data-fold>
     <h2>{{ _("Details to check with the institution") }}</h2>
      <ul>
        <li>{{ _("Confirm current intakes, delivery, campus, prerequisites and deadlines with the institution before applying.") }}</li>
@@ -519,7 +519,7 @@
   </div>
 </section>
 
-<section class="block" id="sources">
+<section class="block" id="sources" data-fold>
   <div class="wrap">
     <h2>{{ _("Sources") }}</h2>
     <p class="block-intro">{{ _("Campus address records cite an institution’s page or Ontario’s energy-use file. Each dataset identifies its reporting period and download date where available.") }}</p>

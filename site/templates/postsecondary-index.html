@@ -3,7 +3,7 @@
 {%- from "_ps-card.html" import card_facts, card_note -%}
 {% block main %}
 <div class="page-head"><div class="wrap">
-  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Colleges and universities") }}</li></ol>
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li>{% if has_programs %}<li><a href="{{ u('/postsecondary/') }}">{{ _("Postsecondary") }}</a></li>{% endif %}<li aria-current="page">{{ _("Colleges and universities") }}</li></ol>
   <h1>{{ _("Colleges and universities in Ontario") }}</h1>
   <p class="lede" style="margin:0">{{ _("Ontario’s {c} public colleges and {u} public universities, with their campuses and the figures Ontario publishes openly for each: students each year, graduate outcomes and OSAP loan default rates.", c=n_college, u=n_univ) }}</p>
 </div></div>
@@ -70,7 +70,7 @@
   <div class="city-group" data-filter-group id="{{ 'colleges' if g.type == 'college' else 'universities' }}">
     <h2 style="font-size:1.2rem">{{ g.label }} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h2>
     {{ card_note(g.sources) }}
-    <ul class="tiles">{% for r in g.rows %}
+    <ul class="tiles" data-phone-limit="8">{% for r in g.rows %}
       <li data-filter-item="{{ r.name }} {{ r.facts.city or '' }}" data-filter-tags="{{ r.tags }}"{% if r.pins %} data-pins="{{ r.pins }}"{% endif %}><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span></span>{{ icon("chev", "chev") }}</a>
         {{ card_facts(r.facts) }}</li>
     {% endfor %}</ul>
@@ -88,7 +88,7 @@
   <div data-filter-hide class="city-group" id="places">
     <h2 style="font-size:1.2rem;margin-top:28px">{{ _("By city or town") }} <span class="muted small" style="font-weight:500">({{ places|length }})</span></h2>
     <p class="small muted" style="margin:0">{{ _("Every place with a campus whose address is confirmed, including partner campuses.") }}</p>
-    <div class="ps-places">
+    <div class="ps-places" data-phone-limit="10">
     {% for p in places %}
       <div class="ps-place" id="ps-{{ p.slug }}">
         <h3>{% if p.has_page %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}#post-secondary">{{ p.city }}</a>{% else %}{{ p.city }}{% endif %}</h3>

@@ -84,7 +84,7 @@
           <a href="{{ u('/guides/') }}"{% if page_kind in ("guides", "guide") %} aria-current="page"{% endif %}>{{ _("Guides") }}</a>
         </div>
       </details>
-      {% if has_programs %}<a href="{{ u('/postsecondary/') }}"{% if page_kind == "ps-hub" %} aria-current="page"{% endif %}>{{ _("Postsecondary") }}</a>{% endif %}
+      {% if has_programs %}<a href="{{ u('/postsecondary/') }}"{% if page_kind == "ps-hub" %} aria-current="page"{% elif page_kind and (page_kind.startswith("ps-") or page_kind.startswith("post-secondary")) %} aria-current="true"{% endif %}>{{ _("Postsecondary") }}</a>{% endif %}
       <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }}<span class="badge-count" data-compare-count hidden>0</span></a>
       {#- shown once a school is on the shortlist (app.js), so an empty list takes no room in the header -#}
       <a href="{{ u('/shortlist/') }}" data-shortlist-link{% if page_kind == "shortlist" %} aria-current="page"{% else %} hidden{% endif %}>{{ _("Shortlist") }}<span class="badge-count" data-shortlist-count hidden>0</span></a>
@@ -105,7 +105,7 @@
       <a href="{{ u('/boards/') }}"{% if page_kind in ("boards", "board") %} aria-current="page"{% endif %}>{{ _("School boards") }}</a>
       <a href="{{ u('/cities/') }}"{% if page_kind in ("cities", "city") %} aria-current="page"{% endif %}>{{ _("Cities and towns") }}</a>
       <a href="{{ u('/areas/') }}"{% if page_kind in ("areas", "fsa") %} aria-current="page"{% endif %}>{{ _("Postal areas") }}</a>
-      {% if has_programs %}<a href="{{ u('/postsecondary/') }}"{% if page_kind == "ps-hub" %} aria-current="page"{% endif %}>{{ _("Postsecondary") }}</a>{% endif %}
+      {% if has_programs %}<a href="{{ u('/postsecondary/') }}"{% if page_kind == "ps-hub" %} aria-current="page"{% elif page_kind and (page_kind.startswith("ps-") or page_kind.startswith("post-secondary")) %} aria-current="true"{% endif %}>{{ _("Postsecondary") }}</a>{% endif %}
       <a href="{{ u('/compare/') }}"{% if page_kind == "compare" %} aria-current="page"{% endif %}>{{ _("Compare") }} <span class="badge-count" data-compare-count hidden>0</span></a>
       <a href="{{ u('/guides/') }}"{% if page_kind in ("guides", "guide") %} aria-current="page"{% endif %}>{{ _("Guides") }}</a>
       <a href="{{ u('/shortlist/') }}"{% if page_kind == "shortlist" %} aria-current="page"{% endif %}>{{ _("Your shortlist") }}</a>

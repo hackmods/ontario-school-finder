@@ -23,7 +23,7 @@
       </div>
     {% endif %}
   {% endif %}
-  <div class="table-wrap"><table class="stack-table research-table">
+  <details class="data-table" open data-phone-closed><summary>{{ _("Show the numbers") }}</summary><div class="table-wrap"><table class="stack-table research-table">
     <caption class="visually-hidden">{{ s.title }}</caption>
     <thead><tr>
       <th scope="col">{{ _("Measure or category") }}</th>
@@ -47,7 +47,7 @@
       <td data-label="{{ _('Source') }}"><a class="ref" href="#research-source-{{ index }}-{{ r.source }}">{{ r.source }}</a></td>
     </tr>
     {% endfor %}</tbody>
-  </table></div>
+  </table></div></details>
   {% if s.key.startswith('osap-') and s.exported < s.rows|length %}
   <p class="small muted credit-line">{{ _("Source: OSAP default rates and Repayment Assistance Plan usage rates, Ontario Ministry of Colleges and Universities. © King’s Printer for Ontario. Reproduced for non-commercial use; the figures are shown as published.") }}</p>
   {% endif %}

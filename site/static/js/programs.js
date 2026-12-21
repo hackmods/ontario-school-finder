@@ -50,7 +50,7 @@ if (form) {
       const dist = $sort.value === "near" && at ? distances() : null;
       if (dist) {
         // colleges with no campus pin yet have no distance and go last
-        hits = hits.slice().sort((a, b) => (dist[a.ci] ?? 1e9) - (dist[b.ci] ?? 1e9) || norm(a.title).localeCompare(norm(b.title)) || nameKey[a.ci].localeCompare(nameKey[b.ci]));
+        hits = hits.slice().sort((a, b) => (dist[a.ci] ?? 1e9) - (dist[b.ci] ?? 1e9) || norm(a.name).localeCompare(norm(b.name)) || nameKey[a.ci].localeCompare(nameKey[b.ci]));
       }
       // the index is already A to Z by program title, then college
       $count.textContent = hits.length === 0 ? t("No approved program matches that.") : hits.length === 1 ? t("1 approved program") : t("{n} approved programs", { n: num(hits.length) });
@@ -59,7 +59,7 @@ if (form) {
         .map((r) => {
           const c = colleges[r.ci];
           const d = dist && dist[r.ci] != null ? `<span class="side">${esc(fmtKm(dist[r.ci]))}</span>` : "";
-          return `<li><a class="row-link" data-college="${esc(c.id)}" href="${esc(u(`/colleges-universities/programs/${r.id}/`))}"><span class="main"><span class="t">${esc(r.title)}</span><span class="s">${esc(c.name)} · ${esc(creds[r.cr])} · ${esc(r.field)} · APS ${esc(r.aps)}${r.ministry ? ` · ${esc(t("Ministry code"))} ${esc(r.ministry)}` : ""} · ${fr ? "CPE" : "CIP"} ${esc(r.code)}</span></span>${d}</a></li>`;
+          return `<li><a class="row-link" data-college="${esc(c.id)}" href="${esc(u(`/colleges-universities/programs/${r.id}/`))}"><span class="main"><span class="t">${esc(r.name)}${r.partTime ? ` <span class="badge">${esc(t("Part-time"))}</span>` : ""}</span><span class="s">${esc(c.name)} · ${esc(creds[r.cr])} · ${esc(r.field)} · APS ${esc(r.aps)}${r.ministry ? ` · ${esc(t("Ministry code"))} ${esc(r.ministry)}` : ""} · ${fr ? "CPE" : "CIP"} ${esc(r.code)}</span></span>${d}</a></li>`;
         })
         .join("");
       $more.hidden = hits.length <= shown;
