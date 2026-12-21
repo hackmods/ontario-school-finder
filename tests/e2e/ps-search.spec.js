@@ -9,7 +9,7 @@ test.describe("Program search", () => {
   for (const [q, about] of [
     ["psw", /personal support/i], ["hvac", /refrigerat|air condition|heating/i], ["software developer", /software|program|develop/i],
     ["police foundations", /polic|law enforcement|investigat/i], ["hairdresser", /hair|coiffure|salon/i], ["accountant", /account|comptab/i],
-    ["photographer", /photo/i], ["truck driver", /truck|vehicle|heavy equipment/i], ["part time", /p-t/i],
+    ["photographer", /photo/i], ["truck driver", /truck|vehicle|heavy equipment/i], ["part time", /part-time/i],
     ["diploma nursing", /nurs/i], ["degree nursing", /nurs|infirm/i], ["ai", /artificial|a\.i\.|\bai\b/i], ["ece", /early child|petite enfance/i],
   ]) {
     test(`"${q}" finds programs about it`, async ({ page }) => {

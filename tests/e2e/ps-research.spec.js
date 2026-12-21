@@ -127,6 +127,7 @@ for (const prefix of ["", "/fr"]) {
     for (const [sector, id] of [["college", "niagara-college"], ["university", "university-of-waterloo"]]) {
       const profile = prefix + "/" + sector + "/" + id + "/";
       await page.goto(profile);
+      await page.locator("[data-fold]", { has: page.locator('a[href="' + root + "research/institutions/" + id + '/"]') }).locator("h2 button").click(); // folded on phones
       await link("research/institutions/" + id + "/").click();
       await expect(page.locator(".research-measure").first()).toBeVisible();
       await page.locator('main a[href="' + profile + '"]').first().click();

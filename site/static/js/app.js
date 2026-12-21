@@ -325,3 +325,6 @@ document.addEventListener("click", (e) => {
 });
 // every link to a source row says which file it is when hovered (the chip itself just says "source")
 qsa('a[href^="#src-"]:not([title])').forEach((a) => a.setAttribute("title", a.getAttribute("href").slice(5)));
+
+// ---- phones: long postsecondary pages start folded ----
+if (matchMedia("(max-width: 640px)").matches && qs("[data-fold], [data-phone-limit], [data-phone-closed]")) import("./phone-fold.js");

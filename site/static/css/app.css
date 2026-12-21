@@ -194,7 +194,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .nav a { color: var(--ink-2); text-decoration: none; font-weight: 550; font-size: .94rem; padding: 0 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; }
 .nav a:hover { background: var(--surface-2); color: var(--ink); }
-.nav a[aria-current="page"] { color: var(--brand); background: var(--brand-tint); }
+.nav a:is([aria-current="page"], [aria-current="true"]) { color: var(--brand); background: var(--brand-tint); }
 a > .badge-count { margin-left: 8px; } /* the header nav and the phone menu (flex rows drop the space before it) */
 .header-search { position: relative; flex: 1 1 260px; max-width: 360px; margin-left: 8px; }
 .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--ink-2); cursor: pointer; }
@@ -246,7 +246,7 @@ html.menu-open { overflow: hidden; }
 .menu-scrim { position: fixed; inset: 0; z-index: 39; background: rgb(0 0 0 / .32); border: 0; padding: 0; margin: 0; cursor: pointer; }
 .menu-scrim[hidden] { display: none; }
 html.menu-open .compare-tray { visibility: hidden; } /* it sits above the header layer and would float over the menu */
-.mobile-menu a[aria-current="page"] { color: var(--brand); }
+.mobile-menu a:is([aria-current="page"], [aria-current="true"]) { color: var(--brand); }
 
 .mobile-menu a { display: flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
 .mobile-menu a:last-child { border-bottom: 0; }
@@ -1811,9 +1811,9 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .ps-home, .ps-menu a { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--brand); font-weight: 650; }
 .ps-home { margin-top: 16px; background: var(--brand-tint); padding: 14px 18px; border-radius: var(--r-2); }
 .ps-home small { display: block; color: var(--ink-2); font-weight: 450; }
-.ps-home svg, .ps-menu svg, .ps-route > svg { width: 24px; height: 24px; flex-shrink: 0; color: var(--brand); }
+.ps-home svg, .ps-menu svg { width: 24px; height: 24px; flex-shrink: 0; color: var(--brand); }
 .ps-home svg:last-child, .ps-menu svg { margin-left: auto; }
-.ps-home:hover strong, .ps-menu a:hover, .ps-route:hover h2 { text-decoration: underline; }
+.ps-home:hover strong, .ps-menu a:hover { text-decoration: underline; }
 .ps-launch, .ps-split { display: grid; gap: clamp(18px, 3vw, 52px); align-items: start; margin-bottom: 28px; }
 .ps-launch { padding: clamp(16px, 3vw, 38px); align-items: center; background: var(--brand-tint); border-radius: var(--r-2); }
 .ps-launch p:last-child, .ps-grid p { margin-bottom: 0; }
@@ -1842,17 +1842,26 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .tiles .ps-facts { padding: 0 2px 12px; }
 .tiles li:has(.ps-facts) .row-link { min-height: 44px; padding-bottom: 4px; }
 .ps-route { text-decoration: none; color: var(--ink); }
-@media (min-width: 1100px) {
-  .page-ps-hub .ps-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (min-width: 960px) and (max-width: 1099px) {
-  .page-ps-hub .ps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-/* a hub card left alone on its last row takes the whole row */
-.page-ps-hub .ps-route:last-child:nth-child(4n + 1) { grid-column: 1 / -1; }
+.ps-route > svg { width: 24px; height: 24px; color: var(--brand); }
 .ps-route:hover { border-color: var(--brand); }
+.ps-route:hover h2 { text-decoration: underline; }
 .ps-route h2 { color: var(--brand); font-size: 1.15rem; margin: 10px 0 6px; }
 .ps-route p { margin-top: 0; color: var(--ink-2); }
+/* the postsecondary home: four starting points, then every tool under four headings */
+.ps-starts, .ps-topics { display: grid; gap: 16px; }
+.ps-topics { gap: 28px clamp(24px, 4vw, 56px); margin-top: 32px; }
+.ps-starts .card { display: flex; flex-direction: column; }
+.ps-starts :is(h3, p), .ps-topics h2 { margin: 0 0 6px; }
+.ps-starts p { color: var(--ink-2); }
+.ps-starts ul, .ps-topics ul { list-style: none; margin: 0; padding: 0; }
+.ps-starts ul { margin-top: auto; }
+.ps-starts li:last-child a { border-bottom: 0; }
+.ps-topics h2 { font-size: 1.2rem; }
+.ps-topics li { padding: 10px 0; border-top: 1px solid var(--line); }
+.ps-topics li a { display: inline-block; min-height: 24px; font-weight: 650; }
+.ps-topics li span { display: block; color: var(--ink-2); }
+@media (min-width: 640px) { .ps-starts, .ps-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .ps-starts, .ps-topics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .ps-record { margin: 0; }
 .ps-record > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; border-bottom: 1px solid var(--line); padding: 10px 0; }
 .ps-record dt { font-weight: 600; }
@@ -1944,3 +1953,11 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .ps-changes h3 { font-size: 1rem; margin: 0 0 6px; }
 .ps-changes p { margin: 0 0 8px; }
 .ps-changes p:last-child { margin: 0; }
+
+/* long pages on phones (phone-fold.js) */
+.fold-btn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fold-btn::after { content: "–"; display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; margin-left: auto; border-radius: 6px; background: var(--surface-2); font-size: 1rem; font-weight: 700; }
+.fold-btn[aria-expanded="false"]::after { content: "+"; }
+.limit-more { margin-top: 14px; }
+@media screen { .folded > h2 ~ *, .over-limit { display: none !important; } }
+@media print { .limit-more, .fold-btn::after { display: none; } }

@@ -79,7 +79,7 @@ for (const lang of ["", "/fr"]) {
   test("University discovery without scripts " + (lang || "en"), async ({ browser, baseURL }) => {
     const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
     await page.goto(lang + "/postsecondary/");
-    await page.locator('main a[href="' + index + '"]').click();
+    await page.locator('main a[href="' + index + '"]').first().click();
     await expect(page.locator("#field-q")).toBeHidden();
     await page.locator('main a[href="' + field + '"]').click();
     await expect(page.locator("[data-university]")).toHaveCount(matches.length);

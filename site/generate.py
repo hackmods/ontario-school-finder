@@ -1628,6 +1628,10 @@ class Site:
         return {"groups": groups, "fields": fields, "total": len(rows), "date": self.ps_programs_date(), "source_id": self.cprog["source"]["id"],
                 "titles_source_id": self.cprog["source"]["cip_titles_source"]}
 
+    def ps_home(self) -> list[tuple]:
+        """The first crumb of every college and university page: the one postsecondary home (it exists when the program list does)."""
+        return [(_("Postsecondary"), "/postsecondary/")] if self.cprog else []
+
     def ps_programs_index(self) -> dict | None:
         """A slim index for the program search page: colleges (with their campus pins), the CIP fields and one row per approved program."""
         if not self.cprog:
@@ -1653,7 +1657,8 @@ class Site:
                     cip_i[p["cip"]] = len(cips)
                     cips.append([p["cip_title"], p["cip_title_fr"] or p["cip_title"], p["cip"]])
                 rows.append([ci[iid], order.index(p["credential"]), display.program_title(p["aps_title"]), cip_i[p["cip"]], p["approval_id"], p["aps"], p["mtcu"]])
-        rows.sort(key=lambda r: (plain(r[2]), r[0], r[1]))
+        # A to Z by the program's own name: the list's "(P-T)" for part-time is a label, not where the title starts
+        rows.sort(key=lambda r: (plain(re.sub(r"^\(P-T\)\s*", "", r[2])), r[0], r[1]))
         return {"date": self.cprog["source"]["year"], "colleges": colleges, "creds": creds, "cips": cips, "rows": rows}
 
     def ps_programs_page(self) -> None:
@@ -1662,7 +1667,7 @@ class Site:
             return
         self.render("colleges-universities/programs/index.html", "postsecondary-programs.html", page_kind="post-secondary-programs",
                     title=_("Search the programs Ontario’s public colleges are approved to offer"),
-                    crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (_("Program search"), None)],
+                    crumbs=[(_("Postsecondary"), "/postsecondary/"), (_("Program search"), None)],
                     fields=explorer.fields(self.cprog), n_programs=len(idx["rows"]), n_colleges=len(idx["colleges"]), date=self.ps_programs_date(),
                     colleges=[{"id": c["id"], "name": (c.get("nf") or c["n"]) if i18n.CURRENT.lang == "fr" else c["n"]} for c in idx["colleges"]],
                     creds=[{"i": i, "label": c[1] if i18n.CURRENT.lang == "fr" else c[0]} for i, c in enumerate(idx["creds"])],
@@ -1765,7 +1770,7 @@ class Site:
                     title=_("{name} ({kind})", name=name, kind=kind_name.lower() if i18n.CURRENT.lang == "en" else kind_name),
                     description=clip(_("{name}, a public {type} in Ontario: its campuses, students and what they study, graduate outcomes and OSAP loan repayment, each from Ontario’s and Statistics Canada’s published data.",
                                        name=name, type=_("college") if t == "college" else _("university")), 160),
-                    crumbs=[(_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
+                    crumbs=[*self.ps_home(), (_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, trend_view=trend_view, kpis=kpis, ougs=ougs,
                     study=study, staff=staff, earn=earn, tuition=tuition, page_menu=menu, profile=profile, partners=partners, ougs_ontario=survey, page_sources=ps_profile.page_sources(self, inst, partners),
@@ -1806,7 +1811,7 @@ class Site:
                     uniq.append(r)
             places.append({"slug": slug, "city": (self.cities.get(slug) or {}).get("name") or rows[0]["city"], "has_page": slug in self.cities, "rows": self.ps_rows(uniq)})
         self.render("colleges-universities/index.html", "postsecondary-index.html", title=_("Colleges and universities in Ontario"), page_kind="post-secondary-index",
-                    crumbs=[(_("Colleges and universities"), None)], groups=groups, institutes=institutes, institutes_path=ps_paths.INSTITUTES, places=places, ps_meta=self.ps_meta, has_programs=bool(self.cprog),
+                    crumbs=[*self.ps_home(), (_("Colleges and universities"), None)], groups=groups, institutes=institutes, institutes_path=ps_paths.INSTITUTES, places=places, ps_meta=self.ps_meta, has_programs=bool(self.cprog),
                     n_campuses=sum(1 for i in self.ps.values() for c in i["campuses"] if discoverable(c)),
                     n_pins=sum(1 for i in self.ps.values() for c in i["campuses"] if mapped(c)),
                     n_college=sum(1 for i in self.ps.values() if i["type"] == "college"), n_univ=sum(1 for i in self.ps.values() if i["type"] == "university"),

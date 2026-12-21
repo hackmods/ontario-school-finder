@@ -146,11 +146,10 @@ async function programResults(alone) {
   if (!alone) {
     programsHTML = `<p class="small" style="margin:0 0 16px">${t("Also matching “{q}”:", { q: esc(q) })} ${some}</p>`;
   } else {
-    // one row per program title, A to Z, with the number of colleges approved to offer it; part-time versions after the rest
+    // one row per program title, A to Z, with the number of colleges approved to offer it (the full list has the part-time versions too)
     const titles = new Map();
-    for (const r of colleges) titles.set(r.title, (titles.get(r.title) || new Set()).add(r.ci));
-    const partTime = (s) => /^\(P-T\)/i.test(s);
-    const rows = [...titles].sort((x, y) => partTime(x[0]) - partTime(y[0])).slice(0, 8);
+    for (const r of colleges) if (!r.partTime || colleges.every((x) => x.partTime)) titles.set(r.title, (titles.get(r.title) || new Set()).add(r.ci));
+    const rows = [...titles].slice(0, 8);
     const list = (items) => `<ul class="tiles pg-results">${items.map(([href, title, sub]) => `<li><a class="row-link" href="${esc(href)}"><span class="main"><span class="t">${esc(title)}</span><span class="s">${esc(sub)}</span></span></a></li>`).join("")}</ul>`;
     const fixed = a?.fixed || b?.fixed;
     programsHTML = `<h2>${t("College and university programs")}</h2>${fixed ? `<p class="small muted">${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(fixed) })}</p>` : ""}

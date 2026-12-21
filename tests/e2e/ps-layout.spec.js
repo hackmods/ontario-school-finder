@@ -1,0 +1,80 @@
+// One postsecondary home, the search first, and phone pages that don't go on for ever (audit 4, step 4).
+const { test, expect } = require("@playwright/test");
+
+for (const lang of ["", "/fr"]) {
+  test("the postsecondary home has four starting points and every tool once " + (lang || "en"), async ({ page }) => {
+    await page.goto(lang + "/postsecondary/");
+    await expect(page.locator(".ps-starts h3")).toHaveCount(4);
+    await expect(page.locator(".ps-topics h2")).toHaveCount(4);
+    const tools = await page.locator(".ps-topics a").evaluateAll((els) => els.map((a) => a.getAttribute("href")));
+    expect(new Set(tools).size).toBe(tools.length);
+    for (const href of new Set([...tools, ...(await page.locator(".ps-starts a").evaluateAll((els) => els.map((a) => a.getAttribute("href"))))])) {
+      expect((await page.request.get(href)).status(), href).toBe(200);
+    }
+  });
+  test("college, university and program pages sit under it " + (lang || "en"), async ({ page }) => {
+    for (const path of ["/colleges-universities/", "/colleges-universities/programs/", "/college/niagara-college/", "/university/trent-university/", "/postsecondary/dates/"]) {
+      await page.goto(lang + path);
+      await expect(page.locator(".crumbs a").nth(1), path).toHaveAttribute("href", lang + "/postsecondary/");
+      await expect(page.locator(`.nav a[href="${lang}/postsecondary/"]`).first(), path).toHaveAttribute("aria-current", "true");
+    }
+  });
+}
+
+test("the program search opens on the search box, part-time programs sort by name", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/colleges-universities/programs/");
+  const box = await page.locator("[data-pg-q]").boundingBox();
+  expect(box.y + box.height).toBeLessThan(844);
+  const names = await page.locator("[data-pg-results] .t").allTextContents();
+  expect(names.length).toBeGreaterThan(20);
+  expect(names.filter((n) => /\(P-T\)/i.test(n))).toEqual([]);
+  await page.fill("[data-pg-q]", "part time");
+  await expect(page.locator("[data-pg-results] .badge").first()).toHaveText("Part-time");
+});
+
+test.describe("phones", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  for (const path of ["/postsecondary/research/", "/colleges-universities/", "/postsecondary/supports/", "/postsecondary/international/", "/university/university-of-toronto/", "/college/niagara-college/"]) {
+    test(path + " is under 10,000 px", async ({ page }) => {
+      await page.goto(path);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(10_000);
+    });
+  }
+  test("a folded section opens from its heading and from a link to it", async ({ page }) => {
+    await page.goto("/college/niagara-college/");
+    const head = page.locator("#outcomes h2 button");
+    await expect(head).toHaveAttribute("aria-expanded", "false");
+    await head.click();
+    await expect(head).toHaveAttribute("aria-expanded", "true");
+    await page.goto("/college/niagara-college/#osap");
+    await page.reload();
+    await expect(page.locator("#osap h2 button")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#osap .card")).toBeVisible();
+  });
+  test("a short list shows the rest when asked, and searching uses all of it", async ({ page }) => {
+    await page.goto("/postsecondary/supports/");
+    const rows = page.locator(".student-row:visible");
+    await expect(rows).toHaveCount(12);
+    await page.locator(".limit-more").click();
+    await expect(rows).toHaveCount(47);
+    await page.goto("/postsecondary/supports/");
+    await page.fill("#resource-search", "York");
+    await expect(page.locator("#york-university")).toBeVisible();
+    await page.goto("/postsecondary/supports/#york-university");
+    await page.reload();
+    await expect(page.locator("#york-university")).toBeVisible();
+  });
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  test("nothing is folded away", async ({ page }) => {
+    await page.goto("/college/niagara-college/");
+    await expect(page.locator("#outcomes .card").first()).toBeVisible();
+    await page.goto("/postsecondary/supports/");
+    await expect(page.locator(".student-row:visible")).toHaveCount(47);
+    await page.goto("/postsecondary/research/");
+    await expect(page.locator(".research-table").first()).toBeVisible();
+  });
+});

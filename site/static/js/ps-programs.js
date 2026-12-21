@@ -14,7 +14,8 @@ export function loadPrograms() {
     const rows = data.rows.map(([ci, cr, title, cip, id, aps, ministry]) => {
       const [en, french, code] = data.cips[cip];
       const c = colleges[ci];
-      return { ci, cr, title, id, aps, ministry, code, field: fr ? french : en, credential: data.creds[cr][0], cities: c.c,
+      const name = title.replace(/^\(P-T\)\s*/i, ""); // the Ministry's list marks part-time programs in the title
+      return { ci, cr, title, name, partTime: name !== title, id, aps, ministry, code, field: fr ? french : en, credential: data.creds[cr][0], cities: c.c,
         topic: pad(title, en, french), text: pad(title, en, french, c.n, c.nf) };
     });
     return { colleges, creds, rows, search: searcher(rows) };

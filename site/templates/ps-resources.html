@@ -84,7 +84,7 @@
   <div class="student-summary">
     <a href="{{ u('/postsecondary/coverage/') }}#resources">{{ _("How many links have been checked?") }}</a>
   </div>
-  <div class="student-list" id="resource-results" tabindex="-1">
+  <div class="student-list" id="resource-results" tabindex="-1" data-phone-limit="12">
   {% for item in directory %}
     {% set inst = item.inst %}
     <article class="card student-row" id="{{ inst.id }}" data-sector="{{ inst.type }}" data-links="{{ item.links|join(' ') }}" data-search="{{ ([item.name, inst.name, inst.name_fr or ''] + (inst.aliases or []))|join(' ') }}">

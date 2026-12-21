@@ -1,0 +1,77 @@
+// Shorter long pages on phones (app.js loads this only at phone width, and only where the markup asks for it).
+//   data-fold on a section:           its heading becomes a button that opens the rest
+//   data-phone-limit="12" on a list:  its first 12 entries, then a "Show all" button
+//   data-phone-closed on a <details open>: starts closed
+// Without this script, on a wider screen and in print, everything is shown. A link to something inside opens it.
+import { qsa, t, num } from "./lib.js";
+
+const openers = new Map(); // the box that hides things -> what opens it
+
+for (const section of qsa("[data-fold]")) {
+  const h = section.querySelector("h2");
+  if (!h || !h.nextElementSibling) continue;
+  const box = h.parentElement;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "fold-btn";
+  b.append(...h.childNodes);
+  h.append(b);
+  const set = (open) => {
+    box.classList.toggle("folded", !open);
+    b.setAttribute("aria-expanded", String(open));
+  };
+  b.addEventListener("click", () => set(box.classList.contains("folded")));
+  openers.set(section, () => set(true));
+  set(false);
+}
+
+const lists = [];
+for (const list of qsa("[data-phone-limit]")) {
+  const rest = [...list.children].slice(Number(list.dataset.phoneLimit));
+  if (rest.length < 3) continue; // a button to show two more rows saves nothing
+  for (const el of rest) el.classList.add("over-limit");
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "btn btn-sm limit-more";
+  b.textContent = t("Show all {n}", { n: num(list.children.length) });
+  const open = () => {
+    for (const el of rest) el.classList.remove("over-limit");
+    b.remove();
+  };
+  b.addEventListener("click", () => {
+    open();
+    rest[0].querySelector("a, button")?.focus(); // the button is gone: carry on from the first new entry
+  });
+  list.after(b);
+  openers.set(list, open);
+  lists.push(open);
+}
+// searching, filtering or sorting works on the whole list
+const all = (e) => {
+  if (e.type === "click" && !e.target.closest("[data-value], [data-sort]")) return;
+  for (const open of lists) open();
+};
+for (const type of ["input", "change", "click"]) document.querySelector("main").addEventListener(type, all, { capture: true });
+
+for (const d of qsa("details[data-phone-closed]")) d.open = false;
+
+function reveal(hash) {
+  const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!target) return;
+  let opened = false;
+  for (const [box, open] of openers) {
+    if (box !== target && !box.contains(target) && !target.contains(box)) continue;
+    // a link to a list itself keeps its short form; a link to an entry of it needs the rest
+    if (box.dataset.phoneLimit && !box.contains(target)) continue;
+    open();
+    opened = true;
+  }
+  for (let d = target.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+  if (opened) target.scrollIntoView();
+}
+addEventListener("hashchange", () => reveal(location.hash));
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a) reveal(a.hash);
+});
+reveal(location.hash);

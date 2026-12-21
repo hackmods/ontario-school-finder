@@ -27,14 +27,17 @@
       <a href="{{ u('/colleges-universities/') }}#colleges">{{ _("Browse by college") }}{{ icon("arrow") }}</a>
     </nav>
   </div>
-  <p class="ps-save"><a class="btn btn-primary" href="{{ u('/postsecondary/intakes/') }}">{{ _("Program intakes and requirements") }}</a>
-    <a class="btn" href="{{ u('/postsecondary/dates/') }}">{{ _("Application dates") }}{{ icon("arrow") }}</a>
-    <a class="btn" href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a>
-    <a class="btn" href="{{ u('/postsecondary/compare/') }}">{{ _("Compare options") }}</a>
-    <a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Print a guidance report for your shortlist") }}</a></p>
-  <div class="ps-grid">
-    {% for symbol, title, text, url in cards %}
-    <a class="card ps-route" href="{{ u(url) }}">{{ icon(symbol) }}<h2>{{ title }}</h2><p>{{ text }}</p></a>
+  <h2>{{ _("Where are you starting from?") }}</h2>
+  <div class="ps-starts">
+    {% for title, text, links in starts %}
+    <section class="card"><h3>{{ title }}</h3><p>{{ text }}</p>
+      <ul class="ps-menu">{% for label, url in links %}<li><a href="{{ u(url) }}">{{ label }}{{ icon("arrow") }}</a></li>{% endfor %}</ul></section>
+    {% endfor %}
+  </div>
+  <div class="ps-topics">
+    {% for title, links in cards %}
+    <section><h2>{{ title }}</h2>
+      <ul>{% for label, text, url in links %}<li><a href="{{ u(url) }}">{{ label }}</a><span>{{ text }}</span></li>{% endfor %}</ul></section>
     {% endfor %}
   </div>
 {% elif page_kind == "ps-saved" %}

@@ -2,20 +2,11 @@
 {%- from "_icons.html" import icon -%}
 {% block main %}
 <div class="page-head"><div class="wrap">
-  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/colleges-universities/') }}">{{ _("Colleges and universities") }}</a></li><li aria-current="page">{{ _("Program search") }}</li></ol>
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/postsecondary/') }}">{{ _("Postsecondary") }}</a></li><li aria-current="page">{{ _("Program search") }}</li></ol>
   <h1>{{ _("Search college programs") }}</h1>
   <p class="lede" style="margin:0">{{ _("The programs Ontario’s {c} public colleges are approved to offer: {n} programs in the Ministry’s list of {date}. Type a program or a field of study.", c=n_colleges, n=n_programs|num, date=date) }}</p>
 </div></div>
 <section class="block"><div class="wrap">
-  <div class="note">{{ icon("info") }}<div>
-    <p>{{ _h('<strong>Approved is not the same as offered.</strong> The Ministry’s list says which programs a college may offer. It does not say which campus teaches a program this year, how it is delivered or whether it is taking students. Check the college’s own site. Listed apart from schools and never ranked: the only sorts are A to Z and nearest.') }}</p>
-  </div></div>
-  <ul class="jump">
-    <li><a class="chip" href="{{ u('/postsecondary/fields/') }}">{{ _("Browse by field") }}</a></li>
-    <li><a class="chip" href="{{ u('/postsecondary/credentials/') }}">{{ _("Browse by credential") }}</a></li>
-    <li><a class="chip" href="{{ u('/postsecondary/compare/') }}?approvals=">{{ _("Compare options") }}</a></li>
-    <li><a class="chip" href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a></li>
-  </ul>
   <noscript><p class="note-box">{{ _h('This search needs JavaScript. Each college’s page lists its approved programs: <a href="{url}">see the colleges</a>.', url=u('/colleges-universities/') ~ '#colleges') }}</p></noscript>
   <form class="pg-form" data-pg-form role="search" hidden>
     <div class="pg-field pg-q">
@@ -41,10 +32,18 @@
   </form>
   <p class="small muted" style="margin:8px 0 0" role="status" hidden data-pg-status>{{ _("Nearest asks your browser for your location. It stays in this tab and is never stored or sent anywhere.") }}</p>
   <p role="status" aria-live="polite" class="pg-count" data-pg-count></p>
-  <p role="status" class="small muted" style="margin:0 0 12px" data-pg-note hidden></p>
+  <p class="small muted" style="margin:0 0 12px">{{ _h('<strong>Approved is not the same as offered.</strong> Check the college’s site for dates, campus and openings.') }}</p>
+  <p role="status" class="small" style="margin:0 0 12px" data-pg-note hidden></p>
   <ul class="tiles pg-results" data-pg-results></ul>
   <p><button type="button" class="btn" data-pg-more hidden>{{ _("Show more") }}</button></p>
-  <p class="small muted pg-foot">{{ _("Search by title, field, college, campus city, credential or exact APS, Ministry or CIP code. Distance is to the college’s nearest mapped campus. Confirm where the program runs with the college.") }} <a href="{{ u('/data/') }}#post-secondary">{{ _("Download the list (CSV)") }}</a></p>
+  <h2 style="font-size:1.2rem;margin-top:28px">{{ _("Other ways to look") }}</h2>
+  <ul class="jump">
+    <li><a class="chip" href="{{ u('/postsecondary/fields/') }}">{{ _("Browse by field") }}</a></li>
+    <li><a class="chip" href="{{ u('/postsecondary/credentials/') }}">{{ _("Browse by credential") }}</a></li>
+    <li><a class="chip" href="{{ u('/postsecondary/compare/') }}?approvals=">{{ _("Compare options") }}</a></li>
+    <li><a class="chip" href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a></li>
+  </ul>
+  <p class="small muted pg-foot">{{ _("Search by title, field, college, campus city, credential or exact APS, Ministry or CIP code. Distance is to the college’s nearest mapped campus. Confirm where the program runs with the college.") }} {{ _("Never ranked: the only sorts are A to Z and nearest.") }} <a href="{{ u('/data/') }}#post-secondary">{{ _("Download the list (CSV)") }}</a></p>
 </div></section>
 {% endblock %}
 {% block scripts %}<script type="module" src="{{ asset('js/programs.js') }}"></script>{% endblock %}
