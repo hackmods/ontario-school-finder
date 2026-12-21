@@ -86,3 +86,14 @@ def test_a_bad_row_stops_the_build(change):
 def test_a_future_reading_stops_the_build():
     with pytest.raises(ValueError):
         cs.check("niagara-college", copy.deepcopy(snapshot(row(), read="2027-01-01")), INST, TODAY)
+
+
+def test_two_statuses_for_one_date_share_a_line_that_says_which_code():
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    import ps_status
+    row = lambda code, status, term="2027-09": {"term": term, "campus": None, "code": code, "status": status}
+    assert [(x["word"], x["versions"]) for x in ps_status._lines([row("B604", "closed"), row("D600", "open"), row("K600", "closed")])] == [("Open (D600) / Closed (B604, K600)", True)]
+    assert [x["word"] for x in ps_status._lines([row("OAE3", "closed"), row("OAE3", "open")])] == ["Open / Closed"]  # one code can't tell them apart
+    assert [(x["word"], x["versions"]) for x in ps_status._lines([row("A1", "open"), row("A2", "open")])] == [("Open", False)]
