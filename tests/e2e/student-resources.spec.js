@@ -11,7 +11,7 @@ for (const lang of ["", "/fr"]) {
   for (const directory of ["supports", "international"]) {
     test(`${directory} links, filters and column alignment ${lang || "en"}`, async ({ page }) => {
       await page.goto(hub);
-      await page.locator(`main a[href="${hub}${directory}/"]`).click();
+      await page.locator(`main a[href="${hub}${directory}/"]`).first().click();
       const rows = page.locator(".student-row:visible");
       const topic = page.locator("#resource-topic");
       await expect(rows).toHaveCount(institutions.length);
