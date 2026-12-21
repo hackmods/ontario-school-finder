@@ -28,6 +28,15 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 - Five campuses are `announced`. When a source says one has closed, change it to `ended`. Centennial's library already calls the Story Arts Centre "now closed".
 - Fleming and St. Lawrence are reported to be merging in 2027. Not checked by two readers, so nothing on the site says so.
 
+**Step 2, search.** `tests/e2e/ps-search.spec.js` holds the searches the audit saw fail. When a visitor reports a word that finds nothing, add it to `SAME` in `ps-query.js` and to that test.
+
+**Step 3, safeguards.** Open items:
+- **The owner reads** `/terms/`, `/privacy/` and `/accessibility/` before the first publish that includes them.
+- GitHub emails the owner when an uptime check fails. Scheduled jobs stop after 60 days without a commit to the repository; GitHub sends a notice and one click restarts them.
+- No one has tested the site with a screen reader. When someone does, update `/accessibility/`.
+
+**Step 4, layout.** To fold a new long section on phones, add `data-fold` to it, `data-phone-limit="12"` to a list, or `data-phone-closed` to an open `details`.
+
 ## Audit 3 (December 18, 2026)
 
 The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.
