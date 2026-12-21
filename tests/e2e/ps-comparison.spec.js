@@ -172,10 +172,11 @@ test("school profiles, branch search, saved choices and language switching", asy
   await page.locator("#cmp-search").fill("niagara-on-the-lake");
   await page.locator('[data-add="niagara-college"]').click();
   await page.locator("#cmp-saved").uncheck();
-  await page.locator("#cmp-search").fill("Perth");
+  await page.locator("#cmp-search").fill("Pembroke"); // the Perth campus is closing, so it is no longer searched
   await page.locator('[data-add="algonquin-college"]').click();
   await expect(page.locator("#cmp-results")).toContainText("Pembroke");
   await expect(page.locator("#cmp-results")).not.toContainText("Mississauga");
+  await expect(page.locator("#cmp-results")).not.toContainText("Perth");
   await page.locator('.lang-toggle-header a[lang="fr"]').click();
   await selected(page, collegeIds.slice(0, 2));
   await expect(page.locator("[data-outcomes]")).toContainText("Ensemble des collèges");
@@ -372,6 +373,7 @@ for (const lang of ["", "/fr"]) {
     const label = (rows, key) => rows.find((r) => r.label === key);
     const change = lang ? "Variation de l’effectif à l’automne" : "Change in fall headcount";
     await page.goto(lang + route + "?institutions=nosm-university,nipissing-university,universite-de-l-ontario-francais");
+    await selected(page, ["nosm-university", "nipissing-university", "universite-de-l-ontario-francais"]);
     let rows = await figureRows(page);
     expect(label(rows, change)).toBeUndefined(); // the Université de l’Ontario français starts in 2021-22
     expect(rows[0].cells[0].text).toMatch(new RegExp("^" + min));
@@ -388,6 +390,7 @@ for (const lang of ["", "/fr"]) {
     await expect(page.locator("[data-figures]")).toContainText(lang ? "n’est pas le même pour tous les choix" : "isn’t the same for every choice");
     await expect(page.locator("[data-figures]")).toContainText(lang ? "les résidents et les boursiers" : "residents and fellows");
     await page.goto(lang + route + "?institutions=nosm-university,nipissing-university");
+    await selected(page, ["nosm-university", "nipissing-university"]);
     rows = await figureRows(page);
     expect(squash(label(rows, change).cells[0].text)).toMatch(new RegExp("^" + min + " \\+\\d+ ?" + min + " \\+[\\d.,]+ ?%$")); // the percentage is a minimum too
     expect(label(rows, change).cells[1].text).toBe(gap);

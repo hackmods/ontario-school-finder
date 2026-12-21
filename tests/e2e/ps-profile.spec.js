@@ -166,6 +166,7 @@ for (const [w, h] of [[375, 812], [1280, 800], [1920, 1080]]) {
       for (const [parent, id] of [["institutional-data", "subjects"], ["institutional-data", "program-names"], ["institutional-data", "partnerships"], ["outcomes", "further-study"]]) {
         await page.evaluate(() => scrollTo(0, 0));
         await page.locator(`.subnav a[href="#${parent}"]`).click();
+        await expect(page.locator(`.subnav a[href="#${parent}"]`)).toHaveClass(/active|parent/); // its headings are open
         await page.locator(`.subnav a[href="#${id}"]`).click();
         await expect(page.locator(".subnav a.active")).toHaveAttribute("href", `#${id}`);
         await expect(page.locator(".subnav a.parent")).toHaveAttribute("href", `#${parent}`);
