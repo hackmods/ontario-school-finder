@@ -19,6 +19,16 @@ SNAPSHOT = ROOT / "site/post-secondary/labour.json"
 NOC = {
     "32101": "Licensed practical nurses",
     "72200": "Electricians (except industrial and power system)",
+    "33102": "Nurse aides, orderlies and patient service associates",
+    "42202": "Early childhood educators and assistants",
+    "32102": "Paramedical occupations",
+    "72300": "Plumbers",
+    "72106": "Welders and related machine operators",
+    "72410": "Automotive service technicians, truck and bus mechanics and mechanical repairers",
+    "32111": "Dental hygienists and dental therapists",
+    "42201": "Social and community service workers",
+    "21232": "Software developers and programmers",
+    "42100": "Police officers (except commissioned)",
 }
 REGIONS = {
     "ER00": "Canada", "ER35": "Ontario", "ER3510": "Ottawa",

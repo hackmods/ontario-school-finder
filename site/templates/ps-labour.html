@@ -6,17 +6,22 @@
   <h1>{{ heading }}</h1>
   <p class="lede">{{ description }}</p>
   <div class="labour-nav">
-    {% for item in labour.occupations %}<a class="chip" href="#noc-{{ item.noc }}">{{ _("Practical nursing") if item.noc == '32101' else _("Electricians") }}</a>{% endfor %}
     <a class="chip" href="{{ u('/postsecondary/trades/') }}">{{ _("Apprenticeships") }}</a>
   </div>
 </div></div>
 <div class="block labour-context"><div class="wrap">
   <p class="note">{{ _("Occupation figures describe workers in a National Occupational Classification (NOC 2021) group. They are neither graduate outcomes nor promises of a particular job or salary after a program.") }}</p>
-  {% for item in labour.occupations %}
+  <h2 id="compare-jobs">{{ _("Ontario at a glance") }}</h2>
+  <div class="table-wrap"><table class="labour-table stack-table" data-labour-summary>
+    <caption>{{ _("Occupation groups on this page, A to Z") }}</caption>
+    <thead><tr><th scope="col">{{ _("Occupation group") }}</th><th scope="col" class="n">{{ _("Ontario median hourly wage") }}</th><th scope="col">{{ _("Ontario employment outlook") }}</th></tr></thead>
+    <tbody>{% for item in labour.occupations|sort(attribute=("name_fr" if lang == "fr" else "name")) %}<tr><th scope="row"><a href="#noc-{{ item.noc }}">{{ item.name_fr if lang == 'fr' else item.name }}</a></th><td class="n" data-label="{{ _('Ontario median hourly wage') }}">{{ item.regions[1].median|num(2) }} {{ _("CAD/h") }}</td><td data-label="{{ _('Ontario employment outlook') }}">{{ _(item.regions[1].outlook) }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% for item in labour.occupations|sort(attribute=("name_fr" if lang == "fr" else "name")) %}
   {% set ontario = item.regions[1] %}
   <section id="noc-{{ item.noc }}" class="labour-section">
     <h2>{{ item.name_fr if lang == 'fr' else item.name }} <span class="small muted">{{ _("NOC 2021") }} · {{ item.noc }}</span></h2>
-    <p><a href="{{ u('/postsecondary/careers/' ~ ('practical-nursing' if item.noc == '32101' else 'electrician') ~ '/') }}">{{ _("Explore training and credentials") }}</a></p>
+    <p><a href="{{ u(career_paths[item.noc]) }}">{{ _("Explore training and credentials") }}</a></p>
     {% if item.noc == '72200' %}<p>{{ _("This occupation includes multiple electrical trades. Explore the specific 309A apprenticeship separately.") }} <a href="{{ u('/postsecondary/trades/') }}#trade-309a">{{ _("Electrician pathway") }}</a></p>{% endif %}
     <div class="labour-cards">
       <div class="card">
@@ -35,6 +40,7 @@
         <p>{{ labour.sources.cops.period }} · {{ _("Canada") }}</p>
       </div>
     </div>
+    <details class="labour-detail"><summary>{{ _("Wages and outlooks by region, and national projections") }}</summary>
     <h3>{{ _("Wages by economic region") }}</h3>
     <p>{{ _("Low, median and high wages are hourly amounts in Canadian dollars from the 2026 wage release. Each row provides its geographic coverage and underlying observation period.") }}</p>
     <div class="table-wrap"><table class="labour-table stack-table">
@@ -76,11 +82,12 @@
         <tr><th scope="row">{{ _("Projected labour market condition") }}</th><td class="n" data-label="{{ _('Canada') }}">{{ _(item.projection.condition) }}</td></tr>
       </tbody>
     </table></div>
+    </details>
   </section>
   {% endfor %}
   <section id="labour-sources" class="labour-section">
     <h2>{{ _("Sources and interpretation") }}</h2>
-    <p>{{ _("All three pilot files use NOC 2021. No historical NOC editions are combined. Wages and projections have different units and periods. Historical graduate earnings are available in the education guide.") }} <a href="{{ u('/guides/after-high-school/') }}">{{ _("After high school") }}</a> · <a href="{{ u('/postsecondary/research/earnings/') }}">{{ _("Graduate earnings by field") }}</a></p>
+    <p>{{ _("All three files use NOC 2021. No historical NOC editions are combined. Wages and projections have different units and periods. Historical graduate earnings are available in the education guide.") }} <a href="{{ u('/guides/after-high-school/') }}">{{ _("After high school") }}</a> · <a href="{{ u('/postsecondary/research/earnings/') }}">{{ _("Graduate earnings by field") }}</a></p>
     <ul class="labour-sources">
       {% for key, label in [('wages', _('ESDC wages')), ('outlook', _('ESDC three-year employment outlooks')), ('cops', _('Canadian Occupational Projection System'))] %}
       {% set src = labour.sources[key] %}

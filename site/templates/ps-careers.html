@@ -9,11 +9,11 @@
 </div></div>
 <section class="block"><div class="wrap pathway">
 {% if careers %}
-  <div class="ps-split">
-  {% for key, item in careers.items() %}
+  <div class="ps-grid">
+  {% for item in careers %}
     <a class="card ps-route" href="{{ u(item.path) }}">
-      {{ icon("book" if key == "nursing" else "layers") }}
       <h2>{{ item.title }} {{ icon("arrow") }}</h2><p>{{ item.intro }}</p>
+      <p class="small"><strong>{{ item.rule }}</strong></p>
       <p class="small">{{ _("Occupation group") }} · {{ "CNP" if lang == "fr" else "NOC" }} 2021 · {{ item.noc }}</p>
     </a>
   {% endfor %}
