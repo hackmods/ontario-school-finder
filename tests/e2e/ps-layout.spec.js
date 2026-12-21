@@ -34,6 +34,20 @@ test("the program search opens on the search box, part-time programs sort by nam
   await expect(page.locator("[data-pg-results] .badge").first()).toHaveText("Part-time");
 });
 
+test("the college search filters fill every row they start", async ({ page }) => {
+  await page.goto("/colleges-universities/programs/");
+  await expect(page.locator(".pg-form .pg-field")).toHaveCount(6);
+  for (const width of [375, 700, 1024, 1280, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    const empty = await page.locator(".pg-form").evaluate((form) => {
+      const rows = new Map();
+      for (const f of form.querySelectorAll(".pg-field")) { const r = f.getBoundingClientRect(); rows.set(Math.round(r.top), Math.max(rows.get(Math.round(r.top)) || 0, r.right)); }
+      return Math.max(...[...rows.values()].map((right) => form.getBoundingClientRect().right - right));
+    });
+    expect(empty, width + " px").toBeLessThan(2);
+  }
+});
+
 test.describe("phones", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   for (const path of ["/postsecondary/research/", "/colleges-universities/", "/postsecondary/supports/", "/postsecondary/international/", "/university/university-of-toronto/", "/college/niagara-college/"]) {
