@@ -172,10 +172,11 @@ test("school profiles, branch search, saved choices and language switching", asy
   await page.locator("#cmp-search").fill("niagara-on-the-lake");
   await page.locator('[data-add="niagara-college"]').click();
   await page.locator("#cmp-saved").uncheck();
-  await page.locator("#cmp-search").fill("Perth");
+  await page.locator("#cmp-search").fill("Pembroke"); // the Perth campus is closing, so it is no longer searched
   await page.locator('[data-add="algonquin-college"]').click();
   await expect(page.locator("#cmp-results")).toContainText("Pembroke");
   await expect(page.locator("#cmp-results")).not.toContainText("Mississauga");
+  await expect(page.locator("#cmp-results")).not.toContainText("Perth");
   await page.locator('.lang-toggle-header a[lang="fr"]').click();
   await selected(page, collegeIds.slice(0, 2));
   await expect(page.locator("[data-outcomes]")).toContainText("Ensemble des collèges");
