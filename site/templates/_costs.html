@@ -13,3 +13,19 @@
 {%- macro tuition_label(tu) -%}
 <span class="period">{{ _("Ontario average, degree programs, {year}", year=tu.year) }}</span>{% if tu.preliminary %} <span class="period">{{ _("preliminary") }}</span>{% endif %}
 {%- endmacro -%}
+
+{#- Ontario's 2026 changes to student aid and tuition. Read by two readers on December 21, 2026. -#}
+{%- macro changes_2026(fr=false) -%}
+<div class="ps-changes" data-changes-2026>
+  <div class="card">
+    <h3>{{ _("OSAP grants, from August 2026") }}</h3>
+    <p>{{ _("Grants can now make up at most 25% of Ontario’s part of OSAP. The rest of that part is a loan you repay. The cap doesn’t apply to federal grants.") }}</p>
+    <p class="small">{% if fr %}<a href="https://laurentienne.ca/etudes/frais-financement/aide-financiere/mise-a-jour-rafeo" rel="noopener">{% else %}<a href="https://laurentian.ca/academics/fees-financing/financial-aid/osap-update" rel="noopener">{% endif %}{{ _("Laurentian University’s explanation") }}</a> <span class="muted">· {{ _("checked {date}", date="2026-12-21"|long_date) }}</span></p>
+  </div>
+  <div class="card">
+    <h3>{{ _("Tuition, from fall 2026") }}</h3>
+    <p>{{ _("Public colleges and universities can raise tuition for Ontario students by up to 2% a year for three years. Check the fee page for your year of study before you budget.") }}</p>
+    <p class="small"><a href="https://www.fanshawec.ca/current-students/news/fee-increases-fall-2026-domestic-students" rel="noopener">{{ _("Fanshawe College’s notice") }}</a> · <a href="https://uwaterloo.ca/waterloo-budget-plan/news/waterloos-approved-operating-budget-20262027" rel="noopener">{{ _("University of Waterloo’s budget") }}</a> <span class="muted">· {{ _("checked {date}", date="2026-12-21"|long_date) }}</span></p>
+  </div>
+</div>
+{%- endmacro -%}

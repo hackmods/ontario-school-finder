@@ -12,8 +12,6 @@
   "OUAC code": "Code OUAC",
   "Regular and co-op options": "Régimes ordinaire et coopératif",
   "School location": "Emplacement de l’école",
-  "Listed as open to domestic applicants when checked.": "Les demandes des candidats canadiens étaient acceptées lors de la vérification.",
-  "University applications opened for this term. Program availability is unconfirmed.": "L’université a ouvert les demandes pour cette rentrée. La disponibilité du programme reste à confirmer.",
   "Check current availability with the institution.": "Vérifiez la disponibilité actuelle auprès de l’établissement.",
   "Application code": "Code de demande",
   "Before applying": "Avant de faire une demande",
@@ -21,5 +19,7 @@
   "College approval record": "Fiche d’approbation du programme collégial",
   "No upcoming intakes have been verified.": "Aucune rentrée à venir n’a été vérifiée.",
   "Save this field at {name}": "Enregistrer ce domaine à {name}",
-  "Check entry requirements, campus details and application status for selected programs.": "Consultez les conditions d’admission, les campus et la disponibilité de certains programmes."
+  "Check entry requirements, campus details and application status for selected programs.": "Consultez les conditions d’admission, les campus et la disponibilité de certains programmes.",
+  "As of {date}, listed as open to domestic applicants.": "En date du {date}, les demandes des candidats canadiens étaient acceptées.",
+  "As of {date}, university applications were open for this term. Program availability is unconfirmed.": "En date du {date}, l’université acceptait les demandes pour cette rentrée. La disponibilité du programme reste à confirmer."
 }

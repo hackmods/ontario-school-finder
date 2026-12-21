@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{%- from "_costs.html" import changes_2026 -%}
 {% block head %}<link rel="stylesheet" href="{{ asset('css/budget.css') }}">{% endblock %}
 {% block main %}
 <div class="page-head"><div class="wrap">
@@ -78,6 +79,8 @@
   <section id="fee-links">
     <h2>{{ _("Find fees and aid") }}</h2>
     <p>{{ _("Check the year, program, campus and applicant group before entering costs. This tool cannot determine your eligibility for aid. Links open in a new tab.") }}</p>
+    <h3>{{ _("What changed in 2026") }}</h3>
+    {{ changes_2026(lang == "fr") }}
     <div class="budget-links">
       <div class="card">
         <h3>{{ _("Tuition and fees") }}</h3>

@@ -59,11 +59,16 @@ for (const prefix of ["", "/fr"]) {
     await expect(appendix.locator(".plan-reminder").first()).toBeVisible();
     await expect(appendix).toContainText("Computer Science");
     await page.emulateMedia({ media: "screen" });
-    await page.clock.setFixedTime(new Date("2027-01-01T17:00:00Z"));
+    // months later the status still shows, always with the date it was checked
+    await page.clock.setFixedTime(new Date("2027-08-31T17:00:00Z"));
+    await page.goto(prefix + root + "intakes/");
+    await expect(page.locator("[data-current]:visible")).toHaveCount(2);
+    for (const status of await page.locator("[data-current]").allTextContents()) expect(status).toMatch(/20\d\d/);
+    // it goes once the term starts
+    await page.clock.setFixedTime(new Date("2027-09-01T05:00:00Z"));
     await page.goto(prefix + root + "intakes/");
     await expect(page.locator("[data-current]:visible")).toHaveCount(0);
-    await expect(page.locator("[data-recheck]:visible")).toHaveCount(2);
-    await page.clock.setFixedTime(new Date("2027-09-01T05:00:00Z"));
+    await expect(page.locator("[data-ps-save]:enabled")).toHaveCount(0);
     await page.goto(prefix + root + "shortlist/");
     await expect(page.locator('[data-choice^="intake:"] [data-ps-remove]')).toHaveCount(2);
     await expect(page.locator('[data-choice^="intake:"] time')).toHaveCount(0);

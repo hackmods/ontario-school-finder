@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {%- import "_guide.html" as g with context -%}
 {%- from "_guidance-pathways.html" import high_school_pathways, planning_links, transfer_link with context -%}
-{%- from "_costs.html" import tuition_table, tuition_label -%}
+{%- from "_costs.html" import tuition_table, tuition_label, changes_2026 -%}
 {#- a count, or Statistics Canada's reason it is not published (never 0); the reason wraps in a number column -#}
 {%- macro note_cell(c, money=false) %}{% if c.value is not none %}{{ c.value|money if money else c.value|num }}{% else %}<span class="muted small cell-note">{{ c.note }}</span>{% endif %}{% endmacro -%}
 {% block main %}
@@ -118,6 +118,9 @@
 <p class="small muted">{{ _("The fields are Statistics Canada’s own, in its order (not by amount), and are not matched to the programs of any college or university here. Each college and university page has a “Fees and financial aid” section, with a link to the Ontario government’s OSAP aid estimator.") }}
   {% for key, sid in tuition.field_sources %}<a class="ref" href="#src-{{ sid }}">{{ "37-10-" ~ sid[-4:] }}</a> {% endfor %}</p>
 {% endif %}
+
+<h2 id="changes-2026">{{ _("What changed in 2026") }}</h2>
+{{ changes_2026(lang == "fr") }}
 
 <h2 id="applying">{{ _("Applying and paying") }}</h2>
 <p>{{ _h('College profiles list Ministry-approved programs for credit. Check the institution or its application service for current programs, intakes and admission requirements. See <a href="{url}">the college and university directory</a> for admissions, fees and financial aid links.', url=u("/colleges-universities/")) }}</p>

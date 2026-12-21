@@ -1938,3 +1938,8 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .shsm-others { margin: 12px 0 0; }
 .shsm-others .chip-link { max-width: 100%; }
 @media print { .shsm-controls, .shsm-bar, [data-shsm-hub] .list-filter { display: none; } }
+/* the 2026 aid and tuition changes: two cards that fill the row, one column on phones */
+.ps-changes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin: 0 0 20px; }
+.ps-changes h3 { font-size: 1rem; margin: 0 0 6px; }
+.ps-changes p { margin: 0 0 8px; }
+.ps-changes p:last-child { margin: 0; }

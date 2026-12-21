@@ -40,7 +40,7 @@ RECORDS = config.ROOT / "site" / "post-secondary" / "institutions.json"
 TYPES = ("college", "university")
 KINDS = {"main", "campus", "partner", "at-other-institution", "online", "unclear", "outside-ontario"}
 NEAR_KINDS = {"main", "campus"}  # what "nearest campus" measures to (not partners, not affiliated colleges)
-STATUSES = {"open", "ended", "paused", "closing"}
+STATUSES = {"open", "ended", "paused", "closing", "announced"}
 LANGUAGES = {None, "English", "French", "bilingual"}
 NAME_KEYS = {"college": {"mcu", "kpi", "osap", "psis", "pfos"}, "university": {"mcu", "ougs", "osap", "psis", "ucass"}}
 NULLABLE_NAMES = {"psis", "ucass"}  # Statistics Canada tables: null where the institution is not in the table
@@ -733,8 +733,11 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
                     P.append(f"{cw}: expected language English, French, bilingual or null, found {c['language']!r}")
                 elif why := _source_ok(c.get("language_source"), today):
                     P.append(f"{cw}: a campus language needs its source: expected {why}")
-            if c.get("note") is not None and (not isinstance(c["note"], str) or not c.get("source")):
-                P.append(f"{cw}: a note needs to be text from the campus's source page")
+            if c.get("note") is not None:
+                if not isinstance(c["note"], str) or not (c.get("source") or c.get("note_source")):
+                    P.append(f"{cw}: a note needs to be text from the campus's source page")
+                elif c.get("note_source") and (why := _source_ok(c["note_source"], today)):
+                    P.append(f"{cw}: a note needs its source: expected {why}")
             if c.get("address"):
                 if not c.get("city"):
                     P.append(f"{cw}: an address needs its city")

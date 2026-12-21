@@ -199,6 +199,27 @@ def test_an_address_needs_a_dated_source_and_a_closed_campus_needs_its_source():
     assert any("an address needs its source" in p for p in problems) and any("closed or paused" in p for p in problems), problems
 
 
+def test_a_campus_note_or_announced_closing_needs_two_readers_and_a_page():
+    records, *rest = _fixture()
+    camp = records["institutions"][0]["campuses"][0]
+    page = {"url": "https://test.example.ca/closing", "read": "2026-12-08", "read_by": "first", "checked_by": "second", "checked_on": "2026-12-08"}
+    camp.update(note="The college plans to close this campus in 2027.", note_source=page)
+    assert ps.validate(records, *rest, today="2026-12-08") == []
+    camp["note_source"] = {**page, "checked_by": "first"}
+    assert any("a note needs its source" in p for p in ps.validate(records, *rest, today="2026-12-08"))
+    del camp["note"], camp["note_source"]
+    camp.update(status="announced", status_source=page)
+    assert ps.validate(records, *rest, today="2026-12-08") == []
+    camp["status_source"] = None
+    assert any("needs its source" in p for p in ps.validate(records, *rest, today="2026-12-08"))
+
+
+def test_a_campus_announced_as_closing_leaves_the_map():
+    from pipeline.ps_discovery import mapped
+    campus = {"status": "open", "kind": "campus", "pin": True}
+    assert mapped(campus) and not mapped({**campus, "status": "announced"})
+
+
 # ---------------- nearest campuses ----------------
 
 def test_nearest_campus_counts_main_campuses_and_campuses_only():
