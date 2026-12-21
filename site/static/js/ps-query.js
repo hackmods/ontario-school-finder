@@ -32,7 +32,7 @@ const SAME = [
   ["cyw|cyc|youth worker", "child and youth"],
   ["dsw", "developmental serv"],
   ["psychologist|psychologue", "psycholog"],
-  ["lawyer|attorney|law school|avocat|avocate", "law |legal|droit "],
+  ["lawyer|attorney|law school|avocat|avocate", "law |legal |droit "],
   ["paralegal|parajuriste", "paralegal|parajuri"],
   ["police foundations|police officer|policing|cop|policier|policiere|techniques policieres", "police |policier|policiere"],
   ["firefighter|firefighting|fire fighter|pompier|pompiere", "fire"],

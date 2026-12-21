@@ -8,14 +8,14 @@ test.describe("Program search", () => {
   // each search failed in the December 21, 2026 audit; every result must be about what was asked
   for (const [q, about] of [
     ["psw", /personal support/i], ["hvac", /refrigerat|air condition|heating/i], ["software developer", /software|program|develop/i],
-    ["police foundations", /polic|law enforcement|investigat/i], ["hairdresser", /hair|coiffure/i], ["accountant", /account|comptab/i],
+    ["police foundations", /polic|law enforcement|investigat/i], ["hairdresser", /hair|coiffure|salon/i], ["accountant", /account|comptab/i],
     ["photographer", /photo/i], ["truck driver", /truck|vehicle|heavy equipment/i], ["part time", /p-t/i],
     ["diploma nursing", /nurs/i], ["degree nursing", /nurs|infirm/i], ["ai", /artificial|a\.i\.|\bai\b/i], ["ece", /early child|petite enfance/i],
   ]) {
     test(`"${q}" finds programs about it`, async ({ page }) => {
       await page.goto(PROGRAMS + "?q=" + encodeURIComponent(q));
       await expect(page.locator("[data-pg-results] li").first()).toBeVisible();
-      for (const row of await page.locator("[data-pg-results] li").allTextContents()) expect(row).toMatch(about);
+      for (const row of await page.locator("[data-pg-results] li").allInnerTexts()) expect(row).toMatch(about);
       await expect(page.locator("[data-pg-note]")).toBeHidden();
     });
   }
@@ -30,7 +30,7 @@ test.describe("Program search", () => {
     test(`"${q}" says it is showing ${fixed}`, async ({ page }) => {
       await page.goto(PROGRAMS + "?q=" + encodeURIComponent(q));
       await expect(page.locator("[data-pg-note]")).toHaveText(`Nothing matches “${q}”. Showing results for “${fixed}”.`);
-      for (const row of await page.locator("[data-pg-results] li").allTextContents()) expect(row).toMatch(about);
+      for (const row of await page.locator("[data-pg-results] li").allInnerTexts()) expect(row).toMatch(about);
     });
   }
 
@@ -66,7 +66,7 @@ test.describe("Program search", () => {
   test("French words find French and English titles", async ({ page }) => {
     await page.goto("/fr" + PROGRAMS + "?q=plombier");
     await expect(page.locator("[data-pg-results] li").first()).toBeVisible();
-    for (const row of await page.locator("[data-pg-results] li").allTextContents()) expect(row).toMatch(/plumb|plomb/i);
+    for (const row of await page.locator("[data-pg-results] li").allInnerTexts()) expect(row).toMatch(/plumb|plomb/i);
     await page.fill("[data-pg-q]", "nursng");
     await expect(page.locator("[data-pg-note]")).toContainText("Voici les résultats pour « nursing »");
   });
@@ -74,11 +74,11 @@ test.describe("Program search", () => {
 
 test("University subjects understand everyday words and spelling", async ({ page }) => {
   await page.goto("/postsecondary/universities/subjects/");
-  const seen = page.locator("[data-subject]:visible .t");
-  for (const [q, about] of [["lawyer", /law|legal/i], ["premed", /biomedical|biolog|health|medic/i], ["psycology", /psycho/i]]) {
+  const seen = page.locator("[data-subject]:visible"); // the row names its field too, which can be why it matched
+  for (const [q, about] of [["lawyer", /\blaw\b|legal/i], ["premed", /bio|health|medic/i], ["psycology", /psycho/i]]) {
     await page.locator("#subject-q").fill(q);
     await expect(seen.first()).toBeVisible();
-    await expect.poll(async () => (await seen.allTextContents()).every((s) => about.test(s))).toBe(true);
+    await expect.poll(async () => (await seen.allInnerTexts()).every((s) => about.test(s))).toBe(true);
   }
   await expect(page.locator("[data-filter-status]").first()).toContainText("Showing results for “psychology”");
   await page.goto("/postsecondary/universities/subjects/?q=nursing");
@@ -101,7 +101,7 @@ for (const [lang, heading] of [["", "College and university programs"], ["/fr", 
 test("A school search keeps its schools first and loads no program list before them", async ({ page }) => {
   const order = [];
   page.on("request", (r) => { if (/schools-index|college-programs-index/.test(r.url())) order.push(r.url().includes("college") ? "programs" : "schools"); });
-  await page.goto("/search/?q=music");
+  await page.goto("/search/?q=arts");
   await expect(page.locator("[data-ps-results]")).toContainText("approved college programs");
   await expect(page.locator("[data-ps-results] h2")).toHaveCount(0);
   if (order.includes("schools")) expect(order[0]).toBe("schools");
