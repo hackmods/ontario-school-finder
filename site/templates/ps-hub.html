@@ -102,10 +102,12 @@
   <h2><a href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a></h2>
   <p>{{ _("{n} fields with published enrolment across {u} public universities.", n=summary.fields, u=summary.universities) }} {{ summary.years|join(", ") }}</p>
   <p><a href="{{ u('/postsecondary/universities/non-degree/') }}">{{ _("Non-degree programs") }}</a> · {{ _("{n} records from {u} universities", n=summary.programs, u=summary.listed) }}</p>
+  <h2 id="degrees"><a href="{{ u('/postsecondary/universities/programs/') }}">{{ _("Undergraduate programs at universities") }}</a></h2>
+  <p>{{ _("{n} programs copied from {u} universities’ own websites by two readers. {m} universities are a link only.", n=degree_counts.programs|num, u=degree_counts.listed, m=degree_counts.linked) }}</p>
   <h2>{{ _("College program approvals") }}</h2>
   <p>{{ _("{n} credit programs approved at {c} public colleges · {date}", n=n|num, c=colleges, date=date) }}</p>
   <p>{{ _("{n} credit records have no Ministry code. The finder excludes {m} non-credit records.", n=coverage.missing_ministry_code, m=coverage.non_credit) }}</p>
-  <p>{{ _("Check current intakes and campus locations with the institution. The university lists cover past enrolment and selected non-degree programs only.") }}</p>
+  <p>{{ _("Check current intakes and campus locations with the institution. University lists show what a school’s website named on the day it was checked.") }}</p>
   <ul class="jump"><li><a class="chip" href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a></li>
     <li><a class="chip" href="{{ u('/data/') }}#post-secondary">{{ _("Download the data") }}</a></li>
     <li><a class="chip" href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></li></ul>

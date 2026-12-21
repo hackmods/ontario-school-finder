@@ -1,0 +1,79 @@
+"""University program lists: facts only, two readers, own-site links, and a removal switch that really removes."""
+import copy
+from datetime import date
+import json
+from pathlib import Path
+
+import pytest
+
+from pipeline import degree_programs as dp
+
+ROOT = Path(__file__).resolve().parents[2] / "site" / "post-secondary"
+TODAY = date(2027, 1, 5)
+
+
+@pytest.fixture
+def owners():
+    return {i["id"]: i for i in json.loads((ROOT / "institutions.json").read_text(encoding="utf8"))["institutions"]}
+
+
+@pytest.fixture
+def publishing():
+    return json.loads((ROOT / "publishing.json").read_text(encoding="utf8"))
+
+
+GOOD = {"id": "trent-university", "reason": None, "list_url": "https://www.trentu.ca/programs", "read": "2026-12-21", "checked_on": "2026-12-21",
+        "read_by": "agent (first reader)", "checked_by": "agent (second reader)",
+        "programs": [{"name": "Biology", "credential": "Bachelor of Science", "url": "https://www.trentu.ca/biology", "lang": "en"}]}
+
+
+def test_the_published_lists_pass(owners, publishing):
+    lists = dp.load(ROOT / "degree-programs", publishing, owners)
+    assert set(lists) == {k for k, i in owners.items() if i["type"] == "university"}
+    assert sum(bool(d["programs"]) for d in lists.values()) >= 15
+    for uid in ("brock-university", "laurentian-university", "nipissing-university"):  # their sites refuse automated reading
+        assert not lists[uid]["programs"] and lists[uid]["list_url"]
+
+
+def test_link_removes_every_row(owners, publishing):
+    before = dp.load(ROOT / "degree-programs", publishing, owners)
+    uid = next(k for k, d in before.items() if d["programs"])
+    changed = copy.deepcopy(publishing)
+    changed["schools"][uid] = "link"
+    after = dp.load(ROOT / "degree-programs", changed, owners)
+    assert after[uid]["programs"] == [] and after[uid]["reason"] == "terms" and after[uid]["list_url"] == before[uid]["list_url"]
+    assert {k: len(d["programs"]) for k, d in after.items() if k != uid} == {k: len(d["programs"]) for k, d in before.items() if k != uid}
+
+
+def test_the_switch_must_name_every_school(owners, publishing):
+    changed = copy.deepcopy(publishing)
+    changed["schools"].pop("york-university")
+    with pytest.raises(ValueError):
+        dp.load(ROOT / "degree-programs", changed, owners)
+
+
+@pytest.mark.parametrize("change", [
+    {"checked_by": "agent (first reader)"}, {"checked_by": ""}, {"checked_on": "2027-02-01"}, {"checked_on": "2026-12-01"},
+    {"list_url": "https://www.ouinfo.ca/programs"}, {"reason": "refused"}, {"programs": []},
+])
+def test_an_unsupported_list_fails(owners, change):
+    with pytest.raises(ValueError):
+        dp.check("trent-university", dict(GOOD, **change), owners["trent-university"], TODAY)
+
+
+@pytest.mark.parametrize("change", [
+    {"url": "https://www.ouinfo.ca/programs/trent"}, {"url": "http://www.trentu.ca/biology"}, {"url": "https://www.trentu.ca/b?utm_source=x"},
+    {"name": " Biology"}, {"name": ""}, {"credential": ""}, {"lang": "de"}, {"admission_average": "80"},
+])
+def test_an_unsupported_row_fails(owners, change):
+    dp.check("trent-university", GOOD, owners["trent-university"], TODAY)
+    with pytest.raises(ValueError):
+        dp.check("trent-university", dict(GOOD, programs=[dict(GOOD["programs"][0], **change)]), owners["trent-university"], TODAY)
+
+
+@pytest.mark.parametrize("name,expected", [
+    ("Computer Science", {"computing", "sciences"}), ("Nursing", {"health"}), ("Études françaises", {"humanities"}),
+    ("Software Engineering", {"computing", "engineering"}), ("Law (JD)", {"law"}), ("Undeclared", set()), ("Earth Sciences", {"environment", "sciences"}),
+])
+def test_areas(name, expected):
+    assert set(dp.areas(name)) == expected

@@ -1,0 +1,32 @@
+{
+ "id": "algoma-university",
+ "reason": null,
+ "list_url": "https://algomau.ca/academics/programs/",
+ "read": "2026-12-21",
+ "checked_on": "2026-12-21",
+ "read_by": "agent (first reader, 2026-12-21)",
+ "checked_by": "agent (second reader, 2026-12-21)",
+ "programs": [
+  {"name":"Accounting","credential":null,"url":"https://algomau.ca/academics/programs/accounting/","lang":"en"},
+  {"name":"Anishinaabe Studies","credential":"Bachelor of Arts","url":"https://algomau.ca/academics/programs/anishinaabe-studies/","lang":"en"},
+  {"name":"Anishinaabemowin","credential":null,"url":"https://algomau.ca/academics/programs/anishinaabemowin/","lang":"en"},
+  {"name":"Biology","credential":null,"url":"https://algomau.ca/academics/programs/biology/","lang":"en"},
+  {"name":"Business Administration","credential":"Bachelor of Business Administration","url":"https://algomau.ca/academics/programs/business-administration/","lang":"en"},
+  {"name":"Community Development","credential":"Bachelor of Arts","url":"https://algomau.ca/academics/programs/community-development/","lang":"en"},
+  {"name":"Community Economic & Social Development","credential":"Bachelor of Arts","url":"https://algomau.ca/academics/programs/community-economic-social-development/","lang":"en"},
+  {"name":"Computer Science","credential":"Bachelor of Computer Science","url":"https://algomau.ca/academics/programs/computer-science/","lang":"en"},
+  {"name":"Economics","credential":"Bachelor of Arts","url":"https://algomau.ca/academics/programs/economics/","lang":"en"},
+  {"name":"English","credential":"Bachelor of Arts","url":"https://algomau.ca/academics/programs/english/","lang":"en"},
+  {"name":"Environmental Science","credential":"Honours Bachelor of Science","url":"https://algomau.ca/academics/programs/environmental-science/","lang":"en"},
+  {"name":"Finance & Economics","credential":"Bachelor of Arts","url":"https://algomau.ca/academics/programs/finance-economics/","lang":"en"},
+  {"name":"Geography, Geology & Land Stewardship","credential":"Bachelor of Arts","url":"https://algomau.ca/academics/programs/geography-geology/","lang":"en"},
+  {"name":"History","credential":null,"url":"https://algomau.ca/academics/programs/history/","lang":"en"},
+  {"name":"Law & Justice","credential":null,"url":"https://algomau.ca/academics/programs/law-justice/","lang":"en"},
+  {"name":"Music","credential":"Bachelor of Arts","url":"https://algomau.ca/academics/programs/music/","lang":"en"},
+  {"name":"Political Science","credential":null,"url":"https://algomau.ca/academics/programs/political-science/","lang":"en"},
+  {"name":"Psychology","credential":"Bachelor of Science, Bachelor of Arts","url":"https://algomau.ca/academics/programs/psychology/","lang":"en"},
+  {"name":"Social Work","credential":"Bachelor of Social Work","url":"https://algomau.ca/academics/programs/social-work/","lang":"en"},
+  {"name":"Sociology","credential":null,"url":"https://algomau.ca/academics/programs/sociology/","lang":"en"},
+  {"name":"Visual Arts","credential":"Bachelor of Fine Arts","url":"https://algomau.ca/academics/programs/visual-arts/","lang":"en"}
+ ]
+}

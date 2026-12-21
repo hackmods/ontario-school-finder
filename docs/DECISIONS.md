@@ -1014,3 +1014,12 @@ Keep short topic labels in the two directories and full service names on the des
 - **Four starting points, then four groups.** Thirteen equal cards gave no place to begin. The starting points only link to pages that exist; they give no advice that needs a source.
 - **"(P-T)" is a label.** The Ministry's list puts it at the front of part-time titles, which made them sort first. The search shows "Part-time" beside the name and sorts by the name. Downloads keep the title as published.
 - **Long pages fold on phones only** (`site/static/js/phone-fold.js`): sections open from their heading, long lists show the first few, and tables open on request. Without JavaScript, in print and on wider screens everything shows. A link to something inside opens it. Pages stay under 10,000 px on a phone, and `tests/e2e/ps-layout.spec.js` checks that.
+
+## Undergraduate programs from universities' own lists · December 21, 2026
+
+- **The site now lists undergraduate programs.** This replaces the earlier "no program lists" rule, by the owner's decision. Undergraduate only: bachelor's degrees, plus law, medicine and teaching where the university lists them.
+- **Four facts and a date.** Name, credential, the page's address, its language and when it was checked. No descriptions, requirements, codes or logos. The rows stay out of the CSV downloads and get no page of their own.
+- **Two readers, separately, for every university.** The merge keeps a program only when both found it at the same address, and a credential only as far as both read it. 235 credentials are blank for that reason, most of them at Carleton and Queen's. The page simply doesn't show one.
+- **Restrictive terms: list now, ask after.** The owner decided this on December 21, 2026, as with school board boundaries. [permissions.md](permissions.md) logs each school's terms and [outreach.md](outreach.md) has the emails for the owner to send. Changing a school to `link` in `site/post-secondary/publishing.json` removes its rows from pages, search and saved data.
+- **Five universities are links only:** McMaster turns AI readers away; Brock, Laurentian and Nipissing refuse automated reading; Ottawa's full catalogue refused both readers, so its list couldn't be confirmed.
+- **"Listed by the university when checked", never "accepting applications".** The areas are this site's own grouping, from words in the name, and say so.

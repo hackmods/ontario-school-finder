@@ -112,7 +112,7 @@ def menu(*, college, programs, partners, former, tuition, kpis, ougs, survey, kp
     work = [(True, f"kpi-{k['key']}", k["label"]) for k in kpis] if college else [(ougs, "ougs-six_months", _("Employment after graduating"))]
     sections = [
         item("overview", _("Overview")),
-        programs and item("programs", _("Programs"), (partners, "partnerships", _("Programs with a university"))),
+        programs and item("programs", _("Programs"), (partners and college, "partnerships", _("Programs with a university"))),
         item("campuses", _("Campuses"), (former, "campus-history", _("Campus history"))),
         item("admissions", _("Admissions")),
         item("costs", _("Fees and financial aid"), (True, "aid", _("Official fees and aid resources")), (tuition, "tuition", _("Average tuition"))),

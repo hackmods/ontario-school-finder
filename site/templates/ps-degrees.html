@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% include "_ps-trail.html" %}
+  <h1>{{ heading }}</h1>
+  <p class="lede" style="margin:0">{{ intro }}</p>
+</div></div>
+<section class="block"><div class="wrap">
+  <noscript><p class="note-box">{{ _h('This search needs JavaScript. Each university’s page has its list: <a href="{url}">see the universities</a>.', url=u('/colleges-universities/') ~ '#universities') }}</p></noscript>
+  <form class="pg-form dg-form" data-dg-form role="search" hidden>
+    <div class="pg-field pg-q">
+      <label for="dg-q">{{ _("Program or degree") }}</label>
+      <input id="dg-q" type="search" placeholder="{{ _('Nursing, computer science, BCom…') }}" autocomplete="off" data-dg-q>
+    </div>
+    <div class="pg-field">
+      <label for="dg-uni">{{ _("University") }}</label>
+      <select id="dg-uni" data-dg-uni><option value="">{{ _("All {n} listed universities", n=listed|length) }}</option>{% for s in listed %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+    </div>
+    <div class="pg-field">
+      <label for="dg-area">{{ _("Area (our grouping)") }}</label>
+      <select id="dg-area" data-dg-area><option value="">{{ _("All areas") }}</option>{% for a in areas %}<option value="{{ a.key }}">{{ a.label }}</option>{% endfor %}</select>
+    </div>
+  </form>
+  <p role="status" aria-live="polite" class="pg-count" data-dg-count></p>
+  <p class="small muted" style="margin:0 0 12px">{{ _h('<strong>Listed by the university when checked.</strong> That does not mean it is taking applications. Check its page for openings, requirements and dates.') }}</p>
+  <p role="status" class="small" style="margin:0 0 12px" data-dg-note hidden></p>
+  <ul class="tiles pg-results" data-dg-results></ul>
+  <p><button type="button" class="btn" data-dg-more hidden>{{ _("Show more") }}</button></p>
+  <h2 id="not-listed">{{ _("Universities not in this search") }}</h2>
+  <p>{{ _("Use their own lists. A program missing above may be offered at one of these.") }}</p>
+  <ul class="tiles">{% for s in unlisted %}
+    <li><a class="row-link" href="{{ s.list_url }}" rel="noopener"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.why }}</span></span>{{ icon("ext", "chev") }}</a></li>
+  {% endfor %}</ul>
+  <h2 id="about">{{ _("How this list was made") }}</h2>
+  <p>{{ _("Two readers copied the program names, credentials and links from each university’s own website, separately, and every difference was settled by a third look. Names are in the university’s own language.") }}</p>
+  <p>{{ _("It covers bachelor’s degrees, plus law, medicine and teaching where the university lists them. Master’s degrees, minors, certificates and diplomas are left out. The areas are this site’s own grouping, from words in each program’s name.") }}</p>
+  <details class="data-table"><summary>{{ _("When each list was checked") }}</summary><div class="table-wrap"><table class="mini">
+    <thead><tr><th scope="col">{{ _("University") }}</th><th scope="col" class="n">{{ _("Programs") }}</th><th scope="col">{{ _("Checked") }}</th><th scope="col">{{ _("Source") }}</th></tr></thead>
+    <tbody>{% for s in listed %}<tr><th scope="row"><a href="{{ u(s.path) }}#programs">{{ s.name }}</a></th><td class="n">{{ s.programs|length|num }}</td><td>{{ s.checked_on|long_date }}</td><td><a href="{{ s.list_url }}" rel="noopener">{{ _("University’s list") }}</a></td></tr>{% endfor %}</tbody>
+  </table></div></details>
+  <p class="small muted">{{ _h('Work at a university in this list and want your programs shown as a link only? <a href="{url}">Tell us</a>.', url=u('/corrections/')) }}</p>
+</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/degrees.js') }}"></script>{% endblock %}

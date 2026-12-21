@@ -14,6 +14,7 @@ import ps_research
 import ps_subjects_pages
 import i18n
 from i18n import _
+from pipeline import degree_programs
 from pipeline.ps_discovery import discoverable
 from shsm import alpha
 
@@ -23,6 +24,7 @@ FIELDS = HUB + "fields/"
 CREDENTIALS = HUB + "credentials/"
 PAGE_SIZE = 90
 UNIVERSITIES = HUB + "universities/"
+DEGREES = "/postsecondary/universities/programs/"
 NON_DEGREE = UNIVERSITIES + "non-degree/"
 
 
@@ -111,6 +113,24 @@ def university_pages(site, hub, paths):
     page(NON_DEGREE, nd_title, _("Ontario lists selected programs that universities identified for classification. Ask the university about dates, location and admission."),
          programs=programs, universities=[u for u in universities if u["inst"]["non_degree"]])
     return coverage
+
+
+def degree_pages(site, home, paths):
+    """The university program search. The rows are in data/degree-programs-index.json and on each university's page."""
+    heading = _("Search university programs")
+    why = {"refused": _("Its website does not allow automated reading"), "no-list": _("We could not confirm a complete list"),
+           "terms": _("Shown as a link only")}
+    schools = sorted((dict(d, id=uid, name=site.ps_name(site.ps[uid]), path=site.ps_href(site.ps[uid])) for uid, d in site.degrees.items()),
+                     key=lambda s: alpha(s["name"]))
+    listed = [s for s in schools if s["programs"]]
+    n = sum(len(s["programs"]) for s in listed)
+    intro = _("{n} undergraduate programs that {u} Ontario universities list on their own websites, each with a link to the university’s page.", n=i18n.num(n), u=len(listed))
+    trail = [home, (_("Universities by field of study"), UNIVERSITIES), (heading, None)]
+    paths.append(DEGREES)
+    site.render(DEGREES[1:] + "index.html", "ps-degrees.html", page_kind="ps-degrees", title=heading, heading=heading, intro=intro,
+                description=intro, crumbs=trail, trail=trail, listed=listed,
+                unlisted=[dict(s, why=why[s["reason"]]) for s in schools if not s["programs"]],
+                areas=[dict(key=key, label=degree_programs.AREAS_FR[key] if i18n.CURRENT.lang == "fr" else label) for key, label, _w in degree_programs.AREAS])
 
 
 def comparison_data(site, directory):
@@ -237,6 +257,7 @@ def render(site, output_dir=None):
         paths["program-browse"].append(path)
         page(path, title, "ps-" + slug, "ps-resources.html", [(hub, HUB), (title, None)], description,
              heading=title, intro=description, directory=directory, international=slug == "international")
+    degree_pages(site, (hub, HUB), paths["program-browse"])
     search = "/colleges-universities/programs/"
     starts = [
         (_("I’m finishing high school"), _("Pick programs, then work back from their deadlines."), [
@@ -251,6 +272,7 @@ def render(site, output_dir=None):
     cards = [
         (_("Find a place to study"), [
             (_("Colleges and universities"), _("Find campuses, fees and admissions information."), "/colleges-universities/"),
+            (_("Search university programs"), _("Find bachelor’s programs as each university lists them, with a link to its page."), DEGREES),
             (_("Universities by field of study"), _("Explore past enrolment, academic calendars and admissions."), UNIVERSITIES),
             (_("Find a university subject"), _("Search subjects by name or code to see which universities reported students."), ps_subjects_pages.ROOT),
             (_("More ways to study"), _("Explore Indigenous Institutes, career colleges and short courses."), ps_paths.OTHER)]),
@@ -302,6 +324,8 @@ def render(site, output_dir=None):
         trail = [(hub, HUB), (title, None)] if slug else [(hub, None)]
         page(path, title, kind, "ps-hub.html", trail, intro, heading=title, intro=intro, cards=cards, starts=starts,
              resource_counts=Counter(kind for item in directory for kind in item["links"]),
+             degree_counts=dict(programs=sum(len(d["programs"]) for d in site.degrees.values()), listed=sum(bool(d["programs"]) for d in site.degrees.values()),
+                                linked=sum(not d["programs"] for d in site.degrees.values())),
              coverage=data["coverage"], summary=summary, **calendar, **common)
 
     for label, root, sections, lookup in [(field_title, FIELDS, groups, by_field),

@@ -1,6 +1,6 @@
 # Emails waiting to be sent
 
-Every item where the site waits on an answer from someone outside it, in one place. As of 2026-12-15 **none has
+Every item where the site waits on an answer from someone outside it, in one place. As of 2026-12-21 **none has
 been sent**.
 
 **Who sends.** The owner sends each message from their own address, after reading it. Agents draft; they never send
@@ -22,6 +22,9 @@ hello@ontarioschoolfinder.ca reach the owner (Cloudflare Email Routing forwards 
 | 6 | Ministry of Education, through the Elementary class size dataset's contact on data.ontario.ca (J9) | Add the Ministry school number to each row | Class sizes for 92 schools that show none, and missing years at 14 more: each shares its name with another school in its board, so its classes can't be told apart | [Below](#6-ministry-of-education-class-size-file) | [DECISIONS.md](DECISIONS.md) and [HANDOFF.md](HANDOFF.md) |
 | 7 | Ministry of Colleges and Universities, through the University enrolment dataset's contact on data.ontario.ca | Whether "fall term headcount" counts full-time students only | Saying "full-time" on university pages, as the campus table already does | [Below](#7-ministry-of-colleges-and-universities-university-enrolment) | [DECISIONS.md](DECISIONS.md) |
 | 8 | Niagara Catholic DSB | Which school the "Pope Francis Centre" bell times belong to; confirm the 2026-27 French Immersion intake dates | Showing those bell times; rewording or keeping one board record | [Below](#8-niagara-catholic-dsb) | `site/board-info/` record for the board, and [HANDOFF.md](HANDOFF.md) |
+| 9 | Schools whose website terms ask for permission. Written permission: Algoma, Durham, Mohawk, Niagara, Nipissing, Sheridan, Toronto Metropolitan, Waterloo, York. Personal or non-commercial use: Centennial, Conestoga, Ontario Tech, St. Lawrence, Université de l'Ontario français, Western (the web or communications office) | Permission to keep listing program names, credentials, links and (colleges) statuses | Relying on it. The facts are shown now, by the owner's decision of 2026-12-21. A "no" means setting that school to `link` in `site/post-secondary/publishing.json` and publishing the same day | [Below](#9-colleges-and-universities-program-lists) | [permissions.md](permissions.md#questions-sent-and-replies) |
+| 10 | Schools whose sites refuse automated reading: Brock, Laurentian, Nipissing, Canadore, Confederation, George Brown, Humber | A program list by file or email, or an address a script may read | Their programs and statuses. They are links today | [Below](#10-schools-whose-sites-refuse-automated-reading) | [permissions.md](permissions.md#questions-sent-and-replies) |
+| 11 | OCAS (ontariocolleges.ca), OUAC (OUInfo) and the Ontario Universities Council on Quality Assurance | Whether a free site may use their program data, and on what terms | One complete, current source for college openings and approved degrees. All three stay links until then | [Below](#11-ocas-ouac-and-the-quality-council) | [permissions.md](permissions.md#questions-sent-and-replies), status `permission-granted` |
 
 **Later, when that work starts (no draft yet):**
 
@@ -108,6 +111,65 @@ Each is a starting point: read it, change anything, and send it from your own ad
 >    program do those times belong to?
 > 2. We recorded the 2026-27 French Immersion intake as January 12 to 30. The board's page now says mid-January
 >    through early February. Which dates were right?
+>
+> Thank you,
+> [name]
+
+### 9. Colleges and universities: program lists
+
+> Subject: How Ontario School Finder lists [school]'s programs
+>
+> Hello,
+>
+> I run Ontario School Finder (https://ontarioschoolfinder.ca), a free, ad-free website that helps families find
+> and compare Ontario schools, colleges and universities. It does not rank them.
+>
+> The page about [school] lists the names and credentials of its programs[, and whether each was open, waitlisted or
+> suspended], as your website showed them on the date printed beside the list. Every program links to your own page. We
+> don't copy descriptions, requirements, averages or fees.
+>
+> Your website's terms ask for permission before content is reused, so I'd like to ask for it. Please tell me if you
+> want a credit line, a different link or any correction. If you'd rather we didn't list them, reply and I'll replace the
+> list with a link to your site the same day.
+>
+> Page: [address]
+>
+> Thank you,
+> [name]
+
+### 10. Schools whose sites refuse automated reading
+
+> Subject: Adding [school]'s programs to Ontario School Finder
+>
+> Hello,
+>
+> I run Ontario School Finder (https://ontarioschoolfinder.ca), a free, ad-free website that helps families find
+> and compare Ontario schools, colleges and universities.
+>
+> For most schools it lists program names with a link to each program's page. Your website doesn't allow automated
+> reading, and we respect that, so your page has only a link to your program list.
+>
+> If you'd like your programs listed, could you send a file with each program's name, credential and web address, or
+> tell me an address a script may read? Once a year is enough.
+>
+> Thank you,
+> [name]
+
+### 11. OCAS, OUAC and the Quality Council
+
+> Subject: Using your program information on a free public website
+>
+> Hello,
+>
+> I run Ontario School Finder (https://ontarioschoolfinder.ca), a free, ad-free website that helps families find
+> and compare Ontario schools, colleges and universities. It does not rank them.
+>
+> Today it only links to [ontariocolleges.ca / OUInfo / your list of approved programs]. Students would be better served
+> if we could show [which college programs are open, waitlisted or suspended for each start / each undergraduate program's
+> name and university / each approved degree program], with a credit and a link to your page for every one.
+>
+> Do you offer this information as a file or a data feed, and may a free site use it? If so, please tell me the terms:
+> the credit you want, how often it may be refreshed, and anything we must not show.
 >
 > Thank you,
 > [name]

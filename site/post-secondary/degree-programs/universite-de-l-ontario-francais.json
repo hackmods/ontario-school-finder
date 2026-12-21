@@ -1,0 +1,20 @@
+{
+ "id": "universite-de-l-ontario-francais",
+ "reason": null,
+ "list_url": "https://uof.ca/programmes",
+ "read": "2026-12-21",
+ "checked_on": "2026-12-21",
+ "read_by": "agent (first reader, 2026-12-21)",
+ "checked_by": "agent (second reader, 2026-12-21)",
+ "programs": [
+  {"name":"Éducation : B. A. et B. Éd. combinés (135 crédits)","name_fr":"Baccalauréat en Éducation","credential":"B. A. et B. Éd.","url":"https://uof.ca/programmes/baccalaureat-en-education/baccalaureat-en-education-accelere","lang":"fr"},
+  {"name":"Éducation : postdiplôme (12 mois)","name_fr":"Baccalauréat en Éducation","credential":"B. Éd.","url":"https://uof.ca/programmes/baccalaureat-en-education/baccalaureat-en-education-consecutif","lang":"fr"},
+  {"name":"Administration des affaires","name_fr":"Administration des affaires","credential":"B.A.A.","url":"https://uof.ca/programmes/baccalaureats-specialises/baccalaureat-en-administration-des-affaires","lang":"fr"},
+  {"name":"Études de l'économie et l'innovation sociale","name_fr":"Études de l'économie et l'innovation sociale","credential":"Baccalauréat spécialisé","url":"https://uof.ca/programmes/baccalaureats-specialises/baccalaureat-specialise-en-economie-et-innovation-sociale","lang":"fr"},
+  {"name":"Études en communication et médias numériques","name_fr":"Études en communication et médias numériques","credential":"Baccalauréat spécialisé","url":"https://uof.ca/programmes/baccalaureats-specialises/baccalaureat-specialise-en-communication-et-medias-numeriques","lang":"fr"},
+  {"name":"Études des environnements urbains","name_fr":"Études des environnements urbains","credential":"Baccalauréat spécialisé","url":"https://uof.ca/programmes/baccalaureats-specialises/baccalaureat-specialise-en-environnements-urbains","lang":"fr"},
+  {"name":"Travail social","name_fr":"Travail social","credential":"Baccalauréat","url":"https://uof.ca/programmes/baccalaureats-specialises/baccalaureat-en-travail-social","lang":"fr"},
+  {"name":"Études de la pluralité humaine","name_fr":"Études de la pluralité humaine","credential":"Baccalauréat spécialisé","url":"https://uof.ca/programmes/baccalaureats-specialises/baccalaureat-specialise-en-pluralite-humaine","lang":"fr"},
+  {"name":"Santé mentale","name_fr":"Santé mentale","credential":"Baccalauréat","url":"https://uof.ca/programmes/baccalaureats-specialises/baccalaureat-en-sante-mentale","lang":"fr"}
+ ]
+}

@@ -37,6 +37,12 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 
 **Step 4, layout.** To fold a new long section on phones, add `data-fold` to it, `data-phone-limit="12"` to a list, or `data-phone-closed` to an open `details`.
 
+**Step 5, undergraduate lists.** 18 universities, 1,513 programs, in `site/post-secondary/degree-programs/`. Open items:
+- **The owner sends** the permission emails (drafts 9 to 11 in [outreach.md](outreach.md)).
+- **A person to read:** Brock, Laurentian, Nipissing, McMaster and Ottawa. Copy the program names, credentials and links from each university's own list, twice, then merge them ([Playbook, section 8](PLAYBOOK.md#8-undergraduate-program-lists)).
+- 235 programs show no credential because the readers didn't agree on one (Carleton 88, Queen's 74, Western 31). A person can settle these from each program's page.
+- Reread every list each fall, when universities publish next year's programs.
+
 ## Audit 3 (December 18, 2026)
 
 The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.

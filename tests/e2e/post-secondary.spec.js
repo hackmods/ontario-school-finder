@@ -376,10 +376,10 @@ test.describe("College programs", () => {
     expect(errors).toEqual([]);
   });
 
-  test("a university has no Programs section", async ({ page }) => {
+  test("a university lists its own degrees, not the Ministry's college approvals", async ({ page }) => {
     await page.goto(UNIVERSITY);
-    await expect(page.locator("#programs")).toHaveCount(0);
-    await expect(page.locator('.subnav a[href="#programs"]')).toHaveCount(0);
+    await expect(page.locator("#programs h2")).toContainText("Undergraduate programs");
+    await expect(page.locator("#src-college-programs")).toHaveCount(0);
   });
 
   test("the French college page uses the French columns and still shows the Ministry's English titles", async ({ page }) => {

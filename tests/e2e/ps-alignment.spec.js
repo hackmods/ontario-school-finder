@@ -42,8 +42,12 @@ async function checkNumbers(page, selector) {
 
 for (const lang of ["", "/fr"]) {
   test("Postsecondary figures and actions stay aligned " + (lang || "en"), async ({ page }) => {
+    await page.setViewportSize({ width: widths[0], height: 900 });
     await page.goto(lang + "/college/niagara-college/");
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator("#students .fold-btn")).toHaveCount(1); // phones fold the long sections: open them all
+    await page.locator('.fold-btn[aria-expanded="false"]').evaluateAll((all) => all.forEach((b) => b.click()));
+    await expect(page.locator('.fold-btn[aria-expanded="false"]')).toHaveCount(0);
     const mix = page.locator(".ps-fieldmix li");
     expect(await mix.count()).toBeGreaterThan(3);
     for (const width of widths) {

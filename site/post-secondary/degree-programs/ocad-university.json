@@ -1,0 +1,30 @@
+{
+ "id": "ocad-university",
+ "reason": null,
+ "list_url": "https://admissions.ocadu.ca/discover/undergraduate-programs",
+ "read": "2026-12-21",
+ "checked_on": "2026-12-21",
+ "read_by": "agent (first reader, 2026-12-21)",
+ "checked_by": "agent (second reader, 2026-12-21)",
+ "programs": [
+  {"name":"Advertising","credential":"Bachelor of Design (Honours) (BDes)","url":"https://admissions.ocadu.ca/program/advertising","lang":"en"},
+  {"name":"Creative Writing","credential":"Bachelors of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/creative-writing","lang":"en"},
+  {"name":"Criticism & Curatorial Practice","credential":"Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/criticism-curatorial-practice","lang":"en"},
+  {"name":"Digital Futures","credential":"Bachelor of Design (Honours) (BDes) or Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/digital-futures","lang":"en"},
+  {"name":"Drawing & Painting","credential":"Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/drawing-painting","lang":"en"},
+  {"name":"Environmental Design","credential":"Bachelor of Design (Honours) (BDes)","url":"https://admissions.ocadu.ca/program/environmental-design","lang":"en"},
+  {"name":"Environmental Design: Interior Design Specialization","credential":"Bachelor of Design (Honours) (BDes)","url":"https://admissions.ocadu.ca/program/environmental-design-interior-design-specialization","lang":"en"},
+  {"name":"Experimental Animation","credential":"Bachelor of Design (Honours) (BDes) or Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/experimental-animation","lang":"en"},
+  {"name":"Graphic Design","credential":"Bachelor of Design (Honours) (BDes)","url":"https://admissions.ocadu.ca/program/graphic-design","lang":"en"},
+  {"name":"Illustration","credential":"Bachelor of Design (Honours) (BDes)","url":"https://admissions.ocadu.ca/program/illustration","lang":"en"},
+  {"name":"Indigenous Visual Culture","credential":"Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/indigenous-visual-culture","lang":"en"},
+  {"name":"Industrial Design","credential":"Bachelor of Design (Honours) (BDes)","url":"https://admissions.ocadu.ca/program/industrial-design","lang":"en"},
+  {"name":"Integrated Media","credential":"Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/integrated-media","lang":"en"},
+  {"name":"Integrated Media: Life Studies Specialization","credential":"Bachelor of Fine Arts (BFA)","url":"https://admissions.ocadu.ca/program/integrated-media-life-studies-specialization","lang":"en"},
+  {"name":"Material Art & Design","credential":"Bachelor of Design (Honours) (BDes) or Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/material-art-design","lang":"en"},
+  {"name":"Photography","credential":"Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/photography","lang":"en"},
+  {"name":"Printmaking & Publications","credential":"Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/printmaking-publications","lang":"en"},
+  {"name":"Sculpture/Installation","credential":"Bachelor of Fine Arts (Honours) (BFA)","url":"https://admissions.ocadu.ca/program/sculptureinstallation","lang":"en"},
+  {"name":"Visual and Critical Studies","credential":"Bachelor of Arts (Honours) (BA)","url":"https://admissions.ocadu.ca/program/visual-critical-studies","lang":"en"}
+ ]
+}

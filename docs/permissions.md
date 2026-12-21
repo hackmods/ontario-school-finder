@@ -26,6 +26,74 @@ logged below are what to rely on; until one arrives, the site uses the most care
 | College and University Strategic Mandate Agreements: historical data, targets and results | `crown-ontario-nc` (linked, not used) | Its catalogue record names "Ontario.ca Terms of Use" (`license_id: ontario.ca-tou`, read through the data.ontario.ca CKAN API on 2026-12-10), not the permissive Ontario Open Data Terms of Use v1.0. |
 | Ontario Regulation 261/19, Table 1 | `legal-material` | A regulation. |
 
+## Colleges' and universities' own websites (read December 21, 2026)
+
+The undergraduate program lists and the college program statuses come from each school's own website. This is what each
+site's terms said on the day a reader checked them.
+
+**What the site keeps:** the program's name, its credential, its address, the date, and (for colleges) the status. These
+are facts. Descriptions, requirements, averages, fees and admission codes are never copied.
+
+**The owner's decision (December 21, 2026):** list these facts now, including for schools whose terms ask for written
+permission, and send the permission emails afterward (drafts in [outreach.md](outreach.md)). This carries some risk, so
+there is a switch.
+
+**The switch:** `site/post-secondary/publishing.json` sets each school to `list` or `link`. Change one word to `link`, build
+and publish: every row from that school leaves the pages, the search and the saved data, and a link stays. Do this the
+same day a school asks. `pipeline/tests/test_degree_programs.py` proves it works.
+
+**Never used for these lists:** ontariocolleges.ca, OUInfo, OUAC, the Quality Council's list and CUDO. They stay links.
+
+| School | Terms | What they say |
+|---|---|---|
+| Algoma University | [Written permission](https://algomau.ca/privacy/notice-of-website-privacy/) | The site is for personal, non-commercial use, and reproducing or even linking to it needs prior written permission. |
+| Algonquin College | Copyright line only | No terms-of-use page is linked from the home page; only a footer copyright line and a privacy statement with no reuse rule. |
+| Brock University | Not readable by script | robots.txt returned 403 with a browser challenge page, so nothing else was requested. |
+| Cambrian College | Copyright line only | No terms-of-use page is linked from the home page; only a footer copyright line. |
+| Canadore College | Not readable by script | The home page returned a JavaScript client challenge to the automated request, so nothing further was read. |
+| Carleton University | Copyright line only | The home page footer carries a copyright line linking to library copyright guidance, and no website reuse terms were found. |
+| Centennial College | [Personal or non-commercial use](https://www.centennialcollege.ca/legal/) | Printing and copying are allowed for non-commercial, internal or personal use; other copying needs prior written consent, and scraping, data-mining and linking without written permission are prohibited. |
+| Collège Boréal | Copyright line only | No terms-of-use page is linked; only a footer copyright line and a privacy policy with no reuse rule. |
+| Conestoga College | [Personal or non-commercial use](https://www.conestogac.on.ca/website-terms-of-use) | Use beyond your own personal, non-commercial purposes needs prior written permission. |
+| Confederation College | Not readable by script | The home page answered 403, so no terms page was looked for. |
+| Durham College | [Written permission](https://durhamcollege.ca/about/governance/information-access-and-privacy) | No text, image, audio, video or logo may be copied or re-transmitted without express written permission. |
+| Fanshawe College | [Copyright line only](https://www.fanshawec.ca/site-policies) | The Site Policies page covers external links and privacy with no reuse rule; the only copyright statement seen is a page metadata tag. |
+| Fleming College | Copyright line only | No terms-of-use page is linked; only a footer copyright line and a privacy statement with no reuse rule. |
+| George Brown College | Not readable by script | robots.txt and the home page both answered 403. |
+| Georgian College | Copyright line only | No terms-of-use page is linked; only a footer copyright line and a privacy policy with no reuse rule. |
+| Humber College | Not readable by script | robots.txt and the home page both answered 403. |
+| La Cité collégiale | Copyright line only | No website terms-of-use page is linked (the directives listed are internal college policies, not opened individually); only a footer copyright line. |
+| Lakehead University | Copyright line only | Only a footer rights line and a digital privacy statement were found, with no website terms of use. |
+| Lambton College | Copyright line only | No website terms-of-use page is linked (the college copyright policy 4000-6-7 was not opened); only a footer copyright line. |
+| Laurentian University | Not readable by script | robots.txt returned 403 with an Incapsula bot block, so nothing else was requested. |
+| Loyalist College | [Copyright line only](https://loyalistcollege.com/about/privacy-legal-and-edi-data/) | The website terms give only a copyright contact and require written permission for trademarks, with no rule on reusing content. |
+| McMaster University | None found | The home page showed no terms, copyright or legal link and no copyright line in its HTML. |
+| Mohawk College | [Written permission](https://www.mohawkcollege.ca/about-mohawk/leadership-and-administration/policies/privacy-and-legal-statements) | No logo, image, media file or text may be copied or re-transmitted without express written permission. |
+| Niagara College | [Written permission](https://www.niagaracollege.ca/disclaimer/) | Content may not be copied, reproduced, transmitted or used for other purposes without the written permission of the college. |
+| Nipissing University | [Written permission](https://www.nipissingu.ca/about/vice-president-finance-and-administration/marketing-and-communications/copyright) | The copyright page warns that unauthorized copying may infringe and directs permission requests to the marketing office. |
+| Northern College | [Copyright line only](https://www.northerncollege.ca/terms/) | The terms page holds accuracy and link disclaimers and disclosure notices with no reuse rule; page metadata says all rights reserved. |
+| NOSM University | None found | The home page showed no terms, copyright or legal link and no copyright line in its HTML. |
+| OCAD University | Copyright line only | Only a footer copyright line was found, with no website terms of use. |
+| Ontario Tech University | [Personal or non-commercial use](https://ontariotechu.ca/terms-of-use.php) | Copies are limited to private, non-commercial use, and any other reproduction or republishing needs prior written permission. |
+| Queen’s University | Copyright line only | Only an unlinked footer copyright line was found, with no website terms of use. |
+| Sault College | [Copyright line only](https://www.saultcollege.ca/legal) | The legal page covers accuracy, privacy and third-party links with no reuse rule. |
+| Seneca Polytechnic | Copyright line only | No terms-of-use page is linked; only a footer copyright line and a privacy notice with no reuse rule. |
+| Sheridan College | [Written permission](https://www.sheridancollege.ca/privacy-legal) | Reproduction in any form needs prior written consent, and use beyond personal, non-commercial purposes needs written permission. |
+| St. Clair College | Copyright line only | No terms-of-use page is linked; only a footer copyright line beside privacy and social media policies (PDFs, not opened). |
+| St. Lawrence College | [Personal or non-commercial use](https://www.stlawrencecollege.ca/terms-of-service) | Only personal, non-commercial use is allowed, and republishing or making derivative works needs explicit permission. |
+| Toronto Metropolitan University | [Written permission](https://www.torontomu.ca/terms-conditions/) | Reproducing any part needs prior written consent, and use beyond personal, non-commercial purposes needs written permission. |
+| Trent University | Copyright line only | Only a footer copyright line and privacy pages were found, with no website terms of use. |
+| Université de Hearst | Copyright line only | Only a footer all-rights-reserved line and a privacy policy were found. |
+| Université de l’Ontario français | [Personal or non-commercial use](https://uontario.ca/legal) | Content may be viewed, printed or downloaded for your own educational, non-commercial use; other copying or distribution needs explicit permission. |
+| University of Guelph | [Copyright line only](https://www.uoguelph.ca/web/terms/) | The website terms restrict use of the crest and identifier but state no rule on reusing page content. |
+| University of Ottawa | None found | The home page footer links privacy and accessibility only, with no terms page or copyright line. |
+| University of Toronto | None found | The home page footer links privacy and accessibility only, with no terms page or copyright line. |
+| University of Waterloo | [Written permission](https://uwaterloo.ca/copyright) | Non-commercial links that credit Waterloo are permitted, but any other use needs a request to the maintainer or the Secretary of the University. |
+| University of Windsor | [Copyright line only](https://www.uwindsor.ca/394207/terms-and-conditions) | The terms page covers privacy, submissions and liability and states no copyright or reuse rule for site content. |
+| Western University | [Personal or non-commercial use](https://www.uwo.ca/terms-of-use.html) | One personal, non-commercial copy is allowed; any other copying or reuse needs express prior written permission. |
+| Wilfrid Laurier University | Copyright line only | Only a footer copyright line was found, with no website terms of use. |
+| York University | [Written permission](https://www.yorku.ca/about/privacy-legal/) | Reproducing any part needs prior written consent, and use beyond personal, non-commercial purposes needs written permission. |
+
 ## Questions sent and replies
 
 | To | Asked (date, by whom) | Question | Reply (date, who, what it allows) |
