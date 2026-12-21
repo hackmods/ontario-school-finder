@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Privacy") }}</li></ol>
+  <h1>{{ _("Privacy") }}</h1>
+  <p class="lede" style="margin:0">{{ _("You can use everything here without telling us who you are.") }}</p>
+</div></div>
+<div class="wrap prose policy">
+<h2>{{ _("What stays in your browser") }}</h2>
+<ul>
+  <li>{{ _h("<strong>No accounts, no tracking cookies, no analytics, no ads.</strong>") }}</li>
+  <li>{{ _h("<strong>“Use my location”</strong> asks your browser for permission, uses your position only inside your browser tab to sort schools by distance, and never sends it to us or stores it.") }}</li>
+  <li>{{ _h("<strong>Address search</strong> happens in your browser: it downloads small files of street names and house numbers (built from Statistics Canada’s National Address Register) and finds the address itself, so what you type is not sent anywhere. Only an address those files can’t place, such as a street corner, is sent to the Government of Canada’s Natural Resources Canada Geolocation Service, and only when you search for it.") }}</li>
+  <li>{{ _h("<strong>Maps</strong> load tiles from OpenFreeMap; like any website, their servers see your IP address when tiles load. Nothing else is loaded from third parties.") }}</li>
+  <li>{{ _("Your “compare” list and light/dark choice are saved only in your own browser (local storage) and you can clear them any time.") }}</li>
+  <li>{{ _("Your shortlist and the last few schools you opened are saved only in your own browser (local storage), never sent to us, and you can clear them any time. The shortlist page needs JavaScript.") }}</li>
+  <li>{{ _("A full postal code you ask us to search near is looked up the same way, in your browser. Only a code the address register doesn’t have yet is sent to the Natural Resources Canada service, and nothing else about you. The attendance areas are checked in your browser.") }}</li>
+  <li>{{ _("Our web server keeps standard short-lived access logs (IP address, page, time) for security and reliability. We don’t sell or share them.") }}</li>
+</ul>
+<h2>{{ _("What we don’t keep") }}</h2>
+<ul>
+  <li>{{ _("What you type in a search box is matched in your browser. The words can appear in the page’s address, but our access logs leave out that part of the address.") }}</li>
+  <li>{{ _("Pages you visit after leaving this site. Links to schools, boards, colleges and universities open their own sites, which have their own privacy rules.") }}</li>
+</ul>
+<h2>{{ _("If you contact us") }}</h2>
+<p>{{ _("We use what you send only to answer you or to fix the page. Please don’t send personal information about a student.") }}</p>
+<p>{% if contact_email %}{{ _h('Email <a href="mailto:{email}">{email}</a>, or <a href="{url}">report it on GitHub</a>. Reports on GitHub are public.', email=contact_email, url=repo_url ~ "/issues") }}{% else %}{{ _h('<a href="{url}">Report it on GitHub</a>. Reports there are public.', url=repo_url ~ "/issues") }}{% endif %}</p>
+<p class="small muted">{{ _("Last changed {date}.", date=policy_date) }}</p>
+</div>
+{% endblock %}

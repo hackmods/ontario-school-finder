@@ -21,7 +21,7 @@
   <div class="wrap fsa-split">
     <div class="fsa-map">
       <div class="map-shell">
-        <div class="map" data-map="fsa" aria-label="{{ _('Map of postal area {fsa} and its schools', fsa=f.fsa) }}"></div>
+        <div class="map" data-map="fsa" role="group" aria-label="{{ _('Map of postal area {fsa} and its schools', fsa=f.fsa) }}"></div>
         <div class="map-fallback" data-map-fallback>{{ map_sketch }}<div>{{ _("The full map loads with JavaScript. The school list works without it.") }}</div></div>
       </div>
       <div class="legend" style="margin-top:12px"><ul class="legend-inline" style="gap:8px 20px">

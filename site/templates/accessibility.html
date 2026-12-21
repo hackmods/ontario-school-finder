@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Accessibility") }}</li></ol>
+  <h1>{{ _("Accessibility") }}</h1>
+  <p class="lede" style="margin:0">{{ _("Everyone should be able to use this site. Here is what we check, what we haven’t checked, and how to tell us about a problem.") }}</p>
+</div></div>
+<div class="wrap prose policy">
+<h2>{{ _("What we aim for") }}</h2>
+<p>{{ _("Level AA of the Web Content Accessibility Guidelines (WCAG) 2.1. This is our own goal, not a certification.") }}</p>
+<h2>{{ _("What we check") }}</h2>
+<ul>
+  <li>{{ _("An automated accessibility check of the main page types, in English and French, before each release.") }}</li>
+  <li>{{ _("Menus, search and filters with a keyboard.") }}</li>
+  <li>{{ _("Pages from phone size to very wide screens, in light and dark colours.") }}</li>
+  <li>{{ _("Lists beside the maps, so you don’t need a map to find a school or campus.") }}</li>
+</ul>
+<h2>{{ _("What we haven’t checked") }}</h2>
+<ul>
+  <li>{{ _("Nobody has yet tested the whole site with a screen reader. Automated checks find only some problems.") }}</li>
+  <li>{{ _("The French pages were translated by computer and haven’t all been reviewed by a person.") }}</li>
+  <li>{{ _("Some links open PDF files or other websites that we don’t control.") }}</li>
+</ul>
+<h2>{{ _("Tell us about a problem") }}</h2>
+<p>{{ _("Say which page it was and what you were trying to do. If you need something from this site in another format, ask.") }}</p>
+<p>{% if contact_email %}{{ _h('Email <a href="mailto:{email}">{email}</a>, or <a href="{url}">report it on GitHub</a>. Reports on GitHub are public.', email=contact_email, url=repo_url ~ "/issues") }}{% else %}{{ _h('<a href="{url}">Report it on GitHub</a>. Reports there are public.', url=repo_url ~ "/issues") }}{% endif %}</p>
+<p class="small muted">{{ _("Last changed {date}.", date=policy_date) }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("Terms of use") }}</li></ol>
+  <h1>{{ _("Terms of use") }}</h1>
+  <p class="lede" style="margin:0">{{ _("The site is free. Please check anything important with the school, board, college or university before you decide.") }}</p>
+</div></div>
+<div class="wrap prose policy">
+<h2>{{ _("What this information is") }}</h2>
+<ul>
+  <li>{{ _("It comes from public sources, and each page names them. We copy and calculate with care, but mistakes and out-of-date facts are possible.") }}</li>
+  <li>{{ _("It isn’t an offer of a place, an admission decision, or legal, financial or immigration advice.") }}</li>
+  <li>{{ _("A college program listed as approved may not be running. Dates and statuses show the day we checked them. The institution’s own page always comes first.") }}</li>
+</ul>
+<h2>{{ _("Who we are not") }}</h2>
+<p>{{ _("This site is independent. It isn’t run or endorsed by the Government of Ontario, EQAO, or any school, board, college or university. Their names and logos belong to them.") }}</p>
+<h2>{{ _("Using the content") }}</h2>
+<ul>
+  <li>{{ _("You can read, print, share and link to any page.") }}</li>
+  <li>{{ _h('The files on the <a href="{url}">data page</a> can be reused under the licence named beside each one. Give credit the way that licence asks.', url="/data/") }}</li>
+  <li>{{ _h('Some facts come from sources without an open licence. They are marked in the <a href="{url}">list of sources</a>, and you need the owner’s permission to republish them.', url=u("/methodology/") ~ "#sources") }}</li>
+  <li>{{ _("Don’t use the site to break the law, to overload it, or to pass it off as your own or as an official service.") }}</li>
+</ul>
+<h2>{{ _("Schools and institutions") }}</h2>
+<p>{{ _("If a fact about your school or institution is wrong, or you want a listing of your programs removed, tell us and we’ll look into it.") }}</p>
+<p>{% if contact_email %}{{ _h('Email <a href="mailto:{email}">{email}</a>, or <a href="{url}">report it on GitHub</a>. Reports on GitHub are public.', email=contact_email, url=repo_url ~ "/issues") }}{% else %}{{ _h('<a href="{url}">Report it on GitHub</a>. Reports there are public.', url=repo_url ~ "/issues") }}{% endif %}</p>
+<h2>{{ _("No guarantee") }}</h2>
+<p>{{ _("The site is provided as it is, with no promise that it is complete, correct or always available. As far as the law allows, we aren’t responsible for losses that come from relying on it. Nothing here takes away rights that the law gives you.") }}</p>
+<p class="small muted">{{ _("Last changed {date}.", date=policy_date) }}</p>
+</div>
+{% endblock %}

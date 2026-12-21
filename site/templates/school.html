@@ -131,7 +131,7 @@
       <div class="kpi"><div class="k">{{ _("Nearest other {level} school", level=_(s.level)) }}</div><div class="v">{% if s.nearby %}{{ s.nearby[0].km|num(1) }} <small>{{ _("km") }}</small>{% else %}—{% endif %}</div><div class="d">{{ _("Straight-line distance") }}</div></div>
     </div>
     <div class="map-shell" style="margin-top:16px">
-      <div class="map" data-map="school" aria-label="{{ _('Map of {name} and nearby schools', name=s.name) }}"></div>
+      <div class="map" data-map="school" role="group" aria-label="{{ _('Map of {name} and nearby schools', name=s.name) }}"></div>
       <div class="map-fallback" data-map-fallback><div>{{ icon("map", "card-ic") }}{{ _h('Map loads with JavaScript. <a href="{url}" rel="noopener">View this location on OpenStreetMap</a>.', url="https://www.openstreetmap.org/?mlat=" ~ s.lat ~ "&mlon=" ~ s.lon ~ "#map=16/" ~ s.lat ~ "/" ~ s.lon) }}</div></div>
     </div>
     <div class="legend" style="margin-top:12px">

@@ -1,0 +1,21 @@
+# Every half hour: is the live site answering? A failed run emails the repository owner (GitHub's own notification).
+# GitHub can start scheduled runs late, and pauses them after 60 days without a commit.
+name: Site is up
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency: uptime
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Open the main pages
+        run: |
+          get() { curl -fsS --retry 4 --retry-delay 45 --retry-all-errors -m 30 -A "ontario-school-finder-uptime/1.0" "https://ontarioschoolfinder.ca$1"; }
+          get / | grep -q "Ontario School Finder"
+          get /postsecondary/ | grep -q "<h1"
+          get /colleges-universities/programs/ | grep -q "data-pg-form"
+          get /build.json | jq -e '.pages > 20000 and .school > 4000 and .post_secondary >= 47'
