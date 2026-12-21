@@ -157,8 +157,14 @@
      "kind": "campus",
      "partner_name": null,
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "announced",
+     "status_source": {
+      "url": "https://www.algonquincollege.com/operational-updates/news/",
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
+     },
      "address": "7A Craig Street",
      "city": "Perth",
      "postal_code": "K7H 1X7",
@@ -457,8 +463,14 @@
      "kind": "campus",
      "partner_name": null,
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "announced",
+     "status_source": {
+      "url": "https://educationnewscanada.com/article/education/level/colleges/2/1200482/canadore-taking-steps-to-strengthen-long-term-sustainability.html",
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
+     },
      "address": "1 College Drive",
      "city": "Parry Sound",
      "postal_code": "P2A 0A9",
@@ -624,8 +636,14 @@
      "kind": "campus",
      "partner_name": null,
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "announced",
+     "status_source": {
+      "url": "https://www.centennialcollege.ca/about-centennial/college-improvements/campus-developments/sac-relocation",
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
+     },
      "address": "951 Carlaw Avenue",
      "city": "Toronto",
      "postal_code": "M4K 3M2",
@@ -1070,7 +1088,15 @@
      "address": null,
      "city": "Dryden",
      "postal_code": null,
-     "source": null
+     "source": null,
+     "note": "The college plans to close this campus in 2027.",
+     "note_source": {
+      "url": "https://academica.ca/top-ten/confederation-announces-program-suspensions-closure-of-five-regional-campuses-in-2027/",
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
+     }
     },
     {
      "mcu": "Lake of the Woods",
@@ -1088,6 +1114,14 @@
        "organization": "Confederation College",
        "property": "Lake of the Woods"
       }
+     },
+     "note": "The college plans to close this campus in 2027.",
+     "note_source": {
+      "url": "https://academica.ca/top-ten/confederation-announces-program-suspensions-closure-of-five-regional-campuses-in-2027/",
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
      }
     },
     {
@@ -1101,7 +1135,15 @@
      "address": null,
      "city": null,
      "postal_code": null,
-     "source": null
+     "source": null,
+     "note": "The college plans to close this campus in 2027.",
+     "note_source": {
+      "url": "https://academica.ca/top-ten/confederation-announces-program-suspensions-closure-of-five-regional-campuses-in-2027/",
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
+     }
     }
    ],
    "fees_calculator_url": null,
@@ -1187,7 +1229,7 @@
    "language": null,
    "language_source": null,
    "website": "https://www.fanshawec.ca/",
-   "admissions_url": "https://www.fanshawec.ca/admission-finance",
+   "admissions_url": "https://www.fanshawec.ca/admission-finance/how-to-apply",
    "fees_url": "https://www.fanshawec.ca/admission-finance/tuition/fees",
    "fees_intl_url": "https://www.fanshawec.ca/international/applicants/international-tuition-fees",
    "fees_read": "2026-12-10",
@@ -1616,8 +1658,14 @@
      "kind": "campus",
      "partner_name": null,
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "announced",
+     "status_source": {
+      "url": "https://www.georgiancollege.ca/blog/newsroom/news-release-georgian-college-to-consolidate-orillia-and-muskoka-campuses-into-barrie-by-fall-2026/",
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
+     },
      "address": "111 Wellington Street",
      "city": "Bracebridge",
      "postal_code": "P1L 1E2",
@@ -1650,8 +1698,14 @@
      "kind": "campus",
      "partner_name": null,
      "affiliated": false,
-     "status": "open",
-     "status_source": null,
+     "status": "announced",
+     "status_source": {
+      "url": "https://www.georgiancollege.ca/blog/newsroom/news-release-georgian-college-to-consolidate-orillia-and-muskoka-campuses-into-barrie-by-fall-2026/",
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
+     },
      "address": "825 Memorial Ave",
      "city": "Orillia",
      "postal_code": "L3V 6S2",
@@ -3981,7 +4035,7 @@
     "read": "2026-12-08"
    },
    "website": "https://uontario.ca/",
-   "admissions_url": "https://uontario.ca/admission-et-droits-de-scolarite/conditions-dadmission",
+   "admissions_url": "https://uof.ca/admission-et-droits-de-scolarite/conditions-dadmission",
    "fees_url": "https://uof.ca/admission-et-droits-de-scolarite/droits-de-scolarite-et-frais-afferents",
    "fees_intl_url": null,
    "fees_read": "2026-12-10",

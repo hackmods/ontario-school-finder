@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-19 05:55 UTC in 204 s.
+Generated 2026-12-21 21:06 UTC in 180 s.
 
 ## Output
 
@@ -42,14 +42,13 @@ Where a record differs from the Ministry's list (check whether the Ministry chan
 ## Colleges and universities (a directory; never in a school figure)
 
 - Institutions: **47** (24 colleges, 23 universities), enrolment year 2024-25
-- Campuses: **200**; placed on the map: **129**; addresses from the energy file: 33
+- Campuses: **200**; placed on the map: **125**; addresses from the energy file: 33
 - By kind: at-other-institution 15, campus 98, main 47, online 5, outside-ontario 1, partner 25, unclear 9
-- Secondary schools given a nearest college and university campus: 957; answers measured to a campus's postal area because it has no pin yet: 75
+- Secondary schools given a nearest college and university campus: 957; answers measured to a campus's postal area because it has no pin yet: 65
 - Records last checked: 2026-12-09
 
 Campuses with a confirmed address but no map pin:
 
-- algonquin-college: Heritage Institute - Perth Campus: the geocoder found no street-level match
 - canadore-college: Aviation: the geocoder found no street-level match
 - conestoga-college: Doon: the OpenStreetMap feature at that address (Doon Valley / Pinnacle, 299, Doon Valley Drive) is 6.2 km from postal area N2G
 - confederation-college: Lake of the Woods: the geocoder found no street-level match
@@ -120,9 +119,14 @@ Campuses closed, closing or paused (listed with a note, no pin):
 
 - algonquin-college: CDI - Mississauga (ended)
 - algonquin-college: CDI - North York (ended)
+- algonquin-college: Heritage Institute - Perth Campus (announced)
 - cambrian-college: Hanson - Brampton Campus (ended)
 - cambrian-college: Hanson - York Campus (ended)
+- canadore-college: Parry Sound (announced)
+- centennial-college: Story Arts Centre (announced)
 - georgian-college: Georgian College at ILAC International College (ended)
+- georgian-college: Muskoka Campus (announced)
+- georgian-college: Orillia Campus (announced)
 - georgian-college: South Georgian Bay Campus (paused)
 - lambton-college: Lambton Toronto (closing)
 - niagara-college: Toronto School of Management (ended)

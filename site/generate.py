@@ -1397,7 +1397,8 @@ class Site:
                "at-other-institution": "At another institution", "online": "Online", "unclear": "Other teaching site",
                "outside-ontario": "Outside Ontario"}
     PS_STATUS = {"ended": "No longer enrolling: the site has closed or its partnership has ended",
-                 "closing": "Not taking new students", "paused": "Operations paused"}
+                 "closing": "Not taking new students", "paused": "Operations paused",
+                 "announced": "The college has announced that this campus is closing"}
     PS_KPI = [("employment", "Graduates employed 6 months after graduating", "Graduates employed six months after graduating, among those in the labour force."),
               ("graduate_satisfaction", "Graduates satisfied with their program", "Graduates satisfied or very satisfied with the usefulness of their education for their goals."),
               ("employer_satisfaction", "Employers satisfied with graduates they hired", "Employers satisfied or very satisfied with the college graduates they hired."),

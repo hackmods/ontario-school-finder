@@ -984,3 +984,10 @@ Keep short topic labels in the two directories and full service names on the des
 - **Graduation rates stay on the profiles** (decision D2 in the audit 3 plan). One Ontario figure for very different programs would read as a ranking.
 - **OSAP rows** keep the Crown credit beside them and stay out of downloads and copied text.
 - **Directory cards** show the same facts in the same order on every card, A to Z, and a missing one reads "Not published". A university's largest subjects are named without counts and leave out residents.
+
+## Postsecondary corrections · December 21, 2026
+
+- **Announced closings:** a campus can now be `announced`: its college has said it is closing, but no page two readers could read says it has closed. It leaves the map and the campus counts, stays on the college's page, and links to the announcement. Use `ended` only when a source says it has closed.
+- **A campus still operating** with a planned closing (Confederation, 2027) stays `open` with a note and a `note_source`. A note's source needs two readers.
+- **Intake statuses no longer lapse after seven days.** This replaces the December 17 display limit, by the owner's decision. A status always reads "As of {date}" beside a prompt to check with the institution, and goes when its term starts. Never move the date without two new readings.
+- **2026 aid and tuition changes:** the 25% cap is on Ontario's part of OSAP only. Some pages say "of your OSAP funding", which is broader than the Laurentian and Trent wording, so the site uses the narrower one. The tuition rule comes from Fanshawe and Waterloo. The Ontario news release renders only in a browser, so no reader could check it.

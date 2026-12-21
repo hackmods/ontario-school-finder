@@ -8,7 +8,7 @@ import pytest
 from pipeline.intakes import reviewed
 
 ROOT = Path(__file__).resolve().parents[2] / "site" / "post-secondary"
-TODAY = date(2026, 12, 16)
+TODAY = date(2026, 12, 21)
 
 
 @pytest.fixture

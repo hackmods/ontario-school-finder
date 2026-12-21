@@ -19,10 +19,9 @@
   <p class="eyebrow">{{ row.name }} · {{ row.start_label }}</p>
   <h2 lang="en">{{ row.title }}</h2>
   <p>{{ row.details.award }}</p>
-  <p class="small muted">{{ _("Checked {date}", date=row.checked_on|long_date) }}</p>
-  <p class="note" data-reviewed="{{ row.checked_on }}">
-    <span hidden data-current>{% if row.status == "open-domestic" %}{{ _("Listed as open to domestic applicants when checked.") }}{% else %}{{ _("University applications opened for this term. Program availability is unconfirmed.") }}{% endif %}</span>
-    <span data-recheck>{{ _("Check current availability with the institution.") }}</span>
+  <p class="note" data-intake-status>
+    <span><span data-current>{% if row.status == "open-domestic" %}{{ _("As of {date}, listed as open to domestic applicants.", date=row.checked_on|long_date) }}{% else %}{{ _("As of {date}, university applications were open for this term. Program availability is unconfirmed.", date=row.checked_on|long_date) }}{% endif %}</span>
+    {{ _("Check current availability with the institution.") }}</span>
   </p>
   <dl class="ps-record">
     <div><dt>{{ _("Application code") }}</dt><dd>{{ row.code }}</dd></div>

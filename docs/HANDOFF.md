@@ -3,7 +3,7 @@
 Start with [PLAYBOOK.md](PLAYBOOK.md): the standards, the sources already wired, the two-reader workflow for hand-read
 facts, the calculations this site makes, the traps that cost time, and the scripts worth knowing.
 
-**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). The nine audit 3 pull requests went live on December 19 (see [Audit 3](#audit-3-december-18-2026)). Recheck the two pilot intakes by December 23, 2026.
+**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). The nine audit 3 pull requests went live on December 19 (see [Audit 3](#audit-3-december-18-2026)). [Audit 4](#audit-4-december-21-2026) is in progress.
 
 ### Publishing from the main checkout
 
@@ -16,6 +16,17 @@ facts, the calculations this site makes, the traps that cost time, and the scrip
 The publisher packages the site with xz. The December 18 deployment archive was about 153 MB. An earlier 316 MB gzip archive was rejected with HTTP 413. The repo is **public** with no licence (all rights
 reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (last verified December 19, 2026). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
+
+## Audit 4 (December 21, 2026)
+
+The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover colleges and universities in seven steps.
+
+**Step 1, corrections.** Open items:
+- **A person to read:** Ontario's [February 2026 release](https://news.ontario.ca/en/release/1007034/ontario-investing-64-billion-to-support-postsecondary-sectors-long-term-success-and-sustainability) on tuition and OSAP renders only in a browser. Compare it with "What changed in 2026" (`site/templates/_costs.html`).
+- **A person to read:** Confederation's site refuses automated reading (403). The 2027 note on Dryden, Lake of the Woods and Rainy River District rests on Academica's August 27, 2026 summary. Reports disagree about Red Lake, which this site doesn't list.
+- **A person to read:** Canadore's Parry Sound page shows a browser challenge. Its status rests on the college's release as reprinted by Education News Canada.
+- Five campuses are `announced`. When a source says one has closed, change it to `ended`. Centennial's library already calls the Story Arts Centre "now closed".
+- Fleming and St. Lawrence are reported to be merging in 2027. Not checked by two readers, so nothing on the site says so.
 
 ## Audit 3 (December 18, 2026)
 
@@ -34,7 +45,6 @@ The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, t
 **Stage 1, corrections.** Open items:
 - Read street addresses for the Indigenous Institutes before giving them pins.
 - Kenjgewin Teg and Seven Generations refused automated reading, so a person must confirm their home pages. The other seven homepage readings lapse in mid-June 2027, and the names then link to the list page.
-- Recheck the two pilot intakes by December 23 (the plan's Stage 0, not done yet).
 
 **Stage 2, SHSM.** Open items:
 - The list is for 2025-26. Update it when the Ministry posts 2026-27, and check whether the two unmatched schools are in the school list by then.

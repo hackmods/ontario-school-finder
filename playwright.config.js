@@ -13,6 +13,8 @@ module.exports = defineConfig({
     baseURL: process.env.BASE_URL || "http://127.0.0.1:8078",
     browserName: "chromium",
     headless: true,
+    // PW_CHROME: a Chromium already on this machine, when the build this Playwright version expects is not installed
+    launchOptions: process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {},
     serviceWorkers: "block",
   },
 });
