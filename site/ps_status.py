@@ -20,9 +20,18 @@ def when(term: str | None) -> str:
 
 
 def _lines(rows: list[dict]) -> list[dict]:
-    """One line for each start date, campus and status, soonest first."""
-    seen = {(r["term"] or "", r["campus"] or "", ORDER.index(r["status"])) for r in rows}
-    return [dict(term=t, when=when(t or None), campus=c, status=ORDER[s], word=word(ORDER[s])) for t, c, s in sorted(seen)]
+    """One line for each start date and campus, soonest first. A college can list two versions of a program with different
+    statuses for one date: they share a line, with the college's own codes when those tell them apart."""
+    found = defaultdict(lambda: defaultdict(set))
+    for r in rows:
+        found[r["term"] or "", r["campus"] or ""][ORDER.index(r["status"])].add(r["code"])
+    lines = []
+    for (term, campus), by_status in sorted(found.items()):
+        codes = [c for s in by_status.values() for c in s]
+        apart = len(by_status) > 1 and None not in codes and len(codes) == len(set(codes))
+        text = " / ".join(word(ORDER[s]) + (f" ({', '.join(sorted(by_status[s]))})" if apart else "") for s in sorted(by_status))
+        lines.append(dict(term=term, when=when(term or None), campus=campus, word=text, versions=len(by_status) > 1))
+    return lines
 
 
 def approval(site, cid: str, approval_id: str) -> dict | None:
@@ -32,7 +41,7 @@ def approval(site, cid: str, approval_id: str) -> dict | None:
     if not rows:
         return None
     lines = _lines(rows)
-    return dict(lines=lines, campuses=any(x["campus"] for x in lines), read=d["read"], url=rows[0]["url"], source=d["source"], everyone=d["applicants"] == "all")
+    return dict(lines=lines, campuses=any(x["campus"] for x in lines), versions=any(x["versions"] for x in lines), read=d["read"], url=rows[0]["url"], source=d["source"], everyone=d["applicants"] == "all")
 
 
 def short(site, cid: str, approval_id: str) -> list[list]:
@@ -53,4 +62,4 @@ def college(site, cid: str) -> dict | None:
         groups[r["name"], r["credential"]].append(r)
     programs = [dict(name=name, url=rows[0]["url"], lines=_lines(rows), approval=next((own[id(r)] for r in rows if id(r) in own), None))
                 for (name, _cred), rows in sorted(groups.items(), key=lambda kv: (kv[0][0].casefold(), kv[0][1] or ""))]
-    return dict(programs=programs, read=d["read"], source=d["source"], everyone=d["applicants"] == "all")
+    return dict(programs=programs, versions=any(x["versions"] for p in programs for x in p["lines"]), read=d["read"], source=d["source"], everyone=d["applicants"] == "all")

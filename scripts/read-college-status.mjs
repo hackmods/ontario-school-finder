@@ -66,7 +66,7 @@ const COLLEGES = {
   "fanshawe-college": {
     source: "https://www.fanshawec.ca/programs-and-courses", least: 90,
     maps: ["https://www.fanshawec.ca/sitemap.xml?page=1", "https://www.fanshawec.ca/sitemap.xml?page=2"], program: /^https:\/\/www\.fanshawec\.ca\/programs\/[a-z0-9-]+$/, suffix: "/next",
-    rows: `const box = d.querySelector(".program-availability-wrapper .views-element-container"), f = (k) => t(d.querySelector(".field--name-field-" + k + " .field__item")); return box ? all(".views-row", box).map((r) => ({ name: t(d.querySelector("h1")), credential: f("program-type"), campus: t(r.querySelector(".offering-location")), code: f("program-code"), url: "", term: t(r.querySelector(".views-field-field-catalog-id")), status: t(r.querySelector(".views-field-field-program-intake-status")) })) : []`,
+    rows: `const box = d.querySelector(".program-availability-wrapper .views-element-container"), f = (k) => t(d.querySelector(".field--name-field-" + k + " .field__item")); const part = box && all("*", box).find((e) => !e.children.length && /^Part[ -]Time Offerings$/i.test(t(e))); return box ? all(".views-row", box).filter((r) => !part || part.compareDocumentPosition(r) & 2).map((r) => ({ name: t(d.querySelector("h1")), credential: f("program-type"), campus: t(r.querySelector(".offering-location")), code: f("program-code"), url: "", term: t(r.querySelector(".views-field-field-catalog-id")), status: t(r.querySelector(".views-field-field-program-intake-status")) })) : []`,
   },
   "fleming-college": {
     source: "https://flemingcollege.ca/programs/a-z", least: 40, delay: 5000,
@@ -77,7 +77,7 @@ const COLLEGES = {
   "sheridan-college": { skip: /^not available$/i, // not explained by the college
     source: "https://www.sheridancollege.ca/programs", least: 80,
     maps: ["https://www.sheridancollege.ca/sitemap.xml"], program: /^https:\/\/www\.sheridancollege\.ca\/programs\/[a-z0-9-]+$/,
-    rows: `return all(".program-availability--desktop .program-availability__container").flatMap((b) => all("tbody tr", b).map((r) => { const s = all(".program-status > div", r).find((x) => t(x.querySelector(".sr-only")) === "Domestic"); return { name: t(d.querySelector("h1")), credential: t(b.querySelector("h3")), campus: t(r.querySelector(".program-availability__campus")).replace(/ Campus \\(.*/, ""), code: t(b.querySelector(".field-code")), url: "", term: t(r.querySelector("td")), status: s ? t(s).replace(/^Domestic */, "") : "" }; }))`,
+    rows: `return all(".program-availability--desktop .program-availability__container").filter((b) => !/part-time/i.test(t(b)) || /full-time/i.test(t(b))).flatMap((b) => all("tbody tr", b).map((r) => { const s = all(".program-status > div", r).find((x) => t(x.querySelector(".sr-only")) === "Domestic"); return { name: t(d.querySelector("h1")), credential: t(b.querySelector("h3")), campus: t(r.querySelector(".program-availability__campus")).replace(/ Campus \\(.*/, ""), code: t(b.querySelector(".field-code")), url: "", term: t(r.querySelector("td")), status: s ? t(s).replace(/^Domestic */, "") : "" }; }))`,
   },
 };
 

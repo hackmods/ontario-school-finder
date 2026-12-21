@@ -44,6 +44,15 @@ test("The reader copies a college's own words, one status for each start date", 
   expect(got["sheridan-college"].map((r) => [r.term, r.status])).toEqual([["2028-01", "closed"]]);
 });
 
+test("Part-time offerings are not read as the full-time program", () => {
+  const row = (when, status) => `<div class="views-row"><div class="views-field-field-catalog-id">${when}</div><div class="offering-location">Fully Online</div><div class="views-field-field-program-intake-status">${status}</div></div>`;
+  const got = read({ "fanshawe-college": `<h1>Office Administration</h1><div class="program-availability-wrapper"><div class="views-element-container"><h4>Full Time Offerings</h4>${row("2027 January", "Closed")}<h4>Part Time Offerings</h4>${row("2027 January", "Open")}</div></div>` });
+  expect(got["fanshawe-college"].map((r) => [r.term, r.status])).toEqual([["2027-01", "closed"]]);
+  const box = (kind, status) => `<div class="program-availability__container"><h3>Ontario College Diploma</h3><p>${kind}</p><table><tbody><tr><td>Jan 2027</td><td><div class="program-status"><div><span class="sr-only">Domestic</span> ${status}</div></div></td></tr></tbody></table></div>`;
+  const other = read({ "sheridan-college": `<h1>Educational Support</h1><div class="program-availability--desktop">${box("Full-time 1 year", "Available")}${box("Part-time", "Closed")}</div>` });
+  expect(other["sheridan-college"].map((r) => [r.term, r.status])).toEqual([["2027-01", "open"]]);
+});
+
 test("The reader stops at a word it doesn't know", () => {
   let failure;
   try { read({ "niagara-college": niagara("Nearly full") }); } catch (e) { failure = e; }
