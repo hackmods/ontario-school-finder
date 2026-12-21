@@ -30,6 +30,11 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 
 **Step 2, search.** `tests/e2e/ps-search.spec.js` holds the searches the audit saw fail. When a visitor reports a word that finds nothing, add it to `SAME` in `ps-query.js` and to that test.
 
+**Step 3, safeguards.** Open items:
+- **The owner reads** `/terms/`, `/privacy/` and `/accessibility/` before the first publish that includes them.
+- GitHub emails the owner when an uptime check fails. Scheduled jobs stop after 60 days without a commit to the repository; GitHub sends a notice and one click restarts them.
+- No one has tested the site with a screen reader. When someone does, update `/accessibility/`.
+
 ## Audit 3 (December 18, 2026)
 
 The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.

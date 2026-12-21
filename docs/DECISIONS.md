@@ -1000,3 +1000,10 @@ Keep short topic labels in the two directories and full service names on the des
 - **Spelling help only when nothing matches**, and the page always says which word it used.
 - **A city picks colleges with a campus there**, with a prompt to ask which campus teaches the program. The Ministry's list has no campus for a program.
 - The main search loads the program lists only after the school results, so school searches are as fast as before.
+
+## Safeguards · December 21, 2026
+
+- **Checks run on GitHub, tests stay on your machine.** Three small scheduled jobs watch the live site: links every Monday, uptime every 30 minutes, and the age of the dated statuses on the 1st of each month. They use no secrets and publish nothing. `./check.sh` is still the definition of done.
+- **A refused link isn't a broken link.** The checker reports 404 and 410 as gone and lists 401, 403 and 429 apart for a person to open. It obeys the same rule as every reader: it never tries another way in.
+- **Accessibility is tested with axe-core** on every kind of page, in both languages, on a phone and a computer. That finds about a third of real barriers, so the accessibility page says what no one has tested yet.
+- **Privacy, accessibility and terms are their own pages**, linked in the footer. The terms page describes what the site already does. It isn't legal advice, and the owner reads it before it goes live.
