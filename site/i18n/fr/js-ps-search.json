@@ -1,0 +1,23 @@
+{
+  "_about": "Fragment for the shared college and university search (2026-12-21). Machine translation, unreviewed.",
+  "Nothing matches “{q}”. Showing results for “{fixed}”.": "Aucun résultat pour « {q} ». Voici les résultats pour « {fixed} ».",
+  "Colleges with a campus in {city}. Ask the college which campus teaches the program.": "Collèges ayant un campus à {city}. Demandez au collège sur quel campus le programme est offert.",
+  "Also matching “{q}”:": "Correspond aussi à « {q} » :",
+  "1 approved college program": "1 programme collégial approuvé",
+  "{n} approved college programs": "{n} programmes collégiaux approuvés",
+  "1 university subject": "1 matière universitaire",
+  "{n} university subjects": "{n} matières universitaires",
+  "College and university programs": "Programmes collégiaux et universitaires",
+  "College programs": "Programmes collégiaux",
+  "University subjects": "Matières universitaires",
+  "1 college approved to offer it": "1 collège autorisé à l’offrir",
+  "{n} colleges approved to offer it": "{n} collèges autorisés à l’offrir",
+  "See the approved program": "Voir le programme approuvé",
+  "See all {n} approved programs": "Voir les {n} programmes approuvés",
+  "Approved is not the same as offered. Check with the college.": "Un programme approuvé n’est pas forcément offert. Vérifiez auprès du collège.",
+  "1 university reported students": "1 université a déclaré des étudiants",
+  "{n} universities reported students": "{n} universités ont déclaré des étudiants",
+  "See all {n} university subjects": "Voir les {n} matières universitaires",
+  "Showing results for “{q}”": "Résultats pour « {q} »",
+  "Matching “{q}”": "Correspond à « {q} »"
+}

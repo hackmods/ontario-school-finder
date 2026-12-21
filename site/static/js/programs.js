@@ -1,7 +1,8 @@
 // Program search: which of Ontario's public colleges the Ministry has approved to offer a program.
 // Sorts: A to Z, or nearest (from "Use my location": the position stays in memory in this tab, never stored or sent).
 // No other sort, ever: a program search is not a ranking.
-import { LANG, t, u, esc, norm, num, km, fmtKm, dataUrl, qs } from "./lib.js";
+import { LANG, t, u, esc, norm, num, km, fmtKm, qs } from "./lib.js";
+import { loadPrograms } from "./ps-programs.js";
 
 const form = qs("[data-pg-form]");
 if (form) {
@@ -12,6 +13,7 @@ if (form) {
   const $sort = qs("[data-pg-sort]");
   const $status = qs("[data-pg-status]");
   const $count = qs("[data-pg-count]");
+  const $note = qs("[data-pg-note]");
   const $list = qs("[data-pg-results]");
   const $more = qs("[data-pg-more]");
   const PAGE = 60;
@@ -19,45 +21,36 @@ if (form) {
   let at = null; // [lon, lat], this tab only
   const idle = $status.textContent;
 
-  const data = await fetch(dataUrl("/data/college-programs-index.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const data = await loadPrograms();
   if (!data) {
     $count.textContent = t("The program list didn’t load. Try again in a moment.");
   } else {
     form.hidden = $status.hidden = false;
     form.addEventListener("submit", (event) => event.preventDefault());
     const fr = LANG === "fr";
-    const colleges = data.colleges.map((c) => ({ ...c, name: (fr && c.nf) || c.n }));
-    const creds = data.creds.map((c) => (fr ? c[1] : c[0]));
-    const rows = data.rows.map(([ci, cr, title, cip, id, aps, ministry]) => ({
-      ci,
-      cr,
-      title, id, aps, ministry, code: data.cips[cip][2],
-      field: data.cips[cip][fr ? 1 : 0],
-      _f: norm(`${data.cips[cip][0]} ${data.cips[cip][1]}`), // the field, in both languages
-      _t: norm(title),
-      _college: norm(colleges[ci].name),
-    }));
+    const { colleges, creds, rows, search } = data;
     const collegeIndex = Object.fromEntries(colleges.map((c, i) => [c.id, i]));
     const nameKey = colleges.map((c) => norm(c.name));
 
     const distances = () => colleges.map((c) => (at && c.p.length ? Math.min(...c.p.map((p) => km(at, p))) : null));
 
     function render() {
-      const words = norm($q.value).split(" ").filter(Boolean);
       const cred = $cred.value === "" ? null : Number($cred.value);
       const col = $college.value === "" ? null : collegeIndex[$college.value];
       const query = $q.value.trim();
       const isCode = /^\d{5,6}$|^\d{2}\.\d{4}$/.test(query);
-      let hits = rows.filter((r) => {
-        if (cred !== null && r.cr !== cred || col !== null && r.ci !== col) return false;
-        if ($field.value && !r.code.startsWith($field.value)) return false;
-        return isCode ? [r.aps, r.ministry, r.code, r.code.replace(".", "")].includes(query)
-          : words.every((w) => r._t.includes(w) || r._f.includes(w) || r._college.includes(w));
-      });
+      const found = isCode || !query ? null : search(query);
+      let hits = isCode ? rows.filter((r) => [r.aps, r.ministry, r.code, r.code.replace(".", "")].includes(query)) : found?.asked ? found.hits : rows;
+      hits = hits.filter((r) => (cred === null || r.cr === cred) && (col === null || r.ci === col) && (!$field.value || r.code.startsWith($field.value)));
+      const notes = [];
+      if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: found.fixed }));
+      if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Ask the college which campus teaches the program.", { city: found.city }));
+      $note.textContent = notes.join(" ");
+      $note.hidden = !notes.length;
       const dist = $sort.value === "near" && at ? distances() : null;
       if (dist) {
         // colleges with no campus pin yet have no distance and go last
-        hits = hits.slice().sort((a, b) => (dist[a.ci] ?? 1e9) - (dist[b.ci] ?? 1e9) || a._t.localeCompare(b._t) || nameKey[a.ci].localeCompare(nameKey[b.ci]));
+        hits = hits.slice().sort((a, b) => (dist[a.ci] ?? 1e9) - (dist[b.ci] ?? 1e9) || norm(a.title).localeCompare(norm(b.title)) || nameKey[a.ci].localeCompare(nameKey[b.ci]));
       }
       // the index is already A to Z by program title, then college
       $count.textContent = hits.length === 0 ? t("No approved program matches that.") : hits.length === 1 ? t("1 approved program") : t("{n} approved programs", { n: num(hits.length) });

@@ -1635,8 +1635,9 @@ class Site:
         for iid in sorted(self.cprog["colleges"], key=lambda i: plain(self.ps[i]["name"])):
             inst = self.ps[iid]
             pins = [[round(c["lon"], 4), round(c["lat"], 4)] for c in inst["campuses"] if mapped(c)]
+            cities = sorted({c["city"] for c in inst["campuses"] if discoverable(c) and c.get("city")}, key=plain)
             ci[iid] = len(colleges)
-            colleges.append({"id": iid, "n": inst["name"], **({"nf": inst["name_fr"]} if inst.get("name_fr") else {}), "p": pins})
+            colleges.append({"id": iid, "n": inst["name"], **({"nf": inst["name_fr"]} if inst.get("name_fr") else {}), "p": pins, "c": cities})
         order = self.cprog["source"]["credential_order"]
         creds = []
         for cred in order:
@@ -2318,6 +2319,7 @@ def main() -> int:
     if site.cprog:
         (DIST / "data" / "ps-saved.json").write_text(json.dumps(site.saved_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (DIST / "data" / "college-programs-index.json").write_text(json.dumps(site.ps_programs_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (DIST / "data" / "university-subjects-index.json").write_text(json.dumps(ps_subjects_pages.search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     gz = precompress()
     counts = {"school": len(list((DIST / "school").glob("*/index.html"))), "board": len(list((DIST / "board").glob("*/index.html"))),
               "fsa": len(list((DIST / "fsa").glob("*/index.html"))), "city": len(list((DIST / "city").glob("*/index.html"))), "private": len(list((DIST / "private-school").glob("*/index.html"))),

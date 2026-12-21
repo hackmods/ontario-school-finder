@@ -128,6 +128,41 @@ function unknownBtn(n) {
   return showUnknownGrades ? (n === 1 ? t("Hide it") : t("Hide them")) : n === 1 ? t("Show it") : t("Show them");
 }
 
+// "nursing" or "welding diploma": college programs and university subjects that match, loaded after the schools are on the
+// page. With no school to show they come before "No schools match"; with schools they are one line above them.
+let programsHTML = "";
+async function programResults(alone) {
+  const { loadPrograms, loadSubjects } = await import("./ps-programs.js");
+  const [programs, subjects] = await Promise.all([loadPrograms(), loadSubjects()]);
+  const a = programs?.search(q), b = subjects?.search(q);
+  const usable = (x) => (x && (alone || !x.fixed) ? x.topical : []);
+  const colleges = usable(a), unis = usable(b);
+  if (!colleges.length && !unis.length) return;
+  const all = u(`/colleges-universities/programs/?q=${encodeURIComponent(q)}`);
+  const some = [
+    colleges.length ? `<a href="${all}">${colleges.length === 1 ? t("1 approved college program") : t("{n} approved college programs", { n: num(colleges.length) })}</a>` : "",
+    unis.length ? `<a href="${u("/postsecondary/universities/subjects/")}?q=${encodeURIComponent(q)}">${unis.length === 1 ? t("1 university subject") : t("{n} university subjects", { n: num(unis.length) })}</a>` : "",
+  ].filter(Boolean).join(" · ");
+  if (!alone) {
+    programsHTML = `<p class="small" style="margin:0 0 16px">${t("Also matching “{q}”:", { q: esc(q) })} ${some}</p>`;
+  } else {
+    // one row per program title, A to Z, with the number of colleges approved to offer it; part-time versions after the rest
+    const titles = new Map();
+    for (const r of colleges) titles.set(r.title, (titles.get(r.title) || new Set()).add(r.ci));
+    const partTime = (s) => /^\(P-T\)/i.test(s);
+    const rows = [...titles].sort((x, y) => partTime(x[0]) - partTime(y[0])).slice(0, 8);
+    const list = (items) => `<ul class="tiles pg-results">${items.map(([href, title, sub]) => `<li><a class="row-link" href="${esc(href)}"><span class="main"><span class="t">${esc(title)}</span><span class="s">${esc(sub)}</span></span></a></li>`).join("")}</ul>`;
+    const fixed = a?.fixed || b?.fixed;
+    programsHTML = `<h2>${t("College and university programs")}</h2>${fixed ? `<p class="small muted">${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(fixed) })}</p>` : ""}
+      ${colleges.length ? `<h3>${t("College programs")}</h3>${list(rows.map(([title, set]) => [u(`/colleges-universities/programs/?q=${encodeURIComponent(title)}`), title, set.size === 1 ? t("1 college approved to offer it") : t("{n} colleges approved to offer it", { n: num(set.size) })]))}
+        <p><a class="btn" href="${all}">${colleges.length === 1 ? t("See the approved program") : t("See all {n} approved programs", { n: num(colleges.length) })}</a></p><p class="small muted">${t("Approved is not the same as offered. Check with the college.")}</p>` : ""}
+      ${unis.length ? `<h3>${t("University subjects")}</h3>${list(unis.slice(0, 8).map((s) => [u(s.href), s.title, s.n === 1 ? t("1 university reported students") : t("{n} universities reported students", { n: num(s.n) })]))}
+        ${unis.length > 8 ? `<p><a class="btn" href="${u("/postsecondary/universities/subjects/")}?q=${encodeURIComponent(q)}">${t("See all {n} university subjects", { n: num(unis.length) })}</a></p>` : ""}` : ""}`;
+  }
+  const slot = qs("[data-ps-results]", root);
+  if (slot) slot.innerHTML = programsHTML;
+}
+
 function render(extraTop = "") {
   closest();
   const rows = sorted(applyFilters(base));
@@ -143,7 +178,7 @@ function render(extraTop = "") {
   const progOpts = [["all", t("All programs")], ["fi", t("French Immersion")], ["ef", t("Extended French")], ["sh", t("Specialist High Skills Major")], ["ap", t("Advanced Placement (AP)")], ["ib", t("International Baccalaureate (IB)")], ["cc", t("Child care in the building")], ["ba", t("Before- or after-school care")], ["eo", t("EarlyON in the building")]].filter(([k]) => k === "all" || k === filters.prog || base.some((r) => PROGRAMS[k](r)));
   const sector = SHSM.sectors.find((x) => x.c === filters.sector);
   const sectorNote = sector ? `<p class="small muted" style="margin:0" data-sector-note>${t("Ask the school whether the program is running and has room.")} <a href="${u(`/guides/shsm/${sector.s}/`)}">${t("Every school on the {year} {sector} list", { year: SHSM.year, sector: esc(sector.n) })}</a></p>` : "";
-  root.innerHTML = `${extraTop}
+  root.innerHTML = `<div data-ps-results>${programsHTML}</div>${extraTop}
     ${base.length ? `<div class="toolbar"><h2 style="margin:0;font-size:1.25rem">${heading}</h2><span class="results-count" data-count>${rows.length === 1 ? t("1 school") : t("{n} schools", { n: num(rows.length) })}</span></div>
     <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:14px">
       ${chipGroup("level", t("Level"), [["all", t("All levels")], ["E", t("Elementary")], ["S", t("Secondary")]])}
@@ -398,6 +433,7 @@ async function run() {
     }
   }
   render(top);
+  if (res.kind === "text") programResults(!base.length).catch(() => {});
 }
 
 qs("[data-near-me]")?.addEventListener("click", async (e) => {
@@ -406,6 +442,7 @@ qs("[data-near-me]")?.addEventListener("click", async (e) => {
   try {
     const { at, rows } = await locate(qs("[data-near-status]"));
     around(rows, at);
+    programsHTML = "";
     heading = t("Schools nearest to you");
     history.replaceState(null, "", u("/search/")); // the filters stay on, so they stay in the address too
     keep("sector", SHSM.sectors.find((x) => x.c === filters.sector)?.s);

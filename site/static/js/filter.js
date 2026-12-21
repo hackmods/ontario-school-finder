@@ -6,8 +6,9 @@
 // Optional [data-filter-chips] groups of buttons with data-value: an item shows only when its space-separated
 // data-filter-tags include the pressed value ("" = any). The input's data-placeholder-short replaces a
 // placeholder that would be cut off in a phone-width box.
+// data-filter-words on the section adds everyday words and spelling help (ps-query.js) for lists of subjects.
 // Without this script the full list is simply shown.
-import { norm, num, debounce, earlyPress } from "./lib.js";
+import { norm, num, t, debounce, earlyPress } from "./lib.js";
 
 for (const root of document.querySelectorAll("[data-filter]")) {
   const input = root.querySelector("[data-filter-input]");
@@ -15,6 +16,7 @@ for (const root of document.querySelectorAll("[data-filter]")) {
   for (const controls of root.querySelectorAll("[data-filter-controls]")) controls.hidden = false;
   if (input.dataset.placeholderShort && matchMedia("(max-width: 480px)").matches) input.placeholder = input.dataset.placeholderShort;
   const items = [...root.querySelectorAll("[data-filter-item]")].map((el) => ({ el, key: norm(el.dataset.filterItem), tags: (el.dataset.filterTags || "").split(" ").filter(Boolean) }));
+  const query = "filterWords" in root.dataset ? await import("./ps-query.js").then((m) => m.searcher(items.map((it) => Object.assign(it, { text: m.pad(it.el.dataset.filterItem) })))).catch(() => null) : null;
   const groups = [...root.querySelectorAll("[data-filter-group]")];
   const extras = [...root.querySelectorAll("[data-filter-hide]")];
   const reveals = [...root.querySelectorAll("[data-filter-reveal]")];
@@ -30,9 +32,11 @@ for (const root of document.querySelectorAll("[data-filter]")) {
     const words = norm(input.value).split(" ").filter(Boolean);
     const picks = chipGroups.map((g) => g.querySelector('[aria-pressed="true"]')?.dataset.value || "").filter(Boolean);
     const active = words.length > 0 || picks.length > 0;
+    const found = words.length && query ? query(input.value) : null;
+    const hits = found?.asked ? new Set(found.hits) : null;
     let shown = 0;
     for (const it of items) {
-      const on = words.every((w) => it.key.includes(w)) && picks.every((p) => it.tags.includes(p));
+      const on = (hits ? hits.has(it) : found || words.every((w) => it.key.includes(w))) && picks.every((p) => it.tags.includes(p));
       it.el.hidden = !on;
       if (on) shown++;
     }
@@ -49,7 +53,8 @@ for (const root of document.querySelectorAll("[data-filter]")) {
     for (const x of extras) x.hidden = active;
     for (const x of reveals) x.hidden = !active;
     if (status) {
-      status.textContent = !active ? "" : shown ? status.dataset.some.replace("{n}", num(shown)).replace("{total}", num(items.length)) : status.dataset.none;
+      if (found?.fixed) status.textContent = t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: input.value.trim(), fixed: found.fixed });
+      else status.textContent = !active ? "" : shown ? status.dataset.some.replace("{n}", num(shown)).replace("{total}", num(items.length)) : status.dataset.none;
     }
   };
   input.addEventListener("input", debounce(apply, 80));
@@ -81,6 +86,7 @@ for (const root of document.querySelectorAll("[data-filter]")) {
     g.mq.addEventListener("change", apply);
   }
   root.addEventListener("sorted", apply); // sort.js reorders rows: the cap follows the new order
+  if (query && !input.value) input.value = new URLSearchParams(location.search).get("q") || ""; // from the site search
   if (input.value || limited.length) apply(); // text typed before the script loaded, or restored by the browser; caps
   for (const g of chipGroups) earlyPress(g)?.click();
 }

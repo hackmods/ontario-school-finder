@@ -28,6 +28,8 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 - Five campuses are `announced`. When a source says one has closed, change it to `ended`. Centennial's library already calls the Story Arts Centre "now closed".
 - Fleming and St. Lawrence are reported to be merging in 2027. Not checked by two readers, so nothing on the site says so.
 
+**Step 2, search.** `tests/e2e/ps-search.spec.js` holds the searches the audit saw fail. When a visitor reports a word that finds nothing, add it to `SAME` in `ps-query.js` and to that test.
+
 ## Audit 3 (December 18, 2026)
 
 The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.
