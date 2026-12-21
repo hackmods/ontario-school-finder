@@ -1,0 +1,13 @@
+{% from "_icons.html" import icon %}
+<div class="card" data-college-status>
+  <p class="eyebrow">{{ _("From the college’s website · {date}", date=intake_status.read|long_date) }}</p>
+  <h2 id="status">{{ _("Status by start date") }}</h2>
+  <div class="table-wrap"><table class="mini">
+    <thead><tr><th scope="col">{{ _("Start") }}</th>{% if intake_status.campuses %}<th scope="col">{{ _("Campus") }}</th>{% endif %}<th scope="col">{{ _("Status") }}</th></tr></thead>
+    <tbody>{% for x in intake_status.lines %}<tr{% if x.term %} data-starts="{{ x.term }}"{% endif %}><td>{{ x.when }}</td>{% if intake_status.campuses %}<td>{{ x.campus or "—" }}</td>{% endif %}<td><strong>{{ x.word }}</strong></td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small" data-status-over hidden>{{ _("These start dates have passed. Check the college’s page.") }}</p>
+  {% if intake_status.versions %}<p class="small">{{ _("Two statuses for one date mean the college lists more than one version of the program. Check its page for the one you want.") }}</p>
+  {% endif %}<p class="small">{{ _("As of {date}. It may have changed since.", date=intake_status.read|long_date) }} {{ _("The college shows one status for all applicants.") if intake_status.everyone else _("For Canadian applicants. International applicants can have a different status.") }}</p>
+  <p style="margin:0"><a href="{{ intake_status.url }}" rel="noopener">{{ _("See the current status on the college’s site") }} {{ icon("ext") }}</a></p>
+</div>

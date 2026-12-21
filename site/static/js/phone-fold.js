@@ -42,7 +42,7 @@ for (const list of qsa("[data-phone-limit]")) {
     open();
     rest[0].querySelector("a, button")?.focus(); // the button is gone: carry on from the first new entry
   });
-  list.after(b);
+  (list.closest("table")?.parentElement ?? list).after(b); // a button can't sit inside a table
   openers.set(list, open);
   lists.push(open);
 }

@@ -43,6 +43,11 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 - 235 programs show no credential because the readers didn't agree on one (Carleton 88, Queen's 74, Western 31). A person can settle these from each program's page.
 - Reread every list each fall, when universities publish next year's programs.
 
+**Step 6, college statuses.** Nine colleges, read monthly ([Playbook, section 9](PLAYBOOK.md#9-monthly-program-statuses)). Open items:
+- **The owner can ask** Seneca, La Cité and Centennial for permission or a readable list. Drafts 9 to 11 in [outreach.md](outreach.md) cover the wording.
+- When Lambton adds a year to its start months, write a reader for its program pages.
+- `python -m pipeline.college_status` prints the programs that fit no approval. Many are the college's co-op or fast-track versions of one approval. They show on the college's profile only.
+
 ## Audit 3 (December 18, 2026)
 
 The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.

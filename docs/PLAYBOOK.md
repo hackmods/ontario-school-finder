@@ -191,3 +191,15 @@ Each university has one file in `site/post-secondary/degree-programs/`. A school
 4. `pytest pipeline/tests/test_degree_programs.py` checks the shape, the hosts and the removal switch. Then open five random programs per university.
 
 **When a school asks to be removed**, change its word to `link` in `site/post-secondary/publishing.json`, rebuild and publish, then record it in [permissions.md](permissions.md).
+
+## 9. Monthly program statuses
+
+GitHub opens an issue when the oldest status is more than 35 days old. On your own computer:
+
+1. `node scripts/read-college-status.mjs` reads the colleges that publish statuses (about 10 minutes, because it waits between requests). It writes one file per college in `site/post-secondary/college-status/`.
+2. A college that says **STOPPED** keeps its last file and its last date. The usual reasons: a word it hasn't seen (add it to `WORDS` only when the college explains it, or to that college's `skip`), or a page that changed shape (fix that college's entry). If a site refuses, a person reads it. Don't try another way in. Run one college again with its id.
+3. `python -m pipeline.college_status` lists what matched an approval and what didn't. Nothing is matched by guesswork, so a long list is normal.
+4. Check five programs against the colleges' pages, and look at `git diff --stat`: a college that lost half its rows needs a look first.
+5. Reread the two reviewed intakes in `site/post-secondary/intakes.json` with two readers, then run `./check.sh` and publish.
+
+A college that asks to be removed: change it to `link` in `site/post-secondary/publishing.json`.

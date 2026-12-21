@@ -47,13 +47,14 @@ import ps_earnings_view  # noqa: E402
 import ps_methodology  # noqa: E402
 import ps_paths  # noqa: E402
 import ps_facts  # noqa: E402
+import ps_status  # noqa: E402
 import ps_profile  # noqa: E402
 import ps_subjects_pages  # noqa: E402
 import shsm  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402
-from pipeline import degree_programs  # noqa: E402
+from pipeline import college_status, degree_programs  # noqa: E402
 from pipeline.ps_discovery import PIN_KINDS, discoverable, mapped  # noqa: E402
 from i18n import _  # noqa: E402
 
@@ -1482,6 +1483,8 @@ class Site:
         self.application_dates = upcoming(load(HERE / "post-secondary" / "application-dates.json"), self.ps)
         self.intakes = reviewed_intakes(load(HERE / "post-secondary" / "intakes.json"), self.ps,
                                         self.cprog["colleges"]) if self.cprog else []
+        self.college_status = college_status.load(HERE / "post-secondary" / "college-status", load(HERE / "post-secondary" / "publishing.json"),
+                                                  self.ps, self.cprog["colleges"]) if self.cprog else {}  # read from colleges' own sites once a month
         self.ps_near = j["near"]
         self.ps_meta = {k: j.get(k) for k in ("latest_year", "verified", "osap_ontario", "ougs_ontario")}
         for inst in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
@@ -1653,7 +1656,7 @@ class Site:
             pins = [[round(c["lon"], 4), round(c["lat"], 4)] for c in inst["campuses"] if mapped(c)]
             cities = sorted({c["city"] for c in inst["campuses"] if discoverable(c) and c.get("city")}, key=plain)
             ci[iid] = len(colleges)
-            colleges.append({"id": iid, "n": inst["name"], **({"nf": inst["name_fr"]} if inst.get("name_fr") else {}), "p": pins, "c": cities})
+            colleges.append({"id": iid, "n": inst["name"], **({"sd": self.college_status[iid]["read"]} if iid in self.college_status else {}), **({"nf": inst["name_fr"]} if inst.get("name_fr") else {}), "p": pins, "c": cities})
         order = self.cprog["source"]["credential_order"]
         creds = []
         for cred in order:
@@ -1667,7 +1670,7 @@ class Site:
                 if p["cip"] not in cip_i:
                     cip_i[p["cip"]] = len(cips)
                     cips.append([p["cip_title"], p["cip_title_fr"] or p["cip_title"], p["cip"]])
-                rows.append([ci[iid], order.index(p["credential"]), display.program_title(p["aps_title"]), cip_i[p["cip"]], p["approval_id"], p["aps"], p["mtcu"]])
+                rows.append([ci[iid], order.index(p["credential"]), display.program_title(p["aps_title"]), cip_i[p["cip"]], p["approval_id"], p["aps"], p["mtcu"], *([s] if (s := ps_status.short(self, iid, p["approval_id"])) else [])])
         # A to Z by the program's own name: the list's "(P-T)" for part-time is a label, not where the title starts
         rows.sort(key=lambda r: (plain(re.sub(r"^\(P-T\)\s*", "", r[2])), r[0], r[1]))
         return {"date": self.cprog["source"]["year"], "colleges": colleges, "creds": creds, "cips": cips, "rows": rows}
@@ -1679,7 +1682,7 @@ class Site:
         self.render("colleges-universities/programs/index.html", "postsecondary-programs.html", page_kind="post-secondary-programs",
                     title=_("Search the programs Ontario’s public colleges are approved to offer"),
                     crumbs=[(_("Postsecondary"), "/postsecondary/"), (_("Program search"), None)],
-                    fields=explorer.fields(self.cprog), n_programs=len(idx["rows"]), n_colleges=len(idx["colleges"]), date=self.ps_programs_date(),
+                    status_colleges=[self.ps_name(self.ps[k]) for k in sorted(self.college_status)], fields=explorer.fields(self.cprog), n_programs=len(idx["rows"]), n_colleges=len(idx["colleges"]), date=self.ps_programs_date(),
                     colleges=[{"id": c["id"], "name": (c.get("nf") or c["n"]) if i18n.CURRENT.lang == "fr" else c["n"]} for c in idx["colleges"]],
                     creds=[{"i": i, "label": c[1] if i18n.CURRENT.lang == "fr" else c[0]} for i, c in enumerate(idx["creds"])],
                     description=_("Type a program or a field to see which of Ontario’s 24 public colleges the Ministry has approved to offer it. Check each college’s own site for current intakes."))
@@ -1785,7 +1788,7 @@ class Site:
                     crumbs=[*self.ps_home(), (_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, trend_view=trend_view, kpis=kpis, ougs=ougs,
-                    study=study, staff=staff, earn=earn, tuition=tuition, degrees=degrees, page_menu=menu, profile=profile, partners=partners, ougs_ontario=survey, page_sources=ps_profile.page_sources(self, inst, partners),
+                    study=study, staff=staff, earn=earn, tuition=tuition, degrees=degrees, college_status=ps_status.college(self, inst["id"]), page_menu=menu, profile=profile, partners=partners, ougs_ontario=survey, page_sources=ps_profile.page_sources(self, inst, partners),
                     survey_published=self.ps_published((survey or {}).get("source_id")),
                     subjects_year=(self.subjects or {}).get("year"), subjects_source=(self.subjects or {}).get("source_id"), fees=inst.get("fees"),
                     kpi_published=self.ps_published(((inst.get("kpi") or {}).get("employment") or {}).get("source_id")),

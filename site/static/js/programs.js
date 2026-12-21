@@ -2,7 +2,7 @@
 // Sorts: A to Z, or nearest (from "Use my location": the position stays in memory in this tab, never stored or sent).
 // No other sort, ever: a program search is not a ranking.
 import { LANG, t, u, esc, norm, num, km, fmtKm, qs } from "./lib.js";
-import { loadPrograms } from "./ps-programs.js";
+import { loadPrograms, statusLine } from "./ps-programs.js";
 
 const form = qs("[data-pg-form]");
 if (form) {
@@ -11,6 +11,7 @@ if (form) {
   const $college = qs("[data-pg-college]");
   const $field = qs("[data-pg-field]");
   const $sort = qs("[data-pg-sort]");
+  const $intake = qs("[data-pg-intake]");
   const $status = qs("[data-pg-status]");
   const $count = qs("[data-pg-count]");
   const $note = qs("[data-pg-note]");
@@ -41,10 +42,11 @@ if (form) {
       const isCode = /^\d{5,6}$|^\d{2}\.\d{4}$/.test(query);
       const found = isCode || !query ? null : search(query);
       let hits = isCode ? rows.filter((r) => [r.aps, r.ministry, r.code, r.code.replace(".", "")].includes(query)) : found?.asked ? found.hits : rows;
-      hits = hits.filter((r) => (cred === null || r.cr === cred) && (col === null || r.ci === col) && (!$field.value || r.code.startsWith($field.value)));
+      hits = hits.filter((r) => (cred === null || r.cr === cred) && (col === null || r.ci === col) && (!$field.value || r.code.startsWith($field.value)) && (!$intake?.value || r.statuses.some(([, s]) => s === Number($intake.value))));
       const notes = [];
       if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: found.fixed }));
       if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Ask the college which campus teaches the program.", { city: found.city }));
+      if ($intake?.value) notes.push(t("Only programs whose college publishes a status are shown."));
       $note.textContent = notes.join(" ");
       $note.hidden = !notes.length;
       const dist = $sort.value === "near" && at ? distances() : null;
@@ -59,13 +61,13 @@ if (form) {
         .map((r) => {
           const c = colleges[r.ci];
           const d = dist && dist[r.ci] != null ? `<span class="side">${esc(fmtKm(dist[r.ci]))}</span>` : "";
-          return `<li><a class="row-link" data-college="${esc(c.id)}" href="${esc(u(`/colleges-universities/programs/${r.id}/`))}"><span class="main"><span class="t">${esc(r.name)}${r.partTime ? ` <span class="badge">${esc(t("Part-time"))}</span>` : ""}</span><span class="s">${esc(c.name)} · ${esc(creds[r.cr])} · ${esc(r.field)} · APS ${esc(r.aps)}${r.ministry ? ` · ${esc(t("Ministry code"))} ${esc(r.ministry)}` : ""} · ${fr ? "CPE" : "CIP"} ${esc(r.code)}</span></span>${d}</a></li>`;
+          return `<li><a class="row-link" data-college="${esc(c.id)}" href="${esc(u(`/colleges-universities/programs/${r.id}/`))}"><span class="main"><span class="t">${esc(r.name)}${r.partTime ? ` <span class="badge">${esc(t("Part-time"))}</span>` : ""}</span><span class="s">${esc(c.name)} · ${esc(creds[r.cr])} · ${esc(r.field)} · APS ${esc(r.aps)}${r.ministry ? ` · ${esc(t("Ministry code"))} ${esc(r.ministry)}` : ""} · ${fr ? "CPE" : "CIP"} ${esc(r.code)}</span>${r.statuses.length ? `<span class="s pg-intake">${esc(statusLine(r.statuses, r.checked))}</span>` : ""}</span>${d}</a></li>`;
         })
         .join("");
       $more.hidden = hits.length <= shown;
     }
 
-    const inputs = { q: $q, college: $college, field: $field, credential: $cred };
+    const inputs = { q: $q, college: $college, field: $field, credential: $cred, ...($intake && { status: $intake }) };
     const switches = [...document.querySelectorAll(".lang-toggle a, a.lang-switch")];
     function syncUrl() {
       const params = new URLSearchParams();
@@ -111,6 +113,7 @@ if (form) {
     $cred.addEventListener("change", reset);
     $field.addEventListener("change", reset);
     $college.addEventListener("change", reset);
+    $intake?.addEventListener("change", reset);
     $more.addEventListener("click", () => {
       shown += PAGE;
       render();

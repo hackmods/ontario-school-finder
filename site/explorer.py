@@ -10,6 +10,7 @@ import ps_facts
 import ps_labour
 import ps_paths
 import ps_program_search
+import ps_status
 import ps_research
 import ps_subjects_pages
 import i18n
@@ -353,10 +354,10 @@ def render(site, output_dir=None):
         inst = site.ps[p["college_id"]]
         label = f"{p['title']} · {p['cred']['title']} · {p['college']} · APS {p['aps']}"
         save("approval:" + p["approval_id"], p["path"], label, inst["website"],
-             sector="college", institution=inst["id"])
+             sector="college", institution=inst["id"], **({"statuses": s, "checked": site.college_status[inst["id"]]["read"]} if (s := ps_status.short(site, inst["id"], p["approval_id"])) else {}))
         page(p["path"], label, "ps-approval", "ps-approval.html", [(hub, HUB), (search, PROGRAMS), (p["title"], None)],
              _("{program} at {college}. Check the credential, field and approval record with the college.", program=p["title"], college=p["college"]),
-             p=p, inst=inst, related=related, label=label, career=related_careers.get(p["approval_id"]),
+             p=p, inst=inst, intake_status=ps_status.approval(site, inst["id"], p["approval_id"]), related=related, label=label, career=related_careers.get(p["approval_id"]),
              earn=earnings.get((p["credential"], p["cip"][:2])), program_search=ps_program_search.link(searches.get(inst["id"]), p, lang))
     for row in data["retired"]:
         inst = site.ps[row["college_id"]]

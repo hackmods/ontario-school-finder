@@ -243,8 +243,10 @@ def _university_routes(errors, dist, origin, lang, institutions, read, sources, 
         for program in inst["non_degree"]:
             classified[iid + "/" + program["id"]] = program
     routes = set(members) | {non_degree}
+    degrees = root + "programs/"  # the search over the universities' own program lists
+    _metadata(errors, read(degrees), prefix + degrees, origin=origin, path=degrees, lang=lang)
     subject_routes = _subject_routes(errors, lang, subjects, read, origin, messages, sources)
-    _exact(errors, prefix + root, _html_routes(dist, prefix + root), {prefix + path for path in routes | subject_routes})
+    _exact(errors, prefix + root, _html_routes(dist, prefix + root), {prefix + path for path in routes | subject_routes | {degrees}})
     for path in sorted(routes):
         html = read(path)
         _metadata(errors, html, prefix + path, origin=origin, path=path, lang=lang)
@@ -280,7 +282,7 @@ def _university_routes(errors, dist, origin, lang, institutions, read, sources, 
                     errors.append(f"{prefix}{path}: missing enrolment year for {iid}")
             if missing := required - set(_links(card)):
                 errors.append(f"{prefix}{path}: missing {iid} links {missing}")
-    return routes | subject_routes
+    return routes | subject_routes | {degrees}
 
 
 def _check_earnings(errors, route, copy, row, retired, cells, messages):
@@ -487,7 +489,9 @@ def _check_indexes(errors, dist, active, archived, credential_order):
     expected = Counter((row["college_id"], row["credential"], row["cip"], row["approval_id"], row["aps"], row["mtcu"])
                        for row in active.values())
     actual = Counter()
-    for college, credential, _title, cip, approval_id, aps, mtcu in search["rows"]:
+    for college, credential, _title, cip, approval_id, aps, mtcu, *status in search["rows"]:
+        if status and not (len(status) == 1 and status[0] and search["colleges"][college].get("sd")):
+            errors.append(f"{approval_id}: an intake status needs its college's reading date")
         actual[search["colleges"][college]["id"], credential_order[credential], search["cips"][cip][2],
                approval_id, aps, mtcu] += 1
     _exact(errors, "compact approval search index", actual, expected)
