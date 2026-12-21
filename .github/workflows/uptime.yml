@@ -14,8 +14,13 @@ jobs:
     steps:
       - name: Open the main pages
         run: |
-          get() { curl -fsS --retry 4 --retry-delay 45 --retry-all-errors -m 30 -A "ontario-school-finder-uptime/1.0" "https://ontarioschoolfinder.ca$1"; }
-          get / | grep -q "Ontario School Finder"
-          get /postsecondary/ | grep -q "<h1"
-          get /colleges-universities/programs/ | grep -q "data-pg-form"
-          get /build.json | jq -e '.pages > 20000 and .school > 4000 and .post_secondary >= 47'
+          # save the page, then look at it: a pipe that closes early looks like a failed download, and curl retries it
+          get() { curl -fsS --retry 4 --retry-delay 45 --retry-all-errors -m 30 -o page.txt -A "ontario-school-finder-uptime/1.0" "https://ontarioschoolfinder.ca$1"; }
+          get /
+          grep -q "Ontario School Finder" page.txt
+          get /postsecondary/
+          grep -q "<h1" page.txt
+          get /colleges-universities/programs/
+          grep -q "data-pg-form" page.txt
+          get /build.json
+          jq -e '.pages > 20000 and .school > 4000 and .post_secondary >= 47' page.txt
