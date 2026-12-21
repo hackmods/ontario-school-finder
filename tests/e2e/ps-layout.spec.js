@@ -41,6 +41,30 @@ test.describe("phones", () => {
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(10_000);
     });
   }
+  for (const lang of ["", "/fr"]) {
+    test("every college and university profile is under 10,000 px " + (lang || "en"), async ({ page }) => {
+      test.setTimeout(150_000);
+      await page.goto(lang + "/colleges-universities/");
+      const paths = await page.locator("main a").evaluateAll((all) => [...new Set(all.map((x) => x.getAttribute("href")).filter((h) => /^(\/fr)?\/(college|university)\/[^/]+\/$/.test(h || "")))]);
+      expect(paths.length).toBeGreaterThanOrEqual(47);
+      const tall = [];
+      for (const path of paths) {
+        await page.goto(path);
+        await expect(page.locator(".fold-btn").first()).toBeVisible();
+        const h = await page.evaluate(() => document.documentElement.scrollHeight);
+        if (h >= 10_000) tall.push(path + " " + h);
+      }
+      expect(tall).toEqual([]);
+    });
+  }
+  test("a long campus table shows the rest when asked", async ({ page }) => {
+    await page.goto("/college/conestoga-college/");
+    const rows = page.locator("#campuses .ps-campuses").first().locator("tbody tr");
+    await expect(rows.nth(5)).toBeHidden();
+    const n = await rows.count();
+    await page.locator("#campuses .limit-more").first().click();
+    await expect(rows.nth(n - 1)).toBeVisible();
+  });
   test("a folded section opens from its heading and from a link to it", async ({ page }) => {
     await page.goto("/college/niagara-college/");
     const head = page.locator("#outcomes h2 button");

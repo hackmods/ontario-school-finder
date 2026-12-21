@@ -23,7 +23,7 @@ test.describe("Program search", () => {
   test("a credential word keeps that credential", async ({ page }) => {
     await page.goto(PROGRAMS + "?q=diploma+nursing");
     await expect(page.locator("[data-pg-results] li").first()).toBeVisible();
-    for (const s of await page.locator("[data-pg-results] .s").allTextContents()) expect(s).toMatch(/ · (Advanced )?Diploma · /);
+    for (const s of await page.locator("[data-pg-results] .s:not(.pg-intake)").allTextContents()) expect(s).toMatch(/ · (Advanced )?Diploma · /);
   });
 
   for (const [q, fixed, about] of [["nursng", "nursing", /nurs/i], ["buisness", "business", /business|affaires/i], ["electical", "electrical", /electric|électri/i], ["niagra nursing", "niagara nursing", /niagara/i]]) {

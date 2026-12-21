@@ -28,7 +28,7 @@ for (const w of [1280, 1440, 1920]) {
 
 test("tables are framed with a tinted heading row in sentence case, and rows are banded", async ({ page }) => {
   await page.goto("/college/niagara-college/");
-  const wrap = page.locator("main .table-wrap").filter({ has: page.locator("table thead") }).first();
+  const wrap = page.locator("main .table-wrap").filter({ has: page.locator("table:not(.mini) thead") }).first();
   const s = await wrap.evaluate((el) => {
     const th = el.querySelector("thead th");
     const rows = el.querySelectorAll("tbody tr");
