@@ -45,3 +45,16 @@ test("every page links to the privacy, accessibility and terms pages", async ({ 
   await page.goto("/fr/postsecondary/");
   for (const p of ["privacy", "accessibility", "terms"]) await expect(page.locator(`.site-footer a[href="/fr/${p}/"]`)).toHaveCount(1);
 });
+
+for (const [lang, near, bigger] of [["", "Find my location", "Zoom in"], ["/fr", "Trouver ma position", "Zoom avant"]]) {
+  test("the map buttons are named from the start, in the language of the page " + (lang || "en"), async ({ page }) => {
+    // the name as each button is added, before the library asks the browser about location
+    await page.addInitScript(() => {
+      window.firstName = null;
+      new MutationObserver(() => { const b = document.querySelector(".maplibregl-ctrl-geolocate"); if (b && window.firstName === null) window.firstName = b.getAttribute("aria-label") || "none"; }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto(lang + "/map/");
+    await expect.poll(() => page.evaluate(() => window.firstName)).toBe(near);
+    await expect(page.locator(".maplibregl-ctrl-zoom-in")).toHaveAttribute("aria-label", bigger);
+  });
+}

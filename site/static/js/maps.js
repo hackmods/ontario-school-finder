@@ -62,8 +62,22 @@ export function lazyMap(container, opts, onReady) {
       if (fallback) fallback.innerHTML = `<div class="map-msg">${t("The map couldn’t load. Check your connection and refresh.")}</div>`;
       return;
     }
+    // the library's own words, which are English unless it is told otherwise
+    const labels = {
+      "Map.Title": t("Map"),
+      "NavigationControl.ZoomIn": t("Zoom in"),
+      "NavigationControl.ZoomOut": t("Zoom out"),
+      "GeolocateControl.FindMyLocation": t("Find my location"),
+      "GeolocateControl.LocationNotAvailable": t("Location not available"),
+      "AttributionControl.ToggleAttribution": t("Show or hide map credits"),
+      "Popup.Close": t("Close"),
+      "CooperativeGesturesHandler.WindowsHelpText": t("Use Ctrl + scroll to zoom the map"),
+      "CooperativeGesturesHandler.MacHelpText": t("Use ⌘ + scroll to zoom the map"),
+      "CooperativeGesturesHandler.MobileHelpText": t("Use two fingers to move the map"),
+    };
     const map = new gl.Map({
       container,
+      locale: labels,
       style: isDark() ? STYLE_DARK : STYLE_LIGHT,
       attributionControl: false,
       cooperativeGestures: opts.cooperative ?? true,
@@ -76,7 +90,11 @@ export function lazyMap(container, opts, onReady) {
     map.touchZoomRotate?.disableRotation();
     map.addControl(new gl.AttributionControl({ compact: true }), "bottom-right");
     map.addControl(new gl.NavigationControl({ showCompass: false }), "top-right");
-    if (opts.locate) map.addControl(new gl.GeolocateControl({ trackUserLocation: false, showAccuracyCircle: false }), "top-right");
+    if (opts.locate) {
+      map.addControl(new gl.GeolocateControl({ trackUserLocation: false, showAccuracyCircle: false }), "top-right");
+      // the library names this button only after asking the browser about location; a screen reader can get there first
+      container.querySelector(".maplibregl-ctrl-geolocate")?.setAttribute("aria-label", labels["GeolocateControl.FindMyLocation"]);
+    }
     map.once("load", () => {
       fallback?.setAttribute("hidden", "");
       onReady(map, gl);
