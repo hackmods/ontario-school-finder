@@ -90,7 +90,7 @@ for (const [lang, prefix] of [["en", ""], ["fr", "/fr"]]) {
     await page.setViewportSize({ width: 375, height: 800 });
     for (const url of [NIAGARA, MOHAWK, DURHAM]) {
       await page.goto(prefix + url);
-      await page.locator("#students").scrollIntoViewIfNeeded();
+      await page.locator("#students h2 button").click(); // folded on phones
       for (const d of await page.locator("#students details.data-table:visible").all()) await d.locator("summary").click();
       expect(await noSpill(page), `${prefix}${url}`).toBe(true);
     }
