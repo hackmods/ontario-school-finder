@@ -3,5 +3,14 @@
   "Data from": "Données de",
   "This browser can’t draw the interactive map (WebGL is off). Everything else on the page still works.": "Ce navigateur ne peut pas afficher la carte interactive (WebGL est désactivé). Le reste de la page fonctionne normalement.",
   "The map couldn’t load. Check your connection and refresh.": "La carte n’a pas pu se charger. Vérifiez votre connexion et actualisez la page.",
-  "View school →": "Voir l’école →"
+  "View school →": "Voir l’école →",
+  "Zoom in": "Zoom avant",
+  "Zoom out": "Zoom arrière",
+  "Find my location": "Trouver ma position",
+  "Location not available": "Position non disponible",
+  "Show or hide map credits": "Afficher ou masquer les sources de la carte",
+  "Close": "Fermer",
+  "Use Ctrl + scroll to zoom the map": "Utilisez Ctrl et la molette pour zoomer sur la carte",
+  "Use ⌘ + scroll to zoom the map": "Utilisez ⌘ et la molette pour zoomer sur la carte",
+  "Use two fingers to move the map": "Utilisez deux doigts pour déplacer la carte"
 }
