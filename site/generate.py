@@ -53,6 +53,7 @@ import shsm  # noqa: E402
 from pipeline.student_resources import SUPPORT, reviewed as reviewed_resources, resources_for  # noqa: E402
 from pipeline.intakes import reviewed as reviewed_intakes  # noqa: E402
 from pipeline.application_dates import upcoming  # noqa: E402
+from pipeline import degree_programs  # noqa: E402
 from pipeline.ps_discovery import PIN_KINDS, discoverable, mapped  # noqa: E402
 from i18n import _  # noqa: E402
 
@@ -1477,6 +1478,7 @@ class Site:
         resources = reviewed_resources(load(HERE / "post-secondary" / "student-resources.json"), self.ps)
         self.student_guides = resources["common"]
         self.student_links = {key: resources_for(inst, resources) for key, inst in self.ps.items()}
+        self.degrees = degree_programs.load(HERE / "post-secondary" / "degree-programs", load(HERE / "post-secondary" / "publishing.json"), self.ps)
         self.application_dates = upcoming(load(HERE / "post-secondary" / "application-dates.json"), self.ps)
         self.intakes = reviewed_intakes(load(HERE / "post-secondary" / "intakes.json"), self.ps,
                                         self.cprog["colleges"]) if self.cprog else []
@@ -1628,6 +1630,15 @@ class Site:
         return {"groups": groups, "fields": fields, "total": len(rows), "date": self.ps_programs_date(), "source_id": self.cprog["source"]["id"],
                 "titles_source_id": self.cprog["source"]["cip_titles_source"]}
 
+    def ps_degrees_index(self) -> dict:
+        """The university program search's list: only the schools publishing.json sets to "list", A to Z by name."""
+        unis = [(uid, d) for uid, d in self.degrees.items() if d["programs"]]
+        rows = [(plain(p["name"]), i, p) for i, (_uid, d) in enumerate(unis) for p in d["programs"]]
+        rows.sort(key=lambda r: (r[0], plain(self.ps[unis[r[1]][0]]["name"]), plain(r[2].get("credential") or "")))
+        return {"unis": [{"id": uid, "n": self.ps[uid]["name"], "nf": self.ps[uid].get("name_fr"), "l": d["list_url"], "d": d["checked_on"],
+                          "c": sorted({c["city"] for c in self.ps[uid]["campuses"] if c.get("city") and discoverable(c)})} for uid, d in unis],
+                "rows": [[i, p["name"], p.get("credential"), p.get("url"), p["lang"], p["areas"], *([p["name_fr"]] if p.get("name_fr") else [])] for _key, i, p in rows]}
+
     def ps_home(self) -> list[tuple]:
         """The first crumb of every college and university page: the one postsecondary home (it exists when the program list does)."""
         return [(_("Postsecondary"), "/postsecondary/")] if self.cprog else []
@@ -1762,9 +1773,10 @@ class Site:
         where = main.get("city") or ""
         study, staff, earn, tuition, programs = (self.ps_study_view(inst), self.ps_staff_view(inst), self.ps_earnings_view(inst), self.tuition_view(),
                                                  self.ps_programs_view(inst))
+        degrees = self.degrees.get(inst["id"])
         profile, partners = ps_profile.view(self, inst), ps_profile.partnerships(self, inst)
         survey = self.ps_meta["ougs_ontario"] if t == "university" else None
-        menu = ps_profile.menu(college=t == "college", programs=programs, partners=partners, former=any(c["status"] != "open" for c in campuses), tuition=tuition,
+        menu = ps_profile.menu(college=t == "college", programs=programs or degrees, partners=partners, former=any(c["status"] != "open" for c in campuses), tuition=tuition,
                                kpis=kpis, ougs=ougs, survey=survey, kpi_page=inst.get("kpi_page"), earn=earn, study=study, profile=profile, staff=staff)
         self.render(f"{t}/{inst['id']}/index.html", "postsecondary.html", page_kind="post-secondary", map=bool(pins),
                     title=_("{name} ({kind})", name=name, kind=kind_name.lower() if i18n.CURRENT.lang == "en" else kind_name),
@@ -1773,7 +1785,7 @@ class Site:
                     crumbs=[*self.ps_home(), (_("Colleges and universities"), "/colleges-universities/"), (name, None)], ld=[{k: v for k, v in ld.items() if v}],
                     card={"file": f"ps-{inst['id']}", "t": name, "s": where, "m": kind_name, "sys": "other"},
                     inst=inst, name=name, kind_name=kind_name, main=main, latest=inst["latest"], enrol_svg=enrol_svg, trend_view=trend_view, kpis=kpis, ougs=ougs,
-                    study=study, staff=staff, earn=earn, tuition=tuition, page_menu=menu, profile=profile, partners=partners, ougs_ontario=survey, page_sources=ps_profile.page_sources(self, inst, partners),
+                    study=study, staff=staff, earn=earn, tuition=tuition, degrees=degrees, page_menu=menu, profile=profile, partners=partners, ougs_ontario=survey, page_sources=ps_profile.page_sources(self, inst, partners),
                     survey_published=self.ps_published((survey or {}).get("source_id")),
                     subjects_year=(self.subjects or {}).get("year"), subjects_source=(self.subjects or {}).get("source_id"), fees=inst.get("fees"),
                     kpi_published=self.ps_published(((inst.get("kpi") or {}).get("employment") or {}).get("source_id")),
@@ -2337,6 +2349,7 @@ def main() -> int:
     if site.cprog:
         (DIST / "data" / "ps-saved.json").write_text(json.dumps(site.saved_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (DIST / "data" / "college-programs-index.json").write_text(json.dumps(site.ps_programs_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (DIST / "data" / "degree-programs-index.json").write_text(json.dumps(site.ps_degrees_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (DIST / "data" / "university-subjects-index.json").write_text(json.dumps(ps_subjects_pages.search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     gz = precompress()
     counts = {"school": len(list((DIST / "school").glob("*/index.html"))), "board": len(list((DIST / "board").glob("*/index.html"))),

@@ -87,6 +87,20 @@
   </div>
 </section>
 
+{% if degrees %}
+<section class="block" id="programs"{% if degrees.programs|length > 12 %} data-fold{% endif %}>
+  <div class="wrap">
+    <h2>{{ _("Undergraduate programs") }}{% if degrees.programs %} <span class="badge">{{ degrees.programs|length|num }}</span>{% endif %}</h2>
+    {% if degrees.programs %}
+    <p class="block-intro">{{ _("Programs {name} listed on its website on {date}. That does not mean they are taking applications: check the program’s page for openings, requirements and dates.", name=name, date=degrees.checked_on|long_date) }} <a class="ref" href="{{ degrees.list_url }}" rel="noopener">{{ _("source") }}</a></p>
+    <ul class="ps-prog-list">{% for p in degrees.programs %}<li>{% set label = p.name_fr if lang == "fr" and p.name_fr else p.name %}<a class="t" href="{{ p.url or degrees.list_url }}" rel="noopener"{% if p.lang != lang and not (lang == "fr" and p.name_fr) %} lang="{{ p.lang }}"{% endif %}>{{ label }}</a>{% if p.credential %} <span class="f muted">{{ p.credential }}</span>{% endif %}</li>{% endfor %}</ul>
+    {% else %}
+    <p>{{ _h('We link to this list instead of copying it: <a href="{url}" rel="noopener">see the programs on the university’s website</a>.', url=degrees.list_url) }}</p>
+    {% endif %}
+    <p class="small muted">{{ _h('<a href="{url}">Search the programs of every listed university</a>. Law, medicine and teaching are included where the university lists them.', url=u('/postsecondary/universities/programs/')) }}</p>
+  </div>
+</section>
+{% endif %}
 {% if programs %}
 <section class="block" id="programs">
   <div class="wrap">

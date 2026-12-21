@@ -10,6 +10,7 @@
   <p class="lede">{{ intro }}</p>
   {% if subjects %}
   <div class="chips">
+    <a class="chip" href="{{ u(root) }}programs/">{{ _("Search university programs") }}</a>
     <a class="chip" href="{{ u(root) }}subjects/">{{ _("Find a university subject") }}</a>
     <a class="chip" href="#institutions">{{ _("University websites") }} · {{ summary.universities }}</a>
     <a class="chip" href="{{ u(non_degree) }}">{{ _("Non-degree programs") }} · {{ summary.programs }}</a>

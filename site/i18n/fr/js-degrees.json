@@ -1,0 +1,13 @@
+{
+  "_about": "Fragment for the undergraduate program lists (2026-12-21). Machine translation, unreviewed.",
+  "Universities with a campus in {city}. Ask the university which campus teaches the program.": "Universités ayant un campus à {city}. Demandez à l’université quel campus offre le programme.",
+  "No listed program matches that.": "Aucun programme de la liste ne correspond.",
+  "1 listed program": "1 programme affiché",
+  "{n} listed programs": "{n} programmes affichés",
+  "1 university program": "1 programme universitaire",
+  "{n} university programs": "{n} programmes universitaires",
+  "University programs": "Programmes universitaires",
+  "See the listed program": "Voir le programme affiché",
+  "See all {n} listed programs": "Voir les {n} programmes affichés",
+  "Listed by the university when checked. Ask whether it is taking applications.": "Affiché par l’université au moment de la vérification. Demandez si les demandes sont acceptées."
+}

@@ -1960,3 +1960,6 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .limit-more { margin-top: 14px; }
 @media screen { .folded > h2 ~ *, .over-limit { display: none !important; } }
 @media print { .limit-more, .fold-btn::after { display: none; } }
+
+/* university program search */
+@media (min-width: 1000px) { .pg-form.dg-form { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); } }
