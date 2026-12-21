@@ -1,9 +1,9 @@
 // The approved college programs, ready to search: the program search page and the site search share this list.
-import { LANG, dataUrl, t } from "./lib.js";
+import { LANG, dataUrl, norm, t } from "./lib.js";
 import { searcher, pad } from "./ps-query.js";
 
 const fr = LANG === "fr";
-let programs, subjects, degrees;
+let programs, subjects, degrees, careers;
 
 // Intake statuses from colleges' own sites: [["2027-09", 0], …]. A start month that has begun is left out.
 const thisMonth = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Toronto" }).format(new Date()).slice(0, 7);
@@ -61,4 +61,29 @@ export function loadDegrees() {
     return { rows, search: searcher(rows) };
   });
   return degrees;
+}
+
+/** The career pages: { rows, search } or null. A to Z by title in the page's language. */
+function loadCareers() {
+  careers ||= fetch(dataUrl("/data/careers-index.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((data) => {
+    if (!data) return (careers = null);
+    const rows = data.map(([en, french, href, words]) => ({ title: fr ? french : en, href, text: pad(en, french, words) })).sort((a, b) => a.title.localeCompare(b.title, LANG));
+    return { rows, search: searcher(rows) };
+  });
+  return careers;
+}
+
+/** Everything the site search offers about studying for q: { careers, programs, subjects, degrees }, each a search() result (or
+    undefined when its list didn't load). A career follows the words the program lists understood: their spelling correction, and
+    without the campus city ("plumber toronto"). It corrects a word itself only when no program matched at all. */
+export async function searchStudy(q) {
+  const [work, ...lists] = await Promise.all([loadCareers(), loadPrograms(), loadSubjects(), loadDegrees()]);
+  const [a, b, c] = lists.map((l) => l?.search(q));
+  const found = [a, b, c].filter((x) => x?.topical.length);
+  const read = found.find((x) => !x.fixed) || found[0];
+  const city = norm(read?.city || "");
+  const words = norm(read?.fixed || q);
+  const hit = work?.search(city ? ` ${words} `.replace(` ${city} `, " ") : words);
+  const usable = hit && !(hit.fixed && read);
+  return { careers: hit && { ...hit, topical: usable ? hit.topical : [], fixed: (usable && (hit.fixed || read?.fixed)) || null }, programs: a, subjects: b, degrees: c };
 }

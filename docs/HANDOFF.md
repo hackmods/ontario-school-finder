@@ -28,7 +28,7 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 - Five campuses are `announced`. When a source says one has closed, change it to `ended`. Centennial's library already calls the Story Arts Centre "now closed".
 - Fleming and St. Lawrence are reported to be merging in 2027. Not checked by two readers, so nothing on the site says so.
 
-**Step 2, search.** `tests/e2e/ps-search.spec.js` holds the searches the audit saw fail. When a visitor reports a word that finds nothing, add it to `SAME` in `ps-query.js` and to that test.
+**Step 2, search.** `tests/e2e/ps-search.spec.js` holds the searches the audit saw fail. When a visitor reports a word that finds nothing, add it to `SAME` in `ps-query.js` and to that test. A new career page needs an entry in `SEARCH_WORDS` (`site/ps_paths.py`); the build stops without one.
 
 **Step 3, safeguards.** Open items:
 - **The owner reads** `/terms/`, `/privacy/` and `/accessibility/` before the first publish that includes them.

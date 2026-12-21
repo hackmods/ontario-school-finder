@@ -76,3 +76,11 @@ def test_related_programs_need_the_field_and_the_credential():
     p = dict(cip="51.2602", credential="Certificate", non_credit=False)
     rows = [p, dict(p, credential="Diploma"), dict(p, cip="51.2603"), dict(p, non_credit=True)]
     assert cp.related(career, rows) == [p]
+
+
+def test_the_site_search_lists_every_career_page_in_both_languages():
+    import ps_paths
+    rows = ps_paths.search_index()
+    assert {r[2] for r in rows} == {f"{ps_paths.CAREERS}{c['id']}/" for c in cp.careers()} | {ps_paths.CAREERS + p for p in ("practical-nursing/", "electrician/")}
+    assert set(ps_paths.SEARCH_WORDS) == {r[2].split("/")[-2] for r in rows}
+    assert all(en and fr and en != fr and words for en, fr, _path, words in rows)

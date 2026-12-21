@@ -12,6 +12,32 @@ OTHER = HUB + "other-pathways/"
 INSTITUTES = OTHER + "indigenous-institutes/"
 
 
+# What people type for a career beyond its two titles: the work itself, and other names for the same job. The everyday words
+# in ps-query.js apply too, so "psw" and "ece" need nothing here. Never a different job.
+SEARCH_WORDS = {
+    "practical-nursing": "practical nursing infirmière auxiliaire infirmier auxiliaire soins infirmiers auxiliaires",
+    "electrician": "electrical électricité 309A",
+    "personal-support-worker": "préposés aux services de soutien préposé aux bénéficiaires",
+    "early-childhood-educator": "early childhood education éducation de la petite enfance EPE",
+    "paramedic": "paramedicine soins paramédicaux ambulanciers",
+    "plumber": "plumbing plomberie 306A",
+    "welder": "welding soudage soudure 456A",
+    "automotive-technician": "automotive mechanic mécanique automobile 310S",
+    "dental-hygienist": "dental hygiene hygiène dentaire",
+    "social-service-worker": "social service work techniques de travail social",
+    "software-developer": "programmer programming programmation développement de logiciels",
+    "police-officer": "policing policier policière",
+}
+
+
+def search_index():
+    """Every career page for the site search, A to Z in English: [English title, French title, address, other words]."""
+    french = i18n.load("fr")
+    titles = [("Registered practical nurse", "practical-nursing"), ("Construction and maintenance electrician", "electrician")]
+    titles += [(c["title"], c["id"]) for c in cp.careers()]
+    return sorted(([en, french[en], f"{CAREERS}{cid}/", SEARCH_WORDS[cid]] for en, cid in titles), key=lambda row: az(row[0]))
+
+
 def az(text):
     """A to Z without accents, so "École" sorts under E."""
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
