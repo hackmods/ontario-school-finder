@@ -46,7 +46,7 @@
       {% for k in headline %}<div class="kpi"><div class="k">{{ _(k.label) }}</div><div class="v">{% if k.value is not none %}{{ k.value|num }}{{ pc }}{% else %}<span class="code">{{ k.code }}</span>{% endif %}</div><div class="d">{{ k.year_label|nobreak_years }} · {{ _("official") }}</div></div>{% endfor %}
     </div>
     <div class="map-shell" style="margin-top:16px">
-      <div class="map map-tall" data-map="board" aria-label="{{ _('Map of {board} schools', board=b.name) }}"></div>
+      <div class="map map-tall" data-map="board" role="group" aria-label="{{ _('Map of {board} schools', board=b.name) }}"></div>
       <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript.") }}</div></div>
     </div>
     <div class="legend" style="margin-top:12px"><ul class="legend-inline" style="gap:8px 20px">

@@ -91,7 +91,7 @@ for (const [lang, heading] of [["", "College and university programs"], ["/fr", 
     await page.goto(lang + "/search/?q=nursing");
     const box = page.locator("[data-ps-results]");
     await expect(box.locator("h2")).toHaveText(heading);
-    await expect(box.locator("h3")).toHaveCount(2);
+    await expect(box.locator("h3")).toHaveCount(3); // college programs, university subjects, undergraduate programs
     await box.locator("li a").first().click();
     await expect(page).toHaveURL(new RegExp(lang + PROGRAMS));
     await expect(page.locator("[data-pg-results] li").first()).toBeVisible();
