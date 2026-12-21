@@ -26,7 +26,8 @@ test("A misspelled word is corrected in plain sight, and nothing is ranked", asy
   await page.goto(PAGE + "?q=psycology");
   await expect(page.locator("[data-dg-note]")).toContainText("Showing results for “psychology”");
   const names = await page.locator("[data-dg-results] .t").allInnerTexts();
-  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base", ignorePunctuation: true })));
+  const plain = names.map((n) => n.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, " ").trim());
+  expect(plain).toEqual([...plain].sort());
   await expect(page.locator("main")).not.toContainText(/accepting applications|best|top \d/i);
 });
 
@@ -42,7 +43,7 @@ test("A university's page lists its programs with the date checked", async ({ pa
   await page.locator("details.data-table summary").click();
   await page.locator("details.data-table a", { hasText: "Trent University" }).first().click();
   const section = page.locator("#programs");
-  await expect(section).toContainText("Listed by the university when checked");
+  await expect(section).toContainText("Trent University listed on its website");
   await expect(section).toContainText("December 21, 2026");
   await expect(section.locator("a", { hasText: "Nursing" }).first()).toHaveAttribute("href", /trentu\.ca/);
 });

@@ -1633,7 +1633,7 @@ class Site:
     def ps_degrees_index(self) -> dict:
         """The university program search's list: only the schools publishing.json sets to "list", A to Z by name."""
         unis = [(uid, d) for uid, d in self.degrees.items() if d["programs"]]
-        rows = [(plain(p["name"]), i, p) for i, (_uid, d) in enumerate(unis) for p in d["programs"]]
+        rows = [(degree_programs.fold(p["name"]), i, p) for i, (_uid, d) in enumerate(unis) for p in d["programs"]]
         rows.sort(key=lambda r: (r[0], plain(self.ps[unis[r[1]][0]]["name"]), plain(r[2].get("credential") or "")))
         return {"unis": [{"id": uid, "n": self.ps[uid]["name"], "nf": self.ps[uid].get("name_fr"), "l": d["list_url"], "d": d["checked_on"],
                           "c": sorted({c["city"] for c in self.ps[uid]["campuses"] if c.get("city") and discoverable(c)})} for uid, d in unis],
