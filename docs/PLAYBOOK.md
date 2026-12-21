@@ -87,7 +87,7 @@ satisfaction_rate, graduation_rate}`; university `kpi_page`; board supervision (
 | International enrolment context | StatCan The Daily, 2026-10-01 (dq261001a) | `_ps_trends.html` | Paraphrased with a link |
 
 Link-only, never copied: ontariocolleges.ca, OUAC, CUDO, ONTransfer, Job Bank (see plan §G12). Waiting on the owner:
-CMHC rent (licence, J6), the 2026 tuition and OSAP change (J4), OUGS form-only site (J5).
+CMHC rent (licence, J6), OUGS form-only site (J5).
 
 Refresh calendar: each September re-run `scripts/ps_statcan_members.py` (tuition flips from preliminary; new earnings
 cohorts); each December update `year` in `STATCAN_RAIS_RESOURCES` when the next RAIS year is out (the build stops if the
