@@ -138,11 +138,15 @@ const ro = "ResizeObserver" in window ? new ResizeObserver((es) => es.forEach((e
 function fadeEdges(el) {
   if (seen.has(el)) return;
   seen.add(el);
-  const keepLeft = !!el.querySelector(".sticky");
+  const keepLeft = !!el.querySelector(".sticky"), table = el.matches(".table-wrap") && !el.hasAttribute("tabindex");
+  const name = table && (qs("caption", el) || qs("h2, h3", el.closest("section, .card, details") || el))?.textContent.trim();
   el._fade = () => {
     const max = el.scrollWidth - el.clientWidth;
     el.classList.toggle("fade-l", !keepLeft && max > 2 && el.scrollLeft > 2);
     el.classList.toggle("fade-r", max > 2 && el.scrollLeft < max - 2);
+    if (!table) return; // a table that scrolls has to be reachable by keyboard; one that fits must not be a stop
+    if (max > 2) { el.tabIndex = 0; if (name) { el.setAttribute("role", "region"); el.setAttribute("aria-label", name); } }
+    else for (const a of ["tabindex", "role", "aria-label"]) el.removeAttribute(a);
   };
   el.addEventListener("scroll", el._fade, { passive: true });
   ro?.observe(el);
