@@ -72,7 +72,7 @@ const COLLEGES = {
     source: "https://flemingcollege.ca/programs/a-z", least: 40, delay: 5000,
     list: `return all("div[data-filterable][data-guid]").map((e) => e.getAttribute("data-guid"))`,
     rows: `return all(".ProgramIntakes .tab-pane").map((r) => { const f = (k) => t(all("p.title-text", r).find((x) => t(x) === k)?.nextElementSibling); return { name: t(d.querySelector("h1:not(.visually-hidden)")), credential: f("Credential"), campus: f("Location").replace(/ Campus$/, ""), code: f("Program Code"), url: "", term: t(r.querySelector("h5")), status: f("Domestic Availability") }; })`,
-    skip: /^(not available|start an apprenticeship)$/i, // the first is never explained, and the second is another route
+    skip: /^(not available$|start an apprenticeship|internal application)/i, // never explained; another route; for Fleming's own students only
   },
   "sheridan-college": { skip: /^not available$/i, // not explained by the college
     source: "https://www.sheridancollege.ca/programs", least: 80,
@@ -127,7 +127,7 @@ export function tidy(college, rows, base) {
 }
 
 async function read(id, page, today) {
-  const c = COLLEGES[id], go = await reader(c.delay || 2000); let pages, rows = [], silent = 0;
+  const c = COLLEGES[id], go = await reader(c.delay || 2000); let pages, rows = [], silent = 0; const unknown = new Set();
   if (c.maps) { pages = []; for (const m of c.maps) { const r = await go(m); if (!r.ok) throw Error(`${m} answered ${r.status}`); pages.push(...[...r.html.matchAll(/<loc>\s*([^<\s]+)/g)].map((x) => x[1]).filter((u) => c.program.test(u))); } pages = pages.map((u) => u + (c.suffix || "")); }
   else if (c.list) { const r = await go(c.source); pages = (await parse(page, c.list, r.html)).map((h) => new URL(h, r.url).href); }
   else pages = c.pages ? c.pages(+today.slice(0, 4) + (today.slice(5) > "10-31" ? 1 : 0)) : [c.source];
@@ -137,10 +137,13 @@ async function read(id, page, today) {
   for (const url of pages) {
     const r = await go(url);
     if (!r.ok) { if (single || r.status >= 500) throw Error(`${url} answered ${r.status}`); silent++; continue; }
-    const found = tidy(c, await parse(page, c.rows, r.html), single ? r.url : url.replace(new RegExp((c.suffix || "$^") + "$"), ""));
+    let found = [];
+    try { found = tidy(c, await parse(page, c.rows, r.html), single ? r.url : url.replace(new RegExp((c.suffix || "$^") + "$"), "")); }
+    catch (e) { if (!/a status we don't know/.test(e.message)) throw e; unknown.add(e.message); }
     if (!found.length) silent++;
     rows.push(...found);
   }
+  if (unknown.size) throw Error([...unknown].join("; "));
   const programs = new Set(rows.map((r) => r.name + "|" + r.credential)).size;
   if (programs < c.least) throw Error(`only ${programs} programs with a status (expected ${c.least} or more): has the page changed?`);
   return { id, source: c.source, read: today, applicants: c.applicants || "domestic", pages: pages.length, pages_without_status: silent, rows: rows.sort((a, b) => a.name.localeCompare(b.name) || (a.term || "").localeCompare(b.term || "") || a.url.localeCompare(b.url)) };
