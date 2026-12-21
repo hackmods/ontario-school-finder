@@ -1,0 +1,26 @@
+# On the 1st: opens an issue when the dated program statuses were last read more than 35 days ago.
+name: Program statuses due
+on:
+  schedule:
+    - cron: "40 11 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Program statuses are due for a monthly check
+        run: |
+          read_on=$(node scripts/status-age.mjs)
+          echo "Oldest status read: $read_on"
+          if [ "$(date -d "$read_on" +%s)" -gt "$(date -d '35 days ago' +%s)" ]; then exit 0; fi
+          open=$(gh issue list --state open --limit 200 --json title --jq "map(select(.title == \"$TITLE\")) | length")
+          if [ "$open" = "0" ]; then
+            gh issue create --title "$TITLE" --body "The oldest program status on the site was read on $read_on. The site keeps showing it with that date. The steps are in docs/PLAYBOOK.md under \"Monthly program statuses\"."
+          fi

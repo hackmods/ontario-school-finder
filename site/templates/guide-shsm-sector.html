@@ -44,7 +44,7 @@
   </div>
   <div>
     <div class="map-shell">
-      <div class="map" data-map="shsm" aria-label="{{ _('Map of schools on the {sector} SHSM list', sector=sector.name) }}"></div>
+      <div class="map" data-map="shsm" role="group" aria-label="{{ _('Map of schools on the {sector} SHSM list', sector=sector.name) }}"></div>
       <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript. The list below works without it.") }}</div></div>
     </div>
     {% if no_page or no_pin %}<p class="small muted" style="margin:6px 0 0">{{ _("1 school on the list has no pin on the map.") if no_page + no_pin == 1 else _("{n} schools on the list have no pin on the map.", n=no_page + no_pin) }}</p>{% endif %}

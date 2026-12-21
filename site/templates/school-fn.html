@@ -105,7 +105,7 @@
       <div class="kpi"><div class="k">{{ _("Nearest other school") }}</div><div class="v">{% if s.nearby %}{{ s.nearby[0].km|num(1) }} <small>{{ _("km") }}</small>{% else %}—{% endif %}</div><div class="d">{{ _("Straight line, {from_where}", from_where=from_where) }}</div></div>
     </div>
     <div class="map-shell" style="margin-top:16px">
-      <div class="map" data-map="school" aria-label="{{ _('Map of {name} and nearby schools', name=s.name) }}"></div>
+      <div class="map" data-map="school" role="group" aria-label="{{ _('Map of {name} and nearby schools', name=s.name) }}"></div>
       <div class="map-fallback" data-map-fallback><div>{{ icon("map", "card-ic") }}{{ _h('Map loads with JavaScript. <a href="{url}" rel="noopener">View this area on OpenStreetMap</a>.', url="https://www.openstreetmap.org/#map=" ~ (16 if v.pinned else 12) ~ "/" ~ s.lat ~ "/" ~ s.lon) }}</div></div>
     </div>
     <div class="legend" style="margin-top:12px">

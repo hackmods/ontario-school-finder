@@ -150,7 +150,7 @@
       </div>
       <div>
         <h2>{{ _("About") }}</h2>
-        <ul><li><a href="{{ u('/about/') }}">{{ _("About this site") }}</a></li><li><a href="{{ u('/about/') }}#privacy">{{ _("Privacy") }}</a></li>{% if contact_email %}<li><a href="{{ u('/about/') }}#contact">{{ _("Contact") }}</a></li>{% endif %}{% if support_url %}<li><a href="{{ u('/about/') }}#support">{{ _("Support the site") }}</a></li>{% endif %}<li><button class="theme-btn" type="button" data-theme-toggle>{{ icon("sun") }}<span>{{ _("Theme: auto") }}</span></button></li></ul>
+        <ul><li><a href="{{ u('/about/') }}">{{ _("About this site") }}</a></li><li><a href="{{ u('/privacy/') }}">{{ _("Privacy") }}</a></li><li><a href="{{ u('/accessibility/') }}">{{ _("Accessibility") }}</a></li><li><a href="{{ u('/terms/') }}">{{ _("Terms of use") }}</a></li>{% if contact_email %}<li><a href="{{ u('/about/') }}#contact">{{ _("Contact") }}</a></li>{% endif %}{% if support_url %}<li><a href="{{ u('/about/') }}#support">{{ _("Support the site") }}</a></li>{% endif %}<li><button class="theme-btn" type="button" data-theme-toggle>{{ icon("sun") }}<span>{{ _("Theme: auto") }}</span></button></li></ul>
       </div>
     </div>
     <div class="footer-legal">

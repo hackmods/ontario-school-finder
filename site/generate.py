@@ -25,7 +25,7 @@ import sys
 import time
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -137,6 +137,7 @@ STATIC = HERE / "static"
 SITE_URL = os.environ.get("SITE_URL", "https://ontarioschoolfinder.ca").rstrip("/")
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()  # set by the site owner; never stored in the repo
 REPO_URL = (os.environ.get("REPO_URL", "").strip() or "https://github.com/hackmods/ontario-school-finder").rstrip("/")
+POLICY_DATE = "2026-12-21"  # when the privacy, accessibility or terms page last changed
 # GitHub issue form; corrections.js adds the school's page and a title when the visitor came from a school
 CORRECTIONS_URL = os.environ.get("CORRECTIONS_URL", "").strip() or f"{REPO_URL}/issues/new?template=data-correction.yml"
 # An optional tip jar: a plain link (no widget, no third-party script), so the privacy promise holds
@@ -2057,6 +2058,12 @@ class Site:
                     description=_("Sources, licences, definitions, how withheld values are handled and how map areas are drawn."))
         self.render("about/index.html", "about.html", title=_("About"), page_kind="about", operator=_(OPERATOR), contact_email=CONTACT_EMAIL,
                     description=_("Why Ontario School Finder exists, who runs it, why it's free and how it protects your privacy."))
+        for page, title, desc in [
+            ("privacy", _("Privacy"), _("No accounts, no tracking and no ads: what Ontario School Finder keeps, and what stays in your browser.")),
+            ("accessibility", _("Accessibility"), _("What we check, what we haven’t checked yet, and how to report an accessibility problem on Ontario School Finder.")),
+            ("terms", _("Terms of use"), _("How you can use Ontario School Finder and its data, and what to check before you rely on a fact.")),
+        ]:
+            self.render(f"{page}/index.html", f"{page}.html", title=title, page_kind="policy", description=desc, contact_email=CONTACT_EMAIL, policy_date=human_date(POLICY_DATE))
         self.render("corrections/index.html", "corrections.html", title=_("Report a correction"), page_kind="corrections",
                     contact_email=CONTACT_EMAIL, corrections_url=CORRECTIONS_URL)
         downloads = []
@@ -2110,7 +2117,7 @@ class Site:
     # ------------------------------------------------------------------
     def extras(self) -> None:
         sections = {
-            "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/glossary/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
+            "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/privacy/", "/accessibility/", "/terms/", "/glossary/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
                       "/first-nation-schools/", "/for-first-nations/"] + [f"/guides/{slug}/" for slug in getattr(self, "guide_slugs", [])],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
@@ -2151,6 +2158,12 @@ class Site:
         keep_out = [f"{p}{tool}/?" for p in ("", "/fr") for tool in ("/compare", "/corrections", "/search")]
         robots = ["User-agent: *", "Allow: /", *(f"Disallow: {d}" for d in keep_out), f"Sitemap: {SITE_URL}/sitemap.xml", ""]
         (DIST / "robots.txt").write_text("\n".join(robots), encoding="utf-8", newline="\n")  # LF on Windows too
+        # How to report a security problem (RFC 9116). It expires after 11 months, so a site nobody maintains says so.
+        (DIST / ".well-known").mkdir(exist_ok=True)
+        expires = (datetime.now(timezone.utc) + timedelta(days=335)).strftime("%Y-%m-%dT00:00:00Z")
+        (DIST / ".well-known" / "security.txt").write_text("\n".join([
+            f"Contact: mailto:{CONTACT_EMAIL}" if CONTACT_EMAIL else f"Contact: {REPO_URL}/issues", f"Expires: {expires}",
+            "Preferred-Languages: en, fr", f"Canonical: {SITE_URL}/.well-known/security.txt", ""]), encoding="utf-8", newline="\n")
         if INDEXNOW_KEY:
             # IndexNow asks for the key as a text file at the site root; scripts/indexnow.mjs reads it back before pinging
             (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")

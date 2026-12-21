@@ -59,7 +59,7 @@
   </div>
   <div>
     <div class="map-shell">
-      <div class="map" data-map="ps-index" aria-label="{{ _('Map of the campuses of Ontario’s public colleges and universities') }}"></div>
+      <div class="map" data-map="ps-index" role="group" aria-label="{{ _('Map of the campuses of Ontario’s public colleges and universities') }}"></div>
       <div class="map-fallback" data-map-fallback><div>{{ _("Map loads with JavaScript.") }}</div></div>
     </div>
     <p class="small muted" style="margin:6px 0 0">{{ _("{pins} of {n} campuses are on the map, each placed from its street address. Tap one to open its college or university. The others are listed on their institution’s page.", pins=n_pins, n=n_campuses) }}</p>

@@ -4,7 +4,7 @@
 <h1 class="visually-hidden">{{ _("Map of Ontario schools") }}</h1>
 <div class="map-shell map-page" style="border-radius:0;border:0">
   <div class="map-stage">
-    <div class="map map-full" data-map="explore" aria-label="{{ _('Map of all Ontario publicly funded schools') }}"></div>
+    <div class="map map-full" data-map="explore" role="group" aria-label="{{ _('Map of all Ontario publicly funded schools') }}"></div>
     <div class="map-fallback" data-map-fallback><div>{{ _h('The map needs JavaScript. Browse by <a href="{boards}">board</a> or <a href="{areas}">postal area</a> instead.', boards=u("/boards/"), areas=u("/areas/")) }}</div></div>
   </div>
   {#- Phones: the filters sit above the map and the legend below it (see .map-page in app.css), so a tap on a
