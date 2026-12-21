@@ -5,6 +5,7 @@
 .pathway .card h2 { font-size: 1.32rem; }
 .pathway .card .eyebrow + h2 { margin-top: 8px; }
 .pathway .card a:not(.btn) svg { width: 1em; height: 1em; vertical-align: middle; }
+.pathway :is(h2, a) > svg { vertical-align: -.2em; }
 .pathway .ps-record > div { grid-template-columns: minmax(0,1fr) auto; gap: 16px; }
 .pathway .ps-record dd { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
 .pathway .btn { white-space: normal; }

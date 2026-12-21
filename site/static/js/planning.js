@@ -117,6 +117,25 @@ function fillReport() {
   return ordered;
 }
 
+// Phones start with the ten nearest dates; the rest wait behind a button (and always print).
+let showAll = false;
+function shorten() {
+  const rest = [...calendar.children].slice(10);
+  if (showAll || rest.length < 3 || !matchMedia("(max-width: 640px)").matches) return;
+  for (const card of rest) card.classList.add("over-limit");
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "btn btn-sm limit-more";
+  more.textContent = t("Show all {n}", { n: selected.length });
+  more.addEventListener("click", () => {
+    showAll = true;
+    for (const card of rest) card.classList.remove("over-limit");
+    more.remove();
+    qs("a", rest[0])?.focus();
+  });
+  calendar.append(more);
+}
+
 function refresh() {
   lastDay = today();
   if (calendar) {
@@ -134,6 +153,7 @@ function refresh() {
     selected = offering === null ? [] : cards.filter((card) => matches(card, type, school.value) &&
       (!offering || applies(card, offering.dataset.term, offering.dataset.groups)));
     calendar.replaceChildren(...selected.map((card) => card.cloneNode(true)));
+    shorten();
     qs("#dates-empty").hidden = selected.length > 0;
     qs("[data-central-only]").hidden = !school.value || !selected.length || selected.some((card) => card.dataset.school);
     printDates.hidden = !selected.length;

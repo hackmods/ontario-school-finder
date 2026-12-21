@@ -48,6 +48,14 @@ test("the college search filters fill every row they start", async ({ page }) =>
   }
 });
 
+test("no icon is drawn larger than the text around it needs", async ({ page }) => {
+  for (const path of ["/", "/postsecondary/", "/postsecondary/careers/", "/postsecondary/careers/dental-hygienist/", "/postsecondary/other-pathways/", "/postsecondary/other-pathways/indigenous-institutes/", "/college/niagara-college/", "/school/000078/"]) {
+    await page.goto(path);
+    const big = await page.locator('svg[viewBox="0 0 24 24"]').evaluateAll((all) => all.filter((s) => s.getBoundingClientRect().width > 48).length);
+    expect(big, path).toBe(0);
+  }
+});
+
 test.describe("phones", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   for (const path of ["/postsecondary/research/", "/colleges-universities/", "/postsecondary/supports/", "/postsecondary/international/", "/university/university-of-toronto/", "/college/niagara-college/"]) {
@@ -56,6 +64,15 @@ test.describe("phones", () => {
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(10_000);
     });
   }
+  test("the dates page starts with ten dates, and a filter or the button reaches the rest", async ({ page }) => {
+    await page.goto("/postsecondary/dates/");
+    const dates = page.locator("[data-dates-list] [data-event]:visible");
+    await expect(dates).toHaveCount(10);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(10_000);
+    const all = Number((await page.locator(".limit-more").textContent()).match(/\d+/)[0]);
+    await page.locator(".limit-more").click();
+    await expect(dates).toHaveCount(all);
+  });
   for (const lang of ["", "/fr"]) {
     test("every college and university profile is under 10,000 px " + (lang || "en"), async ({ page }) => {
       test.setTimeout(150_000);
