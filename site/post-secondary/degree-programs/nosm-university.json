@@ -1,0 +1,13 @@
+{
+ "id": "nosm-university",
+ "reason": null,
+ "list_url": "https://www.nosm.ca/education/",
+ "read": "2026-12-21",
+ "checked_on": "2026-12-21",
+ "read_by": "agent (first reader, 2026-12-21)",
+ "checked_by": "agent (second reader, 2026-12-21)",
+ "programs": [
+  {"name":"MD Program","credential":"Doctor of Medicine (MD)","url":"https://www.nosm.ca/education/md-program/","lang":"en"},
+  {"name":"Physician Assistant Program","credential":"BScPA","url":"https://www.nosm.ca/education/physician-assistant-program/","lang":"en"}
+ ]
+}

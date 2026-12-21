@@ -1,0 +1,14 @@
+{
+ "id": "universite-de-hearst",
+ "reason": null,
+ "list_url": "https://uhearst.ca/programmes/nos-programmes-detudes/",
+ "read": "2026-12-21",
+ "checked_on": "2026-12-21",
+ "read_by": "agent (first reader, 2026-12-21)",
+ "checked_by": "agent (second reader, 2026-12-21)",
+ "programs": [
+  {"name":"Baccalauréat en administration des affaires et gestion","name_fr":"Baccalauréat en administration des affaires et gestion","credential":"B.A.A.","url":"https://uhearst.ca/programmes/administration-des-affaires-et-gestion/","lang":"fr"},
+  {"name":"Sciences humaines et sociales interdisciplinaires","name_fr":"Sciences humaines et sociales interdisciplinaires","credential":"Baccalauréat ès arts","url":"https://uhearst.ca/programmes/sciences-humaines-et-sociales-interdisciplinaires/","lang":"fr"},
+  {"name":"Baccalauréat en psychologie","name_fr":"Baccalauréat en psychologie","credential":"Baccalauréat ès arts","url":"https://uhearst.ca/programmes/psychologie/","lang":"fr"}
+ ]
+}

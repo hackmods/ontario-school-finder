@@ -18,7 +18,7 @@ MODES = ("list", "link")
 # the two readings that found no list say why; the page tells the reader the same thing
 REASONS = ("refused", "no-list", "terms")
 # a university whose program pages live on a second domain of its own
-OTHER_HOSTS = {"toronto-metropolitan-university": ("torontomu.ca", "ryerson.ca"), "universite-de-l-ontario-francais": ("uontario.ca",)}
+OTHER_HOSTS = {"toronto-metropolitan-university": ("torontomu.ca", "ryerson.ca"), "universite-de-l-ontario-francais": ("uontario.ca", "uof.ca")}
 
 # This site's own grouping, by words in the program's name (English | French). A program can be in several groups or none.
 AREAS = (
