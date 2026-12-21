@@ -57,7 +57,7 @@ const todo = jobs.filter((j) => !existsSync(j.src));
 console.log(`${jobs.length} share pictures, ${todo.length} to draw`);
 
 if (todo.length) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}); // as in playwright.config.js
   let next = 0;
   let done = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {

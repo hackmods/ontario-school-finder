@@ -147,7 +147,7 @@ const ONE_OF_EACH = [
 ];
 test("every page, header and footer share one column at every width", async ({ playwright, baseURL }) => {
   test.setTimeout(120_000);
-  const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
+  const browser = await playwright.chromium.launch({ ...(process.env.PW_CHROME && { executablePath: process.env.PW_CHROME }), ignoreDefaultArgs: ["--hide-scrollbars"] });
   try {
     const page = await (await browser.newContext({ baseURL, serviceWorkers: "block" })).newPage();
     await page.route("https://**", (r) => r.abort());
