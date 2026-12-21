@@ -35,7 +35,7 @@
 {% set heading = _("Ministry full-time fall headcount, {year}", year=year) if college else _("Ministry fall headcount, {year}", year=year) %}
 <div class="table-wrap"><table class="ps-campuses">
   <thead><tr><th scope="col">{{ _("Campus") }}</th><th scope="col">{{ _("Address") }}</th><th scope="col" class="n">{{ heading|nobreak_years }}</th></tr></thead>
-  <tbody>
+  <tbody data-phone-limit="5">
   {% for c in sites %}
     <tr{% if c.status != "open" %} class="muted"{% endif %}>
       <th scope="row">{{ c.name }}
@@ -112,7 +112,7 @@
       <div class="card ps-fields" id="program-fields">
         <h3 style="font-size:1rem">{{ _("What the programs cover") }}</h3>
         <p class="small muted" style="margin:0 0 8px">{{ _("Share of approved programs, by field of study (the first two digits of each program’s Classification of Instructional Programs code). A count of programs, not of students; A to Z.") }} <a class="ref" href="#src-{{ programs.source_id }}">{{ _("source") }}</a> <a class="ref" href="#src-{{ programs.titles_source_id }}">{{ _("field titles") }}</a></p>
-        <ul class="ps-fieldmix">{% for f in programs.fields %}
+        <ul class="ps-fieldmix" data-phone-limit="6">{% for f in programs.fields %}
           <li><span class="l">{{ f.label|wbr_slash }}</span>{{ bar(f.pct, none) }}<span class="n tnum"><span class="visually-hidden">{{ _("Programs") }}: </span>{{ f.n|num }} <span class="muted">{{ sh(f.pct) }}<span class="visually-hidden"> {{ _("Share of approved programs") }}</span></span></span></li>{% endfor %}
         </ul>
       </div>
@@ -121,7 +121,7 @@
         {% for g in programs.groups %}
         <details class="card ps-cred"{{ " open" if loop.first }} id="programs-{{ g.slug }}">
           <summary>{{ g.label }} · {{ _("1 program") if g.n == 1 else _("{n} programs", n=g.n|num) }}</summary>
-          <ul class="ps-prog-list">{% for p in g.programs %}<li>{% if p.approval_id %}<a class="t" href="{{ u('/colleges-universities/programs/' ~ p.approval_id ~ '/') }}">{{ p.title }}</a>{% else %}<span class="t">{{ p.title }}</span>{% endif %} <span class="f muted">{{ p.field }}</span></li>{% endfor %}</ul>
+          <ul class="ps-prog-list" data-phone-limit="10">{% for p in g.programs %}<li>{% if p.approval_id %}<a class="t" href="{{ u('/colleges-universities/programs/' ~ p.approval_id ~ '/') }}">{{ p.title }}</a>{% else %}<span class="t">{{ p.title }}</span>{% endif %} <span class="f muted">{{ p.field }}</span></li>{% endfor %}</ul>
         </details>
         {% endfor %}
       </div>
