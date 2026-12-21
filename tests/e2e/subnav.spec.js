@@ -16,6 +16,11 @@ test.describe("phone, 375 px", () => {
         await page.goto(lang + path);
         await noSmooth(page);
         const r = await page.evaluate(async () => {
+          // long tables fold after loading, so wait for the page's height to settle before finding its middle
+          for (let last = 0, same = 0; same < 3; last = document.documentElement.scrollHeight) {
+            await new Promise((res) => setTimeout(res, 100));
+            same = document.documentElement.scrollHeight === last ? same + 1 : 0;
+          }
           scrollTo(0, document.documentElement.scrollHeight * 0.5);
           await new Promise((res) => setTimeout(res, 200));
           const bar = document.querySelector("nav.subnav").getBoundingClientRect();
