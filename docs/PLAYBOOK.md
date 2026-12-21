@@ -180,3 +180,14 @@ add a fixture pytest (changed columns → `SchemaChanged`; `x`/`..`/`F` → `Non
 | `scripts/check_counts.py` | Page counts match records (run by `check.sh`) |
 | `scripts/check-school-links.mjs`, `check-board-links.mjs` | Source links still answer |
 | `scripts/program_match_dry_run.py` | Try a program-matching change before building |
+
+## 8. Undergraduate program lists
+
+Each university has one file in `site/post-secondary/degree-programs/`. A school whose list couldn't be read twice has a `reason` and no programs, and the site links to its list instead.
+
+1. Two readers each write one JSON file per university from its own website, without seeing the other's: `{"id", "list_url", "status": "complete", "programs": [{"name", "credential", "url", "lang"}]}`. Obey robots.txt, wait 2 seconds between requests, and stop at a refusal.
+2. `node scripts/merge-degree-lists.mjs <first> <second> <resolved.json> --show` prints every difference. Settle each with a third look at the page and record it in `resolved.json` with a `why`. The script's header explains the keys.
+3. Run it again with `--write`. It writes only when nothing is left to settle.
+4. `pytest pipeline/tests/test_degree_programs.py` checks the shape, the hosts and the removal switch. Then open five random programs per university.
+
+**When a school asks to be removed**, change its word to `link` in `site/post-secondary/publishing.json`, rebuild and publish, then record it in [permissions.md](permissions.md).
