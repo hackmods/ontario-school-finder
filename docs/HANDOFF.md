@@ -35,6 +35,8 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 - GitHub emails the owner when an uptime check fails. Scheduled jobs stop after 60 days without a commit to the repository; GitHub sends a notice and one click restarts them.
 - No one has tested the site with a screen reader. When someone does, update `/accessibility/`.
 
+**Step 4, layout.** To fold a new long section on phones, add `data-fold` to it, `data-phone-limit="12"` to a list, or `data-phone-closed` to an open `details`.
+
 ## Audit 3 (December 18, 2026)
 
 The [plan](plans/audit-3-plan-2026-12-18.md) records what the audit got wrong, the owner's decisions and every item's place.
