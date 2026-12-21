@@ -1,6 +1,7 @@
 // The post-secondary shortlist lives in this browser's local storage.
 import { dataUrl, LANG, qs, qsa, t, u } from "./lib.js";
 
+import { statusLine } from "./ps-programs.js";
 import { STORAGE_KEY, VERSION, readSaved } from "./ps-storage.js";
 
 const list = qs("[data-ps-list]");
@@ -76,6 +77,7 @@ function renderItem(item) {
     status.textContent = " · " + (entry?.retired ? t("Retired listing") : t("Listing unavailable"));
     description.append(status);
   }
+  const intake = !entry?.retired && entry?.statuses ? statusLine(entry.statuses, entry.checked) : "";
   if (source) {
     const official = document.createElement("a");
     official.className = "small";
@@ -120,6 +122,12 @@ function renderItem(item) {
       link.textContent = t("Admissions");
       description.append(" · ", link);
     }
+  }
+  if (intake) {
+    const line = document.createElement("span");
+    line.className = "small ps-choice-status";
+    line.textContent = intake;
+    description.append(line);
   }
   description.className = "main";
   li.append(description, remove);

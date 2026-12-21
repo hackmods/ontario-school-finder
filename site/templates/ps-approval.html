@@ -38,6 +38,7 @@
       <div><dt>{{ _("Ministry code") }}</dt><dd>{{ p.mtcu or _("Not published") }}</dd></div>
     </dl>
   </div>
+  {% if intake_status %}{% include "_ps-status.html" %}{% endif %}
   {% if career %}<p><a href="{{ u(career.path) }}">{{ _("Explore careers") }} · {{ career.title }}</a></p>{% endif %}
   {% if earn %}
   <div data-outcome="earnings" style="margin-bottom:28px">
@@ -61,3 +62,4 @@
 {% endif %}
 </div></section>
 {% endblock %}
+{% block scripts %}{% if intake_status %}<script type="module" src="{{ asset('js/college-status.js') }}"></script>{% endif %}{% endblock %}

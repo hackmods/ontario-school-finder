@@ -25,6 +25,10 @@
       <label for="pg-field">{{ _("Field of study") }}</label>
       <select id="pg-field" data-pg-field><option value="">{{ _("All fields") }}</option>{% for g in fields %}<option value="{{ g.code }}">{{ g.title }}</option>{% endfor %}</select>
     </div>
+    {% if status_colleges %}<div class="pg-field">
+      <label for="pg-intake">{{ _("Status") }}</label>
+      <select id="pg-intake" data-pg-intake><option value="">{{ _("Any status") }}</option>{% for s in (_("Open"), _("Waitlisted"), _("Opening soon"), _("Closed"), _("Suspended")) %}<option value="{{ loop.index0 }}">{{ s }}</option>{% endfor %}</select>
+    </div>{% endif %}
     <div class="pg-field">
       <label for="pg-sort">{{ _("Sort") }}</label>
       <select id="pg-sort" data-pg-sort><option value="az">{{ _("A to Z") }}</option><option value="near">{{ _("Nearest") }}</option></select>
@@ -36,6 +40,7 @@
   <p role="status" class="small" style="margin:0 0 12px" data-pg-note hidden></p>
   <ul class="tiles pg-results" data-pg-results></ul>
   <p><button type="button" class="btn" data-pg-more hidden>{{ _("Show more") }}</button></p>
+  {% if status_colleges %}<p class="small muted">{{ _("Statuses come from the websites of {n} colleges, read about once a month: {names}. A program with no status here can still be open.", n=status_colleges|length, names=status_colleges|join(", ")) }}</p>{% endif %}
   <h2 style="font-size:1.2rem;margin-top:28px">{{ _("Other ways to look") }}</h2>
   <ul class="jump">
     <li><a class="chip" href="{{ u('/postsecondary/universities/programs/') }}">{{ _("Search university programs") }}</a></li>

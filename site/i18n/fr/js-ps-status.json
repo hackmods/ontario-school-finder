@@ -1,0 +1,11 @@
+{
+  "_about": "Fragment for the monthly college intake statuses (2026-12-21). Machine translation, unreviewed.",
+  "Open": "Ouvert",
+  "Waitlisted": "Liste d’attente",
+  "Opening soon": "Ouverture prochaine",
+  "Closed": "Fermé",
+  "Suspended": "Suspendu",
+  "Only programs whose college publishes a status are shown.": "Seuls les programmes dont le collège publie un état sont affichés.",
+  "{when}: {status}": "{when} : {status}",
+  "as of {date}": "en date du {date}"
+}

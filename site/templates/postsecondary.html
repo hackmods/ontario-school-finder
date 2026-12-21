@@ -127,6 +127,17 @@
       </div>
     </div>
     <p class="small muted" style="margin:10px 0 0">{{ _h('The title is the program’s name in the Ministry’s list, in the college’s own language; the small label is the program’s field of study. Programs for credit only; basic-skills programs without a credential are left out. <a href="{url}">Search the programs of every college</a>.', url=u('/colleges-universities/programs/')) }}</p>
+    {% if college_status %}
+    <details class="card" id="program-status" style="margin-top:20px" data-college-status>
+      <summary>{{ _("Status by start date, from the college’s website") }} · {{ _("{n} programs", n=college_status.programs|length|num) }}</summary>
+      <p class="small">{{ _("As of {date}. It may have changed since.", date=college_status.read|long_date) }} {{ _("The college shows one status for all applicants.") if college_status.everyone else _("For Canadian applicants. International applicants can have a different status.") }} {{ _("The names are the college’s own. A program that isn’t here can still be open.") }} <a href="{{ college_status.source }}" rel="noopener">{{ _("See the college’s list") }}</a></p>
+      <p class="small" data-status-over hidden>{{ _("These start dates have passed. Check the college’s page.") }}</p>
+      <div class="table-wrap"><table class="mini">
+        <thead><tr><th scope="col">{{ _("Program") }}</th><th scope="col">{{ _("Status") }}</th></tr></thead>
+        <tbody>{% for p in college_status.programs %}<tr><th scope="row"><a href="{{ p.url }}" rel="noopener">{{ p.name }}</a></th><td>{% for x in p.lines %}<span class="ps-status-line"{% if x.term %} data-starts="{{ x.term }}"{% endif %}>{{ x.when }}{% if x.campus %} · {{ x.campus }}{% endif %}: <strong>{{ x.word }}</strong></span>{% endfor %}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+    {% endif %}
     {% if partners %}{{ prof.partner_card(partners, true, subjects_year, subjects_source) }}{% endif %}
   </div>
 </section>
@@ -548,4 +559,4 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}{% if trend_view %}<script type="module" src="{{ asset('js/ps-trends.js') }}"></script>{% endif %}{% if map %}<script type="module" src="{{ asset('js/area.js') }}"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if college_status %}<script type="module" src="{{ asset('js/college-status.js') }}"></script>{% endif %}{% if trend_view %}<script type="module" src="{{ asset('js/ps-trends.js') }}"></script>{% endif %}{% if map %}<script type="module" src="{{ asset('js/area.js') }}"></script>{% endif %}{% endblock %}

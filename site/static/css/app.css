@@ -1963,3 +1963,7 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 
 /* university program search */
 @media (min-width: 1000px) { .pg-form.dg-form { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); } }
+
+/* Intake statuses from colleges' own sites (docs/DECISIONS.md, December 21, 2026) */
+.ps-status-line, .pg-intake, .ps-choice-status { display: block; }
+.pg-intake { color: var(--ink); font-weight: 600; }

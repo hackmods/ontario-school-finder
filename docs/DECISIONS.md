@@ -1023,3 +1023,13 @@ Keep short topic labels in the two directories and full service names on the des
 - **Restrictive terms: list now, ask after.** The owner decided this on December 21, 2026, as with school board boundaries. [permissions.md](permissions.md) logs each school's terms and [outreach.md](outreach.md) has the emails for the owner to send. Changing a school to `link` in `site/post-secondary/publishing.json` removes its rows from pages, search and saved data.
 - **Five universities are links only:** McMaster turns AI readers away; Brock, Laurentian and Nipissing refuse automated reading; Ottawa's full catalogue refused both readers, so its list couldn't be confirmed.
 - **"Listed by the university when checked", never "accepting applications".** The areas are this site's own grouping, from words in the name, and say so.
+
+## College intake statuses, once a month · December 21, 2026
+
+- **The site shows intake statuses for colleges that publish them.** This replaces the December 18 rule to keep two reviewed intakes only (audit 3, D4), by the owner's decision. Those two keep their fuller records.
+- **A dated snapshot that never lapses with age.** Every status says the day it was read and links to the college's page. It goes only when its start month begins.
+- **A script reads them, not two people.** One reading a month of about 1,000 pages isn't work for two readers. Instead the script copies only the college's own word, stops at any word or layout it doesn't know, and is tested on saved pages.
+- **Matched only when certain.** A status sits on an approval's page only when the college's title and credential fit exactly one approval. Where a college names no credential, the title alone must be unique. Everything else shows only in the college's own list on its profile.
+- **Missing means nothing.** A program a college doesn't list is never called closed or suspended. "Not available" (Fleming, Sheridan) is left out because neither college explains it.
+- **Canadian applicants' status** is the one kept where a college shows two. Mohawk and St. Clair show one for everyone, and the page says so.
+- **Fifteen colleges keep a link.** Cambrian, Boréal, Georgian, Loyalist, Sault and St. Lawrence show no status for Canadian applicants on the pages checked, and Northern shows one for international applicants only. Lambton gives months without a year. Seneca loads its statuses from another company's address and La Cité from Google Sheets, so neither is read. Canadore turns AI readers away, Confederation, George Brown and Humber refuse automated reading, and Centennial's terms forbid scraping.
