@@ -47,7 +47,7 @@
   </tr></thead>
   <tbody>
   {% for r in fi %}
-    <tr data-filter-item="{{ r.name }}" data-filter-tags="{{ r.codes|join(' ') }}"><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
+    <tr data-filter-item="{{ r.name|board_words }}" data-filter-tags="{{ r.codes|join(' ') }}"><th scope="row" data-v="{{ r.name }}"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
       <td data-v="{{ r.start }}" data-label="{{ _('Immersion starts in') }}">{{ r.grades }}</td>
       <td data-label="{{ _('The board’s page') }}">{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.title or _("Board page") }}</a>{% else %}—{% endif %}</td>
       <td data-label="{{ _('Read on') }}">{{ r.verified|long_date or "—" }}</td></tr>
@@ -60,14 +60,14 @@
 <div class="fi-other" data-filter-group>
 <h3 id="no-grade">{{ _("Boards whose page gives no entry grade") }}</h3>
 <p style="max-width:72ch">{{ _("These boards’ pages were read, but either the board has no French Immersion program or its page does not say which grade it starts in. Ask the board.") }}</p>
-<div class="cols cols-tight">{% for b in fi_missing %}<a data-filter-item="{{ b.name }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div></div>
+<div class="cols cols-tight">{% for b in fi_missing %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div></div>
 {% endif %}
 
 {% if fi_not_collected %}
 <div class="fi-other" data-filter-group>
 <h3 id="not-read">{{ _("Boards not read yet") }}</h3>
 <p style="max-width:72ch">{{ _h('These boards’ websites refuse automated reading, and this site never works around that. Their pages need a person, or the board can <a href="{url}">send the link</a>.', url=u('/for-school-boards/') ~ '#send') }}</p>
-<div class="cols cols-tight">{% for b in fi_not_collected %}<a data-filter-item="{{ b.name }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div></div>
+<div class="cols cols-tight">{% for b in fi_not_collected %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div></div>
 {% endif %}
 
 </div></section>
