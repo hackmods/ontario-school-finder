@@ -188,6 +188,8 @@ test("careers fill the results page at every width", async ({ page }) => {
     await page.goto(lang + "/search/?q=" + (lang ? "plombier" : "plumber"));
     const row = page.locator(`[data-ps-results] a[href*="${CAREERS}"]`);
     await expect(row).toBeVisible();
+    const [card, whole] = await Promise.all([row.boundingBox(), page.locator("[data-ps-results]").boundingBox()]);
+    expect(whole.width - card.width, `${lang} ${width}`).toBeLessThan(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${lang} ${width}`).toBeLessThanOrEqual(0);
   }
 });

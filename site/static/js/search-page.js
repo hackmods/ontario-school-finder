@@ -128,8 +128,8 @@ function unknownBtn(n) {
   return showUnknownGrades ? (n === 1 ? t("Hide it") : t("Hide them")) : n === 1 ? t("Show it") : t("Show them");
 }
 
-// "nursing" or "welding diploma": the career pages, college programs and university subjects that match, loaded after the schools are on the
-// page. With no school to show they come before "No schools match"; with schools they are one line above them.
+// "nursing" or "welding diploma": the career pages, college programs and university subjects that match, loaded after the
+// schools are on the page. With no school to show they come before "No schools match"; with schools they are one line above them.
 let programsHTML = "";
 async function programResults(alone) {
   const { careers: work, programs: a, subjects: b, degrees: c } = await (await import("./ps-programs.js")).searchStudy(q);
@@ -155,7 +155,7 @@ async function programResults(alone) {
     const list = (items) => `<ul class="tiles pg-results">${items.map(([href, title, sub]) => `<li><a class="row-link" href="${esc(href)}"><span class="main"><span class="t">${esc(title)}</span><span class="s">${esc(sub)}</span></span></a></li>`).join("")}</ul>`;
     const fixed = a?.fixed || b?.fixed || c?.fixed || work?.fixed;
     const note = fixed ? `<p class="small muted">${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(fixed) })}</p>` : "";
-    programsHTML = `${note}${careers.length ? `<h2>${t("Careers")}</h2>${list(careers.map((x) => [u(x.href), x.title, t("Requirements, pay and related programs")]))}` : ""}
+    programsHTML = `${note}${careers.length ? `<h2>${t("Careers")}</h2><div class="career-hits">${careers.map((x) => `<a class="card row-link" href="${u(x.href)}"><span class="main"><span class="t">${esc(x.title)}</span><span class="s">${t("Requirements, pay and related programs")}</span></span><span class="chev">${icon("chev")}</span></a>`).join("")}</div>` : ""}
       ${programs ? `<h2>${t("College and university programs")}</h2>` : ""}
       ${colleges.length ? `<h3>${t("College programs")}</h3>${list(rows.map(([title, set]) => [u(`/colleges-universities/programs/?q=${encodeURIComponent(title)}`), title, set.size === 1 ? t("1 college approved to offer it") : t("{n} colleges approved to offer it", { n: num(set.size) })]))}
         <p><a class="btn" href="${all}">${colleges.length === 1 ? t("See the approved program") : t("See all {n} approved programs", { n: num(colleges.length) })}</a></p><p class="small muted">${t("Approved is not the same as offered. Check with the college.")}</p>` : ""}

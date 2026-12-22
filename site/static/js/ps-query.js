@@ -7,7 +7,7 @@ import { norm } from "./lib.js";
 // A right-hand entry matches where a word starts with it, so "photograph" also finds "Photography"; one that ends in a
 // space is a whole word, so "law " doesn't find "Lawrence".
 const SAME = [
-  ["psw|preposes aux beneficiaires|preposee aux beneficiaires|preposes", "personal support worker|preposes aux services de soutien"],
+  ["psw|preposes aux beneficiaires|prepose aux beneficiaires|preposee aux beneficiaires|preposes|prepose|preposee", "personal support worker|preposes aux services de soutien"],
   ["rn|registered nurse|infirmiere autorisee|infirmier autorise", "registered nurs|science in nursing|sciences infirmieres"],
   ["rpn|lpn|practical nurse|infirmiere auxiliaire|infirmier auxiliaire", "practical nurs|soins infirmiers auxiliaires"],
   ["nurse|nurses|infirmiere|infirmier", "nursing|nurse|soins infirmiers|sciences infirmieres"],
