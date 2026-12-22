@@ -430,7 +430,8 @@ async function run() {
     return empty(t("Search is unavailable right now. Please try again shortly."));
   }
   if (params.get("address") === "1") return addressSearch(q);
-  const phoned = await phoneSearch(rows, q).catch(() => null);
+  const phoned = await phoneSearch(rows, q).catch(() => false);
+  if (phoned === false) return empty(t("Phone numbers can’t be looked up right now. Try the school’s name or its city."));
   if (phoned) {
     if (!phoned.length) return empty(t("No school in the Ministry’s list has the phone number {phone}.", { phone: esc(q) }));
     includeFN = true;
