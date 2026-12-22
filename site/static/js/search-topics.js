@@ -1,0 +1,27 @@
+// What a search of school names can't answer, and the page that does: school buses, EQAO, "best schools", private schools.
+import { norm, t, u } from "./lib.js";
+
+// each guide's link carries the rest of the words where the page can use them ("montessori toronto" -> the private school list)
+const GUIDES = {
+  bus: () => ({ icon: "pin", href: u("/boards/"), title: t("School buses"), text: t("The school board or its bus company decides who rides. Find your board to reach its site.") }),
+  eqao: () => ({ icon: "info", href: u("/guides/reading-eqao-results/"), title: t("How to read EQAO results"), text: t("What the numbers mean, and what they leave out. Each school’s page has its own results.") }),
+  rank: () => ({ icon: "info", href: u("/guides/comparing-schools-without-rankings/"), title: t("Why this site doesn’t rank schools"), text: t("How to compare schools on what matters to your family instead.") }),
+  private: (rest) => ({ icon: "school", href: u(`/private-schools/${rest ? `?q=${encodeURIComponent(rest)}` : ""}`), title: t("Private schools"), text: t("They have their own list, by name and place. This search covers publicly funded schools.") }),
+  sped: () => ({ icon: "info", href: u("/boards/"), title: t("Special education and gifted programs"), text: t("School boards decide on placements. Find your board for its own information.") }),
+  register: (rest, read) => read.grade === "JK" || read.grade === "K"
+    ? { icon: "info", href: u("/guides/kindergarten-registration-by-board/"), title: t("Kindergarten registration by school board"), text: t("When each board opens registration for September, and its registration page.") }
+    : ({ icon: "info", href: u("/boards/"), title: t("Registering for school"), text: t("You register with the school or its board. Find your board for what it publishes.") }),
+  area: () => ({ icon: "pin", href: u("/boards/"), title: t("Which school serves your address"), text: t("Only the board decides. Type your street address in the search box, or find your board.") }),
+  fn: () => ({ icon: "school", href: u("/first-nation-schools/"), title: t("First Nation schools"), text: t("They have their own list, by community.") }),
+  fi: () => ({ icon: "info", href: u("/guides/french-immersion-by-board/"), title: t("French Immersion by school board"), text: t("When it starts and how to apply, board by board.") }),
+  sh: () => ({ icon: "info", href: u("/guides/shsm/"), title: t("Specialist High Skills Major by sector"), text: t("Every school on the Ministry’s list, sector by sector.") }),
+  ap: () => ({ icon: "info", href: u("/guides/ap-ib-schools/"), title: t("AP and IB schools"), text: t("What the two programs are and where to find them.") }),
+};
+GUIDES.ib = GUIDES.ap;
+
+const KIND = new Set(["private", "independent", "school", "schools", "ecole", "ecoles", "privee", "privees", "in", "near", "a", "the", "ontario"]);
+/** The guides for a query read by school-query.js: [{ icon, href, title, text }]. */
+export function topics(read, q) {
+  const rest = norm(q).split(" ").filter((w) => !KIND.has(w)).join(" ");
+  return [...read.topics, ...(GUIDES[read.prog] ? [read.prog] : [])].map((k) => GUIDES[k](rest, read));
+}

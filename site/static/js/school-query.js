@@ -1,0 +1,158 @@
+// Reads what someone types about schools: "french immersion hamilton", "catholic high school ottawa", "peel district school
+// board", "schools near me", "best schools". It says what the words mean (a level, a program, a board, a guide) and leaves
+// the rest as a name or a place for the search itself. It never orders schools: search.js does that, and never by results.
+import { norm, gradesOffered, levelMatches } from "./lib.js";
+import { closest } from "./spelling.js";
+
+// program filters use flags from the search index: fi = French Immersion (Ministry list), fb = French Immersion
+// (the board's own list), ef/eb = Extended French (Ministry / board list), sh = SHSM sectors
+// ap/ib = AP courses (College Board Ledger) / IB programmes (IB Schools of Ontario), apb/ibb = the board's own list
+export const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba || r.bab, eo: (r) => r.eo };
+/** The filters the search page also shows as buttons. */
+export const FILTERS = {
+  prog: (r, v) => !!PROGRAMS[v](r),
+  grade: (r, v) => !!gradesOffered(r.g)?.includes(v),
+  lang: (r, v) => r.lang === v,
+  level: (r, v) => levelMatches(v, r.l),
+};
+
+const phrases = (pairs) => new Map(pairs.flatMap(([keys, v]) => keys.split("|").map((k) => [k, v])));
+
+// Words with a meaning of their own, written as norm() leaves them. The longest phrase wins, and only whole words count.
+const SAYS = phrases([
+  ["high school|high schools|highschool|highschools|secondary|secondary school|secondary schools|collegiate|collegiates|collegiate institute|ecole secondaire|ecoles secondaires|secondaire|secondaires", { level: "S" }],
+  ["elementary|elementary school|elementary schools|primary|primary school|primary schools|grade school|grade schools|ecole elementaire|ecoles elementaires|elementaire|elementaires|ecole primaire|ecoles primaires|primaire|primaires", { level: "E" }],
+  ["kindergarten|kindergartens|junior kindergarten|jk|maternelle|maternelles", { grade: "JK" }],
+  ["senior kindergarten|sk|jardin denfants", { grade: "K" }],
+  ...Array.from({ length: 12 }, (_, i) => [`grade ${i + 1}|gr ${i + 1}|${i + 1}e annee`, { grade: String(i + 1) }]),
+  ["french immersion|immersion|immersion francaise|immersion en francais", { prog: "fi" }],
+  ["extended french|francais intensif", { prog: "ef" }],
+  ["shsm|specialist high skills major|specialist high skills|mhs|majeure haute specialisation", { prog: "sh" }],
+  ["ap|advanced placement", { prog: "ap" }],
+  ["ib|international baccalaureate|baccalaureat international", { prog: "ib" }],
+  ["daycare|daycares|day care|child care|childcare|garderie|garderies|service de garde|services de garde", { prog: "cc" }],
+  ["before and after school care|before and after school|after school care|before school care|after school program|garde avant et apres lecole", { prog: "ba" }],
+  ["earlyon|early on|on y va", { prog: "eo" }],
+  ["french|french school|french schools|french language|french language school|french language schools|francophone|francophones|ecole francaise|ecoles francaises|ecole de langue francaise|ecoles de langue francaise", { lang: "F" }],
+  ["english school|english schools|english language school|english language schools|ecole anglaise|ecoles anglaises", { lang: "E" }],
+  ["catholic|catholic school|catholic schools|roman catholic|separate school|separate schools|catholique|catholiques|ecole catholique|ecoles catholiques", { catholic: true }],
+  ["gta|greater toronto area|greater toronto|rgt|region du grand toronto|grand toronto", { gta: true }],
+  ["near me|nearby|close to me|around me|close by|closest to me|nearest to me|closest|nearest|in my area|my area|pres de moi|pres de chez moi|autour de moi|a proximite", { near: true }],
+  // guides and lists, for what a search of school names can't answer
+  ["bus|buses|school bus|school buses|busing|bussing|transportation|autobus|autobus scolaire|transport scolaire", { topic: "bus" }],
+  ["eqao|osslt|eqao results|eqao scores|test scores|test results|oqre|tpcl", { topic: "eqao" }],
+  ["best|best school|best schools|top school|top schools|top rated|ranking|rankings|ranked|school rankings|school ranking|ratings|fraser institute|good schools|meilleure ecole|meilleures ecoles|meilleures|classement|classements|palmares", { topic: "rank" }],
+  ["private|private school|private schools|independent school|independent schools|montessori|waldorf|ecole privee|ecoles privees|privee|privees", { topic: "private" }],
+  ["gifted|special education|special ed|special needs|iep|autism|surdoue|surdoues|douance|enfance en difficulte|besoins particuliers|autisme", { topic: "sped" }],
+  ["registration|register|enrol|enroll|enrolment|enrollment|sign up|inscription|inscriptions|inscrire", { topic: "register" }],
+  ["boundary|boundaries|catchment|catchment area|school zone|attendance area|attendance areas|designated school|zone de frequentation|zones de frequentation|secteur scolaire", { topic: "area" }],
+  ["first nation|first nations|first nation school|first nation schools|first nations schools|indigenous|indigenous schools|premieres nations|premiere nation|autochtone|autochtones", { topic: "fn" }],
+]);
+const LONGEST = 6;
+
+// little words between the others; "Ontario" says nothing here
+const SKIP = new Set("in near at for with on by a an i want find my is are that have has offering dans pres avec pour au aux en et l d un une des les ontario".split(" "));
+// words so common in school names that they don't narrow anything
+const PLAIN = new Set("school schools ecole ecoles the of and de du la le public publicly publique publiques publics".split(" "));
+
+// Boards ---------------------------------------------------------------------------------------------------------------
+// what the short names on this site stand for: "Peel DSB" is the Peel District School Board
+const SHORT = { dsb: "district school board", cdsb: "catholic district school board", csb: "catholic school board", cs: "conseil scolaire", csdc: "conseil scolaire de district catholique", cep: "conseil des ecoles publiques", ssb: "secondary school board", dsab: "district school area board" };
+const BOARD_WORDS = new Set("district school schools board boards catholic public separate education conseil conseils scolaire scolaires catholique catholiques publiques publique ecole ecoles dsb cdsb csb cs csdc cep ssb dsab county region area secondary of and the de du des la le l lest".split(" "));
+const SAYS_BOARD = /\b(boards?|conseils?|c?dsb|csb|csdc|cs)\b/;
+// names in use that the letters of the short name don't give
+const ALIAS = {
+  dsbn: "B66150", dsb1: "B28002", dsbone: "B28002", hpedsb: "B66222", cepeo: "B66311", cecce: "B67334", cspgno: "B28118", cspne: "B28100", csdceo: "B67326", nouvelon: "B29122", cscno: "B29122",
+  cscdgr: "B29106", csviamonde: "B66303", cscprovidence: "B67300", cscmonavenir: "B67318", monavenir: "B67318", viamonde: "B66303", pvnc: "B67067", pvnccdsb: "B67067", ycdsb: "B67075", scdsb: "B66109", tvo: "B74900", ilc: "B74900",
+};
+const letters = (b) => {
+  const words = norm(b.name).split(" ").filter((w) => !["of", "and", "de", "du", "des", "la", "le", "l"].includes(w));
+  const last = words[words.length - 1];
+  return SHORT[last] ? words.slice(0, -1).map((w) => w[0]).join("") + last : words.map((w) => w[0]).join("");
+};
+const without = (list, i) => list.filter((_, j) => j !== i);
+const distinct = (b) => (b._d ||= norm(b.name).split(" ").flatMap((w) => (SHORT[w] || w).split(" ")).filter((w) => !BOARD_WORDS.has(w)));
+
+/** The boards the words name, and the words left over: "tdsb high schools", "peel district school board". */
+function boardsIn(words, boards) {
+  const none = { boards: [], rest: words };
+  if (!boards?.length) return none;
+  for (const [i, w] of words.entries()) {
+    if (/^b\d{5}$/.test(w) && boards.some((b) => b.n === w.toUpperCase())) return { boards: boards.filter((b) => b.n === w.toUpperCase()), rest: without(words, i) };
+    const hits = ALIAS[w] ? boards.filter((b) => b.n === ALIAS[w]) : w.length > 3 ? boards.filter((b) => letters(b) === w) : [];
+    if (hits.length) return { boards: hits, rest: without(words, i).filter((x) => !["board", "conseil", "scolaire"].includes(x)) };
+  }
+  if (!SAYS_BOARD.test(words.join(" "))) return none;
+  const catholic = words.some((w) => /^(catholi|separate|cdsb|csb|csdc)/.test(w));
+  let best = [], most = 0;
+  for (const b of boards) {
+    const d = distinct(b);
+    if (!d.length) continue;
+    const n = d.every((w) => words.includes(w)) ? d.length : 0;
+    if (n > most) [best, most] = [[b], n];
+    else if (n && n === most) best.push(b);
+  }
+  if (!best.length) return none;
+  const kind = best.filter((b) => /catholic/.test(b.sys) === catholic);
+  best = kind.length ? kind : best;
+  // the board's name runs from its first word to its last: what is outside it still counts ("... board high schools")
+  const used = new Set(best.flatMap(distinct));
+  const at = words.flatMap((w, i) => (used.has(w) || SAYS_BOARD.test(w) || w === "education" ? [i] : []));
+  const before = words.slice(0, Math.min(...at)).join(" ").replace(/(^| )((the|catholic|public|separate|district|county)( |$))*((catholic|public|separate|district) school)?$/, "");
+  return { boards: best, rest: [...before.split(" "), ...words.slice(Math.max(...at) + 1)].filter(Boolean) };
+}
+
+/**
+ * What the words say.
+ *   level, grade, prog, lang, catholic, gta   what to narrow to
+ *   boards                                    the boards named
+ *   near                                      "near me"
+ *   topics                                    guides that answer it: bus, eqao, rank, private, sped, register, area, fn
+ *   rest                                      the words left for a name or a place
+ */
+export function readQuery(q, boards) {
+  const all = norm(q).split(" ").filter(Boolean);
+  const named = boardsIn(all, boards);
+  const words = named.rest, rest = [], says = {}, topics = [];
+  for (let i = 0; i < words.length;) {
+    let n = Math.min(LONGEST, words.length - i), hit;
+    for (; n > 0; n--) if ((hit = SAYS.get(words.slice(i, i + n).join(" ")))) break;
+    if (hit?.topic) topics.includes(hit.topic) || topics.push(hit.topic);
+    else if (hit) for (const [k, v] of Object.entries(hit)) says[k] ??= v;
+    else rest.push(words[i]);
+    i += n || 1;
+  }
+  const real = rest.filter((w) => !SKIP.has(w) && !PLAIN.has(w));
+  return { ...says, boards: named.boards, topics, rest: real, kept: rest.filter((w) => !SKIP.has(w)), any: Object.keys(says).length > 0 || topics.length > 0 || named.boards.length > 0 };
+}
+
+/** The query with its misspelled words put right, or null. A word is compared with the names and places of the schools that match
+    the other words ("anna mcrea" -> "anna mccrea"), then with every name, place and word this file knows. */
+export function mendQuery(rows, boards, q) {
+  const { rest } = readQuery(q, boards);
+  const words = norm(q).split(" ").filter(Boolean);
+  const texts = (r) => r._w || (r._w = [...new Set(`${r._n} ${r._c} ${r._a}`.split(" "))]);
+  const has = (r, w) => texts(r).some((x) => x.startsWith(w));
+  const count = (list) => { const m = new Map(); for (const r of list) for (const w of texts(r)) m.set(w, (m.get(w) || 0) + 1); return m; };
+  const swap = (from, to) => words.map((w) => (w === from ? to : w)).join(" ");
+  for (const w of rest) {
+    const others = rest.filter((x) => x !== w);
+    if (!others.length) break;
+    const near = rows.filter((r) => others.every((x) => has(r, x)));
+    const better = near.length ? closest(w, count(near)) : w;
+    if (better !== w) return swap(w, better);
+  }
+  const every = count(rows);
+  for (const key of SAYS.keys()) for (const w of key.split(" ")) if (!every.has(w)) every.set(w, 0);
+  let out = words.join(" ");
+  const before = out;
+  for (const w of rest) if (!rows.some((r) => has(r, w))) out = out.split(" ").map((x) => (x === w ? closest(w, every) : x)).join(" ");
+  return out === before ? null : out;
+}
+
+/** Ten digits written like a phone number, or null. */
+export function phoneIn(q) {
+  if (!/^[\d\s().+-]+$/.test(q)) return null;
+  const d = q.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  return d.length === 10 ? d : null;
+}

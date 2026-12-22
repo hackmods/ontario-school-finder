@@ -21,7 +21,5 @@
   "dsbn-kd-last-day-el": { "summary": "Le dernier jour d’école pour les élèves de l’élémentaire est le 30 juin 2027." },
   "dsbn-kd-last-day-sec": { "summary": "Le dernier jour d’école pour les élèves du secondaire est le 29 juin 2027." },
   "dsbn-kd-pa-el": { "summary": "Journées pédagogiques pour l’élémentaire : les 2 et 3 septembre, le 26 octobre et le 27 novembre 2026; le 15 janvier, le 30 avril et le 4 juin 2027. Le fichier de calendrier du conseil indique le 30 avril comme journée pédagogique dans les fichiers de l’élémentaire et du secondaire." },
-  "dsbn-kd-pa-sec": { "summary": "Journées pédagogiques pour le secondaire : les 2 et 3 septembre, le 26 octobre et le 27 novembre 2026; le 29 janvier, le 30 avril et le 30 juin 2027. Des activités de synthèse et des examens sont indiqués du 22 au 28 janvier et du 23 au 29 juin 2027." },
-  "dsbn-kd-kindergarten": { "summary": "L’inscription en ligne à la maternelle commence le 1er janvier. La page n’indique pas de date de fin ni l’année scolaire visée." },
-  "dsbn-kd-fi": { "summary": "L’immersion française commence en 1re année. L’inscription a lieu pendant une période fixée chaque année; la page dit que les dates seront affichées lorsqu’elles seront connues, et elles ne l’étaient pas lorsque nous l’avons lue." }
+  "dsbn-kd-pa-sec": { "summary": "Journées pédagogiques pour le secondaire : les 2 et 3 septembre, le 26 octobre et le 27 novembre 2026; le 29 janvier, le 30 avril et le 30 juin 2027. Des activités de synthèse et des examens sont indiqués du 22 au 28 janvier et du 23 au 29 juin 2027." }
 }

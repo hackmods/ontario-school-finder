@@ -3,7 +3,7 @@
 {%- from "_guidance-pathways.html" import guidance_card with context -%}
 {%- from "_supervision.html" import supervision_badge, supervision_note -%}
 {%- from "_sources.html" import source_groups -%}
-{%- from "_records.html" import records, not_collected, key_dates_card -%}
+{%- from "_records.html" import records, not_collected, key_dates_card, support_office_line -%}
 {%- from "_sq.html" import sq_section, sq_method with context -%}
 {% block head %}
 <script type="application/ld+json">{{ jsonld|safe }}</script>
@@ -102,19 +102,19 @@
         {% endfor %}
         <p class="small muted" style="margin:0">{% if official_label %}{{ _("Only the board decides which school serves an address. Distance, postal code and the map on this page are not a guarantee; the boundary shown is the board’s own map, but streets can have exceptions.") }}{% else %}{{ _("Only the board decides which school serves an address. Distance, postal code and the map on this page are not a guarantee.") }}{% endif %}</p>
       </div>
-      <div class="card">
+      <div class="card" data-fold>
         <h3>{{ icon("school", "card-ic") }}{{ _("Programs and how to get in") }}</h3>
         {% if fv.badges %}<ul class="chips" style="margin:0 0 10px">{% for b in fv.badges %}<li class="chip-static">{{ _(b.label) }}<span class="muted small"> · {{ b.source }}</span></li>{% endfor %}</ul>{% endif %}
         {% for b in fv.badges if b.official_missing %}{% if b.key == "french-immersion" %}<p class="small note-inline">{{ _h('<strong>Sources differ.</strong> {board} lists this school on its <a href="{url}" rel="noopener">French Immersion schools page</a> (checked {checked}), but the Ministry’s preliminary {year} list does not mark it as offering Immersion. Ask the board.', board=info.board_name, url=fv.listed['french-immersion'].url, checked=fv.listed['french-immersion'].verified, year=(s.programs.fsl.year if s.programs.fsl else "2024-25")) }}</p>{% else %}<p class="small note-inline">{{ _h('<strong>Sources differ.</strong> {board} lists this school for {program} on <a href="{url}" rel="noopener">its own page</a> (checked {checked}), but {official} does not. Ask the board.', board=info.board_name, program=_(b.label), url=fv.listed[b.key].url, checked=fv.listed[b.key].verified, official=b.official_list) }}</p>{% endif %}{% endfor %}
         {% if T.get("program") %}{{ records(T.program) }}{% elif fv.badges|selectattr("key", "in", ["french-immersion", "extended-french"])|list %}{{ not_collected(info.board_name, s.board_website) }}{% elif not fv.badges %}<p class="muted small" style="margin:0">{{ _("No French as a second language, Specialist High Skills Major, Advanced Placement or International Baccalaureate program is listed for this school. Ask about other programs the school runs.") }}</p>{% endif %}
       </div>
-      <div class="card">
+      <div class="card" data-fold>
         <h3>{{ icon("info", "card-ic") }}{{ _("Registering, transfers and buses") }}</h3>
         {% set reg = T.get("registration", []) + T.get("transfer", []) + T.get("transportation", []) %}
         {% if reg %}{{ records(reg) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
       </div>
     </div>
-    {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates_card(fv.key_dates, info.board_name) }}</div>{% endif %}
+    {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates_card(fv.key_dates, info.board_name, u) }}</div>{% endif %}
     {% if info.collected %}<p class="small muted" style="margin:12px 0 0">{{ _("Board information collected by hand from {board}’s own pages and checked {checked}. Dates and deadlines change every year; follow the links for the current ones.", board=info.board_name, checked=info.checked) }}</p>{% endif %}
   </div>
 </section>
@@ -280,7 +280,7 @@
       <li><i class="l-prov"></i>{{ _("Ontario median") }}</li>
     </ul>
     {% if results|selectattr("official")|list %}<p class="small muted legend-note">{{ _("“Median school in the board” is the middle school among the board’s schools with a result. “All students in the board (official)”, under a chart, counts every student in the board together, so the two numbers can differ.") }}</p>{% endif %}
-    <div class="charts">
+    <div class="charts" data-phone-limit="2">
       {% for r in results %}
       <figure class="chart-card" style="margin:0" id="eqao-{{ r.id }}">
         <h3>{{ _(r.grade) }} · {{ _(r.subject) }}</h3>
@@ -344,7 +344,7 @@
 {% endif %}
 
 {% if fv.sq %}
-<section class="block" id="experience">
+<section class="block" id="experience" data-fold>
   <div class="wrap">
     <h2>{{ _("Student experience") }} <span class="badge">{{ fv.sq[0].year }}</span></h2>
     <p class="block-intro">{{ _("What students said about themselves in EQAO’s questionnaire: their own views, not a measure of the school’s quality.") }}</p>
@@ -355,7 +355,7 @@
 {% endif %}
 
 {% if s.enrolment %}
-<section class="block" id="enrolment">
+<section class="block" id="enrolment" data-fold>
   <div class="wrap">
     <h2>{{ _("Enrolment") }} <span class="badge">{{ _("{start} to {end}", start=s.enrolment[0].year, end=s.enrolment[-1].year) }}</span></h2>
     <div class="cards">
@@ -384,7 +384,7 @@
 {% endif %}
 
 {% if grade_view %}
-<section class="block" id="grades">
+<section class="block" id="grades" data-fold>
   <div class="wrap">
     <h2>{{ _("Students by grade") }} <span class="badge">{{ _("{start} to {end}", start=grade_view.years[0], end=grade_view.years[-1]) }}</span></h2>
     <div class="card"><div class="table-wrap"><table>
@@ -398,7 +398,7 @@
 {% endif %}
 
 {% if cs_view %}
-<section class="block" id="class-sizes">
+<section class="block" id="class-sizes" data-fold>
   <div class="wrap">
     <h2>{{ _("Class sizes") }} <span class="badge">{{ _("{start} to {end}", start=cs_view.first, end=cs_view.latest.year) }}</span></h2>
     <p class="block-intro">{{ _("From the Ministry’s list of every elementary class, counted each September. Ontario caps Grades 1–3 classes at 23 students, with at least 90% of them at 20 or fewer.") }}</p>
@@ -421,7 +421,7 @@
   </div>
 </section>
 {% elif s.level == "elementary" %}
-<section class="block" id="class-sizes">
+<section class="block" id="class-sizes" data-fold>
   <div class="wrap">
     <h2>{{ _("Class sizes") }}</h2>
     <div class="note">{{ icon("info") }}<div><p><span class="badge">{{ _(coverage.match_unresolved if fv.cs_status.status == "match_unresolved" else coverage.not_published) }}</span> {{ fv.cs_text or _("The Ministry’s class lists have no classes for this school.") }} {{ _("Ask the school about class sizes for your child’s grade.") }}</p></div></div>
@@ -452,7 +452,7 @@
 </section>
 
 {% if peers %}
-<section class="block" id="similar">
+<section class="block" id="similar" data-fold>
   <div class="wrap">
     <h2>{{ _("Schools like this one") }}</h2>
     <p class="block-intro">{{ _h('Schools of the same level and language, anywhere in Ontario, with a similar number of students and a similar student background. Listed A to Z: this is not a ranking, and results play no part in choosing them. <a href="{url}">How they are chosen</a>.', url=u('/methodology/') ~ '#similar') }}</p>
@@ -507,7 +507,8 @@
       <div class="card">
         <h3>{{ icon("child", "card-ic") }}{{ _("Have a say, or raise a concern") }}</h3>
         {% set inv = T.get("involvement", []) + T.get("concerns", []) %}
-        {% if inv %}{{ records(inv) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
+        {% if fv.office %}{{ support_office_line(fv.office) }}{% endif %}
+        {% if inv %}{{ records(inv) }}{% elif not fv.office %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
         {% if fv.council %}<p class="small" style="margin:10px 0 0"><a href="{{ fv.council.url }}" rel="noopener">{{ _(fv.council.title) }}</a> <span class="muted">· {{ _("checked {date}", date=fv.council.read|long_date) }}</span></p><p class="small muted" style="margin:4px 0 0">{{ _("School councils are set out in Ontario Regulation 612/00 (School Councils). Ontario law, © King’s Printer for Ontario.") }}</p>{% endif %}
       </div>
     </div>
@@ -517,7 +518,7 @@
 
 <section class="block" id="nearby">
   <div class="wrap cards">
-    <div class="card">
+    <div class="card" data-fold>
       <h2 style="font-size:1.2rem">{{ icon("child", "card-ic") }}{{ _("Child care in this building") if (s.childcare.at_address or s.earlyon_at_address) else _("Licensed child care") }}</h2>
       {% if s.childcare.at_address %}
       <p class="small muted">{{ _h('Licensed by the Ministry <strong>at this school’s street address</strong> ({date}):', date=childcare_date) }}</p>
@@ -542,7 +543,7 @@
     </div>
     <div class="card">
       <h2 style="font-size:1.2rem">{{ icon("pin", "card-ic") }}{{ _("Other {level} schools nearby", level=_(s.level)) }}</h2>
-      <ul class="list">{% for n in s.nearby %}
+      <ul class="list" data-phone-limit="3">{% for n in s.nearby %}
         <li><a class="row-link" href="{{ u('/school/' ~ n.bsid ~ '/') }}"><span class="pin sys-{{ n.system }}"></span><span class="main"><span class="t">{{ n.name }}</span><span class="s" style="display:block">{{ n.board_name or _("First Nation school") }}{% if n.language %} · {{ _(n.language) }}{% endif %}</span>{% set nb = nearby_badges.get(n.bsid) %}{% if nb %}<span class="prog-badges">{% for b in nb %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span><span class="side">{{ n.km|num(1) }} {{ _("km") }}</span></a></li>
       {% endfor %}</ul>
       <p class="small muted" style="margin:6px 0 0">{{ _("Straight-line distances. The closest school is not always the one that serves an address.") }}</p>
@@ -550,7 +551,7 @@
   </div>
 </section>
 
-<section class="block" id="questions">
+<section class="block" id="questions" data-fold>
   <div class="wrap">
     <h2>{{ _("Questions to ask") }}</h2>
     <p class="block-intro">{{ _("For a visit, a phone call or an email to the school or board. Built from what this page shows; the school and board have the answers that apply to your child.") }}</p>
@@ -561,7 +562,7 @@
 
 <div class="wrap print-only"><p class="print-foot">{{ _("Printed from {url}. Data last updated {when}. This is a summary: the page lists the source and school year of every figure, the method, and what is left out here.", url=site_url ~ path, when=meta.data_updated_human) }} {{ _("Not affiliated with EQAO, the Ministry of Education or any school board.") }}</p></div>
 
-<section class="block" id="sources">
+<section class="block" id="sources" data-fold>
   <div class="wrap">
     <h2>{{ _("Sources") }}</h2>
     <p class="block-intro">{{ _h('Every number on this page comes from one of these public files. Codes such as <span class="code">N/R</span> are explained in <a href="{url}">How it works</a>. The date shown for each file is when we downloaded it, not how current its information is: each title says the period it describes.', url=u('/methodology/#codes')) }}</p>

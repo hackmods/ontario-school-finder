@@ -36,16 +36,17 @@ def test_school_link_list_is_well_formed():
 def test_school_websites_are_secure_unique_and_only_for_schools_without_a_working_link():
     found = json.loads((config.ROOT / "site" / "school-websites.json").read_text(encoding="utf-8"))
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", found["checked"])
-    assert len(found["schools"]) > 300
+    assert len(found["schools"]) > 800
     for bsid, url in found["schools"].items():
         assert re.fullmatch(r"\d{6}", bsid)
         assert url.startswith("https://") and " " not in url, bsid
-    assert len(set(found["schools"].values())) == len(found["schools"]), "two schools share one address"
     d = config.OUT / "schools"
     if d.exists():
         dead = json.loads((config.ROOT / "site" / "school-links.json").read_text(encoding="utf-8"))["schools"]
-        for bsid in found["schools"]:
+        where = {}  # an elementary and a secondary school in one building can share a site; schools elsewhere can't
+        for bsid, url in found["schools"].items():
             s = json.loads((d / f"{bsid}.json").read_text(encoding="utf-8"))
+            assert where.setdefault(url, s["postal_code"]) == s["postal_code"], f"{url} is given to schools in two places"
             assert not s["website"] or bsid in dead, f"{bsid}: the Ministry's list has a working address again"
 
 

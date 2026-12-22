@@ -43,7 +43,7 @@
     <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No First Nation school on this site matches that.') }}"></span>
   </div>
   <div class="city-group" data-filter-group>
-  <ul class="tiles">{% for r in rows %}
+  <ul class="tiles" data-phone-limit="20">{% for r in rows %}
     <li data-filter-item="{{ r.name }} {{ r.community or '' }} {{ r.city or '' }} {{ r.operator or '' }}"><a class="row-link" href="{{ u('/school/' ~ r.bsid ~ '/') }}"><span class="pin sys-first-nation"></span><span class="main"><span class="t">{{ r.name }}</span><span class="s" style="display:block">{{ r.community or r.city or "" }}{% if r.grades %} · {{ r.grades|grades }}{% endif %}{% if r.label %} · {{ r.label }}{% endif %}{% if r.operator %} · {{ r.operator }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
   {% endfor %}</ul>
   </div>

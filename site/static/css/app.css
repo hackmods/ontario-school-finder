@@ -1913,6 +1913,12 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .fi-other { margin-top: 32px; }
 .fi-other h3 { margin-bottom: 8px; }
 .fi-explain .card p { margin: 0; }
+.kg-table thead th:nth-child(1) { width: 34%; }
+.kg-table thead th:nth-child(2) { width: 46%; }
+.kg-table td:nth-child(2) { font-weight: 400; }
+.support-office { padding: 0 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.support-office p { margin: 0 0 4px; }
+.support-office p:last-child { margin: 0; }
 @media screen and (max-width: 760px) {
   .fi-controls .search { max-width: none; }
   .fi-wrap { overflow: visible; }
@@ -1968,7 +1974,7 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .fold-btn::after { content: "–"; display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; margin-left: auto; border-radius: 6px; background: var(--surface-2); font-size: 1rem; font-weight: 700; }
 .fold-btn[aria-expanded="false"]::after { content: "+"; }
 .limit-more { margin-top: 14px; }
-@media screen { .folded > h2 ~ *, .over-limit { display: none !important; } }
+@media screen { .folded > :is(h2, h3) ~ *, .over-limit { display: none !important; } }
 @media print { .limit-more, .fold-btn::after { display: none; } }
 
 /* university program search */

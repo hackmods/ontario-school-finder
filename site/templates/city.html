@@ -95,21 +95,21 @@
     {% for g in groups %}
     <div class="city-group" id="g-{{ g.system }}-{{ g.level }}" data-filter-group>
       <h3>{{ sysbadge(g.system, g.system_label) }} {{ level_label(g.level) }} <span class="muted small" style="font-weight:500">({{ g.count }})</span></h3>
-      <ul class="tiles">{% for s in g.entries %}{{ tile(s) }}{% endfor %}</ul>
+      <ul class="tiles" data-phone-limit="4">{% for s in g.entries %}{{ tile(s) }}{% endfor %}</ul>
     </div>
     {% endfor %}
   </div>
 </section>
 
 {% if progs %}
-<section class="block" id="programs">
+<section class="block" id="programs"{% if c.ids|length > 60 %} data-fold{% endif %}>
   <div class="wrap">
     <h2>{{ _("Programs in {city}", city=c.name) }}</h2>
     <p class="block-intro">{{ _("Schools in {city} listed as offering each program. Each school’s page shows where the label comes from; ask the board about entry grades and whether your address qualifies.", city=c.name) }} <a href="{{ u('/guides/french-immersion-by-board/') }}">{{ _("French Immersion entry grades by school board") }}</a>.{% if progs|selectattr("key", "in", ["ap", "ib"])|list %} <a href="{{ u('/guides/ap-ib-schools/') }}">{{ _("Advanced Placement and IB schools") }}</a>.{% endif %}</p>
     {% for p in progs %}
     <div class="city-group" id="{{ p.key }}">
       <h3>{{ p.title }} <span class="muted small" style="font-weight:500">({{ p.entries|length }})</span></h3>
-      <ul class="tiles">{% for s in p.entries %}<li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}</span></span>{{ icon("chev", "chev") }}</a></li>{% endfor %}</ul>
+      <ul class="tiles" data-phone-limit="3">{% for s in p.entries %}<li><a class="row-link" href="{{ u('/school/' ~ s.bsid ~ '/') }}"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.board_name }} · {{ s.grades|grades }}</span></span>{{ icon("chev", "chev") }}</a></li>{% endfor %}</ul>
     </div>
     {% endfor %}
   </div>
@@ -117,11 +117,11 @@
 {% endif %}
 
 {% if ps %}
-<section class="block" id="post-secondary">
+<section class="block" id="post-secondary"{% if c.ids|length > 60 %} data-fold{% endif %}>
   <div class="wrap">
     <h2>{{ _("Colleges and universities here") }} <span class="badge">{{ ps|length }}</span></h2>
     <p class="block-intro">{{ _h('Public college and university campuses with an address here. Listed for reference: they are not part of any school figure on this site. <a href="{url}">All colleges and universities</a>.', url=u('/colleges-universities/')) }}</p>
-    <ul class="tiles">{% for p in ps %}
+    <ul class="tiles" data-phone-limit="4">{% for p in ps %}
       <li><a class="row-link" href="{{ u(p.href) }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ p.sub }}{% if p.affiliated %} · {{ _("affiliated college") }}{% endif %}</span><span class="s" style="display:block">{{ p.address }}</span></span>{{ icon("chev", "chev") }}</a></li>
     {% endfor %}</ul>
   </div>
@@ -129,11 +129,11 @@
 {% endif %}
 
 {% if private %}
-<section class="block" id="private">
+<section class="block" id="private"{% if c.ids|length > 60 %} data-fold{% endif %}>
   <div class="wrap">
     <h2>{{ _("Private schools") }} <span class="badge">{{ private|length }}</span></h2>
     <p class="block-intro">{{ _h('Listed for reference from the Ministry’s private school list. Private schools are not publicly funded, the Ministry publishes no results for them, and they are not part of any figure or comparison on this site. <a href="{url}">About this list</a>.', url=u('/private-schools/')) }}</p>
-    <ul class="tiles">{% for p in private %}
+    <ul class="tiles" data-phone-limit="5">{% for p in private %}
       <li><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
     {% endfor %}</ul>
   </div>
@@ -146,13 +146,13 @@
     <div class="around" style="margin-top:12px">
       <div class="card" id="boards">
         <h3>{{ _("School boards") }}</h3>
-        <ul class="mini-links">{% for b in boards %}<li><a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }} <span>{{ _("1 school") if b.count == 1 else _("{n} schools", n=b.count) }}</span></a></li>{% endfor %}</ul>
+        <ul class="mini-links" data-phone-limit="5">{% for b in boards %}<li><a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }} <span>{{ _("1 school") if b.count == 1 else _("{n} schools", n=b.count) }}</span></a></li>{% endfor %}</ul>
       </div>
       {% if fsas %}
       <div class="card" id="postal-areas">
         <h3>{{ _("Postal areas") }}</h3>
         <p class="small muted" style="margin:0 0 10px">{{ _("The first three characters of a postal code. Each has its schools and 2021 Census context.") }}</p>
-        <ul class="chips">{% for a in fsas %}<li><a class="chip-link" href="{{ u('/fsa/' ~ a.fsa ~ '/') }}"{% if a.place %} title="{{ a.place }}"{% endif %}>{{ a.fsa }}</a></li>{% endfor %}</ul>
+        <ul class="chips" data-phone-limit="16">{% for a in fsas %}<li><a class="chip-link" href="{{ u('/fsa/' ~ a.fsa ~ '/') }}"{% if a.place %} title="{{ a.place }}"{% endif %}>{{ a.fsa }}</a></li>{% endfor %}</ul>
       </div>
       {% endif %}
       {% if c.near_places or (c.same_municipality and not c.muni_group) %}
