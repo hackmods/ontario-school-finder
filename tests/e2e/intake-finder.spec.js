@@ -84,3 +84,19 @@ for (const width of [375, 768, 1280, 1920, 2560]) {
     }
   });
 }
+
+// The lists hold English program names, so a French subject name must reach them (docs/DECISIONS.md, December 22, 2026).
+test("French subject names find programs in the finder and the university search", async ({ page }) => {
+  const wanted = {
+    [PAGE]: ["#if-q", "[data-if-results] li", { "soins infirmiers": /nurs/i, soudage: /weld/i, comptabilité: /account/i, affaires: /business/i, cuisine: /culin|cook|chef/i, mécanique: /mechanic|automotive|motive/i }],
+    "/postsecondary/universities/programs/": ["#dg-q", "[data-dg-results] li", { "soins infirmiers": /nurs/i, comptabilité: /account/i, droit: /law|legal|juris|droit/i, génie: /engineering|génie/i, histoire: /histor|histoire/i }],
+  };
+  for (const [path, [box, results, words]] of Object.entries(wanted)) {
+    await page.goto("/fr" + path);
+    await expect(page.locator(results).first()).toBeVisible();
+    for (const [word, names] of Object.entries(words)) {
+      await page.locator(box).fill(word);
+      await expect(page.locator(results).first(), word).toContainText(names);
+    }
+  }
+});

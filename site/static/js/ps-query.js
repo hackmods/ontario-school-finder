@@ -96,6 +96,20 @@ const SAME = [
   ["stem", "science|technology|engineering|mathemat"],
   ["engineer|ingenieur|ingenieure", "engineering|genie"],
   ["econ", "econom"], ["poli sci|polisci", "political"], ["math|maths", "mathemat"], ["bio", "biolog"], ["chem", "chemi"], ["psych", "psycholog"],
+  // French names of subjects, for the lists that carry only the schools' English program names
+  ["soins infirmiers|sciences infirmieres", "nursing|soins infirmiers|sciences infirmieres"], ["soins infirmiers auxiliaires", "practical nurs|soins infirmiers auxiliaires"],
+  ["soins", "nursing|care |personal support|soins"], ["sante", "health|sante"], ["medecine", "medicine|medical|medecine"], ["pharmacie", "pharmacy|pharmacie"],
+  ["soins dentaires|hygiene dentaire", "dental|dentaire"], ["petite enfance", "early child|petite enfance"], ["travail social", "social work|social service|travail social"],
+  ["soudage", "weld|soudage"], ["plomberie", "plumb|plomberie"], ["electricite", "electric|electricite"], ["electronique", "electronic|electronique"],
+  ["mecanique", "mechanic|automotive|motive power|mecanique"], ["charpenterie|menuiserie", "carpent|joinery|cabinet|charpenterie|menuiserie"], ["genie", "engineering|genie"],
+  ["robotique", "robot|automation"], ["logiciel|logiciels", "software|logiciel"], ["reseaux", "network|reseau"],
+  ["affaires|commerce", "business|commerce|affaires"], ["gestion", "management|administration|gestion"], ["comptabilite", "accounting|comptabilite"],
+  ["ressources humaines", "human resources|ressources humaines"], ["publicite", "advertis|publicite"], ["economie", "econom"],
+  ["droit", "law |legal |droit "], ["enseignement", "teach|education|enseignement"], ["journalisme", "journalis"], ["traduction", "translat|traduction"], ["langues", "language|langue"],
+  ["cuisine", "culinary|cook|chef|culinaire|cuisine"], ["patisserie|boulangerie", "baking|pastry|patisserie|boulangerie"], ["tourisme", "touris|travel"], ["hotellerie", "hotel|hospitality"],
+  ["coiffure", "hair|coiffure"], ["mode", "fashion|mode "], ["musique", "music|musique"], ["dessin", "drawing|drafting|illustration|dessin"],
+  ["foresterie", "forest"], ["environnement", "environment|environnement"], ["histoire", "history|histoire"], ["geographie", "geograph"],
+  ["chimie", "chemi|chimie"], ["biologie", "biolog"], ["physique", "physics|physique"], ["mathematiques", "mathemat"], ["psychologie", "psycholog"], ["sciences politiques", "political|politique"],
 ];
 
 // credential words -> the Ministry's credential names, as the program index lists them in English
