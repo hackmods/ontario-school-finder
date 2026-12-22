@@ -1070,3 +1070,20 @@ Keep short topic labels in the two directories and full service names on the des
 - **What a parent came for stays open:** a school's grades, address check, key dates, programs and first two results. Sources, questions to ask, enrolment history and class sizes fold.
 - **A full school page may reach 11,000 px.** Getting it under 10,000 would mean folding its results or its dates.
 - **Small towns aren't folded:** a city page folds its sections only when it lists more than 60 schools.
+
+## Board dates and support offices · December 21, 2026
+
+- **Facts are stored, not sentences.** `site/board-dates.json` holds dates, phone numbers and page addresses; the site writes the sentence in each language.
+- **Two readers for every board.** Where they disagreed, the board's page was opened a third time. A fact that still wasn't clear is left out.
+- **A date from the new file replaces an older one of the same kind** in `board-info`. Dates that have passed drop off by themselves.
+- **The kindergarten guide lists every board,** including those with no date yet, which link to the board's page. "Not posted when we looked" is never written as "closed".
+- **The Student and Family Support Office** is shown as the next step after the school, which is how the boards describe it.
+
+## School search reads everyday words · December 21, 2026
+
+- **Words with a meaning are read first:** a level, grade, program, language or board, then the place or name. The page says how it read them ("From your words, showing…") and links to the same words searched as names only.
+- **A name beats a meaning.** When the words as typed are in a school's name, that school comes first. "Schools in Hamilton" means the town; "Hamilton" alone also finds schools elsewhere with Hamilton in their name.
+- **Spelling help only when nothing matches,** and the page says what it searched for. A trade such as "plumber" is not a misspelled town.
+- **Questions go to the page that answers them** (registration, buses, EQAO, private schools). "Best schools" goes to the guide on comparing schools without rankings. Search never orders schools by results.
+- **"GTA" is Toronto, Peel, York, Durham and Halton,** and the page says so.
+- **A phone number finds its school** in the browser. What's typed isn't sent anywhere.
