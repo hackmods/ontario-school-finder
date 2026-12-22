@@ -541,6 +541,26 @@ def _check_saved_degrees(errors, root, institutions):
     _exact(errors, "shortlist university programs", Counter(key for key in saved if key.startswith("degree:")), Counter(keys))
 
 
+def _check_intakes(errors, root):
+    """The intake finder holds every upcoming status of every college set to "list", and nothing from any other college."""
+    data_dir = root / "site" / "dist" / "data"
+    index = json.loads((data_dir / "college-intakes-index.json").read_text(encoding="utf-8"))
+    switch = json.loads((root / "site" / "post-secondary" / "publishing.json").read_text(encoding="utf-8"))["schools"]
+    built = json.loads((root / "site" / "dist" / "build.json").read_text(encoding="utf-8"))["built"][:10]
+    words, expected, actual = ("open", "waitlisted", "soon", "closed", "suspended"), set(), set()
+    for path in (root / "site" / "post-secondary" / "college-status").glob("*.json"):
+        source = json.loads(path.read_text(encoding="utf-8"))
+        if switch[source["id"]] == "list":
+            expected |= {(source["id"], source["read"], r["name"], r["term"] or "", r["campus"] or "", r["status"])
+                         for r in source["rows"] if r["term"] is None or r["term"] + "-01" > built}
+    for college, name, _cred, _raw, _url, lines, _approval in index["rows"]:
+        c = index["colleges"][college]
+        actual |= {(c["id"], c["read"], name, term, campus, words[s]) for term, statuses, campuses in lines for s in statuses for campus in campuses or [""]}
+    # a status with no campus shares its line with ones that name theirs, so the campus is compared only where the page shows it
+    _exact(errors, "intake finder statuses", {x[:4] + x[5:] for x in actual}, {x[:4] + x[5:] for x in expected})
+    _exact(errors, "intake finder campuses", {x for x in actual if x[4]}, {x for x in expected if x[4]})
+
+
 def _inventory(data):
     active, archived = {}, {}
     owners = {}
@@ -590,6 +610,7 @@ def check(root):
         _check_sitemaps(errors, dist, origin, set(active), browse)
         _check_indexes(errors, dist, active, archived, data["source"]["credential_order"])
         _check_saved_degrees(errors, root, institutions)
+        _check_intakes(errors, root)
     except (OSError, ValueError, KeyError, IndexError, ET.ParseError) as error:
         errors.append(f"Cannot validate postsecondary pages: {error}")
     if errors:

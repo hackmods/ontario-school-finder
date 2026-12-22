@@ -1,6 +1,7 @@
 {
   "_about": "Hand-kept list for /whats-new/. The page sorts by date, newest first. kind: data | pages | fix. Text is plain English; French goes in a fragment under site/i18n/fr/ keyed by the English text (the build lists any that are missing).",
   "entries": [
+    {"date":"2026-12-22","kind":"pages","title":"Find college programs by start date","text":"The program intakes page now searches every status we have: over 1,200 programs at nine colleges, by start date, status and credential. It also shows what we have, or why we have nothing, for every other public college and university."},
     {"date":"2026-12-21","kind":"data","title":"Newer numbers from the Ministry","text":"Students by grade and French program enrolment now include 2025-26, marked as preliminary. Child care listings are from October 2026 and the private school directory from December 2026."},
     {"date":"2026-12-21","kind":"pages","title":"Long pages are shorter on phones","text":"City, school board, school and private school pages now show the first few entries and closed sections on a phone, with a button to open the rest. Nothing was removed, and searching or filtering still covers the whole list."},
     {"date":"2026-12-21","kind":"data","title":"Kindergarten registration dates, board by board","text":"A new guide lists when school boards open kindergarten registration for September 2027, each read twice from the board’s own page. Board and school pages now show French Immersion application dates, first and last days of school and PA days for more boards."},

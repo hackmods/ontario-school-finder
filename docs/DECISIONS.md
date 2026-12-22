@@ -1093,3 +1093,12 @@ Keep short topic labels in the two directories and full service names on the des
 - **Questions go to the page that answers them** (registration, buses, EQAO, private schools). "Best schools" goes to the guide on comparing schools without rankings. Search never orders schools by results.
 - **"GTA" is Toronto, Peel, York, Durham and Halton,** and the page says so.
 - **A phone number finds its school** in the browser. What's typed isn't sent anywhere.
+
+## The intake finder · December 22, 2026
+
+- **`/postsecondary/intakes/` lists every status, not two programs.** It uses the college's own program names, so a program that fits no approval is here too. Only one that surely fits an approval can be saved.
+- **Start and status must be true of the same line.** "September 2027" and "Open" never match a program that is open only in January. A status with no date (Mohawk) counts for every start.
+- **All 47 schools are on the page.** A college with no statuses shows why, from `NO_STATUS` in `site/ps_intakes.py`. The build stops when a college has neither a file nor a reason.
+- **Universities show a count of listed programs, never a status.** A listing doesn't say a program is taking applications.
+- **The two detailed records stay as examples.** Requirements for every program would be thousands of facts to read twice each year, so the page links to each school instead.
+- **The data's version stamp now covers the status and degree files.** Before, a monthly refresh changed no address, so a returning visitor could keep last month's statuses.

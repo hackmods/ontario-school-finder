@@ -1980,6 +1980,15 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 /* university program search */
 @media (min-width: 1000px) { .pg-form.dg-form { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); } }
 
+/* Intake finder: five controls in one row on a wide screen, two rows of two below the search on a medium one */
+@media (min-width: 640px) and (max-width: 999px) { .pg-form.if-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pg-form.if-form { grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); } }
+.if-results { --cols-max: 3; }
+@media (min-width: 1700px) { .if-results { --cols-max: 4; } }
+.if-results .row-wrap, .if-results .row-link { align-items: flex-start; }
+.if-table { width: 100%; }
+@media (min-width: 821px) { .if-table { table-layout: fixed; } .if-table th:first-child { width: 28%; } .if-table th:nth-child(2) { width: 32%; } .if-table th:nth-child(4) { width: 14%; } }
+
 /* Intake statuses from colleges' own sites (docs/DECISIONS.md, December 21, 2026) */
 .ps-status-line, .pg-intake, .ps-choice-status { display: block; }
 .pg-intake { color: var(--ink); font-weight: 600; }

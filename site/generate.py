@@ -49,6 +49,7 @@ import ps_methodology  # noqa: E402
 import ps_paths  # noqa: E402
 import ps_facts  # noqa: E402
 import ps_status  # noqa: E402
+import ps_intakes  # noqa: E402
 import ps_profile  # noqa: E402
 import ps_subjects_pages  # noqa: E402
 import shsm  # noqa: E402
@@ -495,7 +496,9 @@ class Site:
         # Data the scripts fetch (/data/...) is versioned by the pipeline run plus what this generator
         # derives from it, and stamped on every page as <html data-v> for lib.js's dataUrl().
         self.ctx_json = self.context_json()
-        self.env.globals["data_v"] = short_hash((DATA / "meta.json").read_bytes(), self.assets.js_v.encode(), self.ctx_json.encode(), *(p.read_bytes() for p in family.BoardInfo.files(HERE / "board-info")), (HERE / "school-links.json").read_bytes(), (HERE / "board-dates.json").read_bytes(), *((DATA / "college-programs.json").read_bytes() for _p in [1] if self.cprog), json.dumps(ps_paths.search_index()).encode())
+        self.env.globals["data_v"] = short_hash((DATA / "meta.json").read_bytes(), self.assets.js_v.encode(), self.ctx_json.encode(), *(p.read_bytes() for p in family.BoardInfo.files(HERE / "board-info")), (HERE / "school-links.json").read_bytes(), (HERE / "board-dates.json").read_bytes(), *((DATA / "college-programs.json").read_bytes() for _p in [1] if self.cprog), json.dumps(ps_paths.search_index()).encode(),
+            # lists read from schools' own sites change without a new pipeline run
+            (HERE / "post-secondary" / "publishing.json").read_bytes(), *(p.read_bytes() for d in ("college-status", "degree-programs") for p in sorted((HERE / "post-secondary" / d).glob("*.json"))))
         self.official_by_board = self._official()
         # hand-checked board records (registration, programs, transfers, supports, planning), inherited by schools
         self.info = family.BoardInfo(HERE / "board-info")
@@ -1533,6 +1536,7 @@ class Site:
         resources = reviewed_resources(load(HERE / "post-secondary" / "student-resources.json"), self.ps)
         self.student_guides = resources["common"]
         self.student_links = {key: resources_for(inst, resources) for key, inst in self.ps.items()}
+        self.publishing = load(HERE / "post-secondary" / "publishing.json")["schools"]
         self.degrees = degree_programs.load(HERE / "post-secondary" / "degree-programs", load(HERE / "post-secondary" / "publishing.json"), self.ps)
         self.application_dates = upcoming(load(HERE / "post-secondary" / "application-dates.json"), self.ps)
         self.intakes = reviewed_intakes(load(HERE / "post-secondary" / "intakes.json"), self.ps,
@@ -1700,6 +1704,14 @@ class Site:
         """The first crumb of every college and university page: the one postsecondary home (it exists when the program list does)."""
         return [(_("Postsecondary"), "/postsecondary/")] if self.cprog else []
 
+    def ps_credentials(self) -> list[list[str]]:
+        """[English, French] for each credential on the Ministry's list, in its order."""
+        creds = []
+        for cred in self.cprog["source"]["credential_order"]:
+            fr_label = Counter(p["credential_fr"] for ps in self.cprog["colleges"].values() for p in ps if p["credential"] == cred and p["credential_fr"]).most_common(1)
+            creds.append([self.PS_CRED[cred], fr_label[0][0] if fr_label else self.PS_CRED[cred]])
+        return creds
+
     def ps_programs_index(self) -> dict | None:
         """A slim index for the program search page: colleges (with their campus pins), the CIP fields and one row per approved program."""
         if not self.cprog:
@@ -1711,11 +1723,7 @@ class Site:
             cities = sorted({c["city"] for c in inst["campuses"] if discoverable(c) and c.get("city")}, key=plain)
             ci[iid] = len(colleges)
             colleges.append({"id": iid, "n": inst["name"], **({"sd": self.college_status[iid]["read"]} if iid in self.college_status else {}), **({"nf": inst["name_fr"]} if inst.get("name_fr") else {}), "p": pins, "c": cities})
-        order = self.cprog["source"]["credential_order"]
-        creds = []
-        for cred in order:
-            fr_label = Counter(p["credential_fr"] for ps in self.cprog["colleges"].values() for p in ps if p["credential"] == cred and p["credential_fr"]).most_common(1)
-            creds.append([self.PS_CRED[cred], fr_label[0][0] if fr_label else self.PS_CRED[cred]])
+        order, creds = self.cprog["source"]["credential_order"], self.ps_credentials()
         cips, cip_i, rows = [], {}, []
         for iid, ps in self.cprog["colleges"].items():
             for p in ps:
@@ -2416,6 +2424,7 @@ def main() -> int:
     if site.cprog:
         (DIST / "data" / "ps-saved.json").write_text(json.dumps(site.saved_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (DIST / "data" / "college-programs-index.json").write_text(json.dumps(site.ps_programs_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (DIST / "data" / "college-intakes-index.json").write_text(json.dumps(ps_intakes.index(site), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (DIST / "data" / "careers-index.json").write_text(json.dumps(ps_paths.search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (DIST / "data" / "degree-programs-index.json").write_text(json.dumps(site.ps_degrees_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (DIST / "data" / "university-subjects-index.json").write_text(json.dumps(ps_subjects_pages.search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
