@@ -3,7 +3,7 @@
 {%- from "_guidance-pathways.html" import guidance_card with context -%}
 {%- from "_supervision.html" import supervision_badge, supervision_note -%}
 {%- from "_sources.html" import source_groups -%}
-{%- from "_records.html" import records, not_collected, key_dates_card -%}
+{%- from "_records.html" import records, not_collected, key_dates_card, support_office_line -%}
 {%- from "_sq.html" import sq_section, sq_method with context -%}
 {% block head %}
 <script type="application/ld+json">{{ jsonld|safe }}</script>
@@ -114,7 +114,7 @@
         {% if reg %}{{ records(reg) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
       </div>
     </div>
-    {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates_card(fv.key_dates, info.board_name) }}</div>{% endif %}
+    {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates_card(fv.key_dates, info.board_name, u) }}</div>{% endif %}
     {% if info.collected %}<p class="small muted" style="margin:12px 0 0">{{ _("Board information collected by hand from {board}’s own pages and checked {checked}. Dates and deadlines change every year; follow the links for the current ones.", board=info.board_name, checked=info.checked) }}</p>{% endif %}
   </div>
 </section>
@@ -507,7 +507,8 @@
       <div class="card">
         <h3>{{ icon("child", "card-ic") }}{{ _("Have a say, or raise a concern") }}</h3>
         {% set inv = T.get("involvement", []) + T.get("concerns", []) %}
-        {% if inv %}{{ records(inv) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
+        {% if fv.office %}{{ support_office_line(fv.office) }}{% endif %}
+        {% if inv %}{{ records(inv) }}{% elif not fv.office %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
         {% if fv.council %}<p class="small" style="margin:10px 0 0"><a href="{{ fv.council.url }}" rel="noopener">{{ _(fv.council.title) }}</a> <span class="muted">· {{ _("checked {date}", date=fv.council.read|long_date) }}</span></p><p class="small muted" style="margin:4px 0 0">{{ _("School councils are set out in Ontario Regulation 612/00 (School Councils). Ontario law, © King’s Printer for Ontario.") }}</p>{% endif %}
       </div>
     </div>

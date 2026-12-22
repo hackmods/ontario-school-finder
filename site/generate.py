@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
 import display  # noqa: E402
+import board_dates  # noqa: E402
 import cities  # noqa: E402
 import similar  # noqa: E402
 import staticmap  # noqa: E402
@@ -176,7 +177,8 @@ def human_date(iso: str | None) -> str:
     if not iso:
         return _("unknown")
     d = date.fromisoformat(iso[:10])
-    return _("{month} {day}, {year}", month=_(d.strftime("%B")), day=d.day, year=d.year)
+    first = "1er" if d.day == 1 and i18n.CURRENT.lang == "fr" else d.day
+    return _("{month} {day}, {year}", month=_(d.strftime("%B")), day=first, year=d.year)
 
 
 def split_cols(items: list, most: int = 7) -> list[list]:
@@ -470,10 +472,11 @@ class Site:
         # Data the scripts fetch (/data/...) is versioned by the pipeline run plus what this generator
         # derives from it, and stamped on every page as <html data-v> for lib.js's dataUrl().
         self.ctx_json = self.context_json()
-        self.env.globals["data_v"] = short_hash((DATA / "meta.json").read_bytes(), self.assets.js_v.encode(), self.ctx_json.encode(), *(p.read_bytes() for p in family.BoardInfo.files(HERE / "board-info")), (HERE / "school-links.json").read_bytes(), *((DATA / "college-programs.json").read_bytes() for _p in [1] if self.cprog), json.dumps(ps_paths.search_index()).encode())
+        self.env.globals["data_v"] = short_hash((DATA / "meta.json").read_bytes(), self.assets.js_v.encode(), self.ctx_json.encode(), *(p.read_bytes() for p in family.BoardInfo.files(HERE / "board-info")), (HERE / "school-links.json").read_bytes(), (HERE / "board-dates.json").read_bytes(), *((DATA / "college-programs.json").read_bytes() for _p in [1] if self.cprog), json.dumps(ps_paths.search_index()).encode())
         self.official_by_board = self._official()
         # hand-checked board records (registration, programs, transfers, supports, planning), inherited by schools
         self.info = family.BoardInfo(HERE / "board-info")
+        self.info.dates = board_dates.BoardDates(HERE / "board-dates.json")
         self.supervision = family.load_supervision(HERE / "board-supervision.json")  # S3: two readers, board pages
         # a board's own bell-time list, shown only once a second reader has checked it (site/bell-times/)
         self.bells = family.BellTimes(HERE / "bell-times")
@@ -873,7 +876,7 @@ class Site:
                                            has_childcare_here=bool(s["childcare"]["at_address"]), sq=s.get("student_experience") or [])
         return {"offered": offered, "grade_span": family.grade_span_label(s.get("grades")), "badges": badges, "listed": listed,
                 "strip": self.freshness_strip(s, info), "key_dates": self.info.key_dates(s["board_number"], s["level"]),
-                "council": self.info.school_council(s["board_number"]), "bell": self.bells.for_school(s),
+                "council": self.info.school_council(s["board_number"]), "office": self.info.dates.office(s["board_number"]), "bell": self.bells.for_school(s),
                 "in_building": self.info.in_building(s),
                 "opened": family.opened_label(s.get("date_open")),
                 "info": info, "sq": sq, "cs_status": cs, "cs_text": cs_text, "prox_text": prox_text, "questions": questions,
@@ -1153,7 +1156,7 @@ class Site:
                     description=_("{name}: {n} schools, official board results, EQAO medians across its schools and a map, with sources.", name=b["name"], n=len(schools)),
                     safe_view=safe_view, spend_view=spend_view, fsl_enrol=ctx.get("fsl_enrolment"),
                     b=b, schools=rows, school_groups=school_groups, cs_board=cs_board, indicators=indicators, indicator_releases=releases, headline=headline, medians=medians, medians_paper=medians_paper, board_info=self.board_records(b["number"]), board_sq=self.sq_view(b),
-                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]), supervision=self.supervision.get(b["number"]),
+                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]), support_office=self.info.dates.office(b["number"]), supervision=self.supervision.get(b["number"]),
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"))
 
     # ------------------------------------------------------------------
@@ -1959,6 +1962,13 @@ class Site:
         if tr and self.ps:
             pages.append(("after-high-school", "guide-after-high-school.html", _("After high school"),
                           _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")))
+        # kindergarten registration, only from boards' own pages (site/board-dates.json); hospital and one-school
+        # authorities have no kindergarten to register for
+        kg_boards = [{"number": b["number"], "name": b["name"], "language": b.get("language")} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"]))
+                     if any(self.schools[x]["level"] == "elementary" for x in b["schools"] if x in self.schools) and len(b["schools"]) > 1]
+        kg, kg_none = self.info.dates.kindergarten_rows(kg_boards)
+        pages.insert(3, ("kindergarten-registration-by-board", "guide-kindergarten.html", _("Kindergarten registration by school board"),
+                         _("When each Ontario school board opens kindergarten registration for September {year}, from the board’s own page, with the date it was read.", year=self.info.dates.next_year[:4])))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
         self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
         self.guide_slugs += shsm.render(self, listing)  # adds its card to the list
@@ -1967,7 +1977,7 @@ class Site:
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
-                        fi_filters=fi_filters, fi_multiple=fi_multiple,
+                        fi_filters=fi_filters, fi_multiple=fi_multiple, kg=sorted(kg, key=lambda r: (r["sort"], plain(r["name"]))), kg_none=kg_none, kg_year=self.info.dates.next_year, kg_read=self.info.dates.read,
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),

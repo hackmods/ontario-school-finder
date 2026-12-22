@@ -1,0 +1,1382 @@
+{
+ "_about": "Dates and contacts from school boards' own pages: kindergarten and French Immersion registration, the school year calendar, and the Student and Family Support Office. Two independent readers read each board; only what they agreed on, or what a further check of the board's page settled, is here. A fact neither reader found is left out, never guessed. The site writes the sentences, so nothing here needs translating. docs/PLAYBOOK.md section 3 has the refresh steps.",
+ "school_year": "2026-27",
+ "registration_year": "2027-28",
+ "read": "2026-12-21",
+ "read_by": "agent (first reader, 2026-12-21)",
+ "checked_by": "agent (second reader, 2026-12-21)",
+ "boards": {
+  "B28002": {
+   "office": {
+    "url": "https://www.dsb1.ca/student-and-family-support-office",
+    "phone": "1-855-239-9067",
+    "email": "supportoffice@dsb1.ca"
+   }
+  },
+  "B28010": {
+   "calendar": {
+    "url": "https://www.adsb.on.ca/school-year-calendar",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-30",
+     "secondary": "2027-06-30"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-01",
+      "2026-09-02",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-02-01",
+      "2027-04-23",
+      "2027-06-11"
+     ],
+     "secondary": [
+      "2026-09-01",
+      "2026-09-02",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-02-01",
+      "2027-04-23",
+      "2027-06-11"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.adsb.on.ca/student-and-family-support-office",
+    "phone": "888-393-0220",
+    "email": "supportoffice@adsb.on.ca"
+   }
+  },
+  "B28037": {
+   "calendar": {
+    "url": "https://www.nearnorthschools.ca/school-year-calendar/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-30",
+     "secondary": "2027-06-30"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-02-05",
+      "2027-04-16",
+      "2027-06-11"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-02-05",
+      "2027-04-16",
+      "2027-06-11"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.nearnorthschools.ca/sfso/",
+    "phone": "1-888-508-3840",
+    "email": "supportoffice@nearnorthschools.ca"
+   }
+  },
+  "B28045": {
+   "office": {
+    "url": "https://www.kpdsb.ca/students_families/student_and_family_support_office",
+    "phone": "807-223-5311",
+    "ext": "506"
+   }
+  },
+  "B28053": {
+   "office": {
+    "url": "https://www.rrdsb.com/families/student_and_family_support_office",
+    "phone": "807-275-4986"
+   }
+  },
+  "B28061": {
+   "kindergarten": {
+    "url": "https://www.lakeheadschools.ca/register/",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "office": {
+    "url": "https://www.lakeheadschools.ca/parents-guardians/student-and-family-support-office/",
+    "phone": "807-625-5285",
+    "email": "supportoffice@lakeheadschools.ca"
+   }
+  },
+  "B28070": {
+   "calendar": {
+    "url": "https://www.sgdsb.on.ca/pa-day-activities-2026-2027",
+    "pa_days": {
+     "elementary": [
+      "2026-08-31",
+      "2026-09-01",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-04-16",
+      "2027-06-04"
+     ],
+     "secondary": [
+      "2026-08-31",
+      "2026-09-01",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-04-16",
+      "2027-06-04"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.sgdsb.on.ca/student-and-family-support-office",
+    "phone": "1-888-790-4066",
+    "email": "supportofficegroup@sgdsb.on.ca"
+   }
+  },
+  "B28100": {
+   "kindergarten": {
+    "url": "https://cspne.ca/inscription-maternelle-2026",
+    "state": "event",
+    "opens": "2027-02-01",
+    "closes": "2027-02-04",
+    "for": "2027-28"
+   },
+   "office": {
+    "url": "https://cspne.ca/bureau-assistance",
+    "phone": "1-877-634-9496"
+   }
+  },
+  "B28118": {
+   "office": {
+    "url": "https://grandnord.ca/parents/bureau-dassistance-aux-eleves-et-aux-familles/"
+   }
+  },
+  "B29009": {
+   "calendar": {
+    "url": "https://ncdsb.on.ca/our-schools/school-calendar/",
+    "pa_days": {
+     "elementary": [
+      "2026-08-31",
+      "2026-09-28",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-04-16",
+      "2027-06-11"
+     ],
+     "secondary": [
+      "2026-08-31",
+      "2026-09-28",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-04-16",
+      "2027-06-11"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://ncdsb.on.ca/contact-us/student-family-support/",
+    "phone": "705-531-7225",
+    "email": "supportoffice@ncdsb.on.ca"
+   }
+  },
+  "B29017": {
+   "calendar": {
+    "url": "https://www.npsc.ca/news/what_s_new/2026-2027_school_year_calendar",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-30",
+     "secondary": "2027-06-30"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-02-05",
+      "2027-04-16",
+      "2027-06-11"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-02-05",
+      "2027-04-16",
+      "2027-06-11"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.npsc.ca/parents/student_and_family_support_office",
+    "phone": "705-494-3891"
+   }
+  },
+  "B29025": {
+   "office": {
+    "url": "https://www.hscdsb.on.ca/parents/student-and-family-support/",
+    "phone": "705-945-5421",
+    "ext": "25421",
+    "email": "supportoffice@hscdsb.on.ca"
+   }
+  },
+  "B29033": {
+   "kindergarten": {
+    "url": "https://www.sudburycatholicschools.ca/registration/",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "office": {
+    "url": "https://www.sudburycatholicschools.ca/student-success-support/",
+    "phone": "705-673-5620",
+    "ext": "800",
+    "email": "supportoffice@sudburycatholicschools.ca"
+   }
+  },
+  "B29041": {
+   "office": {
+    "url": "https://www.tncdsb.on.ca/apps/pages/index.jsp?uREC_ID=1170750&type=d&pREC_ID=1401001",
+    "phone": "1-807-277-8109"
+   }
+  },
+  "B29050": {
+   "office": {
+    "url": "https://www.kcdsb.on.ca/parents/student_and_family_support_office",
+    "phone": "807-548-3128"
+   }
+  },
+  "B29068": {
+   "calendar": {
+    "url": "https://tbcschools.ca/education/professional-development-days/",
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-02-26",
+      "2027-04-30",
+      "2027-06-11"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-02-26",
+      "2027-04-30",
+      "2027-06-29"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://tbcschools.ca/about-us/departments/student-and-family-support-office/",
+    "phone": "807-625-1573"
+   }
+  },
+  "B29076": {
+   "calendar": {
+    "url": "https://www.sncdsb.on.ca/school_year_calendar",
+    "first_day": {
+     "elementary": "2026-09-02",
+     "secondary": "2026-09-02"
+    },
+    "last_day": {
+     "elementary": "2027-06-25",
+     "secondary": "2027-06-25"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-08-31",
+      "2026-09-01",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-04-16",
+      "2027-06-04"
+     ],
+     "secondary": [
+      "2026-08-31",
+      "2026-09-01",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-04-16",
+      "2027-06-04"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.sncdsb.on.ca/for_parents/student_family_support_office",
+    "phone": "807-825-2004"
+   }
+  },
+  "B29106": {
+   "office": {
+    "url": "https://cscdgr.education/assistance/",
+    "phone": "705-267-1421",
+    "ext": "102",
+    "email": "bureauassistance@cscdgr.education"
+   }
+  },
+  "B29114": {
+   "office": {
+    "url": "https://www.franco-nord.ca/baef",
+    "phone": "705-472-1702"
+   }
+  },
+  "B29122": {
+   "calendar": {
+    "url": "https://www.nouvelon.ca/ecoles/calendrier-scolaire/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-30",
+     "secondary": "2027-06-30"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-02-01",
+      "2027-04-23",
+      "2027-06-11"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-02-01",
+      "2027-04-23",
+      "2027-06-11"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.nouvelon.ca/baef/",
+    "phone": "705-673-9770",
+    "ext": "450",
+    "email": "bureauassistance@nouvelon.ca"
+   }
+  },
+  "B29130": {
+   "kindergarten": {
+    "url": "https://csdcab.ca/inscription/inscrire-mon-enfant/",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "office": {
+    "url": "https://csdcab.ca/parents/bureau-dassistance-aux-eleves-et-aux-familles/",
+    "phone": "807-983-4044",
+    "email": "bureauassistance@csdcab.on.ca"
+   }
+  },
+  "B66001": {
+   "office": {
+    "url": "https://www.bwdsb.on.ca/families_community/quick_links_for_parents/addressing_concerns",
+    "phone": "226-908-5829"
+   }
+  },
+  "B66010": {
+   "office": {
+    "url": "https://www.amdsb.ca/apps/pages/index.jsp?uREC_ID=1088880&type=d&pREC_ID=1400241",
+    "phone": "519-527-0111",
+    "ext": "600543"
+   }
+  },
+  "B66028": {
+   "kindergarten": {
+    "url": "https://www.publicboard.ca/elementary/kindergarten/",
+    "state": "yearly",
+    "month": 2
+   },
+   "office": {
+    "url": "https://www.publicboard.ca/family-and-community/parent-and-guardian-engagement/parentguardian-to-school-communication/student-and-family-support-office/",
+    "phone": "519-255-3200",
+    "ext": "10289",
+    "email": "supportoffice@publicboard.ca"
+   }
+  },
+  "B66036": {
+   "kindergarten": {
+    "url": "https://www.lkdsb.net/page/kindergarten-registration/",
+    "state": "event",
+    "opens": "2027-01-20",
+    "for": "2027-28"
+   },
+   "office": {
+    "url": "https://www.lkdsb.net/page/student-family-support-office/",
+    "phone": "1-800-754-7125",
+    "email": "supportoffice@lkdsb.net"
+   }
+  },
+  "B66044": {
+   "calendar": {
+    "url": "https://www.tvdsb.ca/schools/school-year-and-religious-holiday-calendars/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-29",
+     "secondary": "2027-06-22"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2027-01-15",
+      "2027-04-16",
+      "2027-06-04",
+      "2027-06-30"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2027-02-03",
+      "2027-04-16",
+      "2027-05-07",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://forms.tvdsb.ca/Student-and-Family-Support-Office",
+    "phone": "519-452-2000",
+    "ext": "20222",
+    "email": "supportoffice@tvdsb.ca"
+   }
+  },
+  "B66060": {
+   "kindergarten": {
+    "url": "https://www.ddsb.ca/families/early-years/kindergarten/",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-05"
+   },
+   "calendar": {
+    "url": "https://www.ddsb.ca/resources/school-year-calendars/school-year-key-dates/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-29",
+     "secondary": "2027-06-28"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-13",
+      "2027-01-22",
+      "2027-06-04",
+      "2027-06-30"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-13",
+      "2027-02-12",
+      "2027-06-29",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://sfso.ca/",
+    "phone": "1-833-857-8408",
+    "email": "supportoffice@ddsb.ca"
+   }
+  },
+  "B66079": {
+   "calendar": {
+    "url": "https://www.kprschools.ca/our-schools/school-calendars/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-29",
+     "secondary": "2027-06-29"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2027-02-01",
+      "2027-04-16",
+      "2027-06-04",
+      "2027-06-30"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2027-02-01",
+      "2027-04-16",
+      "2027-06-04",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.kprschools.ca/student-and-family-support/student-and-family-support-office/",
+    "phone": "877-741-4577",
+    "ext": "2201",
+    "email": "supportoffice@kprdsb.ca"
+   }
+  },
+  "B66087": {
+   "kindergarten": {
+    "url": "https://www.tldsb.ca/kindergarten-registration/",
+    "state": "yearly",
+    "month": 1
+   },
+   "calendar": {
+    "url": "https://www.tldsb.ca/calendar/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-29",
+     "secondary": "2027-06-28"
+    }
+   },
+   "office": {
+    "url": "https://www.tldsb.ca/support-office/",
+    "phone": "1-844-501-0360"
+   }
+  },
+  "B66095": {
+   "kindergarten": {
+    "url": "https://www2.yrdsb.ca/schools-programs/elementary-school/kindergarten/kindergarten-registration",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-15"
+   },
+   "french_immersion": {
+    "url": "https://www2.yrdsb.ca/schools-programs/school-programs/french-second-language/french-immersion-registration",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-15",
+    "closes": "2027-02-08"
+   },
+   "calendar": {
+    "url": "https://www2.yrdsb.ca/school-year-calendar",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-29",
+     "secondary": "2027-06-28"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-01-15",
+      "2027-06-04",
+      "2027-06-30"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-11-20",
+      "2027-02-02",
+      "2027-05-03",
+      "2027-06-29",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www2.yrdsb.ca/student-and-family-support-office",
+    "phone": "905-727-0022",
+    "ext": "2020",
+    "email": "supportoffice@yrdsb.ca"
+   }
+  },
+  "B66109": {
+   "french_immersion": {
+    "url": "https://www.scdsb.on.ca/cms/One.aspx?portalId=210982&pageId=12587752",
+    "state": "dates",
+    "for": "2027-28",
+    "closes": "2026-12-11"
+   },
+   "calendar": {
+    "url": "https://www.scdsb.on.ca/elementary/planning_for_school/school_year_calendar",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    }
+   },
+   "office": {
+    "url": "https://www.scdsb.on.ca/about/student_and_family_support_office",
+    "phone": "705-734-6363",
+    "ext": "11445"
+   }
+  },
+  "B66117": {
+   "kindergarten": {
+    "url": "https://www.ugdsb.ca/page/admission-and-registration",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-05"
+   },
+   "french_immersion": {
+    "url": "https://www.ugdsb.ca/page/french-immersion-information-and-application-process",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-05",
+    "closes": "2027-01-29"
+   },
+   "office": {
+    "url": "https://www.ugdsb.ca/page/student-and-family-support-office",
+    "phone": "289-367-9650",
+    "email": "supportoffice@ugdsb.on.ca"
+   }
+  },
+  "B66133": {
+   "kindergarten": {
+    "url": "https://www.hdsb.ca/academics-resources/kindergarten/registering-for-kindergarten/",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "french_immersion": {
+    "url": "https://www.hdsb.ca/academics-resources/french-immersion/",
+    "state": "month",
+    "month": "2026-12",
+    "for": "2027-28"
+   },
+   "calendar": {
+    "url": "https://www.hdsb.ca/schools/school-year-calendar/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-30",
+     "secondary": "2027-06-29"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-09",
+      "2026-11-27",
+      "2027-02-05",
+      "2027-04-19",
+      "2027-06-04"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-09",
+      "2026-11-27",
+      "2027-02-05",
+      "2027-04-19",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.hdsb.ca/students-families/student-and-family-support-office/",
+    "phone": "905-631-7666",
+    "email": "supportoffice@hdsb.ca"
+   }
+  },
+  "B66141": {
+   "kindergarten": {
+    "url": "https://www.hwdsb.on.ca/kindergarten-registration",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-02-01"
+   },
+   "french_immersion": {
+    "url": "https://www.hwdsb.on.ca/french-immersion-0",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2026-10-27",
+    "closes": "2026-11-27"
+   },
+   "calendar": {
+    "url": "https://www.hwdsb.on.ca/news/hwdsbs-2026-2027-school-year-calendar",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-29",
+     "secondary": "2027-06-29"
+    }
+   },
+   "office": {
+    "url": "https://www.hwdsb.on.ca/student-family-support-office",
+    "phone": "905-521-2521"
+   }
+  },
+  "B66150": {
+   "kindergarten": {
+    "url": "https://www.dsbn.org/learning-programs/kindergarten/register-for-kindergarten/",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-04",
+    "how": "appointment"
+   },
+   "french_immersion": {
+    "url": "https://www.dsbn.org/learning-programs/french-immersion/",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-25",
+    "closes": "2027-02-17"
+   },
+   "office": {
+    "url": "https://www.dsbn.org/contact-us/student-and-family-support-office/",
+    "phone": "905-346-1303",
+    "email": "supportoffice@dsbn.org"
+   }
+  },
+  "B66168": {
+   "kindergarten": {
+    "url": "https://granderie.ca/kindergarten",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "french_immersion": {
+    "url": "https://granderie.ca/kindergarten/french-immersion-registration",
+    "state": "dates",
+    "for": "2027-28",
+    "closes": "2027-02-05",
+    "how": "priority"
+   },
+   "office": {
+    "url": "https://granderie.ca/family-resources/student-and-family-support-office",
+    "phone": "519-720-5100",
+    "email": "supportoffice@granderie.ca"
+   }
+  },
+  "B66176": {
+   "kindergarten": {
+    "url": "https://www.wrdsb.ca/blog/2026/12/18/coming-soon-kindergarten-registration-for-september-2027/",
+    "state": "month",
+    "month": "2027-01",
+    "for": "2027-28"
+   },
+   "calendar": {
+    "url": "https://schools.wrdsb.ca/school-year-information/calendars-and-important-dates/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-29",
+     "secondary": "2027-06-28"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2027-01-15",
+      "2027-04-23",
+      "2027-05-31",
+      "2027-06-30"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2027-02-03",
+      "2027-04-23",
+      "2027-06-29",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.wrdsb.ca/community/support-office/",
+    "phone": "519-570-0003",
+    "ext": "7376",
+    "email": "supportoffice@wrdsb.ca"
+   }
+  },
+  "B66192": {
+   "kindergarten": {
+    "url": "https://www.ucdsb.on.ca/for_families/registration",
+    "state": "month",
+    "month": "2027-01",
+    "for": "2027-28"
+   },
+   "calendar": {
+    "url": "https://www.ucdsb.on.ca/for_families/school_year_calendar",
+    "first_day": {
+     "elementary": "2026-09-02",
+     "secondary": "2026-09-02"
+    },
+    "last_day": {
+     "elementary": "2027-06-25",
+     "secondary": "2027-06-25"
+    }
+   },
+   "office": {
+    "url": "https://www.ucdsb.on.ca/contact_us/student_and_family_support_office",
+    "phone": "1-888-593-5556",
+    "ext": "6"
+   }
+  },
+  "B66206": {
+   "kindergarten": {
+    "url": "https://www.limestone.on.ca/kindergarten",
+    "state": "yearly",
+    "month": 2
+   },
+   "calendar": {
+    "url": "https://www.limestone.on.ca/school-year-calendar",
+    "first_day": {
+     "elementary": "2026-09-02",
+     "secondary": "2026-09-02"
+    },
+    "last_day": {
+     "elementary": "2027-06-28",
+     "secondary": "2027-06-28"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-01",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-01-29",
+      "2027-04-23",
+      "2027-05-31",
+      "2027-06-29"
+     ],
+     "secondary": [
+      "2026-09-01",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-01-29",
+      "2027-04-23",
+      "2027-05-31",
+      "2027-06-29"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.limestone.on.ca/student-and-family-support-office",
+    "phone": "613-544-6925",
+    "ext": "31222",
+    "email": "supportoffice@limestone.on.ca"
+   }
+  },
+  "B66214": {
+   "kindergarten": {
+    "url": "https://www.rcdsb.on.ca/programs___learning/kindergarten___early_learning_",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-18",
+    "closes": "2027-01-29"
+   },
+   "office": {
+    "url": "https://www.rcdsb.on.ca/students___families/getting_help_with_an_issue",
+    "phone": "613-735-6012"
+   }
+  },
+  "B66222": {
+   "office": {
+    "url": "https://www.hpedsb.on.ca/community/resources_available/student_and_family_support_office"
+   }
+  },
+  "B66303": {
+   "office": {
+    "url": "https://csviamonde.ca/contact-2-1/bureau-dassistance-aux-eleves-et-aux-familles",
+    "phone": "1-888-583-5383",
+    "ext": "7",
+    "email": "bureauassistance@csviamonde.ca"
+   }
+  },
+  "B66311": {
+   "kindergarten": {
+    "url": "https://cepeo.on.ca/nouvelle-inscription/",
+    "state": "month",
+    "month": "2027-01",
+    "for": "2027-28"
+   },
+   "office": {
+    "url": "https://cepeo.on.ca/parents/bureau-dassistance-aux-eleves-et-aux-familles/",
+    "phone": "613-742-8960",
+    "ext": "3910",
+    "email": "bureauassistance@cepeo.on.ca"
+   }
+  },
+  "B67008": {
+   "office": {
+    "url": "https://www.bgcdsb.org/apps/pages/index.jsp?uREC_ID=1101065&type=d&pREC_ID=1400964",
+    "phone": "519-364-5820",
+    "ext": "63235"
+   }
+  },
+  "B67016": {
+   "calendar": {
+    "url": "https://www.huronperthcatholic.ca/calendar",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    }
+   },
+   "office": {
+    "url": "https://www.huronperthcatholic.ca/student-and-family-support-office",
+    "phone": "1-800-265-8508",
+    "email": "supportoffice@huronperthcatholic.ca"
+   }
+  },
+  "B67024": {
+   "kindergarten": {
+    "url": "https://www.wecdsb.on.ca/programs/kindergarten",
+    "state": "yearly",
+    "month": 2
+   },
+   "office": {
+    "url": "https://www.wecdsb.on.ca/about/studentfamilysupportoffice",
+    "phone": "519-253-2481",
+    "ext": "1389"
+   }
+  },
+  "B67032": {
+   "office": {
+    "url": "https://www.ldcsb.ca/apps/pages/index.jsp?uREC_ID=1076300&type=d&pREC_ID=1400742"
+   }
+  },
+  "B67040": {
+   "french_immersion": {
+    "url": "https://www.sccdsb.net/schools/register-for-school/elementary-french-immersion/",
+    "state": "dates",
+    "for": "2027-28",
+    "closes": "2027-01-22",
+    "how": "second-intake"
+   },
+   "office": {
+    "url": "https://www.sccdsb.net/about-sccdsb/contact-sccdsb/student-and-family-support-office/",
+    "phone": "519-626-9611",
+    "email": "supportoffice@sccdsb.net"
+   }
+  },
+  "B67075": {
+   "kindergarten": {
+    "url": "https://www.ycdsb.ca/admissions/",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-04"
+   },
+   "french_immersion": {
+    "url": "https://www.ycdsb.ca/frenchimmersion/application-forms-elementary/",
+    "state": "dates",
+    "for": "2027-28",
+    "closes": "2027-01-22"
+   },
+   "calendar": {
+    "url": "https://www.ycdsb.ca/school-year-calendar/",
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-01-15",
+      "2027-06-04",
+      "2027-06-30"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-11-20",
+      "2027-02-02",
+      "2027-05-03",
+      "2027-06-29",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.ycdsb.ca/student-family-support-office/",
+    "phone": "289-453-0097",
+    "email": "supportoffice@ycdsb.ca"
+   }
+  },
+  "B67091": {
+   "office": {
+    "url": "https://www.smcdsb.on.ca/our_board/student_and_family_support_office"
+   }
+  },
+  "B67105": {
+   "kindergarten": {
+    "url": "https://www.dcdsb.ca/our-programs-learning/academics/kindergarten/register-for-kindergarten/",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-05"
+   },
+   "french_immersion": {
+    "url": "https://www.dcdsb.ca/our-programs-learning/academics/specialized-programs/french-immersion/french-immersion-registration/",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2026-11-20",
+    "closes": "2027-01-15"
+   },
+   "calendar": {
+    "url": "https://www.dcdsb.ca/our-families/school-year-calendar/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-29",
+     "secondary": "2027-06-28"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-13",
+      "2027-01-22",
+      "2027-06-04",
+      "2027-06-30"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2026-11-13",
+      "2027-02-12",
+      "2027-06-29",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.dcdsb.ca/contact-us/student-and-family-support-office/",
+    "phone": "905-576-0094",
+    "email": "supportoffice@dcdsb.ca"
+   }
+  },
+  "B67113": {
+   "kindergarten": {
+    "url": "https://www.hcdsb.org/parents/register-your-child/kindergarten/",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "calendar": {
+    "url": "https://www.hcdsb.org/schools/school-year-calendar/",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    },
+    "last_day": {
+     "elementary": "2027-06-30",
+     "secondary": "2027-06-29"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-09",
+      "2026-11-27",
+      "2027-01-29",
+      "2027-04-19",
+      "2027-06-04"
+     ],
+     "secondary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-09",
+      "2026-11-27",
+      "2027-02-05",
+      "2027-04-19",
+      "2027-06-30"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.hcdsb.org/our-board/student-and-family-support-office/",
+    "phone": "905-340-2133",
+    "email": "supportoffice@hcdsb.org"
+   }
+  },
+  "B67121": {
+   "office": {
+    "url": "https://www.hwcdsb.ca/student_and_family_support_office",
+    "phone": "905-523-2346"
+   }
+  },
+  "B67130": {
+   "calendar": {
+    "url": "https://www.wellingtoncdsb.ca/schools/school_year_calendar",
+    "first_day": {
+     "elementary": "2026-09-08",
+     "secondary": "2026-09-08"
+    }
+   },
+   "office": {
+    "url": "https://www.wellingtoncdsb.ca/parent_resources/student_and_family_support_office",
+    "phone": "519-821-4600",
+    "ext": "999"
+   }
+  },
+  "B67148": {
+   "kindergarten": {
+    "url": "https://www.wcdsb.ca/kindergarten-registration-opens-in-early-january/",
+    "state": "month",
+    "month": "2027-01",
+    "for": "2027-28"
+   },
+   "french_immersion": {
+    "url": "https://www.wcdsb.ca/programs-and-services/fsl/french-immersion-grades-1-8/",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2027-01-04",
+    "closes": "2027-01-31"
+   },
+   "office": {
+    "url": "https://www.wcdsb.ca/support-office/",
+    "phone": "548-490-9925",
+    "email": "supportoffice@wcdsb.ca"
+   }
+  },
+  "B67156": {
+   "office": {
+    "url": "https://www.niagaracatholic.ca/parents/student_and_family_support_office",
+    "phone": "905-735-0240",
+    "ext": "278"
+   }
+  },
+  "B67164": {
+   "office": {
+    "url": "https://www1.bhncdsb.ca/student-family-support/",
+    "phone": "519-756-6505",
+    "ext": "11230"
+   }
+  },
+  "B67172": {
+   "kindergarten": {
+    "url": "https://www.cdsbeo.on.ca/students-parents/registration/",
+    "state": "dates",
+    "for": "2027-28",
+    "opens": "2026-12-18"
+   },
+   "office": {
+    "url": "https://www.cdsbeo.on.ca/students-parents/parent-communication-protocol/",
+    "phone": "613-258-8065",
+    "email": "supportoffice@cdsbeo.on.ca"
+   }
+  },
+  "B67180": {
+   "kindergarten": {
+    "url": "https://www.ocsb.ca/our-schools/kindergarten/",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "calendar": {
+    "url": "https://www.ocsb.ca/parents/calendar/",
+    "first_day": {
+     "elementary": "2026-09-01",
+     "secondary": "2026-09-01"
+    },
+    "last_day": {
+     "elementary": "2027-06-24",
+     "secondary": "2027-06-24"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-08-31",
+      "2026-10-02",
+      "2026-11-20",
+      "2027-01-29",
+      "2027-04-23",
+      "2027-06-04",
+      "2027-06-25"
+     ],
+     "secondary": [
+      "2026-08-31",
+      "2026-10-02",
+      "2026-11-20",
+      "2027-01-29",
+      "2027-04-23",
+      "2027-06-04",
+      "2027-06-25"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.ocsb.ca/student-family-support-office/",
+    "phone": "613-224-4455",
+    "ext": "7376",
+    "email": "supportoffice@ocsb.ca"
+   }
+  },
+  "B67202": {
+   "kindergarten": {
+    "url": "https://www.alcdsb.on.ca",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "calendar": {
+    "url": "https://www.alcdsb.on.ca/apps/pages/schoolyearcalendar",
+    "first_day": {
+     "elementary": "2026-09-02",
+     "secondary": "2026-09-02"
+    },
+    "last_day": {
+     "elementary": "2027-06-28",
+     "secondary": "2027-06-28"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-01",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-01-29",
+      "2027-04-23",
+      "2027-05-31",
+      "2027-06-29"
+     ],
+     "secondary": [
+      "2026-09-01",
+      "2026-10-26",
+      "2026-11-20",
+      "2027-01-29",
+      "2027-04-23",
+      "2027-05-31",
+      "2027-06-29"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.alcdsb.on.ca/apps/pages/studentandfamilysupport",
+    "phone": "613-354-2255",
+    "option": "2"
+   }
+  },
+  "B67300": {
+   "office": {
+    "url": "https://www.cscprovidence.ca/apps/pages/Bureau_assistance_aux_eleves_et_aux_familles"
+   }
+  },
+  "B67334": {
+   "calendar": {
+    "url": "https://www.ecolecatholique.ca/calendriers-scolaires",
+    "first_day": {
+     "elementary": "2026-08-25",
+     "secondary": "2026-08-25"
+    },
+    "last_day": {
+     "elementary": "2027-06-17",
+     "secondary": "2027-06-17"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-08-24",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-22",
+      "2027-04-26",
+      "2027-06-04",
+      "2027-06-18"
+     ],
+     "secondary": [
+      "2026-08-24",
+      "2026-10-26",
+      "2026-11-27",
+      "2027-01-22",
+      "2027-04-26",
+      "2027-06-04",
+      "2027-06-18"
+     ]
+    }
+   },
+   "office": {
+    "url": "https://www.ecolecatholique.ca/bureau-dassistance-aux-eleves-et-aux-familles-du-cecce",
+    "phone": "613-744-2555",
+    "ext": "33629"
+   }
+  },
+  "B79910": {
+   "kindergarten": {
+    "url": "https://www.pssbp.ca",
+    "state": "open",
+    "for": "2027-28"
+   },
+   "office": {
+    "url": "https://www.pssbp.ca/for-families/student-and-family-support-office"
+   }
+  },
+  "B80012": {
+   "calendar": {
+    "url": "https://bloorviewschool.ca/school-year-calendar",
+    "last_day": {
+     "elementary": "2027-06-28"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-10-09",
+      "2026-11-20",
+      "2027-01-15",
+      "2027-02-12",
+      "2027-06-04",
+      "2027-06-29"
+     ]
+    }
+   }
+  },
+  "B80039": {
+   "calendar": {
+    "url": "https://www.kidsability.ca/kidsability-school/2023-2024-school-year-calendar/",
+    "last_day": {
+     "elementary": "2027-06-29"
+    },
+    "pa_days": {
+     "elementary": [
+      "2026-09-02",
+      "2026-09-03",
+      "2026-10-26",
+      "2027-01-15",
+      "2027-04-23",
+      "2027-05-31",
+      "2027-06-30"
+     ]
+    }
+   }
+  }
+ }
+}
