@@ -124,6 +124,14 @@ def degree_pages(site, home, paths):
     schools = sorted((dict(d, id=uid, name=site.ps_name(site.ps[uid]), path=site.ps_href(site.ps[uid])) for uid, d in site.degrees.items()),
                      key=lambda s: alpha(s["name"]))
     listed = [s for s in schools if s["programs"]]
+    # The shortlist reads these. A university set to "link" keeps its list's address and no programs or date.
+    lang = i18n.CURRENT.lang
+    for s in schools:
+        site.saved_index["degree-list:" + s["id"]] = dict(source=s["list_url"], checked=s["checked_on"] if s["programs"] else None)
+        for p in s["programs"]:
+            record = site.saved_index.setdefault(f"degree:{s['id']}/{p['key']}", dict(
+                path=s["path"] + "#programs", source=p.get("url") or s["list_url"], sector="university", institution=s["id"]))
+            record[lang] = " · ".join(filter(None, ((lang == "fr" and p.get("name_fr")) or p["name"], p.get("credential"), s["name"])))
     n = sum(len(s["programs"]) for s in listed)
     intro = _("{n} undergraduate programs that {u} Ontario universities list on their own websites, each with a link to the university’s page.", n=i18n.num(n), u=len(listed))
     trail = [home, (_("Universities by field of study"), UNIVERSITIES), (heading, None)]

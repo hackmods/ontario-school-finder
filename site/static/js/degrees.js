@@ -1,6 +1,6 @@
 // University program search: the undergraduate programs each university listed on its own site when it was checked.
 // A to Z only. Every result opens the university's own page.
-import { t, u, esc, num, qs } from "./lib.js";
+import { t, esc, icon, num, qs } from "./lib.js";
 import { loadDegrees } from "./ps-programs.js";
 
 const form = qs("[data-dg-form]");
@@ -27,7 +27,11 @@ if (!data) {
     $note.textContent = notes.join(" ");
     $note.hidden = !notes.length;
     $count.textContent = hits.length === 0 ? t("No listed program matches that.") : hits.length === 1 ? t("1 listed program") : t("{n} listed programs", { n: num(hits.length) });
-    $list.innerHTML = hits.slice(0, shown).map((r) => `<li><a class="row-link" href="${esc(r.url || r.uni.l)}" rel="noopener"><span class="main"><span class="t"${r.lang === document.documentElement.lang.slice(0, 2) ? "" : ` lang="${r.lang}"`}>${esc(r.name)}</span><span class="s">${esc([r.uni.name, r.credential].filter(Boolean).join(" · "))}</span></span></a></li>`).join("");
+    $list.innerHTML = hits.slice(0, shown).map((r) => {
+      const label = [r.name, r.credential, r.uni.name].filter(Boolean).join(" · ");
+      return `<li class="row-wrap"><a class="row-link" href="${esc(r.url || r.uni.l)}" rel="noopener"><span class="main"><span class="t"${r.lang === document.documentElement.lang.slice(0, 2) ? "" : ` lang="${r.lang}"`}>${esc(r.name)}</span><span class="s">${esc([r.uni.name, r.credential].filter(Boolean).join(" · "))}</span></span></a><button type="button" class="icon-btn" data-ps-save data-kind="degree" data-id="${esc(r.key)}" data-label="${esc(label)}" aria-label="${esc(t("Save {name} to your shortlist", { name: label }))}" hidden>${icon("heart")}</button></li>`;
+    }).join("");
+    document.dispatchEvent(new Event("ps-save-buttons"));
     $more.hidden = hits.length <= shown;
   }
   function sync() {

@@ -1025,6 +1025,16 @@ Keep short topic labels in the two directories and full service names on the des
 - **Five universities are links only:** McMaster turns AI readers away; Brock, Laurentian and Nipissing refuse automated reading; Ottawa's full catalogue refused both readers, so its list couldn't be confirmed.
 - **"Listed by the university when checked", never "accepting applications".** The areas are this site's own grouping, from words in the name, and say so.
 
+### Saving a university program · December 21, 2026
+
+- **The key is the university and the program's name**: `degree:trent-university/nursing`. The lists have no IDs. Of what they do have, credentials get filled in and addresses move when a site is rebuilt, so a key made from either would break more often. Case, accents, punctuation and "&" don't count.
+- **Twelve names repeat within a university** (History at two Laurier faculties). Those keys add `~` and the address, or the credential when the address is shared too. The build stops if two rows still can't be told apart.
+- **A program that leaves the list keeps its name on the shortlist**, from the label saved in the browser. The page says it's no longer listed under that name, with the date and the university's list. "Under this name" matters: a renamed program looks the same as one that ended, and nobody checks which.
+- **When a name becomes shared, or stops being shared, the shortlist doesn't guess.** It says the list changed and asks the visitor to check which one they saved.
+- **`link` in `publishing.json` removes the programs from `ps-saved.json` too.** The shortlist then says this site shows only a link. It never says the program ended. The name in a visitor's own browser stays until they remove it.
+- **A saved program that's still listed gets application dates** for its university, as saved institutions do. One that's gone gets none.
+- **Saving is on the search only.** Each result has a heart, because "Save to shortlist" 60 times would bury the names.
+
 ## College intake statuses, once a month · December 21, 2026
 
 - **The site shows intake statuses for colleges that publish them.** This replaces the December 18 rule to keep two reviewed intakes only (audit 3, D4), by the owner's decision. Those two keep their fuller records.

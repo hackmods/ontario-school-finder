@@ -45,6 +45,59 @@ def test_link_removes_every_row(owners, publishing):
     assert {k: len(d["programs"]) for k, d in after.items() if k != uid} == {k: len(d["programs"]) for k, d in before.items() if k != uid}
 
 
+def rows(*items):
+    return [dict(name=n, credential=c, url=f"https://www.trentu.ca/{u}", lang="en") for n, c, u in items]
+
+
+def test_a_saved_key_survives_an_ordinary_reread():
+    before = dp.keys("trent-university", rows(("Arts & Science", None, "arts"), ("Études françaises", "BA", "fr")))
+    after = dp.keys("trent-university", rows(("Arts and Science", "BASc", "new/arts"), ("ÉTUDES FRANÇAISES", None, "x"), ("New", None, "n")))
+    assert before == ["arts-and-science", "etudes-francaises"] == after[:2]
+
+
+@pytest.mark.parametrize("items,expected", [
+    ([("History", "BA", "a/index.html"), ("History", "BA", "b/index.html")], ["history~a", "history~b"]),
+    ([("Music", "BA", "m"), ("Music", "BCA", "m")], ["music~ba", "music~bca"]),
+    ([("Art", "BA", "x"), ("Art", "BSc", "x"), ("Art", "BA", "y")], ["art~x.ba", "art~x.bsc", "art~y.ba"]),
+])
+def test_programs_with_one_name_get_different_keys(items, expected):
+    assert dp.keys("trent-university", rows(*items)) == expected
+    assert sorted(dp.keys("trent-university", rows(*items[::-1]))) == sorted(dp.keys("trent-university", rows(*items)))
+
+
+def test_programs_that_cannot_be_told_apart_fail(owners):
+    same = [dict(r, name=n) for r, n in zip(rows(("Art", None, "x"), ("Art", None, "x")), ("Art", "ART"))]
+    with pytest.raises(ValueError, match="tells it apart"):
+        dp.check("trent-university", dict(GOOD, programs=same), owners["trent-university"], TODAY)
+
+
+def saved_index(lists, owners, monkeypatch):
+    """The shortlist data that site/explorer.py writes for these lists, in both languages."""
+    import sys
+    from types import SimpleNamespace
+    monkeypatch.syspath_prepend(str(ROOT.parent))
+    import explorer
+    site = SimpleNamespace(ps=owners, degrees=lists, saved_index={}, render=lambda *a, **k: None,
+                           ps_name=lambda i: i["name"], ps_href=lambda i: f"/university/{i['id']}/")
+    monkeypatch.setattr(explorer, "_", lambda s, **k: s)
+    for lang in ("en", "fr"):
+        monkeypatch.setattr(explorer.i18n, "CURRENT", SimpleNamespace(lang=lang))
+        explorer.degree_pages(site, ("Postsecondary", "/postsecondary/"), [])
+    return site.saved_index
+
+
+def test_link_also_empties_the_saved_index(owners, publishing, monkeypatch):
+    uid = "trent-university"
+    before = saved_index(dp.load(ROOT / "degree-programs", publishing, owners), owners, monkeypatch)
+    changed = copy.deepcopy(publishing)
+    changed["schools"][uid] = "link"
+    after = saved_index(dp.load(ROOT / "degree-programs", changed, owners), owners, monkeypatch)
+    gone = {k for k in before if k.startswith(f"degree:{uid}/")}
+    assert gone and set(before) - set(after) == gone
+    assert before["degree-list:" + uid]["checked"] and after["degree-list:" + uid] == {"source": before["degree-list:" + uid]["source"], "checked": None}
+    assert all(row["en"] and row["fr"] and row["source"].startswith("https://") for k, row in before.items() if k.startswith("degree:"))
+
+
 def test_the_switch_must_name_every_school(owners, publishing):
     changed = copy.deepcopy(publishing)
     changed["schools"].pop("york-university")

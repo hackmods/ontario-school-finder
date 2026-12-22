@@ -53,9 +53,9 @@ export function loadDegrees() {
   degrees ||= fetch(dataUrl("/data/degree-programs-index.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((data) => {
     if (!data) return (degrees = null);
     const unis = data.unis.map((x) => ({ ...x, name: (fr && x.nf) || x.n }));
-    const rows = data.rows.map(([i, name, credential, url, lang, areas, nameFr]) => {
+    const rows = data.rows.map(([i, name, credential, url, lang, areas, key, nameFr]) => {
       const uni = unis[i];
-      return { uni, name: (fr && nameFr) || name, credential, url, lang: fr && nameFr ? "fr" : lang, areas, cities: uni.c,
+      return { uni, key: `${uni.id}/${key}`, name: (fr && nameFr) || name, credential, url, lang: fr && nameFr ? "fr" : lang, areas, cities: uni.c,
         topic: pad(name, nameFr), text: pad(name, nameFr, credential, credential?.replaceAll(".", ""), uni.n, uni.nf) };
     });
     return { rows, search: searcher(rows) };
