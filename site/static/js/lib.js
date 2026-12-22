@@ -158,6 +158,15 @@ export function loadIndex() {
   return indexPromise;
 }
 
+let phonesPromise;
+/** Phone number (ten digits) -> school ids. Loaded only when someone types a phone number. */
+export function loadPhones() {
+  return (phonesPromise ||= fetch(dataUrl("/data/school-phones.json")).then((r) => {
+    if (!r.ok) throw new Error(`phones ${r.status}`);
+    return r.json();
+  }));
+}
+
 let boardsPromise;
 // colleges and universities: a small list of their own (never mixed into the schools' index); empty if it fails
 let psPromise;
@@ -186,6 +195,8 @@ export const icon = (name) => {
     work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M3 12.5h18"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    locate: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     chev: '<path d="m9 6 6 6-6 6"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',

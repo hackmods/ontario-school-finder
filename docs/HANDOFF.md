@@ -31,6 +31,8 @@ The [audit of the school side](plans/audit-5-school-side-2026-12-21.md) has five
 - **A person to read:** eleven boards refuse automated reading ([sheet and list](boards-to-read.md)). Their pages say what the site doesn't have and link to the board.
 - **Supervision:** Near North was added (two readers, December 21), so 4 of the 8 boards show it. Peel, Dufferin-Peel Catholic, Ottawa-Carleton and Toronto still need a person: the sheet has a line for it.
 
+**Step 2, search.** `tests/e2e/school-search.spec.js` holds the searches the audit saw fail. A word that should mean something (a program, a level, a kind of board) goes in `SAYS` in `school-query.js`; a question with a page of its own goes in `search-topics.js`. Add the search to the test too.
+
 ## Audit 4 (December 21, 2026)
 
 The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover colleges and universities in seven steps.

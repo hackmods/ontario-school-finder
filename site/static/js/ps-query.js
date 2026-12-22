@@ -2,6 +2,7 @@
 // a campus city ("Toronto") and small spelling mistakes. Used by the program search, the subject directory and /search/.
 // It only decides what matches. It never orders anything: these lists are A to Z or nearest.
 import { norm } from "./lib.js";
+import { closest } from "./spelling.js";
 
 // Everyday words -> the words the Ministry's and Statistics Canada's lists use. Each side is written as norm() leaves it.
 // A right-hand entry matches where a word starts with it, so "photograph" also finds "Photography"; one that ends in a
@@ -119,22 +120,6 @@ const CREDENTIALS = table(CREDENTIAL, (v) => v);
     starts a word ("actor" is not in "factors") and a long one may sit anywhere ("styling" is in "hairstyling"). */
 const has = (text, w, loose) => (w.length > 5 ? text.includes(w) : w.length > 3 || loose ? text.includes(` ${w}`) : text.includes(` ${w} `) || text.includes(` ${w}s `));
 
-/** Letters added, dropped, changed or swapped between two words, up to a limit. */
-function distance(a, b, limit) {
-  if (Math.abs(a.length - b.length) > limit) return limit + 1;
-  let before = [], last = [...Array(b.length + 1).keys()];
-  for (let i = 1; i <= a.length; i++) {
-    const row = [i];
-    for (let j = 1; j <= b.length; j++) {
-      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (a[i - 1] !== b[j - 1]));
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
-    }
-    if (Math.min(...row) > limit) return limit + 1;
-    [before, last] = [last, row];
-  }
-  return last[b.length];
-}
-
 /**
  * rows: [{ text, topic?, credential?, cities? }], where text (and topic, the part that names the subject) come from pad().
  * Returns search(q) -> { hits, fixed, city, topical }:
@@ -171,19 +156,14 @@ export function searcher(rows) {
   const fits = (t, r) => names(t, r) || !!t.credential?.includes(r.credential) || !!(t.city && r.cities?.includes(t.city));
   const find = (list) => (list.length ? rows.filter((r) => list.every((t) => fits(t, r))) : []);
 
-  function correct(word) {
-    if (word.length < 4 || /\d/.test(word)) return word;
-    const limit = word.length > 7 ? 2 : 1;
-    let best = word, low = limit + 1, used = 0;
-    const consider = (w, n) => {
-      if (w.length < 4 || w[0] !== word[0]) return;
-      const d = distance(word, w, limit);
-      if (d < low || (d === low && d <= limit && n > used)) [best, low, used] = [w, d, n];
-    };
-    for (const [w, n] of vocabulary) consider(w, n);
-    for (const key of [...WORDS.keys(), ...cities.keys(), ...CREDENTIALS.keys()]) for (const w of key.split(" ")) consider(w, 0);
-    return best;
-  }
+  let spellings;
+  const correct = (word) => {
+    if (!spellings) {
+      spellings = new Map(vocabulary);
+      for (const key of [...WORDS.keys(), ...cities.keys(), ...CREDENTIALS.keys()]) for (const w of key.split(" ")) if (!spellings.has(w)) spellings.set(w, 0);
+    }
+    return closest(word, spellings);
+  };
 
   return function search(q) {
     const words = norm(q).split(" ").filter(Boolean);

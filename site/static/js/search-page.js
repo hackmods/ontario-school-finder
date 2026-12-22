@@ -1,7 +1,9 @@
 // /search/ page: full results with filters, "near me", and address search: placed on this site from the address index
 // (address-search.js); only what the index can't place goes to the NRCan Geolocation Service.
 import { qs, qsa, esc, icon, loadIndex, loadBoards, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
-import { searchAll, looksLikeAddress, inDefaultSearch } from "./search.js";
+import { searchAll, mended, phoneSearch, looksLikeAddress, inDefaultSearch } from "./search.js";
+import { PROGRAMS } from "./school-query.js";
+import { topics } from "./search-topics.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
 import { lazyMap, addSchoolLayer, pointsFC, boundsOf } from "./maps.js";
@@ -24,10 +26,6 @@ const filters = { level: "all", lang: "all", sys: "all", prog: "all", grade: par
 const SHSM = JSON.parse(qs("#shsm-sectors")?.textContent || '{"sectors":[]}');
 const asked = SHSM.sectors.find((x) => x.s === params.get("sector"));
 if (asked) Object.assign(filters, { prog: "sh", sector: asked.c }); // an address with a sector is a search for SHSM schools
-// program filters use flags from the search index: fi = French Immersion (Ministry list), fb = French Immersion
-// (the board's own list), ef/eb = Extended French (Ministry / board list), sh = SHSM sectors
-// ap/ib = AP courses (College Board Ledger) / IB programmes (IB Schools of Ontario), apb/ibb = the board's own list
-const PROGRAMS = { fi: (r) => r.fi || r.fb, ef: (r) => r.ef || r.eb, sh: (r) => r.sh, ap: (r) => r.ap || r.apb, ib: (r) => r.ib || r.ibb, cc: (r) => r.cc, ba: (r) => r.ba || r.bab, eo: (r) => r.eo };
 let base = [];
 let distances = null;
 let everyone = null; // every school, nearest first, when the results are around a point
@@ -36,6 +34,7 @@ let shown = 30;
 let mapRows = [];
 let mapRef = null;
 let sortBy = ""; // "" = the default for the kind of search: nearest first for a location, best match for text, A to Z for a postal area
+let narrow = () => true; // what else the words ask for (Catholic, the GTA), for "near me"
 let textSearch = true; // a postal-area search lists schools A to Z already, so it has no "best match" order
 let showUnknownGrades = false;
 // First Nation schools are left out unless asked for (?fn=1, the note under the filters, or the First Nation chip)
@@ -131,8 +130,8 @@ function unknownBtn(n) {
 // "nursing" or "welding diploma": the career pages, college programs and university subjects that match, loaded after the
 // schools are on the page. With no school to show they come before "No schools match"; with schools they are one line above them.
 let programsHTML = "";
-async function programResults(alone) {
-  const { careers: work, programs: a, subjects: b, degrees: c } = await (await import("./ps-programs.js")).searchStudy(q);
+async function programResults(alone, found) {
+  const { careers: work, programs: a, subjects: b, degrees: c } = found || (await (await import("./ps-programs.js")).searchStudy(q));
   const usable = (x) => (x && (alone || !x.fixed) ? x.topical : []);
   const careers = usable(work), colleges = usable(a), unis = usable(b), listed = usable(c);
   const programs = colleges.length + unis.length + listed.length;
@@ -400,7 +399,29 @@ async function addressSearchGeocoder(text) {
   render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${exact ? t("Address matched by the Natural Resources Canada Geolocation Service. Distances are straight lines. The closest school is not always your designated school — check with the board.") : t("Address matched by the Natural Resources Canada Geolocation Service (matched to the street or area, not the exact address). Distances are straight lines. The closest school is not always your designated school — check with the board.")}</p></div></div>`);
 }
 
+// What the words were taken to mean, with the way back: "Showing: Catholic · Secondary."
+function readNote(res) {
+  const r = res.read, f = res.filters;
+  const PROG = { fi: t("French Immersion"), ef: t("Extended French"), sh: t("Specialist High Skills Major"), ap: t("Advanced Placement (AP)"), ib: t("International Baccalaureate (IB)"), cc: t("Child care in the building"), ba: t("Before- or after-school care"), eo: t("EarlyON in the building") };
+  const say = { prog: (v) => PROG[v], grade: (v) => t(gradeName(v)), lang: (v) => (v === "F" ? t("French-language schools") : t("English-language schools")), level: (v) => (v === "S" ? t("Secondary") : t("Elementary")) };
+  const parts = [...r.boards.map((b) => esc(b.name)), r.gta ? t("Greater Toronto Area (Toronto, Peel, York, Durham and Halton)") : "", r.catholic && !r.byName ? t("Catholic schools") : "", ...Object.entries(f).map(([k, v]) => say[k](v))].filter(Boolean);
+  const none = res.missing.map((k) => say[k](r[k]));
+  if (!parts.length && !none.length) return "";
+  return `<p class="small muted" style="margin:0 0 12px" data-read-note>${parts.length ? t("From your words, showing: {what}.", { what: parts.join(" · ") }) : ""} ${none.length ? t("None of these schools is listed for: {what}.", { what: none.join(" · ") }) : ""} <a href="${u(`/search/?q=${encodeURIComponent(q)}&words=1`)}">${t("Search for these words in names only")}</a></p>`;
+}
+
+const guideCards = (res) => {
+  const list = res.read ? topics(res.read, res.q) : [];
+  return list.length ? `<div class="career-hits" data-guides style="margin-bottom:16px">${list.map((x) => `<a class="card row-link" href="${x.href}"><span class="main"><span class="t">${esc(x.title)}</span><span class="s">${esc(x.text)}</span></span><span class="chev">${icon("chev")}</span></a>`).join("")}</div>` : "";
+};
+
+const nearCard = () => `<div class="card" data-near-card style="margin-bottom:16px"><h2 style="margin-top:0">${t("Schools near you")}</h2><p>${t("Use your location, or type your address or postal code in the search box. Your position stays in this tab.")}</p><p style="margin:0"><button class="btn btn-primary" type="button" data-near-go>${icon("locate")}${t("Use my location")}</button></p></div>`;
+
 async function run() {
+  if (!q && params.get("near") === "me") { // "Schools near me" in the suggestions
+    qs("[data-near-me]")?.click();
+    return;
+  }
   if (!q) return;
   let rows, boards;
   try {
@@ -409,9 +430,26 @@ async function run() {
     return empty(t("Search is unavailable right now. Please try again shortly."));
   }
   if (params.get("address") === "1") return addressSearch(q);
+  const phoned = await phoneSearch(rows, q).catch(() => null);
+  if (phoned) {
+    if (!phoned.length) return empty(t("No school in the Ministry’s list has the phone number {phone}.", { phone: esc(q) }));
+    includeFN = true;
+    base = phoned;
+    heading = t("Phone number {phone}", { phone: esc(q) });
+    return render();
+  }
   // what reads like a street address is searched as one; if the address index doesn't know it, the school search runs
   if (looksLikeAddress(q) && (await addressSearch(q, { fallbackToText: true })) !== false) return;
-  const res = searchAll(rows, boards, q, { limit: 5000 });
+  const plain = params.get("words") === "1";
+  let res = searchAll(rows, boards, q, { limit: 5000, plain });
+  // nothing by that name: a career or a program may fit ("plumber"); only then is the spelling put right ("anna mcrea")
+  let study, fixed = null;
+  if (res.kind === "text" && !res.allSchools.length && (!res.read?.any || res.read.rest.length) && !plain) {
+    if (!res.read?.any) study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => null);
+    const exact = study && Object.values(study).some((x) => x?.topical?.length && !x.fixed);
+    fixed = exact ? null : mended(rows, boards, q);
+    if (fixed) [res, study] = [searchAll(rows, boards, fixed, { limit: 5000 }), null];
+  }
   if (res.kind === "postal" && params.get("near") === "1") return postalNear(res.postal);
   let top = "";
   if (res.kind === "postal") {
@@ -425,28 +463,42 @@ async function run() {
     textSearch = false;
     if (!base.length) top += `<div class="note"><div><p>${t("No school has a postal code starting with {fsa}. The area page lists the closest schools.", { fsa: res.fsa })}</p></div></div>`;
   } else {
-    base = res.allSchools || [];
-    heading = res.cities.length === 1 && res.cities[0].count === base.length ? t("Schools in {city}", { city: esc(res.cities[0].name) }) : t("Results for “{q}”", { q: esc(q) });
+    base = res.allSchools;
+    narrow = res.narrow;
+    for (const [k, v] of Object.entries(res.filters)) if (!params.get(k)) filters[k] = v;
+    heading = res.read?.boards.length === 1 && !res.read.rest.length ? t("Schools of {board}", { board: esc(res.read.boards[0].name) })
+      : res.cities.length === 1 && res.cities[0].count === base.length ? t("Schools in {city}", { city: esc(res.cities[0].name) }) : t("Results for “{q}”", { q: esc(fixed || q) });
+    if (fixed) top += `<p class="small muted" data-fixed>${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(fixed) })}</p>`;
+    if (res.read) {
+      if (res.read.near) top += nearCard();
+      top += guideCards(res) + readNote(res);
+    }
     if (res.boards.length) {
       top += `<div class="chips" style="margin-bottom:16px">${res.boards.map((b) => `<a class="chip" href="${u(`/board/${b.n}/`)}">${t("Board: {name}", { name: esc(b.name) })}</a>`).join("")}</div>`;
     }
     if (!base.length && looksLikeAddress(q)) return addressSearch(q);
-    if (!base.length) {
-      top += `<div class="note"><div><p>${t("No schools match “{q}”. Try fewer words, a city, the first 3 characters of a postal code, or <a href=\"{url}\">search it as an address</a>.", { q: esc(q), url: u(`/search/?q=${encodeURIComponent(q)}&address=1`) })}</p></div></div>`;
+    if (!base.length && (res.read?.topics.length || res.read?.near)) {
+      // the guide or the button above is the answer
+    } else if (!base.length) {
+      top += `<div class="note"><div><p>${t("No schools match “{q}”. Try fewer words, a city, the first 3 characters of a postal code, or <a href=\"{url}\">search it as an address</a>.", { q: esc(q), url: u(`/search/?q=${encodeURIComponent(q)}&address=1`) })}</p><p>${t("Private schools have <a href=\"{url}\">their own list</a>.", { url: u(`/private-schools/?q=${encodeURIComponent(q)}`) })}</p></div></div>`;
     } else if (looksLikeAddress(q)) {
       top += `<p class="small"><a href="${u(`/search/?q=${encodeURIComponent(q)}&address=1`)}">${t("Search “{q}” as a street address instead →", { q: esc(q) })}</a></p>`;
     }
   }
   render(top);
-  if (res.kind === "text") programResults(!base.length).catch(() => {});
+  // colleges and careers, unless the words were plainly about schools ("schools near me" is no one's trade)
+  const r = res.read;
+  if (res.kind === "text" && !(r && (base.length || !r.rest.length) && (r.near || r.topics.length || r.boards.length || r.level || r.grade || r.prog || r.catholic || r.gta))) programResults(!base.length, study).catch(() => {});
 }
+
+root.addEventListener("click", (e) => e.target.closest("[data-near-go]") && qs("[data-near-me]")?.click()); // survives a redraw
 
 qs("[data-near-me]")?.addEventListener("click", async (e) => {
   const btn = e.currentTarget;
   btn.disabled = true;
   try {
     const { at, rows } = await locate(qs("[data-near-status]"));
-    around(rows, at);
+    around(rows.filter(narrow), at);
     programsHTML = "";
     heading = t("Schools nearest to you");
     history.replaceState(null, "", u("/search/")); // the filters stay on, so they stay in the address too

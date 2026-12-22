@@ -152,6 +152,10 @@ INDEXNOW_KEY = "" if _indexnow.lower() == "off" else _indexnow
 OPERATOR = os.environ.get("OPERATOR", "").strip() or "Ontario School Finder is built and run by Ryan Morris, independently, for Ontario families."
 
 ASSESSMENT_ORDER = ["g3-reading", "g3-writing", "g3-math", "g6-reading", "g6-writing", "g6-math", "g9-math", "g9-math-academic", "g9-math-applied", "osslt"]
+# the Greater Toronto Area: the City of Toronto and the regions of Peel, York, Durham and Halton, as the Ministry's list names them
+GTA = {"Toronto, City of", "Mississauga, City of", "Brampton, City of", "Caledon, Town of", "Markham, City of", "Vaughan, City of", "Richmond Hill, City of", "Aurora, Town of", "Newmarket, Town of", "King, Township of",
+       "Whitchurch-Stouffville, Town of", "East Gwillimbury, Town of", "Georgina, Town of", "Pickering, City of", "Ajax, Town of", "Whitby, Town of", "Oshawa, City of", "Clarington, Municipality of", "Scugog, Township of",
+       "Uxbridge, Township of", "Brock, Township of", "Oakville, Town of", "Burlington, City of", "Milton, Town of", "Halton Hills, Town of"}
 SYSTEM_ORDER = ["english-public", "english-catholic", "french-public", "french-catholic", "first-nation", "other"]
 FIRST_NATION = "first-nation"
 LEVELS = ("elementary", "secondary", "both", "unconfirmed")  # First Nation schools: "both" levels, or a level no source confirms
@@ -988,7 +992,17 @@ class Site:
             if flags:
                 r.update(flags)
                 n += 1
+        for r in idx:
+            if (self.schools.get(r["id"]) or {}).get("municipality") in GTA:
+                r["gta"] = 1
         p.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        # phone number -> schools, loaded only when someone types a phone number
+        phones: dict[str, list[str]] = {}
+        for s in self.schools.values():
+            digits = re.sub(r"\D", "", s.get("phone") or "")
+            if len(digits) == 10:
+                phones.setdefault(digits, []).append(s["bsid"])
+        (DIST / "data" / "school-phones.json").write_text(json.dumps(phones, separators=(",", ":")), encoding="utf-8")
         # Compare reads each school's JSON: give it the same practical facts the school page shows
         # (grades offered, program badges incl. the board's own lists, address lookup, registration page,
         # Immersion entry grade), so the two never disagree.

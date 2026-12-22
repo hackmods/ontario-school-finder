@@ -1,0 +1,105 @@
+// The school search reads everyday words: the searches the December 2026 audit found failing (docs/plans/audit-5-school-side-2026-12-21.md).
+const { test, expect } = require("@playwright/test");
+
+const go = (page, q, lang = "") => page.goto(`${lang}/search/?q=${encodeURIComponent(q)}`);
+const first = (page) => page.locator(".results-list .list a.row-link, .results-list .list a").first();
+
+// [words, how many schools at least, at most, text on the page]
+const FOUND = [
+  ["toronto district school board", 500, 700, "Schools of Toronto DSB"], ["Ottawa-Carleton District School Board", 140, 180, "Schools of Ottawa-Carleton DSB"], ["Hamilton Wentworth District School Board", 80, 120, "Schools of Hamilton-Wentworth DSB"],
+  ["conseil scolaire viamonde", 60, 90, "Schools of CS Viamonde"], ["TDSB", 500, 700, "Schools of Toronto DSB"], ["tdsb high schools", 90, 130, "Secondary"],
+  ["french immersion hamilton", 10, 40, "French Immersion"], ["IB schools toronto", 5, 30, "International Baccalaureate"], ["kindergarten", 3000, 4200, "Junior kindergarten"], ["daycare hamilton", 50, 110, "Child care in the building"],
+  ["catholic high school ottawa", 5, 25, "Catholic schools"], ["GTA", 1700, 2200, "Greater Toronto Area"], ["schools in hamilton", 90, 130, "Schools in Hamilton"],
+];
+for (const [q, low, high, says] of FOUND) test(`"${q}" finds the schools it describes`, async ({ page }) => {
+  await go(page, q);
+  const count = page.locator("[data-results] [data-count]");
+  await expect(count).toBeVisible();
+  const n = Number((await count.textContent()).replace(/[^\d]/g, ""));
+  expect(n).toBeGreaterThanOrEqual(low);
+  expect(n).toBeLessThanOrEqual(high);
+  await expect(page.locator("[data-results]")).toContainText(says);
+  await expect(page.locator("[data-results]")).not.toContainText("No schools match");
+});
+
+for (const [q, name] of [["AB Lucas", "A B Lucas"], ["Anna McCrae", "Anna McCrea"], ["anna mcrea", "Anna McCrea"], ["westdale collegiate", "Westdale Secondary"], ["westdale high school", "Westdale Secondary"], ["019186", "Anna McCrea"], ["19186", "Anna McCrea"], ["705-945-7106", "Anna McCrea"], ["(705) 945 7106", "Anna McCrea"], ["holy name catholic", "Holy Name"], ["Pierre Elliott Trudeau French Immersion", "Pierre Elliott Trudeau French Immersion"]])
+  test(`"${q}" puts ${name} first`, async ({ page }) => {
+    await go(page, q);
+    await expect(first(page)).toContainText(name);
+  });
+
+test("a corrected spelling says so, and a trade keeps its own results", async ({ page }) => {
+  await go(page, "missisauga french immersion");
+  await expect(page.locator("[data-fixed]")).toContainText("mississauga");
+  await go(page, "plumber"); // near "Plummer" in spelling, but it is a trade
+  await expect(page.locator("[data-ps-results]")).toContainText("Careers");
+  await expect(page.locator("[data-fixed]")).toHaveCount(0);
+});
+
+for (const [q, href] of [["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"]])
+  test(`"${q}" offers the page that answers it`, async ({ page }) => {
+    await go(page, q);
+    await expect(page.locator(`[data-guides] a[href="${href}"]`)).toBeVisible();
+    await expect(page.locator("[data-results]")).not.toContainText("No schools match");
+  });
+
+test("the private school link arrives with the place filled in", async ({ page }) => {
+  await go(page, "private school kingston");
+  await page.locator("[data-guides] a").first().click();
+  await expect(page.locator("[data-filter-input]")).toHaveValue("kingston");
+});
+
+test("schools near me asks for a location, not a trade", async ({ page, context }) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 43.2557, longitude: -79.8711 });
+  await go(page, "schools near me");
+  await expect(page.locator("[data-ps-results]")).toBeEmpty();
+  await page.locator("[data-near-go]").click();
+  await expect(page.locator("[data-results] h2").first()).toContainText("Schools nearest to you");
+  await go(page, "catholic schools near me"); // the other words still count
+  await page.locator("[data-near-go]").click();
+  await expect(page.locator("[data-results] h2").first()).toContainText("Schools nearest to you");
+  await expect(page.locator(".results-list .list li").first()).toContainText("Catholic");
+});
+
+test("the words can be searched as names instead, and a filter from the words can be changed", async ({ page }) => {
+  await go(page, "catholic high school ottawa");
+  await expect(page.locator('[data-f="level"][data-v="S"]')).toHaveAttribute("aria-pressed", "true");
+  const n = Number((await page.locator("[data-count]").textContent()).replace(/[^\d]/g, ""));
+  await page.locator('[data-f="level"][data-v="all"]').click();
+  expect(Number((await page.locator("[data-count]").textContent()).replace(/[^\d]/g, ""))).toBeGreaterThan(n);
+  await page.locator("[data-read-note] a").click();
+  await expect(page).toHaveURL(/words=1/);
+  await expect(page.locator("[data-read-note]")).toHaveCount(0);
+});
+
+test("nothing found points to the private schools", async ({ page }) => {
+  await go(page, "zzyzx academy qqq");
+  await expect(page.locator("[data-results]")).toContainText("No schools match");
+  await expect(page.locator('[data-results] a[href^="/private-schools/?q="]')).toBeVisible();
+});
+
+test("suggestions: boards, guides, spelling and near me", async ({ page }) => {
+  await page.goto("/search/");
+  const box = page.locator("#sq"), list = page.locator("#sq-list");
+  await box.fill("peel district school board");
+  await expect(list.locator('a[href="/board/B66125/"]')).toBeVisible();
+  await box.fill("montessori");
+  await expect(list.locator('a[href="/private-schools/?q=montessori"]')).toBeVisible();
+  await box.fill("anna mcrea");
+  await expect(list).toContainText("Anna McCrea");
+  await box.fill("705-945-7106");
+  await expect(list).toContainText("Anna McCrea");
+  await box.fill("near me");
+  await expect(list.locator('a[href="/search/?near=me"]')).toBeVisible();
+});
+
+test("in French", async ({ page }) => {
+  await go(page, "immersion française ottawa", "/fr");
+  await expect(page.locator("[data-read-note]")).toContainText("D’après vos mots");
+  await expect(page.locator('[data-f="prog"][data-v="fi"]')).toHaveAttribute("aria-pressed", "true");
+  await go(page, "école secondaire catholique sudbury", "/fr");
+  await expect(page.locator('[data-f="level"][data-v="S"]')).toHaveAttribute("aria-pressed", "true");
+  await go(page, "meilleures écoles", "/fr");
+  await expect(page.locator('[data-guides] a[href="/fr/guides/comparing-schools-without-rankings/"]')).toBeVisible();
+});
