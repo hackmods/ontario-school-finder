@@ -1668,6 +1668,9 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 }
 .ps-earn .big { font-size: 1.3rem; }
 .ps-ladder td.n { white-space: nowrap; }  /* headings wrap; amounts never split */
+.career-hits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; margin-bottom: 28px; } /* one career fills the row, more share it */
+.career-hits .row-link { padding: 12px 16px; }
+.career-hits .t, .career-hits .s, .career-hits .chev svg { display: block; }
 .pg-results .row-link .t, .pg-results .row-link .s { display: block; } /* title, then college · credential · field on its own line */
 /* H1: Ontario average tuition (degree programs): level of study down, student status across */
 .ps-tuition { width: 100%; border-collapse: collapse; }
