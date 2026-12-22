@@ -14,6 +14,7 @@ const saveButtons = () => qsa("[data-ps-save]").filter((button) => (
 ));
 let saved = [];
 let storageWarning = "";
+let blocked = false; // the browser refuses local storage, so nothing can be saved
 let index = null;
 let indexFailed = false;
 
@@ -21,7 +22,9 @@ function refreshSaved() {
   try {
     saved = readSaved();
     storageWarning = "";
+    blocked = false;
   } catch {
+    blocked = true;
     storageWarning = t("The shortlist is unavailable in this browser.");
   }
 }
@@ -171,14 +174,17 @@ function announce(feedback = "") {
 
 function markButtons() {
   const keys = new Set(saved.map((item) => item.key));
-  for (const button of saveButtons()) {
+  const buttons = saveButtons();
+  for (const button of buttons) {
     const selected = keys.has(saveKey(button));
     const text = selected ? t("Saved to shortlist") : t("Save to shortlist");
     button.setAttribute("aria-pressed", String(selected));
     if (button.classList.contains("icon-btn")) button.title = text;
     else (qs("[data-ps-save-label]", button) || button).textContent = text;
-    button.hidden = false;
+    // a heart far down the search can't show the warning at the top of the page
+    button.hidden = blocked && button.classList.contains("icon-btn");
   }
+  for (const hint of qsa("[data-ps-save-hint]")) hint.hidden = blocked || !buttons.length;
 }
 
 function render(feedback = "") {

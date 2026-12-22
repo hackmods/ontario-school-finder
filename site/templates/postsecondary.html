@@ -97,7 +97,7 @@
     {% else %}
     <p>{{ _h('We link to this list instead of copying it: <a href="{url}" rel="noopener">see the programs on the university’s website</a>.', url=degrees.list_url) }}</p>
     {% endif %}
-    <p class="small muted">{{ _h('<a href="{url}">Search the programs of every listed university</a>. Law, medicine and teaching are included where the university lists them.', url=u('/postsecondary/universities/programs/')) }}</p>
+    <p class="small muted">{% if degrees.programs %}{{ _h('<a href="{mine}">Search or save this university’s programs</a>, or <a href="{url}">search every listed university</a>. Law, medicine and teaching are included where the university lists them.', mine=u('/postsecondary/universities/programs/') ~ '?university=' ~ inst.id, url=u('/postsecondary/universities/programs/')) }}{% else %}{{ _h('<a href="{url}">Search the programs of every listed university</a>. Law, medicine and teaching are included where the university lists them.', url=u('/postsecondary/universities/programs/')) }}{% endif %}</p>
   </div>
 </section>
 {% endif %}
