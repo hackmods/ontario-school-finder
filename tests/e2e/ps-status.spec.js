@@ -104,3 +104,15 @@ test("The shortlist shows a saved program's status", async ({ page }) => {
   await page.goto("/postsecondary/shortlist/");
   await expect(page.locator(".ps-choice-status")).toContainText(/Open.*as of/);
 });
+
+for (const [lang, none, any] of [["", /no program statuses for Seneca Polytechnic/, "Any status"], ["/fr", /n’a pas d’états de programmes pour Seneca Polytechnic/, "Tous les états"]]) {
+  test("A status filter never says a college with no statuses has no programs " + (lang || "en"), async ({ page }) => {
+    await page.goto(lang + PROGRAMS + "?status=0&college=seneca-polytechnic");
+    const count = page.locator("[data-pg-count]");
+    await expect(count).toHaveText(none);
+    await expect(count).toContainText(any);
+    await expect(page.locator("[data-pg-note]")).toBeHidden();
+    await page.locator("[data-pg-intake]").selectOption("");
+    await expect(page.locator("[data-pg-results] li").first()).toContainText("Seneca Polytechnic");
+  });
+}

@@ -3,7 +3,7 @@
 Start with [PLAYBOOK.md](PLAYBOOK.md): the standards, the sources already wired, the two-reader workflow for hand-read
 facts, the calculations this site makes, the traps that cost time, and the scripts worth knowing.
 
-**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). The nine audit 3 pull requests went live on December 19 (see [Audit 3](#audit-3-december-18-2026)). [Audit 4](#audit-4-december-21-2026) is in progress.
+**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). The nine audit 3 pull requests went live on December 19 (see [Audit 3](#audit-3-december-18-2026)). [Audit 4](#audit-4-december-21-2026) is merged (#109 to #116) and waits for the owner to publish it.
 
 ### Publishing from the main checkout
 
@@ -14,7 +14,7 @@ facts, the calculations this site makes, the traps that cost time, and the scrip
    can exit 0 after deploying nothing (an expired sign-in, a refused upload), so always check `build.json`.
 
 The publisher packages the site with xz. The December 18 deployment archive was about 153 MB. An earlier 316 MB gzip archive was rejected with HTTP 413. The repo is **public** with no licence (all rights
-reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (last verified December 19, 2026). The browser suite also runs against production:
+reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (last verified December 21, 2026). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
 ## Audit 4 (December 21, 2026)

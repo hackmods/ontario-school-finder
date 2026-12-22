@@ -60,7 +60,7 @@ def match(rows: list[dict], approvals: list[dict]) -> tuple[dict[str, list[dict]
     """({approval_id: its rows}, the rows that fit no approval or more than one)."""
     by_title = defaultdict(list)
     for p in approvals:
-        if not p["non_credit"] and not re.match(r"\(P-T\)", p["aps_title"], re.I):  # part-time approvals have their own intakes
+        if not p["non_credit"] and not re.match(r"\((?:P-T|T-P)\)", p["aps_title"], re.I):  # part-time approvals have their own intakes
             by_title[fold(p["aps_title"])].append(p)
     found, left = defaultdict(list), []
     for r in rows:

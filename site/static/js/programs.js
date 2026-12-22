@@ -46,7 +46,8 @@ if (form) {
       const notes = [];
       if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: found.fixed }));
       if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Ask the college which campus teaches the program.", { city: found.city }));
-      if ($intake?.value) notes.push(t("Only programs whose college publishes a status are shown."));
+      const unread = $intake?.value && col !== null && !colleges[col].sd; // a status filter on a college with no statuses says nothing about its programs
+      if ($intake?.value && !unread) notes.push(t("Only programs whose college publishes a status are shown."));
       $note.textContent = notes.join(" ");
       $note.hidden = !notes.length;
       const dist = $sort.value === "near" && at ? distances() : null;
@@ -55,7 +56,7 @@ if (form) {
         hits = hits.slice().sort((a, b) => (dist[a.ci] ?? 1e9) - (dist[b.ci] ?? 1e9) || norm(a.name).localeCompare(norm(b.name)) || nameKey[a.ci].localeCompare(nameKey[b.ci]));
       }
       // the index is already A to Z by program title, then college
-      $count.textContent = hits.length === 0 ? t("No approved program matches that.") : hits.length === 1 ? t("1 approved program") : t("{n} approved programs", { n: num(hits.length) });
+      $count.textContent = unread ? t("This site has no program statuses for {college}. Its programs may still be open: choose “Any status” to see them.", { college: colleges[col].name }) : hits.length === 0 ? t("No approved program matches that.") : hits.length === 1 ? t("1 approved program") : t("{n} approved programs", { n: num(hits.length) });
       const page = hits.slice(0, shown);
       $list.innerHTML = page
         .map((r) => {
