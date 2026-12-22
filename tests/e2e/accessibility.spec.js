@@ -4,7 +4,9 @@ const { test, expect } = require("@playwright/test");
 const axe = require("axe-core");
 
 const PAGES = [
-  "/", "/search/?q=nursing", "/map/", "/boards/", "/board/B66060/", "/cities/", "/city/hamilton/", "/areas/", "/fsa/L2S/", "/school/019186/",
+  "/", "/search/?q=nursing", "/map/", "/boards/", "/board/B66060/", "/cities/", "/city/hamilton/", "/areas/", "/fsa/L2S/", "/school/019186/", "/school/890073/", "/school/F00001/", "/private-school/882408/", "/data/",
+  "/for-school-boards/", "/for-first-nations/", "/guides/shsm/", "/guides/shsm/health-and-wellness/", "/guides/french-immersion-by-board/", "/guides/ap-ib-schools/",
+  "/guides/reading-eqao-results/", "/guides/comparing-schools-without-rankings/", "/compare/?ids=019186,890073", "/search/?q=st%20mary",
   "/compare/", "/shortlist/", "/guides/", "/guides/after-high-school/", "/first-nation-schools/", "/private-schools/", "/methodology/", "/glossary/",
   "/about/", "/privacy/", "/accessibility/", "/terms/", "/corrections/", "/whats-new/",
   "/colleges-universities/", "/colleges-universities/programs/?q=nursing", "/college/niagara-college/", "/university/university-of-toronto/",

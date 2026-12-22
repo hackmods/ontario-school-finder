@@ -387,6 +387,14 @@ class Site:
             if s and s.get("website") == bad["url"]:
                 s["website"] = None
                 s["website_note"] = {**bad, "checked": links["checked"]}
+        # the school's current site as its board links to it (site/school-websites.json): used only where the Ministry's
+        # list has no working address, so a corrected Ministry entry wins by itself
+        found = json.loads((HERE / "school-websites.json").read_text(encoding="utf-8"))
+        for bsid, url in found["schools"].items():
+            s = self.schools.get(bsid)
+            if s and not s.get("website"):
+                s["website"], s["website_found"] = url, found["checked"]
+                s.pop("website_note", None)
         # place names shown the way the place spells itself (site/place-overrides.json); data files keep the source's.
         # A place the lists spell several ways ("St Catharines" / "St. Catharines") shows the fullest of them everywhere:
         # city pages, school addresses, private schools and search (display.learn_places, D6 2026-12-14).
@@ -1158,7 +1166,7 @@ class Site:
                 continue
             seen.add(bsid)
             s = self.schools[bsid]
-            groups[(s["system"], s["level"])].append({"bsid": bsid, "name": s["name"], "board_name": s["board_name"], "grades": s["grades"], "inside": inside,
+            groups[(s["system"], s["level"])].append({"bsid": bsid, "name": s["name"], "board_name": s["board_name"] or _("First Nation school"), "grades": s["grades"], "inside": inside,
                                                    "badges": family.program_badges(s, self.info.board_listed(s))})
         glist = []
         for system in SYSTEM_ORDER:
@@ -1352,6 +1360,16 @@ class Site:
 
     PRIVATE_LEVEL = {"elementary": "Elementary", "secondary": "Secondary", "both": "Elementary and secondary"}
 
+    def private_title(self, s: dict) -> str:
+        """The page title: the name alone, with the city when another private school has the same name, and the school
+        number when that school is in the same city too."""
+        same = [x for x in self.private if x is not s and x["name"].lower() == s["name"].lower()]
+        if not same or not s.get("city"):
+            return _("{name} (private school)", name=s["name"])
+        if any(x.get("city") == s["city"] for x in same):
+            return _("{name} (private school {number}, {city})", name=s["name"], number=s["number"], city=s["city"])
+        return _("{name} (private school, {city})", name=s["name"], city=s["city"])
+
     def private_rows(self, items: list[dict]) -> list[dict]:
         return [{"number": s["number"], "name": s["name"], "city": s.get("city"), "level": self.PRIVATE_LEVEL[s["level"]],
                  "ossd": s.get("ossd")} for s in items]
@@ -1370,8 +1388,8 @@ class Site:
         pts = [{"id": s["number"], "n": s["name"], "sys": "other", "x": s["lon"], "y": s["lat"], "in": True, "href": f"/private-school/{s['number']}/"}] if s.get("lat") is not None else []
         where = _(" in {city}", city=s["city"]) if s.get("city") else ""
         self.render(f"private-school/{s['number']}/index.html", "private.html", page_kind="private", map=bool(pts),
-                    title=_("{name} (private school)", name=s["name"]),
-                    description=clip(_("{name}, a private school{where}: address, grades level and whether it offers Ontario diploma credits. The Ministry publishes no results for private schools.", name=s["name"], where=where), 160),
+                    title=self.private_title(s),
+                    description=clip(_("{name}, a private school{where}: address, level and whether it offers Ontario diploma credits. The Ministry publishes no results for private schools.", name=s["name"], where=where), 160),
                     crumbs=[(_("Private schools"), "/private-schools/"), (s["name"], None)], ld=[{k: v for k, v in ld.items() if v}],
                     s=s, addr=addr, level=self.PRIVATE_LEVEL[s["level"]], city=city, has_fsa=s.get("fsa") in self.fsas, src=self.private_source,
                     ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
@@ -1975,7 +1993,7 @@ class Site:
         progs = defaultdict(list)
         for s, inside in rows:
             badges = family.program_badges(s, self.info.board_listed(s))
-            e = {"bsid": s["bsid"], "name": s["name"], "board_name": s["board_name"], "grades": s["grades"], "inside": inside, "badges": badges,
+            e = {"bsid": s["bsid"], "name": s["name"], "board_name": s["board_name"] or _("First Nation school"), "grades": s["grades"], "inside": inside, "badges": badges,
                  "place": None if inside else self.cities.get(cities.slug(s["city"]), {}).get("name", s["city"])}
             groups[(s["system"], s["level"])].append(e)
             if inside:
@@ -2059,8 +2077,10 @@ class Site:
                     groups=[{"letter": k, "label": _(REGION_LABEL.get(k, "")), "entries": v} for k, v in sorted(areas.items())],
                     description=_("Every Ontario forward sortation area (first three characters of a postal code) with its schools."))
         self.render("search/index.html", "search.html", title=_("Search"), page_kind="search",
+                    description=_("Search every publicly funded school in Ontario by name, city, postal code or street address, then filter by level, language, program and grade."),
                     shsm_json=json.dumps(shsm.search_sectors(self.shsm), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-        self.render("compare/index.html", "compare.html", title=_("Compare schools"), page_kind="compare")
+        self.render("compare/index.html", "compare.html", title=_("Compare schools"), page_kind="compare",
+                    description=_("Put up to six Ontario schools side by side: grades, programs, results, class sizes and enrolment for the same school years. Schools are never ranked."))
         self.render("map/index.html", "map.html", title=_("Map"), page_kind="map", map=True,
                     systems=[(k, self.meta["systems"][k]) for k in SYSTEM_ORDER],
                     description=_("Map of every Ontario public school with postal areas, approximate board areas, nearest-school areas and the official attendance areas boards publish, each clearly labelled."))
@@ -2085,6 +2105,7 @@ class Site:
         ]:
             self.render(f"{page}/index.html", f"{page}.html", title=title, page_kind="policy", description=desc, contact_email=CONTACT_EMAIL, policy_date=human_date(POLICY_DATE))
         self.render("corrections/index.html", "corrections.html", title=_("Report a correction"), page_kind="corrections",
+                    description=_("Found something wrong on a school page? See who can fix it, and send a correction with the details filled in."),
                     contact_email=CONTACT_EMAIL, corrections_url=CORRECTIONS_URL)
         downloads = []
         for name, title, desc in [

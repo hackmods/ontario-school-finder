@@ -602,7 +602,8 @@ details.data-table.card:not([open]) { padding-block: 4px; }
 }
 
 .legend { font-size: .86rem; }
-.legend h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 14px 0 8px; }
+.map-count-failed { color: var(--warn-ink, var(--ink)); font-weight: 600; }
+.legend h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 14px 0 8px; }
 .legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .legend li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
 .legend .sw { width: 26px; height: 18px; border-radius: 4px; margin-top: 2px; }
@@ -1530,7 +1531,9 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .area-school .hint { margin: 8px 0 0; }
 /* C7: Compare's empty state */
 .cmp-start { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; margin-top: 16px; }
-.cmp-start .card h3 { font-size: 1.02rem; margin: 0 0 6px; }
+.cmp-start .card h2 { font-size: 1.02rem; margin: 0 0 6px; }
+.cmp-links { display: grid; justify-items: start; }
+.cmp-links a { padding: 4px 0; min-height: 24px; }
 .cmp-start .card p { margin: 0 0 10px; }
 .cmp-start ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
 .cmp-start li { display: flex; align-items: center; gap: 8px; justify-content: space-between; min-width: 0; }

@@ -42,6 +42,7 @@
       </div>
     </div>
     {% if s.website_note %}<p class="small muted" style="margin:8px 0 0" data-website-note>{{ _("The school website link in the Ministry’s list doesn’t work any more: {detail} (checked {checked}).", detail=_(s.website_note.detail), checked=s.website_note.checked) }}{% if s.board_website %} {{ _h('Find the school on <a href="{url}" rel="noopener">{board}’s website</a>.', url=s.board_website, board=s.board_name) }}{% endif %}</p>{% endif %}
+    {% if s.website_found %}<p class="small muted" style="margin:8px 0 0" data-website-found>{{ _("School website found on {board}’s own site, checked {date}. The Ministry’s list has no working address for it.", board=s.board_name, date=s.website_found|long_date) }}</p>{% endif %}
     <dl class="facts">
       <div><dt>{{ _("Board") }}</dt><dd><a href="{{ u('/board/' ~ s.board_number ~ '/') }}">{{ s.board_name }}</a></dd></div>
       {% if s.city and city_slug(s.city) %}<div><dt>{{ _("City or town") }}</dt><dd><a href="{{ u('/city/' ~ city_slug(s.city) ~ '/') }}">{{ _("Schools in {city}", city=s.city) }}</a></dd></div>{% endif %}
@@ -542,7 +543,7 @@
     <div class="card">
       <h2 style="font-size:1.2rem">{{ icon("pin", "card-ic") }}{{ _("Other {level} schools nearby", level=_(s.level)) }}</h2>
       <ul class="list">{% for n in s.nearby %}
-        <li><a class="row-link" href="{{ u('/school/' ~ n.bsid ~ '/') }}"><span class="pin sys-{{ n.system }}"></span><span class="main"><span class="t">{{ n.name }}</span><span class="s" style="display:block">{{ n.board_name }} · {{ _(n.language) }}</span>{% set nb = nearby_badges.get(n.bsid) %}{% if nb %}<span class="prog-badges">{% for b in nb %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span><span class="side">{{ n.km|num(1) }} {{ _("km") }}</span></a></li>
+        <li><a class="row-link" href="{{ u('/school/' ~ n.bsid ~ '/') }}"><span class="pin sys-{{ n.system }}"></span><span class="main"><span class="t">{{ n.name }}</span><span class="s" style="display:block">{{ n.board_name or _("First Nation school") }}{% if n.language %} · {{ _(n.language) }}{% endif %}</span>{% set nb = nearby_badges.get(n.bsid) %}{% if nb %}<span class="prog-badges">{% for b in nb %}<span class="badge badge-prog prog-{{ b.key }}">{{ _(b.label) }}</span>{% endfor %}</span>{% endif %}</span><span class="side">{{ n.km|num(1) }} {{ _("km") }}</span></a></li>
       {% endfor %}</ul>
       <p class="small muted" style="margin:6px 0 0">{{ _("Straight-line distances. The closest school is not always the one that serves an address.") }}</p>
     </div>

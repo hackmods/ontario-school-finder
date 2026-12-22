@@ -27,7 +27,7 @@ if (id && box) {
       link.href = url.toString();
     }
     fill();
-  });
+  }).catch(() => {}); // the form works without the school's name
 }
 
 // ---- the structured form: prefilled school number, the field, the correct value and where to check it ----

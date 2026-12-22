@@ -120,7 +120,7 @@ if (container) {
   lazyMap(container, { cooperative: false, locate: true, map: { center: [-79.6, 44.2], zoom: 6.2, minZoom: 4 } }, async (map, gl, info) => {
     mapRef = map;
     glRef = gl;
-    const rows = allRows.length ? allRows : await loadIndex();
+    const rows = allRows.length ? allRows : await loadIndex().catch(() => []);
     names = Object.fromEntries(rows.filter((r) => r.sys === "first-nation").map((r) => [r.id, r.n]));
     for (const k of qsa("[data-system]").map((x) => x.dataset.system)) {
       const c = qs(`[data-system-count="${k}"]`);
@@ -187,4 +187,9 @@ if (startProg && startProg !== "all") qsa("[data-prog]").find((b) => b.dataset.p
 for (const b of early) b?.click();
 
 // the count needs only the index, not the map, so it shows straight away
-loadIndex().then((rows) => { allRows = rows; showCount(); }).catch(() => {});
+loadIndex().then((rows) => { allRows = rows; showCount(); }).catch(() => {
+  const el = qs("[data-map-count]");
+  if (!el) return;
+  el.classList.add("map-count-failed");
+  el.textContent = t("The list of schools didn’t load, so the map shows none. Check your connection and reload the page.");
+});

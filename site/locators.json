@@ -25,7 +25,7 @@
     "B66206": {"kind": "maps", "url": "https://www.limestone.on.ca/school-finder"},
     "B67032": {"kind": "maps", "url": "https://www.ldcsb.ca/apps/pages/index.jsp?uREC_ID=1076461&type=d&pREC_ID=1360078"},
     "B28037": {"kind": "consortium", "url": "https://geoquery.npssts.ca/Eligibility.aspx?Page=Transportation"},
-    "B67156": {"kind": "maps", "url": "https://www.niagaracatholic.ca/schools/finding_your_home_school"},
+    "B67156": {"kind": "maps", "url": "https://www.niagaracatholic.ca/schools/school_boundary_information"},
     "B67180": {"kind": "maps", "url": "https://www.ocsb.ca/our-schools/boundaries/"},
     "B66184": {"kind": "board", "url": "https://www.ocdsb.ca/our_schools/school_locator", "unverified": true},
     "B66125": {"kind": "consortium", "url": "https://businfo.stopr.ca/Eligibility.aspx?Page=School"},

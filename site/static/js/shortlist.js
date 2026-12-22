@@ -7,6 +7,7 @@ import { setCompare, MAX_COMPARE } from "./compare-store.js";
 const root = qs("[data-shortlist-root]");
 const actions = qs("[data-sl-actions]");
 let rows = null;
+let failed = false; // the school list didn't load: the saved names still show, without their details
 
 function row(item) {
   const r = rows?.find((x) => x.id === item.id);
@@ -25,7 +26,8 @@ function render() {
     root.innerHTML = `<div class="note"><div><p>${t("Nothing on your shortlist yet. Press {button} on a school page to keep it here.", { button: `<strong>${t("Add to shortlist")}</strong>` })}</p><p style="margin:8px 0 0"><a class="btn btn-sm" href="${u("/search/")}">${t("Find a school")}</a></p></div></div>`;
     return;
   }
-  root.innerHTML = `<p class="small muted" style="margin:0 0 10px">${list.length === 1 ? t("1 school on your shortlist, in the order you added it.") : t("{n} schools on your shortlist, in the order you added them.", { n: list.length })}</p><div class="card" style="padding:4px 16px"><ul class="list" data-sl-list>${list.map(row).join("")}</ul></div>`;
+  const notice = failed ? `<div class="note note-warn" role="status" style="margin-bottom:12px"><div><p>${t("The school details didn’t load. Your list is still saved: check your connection and reload the page.")}</p></div></div>` : "";
+  root.innerHTML = `${notice}<p class="small muted" style="margin:0 0 10px">${list.length === 1 ? t("1 school on your shortlist, in the order you added it.") : t("{n} schools on your shortlist, in the order you added them.", { n: list.length })}</p><div class="card" style="padding:4px 16px"><ul class="list" data-sl-list>${list.map(row).join("")}</ul></div>`;
 }
 
 root.addEventListener("click", (e) => {
@@ -46,4 +48,4 @@ qs("[data-sl-compare]")?.addEventListener("click", () => {
 });
 
 render();
-loadIndex().then((r) => { rows = r; render(); }).catch(() => {});
+loadIndex().then((r) => { rows = r; }).catch(() => { failed = true; }).then(render);

@@ -59,7 +59,7 @@
     <a class="brand brand-lockup" href="{{ u('/') }}" aria-label="{{ _('Ontario School Finder home') }}">{{ logo() }}</a>
     {%- if not home %}
     <div class="header-search search search-sm" data-search>
-      <form class="search-box" action="{{ u('/search/') }}" role="search">
+      <form class="search-box" action="{{ u('/search/') }}" role="search" aria-label="{{ _('Search from any page') }}">
         <label class="visually-hidden" for="hq">{{ _("Search schools") }}</label>
         <input id="hq" name="q" type="search" placeholder="{{ _('School, city, postal code or address') }}" autocomplete="off" spellcheck="false"
                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hq-list">
@@ -117,16 +117,16 @@
 </header>
 <button class="menu-scrim" type="button" tabindex="-1" aria-hidden="true" data-menu-scrim hidden></button>
 {%- if lang == "fr" %}
-<div class="mt-notice" role="note">
+<aside class="mt-notice" aria-label="Note sur la traduction">
   <div class="wrap"><p>Cette version française a été traduite automatiquement et n’a pas encore été révisée. En cas de doute, <a href="{{ alternates.en }}" lang="en" hreflang="en">la version anglaise</a> fait foi.<span class="mt-more"> Les noms des écoles, des conseils et des documents sont donnés tels quels.</span></p></div>
-</div>
+</aside>
 {%- endif %}
 
 <main id="main">
 {% block main %}{% endblock %}
 </main>
 
-<div class="compare-tray" data-compare-tray hidden>
+<div class="compare-tray" role="region" aria-label="{{ _('Schools to compare') }}" data-compare-tray hidden>
   <span data-compare-label>{{ _("0 schools to compare") }}</span>
   <a class="btn btn-sm" href="{{ u('/compare/') }}" rel="nofollow" data-compare-link>{{ _("Compare") }}</a>
   <button class="icon-btn" type="button" data-compare-clear aria-label="{{ _('Clear comparison') }}" style="color:inherit">{{ icon("x") }}</button>
