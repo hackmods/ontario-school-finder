@@ -431,7 +431,7 @@ function grades(schools) {
     cells: latest.map((l) => (!l || !(g in l.grades) ? '<span class="muted">—</span>' : l.grades[g] == null ? codeChip(l.codes[g]) : num(l.grades[g]))),
     raw: latest.map((l) => (l && g in l.grades ? (l.grades[g] ?? l.codes[g]) : null)),
   }));
-  rows.unshift({ label: t("School year"), cells: latest.map((l) => (l ? esc(l.year) : "—")), raw: latest.map((l) => l?.year) });
+  rows.unshift({ label: t("School year"), cells: latest.map((l) => (l ? `${esc(l.year)}${l.preliminary ? `<div class="small muted">${t("preliminary")}</div>` : ""}` : "—")), raw: latest.map((l) => l?.year) });
   return `<section class="cmp-section" id="cmp-grades"><h2>${t("Students by grade")}</h2><p class="block-intro">${t("How many students are in each grade, from each school’s latest file. Small counts are withheld ({code}).", { code: '<span class="code">&lt;10</span>' })}</p>${table("Students by grade", schools, rows)}</section>`;
 }
 
