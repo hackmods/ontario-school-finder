@@ -178,7 +178,7 @@ test("A phone shows the first subjects until the list is opened", async ({ page 
   await page.setViewportSize({ width: 375, height: 830 });
   await page.goto(root);
   const visible = page.locator("[data-subject]:visible");
-  expect(await visible.count()).toBeLessThan(codes.length / 2);
+  await expect.poll(() => visible.count()).toBeLessThan(codes.length / 2); // the list is cut once filter.js has loaded
   await page.locator("[data-filter-more]").click();
   await expect(visible).toHaveCount(codes.length);
 });
