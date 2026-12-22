@@ -132,7 +132,7 @@ def load() -> tuple[list[dict], dict]:
     entry = fetch.manifest_entry(PRIVATE_RESOURCE["id"]) or {}
     source = {"source_id": PRIVATE_RESOURCE["id"], "title": f"{PRIVATE_RESOURCE['title']} ({PRIVATE_RESOURCE['label']})", "publisher": PRIVATE_RESOURCE["publisher"],
               "url": PRIVATE_RESOURCE["url"], "landing": PRIVATE_RESOURCE["landing"], "licence": OGL_ON[0], "licence_url": OGL_ON[1],
-              "retrieved": (entry.get("retrieved") or date.today().isoformat())[:10]}
+              "retrieved": fetch.ontario_day(entry.get("retrieved")) or date.today().isoformat()}
     return sorted(out, key=lambda s: s["name"].lower()), source
 
 

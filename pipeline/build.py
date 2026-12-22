@@ -356,6 +356,7 @@ def _build(clean: bool = False) -> dict:
     expul = loaders.load_board_rates(sources.EXPULSION_RESOURCE, what="expulsion")
     finance = loaders.load_finance(sources.FINANCE_RESOURCE)
     fsl_enrol = loaders.load_fsl_enrolment(sources.FSL_ENROL_RESOURCE)
+    fsl_share = loaders.load_fsl_enrolment(sources.FSL_SHARE_RESOURCE)
     rep.count(sources.SUSPENSION_RESOURCE["id"], susp["stats"]["boards"], "boards with suspension rates")
     rep.count(sources.FINANCE_RESOURCE["id"], finance["stats"]["boards"], "boards with 2024-25 spending")
     spend_median = median([v["per_student"] for v in finance["boards"].values()])  # the middle board in Ontario
@@ -686,7 +687,8 @@ def _build(clean: bool = False) -> dict:
         for res in reversed(sources.ENROL_GRADE_RESOURCES):
             hit = egrade[res["id"]]["rows"].get(s["bsid"])
             if hit:
-                series.append({"year": res["year"], "grades": hit["grades"], "codes": hit["codes"], "source_id": res["id"]})
+                series.append({"year": res["year"], "grades": hit["grades"], "codes": hit["codes"], "source_id": res["id"],
+                               **({"preliminary": True} if res.get("release") == "preliminary" else {})})
         s["grade_enrolment"] = series
 
     # ---------------- programs: French as a second language, SHSM (joined on school number) ----------------
@@ -932,8 +934,8 @@ def _build(clean: bool = False) -> dict:
         fin = finance["boards"].get(bn)
         sus = susp["boards"].get(bn, {})
         exp = expul["boards"].get(bn, {})
-        fe = fsl_enrol["boards"].get(bn)
-        enrol_year_total = b["enrolment_total"]["value"] if b["enrolment_total"]["year"] == sources.FSL_ENROL_RESOURCE["year"] else None
+        fe, fs = fsl_enrol["boards"].get(bn), fsl_share["boards"].get(bn)
+        enrol_year_total = b["enrolment_total"]["value"] if b["enrolment_total"]["year"] == sources.FSL_SHARE_RESOURCE["year"] else None
         b["context"] = {
             "spending": {**fin, "year": sources.FINANCE_RESOURCE["year"], "source_id": sources.FINANCE_RESOURCE["id"],
                          "ontario_median": spend_median} if fin else None,
@@ -945,7 +947,9 @@ def _build(clean: bool = False) -> dict:
                 "source_ids": [sources.SUSPENSION_RESOURCE["id"], sources.EXPULSION_RESOURCE["id"]],
             } if sus else None,
             "fsl_enrolment": {**fe, "year": sources.FSL_ENROL_RESOURCE["year"], "source_id": sources.FSL_ENROL_RESOURCE["id"],
-                              "immersion_share": round(100 * fe["immersion"] / enrol_year_total, 1) if enrol_year_total else None} if fe else None,
+                              "preliminary": sources.FSL_ENROL_RESOURCE.get("release") == "preliminary",
+                              "immersion_share": round(100 * fs["immersion"] / enrol_year_total, 1) if fs and fs["immersion"] is not None and enrol_year_total else None,
+                              "share_year": sources.FSL_SHARE_RESOURCE["year"], "share_source_id": sources.FSL_SHARE_RESOURCE["id"]} if fe else None,
         }
         # EQAO's questionnaire for the whole board (EQAO's own board figures, every student who answered), beside
         # Ontario's, with earlier years only where the question is unchanged (same rule as school pages)
@@ -979,6 +983,7 @@ def _build(clean: bool = False) -> dict:
         for part in ("spending", "fsl_enrolment"):
             if ctx[part]:
                 used.add(ctx[part]["source_id"])
+                used.add(ctx[part].get("share_source_id") or ctx[part]["source_id"])
         if ctx["safe"]:
             used |= set(ctx["safe"]["source_ids"])
         used |= {x["source_id"] for x in b["student_experience"]} | {h for x in b["student_experience"] for h in x["history_sources"]}
@@ -1174,7 +1179,7 @@ def build_sources_table(manifest: dict) -> dict:
     for res in sources.all_resources():
         ds = sources.DATASETS[res["dataset"]]
         m = manifest.get(res["id"], {})
-        retrieved = (m.get("retrieved") or res.get("retrieved") or "")[:10] or None
+        retrieved = fetch.ontario_day(m.get("retrieved") or res.get("retrieved"))
         # show the file we actually read (the mirror, when the official FSA file was blocked)
         url = (m.get("url") or res["url"]) if res["dataset"] == "fsa_boundary" else res["url"]
         table[res["id"]] = {
@@ -1252,7 +1257,7 @@ def write_outputs(schools, boards, fsas, src_table, census, rep, eqao_years, pro
     spend_med = next((b["context"]["spending"]["ontario_median"] for b in boards.values() if (b.get("context") or {}).get("spending")), None)
     dump(out / "boards-context.json", {
         "spending_year": sources.FINANCE_RESOURCE["year"], "spending_median": spend_med,
-        "fsl_year": sources.FSL_ENROL_RESOURCE["year"], "boards": bctx,
+        "fsl_year": sources.FSL_SHARE_RESOURCE["year"], "boards": bctx,
     })
     dump(out / "boards-index.json", [{"n": b["number"], "name": b["name"], "slug": b["slug"], "sys": b["system"], "count": len(b["schools"])}
                                     for b in sorted(boards.values(), key=lambda b: b["name"])])

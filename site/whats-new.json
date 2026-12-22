@@ -1,6 +1,7 @@
 {
   "_about": "Hand-kept list for /whats-new/. The page sorts by date, newest first. kind: data | pages | fix. Text is plain English; French goes in a fragment under site/i18n/fr/ keyed by the English text (the build lists any that are missing).",
   "entries": [
+    {"date":"2026-12-21","kind":"data","title":"Newer numbers from the Ministry","text":"Students by grade and French program enrolment now include 2025-26, marked as preliminary. Child care listings are from October 2026 and the private school directory from December 2026."},
     {"date":"2026-12-21","kind":"fix","title":"Working website links for hundreds of schools","text":"The Ministry’s list has dead website addresses for more than 700 schools. We found working ones for more than 300 of them on their boards’ own sites, and each school page says where the link came from."},
     {"date":"2026-12-21","kind":"fix","title":"Clearer messages when something doesn’t load","text":"The map and your shortlist now say so when the list of schools can’t be loaded. We also fixed four dead school board links, and pages that showed “None” where a First Nation school’s operator isn’t confirmed."},
     {"date":"2026-12-21","kind":"pages","title":"Find career pages from the search box","text":"Type a job such as “plumber”, “PSW” or “dental hygienist” in the main search to go straight to its career page: what Ontario requires, pay and related programs. French names and small spelling mistakes work too, and schools still come first."},

@@ -108,8 +108,8 @@
       {% endif %}
       {% if fsl_enrol %}
       <div class="card">
-        <h3>{{ icon("check", "card-ic") }}{{ _("French programs") }} <span class="badge">{{ fsl_enrol.year }}</span></h3>
-        {% if fsl_enrol.immersion_share is not none %}<p class="ctx-big"><b class="tnum">{{ fsl_enrol.immersion_share|num }}{{ pc }}</b> <span class="muted">{{ _("of the board’s students are in French Immersion") }}</span></p>{% endif %}
+        <h3>{{ icon("check", "card-ic") }}{{ _("French programs") }} <span class="badge">{{ fsl_enrol.year }}{% if fsl_enrol.preliminary %} · {{ _("preliminary") }}{% endif %}</span></h3>
+        {% if fsl_enrol.immersion_share is not none %}<p class="ctx-big"><b class="tnum">{{ fsl_enrol.immersion_share|num }}{{ pc }}</b> <span class="muted">{{ _("of the board’s students were in French Immersion in {year}", year=fsl_enrol.share_year) }} <a class="ref" href="#src-{{ fsl_enrol.share_source_id }}">{{ _("source") }}</a></span></p>{% endif %}
         <dl class="glance glance-row">
           <div><dt>{{ _("French Immersion") }}</dt><dd class="tnum">{{ (fsl_enrol.immersion)|num if fsl_enrol.immersion is not none else "—" }}</dd></div>
           <div><dt>{{ _("Extended French") }}</dt><dd class="tnum">{{ (fsl_enrol.extended)|num if fsl_enrol.extended else "—" }}</dd></div>
