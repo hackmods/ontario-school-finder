@@ -134,3 +134,14 @@ def test_explorer_lists_sort_accents_with_their_letter():
     import explorer
     names = ["Zoologie", "Énergie", "Environnement", "Économie", "Droit"]
     assert sorted(names, key=explorer.alpha) == ["Droit", "Économie", "Énergie", "Environnement", "Zoologie"]
+
+
+def test_the_browser_gets_the_french_for_every_text_its_scripts_use():
+    """A script's text translated only in a page's fragment used to pass the coverage check and show in English."""
+    module = i18n.js_module("fr")
+    sent = json.loads(module[module.index("export default ") + len("export default "):].rstrip().rstrip(";"))
+    used = i18n.script_strings()
+    assert len(used) > 500
+    assert sorted(used - set(sent)) == []
+    own = i18n.load("fr", prefix="js-")
+    assert {k: sent[k] for k in own} == own  # a script's own wording wins over a page's
