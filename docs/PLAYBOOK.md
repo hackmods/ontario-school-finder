@@ -179,6 +179,10 @@ add a fixture pytest (changed columns → `SchemaChanged`; `x`/`..`/`F` → `Non
 | `scripts/ps_inspect.py`, `ps_clear_cache.py` | Look inside, or clear, the post-secondary download cache |
 | `scripts/check_counts.py` | Page counts match records (run by `check.sh`) |
 | `scripts/check-school-links.mjs`, `check-board-links.mjs` | Source links still answer |
+| `scripts/read-page.mjs URL` | Read one page the polite way: robots.txt first (AI readers named in it count), and it stops at a refusal |
+| `scripts/find-school-websites.mjs` | Yearly: look on board sites for schools whose link in the Ministry's list is dead or missing |
+| `scripts/newer-data.mjs` | List Ontario files newer than the ones this site uses |
+| `scripts/uptime-notify.ps1` | Optional pop-up on the owner's PC when the site is down (set-up at its top) |
 | `scripts/program_match_dry_run.py` | Try a program-matching change before building |
 
 ## 8. Undergraduate program lists

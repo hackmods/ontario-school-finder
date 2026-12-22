@@ -5,6 +5,7 @@
 // Rules: the college's own site only, robots.txt first, 2 seconds between requests to one site (5 where it asks), no other user
 // agent, no retry after a refusal. A program that isn't listed is left out: it is never called closed or suspended.
 // Only the status for Canadian applicants is kept where a college shows two. --samples parses saved pages, for the tests.
+import { allowed } from "./polite.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -81,18 +82,7 @@ const COLLEGES = {
   },
 };
 
-/** May this address be read? robots.txt rules for every reader, and for AI readers by name. */
-export function allowed(robots, address) {
-  const groups = []; let open = null;
-  for (const line of robots.split(/\r?\n/)) {
-    const m = /^\s*(user-agent|allow|disallow)\s*:\s*([^#]*)/i.exec(line); if (!m) continue;
-    const key = m[1].toLowerCase(), v = m[2].trim();
-    if (key === "user-agent") { if (!open || open.rules.length) groups.push(open = { agents: [], rules: [] }); open.agents.push(v.toLowerCase()); } else open?.rules.push([key, v]);
-  }
-  const u = new URL(address), where = u.pathname + u.search;
-  const ok = (rules) => { const hit = rules.filter(([, v]) => v && new RegExp("^" + v.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\?\$$/, "$")).test(where)).sort((a, b) => b[1].length - a[1].length || (a[0] === "allow" ? -1 : 1))[0]; return !hit || hit[0] === "allow"; };
-  return groups.filter((g) => g.agents.some((a) => a === "*" || /claude|anthropic/.test(a))).every((g) => ok(g.rules));
-}
+export { allowed };
 
 async function reader(delay) {
   const robots = new Map(); let last = 0;

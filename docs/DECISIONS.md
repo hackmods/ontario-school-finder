@@ -1053,3 +1053,13 @@ Keep short topic labels in the two directories and full service names on the des
 - **A refusal to either reader counts.** George Brown answered one reader and refused the other, so nothing from it is used.
 - **A teaching language needs a sentence from the institution** that says what it teaches in. An English test requirement isn't one, so Conestoga still shows none.
 - **"Pilot" is gone** from the labour pages: with twelve occupations they are a regular part of the site.
+
+## School side corrections · December 21, 2026
+
+- **A school's website can come from its board.** When the Ministry's list has a dead or empty address, `site/school-websites.json` gives the one found on the board's own site, but only after its page was opened and named the school. The school page says where the link came from. The Ministry's address wins again as soon as it works.
+- **No email at an address someone else runs.** When a school's web address now belongs to an unrelated site, an email at that same address is left out too, because a parent's message could reach a stranger. A parked address keeps its email, because its mail service can still work.
+- **"First Nation school" stands in for a missing operator.** The site never prints "None" and never guesses who runs a school.
+- **When data can't load, the page says so** and points to something that works without it: the map, the shortlist and the corrections form.
+- **Private schools with the same name** get their city in the page title, and their number when the city is the same too.
+- **One reading of robots.txt** (`scripts/polite.mjs`), with wildcards, Allow lines and rules that name AI readers. A site that refuses is left to a person.
+- **Two uptime checks.** GitHub's emails the owner but starts late. `scripts/uptime-notify.ps1` runs on the owner's PC, if they set it up, and pops up a notice within about 10 minutes.
