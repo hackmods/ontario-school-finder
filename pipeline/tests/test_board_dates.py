@@ -62,5 +62,8 @@ def test_newer_dates_replace_the_board_file_by_kind():
     info.dates = board_dates.BoardDates(FILE)
     kinds = [i["kind"] for i in info.key_dates("B66150", "elementary")["items"]]
     assert kinds == ["kindergarten_registration", "french_immersion_intake", "first_day", "last_day", "pa_days"]
+    of = lambda grades: [i["kind"] for i in info.key_dates("B66150", "elementary", grades)["items"]]  # noqa: E731
+    assert "kindergarten_registration" in of("JK-8") and "kindergarten_registration" in of(None)
+    assert "kindergarten_registration" not in of("1-8")  # no kindergarten at this school
     assert "January 25, 2027" in next(i["summary"] for i in info.key_dates("B66150")["items"] if i["kind"] == "french_immersion_intake")
     assert info.dates.office("B29122")["tel"] == "+17056739770,450"
