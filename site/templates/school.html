@@ -280,7 +280,7 @@
       <li><i class="l-prov"></i>{{ _("Ontario median") }}</li>
     </ul>
     {% if results|selectattr("official")|list %}<p class="small muted legend-note">{{ _("“Median school in the board” is the middle school among the board’s schools with a result. “All students in the board (official)”, under a chart, counts every student in the board together, so the two numbers can differ.") }}</p>{% endif %}
-    <div class="charts" data-phone-limit="2">
+    <div class="charts" data-phone-limit="1">
       {% for r in results %}
       <figure class="chart-card" style="margin:0" id="eqao-{{ r.id }}">
         <h3>{{ _(r.grade) }} · {{ _(r.subject) }}</h3>
