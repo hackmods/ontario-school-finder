@@ -19,16 +19,16 @@ test.describe("phones", () => {
     });
   }
 
-  test("a board's schools start with twelve, and its filters still reach every one", async ({ page }) => {
+  test("a board's schools start with eight, and its filters still reach every one", async ({ page }) => {
     await page.goto("/board/b66052/");
     const rows = page.locator("[data-filter-list] li[data-level]:visible");
-    await expect(rows).toHaveCount(12);
+    await expect(rows).toHaveCount(8);
     await expect(page.locator("#schools .az-group:visible")).not.toHaveCount(0);
     for (const g of await page.locator("#schools .az-group:visible").all()) await expect(g.locator("li:visible")).not.toHaveCount(0); // no letter without schools
     await page.locator("#schools .limit-more").click();
     expect(await rows.count()).toBeGreaterThan(500);
     await page.reload();
-    await expect(rows).toHaveCount(12);
+    await expect(rows).toHaveCount(8);
     await page.locator("#schools input[type=search]").fill("york mills");
     await expect(rows.first()).toContainText("York Mills");
     await page.goto("/board/b66052/");

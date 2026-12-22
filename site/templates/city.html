@@ -95,7 +95,7 @@
     {% for g in groups %}
     <div class="city-group" id="g-{{ g.system }}-{{ g.level }}" data-filter-group>
       <h3>{{ sysbadge(g.system, g.system_label) }} {{ level_label(g.level) }} <span class="muted small" style="font-weight:500">({{ g.count }})</span></h3>
-      <ul class="tiles" data-phone-limit="4">{% for s in g.entries %}{{ tile(s) }}{% endfor %}</ul>
+      <ul class="tiles" data-phone-limit="3">{% for s in g.entries %}{{ tile(s) }}{% endfor %}</ul>
     </div>
     {% endfor %}
   </div>

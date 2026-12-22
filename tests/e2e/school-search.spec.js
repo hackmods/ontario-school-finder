@@ -103,3 +103,10 @@ test("in French", async ({ page }) => {
   await go(page, "meilleures écoles", "/fr");
   await expect(page.locator('[data-guides] a[href="/fr/guides/comparing-schools-without-rankings/"]')).toBeVisible();
 });
+
+test("a phone number says so when the numbers don't load", async ({ page }) => {
+  await page.route("**/school-phones.json*", (r) => r.abort());
+  await page.goto("/search/?q=905-522-1387");
+  await expect(page.locator("main")).toContainText("Phone numbers can’t be looked up right now");
+  await expect(page.locator("main")).not.toContainText("No schools match");
+});

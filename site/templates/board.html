@@ -235,7 +235,7 @@
     </div>
     {%- set az = schools|length > 30 and school_groups|length > 3 %}
     {% if az %}<nav class="az" aria-label="{{ _('Jump to schools starting with a letter') }}" data-az-nav>{% for g in school_groups %}<a href="#az-{{ g.letter }}">{{ g.letter }}</a>{% endfor %}</nav>{% endif %}
-    <div class="card school-list{% if az %} is-az{% endif %}" data-filter-list data-phone-limit="12" data-phone-items="li[data-level]">
+    <div class="card school-list{% if az %} is-az{% endif %}" data-filter-list data-phone-limit="8" data-phone-items="li[data-level]">
       {% for g in school_groups %}
       <div class="az-group"{% if az %} id="az-{{ g.letter }}"{% endif %} data-az="{{ g.letter }}">
         {% if az %}<h3 class="az-letter" aria-hidden="true">{{ g.letter }}</h3>{% endif %}
