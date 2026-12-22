@@ -36,7 +36,7 @@ test("a corrected spelling says so, and a trade keeps its own results", async ({
   await expect(page.locator("[data-fixed]")).toHaveCount(0);
 });
 
-for (const [q, href] of [["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"]])
+for (const [q, href] of [["kindergarten registration", "/guides/kindergarten-registration-by-board/"], ["register for school", "/boards/"], ["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"]])
   test(`"${q}" offers the page that answers it`, async ({ page }) => {
     await go(page, q);
     await expect(page.locator(`[data-guides] a[href="${href}"]`)).toBeVisible();
