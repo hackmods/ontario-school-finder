@@ -291,7 +291,7 @@ def load_enrolment(res: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 CHILDCARE_COLS = [
-    "Report Snapshot Date", "Licensee Name", "Program Type Desc", "Region Display Name", "CMSM / DSSAB Name",
+    "Report Snapshot Date", "Licensee Name", "Program Type Desc", "Region Display Name", "CMSM DSSAB Name",
     "Child Care Site Name", "Licence Number", "Program Option", "Original Issue Date", "Licence Status",
     "Closure or Termination Date", "Language of Service Desc", "Street Number", "Street Name", "Street Type",
     "City", "Province", "Postal Code",

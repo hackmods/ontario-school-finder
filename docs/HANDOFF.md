@@ -26,6 +26,12 @@ The [audit of the school side](plans/audit-5-school-side-2026-12-21.md) has five
 - `node scripts/find-school-websites.mjs` lists schools still without a working website link. Rerun it yearly, and after the Ministry updates its list.
 - **A person to read:** ten boards refuse automated reading (named in the audit). Their schools keep the Ministry's link.
 
+**Step 3, data refresh.** Enrolment by grade and French enrolment now include 2025-26 (preliminary), child care is from October 2026 and the private school list from December 2026. Next time:
+- `node scripts/newer-data.mjs` lists Ontario files newer than the ones used here.
+- When the final 2025-26 files come out, change the address, drop `release="preliminary"` in `pipeline/sources.py`, and rebuild.
+- When total enrolment for 2025-26 comes out, point `FSL_SHARE_RESOURCE` at that year.
+- Statistics Canada answers a full download with "too many requests" (429). Keep the main folder's `pipeline/cache/raw` when starting in a new folder, with its `manifest.json` entries.
+
 **Step 4, phone length.** `tests/e2e/phone-pages.spec.js` holds the long pages to 10,000 px, and a full school page to 11,000. A new long list needs `data-phone-limit`; a new long section needs `data-fold` (`phone-fold.js` explains both). `scripts/sample-build.py` builds a few pages in about a minute to look at a change; never publish its result.
 
 **Step 5, coverage.** `site/board-dates.json` has registration, French Immersion and calendar dates and support offices for 64 boards, read twice on December 21. Open items:

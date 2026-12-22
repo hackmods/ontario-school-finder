@@ -1,16 +1,16 @@
 {
  "_about": "Built by `python -m pipeline.private` from the Ministry's private school contact list. Do not edit by hand.",
  "source": {
-  "source_id": "private-contact-2026-11",
-  "title": "Private school contact information (November 2026)",
+  "source_id": "private-contact-2026-12",
+  "title": "Private school contact information (December 2026)",
   "publisher": "Ontario Ministry of Education",
-  "url": "https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx",
+  "url": "https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng28.xlsx",
   "landing": "https://data.ontario.ca/dataset/private-school-contact-information",
   "licence": "Open Government Licence – Ontario",
   "licence_url": "https://www.ontario.ca/page/open-government-licence-ontario",
-  "retrieved": "2026-11-28"
+  "retrieved": "2026-12-21"
  },
- "built": "2026-11-29",
+ "built": "2026-12-21",
  "schools": [
   {
    "number": "882408",
@@ -70,6 +70,26 @@
    "association": null,
    "lat": 43.7249,
    "lon": -79.290552,
+   "geocode": "address"
+  },
+  {
+   "number": "665089",
+   "name": "Aajan International School",
+   "level": "both",
+   "ossd": "applied",
+   "address": "111 Davisville avenue",
+   "suite": "707",
+   "po_box": null,
+   "city": "Toronto",
+   "postal_code": "M4S 1G5",
+   "fsa": "M4S",
+   "phone": "647-637-9066",
+   "website": "https://www.aajaninternationalschool.ca/",
+   "program_type": "Online Only",
+   "special": null,
+   "association": null,
+   "lat": 43.699206,
+   "lon": -79.392322,
    "geocode": "address"
   },
   {
@@ -270,6 +290,26 @@
    "association": null,
    "lat": 43.941502,
    "lon": -79.457155,
+   "geocode": "address"
+  },
+  {
+   "number": "883572",
+   "name": "Academy of CISAF",
+   "level": "secondary",
+   "ossd": null,
+   "address": "2 Duncan Mill Rd",
+   "suite": null,
+   "po_box": null,
+   "city": "North York",
+   "postal_code": "M3B 1Z4",
+   "fsa": "M3B",
+   "phone": "416-828-9078",
+   "website": null,
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 43.760671,
+   "lon": -79.358466,
    "geocode": "address"
   },
   {
@@ -933,6 +973,26 @@
    "geocode": "address"
   },
   {
+   "number": "883477",
+   "name": "Ahmadiyya Elementary School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "1194 Matheson Blvd East",
+   "suite": null,
+   "po_box": null,
+   "city": "Mississauga",
+   "postal_code": "L4W 1R2",
+   "fsa": "L4W",
+   "phone": "416-477-2226",
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": 43.637509,
+   "lon": -79.635805,
+   "geocode": "address"
+  },
+  {
    "number": "669605",
    "name": "Ahmadiyya Muslim Elementary School (AMES) Barrie",
    "level": "elementary",
@@ -1550,6 +1610,26 @@
    "association": null,
    "lat": 42.999394,
    "lon": -81.17769,
+   "geocode": "address"
+  },
+  {
+   "number": "669761",
+   "name": "Alathena International Academy",
+   "level": "secondary",
+   "ossd": null,
+   "address": "8901 Woodbine Avenue",
+   "suite": "228",
+   "po_box": null,
+   "city": "Markham",
+   "postal_code": "L3R 9Y4",
+   "fsa": "L3R",
+   "phone": "416-756-3338",
+   "website": "https://www.alathena.com/",
+   "program_type": "Online/Site Based",
+   "special": "All Year Round",
+   "association": null,
+   "lat": 43.858962,
+   "lon": -79.360445,
    "geocode": "address"
   },
   {
@@ -2266,7 +2346,7 @@
    "phone": "416-229-1999",
    "website": "https://www.apollohighschool.ca/",
    "program_type": "Site based only",
-   "special": null,
+   "special": "All Year Round",
    "association": null,
    "lat": 43.760589,
    "lon": -79.41514,
@@ -2337,19 +2417,19 @@
    "name": "Arkana Education",
    "level": "both",
    "ossd": null,
-   "address": "900 York Mills Road",
+   "address": "919 Upper Paradise Rd.",
    "suite": null,
    "po_box": null,
-   "city": "North York",
-   "postal_code": "M3B 3H2",
-   "fsa": "M3B",
+   "city": "Hamilton",
+   "postal_code": "L9B 2M9",
+   "fsa": "L9B",
    "phone": "416-222-4461",
    "website": "https://www.arkanaeducation.org/",
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.755541,
-   "lon": -79.348203,
+   "lat": 43.218464,
+   "lon": -79.918464,
    "geocode": "address"
   },
   {
@@ -2593,26 +2673,6 @@
    "geocode": "address"
   },
   {
-   "number": "887315",
-   "name": "Associated Hebrew Schools of Toronto",
-   "level": "elementary",
-   "ossd": null,
-   "address": "18 Neptune Drive",
-   "suite": null,
-   "po_box": null,
-   "city": "Toronto",
-   "postal_code": "M6A 1X1",
-   "fsa": "M6A",
-   "phone": "416-787-1872",
-   "website": "https://associatedhebrewschools.com/",
-   "program_type": "Site based only",
-   "special": null,
-   "association": "Centre for Jewish Education",
-   "lat": 43.731225,
-   "lon": -79.434593,
-   "geocode": "address"
-  },
-  {
    "number": "889156",
    "name": "Associated Hebrew Schools of Toronto",
    "level": "both",
@@ -2630,6 +2690,26 @@
    "association": "Centre for Jewish Education",
    "lat": 43.774586,
    "lon": -79.438839,
+   "geocode": "address"
+  },
+  {
+   "number": "887315",
+   "name": "Associated Hebrew Schools of Toronto",
+   "level": "elementary",
+   "ossd": null,
+   "address": "18 Neptune Drive",
+   "suite": null,
+   "po_box": null,
+   "city": "Toronto",
+   "postal_code": "M6A 1X1",
+   "fsa": "M6A",
+   "phone": "416-787-1872",
+   "website": "https://associatedhebrewschools.com/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": "Centre for Jewish Education",
+   "lat": 43.731225,
+   "lon": -79.434593,
    "geocode": "address"
   },
   {
@@ -4873,6 +4953,26 @@
    "geocode": null
   },
   {
+   "number": "888168",
+   "name": "Brookside Parochial School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "962726 Road 96",
+   "suite": null,
+   "po_box": null,
+   "city": "St Marys",
+   "postal_code": "N4X 1C7",
+   "fsa": "N4X",
+   "phone": "519-349-2070",
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "883102",
    "name": "Brookstone Academy",
    "level": "both",
@@ -5433,6 +5533,26 @@
    "geocode": "address"
   },
   {
+   "number": "665306",
+   "name": "Canaan Global Academy",
+   "level": "secondary",
+   "ossd": null,
+   "address": "32 Kern Road",
+   "suite": null,
+   "po_box": null,
+   "city": "North York",
+   "postal_code": "M3B 1T1",
+   "fsa": "M3B",
+   "phone": "647-358-6160",
+   "website": "https://www.canaanacademy.ca/",
+   "program_type": "Online Only",
+   "special": "All Year Round",
+   "association": null,
+   "lat": 43.749381,
+   "lon": -79.350224,
+   "geocode": "address"
+  },
+  {
    "number": "884699",
    "name": "Canada Benson Academy - Markham",
    "level": "secondary",
@@ -5651,26 +5771,6 @@
    "lat": 43.041919,
    "lon": -80.886853,
    "geocode": "address"
-  },
-  {
-   "number": "884581",
-   "name": "Canada International School of Excellence",
-   "level": "both",
-   "ossd": "offers",
-   "address": "36 Divinity Cir",
-   "suite": null,
-   "po_box": null,
-   "city": "Brampton",
-   "postal_code": "L7A 3Y3",
-   "fsa": "L7A",
-   "phone": "647-987-2943",
-   "website": null,
-   "program_type": "Online/Site Based",
-   "special": "All Year Round",
-   "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
   },
   {
    "number": "667745",
@@ -6016,7 +6116,7 @@
    "number": "667982",
    "name": "Canadian Online Learning Academy",
    "level": "secondary",
-   "ossd": "applied",
+   "ossd": "offers",
    "address": "4 Townley Crescent",
    "suite": null,
    "po_box": null,
@@ -6206,7 +6306,7 @@
    "phone": "289-355-8136",
    "website": "https://canaway.school/",
    "program_type": "Online Only",
-   "special": null,
+   "special": "All Year Round",
    "association": null,
    "lat": 43.836414,
    "lon": -79.463913,
@@ -6713,6 +6813,26 @@
    "geocode": "address"
   },
   {
+   "number": "882672",
+   "name": "Charing Cross Christian School",
+   "level": "both",
+   "ossd": null,
+   "address": "8684 Cundle Line",
+   "suite": null,
+   "po_box": "113",
+   "city": "Charing Cross",
+   "postal_code": "N0P 1G0",
+   "fsa": "N0P",
+   "phone": "226-626-5518",
+   "website": null,
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 42.334441,
+   "lon": -82.096634,
+   "geocode": "address"
+  },
+  {
    "number": "885282",
    "name": "Chatham Christian",
    "level": "elementary",
@@ -7135,7 +7255,7 @@
   {
    "number": "666535",
    "name": "CLSF CHRISTIAN ACADEMY",
-   "level": "both",
+   "level": "elementary",
    "ossd": null,
    "address": "589 HIGHWAY 77",
    "suite": null,
@@ -7150,26 +7270,6 @@
    "association": "Canadian Council of Christian Charities (CCCC)",
    "lat": 42.096018,
    "lon": -82.596941,
-   "geocode": "address"
-  },
-  {
-   "number": "884300",
-   "name": "Clyfford Academy",
-   "level": "secondary",
-   "ossd": "offers",
-   "address": "1875 Niagara Stone Road",
-   "suite": null,
-   "po_box": null,
-   "city": "Niagara-on-the-Lake",
-   "postal_code": "L0S 1J0",
-   "fsa": "L0S",
-   "phone": "289-868-9200",
-   "website": "https://www.clyfford.ca/",
-   "program_type": "Online Only",
-   "special": "All Year Round",
-   "association": null,
-   "lat": 43.235527,
-   "lon": -79.105162,
    "geocode": "address"
   },
   {
@@ -7293,6 +7393,26 @@
    "geocode": "address"
   },
   {
+   "number": "885380",
+   "name": "Community Christian School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "35 High Street",
+   "suite": null,
+   "po_box": null,
+   "city": "Drayton",
+   "postal_code": "N0G 1P0",
+   "fsa": "N0G",
+   "phone": "519-638-2935",
+   "website": "https://www.ccsdrayton.org/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": "EDVance",
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "881198",
    "name": "Community Christian School",
    "level": "elementary",
@@ -7313,24 +7433,24 @@
    "geocode": null
   },
   {
-   "number": "885380",
-   "name": "Community Christian School",
-   "level": "elementary",
-   "ossd": null,
-   "address": "35 High Street",
+   "number": "885507",
+   "name": "Community Life Christian High School Toronto East",
+   "level": "both",
+   "ossd": "applied",
+   "address": "3113 St Clair Ave E",
    "suite": null,
    "po_box": null,
-   "city": "Drayton",
-   "postal_code": "N0G 1P0",
-   "fsa": "N0G",
-   "phone": "519-638-2935",
-   "website": "https://www.ccsdrayton.org/",
+   "city": "Scarborough",
+   "postal_code": "M1L 1T9",
+   "fsa": "M1L",
+   "phone": "416-893-1461",
+   "website": "https://www.communitylifechristianschool.ca/",
    "program_type": "Site based only",
    "special": null,
-   "association": "EDVance",
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "association": null,
+   "lat": 43.708819,
+   "lon": -79.295708,
+   "geocode": "address"
   },
   {
    "number": "669150",
@@ -7856,7 +7976,7 @@
    "number": "883617",
    "name": "Crania Schools",
    "level": "both",
-   "ossd": "applied",
+   "ossd": "offers",
    "address": "245 The Boardwalk",
    "suite": "301",
    "po_box": null,
@@ -7950,6 +8070,26 @@
    "association": null,
    "lat": 43.826948,
    "lon": -79.116341,
+   "geocode": "address"
+  },
+  {
+   "number": "669131",
+   "name": "CRD Collegiate",
+   "level": "both",
+   "ossd": "applied",
+   "address": "205 Placer Ct",
+   "suite": null,
+   "po_box": null,
+   "city": "North York",
+   "postal_code": "M2H 0A9",
+   "fsa": "M2H",
+   "phone": "647-938-1899",
+   "website": "https://www.crdcollegiate.ca/",
+   "program_type": "Online/Site Based",
+   "special": "All Year Round",
+   "association": null,
+   "lat": 43.802236,
+   "lon": -79.342537,
    "geocode": "address"
   },
   {
@@ -8073,6 +8213,26 @@
    "geocode": "address"
   },
   {
+   "number": "882506",
+   "name": "Crispin Independent Learning Initiative (Guelph)",
+   "level": "elementary",
+   "ossd": null,
+   "address": "87 DEAN AVENUE",
+   "suite": null,
+   "po_box": null,
+   "city": "Guelph",
+   "postal_code": "N1G 1L3",
+   "fsa": "N1G",
+   "phone": "519-766-6212",
+   "website": "https://ciliguelph.ca/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": 43.529432,
+   "lon": -80.24345,
+   "geocode": "address"
+  },
+  {
    "number": "881305",
    "name": "Croton Christian Day School",
    "level": "both",
@@ -8133,6 +8293,26 @@
    "geocode": "address"
   },
   {
+   "number": "668597",
+   "name": "Curio Micro School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "462 Bayfield Street",
+   "suite": null,
+   "po_box": null,
+   "city": "Barie",
+   "postal_code": "L4M 5A2",
+   "fsa": "L4M",
+   "phone": "705-726-4040",
+   "website": "https://www.curiohub.ca/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "882250",
    "name": "CVS",
    "level": "secondary",
@@ -8183,7 +8363,7 @@
    "city": "Vanier",
    "postal_code": "K1L 7K1",
    "fsa": "K1L",
-   "phone": "613-355-4905",
+   "phone": "343-322-2006",
    "website": null,
    "program_type": "Site based only",
    "special": null,
@@ -8271,6 +8451,26 @@
    "lat": null,
    "lon": null,
    "geocode": null
+  },
+  {
+   "number": "668302",
+   "name": "Dasmesh Khalsa School KWC",
+   "level": "elementary",
+   "ossd": null,
+   "address": "1000 Bishop Street N",
+   "suite": "12B",
+   "po_box": null,
+   "city": "Cambridge",
+   "postal_code": "N3H 4V7",
+   "fsa": "N3H",
+   "phone": "416-414-2944",
+   "website": "https://www.dkschool.org/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": 43.394165,
+   "lon": -80.32997,
+   "geocode": "address"
   },
   {
    "number": "665015",
@@ -8411,6 +8611,26 @@
    "lat": 44.052662,
    "lon": -81.427251,
    "geocode": "address"
+  },
+  {
+   "number": "884533",
+   "name": "Delano Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "2600 Major Mackenzie Drive Wes",
+   "suite": null,
+   "po_box": null,
+   "city": "Maple",
+   "postal_code": "L6A 1C1",
+   "fsa": "L6A",
+   "phone": "905-237-7315",
+   "website": "https://www.delanoacademy.com/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": "Ontario Federation of Independent Schools",
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667561",
@@ -8657,19 +8877,19 @@
    "name": "Duke Academy",
    "level": "secondary",
    "ossd": "offers",
-   "address": "4576 Yonge Street",
-   "suite": "602",
+   "address": "165 Konrad Crescent",
+   "suite": "300",
    "po_box": null,
-   "city": "Toronto",
-   "postal_code": "M2N 6N4",
-   "fsa": "M2N",
+   "city": "Markham",
+   "postal_code": "L3R 9T9",
+   "fsa": "L3R",
    "phone": "416-733-3853",
    "website": "https://www.dukeacademy.ca/",
    "program_type": "Online/Site Based",
    "special": null,
    "association": null,
-   "lat": 43.756459,
-   "lon": -79.409718,
+   "lat": 43.832068,
+   "lon": -79.360692,
    "geocode": "address"
   },
   {
@@ -9226,7 +9446,7 @@
    "phone": "613-749-6761",
    "website": "http://www.elmwood.ca/",
    "program_type": "Online/Site Based",
-   "special": null,
+   "special": "All Year Round",
    "association": "IB Schools of Ontario",
    "lat": 45.450991,
    "lon": -75.680281,
@@ -9593,6 +9813,26 @@
    "geocode": "address"
   },
   {
+   "number": "881785",
+   "name": "Evergreen Leadership Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "2701 Rutherford Road",
+   "suite": "B",
+   "po_box": null,
+   "city": "Vaughan",
+   "postal_code": "L4K 2N6",
+   "fsa": "L4K",
+   "phone": "905-417-3962",
+   "website": "https://www.evergreenlearning.ca/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 43.833035,
+   "lon": -79.523953,
+   "geocode": "address"
+  },
+  {
    "number": "665867",
    "name": "Evergreen STEAM Academy",
    "level": "elementary",
@@ -9711,6 +9951,26 @@
    "lat": 43.534897,
    "lon": -80.88097,
    "geocode": "address"
+  },
+  {
+   "number": "668526",
+   "name": "Fair View School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "433075 Zenda Line 1",
+   "suite": null,
+   "po_box": null,
+   "city": "Mount Elgin",
+   "postal_code": "N0J 1N0",
+   "fsa": "N0J",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "667608",
@@ -10917,20 +11177,20 @@
    "name": "Gobind Sarvar Brampton",
    "level": "both",
    "ossd": "offers",
-   "address": null,
+   "address": "21 Coventry Rd",
    "suite": null,
    "po_box": null,
-   "city": null,
-   "postal_code": null,
-   "fsa": null,
-   "phone": null,
-   "website": null,
+   "city": "Brampton",
+   "postal_code": "L6T 4V7",
+   "fsa": "L6T",
+   "phone": "905-458-6222",
+   "website": "https://gsbrampton.com/",
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.739993,
+   "lon": -79.693638,
+   "geocode": "address"
   },
   {
    "number": "665994",
@@ -11776,7 +12036,7 @@
    "number": "885550",
    "name": "Hamilton Hebrew Academy Zichron Meir",
    "level": "both",
-   "ossd": "applied",
+   "ossd": "offers",
    "address": "60 Dow Avenue",
    "suite": null,
    "po_box": null,
@@ -12273,6 +12533,26 @@
    "geocode": null
   },
   {
+   "number": "887579",
+   "name": "Hillcrest Amish Private School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "682285 Side Road. 6",
+   "suite": null,
+   "po_box": null,
+   "city": "Desboro",
+   "postal_code": "N0H 1K0",
+   "fsa": "N0H",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "880698",
    "name": "Hillcrest Private School",
    "level": "elementary",
@@ -12753,6 +13033,26 @@
    "geocode": "address"
   },
   {
+   "number": "668686",
+   "name": "Ibrahim Islamic School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "499 Raylawson Blvd",
+   "suite": "34",
+   "po_box": null,
+   "city": "Brampton",
+   "postal_code": "L6Y 4E6",
+   "fsa": "L6Y",
+   "phone": "416-566-3830",
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "665122",
    "name": "IGNITE: An Acton Academy",
    "level": "both",
@@ -12773,23 +13073,23 @@
    "geocode": "address"
   },
   {
-   "number": "889033",
-   "name": "ILAC INTERNATIONAL HIGH SCHOOL",
-   "level": "secondary",
-   "ossd": "offers",
-   "address": "255 College St.",
-   "suite": null,
+   "number": "667874",
+   "name": "Ilm Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "50 Steeles Ave E",
+   "suite": "8",
    "po_box": null,
-   "city": "Toronto",
-   "postal_code": "M5T 1R5",
-   "fsa": "M5T",
-   "phone": "416-961-5151",
-   "website": "https://www.ilacihs.com/",
-   "program_type": "Online/Site Based",
-   "special": "All Year Round",
+   "city": "Milton",
+   "postal_code": "L9T 4W9",
+   "fsa": "L9T",
+   "phone": "289-772-5268",
+   "website": "https://ilmacademy.ca/",
+   "program_type": null,
+   "special": null,
    "association": null,
-   "lat": 43.658064,
-   "lon": -79.399173,
+   "lat": 43.518577,
+   "lon": -79.897304,
    "geocode": "address"
   },
   {
@@ -15233,6 +15533,26 @@
    "geocode": "address"
   },
   {
+   "number": "887609",
+   "name": "Lakedale Amish Parochial",
+   "level": "elementary",
+   "ossd": null,
+   "address": "682285 Side Road 6",
+   "suite": null,
+   "po_box": null,
+   "city": "Desboro",
+   "postal_code": "N0H 1K0",
+   "fsa": "N0H",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "885371",
    "name": "Lakefield College School",
    "level": "secondary",
@@ -15553,26 +15873,6 @@
    "geocode": "address"
   },
   {
-   "number": "669978",
-   "name": "Le Mother Mary High School",
-   "level": "secondary",
-   "ossd": "offers",
-   "address": "151 Brunel Road",
-   "suite": "21",
-   "po_box": null,
-   "city": "Mississauga",
-   "postal_code": "L4Z 2H6",
-   "fsa": "L4Z",
-   "phone": "289-514-2296",
-   "website": "https://lemothermary.com/",
-   "program_type": "Online/Site Based",
-   "special": "All Year Round",
-   "association": "Independent and Private School Forum",
-   "lat": 43.627587,
-   "lon": -79.673683,
-   "geocode": "address"
-  },
-  {
    "number": "885122",
    "name": "Lead Academy",
    "level": "secondary",
@@ -15586,6 +15886,26 @@
    "phone": "289-278-8282",
    "website": "https://www.lead-academy.ca/",
    "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
+   "number": "885538",
+   "name": "LearnHaven Ontario",
+   "level": "both",
+   "ossd": "applied",
+   "address": "26 Killick Road",
+   "suite": null,
+   "po_box": null,
+   "city": "Brampton",
+   "postal_code": "L7A 0Y6",
+   "fsa": "L7A",
+   "phone": "437-423-4787",
+   "website": "https://learnhaven.ca/",
+   "program_type": "Online Only",
    "special": null,
    "association": null,
    "lat": null,
@@ -16228,6 +16548,26 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": "Independent and Private School Forum",
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
+   "number": "885644",
+   "name": "Lumon Academy",
+   "level": "secondary",
+   "ossd": "applied",
+   "address": "85 Valliage Gate Drive",
+   "suite": null,
+   "po_box": null,
+   "city": "Markham",
+   "postal_code": "L6C 1V7",
+   "fsa": "L6C",
+   "phone": "647-300-1886",
+   "website": "https://lumonacademy.com/",
+   "program_type": "Online Only",
+   "special": "All Year Round",
+   "association": null,
    "lat": null,
    "lon": null,
    "geocode": null
@@ -16877,8 +17217,8 @@
    "name": "Maple Bear International School Toronto",
    "level": "secondary",
    "ossd": "offers",
-   "address": "1003 University Avenue",
-   "suite": "40",
+   "address": "40 University Avenue",
+   "suite": "1003",
    "po_box": null,
    "city": "Toronto",
    "postal_code": "M5J 1J9",
@@ -16888,9 +17228,9 @@
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.646118,
+   "lon": -79.383935,
+   "geocode": "address"
   },
   {
    "number": "668939",
@@ -16951,6 +17291,26 @@
    "lat": 43.496576,
    "lon": -79.866113,
    "geocode": "address"
+  },
+  {
+   "number": "881377",
+   "name": "Maple Dell School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "260550 Maple Dell N0J 1P0",
+   "suite": null,
+   "po_box": null,
+   "city": "Norwich",
+   "postal_code": "N0J 1P0",
+   "fsa": "N0J",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885665",
@@ -17033,6 +17393,26 @@
    "geocode": null
   },
   {
+   "number": "885156",
+   "name": "Maple Lane",
+   "level": "elementary",
+   "ossd": null,
+   "address": "45262 Salem Road 2",
+   "suite": null,
+   "po_box": null,
+   "city": "Clifford",
+   "postal_code": "N0G 1M0",
+   "fsa": "N0G",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "884710",
    "name": "Maple Leaf Collegiate",
    "level": "secondary",
@@ -17043,7 +17423,7 @@
    "city": "North York",
    "postal_code": "M2J 4R4",
    "fsa": "M2J",
-   "phone": "647-351-1688",
+   "phone": "647-361-8681",
    "website": "https://mapleleafcollegiate.ca/",
    "program_type": "Online/Site Based",
    "special": "All Year Round",
@@ -17090,6 +17470,26 @@
    "association": null,
    "lat": 43.632943,
    "lon": -79.614242,
+   "geocode": "address"
+  },
+  {
+   "number": "887186",
+   "name": "Maple Ridge Private School",
+   "level": "secondary",
+   "ossd": "applied",
+   "address": "698 Speyer Cir",
+   "suite": null,
+   "po_box": null,
+   "city": "Milton",
+   "postal_code": "L9T 0X9",
+   "fsa": "L9T",
+   "phone": "289-819-0929",
+   "website": "https://mapleridgeschool.com/",
+   "program_type": "Online Only",
+   "special": null,
+   "association": null,
+   "lat": 43.490589,
+   "lon": -79.873273,
    "geocode": "address"
   },
   {
@@ -17150,26 +17550,6 @@
    "association": null,
    "lat": 43.895576,
    "lon": -78.897434,
-   "geocode": "address"
-  },
-  {
-   "number": "667794",
-   "name": "Maplebridge International School",
-   "level": "both",
-   "ossd": "offers",
-   "address": "100 King Street West St",
-   "suite": "5700",
-   "po_box": null,
-   "city": "Toronto",
-   "postal_code": "M5X 1C7",
-   "fsa": "M5X",
-   "phone": "437-881-6906",
-   "website": "https://www.maplebridgeschool.com/",
-   "program_type": "Online/Site Based",
-   "special": "All Year Round",
-   "association": null,
-   "lat": 43.648148,
-   "lon": -79.382519,
    "geocode": "address"
   },
   {
@@ -17413,6 +17793,26 @@
    "geocode": "address"
   },
   {
+   "number": "884740",
+   "name": "Maria Montessori School Inc.",
+   "level": "elementary",
+   "ossd": null,
+   "address": "125 Brentcliffe Road",
+   "suite": null,
+   "po_box": null,
+   "city": "Toronto",
+   "postal_code": "M4G 3Y7",
+   "fsa": "M4G",
+   "phone": "416-423-9123",
+   "website": "https://www.mariamontessori.ca/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": 43.717055,
+   "lon": -79.363532,
+   "geocode": "address"
+  },
+  {
    "number": "669366",
    "name": "Marifah School",
    "level": "elementary",
@@ -17623,7 +18023,7 @@
    "city": "Toronto",
    "postal_code": "M3H 5E8",
    "fsa": "M3H",
-   "phone": "647-291-0085",
+   "phone": "647-308-8968",
    "website": "https://www.matrix-academy.ca/",
    "program_type": "Online Only",
    "special": "All Year Round",
@@ -17656,7 +18056,7 @@
    "number": "883973",
    "name": "Maven Academy",
    "level": "secondary",
-   "ossd": "applied",
+   "ossd": "offers",
    "address": "72 Palm Drive",
    "suite": null,
    "po_box": null,
@@ -17771,6 +18171,26 @@
    "lat": 43.966626,
    "lon": -81.135264,
    "geocode": "address"
+  },
+  {
+   "number": "669767",
+   "name": "Meadow Brook",
+   "level": "elementary",
+   "ossd": null,
+   "address": "284989 Pleasant Valley Road",
+   "suite": null,
+   "po_box": null,
+   "city": "Norwich",
+   "postal_code": "N0J 1P0",
+   "fsa": "N0J",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "883126",
@@ -18133,6 +18553,26 @@
    "geocode": "address"
   },
   {
+   "number": "887502",
+   "name": "Millers School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "244635 Milldale Road 1",
+   "suite": null,
+   "po_box": null,
+   "city": "Otterville",
+   "postal_code": "N0J 1N0",
+   "fsa": "N0J",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "884072",
    "name": "MILLWOODS INTERNATIONAL SCHOOL",
    "level": "both",
@@ -18413,6 +18853,26 @@
    "geocode": null
   },
   {
+   "number": "886414",
+   "name": "Monarch Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "626 Burnhamthorpe",
+   "suite": "201/202",
+   "po_box": null,
+   "city": "Mississauga",
+   "postal_code": "L5B 2C4",
+   "fsa": "L5B",
+   "phone": "416-537-3724",
+   "website": "https://monarch-academy.ca/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 43.579847,
+   "lon": -79.651095,
+   "geocode": "address"
+  },
+  {
    "number": "886955",
    "name": "Montcrest School",
    "level": "elementary",
@@ -18471,6 +18931,26 @@
    "lat": null,
    "lon": null,
    "geocode": null
+  },
+  {
+   "number": "669043",
+   "name": "Montessori Eco Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "21799 Fargo Road",
+   "suite": null,
+   "po_box": null,
+   "city": "Chatham",
+   "postal_code": "N7M 1G3",
+   "fsa": "N7M",
+   "phone": "519-437-7528",
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": 42.374966,
+   "lon": -82.107323,
+   "geocode": "address"
   },
   {
    "number": "667489",
@@ -18613,6 +19093,26 @@
    "geocode": "address"
   },
   {
+   "number": "877301",
+   "name": "Moose Factory Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "18 North",
+   "suite": null,
+   "po_box": "Box 380",
+   "city": "Moose Factory",
+   "postal_code": "P0L 1W0",
+   "fsa": "P0L",
+   "phone": "705-658-4677",
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "888583",
    "name": "Morning Star Christian School",
    "level": "both",
@@ -18671,6 +19171,26 @@
    "lat": 43.83284,
    "lon": -79.327914,
    "geocode": "address"
+  },
+  {
+   "number": "884173",
+   "name": "Mother Earth's Learning Village",
+   "level": "both",
+   "ossd": null,
+   "address": "797 Middletown Road",
+   "suite": null,
+   "po_box": null,
+   "city": "Waterdown",
+   "postal_code": "L0R 2H2",
+   "fsa": "L0R",
+   "phone": "289-244-4732",
+   "website": null,
+   "program_type": "Online/Site Based",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "885615",
@@ -18933,6 +19453,26 @@
    "geocode": "address"
   },
   {
+   "number": "665241",
+   "name": "Nature's Access Forest School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "37360 Lake Line",
+   "suite": null,
+   "po_box": null,
+   "city": "Port Stanley",
+   "postal_code": "N5L 1J1",
+   "fsa": "N5L",
+   "phone": "905-715-6844",
+   "website": "https://www.naturesaccessforestschool.com/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "887269",
    "name": "Ner Israel Yeshiva",
    "level": "secondary",
@@ -19151,6 +19691,26 @@
    "lat": 43.573855,
    "lon": -80.536574,
    "geocode": "address"
+  },
+  {
+   "number": "885249",
+   "name": "New Life Christian Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "12 Mansonic Way",
+   "suite": null,
+   "po_box": null,
+   "city": "Angus",
+   "postal_code": "L3W 0J7",
+   "fsa": "L3W",
+   "phone": "506-567-9577",
+   "website": "https://christianeducation.godaddysites.com/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "880493",
@@ -19493,6 +20053,26 @@
    "geocode": "address"
   },
   {
+   "number": "882873",
+   "name": "North American School of Business, Science & Technology",
+   "level": "both",
+   "ossd": null,
+   "address": "83 Dr Borough",
+   "suite": "1708",
+   "po_box": null,
+   "city": "Toronto",
+   "postal_code": "M1P 5E4",
+   "fsa": "M1P",
+   "phone": "416-524-4015",
+   "website": "https://www.nasbst.com/",
+   "program_type": "Online Only",
+   "special": null,
+   "association": null,
+   "lat": 43.772822,
+   "lon": -79.260809,
+   "geocode": "address"
+  },
+  {
    "number": "878669",
    "name": "North Hill Private School",
    "level": "elementary",
@@ -19733,26 +20313,6 @@
    "geocode": "address"
   },
   {
-   "number": "881861",
-   "name": "Northcrest Academy",
-   "level": "both",
-   "ossd": "offers",
-   "address": "60 West Wilmot Street",
-   "suite": "22",
-   "po_box": null,
-   "city": "Richmond Hill",
-   "postal_code": "L4B 1M6",
-   "fsa": "L4B",
-   "phone": "647-205-8288",
-   "website": null,
-   "program_type": "Online/Site Based",
-   "special": null,
-   "association": null,
-   "lat": 43.852322,
-   "lon": -79.390007,
-   "geocode": "address"
-  },
-  {
    "number": "667092",
    "name": "Northcrest Private School",
    "level": "secondary",
@@ -19771,6 +20331,26 @@
    "lat": 43.64037,
    "lon": -79.712631,
    "geocode": "address"
+  },
+  {
+   "number": "666037",
+   "name": "Northern Valley Parochial School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "328446 Highway 560 2",
+   "suite": null,
+   "po_box": null,
+   "city": "Charlton/dack",
+   "postal_code": "P0J 1H0",
+   "fsa": "P0J",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "875287",
@@ -19878,7 +20458,7 @@
    "level": "secondary",
    "ossd": "offers",
    "address": "5 Montpelier Street",
-   "suite": "212",
+   "suite": "303",
    "po_box": null,
    "city": "Brampton",
    "postal_code": "L6Y 6H4",
@@ -19891,6 +20471,26 @@
    "lat": null,
    "lon": null,
    "geocode": null
+  },
+  {
+   "number": "887376",
+   "name": "Nova Bridge School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "2390 Coho Way",
+   "suite": null,
+   "po_box": null,
+   "city": "Oakville",
+   "postal_code": "L6M 0G6",
+   "fsa": "L6M",
+   "phone": "289-644-5751",
+   "website": "https://www.novabridgeschool.com/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 43.429791,
+   "lon": -79.766484,
+   "geocode": "address"
   },
   {
    "number": "884881",
@@ -20433,6 +21033,26 @@
    "geocode": "address"
   },
   {
+   "number": "669989",
+   "name": "Online SS Ontario",
+   "level": "secondary",
+   "ossd": null,
+   "address": "225 Webb Drive",
+   "suite": "3410",
+   "po_box": null,
+   "city": "Mississauga",
+   "postal_code": "L5B 4P2",
+   "fsa": "L5B",
+   "phone": "416-553-6939",
+   "website": "https://www.onlinessontario.com/",
+   "program_type": null,
+   "special": "All Year Round",
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "666963",
    "name": "Onondaga Camp",
    "level": "secondary",
@@ -20703,8 +21323,8 @@
    "city": "Oshawa",
    "postal_code": "L1K 3G5",
    "fsa": "L1K",
-   "phone": "647-455-5622",
-   "website": "https://www.oisch.ca/",
+   "phone": "905-410-3570",
+   "website": "https://oischool.ca/",
    "program_type": "Online Only",
    "special": null,
    "association": null,
@@ -20813,6 +21433,26 @@
    "geocode": null
   },
   {
+   "number": "884576",
+   "name": "Ontario Open School",
+   "level": "secondary",
+   "ossd": null,
+   "address": "29 Gervais Drive",
+   "suite": "100",
+   "po_box": null,
+   "city": "North York",
+   "postal_code": "M3C 1Y9",
+   "fsa": "M3C",
+   "phone": "416-561-4353",
+   "website": "https://www.ontarioopenschool.com/",
+   "program_type": "Online Only",
+   "special": "All Year Round",
+   "association": null,
+   "lat": 43.723482,
+   "lon": -79.33648,
+   "geocode": "address"
+  },
+  {
    "number": "885032",
    "name": "Ontario Premier School",
    "level": "both",
@@ -20856,15 +21496,15 @@
    "number": "882465",
    "name": "Ontario Virtual Academy",
    "level": "secondary",
-   "ossd": "applied",
-   "address": "740 Ave Clarkson Whitlock",
-   "suite": "706",
+   "ossd": "offers",
+   "address": null,
+   "suite": null,
    "po_box": null,
-   "city": "Milton",
-   "postal_code": "L9E 2B4",
-   "fsa": "L9E",
-   "phone": "647-991-6580",
-   "website": "https://ontariovirtualacademy.org/",
+   "city": null,
+   "postal_code": null,
+   "fsa": null,
+   "phone": null,
+   "website": null,
    "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
@@ -21311,6 +21951,26 @@
    "lat": null,
    "lon": null,
    "geocode": null
+  },
+  {
+   "number": "883495",
+   "name": "Outstanding International Academy",
+   "level": "secondary",
+   "ossd": null,
+   "address": "7191 Yonge Street",
+   "suite": "901",
+   "po_box": null,
+   "city": "Toronto",
+   "postal_code": "L3T 0C4",
+   "fsa": "L3T",
+   "phone": "905-889-3999",
+   "website": "https://www.outstandingedu.com/",
+   "program_type": "Online/Site Based",
+   "special": "All Year Round",
+   "association": null,
+   "lat": 43.802517,
+   "lon": -79.42126,
+   "geocode": "address"
   },
   {
    "number": "884103",
@@ -22653,6 +23313,26 @@
    "geocode": "address"
   },
   {
+   "number": "666457",
+   "name": "Queensland High School",
+   "level": "secondary",
+   "ossd": null,
+   "address": "45B West Wilmot St",
+   "suite": "45B",
+   "po_box": null,
+   "city": "Richmond Hill",
+   "postal_code": "L4B 2P3",
+   "fsa": "L4B",
+   "phone": "647-875-3091",
+   "website": "https://www.queenslandhighschool.com/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "889830",
    "name": "Quinte Christian High School",
    "level": "secondary",
@@ -23813,6 +24493,26 @@
    "geocode": "address"
   },
   {
+   "number": "666572",
+   "name": "RWS, Richmond Hill World School",
+   "level": "secondary",
+   "ossd": null,
+   "address": "10087 Yonge St.",
+   "suite": null,
+   "po_box": null,
+   "city": "Richmond Hill",
+   "postal_code": "L4C 1T7",
+   "fsa": "L4C",
+   "phone": "416-221-2111",
+   "website": null,
+   "program_type": "Online/Site Based",
+   "special": "All Year Round",
+   "association": null,
+   "lat": 43.873319,
+   "lon": -79.437672,
+   "geocode": "address"
+  },
+  {
    "number": "887085",
    "name": "Saba's Academy",
    "level": "elementary",
@@ -24693,6 +25393,26 @@
    "geocode": "address"
   },
   {
+   "number": "886251",
+   "name": "SITPI ACADEMY",
+   "level": "both",
+   "ossd": null,
+   "address": "3031 MARKHAM ROAD",
+   "suite": "24",
+   "po_box": null,
+   "city": "Scarborough",
+   "postal_code": "M1X 1K9",
+   "fsa": "M1X",
+   "phone": "416-214-9300",
+   "website": "https://www.sitpi.academy/",
+   "program_type": "Online/Site Based",
+   "special": null,
+   "association": null,
+   "lat": 43.830577,
+   "lon": -79.25056,
+   "geocode": "address"
+  },
+  {
    "number": "883145",
    "name": "SLI The Sidney Ledson School",
    "level": "elementary",
@@ -24810,6 +25530,26 @@
    "association": "EDVance",
    "lat": 43.020878,
    "lon": -80.652556,
+   "geocode": "address"
+  },
+  {
+   "number": "886237",
+   "name": "Solid Rock Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "44 Blv Steinway",
+   "suite": "10",
+   "po_box": null,
+   "city": "Etobicoke",
+   "postal_code": "M9W 6Y7",
+   "fsa": "M9W",
+   "phone": "416-213-0201",
+   "website": "https://www.solidrockacademy.ca/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 43.750436,
+   "lon": -79.623906,
    "geocode": "address"
   },
   {
@@ -25293,6 +26033,26 @@
    "geocode": "address"
   },
   {
+   "number": "882748",
+   "name": "St. Helen's Parochial School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "37823 Belfast Road 2",
+   "suite": null,
+   "po_box": null,
+   "city": "Lucknow",
+   "postal_code": "N0G 2H0",
+   "fsa": "N0G",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "884886",
    "name": "St. Joseph Academy",
    "level": "elementary",
@@ -25566,26 +26326,6 @@
    "phone": "519-895-8866",
    "website": "https://www.stanfordacademy.ca/",
    "program_type": "Site based only",
-   "special": "All Year Round",
-   "association": null,
-   "lat": 43.448241,
-   "lon": -80.490753,
-   "geocode": "address"
-  },
-  {
-   "number": "668603",
-   "name": "Stanford Online Academy",
-   "level": "secondary",
-   "ossd": "offers",
-   "address": "137 Queen St S",
-   "suite": "Room 201",
-   "po_box": null,
-   "city": "Kitchener",
-   "postal_code": "N2G 1W2",
-   "fsa": "N2G",
-   "phone": "519-895-8866",
-   "website": "https://www.stanfordacademy.ca/",
-   "program_type": "Online Only",
    "special": "All Year Round",
    "association": null,
    "lat": 43.448241,
@@ -26013,6 +26753,26 @@
    "geocode": "address"
   },
   {
+   "number": "885658",
+   "name": "Sunny Summit",
+   "level": "elementary",
+   "ossd": null,
+   "address": "540 Braniff Road 1",
+   "suite": null,
+   "po_box": null,
+   "city": "Bruce Mines",
+   "postal_code": "P0R 1C0",
+   "fsa": "P0R",
+   "phone": null,
+   "website": null,
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 46.301316,
+   "lon": -83.684736,
+   "geocode": "address"
+  },
+  {
    "number": "888150",
    "name": "Sunnybrook",
    "level": "elementary",
@@ -26353,6 +27113,26 @@
    "geocode": "address"
   },
   {
+   "number": "666351",
+   "name": "Tapply Binet College",
+   "level": "secondary",
+   "ossd": null,
+   "address": "245 Garner Rd W",
+   "suite": null,
+   "po_box": null,
+   "city": "Ancaster",
+   "postal_code": "L9G 3K9",
+   "fsa": "L9G",
+   "phone": "905-648-2737",
+   "website": "https://tapply.ca/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 43.199717,
+   "lon": -79.994586,
+   "geocode": "address"
+  },
+  {
    "number": "668379",
    "name": "Tarbiyah Elementary School",
    "level": "elementary",
@@ -26673,6 +27453,26 @@
    "geocode": "address"
   },
   {
+   "number": "668668",
+   "name": "The Country Learning Centre",
+   "level": "elementary",
+   "ossd": null,
+   "address": "840 County Road 20",
+   "suite": null,
+   "po_box": null,
+   "city": "Kingsville",
+   "postal_code": "N9Y 2E6",
+   "fsa": "N9Y",
+   "phone": "519-818-1190",
+   "website": "https://countrylearningcentre.ca/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
+  },
+  {
    "number": "880289",
    "name": "The Dandelion Cafe and Student Achievement Centre",
    "level": "secondary",
@@ -26731,6 +27531,26 @@
    "lat": null,
    "lon": null,
    "geocode": null
+  },
+  {
+   "number": "665434",
+   "name": "The Elite Academy of Exellence",
+   "level": "both",
+   "ossd": null,
+   "address": "3050 Confederation Pkwy",
+   "suite": "503",
+   "po_box": null,
+   "city": "Mississauga",
+   "postal_code": "L5B 3Z6",
+   "fsa": "L5B",
+   "phone": "647-460-5053",
+   "website": null,
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 43.578328,
+   "lon": -79.622585,
+   "geocode": "address"
   },
   {
    "number": "883442",
@@ -27473,23 +28293,43 @@
    "geocode": null
   },
   {
-   "number": "885096",
+   "number": "889458",
    "name": "Timothy Christian School",
    "level": "elementary",
    "ossd": null,
-   "address": "750 Essa Rd",
+   "address": "1735 4th Ave W",
    "suite": null,
    "po_box": null,
-   "city": "Barrie",
-   "postal_code": "L4N 9E9",
-   "fsa": "L4N",
-   "phone": "705-726-6621",
-   "website": "http://www.timothychristianschool.ca/",
+   "city": "Owen Sound",
+   "postal_code": "N4K 4X7",
+   "fsa": "N4K",
+   "phone": "519-371-9151",
+   "website": "https://www.tcsowensound.com/",
+   "program_type": "Site based only",
+   "special": null,
+   "association": "EDVance",
+   "lat": 44.578152,
+   "lon": -80.950757,
+   "geocode": "address"
+  },
+  {
+   "number": "886831",
+   "name": "Timothy Christian School",
+   "level": "elementary",
+   "ossd": null,
+   "address": "28 Elmhurst Dr",
+   "suite": null,
+   "po_box": null,
+   "city": "Rexdale",
+   "postal_code": "M9W 2J5",
+   "fsa": "M9W",
+   "phone": "416-741-5770",
+   "website": "https://www.timothycs.com/",
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Alliance of Christian Schools (OACS)",
-   "lat": 44.326782,
-   "lon": -79.715896,
+   "lat": 43.724377,
+   "lon": -79.553574,
    "geocode": "address"
   },
   {
@@ -27513,43 +28353,23 @@
    "geocode": null
   },
   {
-   "number": "886831",
+   "number": "885096",
    "name": "Timothy Christian School",
    "level": "elementary",
    "ossd": null,
-   "address": "28 Elmhurst Dr",
+   "address": "750 Essa Rd",
    "suite": null,
    "po_box": null,
-   "city": "Rexdale",
-   "postal_code": "M9W 2J5",
-   "fsa": "M9W",
-   "phone": "416-741-5770",
-   "website": "https://www.timothycs.com/",
+   "city": "Barrie",
+   "postal_code": "L4N 9E9",
+   "fsa": "L4N",
+   "phone": "705-726-6621",
+   "website": "http://www.timothychristianschool.ca/",
    "program_type": "Site based only",
    "special": null,
    "association": "Ontario Alliance of Christian Schools (OACS)",
-   "lat": 43.724377,
-   "lon": -79.553574,
-   "geocode": "address"
-  },
-  {
-   "number": "889458",
-   "name": "Timothy Christian School",
-   "level": "elementary",
-   "ossd": null,
-   "address": "1735 4th Ave W",
-   "suite": null,
-   "po_box": null,
-   "city": "Owen Sound",
-   "postal_code": "N4K 4X7",
-   "fsa": "N4K",
-   "phone": "519-371-9151",
-   "website": "https://www.tcsowensound.com/",
-   "program_type": "Site based only",
-   "special": null,
-   "association": "EDVance",
-   "lat": 44.578152,
-   "lon": -80.950757,
+   "lat": 44.326782,
+   "lon": -79.715896,
    "geocode": "address"
   },
   {
@@ -27953,26 +28773,6 @@
    "geocode": "address"
   },
   {
-   "number": "668629",
-   "name": "Toronto Flair Academy",
-   "level": "secondary",
-   "ossd": null,
-   "address": "4002 Sheppard Avenue East",
-   "suite": "502",
-   "po_box": null,
-   "city": "Scarborough",
-   "postal_code": "M1S 4R5",
-   "fsa": "M1S",
-   "phone": "647-861-3966",
-   "website": "https://torontoflairacademy.ca/",
-   "program_type": "Online Only",
-   "special": null,
-   "association": null,
-   "lat": 43.783287,
-   "lon": -79.288264,
-   "geocode": "address"
-  },
-  {
    "number": "666718",
    "name": "Toronto French Montessori School",
    "level": "elementary",
@@ -28050,26 +28850,6 @@
    "association": "Centre for Jewish Education",
    "lat": 43.752976,
    "lon": -79.450573,
-   "geocode": "address"
-  },
-  {
-   "number": "883858",
-   "name": "Toronto Heuristic International Academy",
-   "level": "secondary",
-   "ossd": "offers",
-   "address": "513 McNicoll Avenue",
-   "suite": null,
-   "po_box": null,
-   "city": "Toronto",
-   "postal_code": "M2H 2C9",
-   "fsa": "M2H",
-   "phone": "416-800-7638",
-   "website": "https://www.thiacademy.ca/",
-   "program_type": "Online/Site Based",
-   "special": "All Year Round",
-   "association": null,
-   "lat": 43.803872,
-   "lon": -79.33782,
    "geocode": "address"
   },
   {
@@ -28230,6 +29010,26 @@
    "association": "Independent and Private School Forum",
    "lat": 43.692838,
    "lon": -79.281089,
+   "geocode": "address"
+  },
+  {
+   "number": "669401",
+   "name": "TORONTO MAPLE LEAF ACADEMY INC.",
+   "level": "elementary",
+   "ossd": null,
+   "address": "3092 AVE DANFORTH AVE",
+   "suite": "206",
+   "po_box": null,
+   "city": "Scarborough",
+   "postal_code": "M1L 1B1",
+   "fsa": "M1L",
+   "phone": "416-520-9585",
+   "website": "https://www.tmlai.ca/",
+   "program_type": "Online/Site Based",
+   "special": null,
+   "association": null,
+   "lat": 43.691564,
+   "lon": -79.286817,
    "geocode": "address"
   },
   {
@@ -28633,26 +29433,6 @@
    "geocode": null
   },
   {
-   "number": "885180",
-   "name": "Trillium Academy",
-   "level": "both",
-   "ossd": "offers",
-   "address": "186 Glenada Court",
-   "suite": null,
-   "po_box": null,
-   "city": "Richmond Hill",
-   "postal_code": "L4C 5M7",
-   "fsa": "L4C",
-   "phone": "416-226-2662",
-   "website": null,
-   "program_type": "Online/Site Based",
-   "special": null,
-   "association": null,
-   "lat": 43.87132,
-   "lon": -79.441456,
-   "geocode": "address"
-  },
-  {
    "number": "875511",
    "name": "Trillium School",
    "level": "both",
@@ -28837,7 +29617,7 @@
    "name": "Triple Hills",
    "level": "elementary",
    "ossd": null,
-   "address": "9048 Jeffray Line 2",
+   "address": "90848 Jeffray Line 2",
    "suite": null,
    "po_box": null,
    "city": "Wingham",
@@ -28848,9 +29628,9 @@
    "program_type": "Site based only",
    "special": null,
    "association": null,
-   "lat": null,
-   "lon": null,
-   "geocode": null
+   "lat": 43.933409,
+   "lon": -81.24325,
+   "geocode": "address"
   },
   {
    "number": "884816",
@@ -29354,7 +30134,7 @@
   },
   {
    "number": "885905",
-   "name": "Urban International High School - North",
+   "name": "Urban International High School",
    "level": "secondary",
    "ossd": "offers",
    "address": "2 Champagne Drive",
@@ -29733,26 +30513,6 @@
    "geocode": "address"
   },
   {
-   "number": "884963",
-   "name": "Victoria Academy",
-   "level": "both",
-   "ossd": "offers",
-   "address": "20 East Beaver Creek Rd.",
-   "suite": null,
-   "po_box": null,
-   "city": "Richmond Hill",
-   "postal_code": "L4B 1G6",
-   "fsa": "L4B",
-   "phone": "647-945-7162",
-   "website": "https://www.victoria-academy.ca/",
-   "program_type": "Online/Site Based",
-   "special": "All Year Round",
-   "association": null,
-   "lat": 43.857443,
-   "lon": -79.383278,
-   "geocode": "address"
-  },
-  {
    "number": "669153",
    "name": "Victus Academy",
    "level": "both",
@@ -29930,26 +30690,6 @@
    "association": null,
    "lat": 43.677739,
    "lon": -79.406932,
-   "geocode": "address"
-  },
-  {
-   "number": "669384",
-   "name": "Wales College Secondary School",
-   "level": "secondary",
-   "ossd": "offers",
-   "address": "56 Redlea Ave",
-   "suite": null,
-   "po_box": null,
-   "city": "Toronto",
-   "postal_code": "M1V 4S3",
-   "fsa": "M1V",
-   "phone": "437-733-6520",
-   "website": "https://www.walescollege.ca/",
-   "program_type": "Online/Site Based",
-   "special": "All Year Round",
-   "association": null,
-   "lat": 43.823122,
-   "lon": -79.304988,
    "geocode": "address"
   },
   {
@@ -30293,23 +31033,23 @@
    "geocode": "address"
   },
   {
-   "number": "669528",
-   "name": "Wellington Academy",
-   "level": "secondary",
-   "ossd": "offers",
-   "address": "9225 Leslie St.",
+   "number": "880927",
+   "name": "Welland Christian Academy",
+   "level": "elementary",
+   "ossd": null,
+   "address": "109 Chaffey Street",
    "suite": null,
    "po_box": null,
-   "city": "Richmond Hill",
-   "postal_code": "L4B 3H6",
-   "fsa": "L4B",
-   "phone": "819-328-6489",
+   "city": "Welland",
+   "postal_code": "L3B 2Y6",
+   "fsa": "L3B",
+   "phone": "905-733-8635",
    "website": null,
-   "program_type": "Online/Site Based",
-   "special": "All Year Round",
+   "program_type": null,
+   "special": null,
    "association": null,
-   "lat": 43.861643,
-   "lon": -79.386715,
+   "lat": 42.972709,
+   "lon": -79.24418,
    "geocode": "address"
   },
   {
@@ -30596,7 +31336,7 @@
    "number": "669581",
    "name": "Wharton International Academy",
    "level": "secondary",
-   "ossd": "offers",
+   "ossd": null,
    "address": "20 East Beaver Creek Rd.",
    "suite": null,
    "po_box": null,
@@ -30606,7 +31346,7 @@
    "phone": "819-744-1198",
    "website": "https://www.whartonedu.ca/",
    "program_type": "Online/Site Based",
-   "special": "All Year Round",
+   "special": null,
    "association": null,
    "lat": 43.857443,
    "lon": -79.383278,
@@ -30690,26 +31430,6 @@
    "association": "Canadian Council of Montessori Administrators (CCMA)",
    "lat": 43.543372,
    "lon": -79.626365,
-   "geocode": "address"
-  },
-  {
-   "number": "668763",
-   "name": "White Pines High School",
-   "level": "both",
-   "ossd": "applied",
-   "address": "1469 PRINCESS ST",
-   "suite": null,
-   "po_box": null,
-   "city": "Kingston",
-   "postal_code": "K7M 3E9",
-   "fsa": "K7M",
-   "phone": "613-544-8973",
-   "website": "https://www.aolccollege.ca/",
-   "program_type": "Online Only",
-   "special": "All Year Round",
-   "association": null,
-   "lat": 44.251354,
-   "lon": -76.533219,
    "geocode": "address"
   },
   {
@@ -30911,6 +31631,26 @@
    "lat": 43.808522,
    "lon": -79.338298,
    "geocode": "address"
+  },
+  {
+   "number": "669670",
+   "name": "Willow Crest",
+   "level": "elementary",
+   "ossd": null,
+   "address": "265470 Maple Dell Road",
+   "suite": null,
+   "po_box": null,
+   "city": "Norwich",
+   "postal_code": "N0J 1P0",
+   "fsa": "N0J",
+   "phone": null,
+   "website": null,
+   "program_type": "Site based only",
+   "special": null,
+   "association": null,
+   "lat": null,
+   "lon": null,
+   "geocode": null
   },
   {
    "number": "887307",
@@ -31793,6 +32533,46 @@
    "geocode": "address"
   },
   {
+   "number": "668462",
+   "name": "École Internationale Kanata",
+   "level": "elementary",
+   "ossd": null,
+   "address": "105 Schneider Rd Unit 114, Kanata",
+   "suite": "114",
+   "po_box": null,
+   "city": "Kanata",
+   "postal_code": "K2K 1Y3",
+   "fsa": "K2K",
+   "phone": "613-262-1822",
+   "website": null,
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 45.340514,
+   "lon": -75.903757,
+   "geocode": "address"
+  },
+  {
+   "number": "667293",
+   "name": "École lbn Batouta",
+   "level": "both",
+   "ossd": null,
+   "address": "6479 Russell Road",
+   "suite": null,
+   "po_box": null,
+   "city": "Ottawa",
+   "postal_code": "K0A 1K0",
+   "fsa": "K0A",
+   "phone": "613-730-6396",
+   "website": "https://www.eibschool,ca/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 45.369552,
+   "lon": -75.457032,
+   "geocode": "address"
+  },
+  {
    "number": "884656",
    "name": "École Louis Legrand",
    "level": "both",
@@ -31810,6 +32590,26 @@
    "association": "Independent and Private School Forum",
    "lat": 43.191171,
    "lon": -80.033808,
+   "geocode": "address"
+  },
+  {
+   "number": "668404",
+   "name": "École Montessori",
+   "level": "elementary",
+   "ossd": null,
+   "address": "1367 1367 Altona Road Pickering, ON L1V 1M",
+   "suite": null,
+   "po_box": null,
+   "city": "Pickering",
+   "postal_code": "L1W 1T8",
+   "fsa": "L1W",
+   "phone": "416-906-3846",
+   "website": "https://www.ecole-montessori.ca/",
+   "program_type": null,
+   "special": null,
+   "association": null,
+   "lat": 43.808235,
+   "lon": -79.132372,
    "geocode": "address"
   },
   {
@@ -31875,9 +32675,9 @@
  ],
  "placing": {
   "tally": {
-   "placed": 1104,
-   "placed on a second try": 95,
-   "not placed": 379,
+   "placed": 1120,
+   "placed on a second try": 100,
+   "not placed": 398,
    "no address": 15
   },
   "later_answer": [
@@ -31943,6 +32743,13 @@
     "asked": "314 Ninth Street West",
     "first": "314 8th Street West, City Of Cornwall, Ontario",
     "used": "314 9th Street West, City Of Cornwall, Ontario"
+   },
+   {
+    "number": "885507",
+    "name": "Community Life Christian High School Toronto East",
+    "asked": "3113 St Clair Ave E",
+    "first": "Scarborough Village, York, Ontario (Unincorporated area)",
+    "used": "3113 St Clair Avenue East, City Of Toronto, Ontario"
    },
    {
     "number": "668953",
@@ -32043,13 +32850,6 @@
     "used": "2375 Brimley Road, City Of Toronto, Ontario"
    },
    {
-    "number": "667794",
-    "name": "Maplebridge International School",
-    "asked": "100 King Street West St",
-    "first": "King City, York, Ontario (Unincorporated area)",
-    "used": "100 King Street West, City Of Toronto, Ontario"
-   },
-   {
     "number": "883239",
     "name": "Netivot Hatorah Day School",
     "asked": "18 Atkinson Ave",
@@ -32078,6 +32878,13 @@
     "used": "10 Coral Avenue, City Of Ottawa, Ontario"
    },
    {
+    "number": "883495",
+    "name": "Outstanding International Academy",
+    "asked": "7191 Yonge Street",
+    "first": "7191 Yonge Street, Town Of Innisfil, Ontario",
+    "used": "7191 Yonge Street, City Of Vaughan, Ontario"
+   },
+   {
     "number": "669660",
     "name": "Pathways Educational Services Inc",
     "asked": "650 Woodlawn Road",
@@ -32090,6 +32897,13 @@
     "asked": "1595 3RD AVE W",
     "first": "1595 6th Avenue West, City Of Owen Sound, Ontario",
     "used": "1595 3rd Avenue West, City Of Owen Sound, Ontario"
+   },
+   {
+    "number": "886237",
+    "name": "Solid Rock Academy",
+    "asked": "44 Blv Steinway",
+    "first": "44 Steinway Drive, Township Of Scugog, Ontario",
+    "used": "44 Steinway Boulevard, City Of Toronto, Ontario"
    },
    {
     "number": "885220",
@@ -32113,18 +32927,18 @@
     "used": "2020 Ellesmere Road, City Of Toronto, Ontario"
    },
    {
-    "number": "886831",
-    "name": "Timothy Christian School",
-    "asked": "28 Elmhurst Dr",
-    "first": "28 Elmhurst Drive, City Of Hamilton, Ontario",
-    "used": "28 Elmhurst Drive, City Of Toronto, Ontario"
-   },
-   {
     "number": "889458",
     "name": "Timothy Christian School",
     "asked": "1735 4th Ave W",
     "first": "1735 7th Avenue West, City Of Owen Sound, Ontario",
     "used": "1735 4th Avenue West, City Of Owen Sound, Ontario"
+   },
+   {
+    "number": "886831",
+    "name": "Timothy Christian School",
+    "asked": "28 Elmhurst Dr",
+    "first": "28 Elmhurst Drive, City Of Hamilton, Ontario",
+    "used": "28 Elmhurst Drive, City Of Toronto, Ontario"
    },
    {
     "number": "665614",
@@ -32408,6 +33222,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "888168",
+    "name": "Brookside Parochial School",
+    "asked": "962726 Road 96, St Marys",
+    "why": "no street-level answer"
+   },
+   {
     "number": "665400",
     "name": "Brussels Old Colony Christian School",
     "asked": "650 Alexander Street, Brussels",
@@ -32484,12 +33304,6 @@
     "name": "Canada International College",
     "asked": "7050 Woodbine Ave, Markham",
     "why": "the answer on its street is outside postal area M1T: 7050 Woodbine Avenue, City Of Markham, Ontario"
-   },
-   {
-    "number": "884581",
-    "name": "Canada International School of Excellence",
-    "asked": "36 Divinity Cir, Brampton",
-    "why": "the geolocator's answers are on another street: 36 Slater Circle, City Of Brampton, Ontario"
    },
    {
     "number": "884215",
@@ -32582,15 +33396,15 @@
     "why": "the answer on its street is outside postal area N0G: 1050 Cold Creek Road, Township Of North Algona Wilberforce, Ontario"
    },
    {
-    "number": "881198",
-    "name": "Community Christian School",
-    "asked": "2681 Glen Street, Metcalfe",
-    "why": "no street-level answer"
-   },
-   {
     "number": "885380",
     "name": "Community Christian School",
     "asked": "35 High Street, Drayton",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "881198",
+    "name": "Community Christian School",
+    "asked": "2681 Glen Street, Metcalfe",
     "why": "no street-level answer"
    },
    {
@@ -32672,6 +33486,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "668597",
+    "name": "Curio Micro School",
+    "asked": "462 Bayfield Street, Barie",
+    "why": "no street-level answer"
+   },
+   {
     "number": "886138",
     "name": "Dasmesh Khalsa School",
     "asked": "5 Cherrycrest Drive, Brampton",
@@ -32688,6 +33508,12 @@
     "name": "Dayspring Christian School",
     "asked": "172 Wilson Road, Stirling",
     "why": "no street-level answer"
+   },
+   {
+    "number": "884533",
+    "name": "Delano Academy",
+    "asked": "2600 Major Mackenzie Drive Wes, Maple",
+    "why": "the geolocator's answers are on another street: 2600 Major Mackenzie Drive West, City Of Vaughan, Ontario"
    },
    {
     "number": "669753",
@@ -32783,6 +33609,12 @@
     "number": "667763",
     "name": "Everest Academy",
     "asked": "2600 Rutherford Road, Concord",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668526",
+    "name": "Fair View School",
+    "asked": "433075 Zenda Line 1, Mount Elgin",
     "why": "no street-level answer"
    },
    {
@@ -33032,6 +33864,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "887579",
+    "name": "Hillcrest Amish Private School",
+    "asked": "682285 Side Road. 6, Desboro",
+    "why": "no street-level answer"
+   },
+   {
     "number": "888184",
     "name": "Hillview Christian Day School",
     "asked": "R.R.#4 RR 4 116 Fort Stewart Rd, Bancroft",
@@ -33083,6 +33921,12 @@
     "number": "885212",
     "name": "Huron Hills Parochial School",
     "asked": "759 Karishea Ave 3, Holyrood",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668686",
+    "name": "Ibrahim Islamic School",
+    "asked": "499 Raylawson Blvd, Brampton",
     "why": "no street-level answer"
    },
    {
@@ -33254,6 +34098,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "887609",
+    "name": "Lakedale Amish Parochial",
+    "asked": "682285 Side Road 6, Desboro",
+    "why": "no street-level answer"
+   },
+   {
     "number": "885371",
     "name": "Lakefield College School",
     "asked": "4391 County Road 29, Lakefield",
@@ -33281,6 +34131,12 @@
     "number": "885122",
     "name": "Lead Academy",
     "asked": "80F Centurian Drive, Markham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885538",
+    "name": "LearnHaven Ontario",
+    "asked": "26 Killick Road, Brampton",
     "why": "no street-level answer"
    },
    {
@@ -33320,6 +34176,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "885644",
+    "name": "Lumon Academy",
+    "asked": "85 Valliage Gate Drive, Markham",
+    "why": "the geolocator's answers are on another street: 85 Village Gate Drive, City Of Markham, Ontario"
+   },
+   {
     "number": "666858",
     "name": "Lutherwood Parochial School",
     "asked": "8476 Wellington Rd 16 2, Arthur",
@@ -33344,16 +34206,16 @@
     "why": "no street-level answer"
    },
    {
-    "number": "667088",
-    "name": "Maple Bear International School Toronto",
-    "asked": "1003 University Avenue, Toronto",
-    "why": "no street-level answer"
-   },
-   {
     "number": "665008",
     "name": "Maple Crest Early School Ltd.",
     "asked": "49 Highway 20 West, Fonthill",
     "why": "the geolocator's answers are on another street: 49 Fonthill Road, City Of Hamilton, Ontario"
+   },
+   {
+    "number": "881377",
+    "name": "Maple Dell School",
+    "asked": "260550 Maple Dell N0J 1P0, Norwich",
+    "why": "no street-level answer"
    },
    {
     "number": "885665",
@@ -33371,6 +34233,12 @@
     "number": "665776",
     "name": "Maple Grove Parochial School",
     "asked": "38725 Belfast Road 3, Wingham",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "885156",
+    "name": "Maple Lane",
+    "asked": "45262 Salem Road 2, Clifford",
     "why": "no street-level answer"
    },
    {
@@ -33428,6 +34296,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "669767",
+    "name": "Meadow Brook",
+    "asked": "284989 Pleasant Valley Road, Norwich",
+    "why": "no street-level answer"
+   },
+   {
     "number": "669686",
     "name": "MEI Academy World High School",
     "asked": "15816 Regional Road 50, Bolton",
@@ -33458,6 +34332,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "887502",
+    "name": "Millers School",
+    "asked": "244635 Milldale Road 1, Otterville",
+    "why": "no street-level answer"
+   },
+   {
     "number": "875180",
     "name": "Minto Meadow Parochial School",
     "asked": "6497 Tenth Line 1, Harriston",
@@ -33482,6 +34362,18 @@
     "why": "no street-level answer"
    },
    {
+    "number": "877301",
+    "name": "Moose Factory Academy",
+    "asked": "18 North, Moose Factory",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "884173",
+    "name": "Mother Earth's Learning Village",
+    "asked": "797 Middletown Road, Waterdown",
+    "why": "no street-level answer"
+   },
+   {
     "number": "884227",
     "name": "Mount Salem Christian School",
     "asked": "6560 Springfield Road 6, Aylmer",
@@ -33494,10 +34386,22 @@
     "why": "no street-level answer"
    },
    {
+    "number": "665241",
+    "name": "Nature's Access Forest School",
+    "asked": "37360 Lake Line, Port Stanley",
+    "why": "no street-level answer"
+   },
+   {
     "number": "883281",
     "name": "Neustadt Horizon Parochial School",
     "asked": "032226 Sideroad 5 1, Ayton",
     "why": "the geolocator's answers are on another street: 5 Ayton Lane, City Of Ottawa, Ontario"
+   },
+   {
+    "number": "885249",
+    "name": "New Life Christian Academy",
+    "asked": "12 Mansonic Way, Angus",
+    "why": "the answer on its street is in a town other than Angus: 12 Mansonic Way, Township Of Essa, Ontario"
    },
    {
     "number": "669679",
@@ -33548,6 +34452,12 @@
     "why": "the answer on its street is outside postal area L5B: 2349 Fairview Street, City Of Burlington, Ontario"
    },
    {
+    "number": "666037",
+    "name": "Northern Valley Parochial School",
+    "asked": "328446 Highway 560 2, Charlton/dack",
+    "why": "no street-level answer"
+   },
+   {
     "number": "881877",
     "name": "Northside Christian School",
     "asked": "6020 Perth Line 87, Listowel",
@@ -33590,6 +34500,12 @@
     "why": "the geolocator's answers are on another street: 1521 Concession Road 4 West, Town Of Kingsville, Ontario"
    },
    {
+    "number": "669989",
+    "name": "Online SS Ontario",
+    "asked": "225 Webb Drive, Mississauga",
+    "why": "no street-level answer"
+   },
+   {
     "number": "887462",
     "name": "OnScholars",
     "asked": "23 Moonstream Court, Mississauga",
@@ -33612,12 +34528,6 @@
     "name": "Ontario Online Schools",
     "asked": "1055 Shawnmarr Drive, Mississauga",
     "why": "the geolocator's answers are on another street: 1055 Shawnmarr Road, City Of Mississauga, Ontario"
-   },
-   {
-    "number": "882465",
-    "name": "Ontario Virtual Academy",
-    "asked": "740 Ave Clarkson Whitlock, Milton",
-    "why": "no street-level answer"
    },
    {
     "number": "880744",
@@ -33774,6 +34684,12 @@
     "name": "Queen Elizabeth Academy",
     "asked": "1020 Johnson's Lane, Mississauga",
     "why": "the geolocator's answers are on another street: 1020 Madigans Lane, City Of Mississauga, Ontario"
+   },
+   {
+    "number": "666457",
+    "name": "Queensland High School",
+    "asked": "45B West Wilmot St, Richmond Hill",
+    "why": "no street-level answer"
    },
    {
     "number": "667746",
@@ -33968,6 +34884,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "882748",
+    "name": "St. Helen's Parochial School",
+    "asked": "37823 Belfast Road 2, Lucknow",
+    "why": "no street-level answer"
+   },
+   {
     "number": "882120",
     "name": "St. Joseph Island Christian School",
     "asked": "1188 Richards Street, Richard's Landing",
@@ -34085,6 +35007,12 @@
     "number": "667064",
     "name": "The Boundless School",
     "asked": "7513 River Road 1, Palmer Rapids",
+    "why": "no street-level answer"
+   },
+   {
+    "number": "668668",
+    "name": "The Country Learning Centre",
+    "asked": "840 County Road 20, Kingsville",
     "why": "no street-level answer"
    },
    {
@@ -34232,12 +35160,6 @@
     "why": "no street-level answer"
    },
    {
-    "number": "886194",
-    "name": "Triple Hills",
-    "asked": "9048 Jeffray Line 2, Wingham",
-    "why": "no street-level answer"
-   },
-   {
     "number": "884816",
     "name": "True North Academy",
     "asked": "202 Ontario Street, Stayner",
@@ -34346,6 +35268,12 @@
     "why": "no street-level answer"
    },
    {
+    "number": "669670",
+    "name": "Willow Crest",
+    "asked": "265470 Maple Dell Road, Norwich",
+    "why": "no street-level answer"
+   },
+   {
     "number": "887420",
     "name": "Winfield Parochial School",
     "asked": "7479 Sixth Line 2, Drayton",
@@ -34424,6 +35352,6 @@
     "why": "no street-level answer"
    }
   ],
-  "placed": "2026-12-09"
+  "placed": "2026-12-21"
  }
 }

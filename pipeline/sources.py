@@ -168,7 +168,7 @@ DATASETS: dict[str, dict] = {
         "landing": DATA_ON + "school-enrolment-by-grade",
         "ckan_id": "school-enrolment-by-grade",
         "licence": OGL_ON,
-        "used_for": "Added for parents: how many students are in each grade at each school, 2017-18 to 2024-25.",
+        "used_for": "Added for parents: how many students are in each grade at each school, 2017-18 to 2025-26 (2025-26 is preliminary).",
         "status": "used",
         "licence_status": "open",
         "cadence": "Yearly",
@@ -240,7 +240,7 @@ DATASETS: dict[str, dict] = {
         "landing": DATA_ON + "french-as-a-second-language-enrolment",
         "ckan_id": "french-as-a-second-language-enrolment",
         "licence": OGL_ON,
-        "used_for": "Added for parents: how many of each English-language board's students are in Core French, Extended French and French Immersion (2024-25).",
+        "used_for": "Added for parents: how many of each English-language board's students are in Core French, Extended French and French Immersion (2025-26, preliminary).",
         "status": "used",
         "licence_status": "open",
         "cadence": "Yearly",
@@ -650,9 +650,9 @@ ENROL_RESOURCES = [
 ]
 
 CHILDCARE_RESOURCE = dict(
-    id="childcare-2026-09", year="September 30, 2026",
-    url="https://data.ontario.ca/dataset/7efd8b4b-cc63-4337-a551-c940a346605b/resource/2b81313c-9ada-4680-abba-4470ec386a2e/download/child_care_facilities_open_data_sep_2026.xlsx",
-    note="Snapshot of licensed child care centres and home child care agencies as of September 30, 2026",
+    id="childcare-2026-10", year="October 31, 2026",
+    url="https://data.ontario.ca/dataset/7efd8b4b-cc63-4337-a551-c940a346605b/resource/876d6b6a-784f-4d79-85f1-f0433e7e5e58/download/child_care_facilities_open_data_oct_2026.xlsx",
+    note="Snapshot of licensed child care centres and home child care agencies as of October 31, 2026",
 )
 
 # Statistics Canada's www12 download site sits behind a browser check that automated
@@ -771,6 +771,7 @@ def all_resources() -> list[dict]:
     out.append({**EXPULSION_RESOURCE, "dataset": "suspensions"})
     out.append({**FINANCE_RESOURCE, "dataset": "board_finance"})
     out.append({**FSL_ENROL_RESOURCE, "dataset": "fsl_enrol"})
+    out.append({**FSL_SHARE_RESOURCE, "dataset": "fsl_enrol"})
     out.append({**EARLYON_RESOURCE, "dataset": "earlyon"})
     out.append({**NUTRITION_RESOURCE, "dataset": "nutrition"})
     out.append({**AP_RESOURCE, "dataset": "ap_ledger"})
@@ -811,6 +812,7 @@ def all_resources() -> list[dict]:
 
 EGR_URL = "https://data.ontario.ca/dataset/502b8125-e48b-443a-b463-a5b76eda8c25/resource/{}/download/{}"
 ENROL_GRADE_RESOURCES = [
+    dict(id="egrade-2025-26", year="2025-26", release="preliminary", url=EGR_URL.format("958776b5-b174-4e38-87cf-f459ca75543e", "enrolment_by_grade_2025-2026_en.txt")),
     dict(id="egrade-2024-25", year="2024-25", url=EGR_URL.format("9b8f3fb2-5008-4f04-9857-5e0e35feff60", "enrolment_by_grade_2024-2025_en.txt")),
     dict(id="egrade-2023-24", year="2023-24", url=EGR_URL.format("aa4bae0d-95b0-4d13-b7ee-20bdca16f432", "enrol_by_grade_en.txt")),
     dict(id="egrade-2022-23", year="2022-23", url=EGR_URL.format("5771f96b-0c04-4f87-8c18-a2258a163cdf", "enrol_grade_en.txt")),
@@ -902,6 +904,12 @@ FINANCE_RESOURCE = dict(
     note="Financial statements as submitted by boards; spending per student = expenses / day-school average daily enrolment",
 )
 FSL_ENROL_RESOURCE = dict(
+    id="fsl-enrol-2025-26", year="2025-26", release="preliminary",
+    url="https://data.ontario.ca/dataset/5d00661a-b662-4027-a61a-1a6969f16598/resource/0012e28c-50ea-4a07-b30c-6c21f5e50269/download/fsl_enrolment_by_board_2025-2026_en.txt",
+)
+# The share of a board's students in Immersion needs the board's total enrolment, which comes out months later, so the
+# share is worked out from the latest year that has both. When ENROL_RESOURCES[0] catches up, point this at that year.
+FSL_SHARE_RESOURCE = dict(
     id="fsl-enrol-2024-25", year="2024-25",
     url="https://data.ontario.ca/dataset/5d00661a-b662-4027-a61a-1a6969f16598/resource/4496a569-ae43-4c05-aebe-bb40c5ffc61e/download/fsl_enrolment_by_board_2024-2025_en.txt",
 )
@@ -930,8 +938,8 @@ NUTRITION_RESOURCE = dict(
 
 # The Ministry's private school list (also read by pipeline/private.py for the private school directory).
 PRIVATE_RESOURCE = dict(
-    id="private-contact-2026-11", label="November 2026",
-    url="https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng.xlsx",
+    id="private-contact-2026-12", label="December 2026",
+    url="https://data.ontario.ca/dataset/7a049187-cf29-4ffe-9028-235b95c61fa3/resource/6545c5ec-a5ce-411c-8ad5-d66363da8891/download/private_school_contact_information_eng28.xlsx",
     landing=DATA_ON + "private-school-contact-information",
     title="Private school contact information",
     publisher="Ontario Ministry of Education",
@@ -1300,6 +1308,9 @@ BOUNDARY_LAYERS = [
 # current site. Only for links checked as broken (dead domain, parked domain, or a redirect to an unrelated site);
 # each new address was checked too. Recheck yearly: drop an entry once the Ministry's list is corrected.
 BOARD_WEBSITE_FIXES = {
+    "B67032": ("https://www.ldcsb.ca", "ldcsb.on.ca no longer resolves; the board's site is ldcsb.ca (checked 2026-12-21)"),
+    "B66044": ("https://www.tvdsb.ca", "www.tvdsb.on.ca no longer answers; the board's site is tvdsb.ca (checked 2026-12-21)"),
+    "B28037": ("https://www.nearnorthschools.ca", "the Ministry's http:// address no longer answers; the https:// one does (checked 2026-12-21)"),
     "B80012": ("https://bloorviewschool.ca", "www.bloorviewschool.ca now redirects to an unrelated blog (checked 2026-11-26)"),
     "B28118": ("https://grandnord.ca", "cspgno.ca no longer resolves; the board's site is grandnord.ca (checked 2026-11-26)"),
     "B29106": ("https://cscdgr.education", "cscdgr.on.ca is a parked domain; the board's site is cscdgr.education (checked 2026-11-26)"),

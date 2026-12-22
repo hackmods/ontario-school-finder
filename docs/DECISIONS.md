@@ -1064,6 +1064,12 @@ Keep short topic labels in the two directories and full service names on the des
 - **One reading of robots.txt** (`scripts/polite.mjs`), with wildcards, Allow lines and rules that name AI readers. A site that refuses is left to a person.
 - **Two uptime checks.** GitHub's emails the owner but starts late. `scripts/uptime-notify.ps1` runs on the owner's PC, if they set it up, and pops up a notice within about 10 minutes.
 
+## Data refresh · December 21, 2026
+
+- **Preliminary figures show, and say so,** on the page beside the number. A family choosing a school now is better served by this year's count than last year's.
+- **The Immersion share stays on 2024-25** and names its year. It needs a board's total enrolment, which isn't out for 2025-26, and mixing two years would make a wrong percentage.
+- **Dates printed for downloads are Ontario's.** A file fetched at 11 pm used to read as the next day's.
+
 ## Shorter pages on phones · December 21, 2026
 
 - **Long lists start short and long sections fold, on phones only.** Wider screens, print and browsers without JavaScript get everything, and searching or filtering a list always uses all of it.

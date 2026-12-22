@@ -6,6 +6,7 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -40,6 +41,13 @@ def _load_manifest() -> dict:
 def _save_manifest(m: dict) -> None:
     config.MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     config.MANIFEST.write_text(json.dumps(m, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def ontario_day(stamp: str | None) -> str | None:
+    """The date in Ontario of a UTC time in the manifest: a download at 11 pm must not read as tomorrow's. A plain date stays."""
+    if not stamp or "T" not in stamp:
+        return stamp or None
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(ZoneInfo("America/Toronto")).date().isoformat()
 
 
 def _now() -> str:
