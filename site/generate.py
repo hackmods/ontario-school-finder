@@ -134,6 +134,20 @@ def plain(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
 
 
+# what the short board names stand for (the site search has the same list in school-query.js)
+BOARD_SHORT = {"dsb": "district school board", "cdsb": "catholic district school board", "csb": "catholic school board", "cs": "conseil scolaire", "csdc": "conseil scolaire de district catholique",
+               "cep": "conseil des écoles publiques", "ssb": "secondary school board", "dsab": "district school area board"}
+
+
+def board_words(name: str) -> str:
+    """The words a list of boards is filtered by: "Peel DSB" is also found as "Peel District School Board" and "PDSB"."""
+    words = name.split()
+    full = " ".join(BOARD_SHORT.get(plain(w), w) for w in words)
+    last = plain(words[-1])
+    short = "".join(w[0] for w in words[:-1] if w not in ("of", "and", "&")) + last if last in BOARD_SHORT else ""
+    return " ".join(dict.fromkeys(x for x in (name, full, short) if x))
+
+
 DATA = HERE / "data"
 DIST = HERE / "dist"
 STATIC = HERE / "static"
@@ -439,6 +453,7 @@ class Site:
             locators=loc["boards"], locators_checked=loc["checked"], maplibre_dir=maplibre_dir(), city_slug=cities.slug,
         )
         self.env.filters["month_year"] = month_year
+        self.env.filters["board_words"] = board_words
         self.env.filters["listing"] = listing
         self.env.filters["split_cols"] = split_cols
         self.env.filters["grades"] = grades_text

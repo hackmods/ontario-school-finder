@@ -33,7 +33,7 @@
     <thead><tr><th scope="col">{{ _("School board") }}</th><th scope="col">{{ _("Registration") }}</th><th scope="col">{{ _("The board’s page") }}</th></tr></thead>
     <tbody>
     {% for r in kg %}
-      <tr data-filter-item="{{ r.name }}" data-filter-tags="{{ r.group }}"><th scope="row"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
+      <tr data-filter-item="{{ r.name|board_words }}" data-filter-tags="{{ r.group }}"><th scope="row"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
         <td data-label="{{ _('Registration') }}">{{ r.text }}</td>
         <td data-label="{{ _('The board’s page') }}"><a href="{{ r.url }}" rel="noopener">{{ _("Registration page") }}<span class="visually-hidden"> · {{ r.name }}</span></a></td></tr>
     {% endfor %}
@@ -43,7 +43,7 @@
   <div class="fi-other" data-filter-group>
     <h3 id="none">{{ _("Boards with no date yet") }}</h3>
     <p style="max-width:72ch">{{ _("We found no {year} date on these boards’ pages, or their website refuses automated reading. That does not mean registration is closed: call the school or check the board’s page.", year=kg_year) }}</p>
-    <div class="cols cols-tight">{% for b in kg_none %}<a data-filter-item="{{ b.name }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
+    <div class="cols cols-tight">{% for b in kg_none %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
   </div>
 </div></section>
 
