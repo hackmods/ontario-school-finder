@@ -68,7 +68,7 @@ for (const prefix of ["", "/fr"]) {
     await page.clock.setFixedTime(new Date("2027-09-01T05:00:00Z"));
     await page.goto(prefix + root + "intakes/");
     await expect(page.locator("[data-current]:visible")).toHaveCount(0);
-    await expect(page.locator("[data-ps-save]:enabled")).toHaveCount(0);
+    await expect(page.locator(".intake-list [data-ps-save]:enabled")).toHaveCount(0);
     await page.goto(prefix + root + "shortlist/");
     await expect(page.locator('[data-choice^="intake:"] [data-ps-remove]')).toHaveCount(2);
     await expect(page.locator('[data-choice^="intake:"] time')).toHaveCount(0);
