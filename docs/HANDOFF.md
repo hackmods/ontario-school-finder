@@ -26,6 +26,8 @@ The [audit of the school side](plans/audit-5-school-side-2026-12-21.md) has five
 - `node scripts/find-school-websites.mjs` lists schools still without a working website link. Rerun it yearly, and after the Ministry updates its list.
 - **A person to read:** ten boards refuse automated reading (named in the audit). Their schools keep the Ministry's link.
 
+**Step 2, search.** `tests/e2e/school-search.spec.js` holds the searches the audit saw fail. A word that should mean something (a program, a level, a kind of board) goes in `SAYS` in `school-query.js`; a question with a page of its own goes in `search-topics.js`. Add the search to the test too.
+
 ## Audit 4 (December 21, 2026)
 
 The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover colleges and universities in seven steps.

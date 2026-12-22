@@ -1063,3 +1063,12 @@ Keep short topic labels in the two directories and full service names on the des
 - **Private schools with the same name** get their city in the page title, and their number when the city is the same too.
 - **One reading of robots.txt** (`scripts/polite.mjs`), with wildcards, Allow lines and rules that name AI readers. A site that refuses is left to a person.
 - **Two uptime checks.** GitHub's emails the owner but starts late. `scripts/uptime-notify.ps1` runs on the owner's PC, if they set it up, and pops up a notice within about 10 minutes.
+
+## School search reads everyday words · December 21, 2026
+
+- **Words with a meaning are read first:** a level, grade, program, language or board, then the place or name. The page says how it read them ("From your words, showing…") and links to the same words searched as names only.
+- **A name beats a meaning.** When the words as typed are in a school's name, that school comes first. "Schools in Hamilton" means the town; "Hamilton" alone also finds schools elsewhere with Hamilton in their name.
+- **Spelling help only when nothing matches,** and the page says what it searched for. A trade such as "plumber" is not a misspelled town.
+- **Questions go to the page that answers them** (registration, buses, EQAO, private schools). "Best schools" goes to the guide on comparing schools without rankings. Search never orders schools by results.
+- **"GTA" is Toronto, Peel, York, Durham and Halton,** and the page says so.
+- **A phone number finds its school** in the browser. What's typed isn't sent anywhere.
