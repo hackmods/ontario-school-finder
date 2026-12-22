@@ -147,7 +147,7 @@ test.describe("guides", () => {
     await expect(pub.filter({ visible: true }).filter({ hasText: "Christ the King Separate School" })).toHaveCount(1);
     // the end of the page: the map opens on one program, and the other guides follow
     await expect(page.locator('a[href="/map/?prog=ap"]')).toBeVisible();
-    await expect(page.locator(".guide-more a.guide-card")).toHaveCount(6);  // the other five guides, "After high school" included
+    await expect(page.locator(".guide-more a.guide-card")).toHaveCount(6);  // the other six guides, "After high school" included
     expect(await noSpill(page)).toBe(true);
     // phones: each school is a short card, the first 20 shown with a button for the rest; filtering searches them all
     await page.setViewportSize({ width: 390, height: 844 });
