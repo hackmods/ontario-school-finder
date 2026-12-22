@@ -1,0 +1,5 @@
+{
+  "_about": "Audit 5 (2026-12-21): messages when the school list doesn't load. Machine translation, unreviewed.",
+  "The list of schools didn’t load, so the map shows none. Check your connection and reload the page.": "La liste des écoles ne s’est pas chargée et la carte n’en montre aucune. Vérifiez votre connexion et rechargez la page.",
+  "The school details didn’t load. Your list is still saved: check your connection and reload the page.": "Les détails des écoles ne se sont pas chargés. Votre liste est toujours enregistrée : vérifiez votre connexion et rechargez la page."
+}

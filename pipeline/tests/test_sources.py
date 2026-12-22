@@ -33,6 +33,22 @@ def test_school_link_list_is_well_formed():
         assert v["status"] in ("dead", "parked", "unrelated") and v["detail"] and v["url"].startswith("http")
 
 
+def test_school_websites_are_secure_unique_and_only_for_schools_without_a_working_link():
+    found = json.loads((config.ROOT / "site" / "school-websites.json").read_text(encoding="utf-8"))
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", found["checked"])
+    assert len(found["schools"]) > 300
+    for bsid, url in found["schools"].items():
+        assert re.fullmatch(r"\d{6}", bsid)
+        assert url.startswith("https://") and " " not in url, bsid
+    assert len(set(found["schools"].values())) == len(found["schools"]), "two schools share one address"
+    d = config.OUT / "schools"
+    if d.exists():
+        dead = json.loads((config.ROOT / "site" / "school-links.json").read_text(encoding="utf-8"))["schools"]
+        for bsid in found["schools"]:
+            s = json.loads((d / f"{bsid}.json").read_text(encoding="utf-8"))
+            assert not s["website"] or bsid in dead, f"{bsid}: the Ministry's list has a working address again"
+
+
 def test_every_census_field_has_statcans_name_and_a_renamed_id_stops_the_build():
     from pipeline import loaders
     from pipeline.fetch import SchemaChanged

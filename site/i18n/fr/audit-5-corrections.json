@@ -1,0 +1,16 @@
+{
+  "_about": "Audit 5 (2026-12-21): corrections on the school pages, map, shortlist, compare and private schools. Machine translation, unreviewed.",
+  "School website found on {board}’s own site, checked {date}. The Ministry’s list has no working address for it.": "Site Web de l’école trouvé sur le site de {board}, vérifié le {date}. La liste du Ministère n’a pas d’adresse qui fonctionne.",
+  "{name} (private school, {city})": "{name} (école privée, {city})",
+  "{name} (private school {number}, {city})": "{name} (école privée {number}, {city})",
+  "{name}, a private school{where}: address, level and whether it offers Ontario diploma credits. The Ministry publishes no results for private schools.": "{name}, une école privée{where} : adresse, niveau et si elle offre des crédits du diplôme de l’Ontario. Le Ministère ne publie aucun résultat pour les écoles privées.",
+  "Search every publicly funded school in Ontario by name, city, postal code or street address, then filter by level, language, program and grade.": "Cherchez parmi toutes les écoles financées par les fonds publics en Ontario par nom, ville, code postal ou adresse, puis filtrez par niveau, langue, programme et année d’études.",
+  "Put up to six Ontario schools side by side: grades, programs, results, class sizes and enrolment for the same school years. Schools are never ranked.": "Placez jusqu’à six écoles de l’Ontario côte à côte : années d’études, programmes, résultats, taille des classes et effectifs pour les mêmes années scolaires. Les écoles ne sont jamais classées.",
+  "Found something wrong on a school page? See who can fix it, and send a correction with the details filled in.": "Une erreur sur la page d’une école? Voyez qui peut la corriger et envoyez une correction déjà remplie.",
+  "Search from any page": "Recherche accessible de toutes les pages",
+  "Schools to compare": "Écoles à comparer",
+  "Working website links for hundreds of schools": "Des liens qui fonctionnent pour des centaines d’écoles",
+  "The Ministry’s list has dead website addresses for more than 700 schools. We found working ones for more than 300 of them on their boards’ own sites, and each school page says where the link came from.": "La liste du Ministère contient des adresses Web qui ne fonctionnent plus pour plus de 700 écoles. Nous avons trouvé une adresse valide pour plus de 300 d’entre elles sur le site de leur conseil, et la page de chaque école indique d’où vient le lien.",
+  "Clearer messages when something doesn’t load": "Des messages plus clairs quand quelque chose ne se charge pas",
+  "The map and your shortlist now say so when the list of schools can’t be loaded. We also fixed four dead school board links, and pages that showed “None” where a First Nation school’s operator isn’t confirmed.": "La carte et votre liste d’écoles vous avertissent maintenant quand la liste des écoles ne peut pas être chargée. Nous avons aussi corrigé quatre liens de conseils scolaires qui ne fonctionnaient plus et des pages qui affichaient « None » quand l’administration d’une école des Premières Nations n’est pas confirmée."
+}

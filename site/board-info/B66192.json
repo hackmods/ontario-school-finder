@@ -28,7 +28,7 @@
         },
         {
           "title": "Secondary registration",
-          "url": "https://www.ucdsb.on.ca/for_families/registration/secondary_schools"
+          "url": "https://www.ucdsb.on.ca/for_families/registration/intermediate___secondary_school_info"
         },
         {
           "title": "My Family Room",
@@ -103,7 +103,7 @@
       ],
       "lifecycle": "rules",
       "title": "Registration: secondary schools",
-      "url": "https://www.ucdsb.on.ca/for_families/registration/secondary_schools",
+      "url": "https://www.ucdsb.on.ca/for_families/registration/intermediate___secondary_school_info",
       "summary": "We could not find a UCDSB page on asking to attend a school other than your assigned school, or on applying to a specialized program. The secondary registration page doesn't cover it, and says to contact your local school. The STEO policy says families whose child attends a school outside their zone provide their own transportation.",
       "related": [
         {
