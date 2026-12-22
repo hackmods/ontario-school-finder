@@ -465,7 +465,7 @@
     }
    },
    "office": {
-    "url": "https://forms.tvdsb.ca/Student-and-Family-Support-Office",
+    "url": "https://www.tvdsb.ca/parents/conflict-and-problem-resolution/public-concerns/",
     "phone": "519-452-2000",
     "ext": "20222",
     "email": "supportoffice@tvdsb.ca"
@@ -1285,11 +1285,6 @@
     "url": "https://www.alcdsb.on.ca/apps/pages/studentandfamilysupport",
     "phone": "613-354-2255",
     "option": "2"
-   }
-  },
-  "B67300": {
-   "office": {
-    "url": "https://www.cscprovidence.ca/apps/pages/Bureau_assistance_aux_eleves_et_aux_familles"
    }
   },
   "B67334": {
