@@ -5,6 +5,7 @@
   "Opening soon": "Ouverture prochaine",
   "Closed": "Fermé",
   "Suspended": "Suspendu",
+  "This site has no program statuses for {college}. Its programs may still be open: choose “Any status” to see them.": "Ce site n’a pas d’états de programmes pour {college}. Ses programmes peuvent quand même être ouverts : choisissez « Tous les états » pour les voir.",
   "Only programs whose college publishes a status are shown.": "Seuls les programmes dont le collège publie un état sont affichés.",
   "{when}: {status}": "{when} : {status}",
   "as of {date}": "en date du {date}"

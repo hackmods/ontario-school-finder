@@ -1671,8 +1671,8 @@ class Site:
                     cip_i[p["cip"]] = len(cips)
                     cips.append([p["cip_title"], p["cip_title_fr"] or p["cip_title"], p["cip"]])
                 rows.append([ci[iid], order.index(p["credential"]), display.program_title(p["aps_title"]), cip_i[p["cip"]], p["approval_id"], p["aps"], p["mtcu"], *([s] if (s := ps_status.short(self, iid, p["approval_id"])) else [])])
-        # A to Z by the program's own name: the list's "(P-T)" for part-time is a label, not where the title starts
-        rows.sort(key=lambda r: (plain(re.sub(r"^\(P-T\)\s*", "", r[2])), r[0], r[1]))
+        # A to Z by the program's own name: the list's "(P-T)" or "(T-P)" for part-time is a label, not where the title starts
+        rows.sort(key=lambda r: (plain(re.sub(r"^\((?:P-T|T-P)\)\s*", "", r[2])), r[0], r[1]))
         return {"date": self.cprog["source"]["year"], "colleges": colleges, "creds": creds, "cips": cips, "rows": rows}
 
     def ps_programs_page(self) -> None:

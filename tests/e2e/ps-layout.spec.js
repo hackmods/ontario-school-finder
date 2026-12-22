@@ -29,7 +29,8 @@ test("the program search opens on the search box, part-time programs sort by nam
   expect(box.y + box.height).toBeLessThan(844);
   const names = await page.locator("[data-pg-results] .t").allTextContents();
   expect(names.length).toBeGreaterThan(20);
-  expect(names.filter((n) => /\(P-T\)/i.test(n))).toEqual([]);
+  expect(names.filter((n) => /\((P-T|T-P)\)/i.test(n))).toEqual([]);
+  expect(names[0]).not.toMatch(/Part-time/);
   await page.fill("[data-pg-q]", "part time");
   await expect(page.locator("[data-pg-results] .badge").first()).toHaveText("Part-time");
 });
