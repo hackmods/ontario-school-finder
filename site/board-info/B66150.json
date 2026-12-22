@@ -4488,30 +4488,6 @@
         "read": "2026-12-10",
         "second_reader": "agent (second reader, 2026-12-10)",
         "second_read": "2026-12-10"
-      },
-      {
-        "id": "dsbn-kd-kindergarten",
-        "kind": "kindergarten_registration",
-        "levels": [
-          "elementary"
-        ],
-        "summary": "Online kindergarten registration begins January 1. The page gives no closing date and does not say which school year it is for.",
-        "url": "https://www.dsbn.org/learning-programs/kindergarten/register-for-kindergarten/",
-        "read": "2026-12-10",
-        "second_reader": "agent (second reader, 2026-12-10)",
-        "second_read": "2026-12-10"
-      },
-      {
-        "id": "dsbn-kd-fi",
-        "kind": "french_immersion_intake",
-        "levels": [
-          "elementary"
-        ],
-        "summary": "French Immersion starts in Grade 1. Registration happens in a set period each year; the page says the dates will be posted when available, and had not posted them when we read it.",
-        "url": "https://www.dsbn.org/learning-programs/french-immersion/",
-        "read": "2026-12-10",
-        "second_reader": "agent (second reader, 2026-12-10)",
-        "second_read": "2026-12-10"
       }
     ],
     "not_found": [

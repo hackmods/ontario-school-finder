@@ -25,6 +25,7 @@ hello@ontarioschoolfinder.ca reach the owner (Cloudflare Email Routing forwards 
 | 9 | Schools whose website terms ask for permission. Written permission: Algoma, Durham, Mohawk, Niagara, Nipissing, Sheridan, Toronto Metropolitan, Waterloo, York. Personal or non-commercial use: Centennial, Conestoga, Ontario Tech, St. Lawrence, Université de l'Ontario français, Western (the web or communications office) | Permission to keep listing program names, credentials, links and (colleges) statuses | Relying on it. The facts are shown now, by the owner's decision of 2026-12-21. A "no" means setting that school to `link` in `site/post-secondary/publishing.json` and publishing the same day | [Below](#9-colleges-and-universities-program-lists) | [permissions.md](permissions.md#questions-sent-and-replies) |
 | 10 | Schools whose sites refuse automated reading: Brock, Laurentian, Nipissing, Canadore, Confederation, George Brown, Humber | A program list by file or email, or an address a script may read | Their programs and statuses. They are links today | [Below](#10-schools-whose-sites-refuse-automated-reading) | [permissions.md](permissions.md#questions-sent-and-replies) |
 | 11 | OCAS (ontariocolleges.ca), OUAC (OUInfo) and the Ontario Universities Council on Quality Assurance | Whether a free site may use their program data, and on what terms | One complete, current source for college openings and approved degrees. All three stay links until then | [Below](#11-ocas-ouac-and-the-quality-council) | [permissions.md](permissions.md#questions-sent-and-replies), status `permission-granted` |
+| 12 | The eleven boards in [boards-to-read.md](boards-to-read.md), whose sites refuse automated reading (communications or planning) | Registration and calendar dates and the support office's contact, by reply, or an address a script may read | Dates and support offices on those boards' pages and in the kindergarten guide | [Below](#12-boards-whose-sites-refuse-automated-reading) | [boards-to-read.md](boards-to-read.md) |
 
 **Later, when that work starts (no draft yet):**
 
@@ -170,6 +171,28 @@ Each is a starting point: read it, change anything, and send it from your own ad
 >
 > Do you offer this information as a file or a data feed, and may a free site use it? If so, please tell me the terms:
 > the credit you want, how often it may be refreshed, and anything we must not show.
+>
+> Thank you,
+> [name]
+
+### 12. Boards whose sites refuse automated reading
+
+> Subject: Registration dates for families on Ontario School Finder
+>
+> Hello,
+>
+> I run Ontario School Finder (https://ontarioschoolfinder.ca), a free, ad-free website that helps families find
+> Ontario schools. It does not rank schools.
+>
+> Each board has a page with its registration dates and a link to the board's own page. Your website doesn't allow
+> automated reading, and we respect that, so yours has no dates yet. Could you send us, or point us to:
+>
+> - when kindergarten and French Immersion registration open for September 2027
+> - your 2026-27 school year calendar
+> - the phone number and email of your Student and Family Support Office
+>
+> If you publish these as a file or a calendar feed we may read, that works too. Each date on the site shows where it
+> came from and when we checked it.
 >
 > Thank you,
 > [name]

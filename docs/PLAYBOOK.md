@@ -209,3 +209,13 @@ GitHub opens an issue when the oldest status is more than 35 days old. On your o
 5. Reread the two reviewed intakes in `site/post-secondary/intakes.json` with two readers, then run `./check.sh` and publish.
 
 A college that asks to be removed: change it to `link` in `site/post-secondary/publishing.json`.
+
+## 10. Board dates and support offices
+
+`site/board-dates.json` holds what boards post about kindergarten and French Immersion registration, the school year
+calendar and their Student and Family Support Office.
+
+1. Two readers read each board's own pages with `node scripts/read-page.mjs URL`, each writing its own findings.
+2. Keep what both found. Open the board's page again for anything they disagree on, and leave out what stays unclear.
+3. Change `read`, and `school_year` or `registration_year` when the year turns. `site/board_dates.py` checks the shape and stops the build on a mistake.
+4. A board whose site refuses is a person's job: leave it out and name it in HANDOFF.

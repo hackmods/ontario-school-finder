@@ -26,6 +26,11 @@ The [audit of the school side](plans/audit-5-school-side-2026-12-21.md) has five
 - `node scripts/find-school-websites.mjs` lists schools still without a working website link. Rerun it yearly, and after the Ministry updates its list.
 - **A person to read:** ten boards refuse automated reading (named in the audit). Their schools keep the Ministry's link.
 
+**Step 5, coverage.** `site/board-dates.json` has registration, French Immersion and calendar dates and support offices for 64 boards, read twice on December 21. Open items:
+- **Reread it in January,** when more boards post kindergarten dates, and each August for the new school year. PLAYBOOK section 10 has the steps.
+- **A person to read:** eleven boards refuse automated reading ([sheet and list](boards-to-read.md)). Their pages say what the site doesn't have and link to the board.
+- **Supervision:** Near North was added (two readers, December 21), so 4 of the 8 boards show it. Peel, Dufferin-Peel Catholic, Ottawa-Carleton and Toronto still need a person: the sheet has a line for it.
+
 **Step 2, search.** `tests/e2e/school-search.spec.js` holds the searches the audit saw fail. A word that should mean something (a program, a level, a kind of board) goes in `SAYS` in `school-query.js`; a question with a page of its own goes in `search-topics.js`. Add the search to the test too.
 
 ## Audit 4 (December 21, 2026)
@@ -438,7 +443,7 @@ with what each one unblocks in the plan's "Waiting for the owner" table.
 Done in this pass: P1, P9, D1-D11, M1, M3, M4 and the layout items R1-R6, plus R7 on 2026-12-15 (details in DECISIONS). Still open, each
 needing a source this site may read or an owner decision:
 
-1. **S3 (boards under provincial supervision): 3 of 8 shown, 5 need a person.** Done 2026-12-15 with two readers on
+1. **S3 (boards under provincial supervision): 4 of 8 shown, 4 need a person (Near North added December 21).** Done 2026-12-15 with two readers on
    the boards' own sites (`site/board-supervision.json`): Toronto Catholic, Thames Valley and York Catholic. The other
    five refused both readers, so nothing is shown for them yet. Toronto DSB (403, tdsb.on.ca/boardroom/trustees), Peel DSB
    (403, peelschools.org/ministry-directives; note that its 2020-2023 supervision ended), Dufferin-Peel CDSB (403,

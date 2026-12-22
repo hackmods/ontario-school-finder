@@ -36,7 +36,7 @@ test("a corrected spelling says so, and a trade keeps its own results", async ({
   await expect(page.locator("[data-fixed]")).toHaveCount(0);
 });
 
-for (const [q, href] of [["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"]])
+for (const [q, href] of [["kindergarten registration", "/guides/kindergarten-registration-by-board/"], ["register for school", "/boards/"], ["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"]])
   test(`"${q}" offers the page that answers it`, async ({ page }) => {
     await go(page, q);
     await expect(page.locator(`[data-guides] a[href="${href}"]`)).toBeVisible();
@@ -102,4 +102,11 @@ test("in French", async ({ page }) => {
   await expect(page.locator('[data-f="level"][data-v="S"]')).toHaveAttribute("aria-pressed", "true");
   await go(page, "meilleures écoles", "/fr");
   await expect(page.locator('[data-guides] a[href="/fr/guides/comparing-schools-without-rankings/"]')).toBeVisible();
+});
+
+test("a phone number says so when the numbers don't load", async ({ page }) => {
+  await page.route("**/school-phones.json*", (r) => r.abort());
+  await page.goto("/search/?q=905-522-1387");
+  await expect(page.locator("main")).toContainText("Phone numbers can’t be looked up right now");
+  await expect(page.locator("main")).not.toContainText("No schools match");
 });

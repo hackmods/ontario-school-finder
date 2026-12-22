@@ -332,6 +332,7 @@ class BoardInfo:
 
     def __init__(self, folder: Path, today: date | None = None):
         self.meta = json.loads((folder / "_meta.json").read_text(encoding="utf-8"))
+        self.dates = None  # board_dates.BoardDates, set by the generator
         self.today = today or date.today()
         self.refresh = self.meta.get("refresh_days", {})
         self.boards: dict[str, dict] = {}
@@ -384,16 +385,17 @@ class BoardInfo:
     def has_board(self, board: str) -> bool:
         return board in self.boards
 
-    def key_dates(self, board: str, level: str | None = None) -> dict | None:
+    def key_dates(self, board: str, level: str | None = None, grades: str | None = None) -> dict | None:
         """The board's key dates that a second reader has checked, for one school level or (level None) for the whole
-        board. None when there is nothing to show. Items still waiting for a second reader are counted, not shown."""
+        board. None when there is nothing to show. Items still waiting for a second reader are counted, not shown.
+        grades is a school's range ("1-8"): one without kindergarten doesn't show kindergarten registration."""
         b = self.boards.get(board)
-        kd = (b or {}).get("key_dates")
-        if not kd:
-            return None
+        kd = (b or {}).get("key_dates") or {}
         order = list(KEY_DATE_KINDS)
+        read = self.dates.items(board) if self.dates and b else []  # site/board-dates.json: newer, so it wins by kind
+        newer = {i["kind"] for i in read}
         items = []
-        for it in sorted(kd.get("items", []), key=lambda i: order.index(i["kind"])):
+        for it in [i for i in kd.get("items", []) if i["kind"] not in newer]:
             lv = it.get("levels") or list(LEVELS_ALL)
             if level and level not in lv:
                 continue
@@ -402,10 +404,21 @@ class BoardInfo:
             loc = self.localize(it)
             items.append({"kind": it["kind"], "label": _(KEY_DATE_KINDS[it["kind"]]), "summary": loc["summary"], "url": it["url"],
                           "read": it["read"], "levels": lv, "all_levels": set(lv) == set(LEVELS_ALL),
-                          "stale": (self.today - date.fromisoformat(it["read"])).days > self.refresh.get("dates", 90)})
+                          "stale": self._old(it["read"])})
+        for it in read:
+            lv = it["levels"] or list(LEVELS_ALL)
+            if not level or level in lv:
+                items.append({**it, "label": _(KEY_DATE_KINDS[it["kind"]]), "levels": lv, "all_levels": set(lv) == set(LEVELS_ALL), "stale": self._old(it["read"])})
+        offered = grades_offered(grades)
+        if offered and not {"JK", "K"} & set(offered):
+            items = [i for i in items if i["kind"] != "kindergarten_registration"]
         if not items:
             return None
-        return {"year": kd.get("school_year"), "items": items, "board_name": b["name"]}
+        items.sort(key=lambda i: order.index(i["kind"]))
+        return {"year": kd.get("school_year") or self.dates.year, "items": items, "board_name": b["name"]}
+
+    def _old(self, read: str) -> bool:
+        return (self.today - date.fromisoformat(read)).days > self.refresh.get("dates", 90)
 
     def school_council(self, board: str) -> dict | None:
         """The board's own school council page ({title, url, read}), shown once a second reader has checked it."""

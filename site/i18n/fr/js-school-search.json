@@ -1,4 +1,5 @@
 {
+  "Phone numbers can’t be looked up right now. Try the school’s name or its city.": "La recherche par numéro de téléphone est indisponible pour le moment. Essayez le nom de l’école ou sa ville.",
   "_about": "Audit 5 (2026-12-21): the school search reads levels, programs, boards and guides. Machine translation, unreviewed.",
   "Greater Toronto Area (Toronto, Peel, York, Durham and Halton)": "Région du Grand Toronto (Toronto, Peel, York, Durham et Halton)",
   "Catholic schools": "Écoles catholiques",
@@ -19,6 +20,8 @@
   "They have their own list, by name and place. This search covers publicly funded schools.": "Elles ont leur propre liste, par nom et par lieu. Cette recherche porte sur les écoles financées par les fonds publics.",
   "Special education and gifted programs": "Enfance en difficulté et douance",
   "School boards decide on placements. Find your board for its own information.": "Les conseils scolaires décident des placements. Trouvez votre conseil pour voir ses propres renseignements.",
+  "Kindergarten registration by school board": "Inscription à la maternelle par conseil scolaire",
+  "When each board opens registration for September, and its registration page.": "La date d’ouverture des inscriptions de septembre de chaque conseil, et sa page d’inscription.",
   "Registering for school": "Inscrire un enfant à l’école",
   "You register with the school or its board. Find your board for what it publishes.": "L’inscription se fait auprès de l’école ou de son conseil. Trouvez votre conseil pour voir ce qu’il publie.",
   "Which school serves your address": "Quelle école dessert votre adresse",

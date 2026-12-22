@@ -103,8 +103,8 @@
         ],
         "single_entry": true
       },
-      "summary": "French Immersion starts in Grade 1 with limited places at six schools, filled by lottery. The lottery opens when students return in January and closes January 31, in three phases: younger siblings, then WCDSB Senior Kindergarten students, then students from outside the board. The page says registration for 2026-27 is closed, all six programs are full, and the waitlist takes no new names; it says to check back in November 2027 for September 2027.",
-      "source_date": "2026/2027 school year",
+      "summary": "French Immersion starts in Grade 1 and places go by lottery. Applications for September 2027 are open from January 4 to January 31, 2027, through the board’s online registration form. Information sessions are on January 12 (in person) and January 13 (online), 2027. Joining after Grade 1 takes a set number of hours already taught in French.",
+      "source_date": "2027-2028 school year",
       "related": [
         {
           "title": "French Immersion handout with boundaries (PDF)",
@@ -115,7 +115,7 @@
           "url": "https://www.wcdsb.ca/wp-content/uploads/sites/36/2023/04/Boundary-FI-Handout-2026-2027.pdf"
         }
       ],
-      "verified": "2026-11-26"
+      "verified": "2026-12-21"
     },
     {
       "id": "wcdsb-fi-secondary",

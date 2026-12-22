@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{%- import "_guide.html" as g with context -%}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+{{ g.head(title, _("Find your school board’s opening date for {year}, and go straight to its registration page.", year=kg_year)) }}
+
+<nav class="subnav" aria-label="{{ _('On this page') }}"><div class="wrap">
+  <a href="#table">{{ _("Dates by board") }}</a>
+  <a href="#none">{{ _("Boards with no date yet") }}</a>
+  <a href="#what">{{ _("What to know first") }}</a>
+  <a href="#sources">{{ _("Sources") }}</a>
+</div></nav>
+
+<section class="block" data-filter aria-labelledby="table"><div class="wrap">
+  <h2 id="table">{{ _("Dates by board") }}</h2>
+  <div class="fi-controls" data-filter-controls hidden>
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="kg-board">{{ _("Find a school board") }}</label>
+      <input id="kg-board" type="search" autocomplete="off" data-filter-input placeholder="{{ _('Find a school board') }}">
+    </div></div>
+    <div class="chips" role="group" aria-label="{{ _('What the board has posted') }}" data-filter-chips>
+      <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("All boards") }}</button>
+      <button class="chip" type="button" data-value="dated" aria-pressed="false">{{ _("Exact date") }}</button>
+      <button class="chip" type="button" data-value="open" aria-pressed="false">{{ _("Already open") }}</button>
+      <button class="chip" type="button" data-value="later" aria-pressed="false">{{ _("Month only") }}</button>
+    </div>
+    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No board matches these filters. Try another name or select All boards.') }}"></span>
+  </div>
+  <div data-filter-group>
+  <p class="small muted" style="max-width:72ch">{{ _("{n} boards, read from each board’s own page on {date}. Dates can change: the board’s page is the authority.", n=kg|length, date=kg_read|long_date) }}</p>
+  <div class="table-wrap board-table-wrap fi-wrap"><table class="board-table fi-table kg-table">
+    <caption class="visually-hidden">{{ _("Kindergarten registration by school board") }}</caption>
+    <thead><tr><th scope="col">{{ _("School board") }}</th><th scope="col">{{ _("Registration") }}</th><th scope="col">{{ _("The board’s page") }}</th></tr></thead>
+    <tbody>
+    {% for r in kg %}
+      <tr data-filter-item="{{ r.name|board_words }}" data-filter-tags="{{ r.group }}"><th scope="row"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
+        <td data-label="{{ _('Registration') }}">{{ r.text }}</td>
+        <td data-label="{{ _('The board’s page') }}"><a href="{{ r.url }}" rel="noopener">{{ _("Registration page") }}<span class="visually-hidden"> · {{ r.name }}</span></a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  </div>
+  <div class="fi-other" data-filter-group>
+    <h3 id="none">{{ _("Boards with no date yet") }}</h3>
+    <p style="max-width:72ch">{{ _("We found no {year} date on these boards’ pages, or their website refuses automated reading. That does not mean registration is closed: call the school or check the board’s page.", year=kg_year) }}</p>
+    <div class="cols cols-tight">{% for b in kg_none %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2 id="what">{{ _("What to know first") }}</h2>
+  <div class="explain fi-explain">
+    <div class="card"><h3><span class="ic">{{ icon("child") }}</span>{{ _("Who can start") }}</h3>
+      <p>{{ _h('For September 2027, a child starting Junior Kindergarten turns 4 by December 31, 2027. The rule as one board words it is on the <a href="https://www.cdsbeo.on.ca/students-parents/registration/" rel="noopener">Catholic District School Board of Eastern Ontario’s page</a>.') }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("map") }}</span>{{ _("Which school") }}</h3>
+      <p>{{ _h('Boards usually place a child by home address. Each <a href="{boards}">board’s page</a> here links to its own address lookup, and <a href="{search}">search</a> finds the schools near you.', boards=u('/boards/'), search=u('/search/')) }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("globe") }}</span>{{ _("French Immersion can close earlier") }}</h3>
+      <p>{{ _h('Some boards take French Immersion applications in a short window with its own deadline. Check the board’s dates, then <a href="{fi}">the grade Immersion starts in</a>.', fi=u('/guides/french-immersion-by-board/')) }}</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap"><div class="card">
+  <h2 id="sources">{{ _("Sources") }}</h2>
+  <p class="small muted" style="max-width:72ch">{{ _h('Each row links to the board page it was read from. Two readers read every page separately, and only what they agreed on is shown. How board information is collected and dated: <a href="{url}">How it works</a>. If a row is out of date, <a href="{fix}">tell us</a>.', url=u('/methodology/') ~ '#board-info', fix=u('/corrections/')) }}</p>
+</div></div></section>
+{{ g.more(guides) }}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}

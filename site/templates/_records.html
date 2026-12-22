@@ -24,14 +24,20 @@
 </li>
 {%- endmacro %}
 {#- Key dates a board publishes, each with its page and the day we read it. Shown only after a second reader (family.BoardInfo.key_dates). -#}
-{% macro key_dates_card(kd, board_name) -%}
+{% macro key_dates_card(kd, board_name, u) -%}
 <div class="card key-dates" id="key-dates">
   <h3>{{ icon("info", "card-ic") }}{{ _("Key dates, {year}", year=kd.year) }}</h3>
   <dl class="kd-list">
     {% for i in kd["items"] %}<div class="kd-row"><dt>{{ i.label }}{% if not i.all_levels %}<span class="muted small"> · {{ _(i.levels[0]|capitalize) }}</span>{% endif %}</dt><dd>{{ i.summary }} <span class="rec-meta">{{ _("Checked {date}", date=i.read|long_date) }} · <a href="{{ i.url }}" rel="noopener">{{ _("{board}’s page", board=board_name) }}</a>{% if i.stale %} · <strong>{{ _("may be out of date: check the board’s page") }}</strong>{% endif %}</span></dd></div>{% endfor %}
   </dl>
-  <p class="small muted" style="margin:10px 0 0">{{ _("Read by hand from {board}’s own pages and checked by a second reader. Dates change every year; follow the links for the current ones.", board=board_name) }}</p>
+  <p class="small muted" style="margin:10px 0 0">{{ _("Read by hand from {board}’s own pages and checked by a second reader. Dates change every year; follow the links for the current ones.", board=board_name) }}{% if kd["items"]|selectattr("kind", "equalto", "kindergarten_registration")|list %} <a href="{{ u('/guides/kindergarten-registration-by-board/') }}">{{ _("Kindergarten registration at every board") }}</a>{% endif %}</p>
 </div>
+{%- endmacro %}
+{#- The board's Student and Family Support Office (site/board-dates.json): where a concern goes when the school hasn't settled it. -#}
+{% macro support_office_line(o) -%}
+<div class="support-office"><p><strong><a href="{{ o.url }}" rel="noopener">{{ _("Student and Family Support Office") }}</a></strong><br>{{ _("The board’s contact when a question or concern isn’t settled at the school.") }}</p>
+  {% if o.phone or o.email %}<p>{% if o.phone %}<a href="tel:{{ o.tel }}">{{ o.phone }}</a>{% endif %}{% if o.phone and o.email %} · {% endif %}{% if o.email %}<a href="mailto:{{ o.email }}">{{ o.email }}</a>{% endif %}</p>{% endif %}
+  <p class="rec-meta">{{ _("Checked {date}", date=o.read|long_date) }}</p></div>
 {%- endmacro %}
 {% macro records(list) -%}<ul class="recs">{% for r in list %}{{ record(r) }}{% endfor %}</ul>{%- endmacro %}
 {% macro not_collected(board_name, website) -%}

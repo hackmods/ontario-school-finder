@@ -35,6 +35,17 @@
       "read_by": "agent (first reader, 2026-12-15)",
       "checked_by": "agent (second reader, 2026-12-15)",
       "checked_on": "2026-12-15"
+    },
+    "B28037": {
+      "status": "under supervision",
+      "url": "https://www.nearnorthschools.ca/board/board-of-trustees/",
+      "quote": "the Minister of Education placed the Near North District School Board under supervision",
+      "since": "2025-12-01",
+      "denominational": false,
+      "read": "2026-12-21",
+      "read_by": "agent (first reader, 2026-12-21)",
+      "checked_by": "agent (second reader, 2026-12-21)",
+      "checked_on": "2026-12-21"
     }
   }
 }
