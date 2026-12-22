@@ -126,6 +126,28 @@ test("A university set to link never has its saved programs called ended", async
   await expect(item.locator('.ps-choice-status a[href*="trentu.ca"]')).toBeVisible();
 });
 
+test("The search explains the heart, and hides it when the browser blocks storage", async ({ page }) => {
+  await page.goto(PAGE + "?q=nursing");
+  const hearts = page.locator("[data-dg-results] [data-ps-save]"), hint = page.locator("[data-ps-save-hint]");
+  await expect(hint).toBeVisible();
+  await expect(hint.locator("a")).toHaveAttribute("href", SHORTLIST);
+  await page.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } }));
+  await page.reload();
+  await expect(page.locator("[data-ps-message]")).toContainText("unavailable");
+  await expect(page.locator("[data-dg-results] a").first()).toBeVisible();
+  await expect(hearts.first()).toBeHidden();
+  await expect(hint).toBeHidden();
+});
+
+test("A university's page opens the search with that university chosen", async ({ page }) => {
+  for (const lang of ["", "/fr"]) {
+    await page.goto(lang + "/university/trent-university/#programs");
+    await page.locator('#programs a[href*="?university="]').click();
+    await expect(page.locator("#dg-uni")).toHaveValue("trent-university");
+    await expect(page.locator("[data-dg-results] [data-ps-save]").first()).toBeVisible();
+  }
+});
+
 test("Saving fits the search and the shortlist at every width", async ({ page }) => {
   for (const lang of ["", "/fr"]) {
     await page.goto(lang + PAGE);

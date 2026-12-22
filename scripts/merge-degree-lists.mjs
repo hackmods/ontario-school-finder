@@ -81,6 +81,10 @@ function save(id, data) {
   const { programs, ...head } = data;
   const dir = path.join(ROOT, "site/post-secondary/degree-programs");
   fs.mkdirSync(dir, { recursive: true });
+  // Saved shortlists are keyed by name (pipeline/degree_programs.py), so say which names this reading ends.
+  const names = new Set(programs.map((r) => plain(r.name)));
+  const ended = [...new Set((maybe(path.join(dir, id + ".json"))?.programs || []).map((r) => r.name).filter((n) => !names.has(plain(n))))];
+  if (ended.length) console.log(`   ${ended.length} names leave the list. Anyone who saved one is told it is no longer listed: ${ended.join("; ")}`);
   const top = Object.entries(head).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)},`).join("\n");
   fs.writeFileSync(path.join(dir, id + ".json"), `{\n${top}\n "programs": [${programs.length ? "\n  " + programs.map((r) => JSON.stringify(r)).join(",\n  ") + "\n " : ""}]\n}\n`);
 }

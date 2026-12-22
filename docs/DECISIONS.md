@@ -1033,7 +1033,7 @@ Keep short topic labels in the two directories and full service names on the des
 - **When a name becomes shared, or stops being shared, the shortlist doesn't guess.** It says the list changed and asks the visitor to check which one they saved.
 - **`link` in `publishing.json` removes the programs from `ps-saved.json` too.** The shortlist then says this site shows only a link. It never says the program ended. The name in a visitor's own browser stays until they remove it.
 - **A saved program that's still listed gets application dates** for its university, as saved institutions do. One that's gone gets none.
-- **Saving is on the search only.** Each result has a heart, because "Save to shortlist" 60 times would bury the names.
+- **Saving is on the search only.** Each result has a heart, because "Save to shortlist" 60 times would bury the names. A university's own page links to the search with that university chosen. If the browser blocks storage, the hearts are hidden, since they couldn't work.
 
 ## College intake statuses, once a month · December 21, 2026
 
