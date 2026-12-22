@@ -1377,7 +1377,7 @@ class Site:
     def private_title(self, s: dict) -> str:
         """The page title: the name alone, with the city when another private school has the same name, and the school
         number when that school is in the same city too."""
-        same = [x for x in self.private if x is not s and x["name"].lower() == s["name"].lower()]
+        same = [x for x in self.private.values() if x is not s and x["name"].lower() == s["name"].lower()]
         if not same or not s.get("city"):
             return _("{name} (private school)", name=s["name"])
         if any(x.get("city") == s["city"] for x in same):
