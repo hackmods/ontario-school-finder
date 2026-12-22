@@ -67,6 +67,8 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 - 235 programs show no credential because the readers didn't agree on one (Carleton 88, Queen's 74, Western 31). A person can settle these from each program's page.
 - Reread every list each fall, when universities publish next year's programs.
 
+**Intake finder (December 22).** `/postsecondary/intakes/` searches every college status by start date, and lists all 47 schools with what the site has or why it has nothing. When a college gets a status file, take it out of `NO_STATUS` in `site/ps_intakes.py`.
+
 **Step 6, college statuses.** Nine colleges, read monthly ([Playbook, section 9](PLAYBOOK.md#9-monthly-program-statuses)). Open items:
 - **The owner can ask** Seneca, La Cité and Centennial for permission or a readable list. Drafts 9 to 11 in [outreach.md](outreach.md) cover the wording.
 - When Lambton adds a year to its start months, write a reader for its program pages.

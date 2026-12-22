@@ -97,3 +97,12 @@ def test_two_statuses_for_one_date_share_a_line_that_says_which_code():
     assert [(x["word"], x["versions"]) for x in ps_status._lines([row("B604", "closed"), row("D600", "open"), row("K600", "closed")])] == [("Open (D600) / Closed (B604, K600)", True)]
     assert [x["word"] for x in ps_status._lines([row("OAE3", "closed"), row("OAE3", "open")])] == ["Open / Closed"]  # one code can't tell them apart
     assert [(x["word"], x["versions"]) for x in ps_status._lines([row("A1", "open"), row("A2", "open")])] == [("Open", False)]
+
+
+def test_every_college_has_statuses_or_a_reason():
+    import ps_intakes
+
+    colleges = {i["id"] for i in json.loads((ROOT / "post-secondary/institutions.json").read_text(encoding="utf-8"))["institutions"] if i["type"] == "college"}
+    read = {p.stem for p in (ROOT / "post-secondary/college-status").glob("*.json")}
+    assert read | set(ps_intakes.NO_STATUS) == colleges
+    assert not read & set(ps_intakes.NO_STATUS), "a college with statuses still has a reason for having none"

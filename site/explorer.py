@@ -7,6 +7,7 @@ import display
 import partner_routes
 import ps_earnings_view
 import ps_facts
+import ps_intakes
 import ps_labour
 import ps_paths
 import ps_program_search
@@ -246,8 +247,9 @@ def render(site, output_dir=None):
         offerings.append(dict(row, inst=inst, name=name, details=row[lang], label=label,
                               start_label=month + " " + row["term"][:4], profile=site.ps_href(inst)))
     page(intake_path, intake_title, "ps-intakes", "ps-intakes.html", [(hub, HUB), (intake_title, None)],
-         _("Check entry requirements, campus details and application status for selected programs."),
-         heading=intake_title, offerings=offerings)
+         _("See which college programs are open, waitlisted or suspended for each start date, and where to check every other college and university."),
+         heading=intake_title, offerings=offerings, schools=ps_intakes.schools(site), status_colleges=site.college_status,
+         status_words=[ps_status.word(s) for s in ps_status.ORDER])
     directory = sorted([dict(inst=inst, name=site.ps_name(inst), path=site.ps_href(inst),
                              links=site.student_links[inst["id"]]) for inst in site.ps.values()],
                        key=lambda item: alpha(item["name"]))
@@ -287,7 +289,7 @@ def render(site, output_dir=None):
             (_("More ways to study"), _("Explore Indigenous Institutes, career colleges and short courses."), ps_paths.OTHER)]),
         (_("Apply"), [
             (_("Application dates"), _("Check dates by start term, applicant group and institution."), HUB + "dates/"),
-            (_("Program intakes and requirements"), _("See entry requirements and dated application status for selected programs."), intake_path),
+            (_("Program intakes and requirements"), _("See which college programs are open, waitlisted or suspended for each start date."), intake_path),
             (_("Transfer and admissions"), _("Check credit transfer decisions and program requirements."), partner_routes.PATH)]),
         (_("Costs and support"), [
             (_("Costs and aid planner"), _("Compare living at home with moving away, with your own amounts."), HUB + "costs/"),

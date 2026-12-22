@@ -4,20 +4,25 @@
 <div class="page-head"><div class="wrap">
   {% include "_ps-trail.html" %}
   <h1>{{ heading }}</h1>
-  <p class="lede">{{ _("Selected programs for Ontario high school applicants. Check the official page for changes before you apply.") }}</p>
-  <div class="chips">{% for row in offerings %}<a class="chip" href="#{{ row.id }}">{{ row.name }}</a>{% endfor %}
+  <p class="lede">{{ _("See which college programs are open, waitlisted or suspended for each start date, and where to check every other college and university.") }}</p>
+  <div class="chips"><a class="chip" href="#find">{{ _("Search by start date") }}</a><a class="chip" href="#colleges">{{ _("Colleges") }}</a><a class="chip" href="#universities">{{ _("Universities") }}</a>
+    {% if offerings %}<a class="chip" href="#examples">{{ _("Programs in detail") }}</a>{% endif %}
     <a class="chip" href="{{ u('/postsecondary/partner-pathways/') }}#programs">{{ _("Transfer and admissions") }}</a>
     <a class="chip" href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a>
   </div>
   <span role="status" class="small" data-ps-message></span>
 </div></div>
-<section class="block"><div class="wrap intake-list">
+{% include "_ps-intake-finder.html" %}
+<section class="block" data-fold><div class="wrap">
+<h2 id="examples">{{ _("Programs in detail") }}</h2>
+<p>{{ _("Entry requirements and next steps for Ontario high school applicants, checked by two readers. We do this for a few programs only.") }}</p>
+<div class="intake-list">
 {% set sources = {'program':_("Program page"), 'intake':_("Application status"), 'requirements':_("Entry requirements"),
   'code':_("OUAC code"), 'duration':_("Regular and co-op options"), 'location':_("School location")} %}
 {% for row in offerings %}
 <article class="card" id="{{ row.id }}" data-term="{{ row.term }}">
   <p class="eyebrow">{{ row.name }} · {{ row.start_label }}</p>
-  <h2 lang="en">{{ row.title }}</h2>
+  <h3 class="intake-title" lang="en">{{ row.title }}</h3>
   <p>{{ row.details.award }}</p>
   <p class="note" data-intake-status>
     <span><span data-current>{% if row.status == "open-domestic" %}{{ _("As of {date}, listed as open to domestic applicants.", date=row.checked_on|long_date) }}{% else %}{{ _("As of {date}, university applications were open for this term. Program availability is unconfirmed.", date=row.checked_on|long_date) }}{% endif %}</span>
@@ -28,8 +33,8 @@
     <div><dt>{{ _("Campus") if row.approval else _("School location") }}</dt><dd>{{ row.campus }}</dd></div>
   </dl>
   <p>{{ row.details.format }}</p>
-  <h3>{{ _("Entry requirements") }}</h3><p>{{ row.details.requirements }}</p>
-  <h3>{{ _("Before applying") }}</h3><p>{{ row.details.next }}</p>
+  <h4>{{ _("Entry requirements") }}</h4><p>{{ row.details.requirements }}</p>
+  <h4>{{ _("Before applying") }}</h4><p>{{ row.details.next }}</p>
   <div class="ps-save">
     <button class="btn" type="button" hidden data-ps-save data-kind="intake" data-id="{{ row.id }}" data-label="{{ row.label }}">{{ _("Save to shortlist") }}</button>
     <a href="{{ u('/postsecondary/costs/') }}?institution={{ row.inst.id }}">{{ _("Costs and aid planner") }}</a>
@@ -45,6 +50,6 @@
   </div>
 </article>
 {% else %}<p>{{ _("No upcoming intakes have been verified.") }}</p>{% endfor %}
-</div></section>
+</div></div></section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ asset('js/intake-status.js') }}"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/intake-status.js') }}"></script><script type="module" src="{{ asset('js/intake-finder.js') }}"></script>{% endblock %}

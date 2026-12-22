@@ -1,0 +1,47 @@
+{# The intake finder and what the site has for every school (site/ps_intakes.py, static/js/intake-finder.js) #}
+{% macro dates_cell(s) %}{% if s.dates %}<a href="{{ u('/postsecondary/dates/') }}?institution={{ s.id }}">{% if s.dates == 1 %}{{ _("1 date") }}{% else %}{{ _("{n} dates", n=s.dates) }}{% endif %}</a> · {{ _("next {date}", date=s.next|long_date) }}{% else %}{{ _("None confirmed here") }}{% endif %}{% endmacro %}
+<section class="block" id="find"><div class="wrap">
+  <h2>{{ _("Find a college program by start date") }}</h2>
+  <p>{{ _("Statuses from the websites of {n} colleges. Each one shows the day we read it and may have changed since, so open the college’s page before you apply.", n=status_colleges|length) }}</p>
+  <noscript><p class="note-box">{{ _h('This search needs JavaScript. Each college’s page has its full list: <a href="#colleges">see the colleges</a>.') }}</p></noscript>
+  <form class="pg-form if-form" data-if-form role="search" hidden>
+    <div class="pg-field pg-q">
+      <label for="if-q">{{ _("Program") }}</label>
+      <input id="if-q" type="search" placeholder="{{ _('Nursing, welding, business…') }}" autocomplete="off" data-if-q>
+    </div>
+    <div class="pg-field"><label for="if-start">{{ _("Start") }}</label><select id="if-start" data-if-start><option value="">{{ _("Any start") }}</option></select></div>
+    <div class="pg-field"><label for="if-status">{{ _("Status") }}</label><select id="if-status" data-if-status><option value="">{{ _("Any status") }}</option>{% for w in status_words %}<option value="{{ loop.index0 }}">{{ w }}</option>{% endfor %}</select></div>
+    <div class="pg-field"><label for="if-college">{{ _("College") }}</label><select id="if-college" data-if-college><option value="">{{ _("All {n} colleges", n=status_colleges|length) }}</option></select></div>
+    <div class="pg-field"><label for="if-cred">{{ _("Credential") }}</label><select id="if-cred" data-if-cred><option value="">{{ _("Any credential") }}</option></select></div>
+  </form>
+  <p role="status" aria-live="polite" class="pg-count" data-if-count></p>
+  <p role="status" class="small" style="margin:0 0 12px" data-if-note hidden></p>
+  <ul class="tiles pg-results if-results" data-if-results></ul>
+  <p><button type="button" class="btn" data-if-more hidden>{{ _("Show more") }}</button></p>
+  <p class="small muted">{{ _("Statuses are for Canadian applicants, except at colleges that show one status for everyone. International applicants can have a different status.") }} {{ _("Full-time programs only at Algonquin, Fanshawe and Sheridan.") }} {{ _("Two statuses for one date mean the college lists more than one version of the program. Check its page for the one you want.") }}</p>
+</div></section>
+<section class="block"><div class="wrap">
+  <h2 id="colleges">{{ _("Every public college") }}</h2>
+  <p>{{ _("A college with no statuses here can still have open programs. Check its own page.") }}</p>
+  <div class="table-wrap"><table class="stack-table if-table">
+    <thead><tr><th scope="col">{{ _("College") }}</th><th scope="col">{{ _("Program statuses") }}</th><th scope="col">{{ _("Application dates") }}</th><th scope="col">{{ _("Official page") }}</th></tr></thead>
+    <tbody data-phone-limit="8">{% for s in schools.college %}<tr id="intake-{{ s.id }}">
+      <th scope="row"><a href="{{ u(s.path) }}">{{ s.name }}</a></th>
+      <td data-label="{{ _('Program statuses') }}">{% if s.programs %}<a href="{{ u(s.path) }}#program-status">{{ _("{n} programs", n=s.programs|num) }}</a> · {{ _("as of {date}", date=s.read|long_date) }}{% else %}{{ s.why }}{% endif %}</td>
+      <td data-label="{{ _('Application dates') }}">{{ dates_cell(s) }}</td>
+      <td><a href="{{ s.source or s.admissions }}" rel="noopener">{{ _("Current statuses") if s.source else _("Admissions") }}<span class="visually-hidden"> · {{ s.name }}</span></a></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <h2 id="universities" style="margin-top:36px">{{ _("Every public university") }}</h2>
+  <p>{{ _h('We have no status for each university program. A listed program may not be taking applications. <a href="{url}">Search every listed university program</a>.', url=u('/postsecondary/universities/programs/')) }}</p>
+  <div class="table-wrap"><table class="stack-table if-table">
+    <thead><tr><th scope="col">{{ _("University") }}</th><th scope="col">{{ _("Undergraduate programs") }}</th><th scope="col">{{ _("Application dates") }}</th><th scope="col">{{ _("Official page") }}</th></tr></thead>
+    <tbody data-phone-limit="8">{% for s in schools.university %}<tr id="intake-{{ s.id }}">
+      <th scope="row"><a href="{{ u(s.path) }}">{{ s.name }}</a></th>
+      <td data-label="{{ _('Undergraduate programs') }}">{% if s.degrees %}<a href="{{ u('/postsecondary/universities/programs/') }}?university={{ s.id }}">{{ _("{n} listed by the university", n=s.degrees|num) }}</a>{% elif s.degrees_url %}<a href="{{ s.degrees_url }}" rel="noopener">{{ _("See the university’s own list") }}</a>{% else %}{{ _("No list here") }}{% endif %}</td>
+      <td data-label="{{ _('Application dates') }}">{{ dates_cell(s) }}</td>
+      <td><a href="{{ s.admissions }}" rel="noopener">{{ _("Admissions") }}<span class="visually-hidden"> · {{ s.name }}</span></a></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small" style="margin-top:14px">{{ _h('Most applications also follow the shared dates of the two application services. <a href="{url}">See all application dates</a>.', url=u('/postsecondary/dates/')) }}</p>
+</div></section>

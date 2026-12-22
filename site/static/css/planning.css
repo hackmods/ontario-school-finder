@@ -68,7 +68,8 @@
 }
 
 .intake-list { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; }
-.intake-list h3 { margin: 18px 0 6px; }
+.intake-list h4 { margin: 18px 0 6px; font-size: 1.05rem; }
+.intake-list .intake-title { margin: 0 0 6px; font-size: 1.4rem; }
 .intake-list p { margin: 6px 0; }
 .intake-list .eyebrow { margin-top: 0; }
 .intake-list .ps-record { margin-block: 14px; }
