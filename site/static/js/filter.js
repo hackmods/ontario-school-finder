@@ -86,7 +86,7 @@ for (const root of document.querySelectorAll("[data-filter]")) {
     g.mq.addEventListener("change", apply);
   }
   root.addEventListener("sorted", apply); // sort.js reorders rows: the cap follows the new order
-  if (query && !input.value) input.value = new URLSearchParams(location.search).get("q") || ""; // from the site search
+  if (!input.value) input.value = new URLSearchParams(location.search).get("q") || ""; // from the site search
   if (input.value || limited.length) apply(); // text typed before the script loaded, or restored by the browser; caps
   for (const g of chipGroups) earlyPress(g)?.click();
 }

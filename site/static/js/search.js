@@ -140,7 +140,9 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   const asName = plain || !read.any || (inFull && !read.boards.length && ((read.rest.length && !isPlace) || (typing && tokens.length === 1)));
   if (asName) {
     const words = plain || inFull || !read.kept.length ? tokens : read.kept;
-    let m = match(rows, words, { qn, place: plain ? qn : place });
+    // "schools in hamilton" means the town, not a school elsewhere with Hamilton in its name; "hamilton" alone keeps both
+    const town = !plain && !inFull && isPlace && place !== qn;
+    let m = match(town ? rows.filter((r) => r._c === place) : rows, words, { qn, place: plain ? qn : place });
     if (!m.list.length && words.length > 1) m = match(rows, words, { qn, place, initials: true });
     out.cities = [...m.cities].map(([name, count]) => ({ name, count }));
     // "viamonde", "trillium lakelands": a board's name and no school's
