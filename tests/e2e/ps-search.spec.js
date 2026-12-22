@@ -145,6 +145,8 @@ for (const lang of ["", "/fr"]) {
   }
 }
 
+// no career page: other subjects, a place, and licensed jobs that are not the one a career page describes
+const OTHERS = ["accounting", "teacher", "toronto", "dentist", "dentiste", "social worker", "travailleuse sociale", "registered nurse", "rn", "infirmière autorisée"];
 test("every career page is found by its own title in both languages, and never by a corrected word when programs match", async ({ page }) => {
   for (const lang of ["", "/fr"]) {
     await page.goto(lang + CAREERS);
@@ -157,13 +159,14 @@ test("every career page is found by its own title in both languages, and never b
       const out = {};
       for (const q of asked) { const { careers } = await searchStudy(q); out[q] = [careers.fixed, careers.topical.map((c) => c.href)]; }
       return out;
-    }, [...pages.map(([title]) => title), "plumer", "how to become a plumber", "plumber toronto", "accounting", "teacher", "toronto"]);
+    }, [...pages.map(([title]) => title), "plumer", "how to become a plumber", "plumber toronto", ...OTHERS, "nurse", "social service worker", "dental hygienist"]);
     for (const [title, href] of pages) expect(seen[title][1], title).toContain(href.replace(/^\/fr/, ""));
     const plumber = [CAREERS + "plumber/"];
     expect(seen.plumer).toEqual(["plumber", plumber]);
     expect(seen["how to become a plumber"]).toEqual([null, plumber]);
     expect(seen["plumber toronto"]).toEqual([null, plumber]);
-    for (const q of ["accounting", "teacher", "toronto"]) expect(seen[q], q).toEqual([null, []]);
+    for (const q of OTHERS) expect(seen[q], q).toEqual([null, []]);
+    for (const [q, id] of [["nurse", "practical-nursing"], ["social service worker", "social-service-worker"], ["dental hygienist", "dental-hygienist"]]) expect(seen[q][1], q).toEqual([CAREERS + id + "/"]);
   }
 });
 

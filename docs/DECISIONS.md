@@ -1000,7 +1000,7 @@ Keep short topic labels in the two directories and full service names on the des
 - **Spelling help only when nothing matches**, and the page always says which word it used.
 - **A city picks colleges with a campus there**, with a prompt to ask which campus teaches the program. The Ministry's list has no campus for a program.
 - The main search loads the program lists only after the school results, so school searches are as fast as before.
-- **Career pages are in the main search**, in their own "Careers" group above the programs, from a small list loaded with the program lists. Beside schools they are part of the one "Also matching" line. A career is offered only for its own names and work (`SEARCH_WORDS` in `site/ps_paths.py`) and the shared everyday words. If any program matches a word as typed, a career never "corrects" that word into something else.
+- **Career pages are in the main search**, in their own "Careers" group above the programs, from a small list loaded with the program lists. Beside schools they are part of the one "Also matching" line. A career is offered only for its own names and work (`SEARCH_WORDS` in `site/ps_paths.py`) and the shared everyday words. If any program matches a word as typed, a career never "corrects" that word into something else. A search for another licensed job (dentist, social worker, registered nurse: `OTHER_JOBS` in `ps-programs.js`) offers programs only, never a neighbour's career page.
 
 ## Safeguards · December 21, 2026
 

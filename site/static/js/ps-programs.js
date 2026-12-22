@@ -73,6 +73,11 @@ function loadCareers() {
   return careers;
 }
 
+// Jobs with a licence of their own and no career page here. The everyday words tie each to a neighbour (a dentist to dental
+// hygiene), which suits a list of programs but would send someone to another job's requirements. Written as norm() leaves them.
+const OTHER_JOBS = ["dentist", "dentists", "dentiste", "dentistes", "social worker", "social workers", "travailleur social", "travailleuse sociale", "travailleurs sociaux",
+  "registered nurse", "registered nurses", "infirmiere autorisee", "infirmier autorise"];
+
 /** Everything the site search offers about studying for q: { careers, programs, subjects, degrees }, each a search() result (or
     undefined when its list didn't load). A career follows the words the program lists understood: their spelling correction, and
     without the campus city ("plumber toronto"). It corrects a word itself only when no program matched at all. */
@@ -84,6 +89,6 @@ export async function searchStudy(q) {
   const city = norm(read?.city || "");
   const words = norm(read?.fixed || q);
   const hit = work?.search(city ? ` ${words} `.replace(` ${city} `, " ") : words);
-  const usable = hit && !(hit.fixed && read);
+  const usable = hit && !(hit.fixed && read) && !OTHER_JOBS.some((job) => ` ${hit.fixed || words} `.includes(` ${job} `));
   return { careers: hit && { ...hit, topical: usable ? hit.topical : [], fixed: (usable && (hit.fixed || read?.fixed)) || null }, programs: a, subjects: b, degrees: c };
 }
