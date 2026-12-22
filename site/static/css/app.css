@@ -1974,7 +1974,7 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .fold-btn::after { content: "–"; display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; margin-left: auto; border-radius: 6px; background: var(--surface-2); font-size: 1rem; font-weight: 700; }
 .fold-btn[aria-expanded="false"]::after { content: "+"; }
 .limit-more { margin-top: 14px; }
-@media screen { .folded > h2 ~ *, .over-limit { display: none !important; } }
+@media screen { .folded > :is(h2, h3) ~ *, .over-limit { display: none !important; } }
 @media print { .limit-more, .fold-btn::after { display: none; } }
 
 /* university program search */

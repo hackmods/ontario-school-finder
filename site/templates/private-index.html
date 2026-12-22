@@ -23,17 +23,17 @@
   </div>
   <div data-filter-hide>
     <h2 style="font-size:1.1rem;margin-top:16px">{{ _("By city or town") }}</h2>
-    <div class="cols cols-tight cols-many cols-split">{% for col in groups|split_cols %}<div class="col">{% for g in col %}<a href="{% if g.has_page %}{{ u('/city/' ~ g.slug ~ '/') }}#private{% else %}#p-{{ g.slug }}{% endif %}">{{ g.city }} <span>{{ g.rows|length }}</span></a>{% endfor %}</div>{% endfor %}</div>
+    <div class="cols cols-tight cols-many cols-split" data-phone-limit="25" data-phone-items="a">{% for col in groups|split_cols %}<div class="col">{% for g in col %}<a href="{% if g.has_page %}{{ u('/city/' ~ g.slug ~ '/') }}#private{% else %}#p-{{ g.slug }}{% endif %}">{{ g.city }} <span>{{ g.rows|length }}</span></a>{% endfor %}</div>{% endfor %}</div>
     <h2 style="font-size:1.1rem;margin-top:28px">{{ _("Places with no publicly funded school") }}</h2>
     <p class="small muted">{{ _("These places have no city page on this site, so their private schools are listed here.") }}</p>
-    {% for g in groups if not g.has_page %}
+    <div data-phone-limit="8">{% for g in groups if not g.has_page %}
     <div class="city-group" id="p-{{ g.slug }}">
       <h3>{{ g.city }} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h3>
       <ul class="tiles">{% for p in g.rows %}
         <li><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
       {% endfor %}</ul>
     </div>
-    {% endfor %}
+    {% endfor %}</div>
   </div>
   <div data-filter-reveal hidden>
   {% for g in groups %}

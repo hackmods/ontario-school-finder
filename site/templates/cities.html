@@ -22,7 +22,7 @@
   {% for g in groups %}
   <div data-filter-group>
     <h2 id="letter-{{ g.letter }}" style="margin-top:24px">{{ g.letter }} <span class="muted small" style="font-weight:500">{{ _("1 place") if g.entries|length == 1 else _("{n} places", n=g.entries|length) }}</span></h2>
-    <div class="cols cols-tight cols-many cols-split">{% for col in g.entries|split_cols %}<div class="col">{% for p in col %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}" data-filter-item="{{ p.name }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>{% endfor %}</div>
+    <div class="cols cols-tight cols-many cols-split" data-phone-limit="5" data-phone-items="a">{% for col in g.entries|split_cols %}<div class="col">{% for p in col %}<a href="{{ u('/city/' ~ p.slug ~ '/') }}" data-filter-item="{{ p.name }}">{{ p.name }} <span>{{ p.count }}</span></a>{% endfor %}</div>{% endfor %}</div>
   </div>
   {% endfor %}
   <p class="small muted" style="margin-top:20px">{{ _h("Places are the city or town in each school’s address in the Ministry’s school list. The number is how many schools have an address there. Looking for a postal code instead? See <a href=\"{url}\">postal areas</a>.", url=u('/areas/')) }}</p>
