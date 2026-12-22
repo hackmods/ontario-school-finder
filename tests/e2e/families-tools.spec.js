@@ -241,7 +241,7 @@ test.describe("C8 header Browse menu", () => {
 });
 
 test.describe("D2-D4 second-read board facts", () => {
-  test("key dates show on the two checked boards and nowhere else; bell times and the council link on school pages", async ({ page }) => {
+  test("key dates show on checked boards only; bell times and the council link on school pages", async ({ page }) => {
     await page.goto("/board/B66150/");
     const kd = page.locator("#key-dates");
     await expect(kd).toContainText("Key dates, 2026-27");
@@ -249,7 +249,7 @@ test.describe("D2-D4 second-read board facts", () => {
     await expect(kd).toContainText("September 8, 2026");
     await page.goto("/board/B67156/");
     await expect(page.locator("#key-dates .kd-row")).not.toHaveCount(0);
-    await page.goto("/board/B66060/"); // a board with no key dates collected: no empty card
+    await page.goto("/board/B66052/"); // its site refuses automated reading, so no dates: no empty card
     await expect(page.locator("#key-dates")).toHaveCount(0);
     await page.goto("/school/686042/"); // Alexander Kuska, Niagara Catholic: 9:10 to 3:30 on the board's list
     await expect(page.locator("main")).toContainText("Bell times, 2026-27");
