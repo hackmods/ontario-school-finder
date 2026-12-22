@@ -26,6 +26,11 @@ The [audit of the school side](plans/audit-5-school-side-2026-12-21.md) has five
 - `node scripts/find-school-websites.mjs` lists schools still without a working website link. Rerun it yearly, and after the Ministry updates its list.
 - **A person to read:** ten boards refuse automated reading (named in the audit). Their schools keep the Ministry's link.
 
+**Step 5, coverage.** `site/board-dates.json` has registration, French Immersion and calendar dates and support offices for 64 boards, read twice on December 21. Open items:
+- **Reread it in January,** when more boards post kindergarten dates, and each August for the new school year. PLAYBOOK section 10 has the steps.
+- **A person to read:** eleven boards refuse automated reading (named in the audit). Their pages say what the site doesn't have and link to the board.
+- **Supervision:** Near North's page can be read now. Ontario's own list still refuses, so nothing on the site changed.
+
 ## Audit 4 (December 21, 2026)
 
 The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover colleges and universities in seven steps.

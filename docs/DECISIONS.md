@@ -1063,3 +1063,11 @@ Keep short topic labels in the two directories and full service names on the des
 - **Private schools with the same name** get their city in the page title, and their number when the city is the same too.
 - **One reading of robots.txt** (`scripts/polite.mjs`), with wildcards, Allow lines and rules that name AI readers. A site that refuses is left to a person.
 - **Two uptime checks.** GitHub's emails the owner but starts late. `scripts/uptime-notify.ps1` runs on the owner's PC, if they set it up, and pops up a notice within about 10 minutes.
+
+## Board dates and support offices · December 21, 2026
+
+- **Facts are stored, not sentences.** `site/board-dates.json` holds dates, phone numbers and page addresses; the site writes the sentence in each language.
+- **Two readers for every board.** Where they disagreed, the board's page was opened a third time. A fact that still wasn't clear is left out.
+- **A date from the new file replaces an older one of the same kind** in `board-info`. Dates that have passed drop off by themselves.
+- **The kindergarten guide lists every board,** including those with no date yet, which link to the board's page. "Not posted when we looked" is never written as "closed".
+- **The Student and Family Support Office** is shown as the next step after the school, which is how the boards describe it.
