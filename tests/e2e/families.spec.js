@@ -208,12 +208,21 @@ test.describe("school page for families", () => {
   });
 
   test("a hijacked school website is not linked, and the page says why", async ({ page }) => {
-    // 428833: the Ministry's link (octc.ca) now leads to an unrelated site (site/school-links.json)
-    await page.goto("/school/428833/");
+    // 912433: the Ministry's link now leads to an unrelated site (site/school-links.json), and no current one is confirmed
+    await page.goto("/school/912433/");
     await expect(page.getByRole("link", { name: "School website" })).toHaveCount(0);
     await expect(page.locator("[data-website-note]")).toContainText("unrelated to the school");
-    const data = await (await page.request.get("/data/schools/428833.json")).json();
+    const data = await (await page.request.get("/data/schools/912433.json")).json();
     expect(data.website).toBeNull();
+  });
+
+  test("a hijacked address with a confirmed current site links to the current one", async ({ page }) => {
+    // 428833: octc.ca leads to an unrelated site; the current one is in site/school-websites.json
+    await page.goto("/school/428833/");
+    await expect(page.getByRole("link", { name: "School website" })).toHaveAttribute("href", /cheo\.on\.ca/);
+    await expect(page.locator('a[href*="octc.ca"]')).toHaveCount(0); // nor an email there: it could reach a stranger
+    const data = await (await page.request.get("/data/schools/428833.json")).json();
+    expect(data.email).toBeNull();
   });
 
   test("student figures say that 0% is rounded, not none", async ({ page }) => {

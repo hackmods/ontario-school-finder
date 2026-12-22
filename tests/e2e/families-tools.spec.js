@@ -192,7 +192,7 @@ test.describe("C7 compare empty state", () => {
     await page.goto(`/school/${SCHOOL}/`); // records a viewed school
     await page.goto("/compare/");
     const start = page.locator(".cmp-start");
-    await expect(start.locator("h3")).toHaveText(["Schools near me", "Schools you’ve viewed", "Start from a school’s similar schools"]);
+    await expect(start.locator("h2")).toHaveText(["Schools near me", "Schools you’ve viewed", "Start from a school’s similar schools"]);
     await expect(page.locator("#compare-root, main").first()).toContainText("never ranks schools");
     await expect(start.locator("[data-start=viewed]")).toContainText("Anna McCrea");
     // similar schools

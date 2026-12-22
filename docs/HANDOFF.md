@@ -17,6 +17,15 @@ The publisher packages the site with xz. The December 18 deployment archive was 
 reserved). There is no GitHub Actions CI: `./check.sh` on your own machine is the definition of done (last verified December 21, 2026). The browser suite also runs against production:
 `BASE_URL=https://ontarioschoolfinder.ca npx playwright test`.
 
+## Audit 5 (December 21, 2026)
+
+The [audit of the school side](plans/audit-5-school-side-2026-12-21.md) has five steps.
+
+**Step 1, corrections.** Open items:
+- **The owner can set up** the PC uptime notice: the commands are at the top of `scripts/uptime-notify.ps1`.
+- `node scripts/find-school-websites.mjs` lists schools still without a working website link. Rerun it yearly, and after the Ministry updates its list.
+- **A person to read:** ten boards refuse automated reading (named in the audit). Their schools keep the Ministry's link.
+
 ## Audit 4 (December 21, 2026)
 
 The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover colleges and universities in seven steps.

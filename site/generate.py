@@ -389,6 +389,10 @@ class Site:
             if s and s.get("website") == bad["url"]:
                 s["website"] = None
                 s["website_note"] = {**bad, "checked": links["checked"]}
+                # someone else runs that address now, so mail sent there could reach a stranger
+                domain = urlparse(bad["url"]).hostname.removeprefix("www.")
+                if bad["status"] == "unrelated" and (s.get("email") or "").lower().endswith("@" + domain):
+                    s["email"] = None
         # the school's current site as its board links to it (site/school-websites.json): used only where the Ministry's
         # list has no working address, so a corrected Ministry entry wins by itself
         found = json.loads((HERE / "school-websites.json").read_text(encoding="utf-8"))
