@@ -385,9 +385,10 @@ class BoardInfo:
     def has_board(self, board: str) -> bool:
         return board in self.boards
 
-    def key_dates(self, board: str, level: str | None = None) -> dict | None:
+    def key_dates(self, board: str, level: str | None = None, grades: str | None = None) -> dict | None:
         """The board's key dates that a second reader has checked, for one school level or (level None) for the whole
-        board. None when there is nothing to show. Items still waiting for a second reader are counted, not shown."""
+        board. None when there is nothing to show. Items still waiting for a second reader are counted, not shown.
+        grades is a school's range ("1-8"): one without kindergarten doesn't show kindergarten registration."""
         b = self.boards.get(board)
         kd = (b or {}).get("key_dates") or {}
         order = list(KEY_DATE_KINDS)
@@ -408,6 +409,9 @@ class BoardInfo:
             lv = it["levels"] or list(LEVELS_ALL)
             if not level or level in lv:
                 items.append({**it, "label": _(KEY_DATE_KINDS[it["kind"]]), "levels": lv, "all_levels": set(lv) == set(LEVELS_ALL), "stale": self._old(it["read"])})
+        offered = grades_offered(grades)
+        if offered and not {"JK", "K"} & set(offered):
+            items = [i for i in items if i["kind"] != "kindergarten_registration"]
         if not items:
             return None
         items.sort(key=lambda i: order.index(i["kind"]))
