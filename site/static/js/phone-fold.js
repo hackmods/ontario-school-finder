@@ -1,6 +1,7 @@
 // Shorter long pages on phones (app.js loads this only at phone width, and only where the markup asks for it).
-//   data-fold on a section:           its heading becomes a button that opens the rest
+//   data-fold on a section or card:   its heading becomes a button that opens the rest
 //   data-phone-limit="12" on a list:  its first 12 entries, then a "Show all" button
+//     data-phone-items="li" beside it: the entries sit deeper, in groups; a group with none left to show goes too
 //   data-phone-closed on a <details open>: starts closed
 // Without this script, on a wider screen and in print, everything is shown. A link to something inside opens it.
 import { qsa, t, num } from "./lib.js";
@@ -8,7 +9,7 @@ import { qsa, t, num } from "./lib.js";
 const openers = new Map(); // the box that hides things -> what opens it
 
 for (const section of qsa("[data-fold]")) {
-  const h = section.querySelector("h2");
+  const h = section.querySelector("h2, h3");
   if (!h || !h.nextElementSibling) continue;
   const box = h.parentElement;
   const b = document.createElement("button");
@@ -27,20 +28,27 @@ for (const section of qsa("[data-fold]")) {
 
 const lists = [];
 for (const list of qsa("[data-phone-limit]")) {
-  const rest = [...list.children].slice(Number(list.dataset.phoneLimit));
+  const items = [...(list.dataset.phoneItems ? list.querySelectorAll(list.dataset.phoneItems) : list.children)];
+  const rest = items.slice(Number(list.dataset.phoneLimit));
   if (rest.length < 3) continue; // a button to show two more rows saves nothing
-  for (const el of rest) el.classList.add("over-limit");
+  const hide = new Set(rest);
+  if (list.dataset.phoneItems) {
+    const kept = new Set();
+    for (const el of items.slice(0, -rest.length)) for (let p = el.parentElement; p !== list; p = p.parentElement) kept.add(p);
+    for (const el of rest) for (let p = el.parentElement; p !== list; p = p.parentElement) if (!kept.has(p)) hide.add(p);
+  }
+  for (const el of hide) el.classList.add("over-limit");
   const b = document.createElement("button");
   b.type = "button";
   b.className = "btn btn-sm limit-more";
-  b.textContent = t("Show all {n}", { n: num(list.children.length) });
+  b.textContent = t("Show all {n}", { n: num(items.length) });
   const open = () => {
-    for (const el of rest) el.classList.remove("over-limit");
+    for (const el of hide) el.classList.remove("over-limit");
     b.remove();
   };
   b.addEventListener("click", () => {
     open();
-    rest[0].querySelector("a, button")?.focus(); // the button is gone: carry on from the first new entry
+    (rest[0].matches("a, button") ? rest[0] : rest[0].querySelector("a, button"))?.focus(); // the button is gone: carry on from the first new entry
   });
   (list.closest("table")?.parentElement ?? list).after(b); // a button can't sit inside a table
   openers.set(list, open);
@@ -48,7 +56,7 @@ for (const list of qsa("[data-phone-limit]")) {
 }
 // searching, filtering or sorting works on the whole list
 const all = (e) => {
-  if (e.type === "click" && !e.target.closest("[data-value], [data-sort]")) return;
+  if (e.type === "click" && !e.target.closest("[data-value], [data-sort], button[data-filter]")) return;
   for (const open of lists) open();
 };
 for (const type of ["input", "change", "click"]) document.querySelector("main").addEventListener(type, all, { capture: true });

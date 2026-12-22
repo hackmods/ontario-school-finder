@@ -200,7 +200,7 @@
     <p class="block-intro">{{ _h("Retrieved automatically by the data pipeline. Each school page lists only the files its numbers come from. <strong>“Retrieved” is when we downloaded a file, not how current it is</strong>: each file’s period is next to its name, and “preliminary” marks figures the Ministry may still revise. Being public on the web is not, by itself, permission to republish: the licence column says what each publisher allows.") }}</p>
     <ul class="chips lic-chips" aria-label="{{ _('Jump to a licence group') }}">{% for g in licence_groups %}<li><a class="chip" href="#lic-{{ g.status }}">{{ _(meta.licence_status.get(g.status, g.status)) }} · {{ g.rows|length }}</a></li>{% endfor %}</ul>
     {% for g in licence_groups %}
-    <details class="lic-group card" id="lic-{{ g.status }}"{{ " open" if loop.first }}>
+    <details class="lic-group card" id="lic-{{ g.status }}"{{ " open data-phone-closed" if loop.first }}>
       <summary><h3>{{ _(meta.licence_status.get(g.status, g.status)) }} <span class="badge">{{ g.rows|length }}</span></h3></summary>
       <ul class="ds-list">
       {% for d in g.rows %}

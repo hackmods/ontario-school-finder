@@ -395,6 +395,8 @@ test.describe("student experience stays compact", () => {
       await page.goto("/school/000078/");
       const exp = page.locator("#experience");
       await expect(exp.locator("details.sq-q")).toHaveCount(13);
+      if (width < 800) await exp.locator(".fold-btn").click(); // closed to start on a phone; the height below is the open section
+      await expect(exp.locator("details.sq-q").first()).toBeVisible();
       expect((await exp.boundingBox()).height).toBeLessThanOrEqual(max);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
       // board and Ontario figures show beside the school's on a wide card, and inside the row on a phone

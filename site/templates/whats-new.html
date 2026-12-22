@@ -7,7 +7,7 @@
   <p class="lede" style="margin:0">{{ _h("New data, new pages and fixes, newest first. Data last updated <strong>{when}</strong>.", when=meta.data_updated_human) }}</p>
 </div></div>
 <div class="wrap doc"><div class="doc-main">
-  <ol class="news">
+  <ol class="news" data-phone-limit="15">
   {% for e in entries %}
     <li class="news-item">
       <p class="news-when"><time datetime="{{ e.date }}">{{ e.when }}</time> <span class="badge">{{ _({"data": "Data", "pages": "Pages", "fix": "Fix"}[e.kind]) }}</span></p>

@@ -110,6 +110,9 @@ test.describe("city pages use the room they have", () => {
     for (const url of ["/city/oakville/", "/fr/city/ottawa/", "/city/kintore/"]) {
       await page.goto(url);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+      // open what a phone folds away, so the whole page is measured
+      if (await page.locator("#schools [data-phone-limit]").count()) await page.waitForLoadState("networkidle");
+      await page.evaluate(() => document.querySelectorAll(".limit-more, .fold-btn[aria-expanded=false]").forEach((b) => b.click()));
       expect(await columns(page.locator(".tiles").first())).toBe(1);
       const small = await page.evaluate(() => [...document.querySelectorAll("#glance a, .chip-link, .mini-links a, .tiles a")].filter((a) => a.getBoundingClientRect().height < 44).length);
       expect(small).toBe(0);
