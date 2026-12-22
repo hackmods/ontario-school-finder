@@ -1640,7 +1640,7 @@ class Site:
         rows.sort(key=lambda r: (r[0], plain(self.ps[unis[r[1]][0]]["name"]), plain(r[2].get("credential") or "")))
         return {"unis": [{"id": uid, "n": self.ps[uid]["name"], "nf": self.ps[uid].get("name_fr"), "l": d["list_url"], "d": d["checked_on"],
                           "c": sorted({c["city"] for c in self.ps[uid]["campuses"] if c.get("city") and discoverable(c)})} for uid, d in unis],
-                "rows": [[i, p["name"], p.get("credential"), p.get("url"), p["lang"], p["areas"], *([p["name_fr"]] if p.get("name_fr") else [])] for _key, i, p in rows]}
+                "rows": [[i, p["name"], p.get("credential"), p.get("url"), p["lang"], p["areas"], p["key"], *([p["name_fr"]] if p.get("name_fr") else [])] for _key, i, p in rows]}
 
     def ps_home(self) -> list[tuple]:
         """The first crumb of every college and university page: the one postsecondary home (it exists when the program list does)."""

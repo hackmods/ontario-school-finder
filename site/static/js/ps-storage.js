@@ -1,6 +1,6 @@
 export const STORAGE_KEY = "osf-ps-saved-v1";
 export const VERSION = 1;
-const KEY_PATTERN = /^(approval|institution|field|intake):.+$/;
+const KEY_PATTERN = /^(approval|institution|field|intake|degree):.+$/;
 
 export function readSaved() {
   const raw = localStorage.getItem(STORAGE_KEY);

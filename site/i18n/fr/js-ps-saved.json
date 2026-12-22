@@ -15,5 +15,11 @@
   "Saved to shortlist": "Ajouté à ma liste",
   "Save to shortlist": "Ajouter à ma liste",
   "Saved {name} to your shortlist.": "{name} a été ajouté à votre liste.",
-  "Shortlist cleared.": "La liste a été vidée."
+  "Shortlist cleared.": "La liste a été vidée.",
+  "Save {name} to your shortlist": "Ajouter {name} à votre liste",
+  "University’s list": "Liste de l’université",
+  "Listed by the university when checked on {date}.": "Dans la liste de l’université lors de la vérification du {date}.",
+  "No longer listed by the university under this name when checked on {date}.": "N’est plus dans la liste de l’université sous ce nom lors de la vérification du {date}.",
+  "The university’s list changed. More than one program has had this name, so check which one you saved.": "La liste de l’université a changé. Plus d’un programme a porté ce nom : vérifiez lequel vous aviez choisi.",
+  "This site now shows only a link to this university’s programs.": "Ce site affiche maintenant seulement un lien vers les programmes de cette université."
 }

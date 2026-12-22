@@ -8,8 +8,9 @@ const list = qs("[data-ps-list]");
 const message = qs("[data-ps-message]");
 const clear = qs("[data-ps-clear]");
 const print = qs("[data-ps-print]");
-const buttons = qsa("[data-ps-save]").filter((button) => (
-  ["approval", "institution", "field", "intake"].includes(button.dataset.kind) && button.dataset.id && button.dataset.label
+// The university search draws its buttons as you type, so look them up each time.
+const saveButtons = () => qsa("[data-ps-save]").filter((button) => (
+  ["approval", "institution", "field", "intake", "degree"].includes(button.dataset.kind) && button.dataset.id && button.dataset.label
 ));
 let saved = [];
 let storageWarning = "";
@@ -58,6 +59,25 @@ function sourceLink(source) {
   return null;
 }
 
+const longDate = (day) => new Intl.DateTimeFormat(LANG === "fr" ? "fr-CA" : "en-CA", { dateStyle: "long", timeZone: "UTC" }).format(new Date(day + "T00:00:00Z"));
+
+/** What to say about a saved university program, from its key "degree:<university>/<name>" or "…/<name>~<which one>". */
+function programNote(item, entry) {
+  const [, university, name] = /^degree:([^/]+)\/([^~]+)/.exec(item.key) || [];
+  const owner = university && index && Object.hasOwn(index, "degree-list:" + university) ? index["degree-list:" + university] : null;
+  if (!owner) return null;
+  const date = owner.checked && longDate(owner.checked);
+  if (entry) return { text: t("Listed by the university when checked on {date}.", { date }) };
+  const gone = { gone: true, href: sourceLink(owner.source) };
+  if (!date) return { text: t("This site now shows only a link to this university’s programs."), ...gone };
+  // Its name is still there, but two programs now share it or used to: the visitor has to say which one.
+  const base = "degree:" + university + "/" + name;
+  if (Object.keys(index).some((key) => key === base || key.startsWith(base + "~"))) {
+    return { text: t("The university’s list changed. More than one program has had this name, so check which one you saved."), ...gone };
+  }
+  return { text: t("No longer listed by the university under this name when checked on {date}.", { date }), ...gone };
+}
+
 function renderItem(item) {
   const entry = index && Object.hasOwn(index, item.key) ? index[item.key] : null;
   const name = entry?.[LANG] || entry?.en || item.label;
@@ -71,7 +91,8 @@ function renderItem(item) {
   if (path) title.href = path;
   description.append(title);
 
-  if (entry?.retired || (index && !path)) {
+  const program = programNote(item, entry);
+  if (!program?.gone && (entry?.retired || (index && !path))) {
     const status = document.createElement("span");
     status.className = "small muted";
     status.textContent = " · " + (entry?.retired ? t("Retired listing") : t("Listing unavailable"));
@@ -123,10 +144,16 @@ function renderItem(item) {
       description.append(" · ", link);
     }
   }
-  if (intake) {
+  if (intake || program) {
     const line = document.createElement("span");
     line.className = "small ps-choice-status";
-    line.textContent = intake;
+    line.textContent = intake || program.text;
+    if (program?.href) {
+      const link = document.createElement("a");
+      link.href = program.href;
+      link.textContent = t("University’s list");
+      line.append(" ", link);
+    }
     description.append(line);
   }
   description.className = "main";
@@ -142,15 +169,20 @@ function announce(feedback = "") {
   message.textContent = notices.filter(Boolean).join(" ");
 }
 
-function render(feedback = "") {
+function markButtons() {
   const keys = new Set(saved.map((item) => item.key));
-  for (const button of buttons) {
+  for (const button of saveButtons()) {
     const selected = keys.has(saveKey(button));
+    const text = selected ? t("Saved to shortlist") : t("Save to shortlist");
     button.setAttribute("aria-pressed", String(selected));
-    const label = qs("[data-ps-save-label]", button) || button;
-    label.textContent = selected ? t("Saved to shortlist") : t("Save to shortlist");
+    if (button.classList.contains("icon-btn")) button.title = text;
+    else (qs("[data-ps-save-label]", button) || button).textContent = text;
     button.hidden = false;
   }
+}
+
+function render(feedback = "") {
+  markButtons();
   if (list) {
     const focusedKey = document.activeElement?.dataset.psRemove;
     list.replaceChildren(...saved.map(renderItem));
@@ -173,21 +205,22 @@ if (message) {
   if (!message.hasAttribute("tabindex")) message.tabIndex = -1;
 }
 
-for (const button of buttons) {
-  button.addEventListener("click", () => {
-    const key = saveKey(button);
-    const label = button.dataset.label;
-    let removed;
-    if (writeSaved((items) => {
-      removed = items.some((item) => item.key === key);
-      return removed ? items.filter((item) => item.key !== key) : [...items, { key, label }];
-    })) {
-      render(removed ? t("Removed {name} from your shortlist.", { name: label }) : t("Saved {name} to your shortlist.", { name: label }));
-    } else {
-      announce();
-    }
-  });
-}
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-ps-save]");
+  if (!button || !saveButtons().includes(button)) return;
+  const key = saveKey(button);
+  const label = button.dataset.label;
+  let removed;
+  if (writeSaved((items) => {
+    removed = items.some((item) => item.key === key);
+    return removed ? items.filter((item) => item.key !== key) : [...items, { key, label }];
+  })) {
+    render(removed ? t("Removed {name} from your shortlist.", { name: label }) : t("Saved {name} to your shortlist.", { name: label }));
+  } else {
+    announce();
+  }
+});
+document.addEventListener("ps-save-buttons", markButtons);
 
 clear?.addEventListener("click", () => {
   if (writeSaved(() => [])) {
@@ -199,7 +232,7 @@ clear?.addEventListener("click", () => {
 });
 print?.addEventListener("click", () => window.print());
 
-if (list || buttons.length) {
+if (list || message || saveButtons().length) {
   const sync = () => {
     refreshSaved();
     render();

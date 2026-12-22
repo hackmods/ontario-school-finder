@@ -754,6 +754,8 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 .row-wrap { display: flex; align-items: center; gap: 4px; }
 .row-wrap .row-link { flex: 1; min-width: 0; }
 .row-wrap .icon-btn[aria-pressed="true"] { color: var(--brand); background: var(--brand-tint); }
+.row-wrap [data-ps-save] { flex: none; }
+.row-wrap [data-ps-save][aria-pressed="true"] svg { fill: currentColor; }
 @media print {
   .cmp-picker, .cmp-options, .head-actions, .subnav { display: none !important; }
   details.data-table { display: block; }

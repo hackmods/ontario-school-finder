@@ -43,12 +43,13 @@
 {% elif page_kind == "ps-saved" %}
   <noscript><p>{{ _("Turn on JavaScript to open your saved choices. You can still browse and print individual pages.") }}</p></noscript>
   <h2>{{ _("Guidance report") }}</h2>
-  <p>{{ _("Save institutions, college programs or fields of study. Select the choices you want to print. Dates are planning reminders. Check whether each one applies to your program.") }}</p>
+  <p>{{ _("Save institutions, college or university programs, or fields of study. Select the choices you want to print. Dates are planning reminders. Check whether each one applies to your program.") }}</p>
   <div class="ps-save">
     <a href="{{ u('/postsecondary/compare/') }}">{{ _("Compare postsecondary options") }}</a>
     <a href="{{ u('/postsecondary/dates/') }}">{{ _("Postsecondary application dates") }}</a>
     <a href="{{ u('/postsecondary/costs/') }}">{{ _("Costs and aid planner") }}</a>
     <a href="{{ u('/colleges-universities/programs/') }}">{{ _("Search college programs") }}</a>
+    <a href="{{ u('/postsecondary/universities/programs/') }}">{{ _("Search university programs") }}</a>
     <a href="{{ u('/postsecondary/universities/') }}">{{ _("Universities by field of study") }}</a>
   </div>
   <div data-report-controls hidden>{% include "_ps-calendar.html" %}</div>

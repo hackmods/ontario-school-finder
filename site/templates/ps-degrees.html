@@ -24,6 +24,7 @@
   </form>
   <p role="status" aria-live="polite" class="pg-count" data-dg-count></p>
   <p class="small muted" style="margin:0 0 12px">{{ _h('<strong>Listed by the university when checked.</strong> That does not mean it is taking applications. Check its page for openings, requirements and dates.') }}</p>
+  <div class="ps-save"><a href="{{ u('/postsecondary/shortlist/') }}">{{ _("Postsecondary shortlist") }}</a><span class="small muted" role="status" data-ps-message></span></div>
   <p role="status" class="small" style="margin:0 0 12px" data-dg-note hidden></p>
   <ul class="tiles pg-results" data-dg-results></ul>
   <p><button type="button" class="btn" data-dg-more hidden>{{ _("Show more") }}</button></p>
