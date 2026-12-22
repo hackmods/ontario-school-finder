@@ -1063,3 +1063,10 @@ Keep short topic labels in the two directories and full service names on the des
 - **Private schools with the same name** get their city in the page title, and their number when the city is the same too.
 - **One reading of robots.txt** (`scripts/polite.mjs`), with wildcards, Allow lines and rules that name AI readers. A site that refuses is left to a person.
 - **Two uptime checks.** GitHub's emails the owner but starts late. `scripts/uptime-notify.ps1` runs on the owner's PC, if they set it up, and pops up a notice within about 10 minutes.
+
+## Shorter pages on phones · December 21, 2026
+
+- **Long lists start short and long sections fold, on phones only.** Wider screens, print and browsers without JavaScript get everything, and searching or filtering a list always uses all of it.
+- **What a parent came for stays open:** a school's grades, address check, key dates, programs and first two results. Sources, questions to ask, enrolment history and class sizes fold.
+- **A full school page may reach 11,000 px.** Getting it under 10,000 would mean folding its results or its dates.
+- **Small towns aren't folded:** a city page folds its sections only when it lists more than 60 schools.

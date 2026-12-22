@@ -26,6 +26,8 @@ The [audit of the school side](plans/audit-5-school-side-2026-12-21.md) has five
 - `node scripts/find-school-websites.mjs` lists schools still without a working website link. Rerun it yearly, and after the Ministry updates its list.
 - **A person to read:** ten boards refuse automated reading (named in the audit). Their schools keep the Ministry's link.
 
+**Step 4, phone length.** `tests/e2e/phone-pages.spec.js` holds the long pages to 10,000 px, and a full school page to 11,000. A new long list needs `data-phone-limit`; a new long section needs `data-fold` (`phone-fold.js` explains both). `scripts/sample-build.py` builds a few pages in about a minute to look at a change; never publish its result.
+
 ## Audit 4 (December 21, 2026)
 
 The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover colleges and universities in seven steps.
