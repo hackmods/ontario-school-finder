@@ -1,7 +1,9 @@
 // Search engine + accessible combobox. Auto-attaches to every [data-search] on the page.
-import { esc, norm, debounce, loadIndex, loadBoards, loadPostSecondary, levelName, gradesText, SYSTEMS, icon, qsa, t, u, num } from "./lib.js";
+import { esc, norm, debounce, loadIndex, loadBoards, loadPostSecondary, loadPhones, levelName, gradesText, SYSTEMS, icon, qsa, t, u, num } from "./lib.js";
 import { looksLikeAddress } from "./address.js";
 import { addressSuggestions } from "./address-search.js";
+import { readQuery, mendQuery, phoneIn, FILTERS } from "./school-query.js";
+import { topics } from "./search-topics.js";
 
 export { looksLikeAddress };
 
@@ -9,7 +11,7 @@ export { looksLikeAddress };
 // lists: /first-nation-schools/ and /private-schools/). A suggestion row and the results page offer them.
 export const inDefaultSearch = (r) => r.sys !== "first-nation";
 
-const SOFT = new Set(["school", "schools", "ps", "public", "catholic", "elementary", "secondary", "high", "the", "of", "cs", "ss", "es", "css", "chs", "ces", "hs", "sch", "college", "academy", "ecole", "elementaire", "secondaire", "catholique", "publique", "intermediate", "middle", "senior", "junior", "and", "de", "du", "la", "le"]);
+const SOFT = new Set(["school", "schools", "ecoles", "collegiate", "ps", "public", "catholic", "elementary", "secondary", "high", "the", "of", "cs", "ss", "es", "css", "chs", "ces", "hs", "sch", "college", "academy", "ecole", "elementaire", "secondaire", "catholique", "publique", "intermediate", "middle", "senior", "junior", "and", "de", "du", "la", "le"]);
 const FSA_RE = /^[a-z]\d[a-z]$/;
 const POSTAL_RE = /^[a-z]\d[a-z]\d[a-z]\d$/;
 
@@ -50,19 +52,11 @@ export function classify(q) {
   return { kind: "text" };
 }
 
-/** Score every school against the query. Returns sorted schools plus city and board matches. */
-export function searchAll(rows, boards, q, { limit = 50 } = {}) {
-  const qn = norm(q);
-  const out = { q, qn, ...classify(q), schools: [], cities: [], boards: [] };
-  if (!qn) return out;
-  if (out.kind !== "text") {
-    out.schools = rows.filter((r) => r.f === out.fsa).sort((a, b) => a.n.localeCompare(b.n));
-    return out;
-  }
-  const tokens = qn.split(" ").filter(Boolean);
+/** Every school whose name, other names or city has all the words, best match first. */
+function match(rows, tokens, { qn, place, want = {}, initials = false }) {
   const hard = tokens.filter((t) => !SOFT.has(t));
   const useTokens = hard.length ? hard : tokens;
-  const cityCount = new Map();
+  const cities = new Map();
   const scored = [];
   for (const r of rows) {
     const nameT = r._nt || (r._nt = r._a ? [...r._n.split(" "), ...r._a.split(" ")] : r._n.split(" "));
@@ -70,7 +64,8 @@ export function searchAll(rows, boards, q, { limit = 50 } = {}) {
     let score = 0;
     let ok = true;
     for (const t of useTokens) {
-      const inName = nameT.some((w) => w.startsWith(t));
+      // "ab lucas" is A B Lucas: the letters of a short word start the words of the name, in order
+      const inName = nameT.some((w) => w.startsWith(t)) || (initials && t.length < 4 && nameT.some((_, i) => [...t].every((c, j) => nameT[i + j]?.startsWith(c))));
       const inCity = cityT.some((w) => w.startsWith(t));
       if (!inName && !inCity && !(r.f && r.f.toLowerCase() === t)) {
         ok = false;
@@ -84,18 +79,51 @@ export function searchAll(rows, boards, q, { limit = 50 } = {}) {
     for (const t of tokens) if (SOFT.has(t) && nameT.some((w) => w.startsWith(t))) score += 6;
     if (r._n.startsWith(qn)) score += 60;
     if (r._n === qn) score += 80;
-    if (r._c === qn) {
+    if (r._c === place) {
       score += 30;
-      cityCount.set(r.c, (cityCount.get(r.c) || 0) + 1);
+      cities.set(r.c, (cities.get(r.c) || 0) + 1);
     }
+    // "westdale high school": the secondary school comes before the elementary one of the same name
+    if (want.level && (r.l === want.level || r.l === "B")) score += 40;
+    if (want.catholic && /catholic/.test(r.sys)) score += 20;
+    if (want.lang && r.lang === want.lang) score += 20;
     score -= r.n.length / 50;
     scored.push([score, r]);
   }
-  scored.sort((a, b) => b[0] - a[0] || a[1].n.localeCompare(b[1].n));
-  out.total = scored.length;
-  out.schools = scored.slice(0, limit).map((x) => x[1]);
-  out.allSchools = scored.map((x) => x[1]);
-  out.cities = [...cityCount.entries()].map(([name, count]) => ({ name, count }));
+  scored.sort((x, y) => y[0] - x[0] || x[1].n.localeCompare(y[1].n));
+  return { list: scored.map((x) => x[1]), cities };
+}
+
+/**
+ * What the query finds: schools, best match first, plus city and board matches.
+ *   read       what the words mean (school-query.js), or null when they are only a name or a place
+ *   filters    the level, grade, program and language to start with; allSchools is the list before them
+ *   narrow     true for a school the other words allow (Catholic, a board, the GTA)
+ *   missing    a filter asked for that no school here has, so it was left out
+ *   plain      searches the words as names only
+ *   typing     the suggestion box: a lone word that starts a school's name is a name ("ib", "best")
+ */
+export function searchAll(rows, boards, q, { limit = 50, plain = false, typing = false } = {}) {
+  const qn = norm(q);
+  const out = { q, qn, ...classify(q), schools: [], allSchools: [], cities: [], boards: [], read: null, filters: {}, missing: [], total: 0, narrow: () => true };
+  if (!qn) return out;
+  if (out.kind !== "text") {
+    out.schools = rows.filter((r) => r.f === out.fsa).sort((a, b) => a.n.localeCompare(b.n));
+    return out;
+  }
+  const done = (list) => {
+    const shown = list.filter((r) => Object.entries(out.filters).every(([k, v]) => FILTERS[k](r, v)));
+    out.allSchools = list;
+    out.total = shown.length;
+    out.schools = shown.slice(0, limit);
+    return out;
+  };
+  // the Ministry's school number, with or without its first zeros
+  if (/^\d{4,6}$/.test(q.trim())) {
+    const id = q.trim().padStart(6, "0");
+    const found = rows.filter((r) => r.id === id);
+    if (found.length) return done(found);
+  }
   if (boards) {
     out.boards = boards
       .filter((b) => {
@@ -104,7 +132,67 @@ export function searchAll(rows, boards, q, { limit = 50 } = {}) {
       })
       .slice(0, 4);
   }
-  return out;
+  const tokens = qn.split(" ").filter(Boolean);
+  const inFull = rows.some((r) => ` ${r._n}`.includes(` ${qn}`)); // the words as typed are in a school's name
+  const read = plain ? null : readQuery(q, boards);
+  const place = read ? read.rest.join(" ") : qn;
+  const isPlace = !!place && rows.some((r) => r._c === place);
+  const asName = plain || !read.any || (inFull && !read.boards.length && ((read.rest.length && !isPlace) || (typing && tokens.length === 1)));
+  if (asName) {
+    const words = plain || inFull || !read.kept.length ? tokens : read.kept;
+    let m = match(rows, words, { qn, place: plain ? qn : place });
+    if (!m.list.length && words.length > 1) m = match(rows, words, { qn, place, initials: true });
+    out.cities = [...m.cities].map(([name, count]) => ({ name, count }));
+    // "viamonde", "trillium lakelands": a board's name and no school's
+    if (!m.list.length && !plain && out.boards.length) {
+      const named = out.boards;
+      out.read = { ...read, boards: named, any: true };
+      out.narrow = (r) => named.some((b) => b.n === r.b);
+      return done(rows.filter(out.narrow));
+    }
+    return done(m.list);
+  }
+  out.read = read;
+  if (read.boards.length) out.boards = read.boards;
+  const named = new Set(read.boards.map((b) => b.n));
+  const byName = (read.byName = read.rest.length > 0 && !isPlace);
+  out.narrow = (r) => (!named.size || named.has(r.b)) && (!read.gta || !!r.gta) && (!read.catholic || byName || /catholic/.test(r.sys));
+  const pool = rows.filter(out.narrow);
+  if (!read.rest.length) {
+    // only a guide or "near me": no list of every school in Ontario
+    if (!["level", "grade", "prog", "lang", "catholic", "gta"].some((k) => read[k]) && !named.size) return out;
+    out.allSchools = [...pool].sort((a, b) => a.n.localeCompare(b.n));
+  } else {
+    let m = match(pool, read.rest, { qn, place, want: read });
+    if (!m.list.length && tokens.length > 1) m = match(pool, read.rest, { qn, place, want: read, initials: true });
+    out.allSchools = m.list;
+    out.cities = [...m.cities].map(([name, count]) => ({ name, count }));
+  }
+  // a name keeps every school that has it, the asked-for kind first; a place, a board or no name at all is narrowed
+  let left = out.allSchools;
+  for (const k of byName ? ["prog", "grade"] : ["prog", "grade", "lang", "level"]) {
+    if (!read[k] || !left.length) continue;
+    const some = left.filter((r) => FILTERS[k](r, read[k]));
+    if (some.length) [out.filters[k], left] = [read[k], some];
+    else out.missing.push(k);
+  }
+  return done(out.allSchools);
+}
+
+/** The words with their spelling put right, when that finds schools; null otherwise. */
+export function mended(rows, boards, q) {
+  const better = classify(q).kind === "text" ? mendQuery(rows, boards, q) : null;
+  if (!better) return null;
+  const found = searchAll(rows, boards, better);
+  return found.allSchools.length || found.read?.topics.length ? better : null;
+}
+
+/** Schools with this phone number, when the words are one; null when they aren't. */
+export async function phoneSearch(rows, q) {
+  const phone = phoneIn(q);
+  if (!phone) return null;
+  const ids = (await loadPhones())[phone] || [];
+  return rows.filter((r) => ids.includes(r.id));
 }
 
 function highlight(text, qn) {
@@ -183,18 +271,36 @@ class Combobox {
     if (this.input.value.trim() !== q) return;
     // the compare picker finds every school; the site search leaves First Nation schools out until asked
     const pool = this.mode === "compare" ? rows : rows.filter(inDefaultSearch);
-    const res = searchAll(pool, this.mode === "compare" ? null : boards, q, { limit: 7 });
-    const fnRes = this.mode === "compare" ? null : searchAll(rows.filter((r) => !inDefaultSearch(r)), null, q, { limit: 1 });
+    let asked = q; // what is searched: the words typed, or their spelling put right
+    let res = searchAll(pool, this.mode === "compare" ? null : boards, q, { limit: 7, typing: true });
+    const byPhone = await phoneSearch(rows, q).catch(() => null);
+    if (this.input.value.trim() !== q) return;
+    if (byPhone) Object.assign(res, { schools: byPhone, allSchools: byPhone, total: byPhone.length });
+    // no name fits: a career or a program may ("plumber"), and only then is the spelling put right
+    let study = {};
+    const nothing = () => res.kind === "text" && !res.allSchools.length && !res.boards.length && (!res.read?.any || res.read.rest.length > 0) && !byPhone && q.length > 1;
+    if (nothing() && !addr.length && !looksLikeAddress(q) && !(this.mode !== "compare" && this.ps?.length && Object.values(searchPostSecondary(this.ps, q)).some((x) => x === true || x.length))) {
+      if (this.mode !== "compare") study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => ({}));
+      if (this.input.value.trim() !== q) return;
+      const exact = Object.values(study).some((x) => x?.topical?.length && !x.fixed);
+      const better = exact ? null : mended(pool, this.mode === "compare" ? null : boards, q);
+      if (better) [asked, res, study] = [better, searchAll(pool, this.mode === "compare" ? null : boards, better, { limit: 7 }), {}];
+    }
+    const fnRes = this.mode === "compare" || res.read?.any ? null : searchAll(rows.filter((r) => !inDefaultSearch(r)), null, q, { limit: 1 });
     const fnTotal = !fnRes ? 0 : fnRes.kind === "text" ? fnRes.total || 0 : fnRes.schools.length;
-    this.emit("osf:results", { q, kind: res.kind, fsa: res.fsa, schools: res.allSchools || res.schools });
+    this.emit("osf:results", { q, kind: res.kind, fsa: res.fsa, schools: res.kind === "text" ? res.allSchools.filter((r) => Object.entries(res.filters).every(([k, v]) => FILTERS[k](r, v))) : res.schools });
     const items = [];
-    let html = "";
+    let html = asked === q ? "" : `<div class="empty" role="status">${t("Showing results for “{q}”", { q: esc(asked) })}</div>`;
     const add = (group, item) => {
       if (group && !html.includes(`data-g="${group}"`)) html += `<div class="grp" data-g="${group}" role="presentation">${t(group)}</div>`;
       const i = items.length;
       items.push(item);
       html += `<a id="${this.list.id}-o${i}" role="option" aria-selected="false" href="${item.href}" data-i="${i}"><span class="ico">${icon(item.icon)}</span><span><span class="t" style="display:block">${item.t}</span><span class="s" style="display:block">${item.s}</span></span></a>`;
     };
+    if (this.mode !== "compare" && res.read) {
+      if (res.read.near) add("Schools", { href: u("/search/?near=me"), icon: "locate", t: t("Schools near me"), s: t("Uses your location, in this tab only") });
+      for (const x of topics(res.read, asked)) add("Guides", { href: x.href, icon: x.icon, t: esc(x.title), s: esc(x.text) });
+    }
     // what looks like an address is most likely one: its matches come first
     for (const a of addr) add("Address", { href: u(`/search/?q=${encodeURIComponent(a.label)}&address=1`), icon: "pin", t: esc(a.label), s: t("Schools nearest this address") });
     if (this.mode !== "compare") {
@@ -206,7 +312,7 @@ class Combobox {
     }
     // Colleges and universities, in their own group: above the schools when the words name one ("McMaster"),
     // below them when they only match a town ("Kingston"), so the first schools stay where they were
-    const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length ? searchPostSecondary(this.ps, q) : null;
+    const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length && !res.read?.any ? searchPostSecondary(this.ps, q) : null;
     const addPs = () => {
       const fr = document.documentElement.lang.startsWith("fr");
       for (const r of [...ps.names, ...ps.campuses, ...ps.places].slice(0, 3)) {
@@ -223,30 +329,31 @@ class Combobox {
     };
     const psFirst = ps && (ps.names.length || ps.campusFirst || ps.generic);
     if (psFirst) addPs();
-    for (const r of res.schools.slice(0, res.kind === "text" ? 7 : 5)) {
+    // "kindergarten" or a board's name fits thousands of schools or hundreds: the list of all of them says more than seven do
+    const many = this.mode !== "compare" && res.read && !res.read.rest.length && !byPhone;
+    for (const r of many ? [] : res.schools.slice(0, res.kind === "text" ? 7 : 5)) {
       add("Schools", { href: u(`/school/${r.id}/`), icon: "school", t: highlight(r.n, res.qn), s: esc(schoolSub(r)), id: r.id, name: r.n });
     }
     if (ps && !psFirst) addPs();
     if (this.mode !== "compare" && looksLikeAddress(q) && !addr.length) {
       add("Address", { href: u(`/search/?q=${encodeURIComponent(q)}&address=1`), icon: "search", t: t("Find schools near “{q}”", { q: esc(q) }), s: t("Schools nearest this address") });
     }
-    if (this.mode !== "compare" && (res.total || 0) > 7) {
+    if (this.mode !== "compare" && (res.total > 7 || (many && res.total))) {
       add(null, { href: u(`/search/?q=${encodeURIComponent(q)}`), icon: "search", t: t("See all {n} results", { n: num(res.total) }), s: t("Filter by level, language and board") });
     }
     if (fnTotal) {
       add(null, { href: u(`/search/?q=${encodeURIComponent(q)}&fn=1`), icon: "search", t: fnTotal === 1 ? t("1 First Nation school matches") : t("{n} First Nation schools match", { n: num(fnTotal) }), s: t("Left out of search unless you ask for them") });
     }
-    // nothing on the school side: look for a career page or a program ("nursing"), loading those lists only now
-    if (!items.length && this.mode !== "compare" && res.kind === "text" && q.length > 1) {
-      const { careers, programs, subjects, degrees } = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => ({}));
-      if (this.input.value.trim() !== q) return;
+    // nothing on the school side: a career page or a program ("nursing"), from the lists loaded above
+    if (!items.length) {
+      const { careers, programs, subjects, degrees } = study;
       const say = (r) => (r.fixed ? t("Showing results for “{q}”", { q: esc(r.fixed) }) : t("Matching “{q}”", { q: esc(q) }));
       for (const c of (careers?.topical || []).slice(0, 3)) add("Careers", { href: u(c.href), icon: "work", t: highlight(c.title, res.qn), s: careers.fixed ? say(careers) : t("Requirements, pay and related programs") });
       if (programs?.topical.length) add("College and university programs", { href: u(`/colleges-universities/programs/?q=${encodeURIComponent(q)}`), icon: "school", t: programs.topical.length === 1 ? t("1 approved college program") : t("{n} approved college programs", { n: num(programs.topical.length) }), s: say(programs) });
       if (degrees?.topical.length) add("College and university programs", { href: u(`/postsecondary/universities/programs/?q=${encodeURIComponent(q)}`), icon: "school", t: degrees.topical.length === 1 ? t("1 university program") : t("{n} university programs", { n: num(degrees.topical.length) }), s: say(degrees) });
       if (subjects?.topical.length) add("College and university programs", { href: u(`/postsecondary/universities/subjects/?q=${encodeURIComponent(q)}`), icon: "school", t: subjects.topical.length === 1 ? t("1 university subject") : t("{n} university subjects", { n: num(subjects.topical.length) }), s: say(subjects) });
     }
-    if (!items.length) html = `<div class="empty">${t("No matches for “{q}”. Try a shorter name, a city, or the first 3 characters of a postal code.", { q: esc(q) })}</div>`;
+    if (!items.length) html = byPhone ? `<div class="empty">${t("No school in the Ministry’s list has the phone number {phone}.", { phone: esc(q) })}</div>` : `<div class="empty">${t("No matches for “{q}”. Try a shorter name, a city, or the first 3 characters of a postal code.", { q: esc(q) })}</div>`;
     this.items = items;
     this.active = -1;
     this.list.innerHTML = html;
