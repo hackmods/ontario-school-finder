@@ -898,7 +898,7 @@ class Site:
         questions = family.visit_questions(s, info=info, badges=badges, offered=offered, class_status=cs,
                                            has_childcare_here=bool(s["childcare"]["at_address"]), sq=s.get("student_experience") or [])
         return {"offered": offered, "grade_span": family.grade_span_label(s.get("grades")), "badges": badges, "listed": listed,
-                "strip": self.freshness_strip(s, info), "key_dates": self.info.key_dates(s["board_number"], s["level"]),
+                "strip": self.freshness_strip(s, info), "key_dates": self.info.key_dates(s["board_number"], s["level"], s.get("grades")),
                 "council": self.info.school_council(s["board_number"]), "office": self.info.dates.office(s["board_number"]), "bell": self.bells.for_school(s),
                 "in_building": self.info.in_building(s),
                 "opened": family.opened_label(s.get("date_open")),
