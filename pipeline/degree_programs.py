@@ -45,6 +45,29 @@ def fold(text: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text.lower().replace("œ", "oe")).split())
 
 
+def slug(text: str) -> str:
+    return fold((text or "").replace("&", " and ")).replace(" ", "-")
+
+
+def keys(uid: str, programs: list[dict]) -> list[str]:
+    """One key per row for saved shortlists: the name, because credentials and addresses change more often between readings.
+
+    Rows that share a name add "~" and their address, or their credential where the address is shared too."""
+    groups = {}
+    for row in programs:
+        groups.setdefault(slug(row["name"]), []).append(row)
+    out = {}
+    for base, rows in groups.items():
+        paths = [slug(re.sub(r"/index\.html?$", "", urlsplit(r.get("url") or "").path)) for r in rows]
+        creds = [slug(r.get("credential")) for r in rows]
+        marks = next((m for m in (paths, creds, [f"{p}.{c}" for p, c in zip(paths, creds)]) if len(set(m)) == len(rows)), None)
+        if not base or marks is None:
+            raise ValueError(f"{uid}: {rows[0]['name']} needs a name, address or credential that tells it apart")
+        for row, mark in zip(rows, marks):
+            out[id(row)] = base if len(rows) == 1 else f"{base}~{mark}"
+    return [out[id(row)] for row in programs]
+
+
 def areas(name: str) -> list[str]:
     text = fold(name)
     return [key for key, words in _AREAS if words.search(text)]
@@ -88,6 +111,7 @@ def check(uid: str, data: dict, inst: dict, today: date) -> None:
         if key in seen:
             raise ValueError(f"{uid}: {name} is listed twice")
         seen.add(key)
+    keys(uid, data["programs"])
 
 
 def load(folder: Path, publishing: dict, institutions: dict, today: date | None = None) -> dict[str, dict]:
@@ -106,6 +130,7 @@ def load(folder: Path, publishing: dict, institutions: dict, today: date | None 
         check(uid, data, institutions[uid], today)
         if schools[uid] == "link":
             data = dict(data, programs=[], reason=data["reason"] or "terms")
-        out[uid] = dict(data, programs=sorted((dict(r, areas=areas(" ".join(filter(None, (r["name"], r.get("name_fr")))))) for r in data["programs"]),
+        out[uid] = dict(data, programs=sorted((dict(r, key=key, areas=areas(" ".join(filter(None, (r["name"], r.get("name_fr"))))))
+                                               for r, key in zip(data["programs"], keys(uid, data["programs"]))),
                                               key=lambda r: (fold(r["name"]), fold(r.get("credential") or ""))))
     return out

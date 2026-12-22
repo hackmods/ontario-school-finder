@@ -47,3 +47,106 @@ test("A university's page lists its programs with the date checked", async ({ pa
   await expect(section).toContainText("December 21, 2026");
   await expect(section.locator("a", { hasText: "Nursing" }).first()).toHaveAttribute("href", /trentu\.ca/);
 });
+
+const SHORTLIST = "/postsecondary/shortlist/", STORAGE = "osf-ps-saved-v1";
+const seed = (page, items) => page.addInitScript(([key, value]) => localStorage.getItem(key) || localStorage.setItem(key, value), [STORAGE, JSON.stringify({ version: 1, items })]);
+const stored = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)).items, STORAGE);
+
+for (const lang of ["", "/fr"]) {
+  test("A university program is saved, printed and removed " + (lang || "en"), async ({ page }) => {
+    await page.goto(lang + PAGE + "?q=nursing&university=trent-university");
+    const row = page.locator("[data-dg-results] li").first(), heart = row.locator("[data-ps-save]");
+    const name = await row.locator(".t").innerText();
+    await expect(heart).toHaveAttribute("aria-pressed", "false");
+    await heart.press("Enter");
+    await expect(heart).toHaveAttribute("aria-pressed", "true");
+    await expect(heart).toBeFocused();
+    await expect(page.locator("[data-ps-message]")).toContainText(name);
+    // the list is drawn again as you type: the saved one stays marked, and pressing it again takes it off
+    await page.locator("#dg-q").fill("");
+    await page.locator("#dg-q").fill("nursing");
+    await expect(heart).toHaveAttribute("aria-pressed", "true");
+    await heart.click();
+    expect(await stored(page)).toEqual([]);
+    await heart.click();
+    expect((await stored(page))[0].key).toMatch(/^degree:trent-university\/[a-z0-9-]+$/);
+
+    await page.goto(lang + SHORTLIST);
+    const item = page.locator("[data-choice]");
+    await expect(item).toContainText(lang ? "Dans la liste de l’université lors de la vérification du 21 décembre 2026" : "Listed by the university when checked on December 21, 2026");
+    await expect(item.locator("a").first()).toHaveAttribute("href", lang + "/university/trent-university/#programs");
+    await expect(item.locator('a[href*="trentu.ca"]').first()).toBeVisible();
+    await expect(item).toHaveAttribute("data-choice-school", "trent-university");
+    await page.emulateMedia({ media: "print" });
+    await expect(item).toBeVisible();
+    await expect(item).toContainText(name);
+    await expect(item.locator(".ps-choice-status")).toBeVisible();
+    await expect(item.locator("[data-ps-remove]")).toBeHidden();
+    await page.emulateMedia({ media: "screen" });
+    await item.locator("[data-ps-remove]").click();
+    await expect(item).toHaveCount(0);
+    expect(await stored(page)).toEqual([]);
+  });
+
+  test("A program that left its list keeps its name and says so " + (lang || "en"), async ({ page }) => {
+    await seed(page, [
+      { key: "degree:trent-university/underwater-basketry", label: "Underwater Basketry · BA · Trent University" },
+      { key: "degree:wilfrid-laurier-university/history", label: "History · Wilfrid Laurier University" },
+      { key: "degree:nowhere/history", label: "History · Nowhere" },
+    ]);
+    await page.goto(lang + SHORTLIST);
+    const items = page.locator("[data-choice]");
+    await expect(items.nth(0)).toContainText("Underwater Basketry · BA · Trent University");
+    await expect(items.nth(0)).toContainText(lang ? "N’est plus dans la liste de l’université sous ce nom lors de la vérification du 21 décembre 2026" : "No longer listed by the university under this name when checked on December 21, 2026");
+    await expect(items.nth(0).locator('.ps-choice-status a[href*="trentu.ca"]')).toHaveText(lang ? "Liste de l’université" : "University’s list");
+    await expect(items.nth(0).locator("time")).toHaveCount(0);
+    await expect(items.nth(1)).toContainText(lang ? "La liste de l’université a changé" : "The university’s list changed");
+    await expect(items.nth(2)).toContainText(lang ? "Fiche indisponible" : "Listing unavailable");
+    await page.emulateMedia({ media: "print" });
+    await expect(items.nth(0).locator(".ps-choice-status")).toBeVisible();
+    await page.emulateMedia({ media: "screen" });
+    await items.nth(0).locator("[data-ps-remove]").click();
+    await expect(items).toHaveCount(2);
+  });
+}
+
+test("A university set to link never has its saved programs called ended", async ({ page }) => {
+  await page.route("**/data/ps-saved.json*", async (route) => {
+    const index = await (await route.fetch()).json();
+    for (const key of Object.keys(index)) if (key.startsWith("degree:trent-university/")) delete index[key];
+    index["degree-list:trent-university"].checked = null;
+    await route.fulfill({ json: index });
+  });
+  await seed(page, [{ key: "degree:trent-university/nursing", label: "Nursing · Trent University" }]);
+  await page.goto(SHORTLIST);
+  const item = page.locator("[data-choice]");
+  await expect(item).toContainText("Nursing · Trent University");
+  await expect(item).toContainText("This site now shows only a link to this university’s programs.");
+  await expect(item).not.toContainText("No longer listed");
+  await expect(item.locator('.ps-choice-status a[href*="trentu.ca"]')).toBeVisible();
+});
+
+test("Saving fits the search and the shortlist at every width", async ({ page }) => {
+  for (const lang of ["", "/fr"]) {
+    await page.goto(lang + PAGE);
+    const heart = page.locator("[data-dg-results] [data-ps-save]").first();
+    if (await heart.getAttribute("aria-pressed") !== "true") await heart.click(); // both languages share one list
+    for (const path of [PAGE, SHORTLIST]) {
+      await page.goto(lang + path);
+      await expect(page.locator(path === PAGE ? "[data-dg-results] [data-ps-save]" : "[data-choice]").first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [375, 768, 1280, 1920, 2560]) {
+        await page.setViewportSize({ width, height: 900 });
+        const m = await page.evaluate(() => ({
+          over: document.documentElement.scrollWidth - innerWidth,
+          hearts: [...document.querySelectorAll("[data-dg-results] li")].every((li) => {
+            const a = li.querySelector("a").getBoundingClientRect(), b = li.querySelector("button").getBoundingClientRect(), box = li.getBoundingClientRect();
+            return b.width >= 44 && b.height >= 44 && b.left >= a.right && box.right - b.right <= 1;
+          }),
+        }));
+        expect(m, `${lang}${path} at ${width}`).toEqual({ over: expect.any(Number), hearts: true });
+        expect(m.over).toBeLessThanOrEqual(1);
+      }
+    }
+  }
+});

@@ -190,6 +190,8 @@ Each university has one file in `site/post-secondary/degree-programs/`. A school
 3. Run it again with `--write`. It writes only when nothing is left to settle.
 4. `pytest pipeline/tests/test_degree_programs.py` checks the shape, the hosts and the removal switch. Then open five random programs per university.
 
+**Saved programs follow the name.** Keep a name as it was unless the university changed it: a new spelling tells everyone who saved the program that it's no longer listed.
+
 **When a school asks to be removed**, change its word to `link` in `site/post-secondary/publishing.json`, rebuild and publish, then record it in [permissions.md](permissions.md).
 
 ## 9. Monthly program statuses

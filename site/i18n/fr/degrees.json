@@ -1,5 +1,7 @@
 {
   "_about": "Fragment for the undergraduate program lists (2026-12-21). Machine translation, unreviewed.",
+  "Save university programs to your shortlist": "Ajoutez des programmes universitaires à votre liste",
+  "Press the heart beside a program in the university search to keep it on your postsecondary shortlist and in the report you print. If a university later drops the program from its list, your shortlist keeps the name and tells you.": "Appuyez sur le cœur à côté d’un programme dans la recherche universitaire pour le garder dans votre liste postsecondaire et dans le rapport à imprimer. Si l’université retire ensuite le programme de sa liste, la vôtre garde le nom et vous le signale.",
   "Search university programs": "Chercher un programme universitaire",
   "Programs {name} listed on its website on {date}. That does not mean they are taking applications: check the program’s page for openings, requirements and dates.": "Programmes affichés sur le site de {name} le {date}. Cela ne veut pas dire que les demandes sont acceptées : consultez la page du programme pour les places, les exigences et les dates.",
   "We link to this list instead of copying it: <a href=\"{url}\" rel=\"noopener\">see the programs on the university’s website</a>.": "Nous donnons le lien vers cette liste au lieu de la copier : <a href=\"{url}\" rel=\"noopener\">voir les programmes sur le site de l’université</a>.",

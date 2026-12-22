@@ -510,6 +510,37 @@ def _check_indexes(errors, dist, active, archived, credential_order):
             errors.append(f"{key}: shortlist must link to the correct bilingual approval detail")
 
 
+def _check_saved_degrees(errors, root, institutions):
+    """Every listed university program can be saved, and a university set to "link" leaves no program behind."""
+    data_dir = root / "site" / "dist" / "data"
+    saved = json.loads((data_dir / "ps-saved.json").read_text(encoding="utf-8"))
+    search = json.loads((data_dir / "degree-programs-index.json").read_text(encoding="utf-8"))
+    switch = json.loads((root / "site" / "post-secondary" / "publishing.json").read_text(encoding="utf-8"))["schools"]
+    listed, expected = {}, {}
+    for iid, inst in institutions.items():
+        if inst["type"] != "university":
+            continue
+        source = json.loads((root / "site" / "post-secondary" / "degree-programs" / f"{iid}.json").read_text(encoding="utf-8"))
+        rows = source["programs"] if switch[iid] == "list" else []
+        listed["degree-list:" + iid] = {"source": source["list_url"], "checked": source["checked_on"] if rows else None}
+        expected[iid] = Counter((row["name"], row.get("url")) for row in rows)
+    _exact(errors, "shortlist university lists", {(k, v["source"], v["checked"]) for k, v in saved.items() if k.startswith("degree-list:")},
+           {(k, v["source"], v["checked"]) for k, v in listed.items()})
+    found, keys = defaultdict(Counter), []
+    for uni, name, credential, url, _lang, _areas, key, *_french in search["rows"]:
+        iid = search["unis"][uni]["id"]
+        found[iid][name, url] += 1
+        keys.append(f"degree:{iid}/{key}")
+        row = saved.get(keys[-1], {})
+        if (row.get("source") != (url or search["unis"][uni]["l"]) or row.get("institution") != iid or row.get("sector") != "university"
+                or row.get("path") != f"/university/{iid}/#programs" or name not in row.get("en", "") or not row.get("fr")
+                or (credential and credential not in row["en"])):
+            errors.append(f"{keys[-1]}: the shortlist must hold this program's bilingual name and its university's page")
+    for iid, rows in expected.items():
+        _exact(errors, f"university program search for {iid}", found[iid], rows)
+    _exact(errors, "shortlist university programs", Counter(key for key in saved if key.startswith("degree:")), Counter(keys))
+
+
 def _inventory(data):
     active, archived = {}, {}
     owners = {}
@@ -558,6 +589,7 @@ def check(root):
         _research_downloads(dist, sources)
         _check_sitemaps(errors, dist, origin, set(active), browse)
         _check_indexes(errors, dist, active, archived, data["source"]["credential_order"])
+        _check_saved_degrees(errors, root, institutions)
     except (OSError, ValueError, KeyError, IndexError, ET.ParseError) as error:
         errors.append(f"Cannot validate postsecondary pages: {error}")
     if errors:
