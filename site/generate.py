@@ -462,7 +462,7 @@ class Site:
         # Data the scripts fetch (/data/...) is versioned by the pipeline run plus what this generator
         # derives from it, and stamped on every page as <html data-v> for lib.js's dataUrl().
         self.ctx_json = self.context_json()
-        self.env.globals["data_v"] = short_hash((DATA / "meta.json").read_bytes(), self.assets.js_v.encode(), self.ctx_json.encode(), *(p.read_bytes() for p in family.BoardInfo.files(HERE / "board-info")), (HERE / "school-links.json").read_bytes(), *((DATA / "college-programs.json").read_bytes() for _p in [1] if self.cprog))
+        self.env.globals["data_v"] = short_hash((DATA / "meta.json").read_bytes(), self.assets.js_v.encode(), self.ctx_json.encode(), *(p.read_bytes() for p in family.BoardInfo.files(HERE / "board-info")), (HERE / "school-links.json").read_bytes(), *((DATA / "college-programs.json").read_bytes() for _p in [1] if self.cprog), json.dumps(ps_paths.search_index()).encode())
         self.official_by_board = self._official()
         # hand-checked board records (registration, programs, transfers, supports, planning), inherited by schools
         self.info = family.BoardInfo(HERE / "board-info")
@@ -2352,6 +2352,7 @@ def main() -> int:
     if site.cprog:
         (DIST / "data" / "ps-saved.json").write_text(json.dumps(site.saved_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (DIST / "data" / "college-programs-index.json").write_text(json.dumps(site.ps_programs_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (DIST / "data" / "careers-index.json").write_text(json.dumps(ps_paths.search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (DIST / "data" / "degree-programs-index.json").write_text(json.dumps(site.ps_degrees_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (DIST / "data" / "university-subjects-index.json").write_text(json.dumps(ps_subjects_pages.search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     gz = precompress()
