@@ -1100,5 +1100,6 @@ Keep short topic labels in the two directories and full service names on the des
 - **Start and status must be true of the same line.** "September 2027" and "Open" never match a program that is open only in January. A status with no date (Mohawk) counts for every start.
 - **All 47 schools are on the page.** A college with no statuses shows why, from `NO_STATUS` in `site/ps_intakes.py`. The build stops when a college has neither a file nor a reason.
 - **Universities show a count of listed programs, never a status.** A listing doesn't say a program is taking applications.
+- **French subject names reach the English lists.** Schools list most programs in English, so `ps-query.js` maps "soudage" or "soins infirmiers" to the English words. A key goes in that table once: a repeated one replaces the first.
 - **The two detailed records stay as examples.** Requirements for every program would be thousands of facts to read twice each year, so the page links to each school instead.
 - **The data's version stamp now covers the status and degree files.** Before, a monthly refresh changed no address, so a returning visitor could keep last month's statuses.
