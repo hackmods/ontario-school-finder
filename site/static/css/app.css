@@ -1339,7 +1339,7 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
   .page-school .sq-ref { display: block; }
   .page-school .sq-label::before { content: none; }
   .page-school .sq-key { display: none; }
-  .page-school .print-foot { margin-top: 8pt; padding-top: 5pt; border-top: 1px solid #999; font-size: 8pt; color: #333; }
+  .print-foot { margin-top: 8pt; padding-top: 5pt; border-top: 1px solid #999; font-size: 8pt; color: #333; }
   .page-school a { color: inherit; text-decoration: none; }
 }
 /* phones: the board table's fixed first column leaves room for the figures */
@@ -2035,3 +2035,25 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 }
 @media (min-width: 1000px) { .pg-form:has(#pg-intake) { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)) minmax(0, .8fr); } }
 .table-wrap + [data-expired] + h2 { margin-top: 28px; }
+
+/* ---------- Data dictionary and For organizations ---------- */
+.dict-file { margin: 0 0 10px; }
+.dict-file > summary { cursor: pointer; min-height: 28px; }
+.dict-file[open] > summary { margin-bottom: 10px; }
+.dict-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.dict-table th, .dict-table td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-top: 1px solid var(--line); }
+.dict-table thead th { border-top: 0; color: var(--ink-3); font-size: .8rem; }
+.dict-table tbody th { font-weight: 500; overflow-wrap: anywhere; width: 28%; }
+.dict-table td { overflow-wrap: anywhere; }
+.dict-table td[data-label] { color: var(--ink-3); width: 26%; }
+.org-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.org-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 32px; }
+.org-facts dd { font-weight: 400; }
+@media (max-width: 760px) {
+  .org-split { grid-template-columns: minmax(0, 1fr); }
+  .dict-table thead { display: none; }
+  .dict-table tr { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+  .dict-table th, .dict-table td, .dict-table tbody th, .dict-table td[data-label] { display: block; width: auto; padding: 2px 0; border: 0; }
+  .dict-table td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
+}
+@media print { .dict-file > * { display: block; } }

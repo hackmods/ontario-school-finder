@@ -23,6 +23,12 @@ HERE = Path(__file__).resolve().parent
 FOLDER = HERE / "i18n"
 # paths that are the same in every language: data files, static files, the 404 page
 _SHARED = ("/data/", "/static/", "/favicon.ico", "/sitemap.xml", "/robots.txt", "/build.json", "/manifest")
+_DATA_PAGES = ("/data/", "/data/dictionary/")  # pages in both languages, in the folder of the shared files
+
+
+def shared(path: str) -> bool:
+    """One address for every language: files, not pages."""
+    return path.startswith(_SHARED) and path.split("#")[0].split("?")[0] not in _DATA_PAGES
 
 
 def load(lang: str, *, prefix: str | None = None) -> dict[str, str]:
@@ -69,14 +75,14 @@ class Lang:
         return t.format(**_decimals(kw)) if kw else t
 
     def url(self, path: str) -> str:
-        if self.lang == "en" or not path.startswith("/") or path.startswith("//") or path.startswith(_SHARED):
+        if self.lang == "en" or not path.startswith("/") or path.startswith("//") or shared(path):
             return path
         return "/" + self.lang + path
 
     def other(self, path: str) -> str:
         """The same page in the other language (the toggle's link)."""
         if self.lang == "en":
-            return "/fr" + path if not path.startswith(_SHARED) else path
+            return "/fr" + path if not shared(path) else path
         return path[len("/" + self.lang):] or "/" if path.startswith("/" + self.lang + "/") or path == "/" + self.lang else path
 
 

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {%- from "_icons.html" import icon -%}
+{% block head %}<link rel="alternate" type="application/atom+xml" title="{{ _('What’s new') }}" href="{{ u('/whats-new/feed.xml') }}">{% endblock %}
 {% block main %}
 <div class="page-head"><div class="wrap">
   <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ _("What’s new") }}</li></ol>
@@ -27,6 +28,7 @@
     <p class="small muted">{{ _("Each source’s own date is on How it works, and on every page that uses it.") }}</p>
     <div class="doc-actions">
       <a class="btn btn-sm" href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a>
+      <a class="btn btn-sm" href="{{ u('/whats-new/feed.xml') }}">{{ _("Follow with a feed reader") }}</a>
       <a class="btn btn-sm btn-ghost" href="{{ u('/corrections/') }}">{{ icon("flag") }}{{ _("Report a correction") }}</a>
     </div>
   </div>
