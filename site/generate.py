@@ -1950,9 +1950,9 @@ class Site:
         for i in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
             places = sorted({c["city"] for c in i["campuses"] if c.get("city") and discoverable(c)})
             out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": " · ".join(x for x in [i.get("legal_name")] + list(i.get("aliases") or []) if x) or None, "p": places,
-                        "u": ps_subjects_pages.campus_names(i) if i["type"] == "university" else None})
+                        "u": ps_subjects_pages.campus_names(i) if i["type"] == "university" else None, "sc": ps_subjects_pages.campus_short_names(i)})
         for r in out:
-            for k in ("nf", "a", "u"):
+            for k in ("nf", "a", "u", "sc"):
                 if not r[k]:
                     del r[k]
         return out

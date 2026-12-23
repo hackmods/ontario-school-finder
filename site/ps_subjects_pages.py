@@ -3,6 +3,7 @@ pages. The counts come from site/data/university-subjects.json (pipeline/ps_subj
 in a past year, never that a program is open."""
 from functools import lru_cache
 import json
+import re
 from pathlib import Path
 import unicodedata
 
@@ -41,13 +42,18 @@ def subject_href(code: str, uid: str | None = None) -> str:
 
 
 def campus_names(inst: dict) -> list[str]:
-    """Open affiliated and federated colleges ("Huron University College") and campus short names ("UTSC"), as search names for their university."""
+    """Open affiliated and federated colleges ("Huron University College"), as search names for their university."""
     own = [inst["name"], inst.get("name_fr"), inst.get("legal_name"), *(inst.get("aliases") or []),
            *(c.get("city") for c in inst["campuses"])]
     known = {az(x) for x in own if x}
     return [c["name"] for c in inst["campuses"]
-            if c.get("affiliated") and discoverable(c) and az(c["name"]) not in known] + [
-        c["short_name"] for c in inst["campuses"] if c.get("short_name") and discoverable(c)]
+            if c.get("affiliated") and discoverable(c) and az(c["name"]) not in known]
+
+
+def campus_short_names(inst: dict) -> list[list[str]]:
+    """[[what everyone calls it, the campus's name]] for the university's own open campuses ("UTSC"), so search finds one by its short name
+    and shows the full one. A former name in brackets is left out."""
+    return [[c["short_name"], re.sub(r"\s*\(formerly [^)]*\)", "", c["name"])] for c in inst["campuses"] if c.get("short_name") and discoverable(c)]
 
 
 def _universities(site) -> dict[str, dict]:

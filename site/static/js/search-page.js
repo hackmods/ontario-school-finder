@@ -141,15 +141,15 @@ async function collegesNamed(few, towns) {
   const { names, campuses, campusFirst } = searchPostSecondary(list, q);
   const exact = (r) => [r.n, r.nf].some((n) => n && norm(n) === norm(q));
   names.sort((x, y) => exact(y) - exact(x));
-  let found = [...names.map((r) => ({ r, name: (LANG === "fr" && r.nf) || r.n })), ...(few || campusFirst ? campuses.map(({ r, name }) => ({ r, name, part: true })) : [])];
+  let found = [...names.map((r) => ({ r, name: (LANG === "fr" && r.nf) || r.n })), ...(few || campusFirst ? campuses.map(({ r, name, own }) => ({ r, name, own, part: true })) : [])];
   if (!found.length) {
     const { schoolNamed } = await import("./ps-query.js");
     const r = schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })))(q)?.school.r;
     if (r) found = [{ r, name: (LANG === "fr" && r.nf) || r.n }];
   }
   found = found.slice(0, 3);
-  const row = ({ r, name, part }) => `<a class="card row-link" href="${u(`/${r.t === "c" ? "college" : "university"}/${r.id}/${part ? "#campuses" : ""}`)}"><span class="main"><span class="t">${esc(name)}</span><span class="s">${esc([
-    part ? t("Affiliated college") : r.t === "c" ? t("Public college") : t("Public university"), part ? (LANG === "fr" && r.nf) || r.n : (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · "))}</span></span><span class="chev">${icon("chev")}</span></a>`;
+  const row = ({ r, name, part, own }) => `<a class="card row-link" href="${u(`/${r.t === "c" ? "college" : "university"}/${r.id}/${part ? "#campuses" : ""}`)}"><span class="main"><span class="t">${esc(name)}</span><span class="s">${esc([
+    own ? t("Campus") : part ? t("Affiliated college") : r.t === "c" ? t("Public college") : t("Public university"), part ? (LANG === "fr" && r.nf) || r.n : (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · "))}</span></span><span class="chev">${icon("chev")}</span></a>`;
   namedHTML = found.length ? `<h2>${t("Colleges and universities")}</h2><div class="career-hits" data-ps-named style="margin-bottom:20px">${found.map(row).join("")}</div>` : "";
   return found.length;
 }

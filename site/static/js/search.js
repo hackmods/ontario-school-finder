@@ -33,8 +33,10 @@ export function searchPostSecondary(list, q) {
   const places = list.filter((r) => !names.includes(r) && isPlace(r));
   // r.u: a university's affiliated colleges ("Huron University College"), each a result of its own. Many schools share
   // these names, so they come first only when the words also say it is a college or university.
-  const campuses = list.flatMap((r) => (r.u || []).filter(starts).map((name) => ({ r, name })));
-  return { names, places, campuses, campusFirst: campuses.length > 0 && words.length > real.length, generic: false };
+  // r.sc: the short name of a university's own campus and its full name (["UTSC", "University of Toronto Scarborough"])
+  const own = list.flatMap((r) => (r.sc || []).filter(([short]) => starts(short)).map(([short, name]) => ({ r, name: `${name} (${short})`, own: true })));
+  const campuses = [...own, ...list.flatMap((r) => (r.u || []).filter(starts).map((name) => ({ r, name })))];
+  return { names, places, campuses, campusFirst: own.length > 0 || (campuses.length > 0 && words.length > real.length), generic: false };
 }
 
 export function acronym(name) {
@@ -333,7 +335,7 @@ class Combobox {
       for (const r of [...ps.names, ...ps.campuses, ...ps.places].slice(0, 3)) {
         if (r.r) {
           add("Colleges and universities", { href: u(`/university/${r.r.id}/#campuses`), icon: "school", t: highlight(r.name, res.qn),
-            s: esc(`${t("Affiliated college")} · ${fr && r.r.nf ? r.r.nf : r.r.n}`) });
+            s: esc(`${r.own ? t("Campus") : t("Affiliated college")} · ${fr && r.r.nf ? r.r.nf : r.r.n}`) });
           continue;
         }
         const name = fr && r.nf ? r.nf : r.n;
