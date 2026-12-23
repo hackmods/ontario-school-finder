@@ -32,9 +32,8 @@ for (const [prefix, open, same] of [["", "Open to any faith", "The same rule."],
     for (const link of await rows.locator("td:last-child a").all()) expect(await link.getAttribute("href")).toMatch(/^https?:/);
     await fits(page);
     await page.locator("#move-board").fill("Niagara");
-    const left = await page.locator(".move-table tbody tr:visible").count();
-    expect(left).toBeGreaterThan(0);
-    expect(left).toBeLessThan(5);
+    await expect.poll(() => page.locator(".move-table tbody tr:visible").count()).toBeLessThan(5);
+    expect(await page.locator(".move-table tbody tr:visible").count()).toBeGreaterThan(0);
   });
 }
 
