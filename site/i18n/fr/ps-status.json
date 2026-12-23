@@ -7,7 +7,7 @@
   "Suspended": "Suspendu",
   "Any status": "Tous les états",
   "Start date not given": "Date de début non précisée",
-  "The college has more than one page for this program. Each start links to its own.": "Le collège a plus d’une page pour ce programme. Chaque début mène à la sienne.",
+  "The college has more than one page for this program. Each start links to its own.": "Le collège a plus d’une page pour ce programme. Chaque date de début mène à la page correspondante.",
   "Start": "Début",
   "Statuses come from the websites of {n} colleges, read about once a month: {names}. A program with no status here can still be open.": "Les états proviennent des sites Web de {n} collèges, consultés environ une fois par mois : {names}. Un programme sans état ici peut quand même être ouvert.",
   "Status by start date, from the college’s website": "État par date de début, selon le site Web du collège",

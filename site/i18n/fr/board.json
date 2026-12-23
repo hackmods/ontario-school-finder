@@ -33,7 +33,7 @@
   "Approximate school board area": "Territoire approximatif du conseil scolaire",
   "The shaded area joins together the nearest-school areas of this board’s schools. It is an approximation drawn from where schools are, <strong>not the board’s legal boundary</strong>. The Ministry’s board service area file is not currently published.": "La zone ombrée réunit les secteurs de l’école la plus proche pour les écoles de ce conseil. C’est une approximation tracée à partir de l’emplacement des écoles, <strong>et non la limite légale du conseil</strong>. Le fichier du ministère sur les territoires desservis par les conseils n’est pas publié actuellement.",
   "Official board results": "Résultats officiels du conseil",
-  "Reported by the Ministry for the whole board (all students, not a median of schools). Credit accumulation and graduation rates come from OnSIS; reading and literacy from EQAO.": "Publiés par le ministère pour l’ensemble du conseil (tous les élèves, et non une médiane des écoles). L’accumulation de crédits et les taux d’obtention du diplôme proviennent du SIIE ; la lecture et la littératie, de l’OQRE.",
+  "Reported by the Ministry for the whole board (all students, not a median of schools). Credit accumulation and graduation rates come from OnSIS; reading and literacy from EQAO.": "Publiés par le ministère pour l’ensemble du conseil (tous les élèves, et non une médiane des écoles). L’accumulation de crédits et les taux d’obtention du diplôme proviennent du SISOn ; la lecture et la littératie, de l’OQRE.",
   "{board}: board achievement and progress": "{board} : réussite et progrès du conseil",
   "Indicator": "Indicateur",
   "%": " %",

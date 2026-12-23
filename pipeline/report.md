@@ -1,6 +1,6 @@
 # Pipeline report
 
-Generated 2026-12-22 04:46 UTC in 212 s.
+Generated 2026-12-23 07:27 UTC in 502 s.
 
 ## Output
 
@@ -424,9 +424,8 @@ Placed by `python -m pipeline.private` on 2026-12-21. A school gets a pin only w
 
 - placed: 1120
 - placed on a second try: 100
-- not placed: 397
+- not placed: 398
 - no address: 15
-- service errors (tried again next run): 1
 
 Placed by a later answer, because the geolocator's first was on another street or outside the postal area (40):
 
@@ -471,7 +470,7 @@ Placed by a later answer, because the geolocator's first was on another street o
 - 669082 Ummaty School: asked 154 Colonnade Rd; first answer 154 Nepean Street, City Of Ottawa, Ontario; used 154 Colonnade Road South, City Of Ottawa, Ontario
 - 888174 York Academy: asked 7191 Yonge Street; first answer 7191 Yonge Street, Town Of Innisfil, Ontario; used 7191 Yonge Street, City Of Vaughan, Ontario
 
-Not placed (95; another 303 had no street-level answer at all):
+Not placed (94; another 304 had no street-level answer at all):
 
 - 665734 Acton Academy Mississauga (295 Queen Street South, Streetsville): the answer on its street is outside postal area L5M: 295 Queen Street South, Norfolk County, Ontario
 - 883112 Agile Preparatory Academy (52 Church Street, Toronto): the answer on its street is outside postal area M5C: 52 Church Street, City Of Toronto, Ontario
@@ -538,7 +537,6 @@ Not placed (95; another 303 had no street-level answer at all):
 - 886341 Northbridge Collegiate (2349 Fairview St, Burlington): the answer on its street is outside postal area L5B: 2349 Fairview Street, City Of Burlington, Ontario
 - 665034 Nurture the Nature Forest School (337 390 Morningside Avenue, Scarborough): the geolocator's answers are on another street: 337 Morningside Avenue, City Of Toronto, Ontario
 - 875236 Old Colony Christian Academy- Kingsville (1521 Road 4 West, Kingsville): the geolocator's answers are on another street: 1521 Concession Road 4 West, Town Of Kingsville, Ontario
-- 669989 Online SS Ontario (225 Webb Drive, Mississauga): the geolocator did not answer (asked again next run)
 - 667498 Ontario International Institute (80 Nashdene Ave, Building F, Scarborough): the geolocator's answers are on another street: 80 Nashdene Road, City Of Toronto, Ontario
 - 885338 Ontario Online Schools (1055 Shawnmarr Drive, Mississauga): the geolocator's answers are on another street: 1055 Shawnmarr Road, City Of Mississauga, Ontario
 - 669229 Pucks and Pencils (108 St George Street, Port Dover): the geolocator's answers are on another street: 108 1st Avenue Port Dover, Norfolk County, Ontario
