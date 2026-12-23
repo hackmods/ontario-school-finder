@@ -12,7 +12,8 @@ const PAGES = [
   "/colleges-universities/", "/colleges-universities/programs/?q=nursing", "/college/niagara-college/", "/university/university-of-toronto/",
   "/postsecondary/", "/postsecondary/universities/", "/postsecondary/universities/subjects/", "/postsecondary/universities/subjects/14-1001/",
   "/postsecondary/fields/", "/postsecondary/careers/", "/postsecondary/careers/electrician/", "/postsecondary/costs/", "/postsecondary/dates/",
-  "/postsecondary/intakes/", "/postsecondary/compare/", "/postsecondary/shortlist/", "/postsecondary/research/", "/postsecondary/supports/",
+  "/postsecondary/intakes/", "/postsecondary/compare/", "/postsecondary/shortlist/", "/postsecondary/research/", "/postsecondary/supports/", "/postsecondary/universities/programs/",
+  "/for-organizations/", "/data/dictionary/", "/guides/kindergarten-registration-by-board/", "/guides/who-can-enrol/", "/guides/schools-outside-your-area/",
 ];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
