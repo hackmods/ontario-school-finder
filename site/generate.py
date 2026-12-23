@@ -38,7 +38,6 @@ sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
 import display  # noqa: E402
 import board_admission  # noqa: E402
-import data_dictionary  # noqa: E402
 import board_dates  # noqa: E402
 import cities  # noqa: E402
 import similar  # noqa: E402
@@ -46,6 +45,7 @@ import staticmap  # noqa: E402
 import family  # noqa: E402
 import i18n  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
+import data_dictionary  # noqa: E402  (reads pipeline.sources, so it comes after the line above)
 import explorer  # noqa: E402
 import ps_earnings_view  # noqa: E402
 import ps_methodology  # noqa: E402

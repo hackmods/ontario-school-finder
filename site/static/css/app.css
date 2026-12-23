@@ -2047,11 +2047,13 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .dict-table td { overflow-wrap: anywhere; }
 .dict-table td[data-label] { color: var(--ink-3); width: 26%; }
 .org-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-.org-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.org-cards { display: grid; columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.org-cards > * { margin: 0; }
+@media (max-width: 900px) { .cards.org-cards { grid-template-columns: minmax(0, 1fr); } }
 .org-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
 .org-facts dd { font-weight: 400; }
 @media (max-width: 760px) {
-  .org-split, .org-cards { grid-template-columns: minmax(0, 1fr); }
+  .org-split, .org-facts { grid-template-columns: minmax(0, 1fr); }
   .dict-table thead { display: none; }
   .dict-table tr { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
   .dict-table th, .dict-table td, .dict-table tbody th, .dict-table td[data-label] { display: block; width: auto; padding: 2px 0; border: 0; }
