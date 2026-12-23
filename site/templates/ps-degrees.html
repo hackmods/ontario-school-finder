@@ -8,7 +8,7 @@
 </div></div>
 <section class="block"><div class="wrap">
   <noscript><p class="note-box">{{ _h('This search needs JavaScript. Each university’s page has its list: <a href="{url}">see the universities</a>.', url=u('/colleges-universities/') ~ '#universities') }}</p></noscript>
-  <form class="pg-form dg-form" data-dg-form role="search" hidden>
+  <form class="pg-form dg-form" data-dg-form data-without='{{ without|tojson }}' role="search" hidden>
     <div class="pg-field pg-q">
       <label for="dg-q">{{ _("Program or degree") }}</label>
       <input id="dg-q" type="search" placeholder="{{ _('Nursing, computer science, BCom…') }}" autocomplete="off" data-dg-q>
@@ -19,7 +19,7 @@
     </div>
     <div class="pg-field">
       <label for="dg-area">{{ _("Area (our grouping)") }}</label>
-      <select id="dg-area" data-dg-area><option value="">{{ _("All areas") }}</option>{% for a in areas %}<option value="{{ a.key }}">{{ a.label }}</option>{% endfor %}</select>
+      <select id="dg-area" data-dg-area><option value="">{{ _("All areas") }}</option>{% for a in areas %}<option value="{{ a.key }}">{{ a.label }}</option>{% endfor %}<option value="none">{{ _("Not in an area") }}</option></select>
     </div>
   </form>
   <p role="status" aria-live="polite" class="pg-count" data-dg-count></p>

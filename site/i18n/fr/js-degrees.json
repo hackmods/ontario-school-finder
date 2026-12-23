@@ -9,5 +9,9 @@
   "University programs": "Programmes universitaires",
   "See the listed program": "Voir le programme affiché",
   "See all {n} listed programs": "Voir les {n} programmes affichés",
-  "Listed by the university when checked. Ask whether it is taking applications.": "Affiché par l’université au moment de la vérification. Demandez si les demandes sont acceptées."
+  "Listed by the university when checked. Ask whether it is taking applications.": "Affiché par l’université au moment de la vérification. Demandez si les demandes sont acceptées.",
+  "This site has no program list for {university}.": "Ce site n’a aucune liste de programmes pour {university}.",
+  "See the university’s own list": "Voir la liste de l’université",
+  "1 more fits, but we have no area for it. Choose “Not in an area” to see it.": "Un autre correspond, mais nous ne l’avons classé dans aucun domaine. Choisissez « Sans domaine » pour le voir.",
+  "{n} more fit, but we have no area for them. Choose “Not in an area” to see them.": "{n} autres correspondent, mais nous ne les avons classés dans aucun domaine. Choisissez « Sans domaine » pour les voir."
 }

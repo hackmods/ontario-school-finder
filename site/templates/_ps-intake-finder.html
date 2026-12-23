@@ -4,7 +4,7 @@
   <h2>{{ _("Find a college program by start date") }}</h2>
   <p>{{ _("Statuses from the websites of {n} colleges. Each one shows the day we read it and may have changed since, so open the college’s page before you apply.", n=status_colleges|length) }}</p>
   <noscript><p class="note-box">{{ _h('This search needs JavaScript. Each college’s page has its full list: <a href="#colleges">see the colleges</a>.') }}</p></noscript>
-  <form class="pg-form if-form" data-if-form role="search" hidden>
+  <form class="pg-form if-form" data-if-form data-without='{{ schools.without|tojson }}' role="search" hidden>
     <div class="pg-field pg-q">
       <label for="if-q">{{ _("Program") }}</label>
       <input id="if-q" type="search" placeholder="{{ _('Nursing, welding, business…') }}" autocomplete="off" data-if-q>

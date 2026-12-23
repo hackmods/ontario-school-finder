@@ -66,6 +66,14 @@ def everyone(site) -> list[str]:
     return sorted((site.ps_name(site.ps[cid]) for cid, d in site.college_status.items() if d["applicants"] == "all"), key=alpha)
 
 
+ALSO = {"laurentian-university": "Université Laurentienne"}  # a name in use that the records don't have
+
+
+def named(inst, url) -> dict:
+    """A school the search has nothing for, as `schoolNamed` in static/js/ps-query.js reads it."""
+    return {"n": inst["name"], "nf": inst.get("name_fr"), "a": ALSO.get(inst["id"]), "u": url}
+
+
 def schools(site) -> dict:
     """{"college": [...], "university": [...]}: what the site has for each school, and where to look when it has nothing."""
     today = datetime.now(college_status.TORONTO).date()
@@ -74,12 +82,15 @@ def schools(site) -> dict:
         if e["institution"] and date.fromisoformat(e["date"]) >= today:
             dates[e["institution"]].append(e["date"])
     out = {"college": [], "university": []}
+    without = []
     for iid, inst in site.ps.items():
         d = site.college_status.get(iid)
         if inst["type"] == "college" and not d and iid not in NO_STATUS and site.publishing[iid] == "list":
             raise ValueError(f"{iid}: no status file and no reason in ps_intakes.NO_STATUS")
         degrees = site.degrees.get(iid) if inst["type"] == "university" else None
         found = sorted(dates[iid])
+        if inst["type"] == "college" and not d:
+            without.append(named(inst, inst.get("admissions_url") or inst["website"]))
         out[inst["type"]].append(dict(
             id=iid, name=site.ps_name(inst), path=site.ps_href(inst), admissions=inst.get("admissions_url") or inst["website"],
             programs=len({(r["name"], r["credential"]) for r in d["rows"]}) if d else 0, read=d["read"] if d else None, source=d["source"] if d else None,
@@ -88,4 +99,5 @@ def schools(site) -> dict:
             dates=len(found), next=found[0] if found else None))
     for rows in out.values():
         rows.sort(key=lambda r: alpha(r["name"]))
+    out["without"] = without
     return out

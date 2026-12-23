@@ -138,6 +138,7 @@ def degree_pages(site, home, paths):
     site.render(DEGREES[1:] + "index.html", "ps-degrees.html", page_kind="ps-degrees", title=heading, heading=heading, intro=intro,
                 description=intro, crumbs=trail, trail=trail, listed=listed,
                 unlisted=[dict(s, why=ps_status.no_list(s["reason"])) for s in schools if not s["programs"]],
+                without=[ps_intakes.named(site.ps[s["id"]], s["list_url"]) for s in schools if not s["programs"]],
                 areas=[dict(key=key, label=degree_programs.AREAS_FR[key] if i18n.CURRENT.lang == "fr" else label) for key, label, _w in degree_programs.AREAS])
 
 
