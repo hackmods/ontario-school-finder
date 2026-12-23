@@ -36,7 +36,7 @@
   "Schools in {city} by system and level": "Écoles à {city} par système et par palier",
   "System": "Système",
   "Total": "Total",
-  "Schools whose <strong>address</strong> is in {city}. An address is not an attendance boundary: your home school depends on your street and the board you choose. Each school’s page links to its board’s address lookup.": "Écoles dont l’<strong>adresse</strong> est à {city}. Une adresse n’est pas une zone de fréquentation : votre école de secteur dépend de votre rue et du conseil que vous choisissez. La page de chaque école renvoie à l’outil de recherche par adresse de son conseil.",
+  "Schools whose <strong>address</strong> is in {city}. An address is not an attendance boundary: your home school depends on your street and the board you choose. Each school’s page links to its board’s address lookup.": "Écoles dont l’<strong>adresse</strong> est à {city}. Une adresse n’est pas un secteur de fréquentation : votre école de secteur dépend de votre rue et du conseil que vous choisissez. La page de chaque école renvoie à l’outil de recherche par adresse de son conseil.",
   "Filter by school name": "Filtrer par nom d’école",
   "Showing {n} of {total}": "{n} sur {total} affichés",
   "No school here matches that name.": "Aucune école ici ne correspond à ce nom.",
