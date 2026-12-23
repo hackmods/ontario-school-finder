@@ -82,7 +82,6 @@
   "We aim for WCAG 2.1 level AA. Software checks run before each release, but nobody has tested the whole site with a screen reader. <a href=\"{url}\">Accessibility</a>": "Nous visons le niveau AA des WCAG 2.1. Des vérifications automatiques ont lieu avant chaque publication, mais personne n’a testé tout le site avec un lecteur d’écran. <a href=\"{url}\">Accessibilité</a>",
   "Languages": "Langues",
   "English and French. The French was translated by computer and hasn’t all been reviewed by a person.": "Le français et l’anglais. Le français a été traduit par ordinateur et n’a pas été entièrement révisé par une personne.",
-  "Who runs it": "Qui s’en occupe",
   "One person, independently. There is no contract, support line or promise of uptime. <a href=\"{url}\">About this site</a>": "Une seule personne, de façon indépendante. Il n’y a ni contrat, ni ligne de soutien, ni garantie de disponibilité. <a href=\"{url}\">À propos du site</a>",
   "If the site stopped": "Si le site s’arrêtait",
   "Copies of the downloads stay yours to use under their licences, and the <a href=\"{url}\">code is public</a>.": "Vous pourriez continuer d’utiliser vos copies des fichiers selon leurs licences, et le <a href=\"{url}\">code est public</a>.",
