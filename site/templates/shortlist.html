@@ -16,7 +16,7 @@
 </div></div>
 <section class="block"><div class="wrap">
   <noscript><div class="note">{{ icon("info") }}<div><p>{{ _("The shortlist needs JavaScript, because it is saved in your browser. Without it you can still open any school page, or write down the school numbers you want to come back to.") }}</p></div></div></noscript>
-  <div data-shortlist-root aria-live="polite"><p class="loading">{{ _("Loading…") }}</p></div>
+  <div data-shortlist-root data-wait="results" aria-live="polite"><p class="loading">{{ _("Loading…") }}</p></div>
   <p class="small muted" style="margin:16px 0 0;max-width:70ch">{{ _("The list is stored in this browser on this device. Clearing your browser data, or using another device, starts a new list.") }}</p>
 </div></section>
 {% endblock %}

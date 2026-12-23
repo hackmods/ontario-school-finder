@@ -19,7 +19,7 @@
 <section class="block" style="padding-top:20px">
   <div class="wrap">
     <noscript><div class="note">{{ icon("info") }}<div><p>{{ _h('Search needs JavaScript. You can still browse by <a href="{boards}">school board</a> or <a href="{areas}">postal area</a>.', boards=u("/boards/"), areas=u("/areas/")) }}</p></div></div></noscript>
-    <div data-results aria-live="polite">
+    <div data-results data-wait="results" aria-live="polite">
       <p class="loading">{{ _h("Type a school name, a city, a postal code like <strong>L2S 3A1</strong>, or a street address.") }}</p>
     </div>
   </div>

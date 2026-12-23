@@ -6,9 +6,9 @@
   <h1>{{ _("Search college programs") }}</h1>
   <p class="lede" style="margin:0">{{ _("The programs Ontario’s {c} public colleges are approved to offer: {n} programs in the Ministry’s list of {date}. Type a program or a field of study.", c=n_colleges, n=n_programs|num, date=date) }}</p>
 </div></div>
-<section class="block"><div class="wrap">
+<section class="block"><div class="wrap" data-wait="results">
   <noscript><p class="note-box">{{ _h('This search needs JavaScript. Each college’s page lists its approved programs: <a href="{url}">see the colleges</a>.', url=u('/colleges-universities/') ~ '#colleges') }}</p></noscript>
-  <form class="pg-form" data-pg-form role="search" hidden>
+  <form class="pg-form" data-pg-form data-hold role="search" hidden>
     <div class="pg-field pg-q">
       <label for="pg-q">{{ _("Program, field or code") }}</label>
       <input id="pg-q" type="search" placeholder="{{ _('Practical Nursing, welding, cybersecurity…') }}" autocomplete="off" data-pg-q>
@@ -34,8 +34,8 @@
       <select id="pg-sort" data-pg-sort><option value="az">{{ _("A to Z") }}</option><option value="near">{{ _("Nearest") }}</option></select>
     </div>
   </form>
-  <p class="small muted" style="margin:8px 0 0" role="status" hidden data-pg-status>{{ _("Nearest asks your browser for your location. It stays in this tab and is never stored or sent anywhere.") }}</p>
-  <p role="status" aria-live="polite" class="pg-count" data-pg-count></p>
+  <p class="small muted" style="margin:8px 0 0" role="status" hidden data-hold data-pg-status>{{ _("Nearest asks your browser for your location. It stays in this tab and is never stored or sent anywhere.") }}</p>
+  <p role="status" aria-live="polite" class="pg-count" data-loading="{{ _('Loading…') }}" data-pg-count></p>
   <p class="small muted" style="margin:0 0 12px">{{ _h('<strong>Approved is not the same as offered.</strong> Check the college’s site for dates, campus and openings.') }}</p>
   <p role="status" class="small" style="margin:0 0 12px" data-pg-note hidden></p>
   <ul class="tiles pg-results" data-pg-results></ul>

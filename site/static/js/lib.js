@@ -216,5 +216,8 @@ export function earlyPress(group) {
   return b;
 }
 
+/** A page's results are in, or won't come: let go of the room held for them ([data-wait] in app.css). */
+export const settled = () => document.querySelectorAll("[data-wait]").forEach((el) => el.removeAttribute("data-wait"));
+
 /** Someone following a link here. Back and reload keep the place the reader had, so nothing should scroll then. */
 export const arriving = () => !/reload|back/.test(performance.getEntriesByType("navigation")[0]?.type);

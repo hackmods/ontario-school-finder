@@ -1,7 +1,7 @@
 // Intake finder: the programs colleges list with a status for a start date, as each college's own site said on the day it was read.
 // A to Z only. Every result opens the college's own page, so a program with two pages (online, on campus) has two results and counts
 // once. A start month goes from the list when it begins. A status with no start date (Mohawk) stays for every start, and says so.
-import { LANG, arriving, dataUrl, t, esc, icon, num, qs } from "./lib.js";
+import { LANG, arriving, dataUrl, t, esc, icon, num, qs, settled } from "./lib.js";
 import { schoolNamed, searcher, pad } from "./ps-query.js";
 
 const form = qs("[data-if-form]");
@@ -10,6 +10,7 @@ const fr = LANG === "fr";
 let moved = false;
 for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
 const data = await fetch(dataUrl("/data/college-intakes-index.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+settled();
 if (!data) {
   $count.textContent = t("The program list didn’t load. Try again in a moment.");
 } else {

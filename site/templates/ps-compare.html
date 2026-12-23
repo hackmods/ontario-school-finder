@@ -7,9 +7,9 @@
   <h1>{{ heading }}</h1>
   <p class="lede">{{ description }}</p>
 </div></div>
-<section class="block"><div class="wrap">
+<section class="block"><div class="wrap" data-wait="results">
   <noscript><p class="note">{{ _("Turn on JavaScript for side-by-side comparisons. You can still browse and print individual profiles and approval records.") }}</p></noscript>
-  <div id="cmp-app" hidden>
+  <div id="cmp-app" data-hold hidden>
     <div class="cmp-controls">
       <label>{{ _("Compare") }}
         <select id="cmp-kind">

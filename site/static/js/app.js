@@ -134,23 +134,24 @@ if (qs("[data-search]")) import("./search.js");
 // Tables, the section nav and the letter bar scroll sideways on phones; without a cue people
 // never find the columns or links past the edge. Tables with a sticky first column only fade right.
 const seen = new WeakSet();
-const ro = "ResizeObserver" in window ? new ResizeObserver((es) => es.forEach((e) => e.target._fade?.())) : null;
+// measure every strip first and only then change them: turn about, each change made the browser lay out the whole page again
+const fadeAll = (els) => els.map((el) => [el, el.scrollWidth - el.clientWidth, el.scrollLeft]).forEach(([el, max, left]) => el._fade?.(max, left));
+const ro = "ResizeObserver" in window ? new ResizeObserver((es) => fadeAll(es.map((e) => e.target))) : null;
 function fadeEdges(el) {
   if (seen.has(el)) return;
   seen.add(el);
   const keepLeft = !!el.querySelector(".sticky"), table = el.matches(".table-wrap") && !el.hasAttribute("tabindex");
   const name = table && (qs("caption", el) || qs("h2, h3", el.closest("section, .card, details") || el))?.textContent.trim();
-  el._fade = () => {
-    const max = el.scrollWidth - el.clientWidth;
-    el.classList.toggle("fade-l", !keepLeft && max > 2 && el.scrollLeft > 2);
-    el.classList.toggle("fade-r", max > 2 && el.scrollLeft < max - 2);
+  el._fade = (max, left) => {
+    el.classList.toggle("fade-l", !keepLeft && max > 2 && left > 2);
+    el.classList.toggle("fade-r", max > 2 && left < max - 2);
     if (!table) return; // a table that scrolls has to be reachable by keyboard; one that fits must not be a stop
     if (max > 2) { el.tabIndex = 0; if (name) { el.setAttribute("role", "region"); el.setAttribute("aria-label", name); } }
     else for (const a of ["tabindex", "role", "aria-label"]) el.removeAttribute(a);
   };
-  el.addEventListener("scroll", el._fade, { passive: true });
-  ro?.observe(el);
-  el._fade();
+  el.addEventListener("scroll", () => fadeAll([el]), { passive: true });
+  if (ro) ro.observe(el); // calls back once straight away, with the page already laid out
+  else fadeAll([el]);
 }
 const scanStrips = () => qsa(".table-wrap, .subnav .wrap, .az").forEach(fadeEdges);
 scanStrips();

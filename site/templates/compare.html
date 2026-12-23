@@ -9,7 +9,7 @@
       <p class="lede" style="margin:0">{{ _("Up to six schools side by side: the practical facts first, then every measure we publish for the same school years, with board and Ontario figures for context.") }}</p>
       <p class="small" style="margin:6px 0 0"><a href="{{ u('/guides/comparing-schools-without-rankings/') }}">{{ _("Guide: comparing schools without rankings") }}</a></p>
     </div>
-    <div class="head-actions" data-cmp-actions hidden>
+    <div class="head-actions" data-cmp-actions data-wait hidden>
       <button class="btn" type="button" data-cmp-share>{{ icon("link") }}<span>{{ _("Copy link") }}</span></button>
       <button class="btn" type="button" data-cmp-csv>{{ icon("download") }}{{ _("Download CSV") }}</button>
       <button class="btn btn-ghost" type="button" data-cmp-print>{{ _("Print") }}</button>
@@ -25,9 +25,9 @@
       </form>
       <div class="suggest" id="cq-list" role="listbox" hidden></div>
     </div>
-    <ul class="cmp-chips" data-cmp-chips aria-label="{{ _('Schools being compared') }}"></ul>
+    <ul class="cmp-chips" data-cmp-chips data-wait aria-label="{{ _('Schools being compared') }}"><li class="cmp-chip cmp-chip-empty">{{ _("Add 2 to {n} schools", n=6) }}</li></ul>
   </div>
-  <div class="cmp-options" data-cmp-options hidden>
+  <div class="cmp-options" data-cmp-options data-wait hidden>
     <label class="cmp-toggle"><input type="checkbox" data-opt="prov" checked> {{ _("Ontario median") }}</label>
     <label class="cmp-toggle"><input type="checkbox" data-opt="board"> {{ _("Board medians") }}</label>
     <label class="cmp-toggle"><input type="checkbox" data-opt="diff"> {{ _("Only rows that differ") }}</label>
@@ -35,7 +35,7 @@
   </div>
 </div></div>
 
-<nav class="subnav" aria-label="{{ _('Comparison sections') }}" data-cmp-nav hidden>
+<nav class="subnav" aria-label="{{ _('Comparison sections') }}" data-cmp-nav data-wait hidden>
   <div class="wrap">
     <a href="#cmp-practical">{{ _("At a glance") }}</a><a href="#cmp-overview">{{ _("Details") }}</a><a href="#cmp-eqao">EQAO</a><a href="#cmp-experience">{{ _("Student experience") }}</a><a href="#cmp-enrolment">{{ _("Enrolment") }}</a><a href="#cmp-grades">{{ _("By grade") }}</a>
     <a href="#cmp-class">{{ _("Class sizes") }}</a><a href="#cmp-students">{{ _("Students") }}</a><a href="#cmp-area">{{ _("Area") }}</a><a href="#cmp-board">{{ _("Board") }}</a><a href="#cmp-nearby">{{ _("Child care") }}</a><a href="#cmp-sources">{{ _("Sources") }}</a>
@@ -44,7 +44,7 @@
 
 <section class="block"><div class="wrap">
   <noscript><div class="note">{{ icon("info") }}<div><p>{{ _("Comparing needs JavaScript. Every school page has the full figures.") }}</p></div></div></noscript>
-  <div data-compare-root aria-live="polite"><p class="loading">{{ _("Loading…") }}</p></div>
+  <div data-compare-root data-wait="results" aria-live="polite"><p class="loading">{{ _("Loading…") }}</p></div>
 </div></section>
 {% endblock %}
 {% block scripts %}<script type="module" src="{{ asset('js/compare.js') }}"></script>{% endblock %}

@@ -1,11 +1,12 @@
 // University program search: the undergraduate programs each university listed on its own site when it was checked.
 // A to Z only. Every result opens the university's own page.
-import { t, esc, icon, num, qs } from "./lib.js";
+import { t, esc, icon, num, qs, settled } from "./lib.js";
 import { loadDegrees } from "./ps-programs.js";
 import { schoolNamed } from "./ps-query.js";
 
 const form = qs("[data-dg-form]");
 const data = await loadDegrees();
+settled();
 const $count = qs("[data-dg-count]");
 if (!data) {
   $count.textContent = t("The program list didn’t load. Try again in a moment.");

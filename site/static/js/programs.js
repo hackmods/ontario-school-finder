@@ -1,7 +1,7 @@
 // Program search: which of Ontario's public colleges the Ministry has approved to offer a program.
 // Sorts: A to Z, or nearest (from "Use my location": the position stays in memory in this tab, never stored or sent).
 // No other sort, ever: a program search is not a ranking.
-import { LANG, t, u, esc, norm, num, km, fmtKm, qs } from "./lib.js";
+import { LANG, t, u, esc, norm, num, km, fmtKm, qs, settled } from "./lib.js";
 import { loadPrograms, statusLine } from "./ps-programs.js";
 
 const form = qs("[data-pg-form]");
@@ -23,6 +23,7 @@ if (form) {
   const idle = $status.textContent;
 
   const data = await loadPrograms();
+  settled();
   if (!data) {
     $count.textContent = t("The program list didn’t load. Try again in a moment.");
   } else {

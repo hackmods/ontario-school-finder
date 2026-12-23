@@ -157,6 +157,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
+@media screen { body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; } main { flex: 1 0 auto; } } /* a short page's footer sits at the bottom of the screen */
 img, svg { max-width: 100%; }
 :where(svg[viewBox="0 0 24 24"]) { width: 1.2em; height: 1.2em; }  /* an icon with no size of its own would fill its box; any other rule wins */
 a { color: var(--brand); text-decoration-thickness: .08em; text-underline-offset: .18em; }
@@ -689,6 +690,21 @@ label { font-weight: 600; font-size: .88rem; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 12px 0; }
 .results-count { color: var(--ink-3); font-size: .9rem; }
 .loading { color: var(--ink-3); padding: 24px 0; }
+/* Results that a script draws after the page shows: hold their room, so the text below doesn't jump down when they arrive.
+   settled() in lib.js lets go. [data-hold] is a form or button that stays hidden until its script is ready. */
+.js [data-wait="results"] { min-height: 110vh; }
+.js.unasked [data-results][data-wait] { min-height: 0; } /* nothing searched for yet */
+.js [data-wait] .pg-results:empty { min-height: 100vh; }
+.js [data-wait] [data-hold][hidden], .js.asked .subnav[data-wait][hidden] { display: block !important; visibility: hidden; }
+.js [data-wait] .pg-form[data-hold][hidden] { display: grid !important; }
+.js.asked .head-actions[data-wait][hidden], .js.asked .cmp-options[data-wait][hidden] { display: flex !important; visibility: hidden; }
+.js.asked .cmp-chips[data-wait] { min-height: 44px; }
+@media (max-width: 600px) { .js.asked .cmp-chips[data-wait] { min-height: 148px; } } /* two schools and the empty place */
+/* what comes after the results shows with them; the time limit is for a script that never arrives */
+.js:has([data-wait="results"]) .site-footer, .js [data-wait="results"] ~ *, .js [data-wait] .cmp-more { animation: after-results 1ms 8s both; }
+@keyframes after-results { from { visibility: hidden; } to { visibility: visible; } }
+.js .btn[data-ps-save][hidden] { display: inline-flex !important; visibility: hidden; }
+.js [data-wait] [data-loading]:empty::before { content: attr(data-loading); color: var(--ink-3); font-weight: 400; }
 .not-found { text-align: center; padding-block: 80px; }
 .fade-in { animation: fade .35s ease both; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
