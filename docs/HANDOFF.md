@@ -3,7 +3,7 @@
 Start with [PLAYBOOK.md](PLAYBOOK.md): the standards, the sources already wired, the two-reader workflow for hand-read
 facts, the calculations this site makes, the traps that cost time, and the scripts worth knowing.
 
-**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). The nine audit 3 pull requests went live on December 19 (see [Audit 3](#audit-3-december-18-2026)). [Audit 4](#audit-4-december-21-2026) is merged (#109 to #116) and waits for the owner to publish it.
+**Latest postsecondary release** · [December 18 handoff and maintenance queue](plans/postsecondary-handoff-2026-12-18.md). The nine audit 3 pull requests went live on December 19 (see [Audit 3](#audit-3-december-18-2026)). [Audit 4](#audit-4-december-21-2026), [audit 5](#audit-5-december-21-2026) and the intake finder went live on December 22 (#109 to #128).
 
 ### Publishing from the main checkout
 
@@ -55,7 +55,7 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 **Step 2, search.** `tests/e2e/ps-search.spec.js` holds the searches the audit saw fail. When a visitor reports a word that finds nothing, add it to `SAME` in `ps-query.js` and to that test. A new career page needs an entry in `SEARCH_WORDS` (`site/ps_paths.py`); the build stops without one.
 
 **Step 3, safeguards.** Open items:
-- **The owner reads** `/terms/`, `/privacy/` and `/accessibility/` before the first publish that includes them.
+- **The owner reads** `/terms/`, `/privacy/` and `/accessibility/`, which went live on December 22.
 - GitHub emails the owner when an uptime check fails. Scheduled jobs stop after 60 days without a commit to the repository; GitHub sends a notice and one click restarts them.
 - No one has tested the site with a screen reader. When someone does, update `/accessibility/`.
 
@@ -67,7 +67,7 @@ The [audit and its decisions](plans/audit-4-postsecondary-2026-12-21.md) cover c
 - 235 programs show no credential because the readers didn't agree on one (Carleton 88, Queen's 74, Western 31). A person can settle these from each program's page.
 - Reread every list each fall, when universities publish next year's programs.
 
-**Intake finder (December 22).** `/postsecondary/intakes/` searches every college status by start date, and lists all 47 schools with what the site has or why it has nothing. When a college gets a status file, take it out of `NO_STATUS` in `site/ps_intakes.py`.
+**Intake finder (December 22).** `/postsecondary/intakes/` searches every college status by start date, and lists all 47 schools with what the site has or why it has nothing. `tests/e2e/intake-finder.spec.js` holds 144 French subjects to what their English words find: when one fails, add it to `SAME` in `ps-query.js`. When a college gets a status file, take it out of `NO_STATUS` in `site/ps_intakes.py`.
 
 **Step 6, college statuses.** Nine colleges, read monthly ([Playbook, section 9](PLAYBOOK.md#9-monthly-program-statuses)). Open items:
 - **The owner can ask** Seneca, La Cité and Centennial for permission or a readable list. Drafts 9 to 11 in [outreach.md](outreach.md) cover the wording.
@@ -369,7 +369,7 @@ Maintenance these add:
   `python -m pipeline.private --replace` places the committed list again without reading a new one. Then check the websites:
   `node scripts/check-school-links.mjs <out.json> --private` and rebuild `site/private-links.json` from the
   result (`scripts/private-links.mjs <out.json>`).
-- **Guides held back**: kindergarten registration, boundaries, and who can attend Catholic and French-language
+- **Guides held back**: boundaries, and who can attend Catholic and French-language
   schools need a person to read the Ministry pages listed in [research-2026-11-28.md](research-2026-11-28.md)
   (ontario.ca refuses automated reading; never work around that).
 - **Share pictures**: every school, board and city page has its own preview picture (about 6,500 files, 93 MB).

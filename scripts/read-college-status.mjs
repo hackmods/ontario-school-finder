@@ -40,7 +40,7 @@ const COLLEGES = {
     // the college's own list, one page per term, shown inside its admissions pages
     pages: (y) => [[y, "W"], [y, "S"], [y, "F"], [y + 1, "W"], [y + 1, "S"]].map(([a, b]) => `https://acsis.algonquincollege.com/misc/admissions_new.aspx?term=${a}${b}`),
     rows: `return all("table.detailTable tr").slice(1).map((r) => { const c = all("td", r); const cred = t(c[2]?.querySelector("i")); return { name: t(c[2]?.querySelector("font")).replace(/ - [\\d.]+ (Year|Week|Month)\\(s\\)$/, ""), credential: /(Ontario College [^()]*?|Bachelor[^()]*|Honours[^()]*)( Program)?\\)/.exec(cred)?.[1] || null, parttime: /part-time/i.test(cred), campus: t(c[1]), code: t(c[0]), url: c[0]?.querySelector("a")?.getAttribute("href"), term: t(c[3]), status: t(c[4]) }; }).filter((r) => !r.parttime)`, // it names the credential only for graduate certificates
-    campus: { AO: "Online", WO: "Ottawa", PM: "Pembroke", PE: "Perth" },
+    campus: { AO: "Online", WO: "Ottawa", PM: "Pembroke", PE: "Perth", PH: "Perley Health (Ottawa)", RT: "Riverbank Terrace (Ottawa)" },
   },
   "niagara-college": {
     source: "https://www.niagaracollege.ca/enrolmentservices/admissions/availability/", least: 80,

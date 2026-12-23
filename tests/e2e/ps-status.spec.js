@@ -60,7 +60,7 @@ test("The reader stops at a word it doesn't know", () => {
   expect(failure.stdout).toContain('STOPPED. a status we don\'t know: "Nearly full"');
 });
 
-for (const [lang, word, asOf] of [["", "Waitlisted", "as of December"], ["/fr", "Liste d’attente", "en date du"]]) {
+for (const [lang, word, asOf] of [["", "Waitlisted", "as of "], ["/fr", "Liste d’attente", "en date du"]]) {
   test("The program search filters by status and says when it was read " + (lang || "en"), async ({ page }) => {
     await page.goto(lang + PROGRAMS + "?status=1");
     const rows = page.locator("[data-pg-results] li");
@@ -70,7 +70,7 @@ for (const [lang, word, asOf] of [["", "Waitlisted", "as of December"], ["/fr", 
     await rows.first().locator("a").click();
     const box = page.locator("[data-college-status]");
     await expect(box).toContainText(word);
-    await expect(box.locator("a[rel=noopener]")).toHaveAttribute("href", /^https:\/\//);
+    await expect(box.locator("a[rel=noopener]").first()).toHaveAttribute("href", /^https:\/\//);
   });
 }
 

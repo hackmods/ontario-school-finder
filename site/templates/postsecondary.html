@@ -134,7 +134,7 @@
       <p class="small" data-status-over hidden>{{ _("These start dates have passed. Check the college’s page.") }}</p>
       <div class="table-wrap"><table class="mini">
         <thead><tr><th scope="col">{{ _("Program") }}</th><th scope="col">{{ _("Status") }}</th></tr></thead>
-        <tbody>{% for p in college_status.programs %}<tr><th scope="row"><a href="{{ p.url }}" rel="noopener">{{ p.name }}</a></th><td>{% for x in p.lines %}<span class="ps-status-line"{% if x.term %} data-starts="{{ x.term }}"{% endif %}>{{ x.when }}{% if x.campus %} · {{ x.campus }}{% endif %}: <strong>{{ x.word }}</strong></span>{% endfor %}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for p in college_status.programs %}<tr><th scope="row"><a href="{{ p.url }}" rel="noopener">{{ p.name }}</a></th><td>{% for x in p.lines %}<span class="ps-status-line"{% if x.term %} data-starts="{{ x.term }}"{% endif %}>{% if x.url %}<a href="{{ x.url }}" rel="noopener">{{ x.when }}</a>{% else %}{{ x.when }}{% endif %}{% if x.campus %} · {{ x.campus }}{% endif %}: <strong>{{ x.word }}</strong></span>{% endfor %}</td></tr>{% endfor %}</tbody>
       </table></div>
     </details>
     {% endif %}

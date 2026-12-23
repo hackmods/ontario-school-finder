@@ -63,7 +63,8 @@ for (const type of ["input", "change", "click"]) document.querySelector("main").
 
 for (const d of qsa("details[data-phone-closed]")) d.open = false;
 
-function reveal(hash) {
+// `first`: the browser had already jumped to the target when the page loaded, and lists above it have just got shorter
+function reveal(hash, first) {
   const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
   if (!target) return;
   let opened = false;
@@ -75,11 +76,11 @@ function reveal(hash) {
     opened = true;
   }
   for (let d = target.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
-  if (opened) target.scrollIntoView();
+  if (opened || (first && scrollY > 0)) target.scrollIntoView();
 }
 addEventListener("hashchange", () => reveal(location.hash));
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (a) reveal(a.hash);
 });
-reveal(location.hash);
+reveal(location.hash, true);

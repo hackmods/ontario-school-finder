@@ -1,11 +1,14 @@
 // Intake finder: the programs colleges list with a status for a start date, as each college's own site said on the day it was read.
-// A to Z only. Every result opens the college's own page. A start month goes from the list when it begins.
+// A to Z only. Every result opens the college's own page, so a program with two pages (online, on campus) has two results and counts
+// once. A start month goes from the list when it begins. A status with no start date (Mohawk) stays for every start, and says so.
 import { LANG, dataUrl, t, esc, icon, num, qs } from "./lib.js";
 import { searcher, pad } from "./ps-query.js";
 
 const form = qs("[data-if-form]");
 const $count = qs("[data-if-count]");
 const fr = LANG === "fr";
+let moved = false;
+for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
 const data = await fetch(dataUrl("/data/college-intakes-index.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 if (!data) {
   $count.textContent = t("The program list didn’t load. Try again in a moment.");
@@ -15,16 +18,18 @@ if (!data) {
   const switches = [...document.querySelectorAll(".lang-toggle a, a.lang-switch")];
   const thisMonth = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Toronto" }).format(new Date()).slice(0, 7);
   const format = (s, options) => new Intl.DateTimeFormat(fr ? "fr-CA" : "en-CA", { ...options, timeZone: "UTC" }).format(new Date(s + "T00:00:00Z"));
-  const month = (term) => (term ? format(term + "-01", { month: "long", year: "numeric" }) : t("Any start date"));
+  const month = (term) => (term ? format(term + "-01", { month: "long", year: "numeric" }) : t("Start date not given"));
   const words = [t("Open"), t("Waitlisted"), t("Opening soon"), t("Closed"), t("Suspended")];
   const colleges = data.colleges.map((c) => ({ ...c, name: (fr && c.nf) || c.n }));
   const creds = data.creds.map((c) => (fr ? c[1] : c[0]));
   const rows = data.rows.map(([ci, name, cr, raw, url, lines, approval]) => {
     const c = colleges[ci];
-    return { c, name, cr, url, approval, shown: cr === null ? raw : creds[cr], lines: lines.filter(([term]) => !term || term > thisMonth),
+    return { c, name, cr, url, approval, program: [ci, name, cr, raw].join("|"), shown: cr === null ? raw : creds[cr], lines: lines.filter(([term]) => !term || term > thisMonth),
       credential: cr === null ? null : data.creds[cr][0], cities: c.c, topic: pad(name), text: pad(name, raw, cr === null ? "" : creds[cr], c.n, c.nf) };
   }).filter((r) => r.lines.length);
   const search = searcher(rows);
+  const programs = (list) => new Set(list.map((r) => r.program)).size;
+  const OTHER = "other"; // a credential outside the Ministry's list, or none named
   const PAGE = matchMedia("(max-width: 640px)").matches ? 10 : 24;
   let shown = PAGE;
 
@@ -32,7 +37,7 @@ if (!data) {
   inputs.college.insertAdjacentHTML("beforeend", colleges.map((c) => option(c.id, c.name)).join(""));
   const terms = [...new Set(rows.flatMap((r) => r.lines.map(([term]) => term)))].filter(Boolean).sort();
   inputs.start.insertAdjacentHTML("beforeend", terms.map((term) => option(term, month(term))).join(""));
-  inputs.credential.insertAdjacentHTML("beforeend", creds.map((label, i) => [label, i]).filter(([, i]) => rows.some((r) => r.cr === i)).map(([label, i]) => option(i, label)).join(""));
+  inputs.credential.insertAdjacentHTML("beforeend", creds.map((label, i) => [label, i]).filter(([, i]) => rows.some((r) => r.cr === i)).map(([label, i]) => option(i, label)).join("") + (rows.some((r) => r.cr === null) ? option(OTHER, t("Other or not named")) : ""));
   form.hidden = false;
 
   function render() {
@@ -41,17 +46,23 @@ if (!data) {
     const found = query ? search(query) : null;
     // the start and the status must be true of the same line; a status with no date holds for every start
     const fits = ([term, statuses]) => (!start || !term || term === start) && (!status || statuses.includes(Number(status)));
-    const hits = (found?.asked ? found.hits : rows).filter((r) => (!college || r.c.id === college) && (!credential || r.cr === Number(credential)) && r.lines.some(fits));
+    const near = (found?.asked ? found.hits : rows).filter((r) => (!college || r.c.id === college) && r.lines.some(fits));
+    const other = near.filter((r) => r.cr === null);
+    const hits = !credential ? near : credential === OTHER ? other : near.filter((r) => r.cr === Number(credential));
+    const n = programs(hits), undated = start ? programs(hits.filter((r) => r.lines.every(([term, statuses]) => !fits([term, statuses]) || !term))) : 0;
+    const unnamed = credential && credential !== OTHER ? programs(other) : 0;
     const notes = [];
     if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: found.fixed }));
-    if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Ask the college which campus teaches the program.", { city: found.city }));
+    if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Each start names its campus when the college does.", { city: found.city }));
+    if (undated) notes.push(undated === 1 ? t("1 of these gives no start date.") : t("{n} of these give no start date.", { n: num(undated) }));
+    if (unnamed) notes.push(unnamed === 1 ? t("1 more fits, but its college names another credential or none. Choose “Other or not named” to see it.") : t("{n} more fit, but their college names another credential or none. Choose “Other or not named” to see them.", { n: num(unnamed) }));
     $note.textContent = notes.join(" ");
     $note.hidden = !notes.length;
-    $count.textContent = !hits.length ? t("No listed program matches that. It may still be offered at a college with no statuses here.") : hits.length === 1 ? t("1 program") : t("{n} programs", { n: num(hits.length) });
+    $count.textContent = !n ? t("No listed program matches that. It may still be offered at a college with no statuses here.") : n === 1 ? t("1 program") : t("{n} programs", { n: num(n) });
     $list.innerHTML = hits.slice(0, shown).map((r) => {
       const label = [r.name, r.shown, r.c.name].filter(Boolean).join(" · ");
       const lines = r.lines.filter(fits).map(([term, statuses, campuses]) =>
-        `<span class="pg-intake">${esc(t("{when}: {status}", { when: month(term), status: statuses.map((s) => words[s]).join(" / ") }))}${campuses.length ? ` <span class="muted">· ${esc(campuses.join(", "))}</span>` : ""}</span>`).join("");
+        `<span class="pg-intake">${esc(t("{when}: {status}", { when: month(term), status: statuses.map((s) => words[s]).join(" / ") }))}${campuses.length ? ` <span class="muted"${fr ? ' lang="en"' : ""}>· ${esc(campuses.join(", "))}</span>` : ""}</span>`).join("");
       const save = r.approval ? `<button type="button" class="icon-btn" data-ps-save data-kind="approval" data-id="${esc(r.approval)}" data-label="${esc(label)}" aria-label="${esc(t("Save {name} to your shortlist", { name: label }))}" hidden>${icon("heart")}</button>` : "";
       return `<li class="row-wrap"><a class="row-link" href="${esc(r.url)}" rel="noopener"><span class="main"><span class="t"${fr ? ' lang="en"' : ""}>${esc(r.name)}</span><span class="s">${esc([r.c.name, r.shown, t("as of {date}", { date: format(r.c.read, { dateStyle: "long" }) })].filter(Boolean).join(" · "))}</span>${lines}</span></a>${save}</li>`;
     }).join("");
@@ -87,7 +98,11 @@ if (!data) {
     sync();
     render();
   };
-  addEventListener("pageshow", restore);
   addEventListener("popstate", restore);
+  addEventListener("pageshow", restore);
   restore();
+  // the results push everything below them down, so a link to a school or a program lands again, unless the reader has moved on
+  if (!moved && location.hash.length > 1) {
+    try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant" }); } catch { /* not an id */ }
+  }
 }

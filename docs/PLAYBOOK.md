@@ -206,7 +206,8 @@ GitHub opens an issue when the oldest status is more than 35 days old. On your o
 2. A college that says **STOPPED** keeps its last file and its last date. The usual reasons: a word it hasn't seen (add it to `WORDS` only when the college explains it, or to that college's `skip`), or a page that changed shape (fix that college's entry). If a site refuses, a person reads it. Don't try another way in. Run one college again with its id.
 3. `python -m pipeline.college_status` lists what matched an approval and what didn't. Nothing is matched by guesswork, so a long list is normal.
 4. Check five programs against the colleges' pages, and look at `git diff --stat`: a college that lost half its rows needs a look first.
-5. Reread the two reviewed intakes in `site/post-secondary/intakes.json` with two readers, then run `./check.sh` and publish.
+5. A college with its first file comes out of `NO_STATUS` in `site/ps_intakes.py`, and one that stops publishing goes back in with its reason. The build stops when a college has neither. A campus shown as a bare code needs its name in that college's `campus` list in the reader.
+6. Reread the two reviewed intakes in `site/post-secondary/intakes.json` with two readers, then run `./check.sh` and publish. After a school data refresh too, publish with `INDEXNOW=all`, so search engines reread every page.
 
 A college that asks to be removed: change it to `link` in `site/post-secondary/publishing.json`.
 
