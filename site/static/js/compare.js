@@ -1,5 +1,5 @@
 // /compare/?ids=a,b,c — up to six schools side by side: every published measure, same school years.
-import { qs, qsa, esc, norm, loadIndex, SYSTEMS, km, fmtKm, dataUrl, t as tr, u, num as locNum, gradesOffered, gradesText, IB_NAMES, AP_YEAR } from "./lib.js";
+import { qs, qsa, esc, norm, loadIndex, SYSTEMS, km, fmtKm, dataUrl, t as tr, u, num as locNum, gradesOffered, gradesText, IB_NAMES, AP_YEAR, settled } from "./lib.js";
 import { getCompare, setCompare, MAX_COMPARE } from "./compare-store.js";
 import { getViewed } from "./shortlist-store.js";
 import { nearest, locate } from "./near.js";
@@ -640,6 +640,7 @@ function startState() {
 }
 
 function render() {
+  settled();
   const schools = state.schools;
   renderChips(schools);
   const has = schools.length > 0;
@@ -687,6 +688,7 @@ async function go(ids) {
     missing = r.missing;
   } catch {
     if (seq !== loadSeq) return;
+    settled();
     root.innerHTML = `<div class="note note-warn"><div><p>${t("Couldn’t load the comparison. Check your connection and try again.")}</p></div></div>`;
     return;
   }

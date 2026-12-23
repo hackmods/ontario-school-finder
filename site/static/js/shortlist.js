@@ -1,5 +1,5 @@
 // /shortlist/: the schools saved on this device (local storage only). Works from the compact school index; nothing is sent.
-import { qs, esc, loadIndex, t, u } from "./lib.js";
+import { qs, esc, loadIndex, settled, t, u } from "./lib.js";
 import { schoolSub } from "./search.js";
 import { getShortlist, setShortlist } from "./shortlist-store.js";
 import { setCompare, MAX_COMPARE } from "./compare-store.js";
@@ -48,4 +48,4 @@ qs("[data-sl-compare]")?.addEventListener("click", () => {
 });
 
 render();
-loadIndex().then((r) => { rows = r; }).catch(() => { failed = true; }).then(render);
+loadIndex().then((r) => { rows = r; }).catch(() => { failed = true; }).then(render).finally(settled);

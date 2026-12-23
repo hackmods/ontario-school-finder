@@ -1,4 +1,4 @@
-import { dataUrl, esc, LANG, norm, qs, qsa, t } from "./lib.js";
+import { dataUrl, esc, LANG, norm, qs, qsa, settled, t } from "./lib.js";
 import { readSaved, STORAGE_KEY } from "./ps-storage.js";
 import { comparison } from "./ps-comparison-table.js";
 
@@ -105,7 +105,7 @@ function render(message = "") {
     : entries.length === 1 ? `${name} — ${t("Add one more option to compare.")}` : "");
   results.innerHTML = comparison(entries, form.value === "approvals", data);
   qs("#cmp-approval-note").hidden = form.value !== "approvals";
-  if (!loading) syncLinks();
+  if (!loading) { syncLinks(); settled(); }
   shown = pageSize;
   search.value = "";
   renderMatches();

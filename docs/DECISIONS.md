@@ -1107,3 +1107,10 @@ Keep short topic labels in the two directories and full service names on the des
 - **French subject names reach the English lists.** Schools list most programs in English, so `ps-query.js` maps "soudage" or "soins infirmiers" to the English words. A key goes in that table once: a repeated one replaces the first. A word that is also English ("commerce") stays out, because it would widen an English search.
 - **The two detailed records stay as examples.** Requirements for every program would be thousands of facts to read twice each year, so the page links to each school instead.
 - **The data's version stamp now covers the status and degree files.** Before, a monthly refresh changed no address, so a returning visitor could keep last month's statuses.
+
+## Pages hold still while they load · December 23, 2026
+
+- **Room is held for results that a script draws.** Put `data-wait="results"` on the box, `data-hold` on a form that stays hidden until its script is ready, and call `settled()` (`lib.js`) when the results or an error show. What follows the box shows with the results, or after eight seconds if the script never comes.
+- **`theme.js` marks the page before first paint:** `js` when scripts run, and `asked` or `unasked` for whether the address holds a question. Without JavaScript no room is held.
+- **The target is a layout shift under 0.05** on a slow connection, at phone and desktop widths. `tests/e2e/steady-pages.spec.js` checks it with every script and data file slowed.
+- **Wide tables are measured together, then changed together** (`fadeAll` in `app.js`). Measuring and changing them one at a time made the browser lay out the Toronto board page again for every table, which froze a slow phone for over a second.

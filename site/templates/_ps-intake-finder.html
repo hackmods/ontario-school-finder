@@ -1,10 +1,10 @@
 {# The intake finder and what the site has for every school (site/ps_intakes.py, static/js/intake-finder.js) #}
 {% macro dates_cell(s) %}{% if s.dates %}<a href="{{ u('/postsecondary/dates/') }}?institution={{ s.id }}">{% if s.dates == 1 %}{{ _("1 date") }}{% else %}{{ _("{n} dates", n=s.dates) }}{% endif %}</a> · {{ _("next {date}", date=s.next|long_date) }}{% else %}{{ _("None confirmed here") }}{% endif %}{% endmacro %}
-<section class="block" id="find"><div class="wrap">
+<section class="block" id="find"><div class="wrap" data-wait="results">
   <h2>{{ _("Find a college program by start date") }}</h2>
   <p>{{ _("Statuses from the websites of {n} colleges. Each one shows the day we read it and may have changed since, so open the college’s page before you apply.", n=status_colleges|length) }}</p>
   <noscript><p class="note-box">{{ _h('This search needs JavaScript. Each college’s page has its full list: <a href="#colleges">see the colleges</a>.') }}</p></noscript>
-  <form class="pg-form if-form" data-if-form data-without='{{ schools.without|tojson }}' role="search" hidden>
+  <form class="pg-form if-form" data-if-form data-without='{{ schools.without|tojson }}' role="search" data-hold hidden>
     <div class="pg-field pg-q">
       <label for="if-q">{{ _("Program") }}</label>
       <input id="if-q" type="search" placeholder="{{ _('Nursing, welding, business…') }}" autocomplete="off" data-if-q>
@@ -14,7 +14,7 @@
     <div class="pg-field"><label for="if-college">{{ _("College") }}</label><select id="if-college" data-if-college><option value="">{{ _("All {n} colleges", n=status_colleges|length) }}</option></select></div>
     <div class="pg-field"><label for="if-cred">{{ _("Credential") }}</label><select id="if-cred" data-if-cred><option value="">{{ _("Any credential") }}</option></select></div>
   </form>
-  <p role="status" aria-live="polite" class="pg-count" data-if-count></p>
+  <p role="status" aria-live="polite" class="pg-count" data-loading="{{ _('Loading…') }}" data-if-count></p>
   <div class="ps-save"><span class="small" data-ps-save-hint hidden>{{ _h('Press the heart beside a program to save it to your <a href="{url}">postsecondary shortlist</a>.', url=u('/postsecondary/shortlist/')) }}</span><span class="small muted" role="status" data-ps-message></span></div>
   <p role="status" class="small" style="margin:0 0 12px" data-if-note hidden></p>
   <ul class="tiles pg-results if-results" data-if-results></ul>
