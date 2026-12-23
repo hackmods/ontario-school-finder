@@ -43,9 +43,9 @@ const SAYS = phrases([
   ["eqao|osslt|eqao results|eqao scores|test scores|test results|oqre|tpcl", { topic: "eqao" }],
   ["best|best school|best schools|top school|top schools|top rated|ranking|rankings|ranked|school rankings|school ranking|ratings|fraser institute|good schools|meilleure ecole|meilleures ecoles|meilleures|classement|classements|palmares", { topic: "rank" }],
   ["private|private school|private schools|independent school|independent schools|montessori|waldorf|ecole privee|ecoles privees|privee|privees", { topic: "private" }],
-  ["gifted|special education|special ed|special needs|iep|autism|surdoue|surdoues|douance|enfance en difficulte|besoins particuliers|autisme", { topic: "sped" }],
+  ["gifted|special education|special ed|special needs|iep|autism|surdoue|surdoues|douance|enfance en difficulte|besoins particuliers|autisme|education specialisee|eleves en difficulte|difficultes dapprentissage", { topic: "sped" }],
   ["registration|register|enrol|enroll|enrolment|enrollment|sign up|inscription|inscriptions|inscrire", { topic: "register" }],
-  ["boundary|boundaries|catchment|catchment area|school zone|attendance area|attendance areas|designated school|zone de frequentation|zones de frequentation|secteur scolaire", { topic: "area" }],
+  ["boundary|boundaries|catchment|catchment area|school zone|attendance area|attendance areas|designated school|zone de frequentation|zones de frequentation|secteur scolaire|secteurs scolaires|zone scolaire|zones scolaires|limites scolaires|limites de frequentation|ecole designee", { topic: "area" }],
   ["first nation|first nations|first nation school|first nation schools|first nations schools|indigenous|indigenous schools|premieres nations|premiere nation|autochtone|autochtones", { topic: "fn" }],
 ]);
 const LONGEST = 6;

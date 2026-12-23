@@ -110,3 +110,9 @@ test("a phone number says so when the numbers don't load", async ({ page }) => {
   await expect(page.locator("main")).toContainText("Phone numbers can’t be looked up right now");
   await expect(page.locator("main")).not.toContainText("No schools match");
 });
+
+for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"], ["limites scolaires", "adresse"], ["inscription maternelle", "maternelle"]])
+  test(`"${q}" offers the page that answers it, in French`, async ({ page }) => {
+    await go(page, q, "/fr");
+    await expect(page.locator("[data-results] a[href^='/fr/boards/'], [data-results] a[href^='/fr/guides/']").first()).toContainText(title, { ignoreCase: true });
+  });
