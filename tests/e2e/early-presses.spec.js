@@ -176,3 +176,17 @@ test.describe("phone menu", () => {
     });
   }
 });
+
+for (const lang of ["", "/fr"]) {
+  test(`Compare and Add to shortlist pressed before the script loads both count ${lang || "/en"}`, async ({ page }) => {
+    const release = await openEarly(page, `${lang}/school/011517/`, "app");
+    await page.locator("[data-compare-toggle]").first().click();
+    await page.locator("[data-shortlist-toggle]").first().click();
+    release();
+    for (const b of ["compare", "shortlist"]) await expect(page.locator(`[data-${b}-toggle]`).first()).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => ["osf-compare", "osf-shortlist"].map((k) => JSON.parse(localStorage.getItem(k)).map((x) => x.id)))).toEqual([["011517"], ["011517"]]);
+    // one press, one change: a second press takes it off again
+    await page.locator("[data-shortlist-toggle]").first().click();
+    await expect(page.locator("[data-shortlist-toggle]").first()).toHaveAttribute("aria-pressed", "false");
+  });
+}

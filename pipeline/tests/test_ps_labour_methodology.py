@@ -10,11 +10,14 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "site"))
 import ps_methodology  # noqa: E402
 
+have_data = pytest.mark.skipif(not (ROOT / "site" / "data" / "meta.json").exists(), reason="no built data")
+
 
 def _read(name):
     return json.loads((ROOT / "site" / "data" / name).read_text(encoding="utf-8"))
 
 
+@have_data
 def test_supplementary_methodology_preserves_prior_registry():
     meta, sources = _read("meta.json"), _read("sources.json")
     old_meta, old_sources = copy.deepcopy(meta), copy.deepcopy(sources)
@@ -48,6 +51,7 @@ def test_supplementary_methodology_preserves_prior_registry():
     assert (meta, sources) == current
 
 
+@have_data
 def test_conflicting_registry_fails_closed():
     meta, sources = _read("meta.json"), _read("sources.json")
     meta["datasets"]["esdc_wages"] = {"brief_no": 999}

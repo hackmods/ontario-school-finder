@@ -1,5 +1,5 @@
 // S3: boards under provincial supervision get a badge and a note on the board page and a note on each school page,
-// from site/board-supervision.json (two readers, board's own pages). Boards not in the file show nothing.
+// from site/board-supervision.json (two readers, the board's own page or Ontario's list). Boards not in the file show nothing.
 const { test, expect } = require("@playwright/test");
 const fs = require("fs");
 const path = require("path");
@@ -45,6 +45,8 @@ test("French board page", async ({ page }) => {
   const [board] = shown[0];
   await page.goto(`/fr/board/${board}/`);
   await expect(page.locator(".page-head [data-supervision]")).toHaveText("Sous supervision provinciale");
+  await page.goto("/fr/board/B66052/"); // read from Ontario's list: the French page links to the French list
+  await expect(page.locator("[data-supervision-note] a")).toHaveAttribute("href", data.boards.B66052.url_fr);
 });
 
 test("How it works and the page for school boards explain where the notice comes from", async ({ page }) => {

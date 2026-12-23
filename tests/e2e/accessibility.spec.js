@@ -21,7 +21,7 @@ for (const lang of ["", "/fr"]) {
     test(`${lang}${path} has no fault axe can find`, async ({ page }) => {
       const answer = await page.goto(lang + path);
       expect(answer.status()).toBe(200);
-      await page.waitForLoadState("load");
+      await page.locator("html[data-ready]").waitFor({ state: "attached" }); // on French pages the scripts can finish after "load"
       const faults = {};
       for (const width of [390, 1280]) {
         await page.setViewportSize({ width, height: 900 });

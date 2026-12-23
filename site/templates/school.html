@@ -36,8 +36,8 @@
         <p class="strip" data-updated-strip>{% for x in fv.strip %}<span class="strip-item"><span class="strip-label">{{ x.label }}:</span> <a href="{{ x.href }}">{{ x.text }}</a></span>{% endfor %}</p>
       </div>
       <div class="head-actions">
-        <button class="btn" type="button" data-compare-toggle="{{ s.bsid }}" data-compare-name="{{ s.name }}" aria-pressed="false">{{ icon("plus") }}<span>{{ _("Compare") }}</span></button>
-        <button class="btn" type="button" data-shortlist-toggle="{{ s.bsid }}" data-shortlist-name="{{ s.name }}" aria-pressed="false">{{ icon("heart") }}<span>{{ _("Add to shortlist") }}</span></button>
+        <button class="btn" type="button" data-early data-compare-toggle="{{ s.bsid }}" data-compare-name="{{ s.name }}" aria-pressed="false">{{ icon("plus") }}<span>{{ _("Compare") }}</span></button>
+        <button class="btn" type="button" data-early data-shortlist-toggle="{{ s.bsid }}" data-shortlist-name="{{ s.name }}" aria-pressed="false">{{ icon("heart") }}<span>{{ _("Add to shortlist") }}</span></button>
         {% if s.website %}<a class="btn btn-primary" href="{{ s.website }}" rel="noopener">{{ icon("globe") }}{{ _("School website") }}</a>{% endif %}
       </div>
     </div>

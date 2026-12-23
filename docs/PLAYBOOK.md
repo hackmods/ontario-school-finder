@@ -184,6 +184,8 @@ add a fixture pytest (changed columns → `SchemaChanged`; `x`/`..`/`F` → `Non
 | `scripts/newer-data.mjs` | List Ontario files newer than the ones this site uses |
 | `scripts/uptime-notify.ps1` | Optional pop-up on the owner's PC when the site is down (set-up at its top) |
 | `scripts/program_match_dry_run.py` | Try a program-matching change before building |
+| `scripts/rollback.sh [date]` | List the releases kept on this machine, or put one back live. `DRY=1` checks the archive only |
+| `scripts/sample-build.py` | A small site in about three minutes, for looking at pages. Never publish it |
 
 ## 8. Undergraduate program lists
 

@@ -122,6 +122,8 @@ document.addEventListener("click", (e) => {
 window.addEventListener("storage", (e) => e.key === "osf-shortlist" && renderShortlist());
 document.addEventListener("osf:shortlist", renderShortlist);
 renderShortlist();
+// "Compare" and "Add to shortlist" pressed before this script loaded: each counts, once
+for (const b of qsa("button[data-early][data-compare-toggle], button[data-early][data-shortlist-toggle]")) earlyPress(b)?.click();
 {
   const here = qs("[data-shortlist-toggle]");
   if (here && document.body.classList.contains("page-school")) recordViewed(here.dataset.shortlistToggle, here.dataset.shortlistName || here.dataset.shortlistToggle);
@@ -329,3 +331,5 @@ qsa('a[href^="#src-"]:not([title])').forEach((a) => a.setAttribute("title", a.ge
 
 // ---- phones: long postsecondary pages start folded ----
 if (matchMedia("(max-width: 640px)").matches && qs("[data-fold], [data-phone-limit], [data-phone-closed]")) import("./phone-fold.js");
+
+document.documentElement.dataset.ready = "app"; // menus, saved lists and scrolling tables work from here on (tests wait for it)

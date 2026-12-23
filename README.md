@@ -149,7 +149,8 @@ Run the pipeline again. It re-downloads every source, checks every column it rea
 There is no wiki: everything is in [docs/](docs), so it changes with the code.
 
 - [PLAYBOOK](docs/PLAYBOOK.md): standards, sources already wired, calculations and useful scripts. Start here.
-- [HANDOFF](docs/HANDOFF.md): releases, open items and lessons learned. Read it before changing the pipeline or deploying.
+- [HANDOFF](docs/HANDOFF.md): how to release and go back, what is open, and what is due when. Read it before changing the pipeline or deploying.
+- [LESSONS](docs/LESSONS.md): traps that cost time.
 - [DECISIONS](docs/DECISIONS.md): where this build departs from the original brief ([idea.md](docs/idea.md)), and why.
 - [Colleges and universities](docs/post-secondary.md), [First Nation schools](docs/first-nation.md), [board records](docs/board-info.md), [attendance boundaries](docs/attendance-boundaries.md) and [permissions](docs/permissions.md).
 

@@ -1,5 +1,5 @@
 {
-  "_about": "S3: school boards the Minister of Education has placed under supervision. While it lasts, an appointed Supervisor makes the decisions trustees normally make (Catholic boards: except denominational matters). Read by hand from each board's own site, never ontario.ca, with the two-reader workflow (docs/PLAYBOOK.md section 3); a record shows only when checked_by differs from read_by. status: 'under supervision' (shown) or 'supervision ended' (kept, not shown). since: the start date as the board prints it, as YYYY-MM-DD, or null; since_url when the start date is on another page of the board's own site. Boards whose sites refused both readers are listed in docs/HANDOFF.md, not here.",
+  "_about": "S3: school boards the Minister of Education has placed under supervision. While it lasts, an appointed Supervisor makes the decisions trustees normally make (Catholic boards: except denominational matters). Read by hand from each board's own site, or from Ontario's school board oversight page when the board's site refuses automated reading, with the two-reader workflow (docs/PLAYBOOK.md section 3); a record shows only when checked_by differs from read_by. status: 'under supervision' (shown) or 'supervision ended' (kept, not shown). since: the start date as the board prints it, as YYYY-MM-DD, or null; since_url when the start date is on another page of the board's own site. source 'ontario': url and url_fr are Ontario's page, and quote_url is the page the quote is on.",
   "boards": {
     "B66044": {
       "status": "under supervision",
@@ -46,6 +46,62 @@
       "read_by": "agent (first reader, 2026-12-21)",
       "checked_by": "agent (second reader, 2026-12-21)",
       "checked_on": "2026-12-21"
+    },
+    "B66052": {
+      "status": "under supervision",
+      "source": "ontario",
+      "url": "https://www.ontario.ca/page/school-board-oversight",
+      "url_fr": "https://www.ontario.ca/fr/page/supervision-des-conseils-scolaires",
+      "quote": "appointing a supervisor to take over the governance and decision-making functions of the TDSB",
+      "quote_url": "https://www.ontario.ca/page/toronto-district-school-board-financial-investigation",
+      "since": null,
+      "denominational": false,
+      "read": "2026-12-23",
+      "read_by": "agent (first reader, 2026-12-23)",
+      "checked_by": "agent (second reader, 2026-12-23)",
+      "checked_on": "2026-12-23"
+    },
+    "B66125": {
+      "status": "under supervision",
+      "source": "ontario",
+      "url": "https://www.ontario.ca/page/school-board-oversight",
+      "url_fr": "https://www.ontario.ca/fr/page/supervision-des-conseils-scolaires",
+      "quote": "made an order to take control and charge over the Peel District School Board",
+      "quote_url": "https://www.ontario.ca/page/school-board-oversight",
+      "since": null,
+      "denominational": false,
+      "read": "2026-12-23",
+      "read_by": "agent (first reader, 2026-12-23)",
+      "checked_by": "agent (second reader, 2026-12-23)",
+      "checked_on": "2026-12-23"
+    },
+    "B66184": {
+      "status": "under supervision",
+      "source": "ontario",
+      "url": "https://www.ontario.ca/page/school-board-oversight",
+      "url_fr": "https://www.ontario.ca/fr/page/supervision-des-conseils-scolaires",
+      "quote": "appointing a supervisor to take over the governance and decision-making functions of the OCDSB",
+      "quote_url": "https://www.ontario.ca/page/ottawa-carleton-district-school-board-financial-investigation",
+      "since": null,
+      "denominational": false,
+      "read": "2026-12-23",
+      "read_by": "agent (first reader, 2026-12-23)",
+      "checked_by": "agent (second reader, 2026-12-23)",
+      "checked_on": "2026-12-23"
+    },
+    "B67083": {
+      "status": "under supervision",
+      "source": "ontario",
+      "url": "https://www.ontario.ca/page/school-board-oversight",
+      "url_fr": "https://www.ontario.ca/fr/page/supervision-des-conseils-scolaires",
+      "quote": "appointing a supervisor to take over the governance and decision-making functions of the DPCDSB",
+      "quote_url": "https://www.ontario.ca/page/dufferin-peel-catholic-district-school-board-financial-investigation",
+      "since": null,
+      "denominational": true,
+      "read": "2026-12-23",
+      "read_by": "agent (first reader, 2026-12-23)",
+      "checked_by": "agent (second reader, 2026-12-23)",
+      "checked_on": "2026-12-23"
     }
   }
 }
