@@ -131,7 +131,14 @@
     <h2>{{ _("For families: registering, programs, supports and plans") }}</h2>
     <p class="block-intro">{{ _("Collected by hand from {board}’s own pages, each linked and dated. Every school page of this board shows the items that apply to it. Published rules are kept apart from decisions made case by case.", board=b.name) }}</p>
     <div class="cards">
-      <div class="card"><h3>{{ icon("info", "card-ic") }}{{ _("Registering and getting in") }}</h3>{{ records(T.get("registration", []) + T.get("address_lookup", []) + T.get("transfer", []) + T.get("transportation", [])) }}</div>
+      <div class="card"><h3>{{ icon("info", "card-ic") }}{{ _("Registering and getting in") }}</h3>
+        {%- if admission %}
+        <div class="enrol-rule" id="who-can-enrol"><p><strong>{{ _("Who can enrol") }}</strong></p>
+          {%- if admission.answer %}<p>{{ admission.text }}</p>
+          {%- else %}{% for level, name in (("elementary", _("Elementary")), ("secondary", _("High school"))) if not (admission.same and level == "secondary") %}{% set a = admission[level] %}<p>{% if not admission.same %}{{ name }} · {% endif %}{{ a.text }}{% if a.url %} <a href="{{ a.url }}" rel="noopener">{{ _("The board’s page") }}</a>{% endif %}</p>{% endfor %}{% endif %}
+          <p class="rec-meta">{% if not admission.answer %}{{ _("Checked {date}", date=admission.read|long_date) }} · {% endif %}<a href="{{ u('/guides/who-can-enrol/') }}">{{ _("Every Catholic and French-language board’s rule") }}</a></p></div>
+        {%- endif %}
+        {{ records(T.get("registration", []) + T.get("address_lookup", []) + T.get("transfer", []) + T.get("transportation", [])) }}</div>
       <div class="card" data-fold><h3>{{ icon("school", "card-ic") }}{{ _("Programs") }}</h3>{{ records(T.get("program", [])) }}{{ shsm_link() }}</div>
       <div class="card" data-fold><h3>{{ icon("child", "card-ic") }}{{ _("Learning supports") }}</h3>{{ records(T.get("special_education", []) + T.get("seac", []) + T.get("accessibility", []) + T.get("newcomer", [])) }}</div>
       {% if building and (building.special_ed or building.before_after) %}

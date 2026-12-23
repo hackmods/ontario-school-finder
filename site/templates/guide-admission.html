@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{%- import "_guide.html" as g with context -%}
+{%- from "_icons.html" import icon -%}
+{% macro cell(a, label) -%}
+<td data-label="{{ label }}">{% if a.answer == "open" %}<span class="badge badge-brand">{{ _("Open to any faith") }}</span> {% endif %}{{ a.text }}{% if a.url %} <a href="{{ a.url }}" rel="noopener">{{ _("The board’s page") }}</a>{% endif %}</td>
+{%- endmacro %}
+{% block main %}
+{{ g.head(title, _("Catholic and French-language boards each have their own rules on who can enrol. Find what your board says, for elementary and high school.")) }}
+
+<nav class="subnav" aria-label="{{ _('On this page') }}"><div class="wrap">
+  <a href="#short">{{ _("The short answer") }}</a>
+  <a href="#table">{{ _("Rules by board") }}</a>
+  <a href="#unread">{{ _("Boards we couldn’t read") }}</a>
+  <a href="#sources">{{ _("Sources") }}</a>
+</div></nav>
+
+<section class="block"><div class="wrap">
+  <h2 id="short">{{ _("The short answer") }}</h2>
+  <div class="explain fi-explain">
+    <div class="card"><h3><span class="ic">{{ icon("child") }}</span>{{ _("Catholic elementary school") }}</h3>
+      <p>{{ _("Many boards ask for a Catholic baptism certificate, the child’s or a parent’s. Other families can often still apply, and may meet the principal first. At {n} of the {total} boards we read, any faith is welcome.", n=adm_catholic|selectattr("elementary.answer", "equalto", "open")|list|length, total=adm_catholic|length) }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("school") }}</span>{{ _("Catholic high school") }}</h3>
+      <p>{{ _("At {n} of the {total} boards with high schools that we read, students don’t have to be Catholic. Several expect every student to take religion courses.", n=adm_catholic|selectattr("secondary.answer", "equalto", "open")|list|length, total=adm_catholic|rejectattr("secondary.answer", "equalto", "no_schools")|list|length) }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("globe") }}</span>{{ _("French-language school") }}</h3>
+      <p>{{ _("A child is admitted if a parent who is a Canadian citizen learned French first and still understands it, went to elementary school in French in Canada, or has a child who has gone to school in French in Canada. Other families can apply to an admission committee.") }}</p></div>
+  </div>
+</div></section>
+
+<section class="block" data-filter aria-labelledby="table"><div class="wrap">
+  <h2 id="table">{{ _("Rules by board") }}</h2>
+  <div class="fi-controls" data-filter-controls hidden>
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="adm-board">{{ _("Find a school board") }}</label>
+      <input id="adm-board" type="search" autocomplete="off" data-filter-input placeholder="{{ _('Find a school board') }}">
+    </div></div>
+    <div class="chips" role="group" aria-label="{{ _('Kind of board') }}" data-filter-chips>
+      <button class="chip on" type="button" data-value="" aria-pressed="true">{{ _("All boards") }}</button>
+      <button class="chip" type="button" data-value="english-catholic" aria-pressed="false">{{ _("English Catholic") }}</button>
+      <button class="chip" type="button" data-value="french" aria-pressed="false">{{ _("French-language") }}</button>
+      <button class="chip" type="button" data-value="open-e" aria-pressed="false">{{ _("Elementary open to any faith") }}</button>
+      <button class="chip" type="button" data-value="open-s" aria-pressed="false">{{ _("High school open to any faith") }}</button>
+    </div>
+    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No board matches these filters. Try another name or select All boards.') }}"></span>
+  </div>
+  <div data-filter-group>
+  <p class="small muted" style="max-width:72ch">{{ _("{n} boards, read from each board’s own pages on {date}. This is what the board says, shortened. The school or board makes the decision.", n=adm|length, date=adm_read|long_date) }}</p>
+  <div class="table-wrap board-table-wrap fi-wrap"><table class="board-table fi-table adm-table">
+    <caption class="visually-hidden">{{ _("Who can enrol, by school board") }}</caption>
+    <thead><tr><th scope="col">{{ _("School board") }}</th><th scope="col">{{ _("Elementary") }}</th><th scope="col">{{ _("High school") }}</th></tr></thead>
+    <tbody data-phone-limit="10">
+    {% for r in adm %}
+      <tr data-filter-item="{{ r.name|board_words }}" data-filter-tags="{{ r.system }}{{ ' french' if r.system.startswith('french') }}{{ ' open-e' if r.elementary.answer == 'open' }}{{ ' open-s' if r.secondary.answer == 'open' }}"><th scope="row"><a href="{{ u('/board/' ~ r.number ~ '/') }}">{{ r.name }}</a></th>
+        {{ cell(r.elementary, _("Elementary")) }}
+        {% if r.same %}<td data-label="{{ _('High school') }}">{{ _("The same rule.") }}</td>{% else %}{{ cell(r.secondary, _("High school")) }}{% endif %}</tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  </div>
+  <div class="fi-other" data-filter-group>
+    <h3 id="unread">{{ _("Boards we couldn’t read") }}</h3>
+    <p style="max-width:72ch">{{ _("These boards’ websites refuse automated reading, so nobody has checked their rule for this page yet. Ask the school, or see the board’s own site.") }}</p>
+    <ul class="board-links">{% for b in adm_none %}<li data-filter-item="{{ b.name|board_words }}" data-filter-tags="{{ b.system }}{{ ' french' if b.system.startswith('french') }}"><a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% if b.website %} · <a href="{{ b.website }}" rel="noopener">{{ _("website") }}<span class="visually-hidden"> · {{ b.name }}</span></a>{% endif %}</li>{% endfor %}</ul>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap"><div class="card">
+  <h2 id="sources">{{ _("Sources") }}</h2>
+  <p class="small muted" style="max-width:72ch">{{ _h('The French-language rule is from Ontario’s page on <a href="{fr}" rel="noopener">French-language education</a>. Every board’s row links to the page it was read from. Two readers read each one separately, and a third look settled any difference. How board information is collected: <a href="{url}">How it works</a>. If a row is out of date, <a href="{fix}">tell us</a>.', fr="https://www.ontario.ca/fr/page/leducation-en-langue-francaise" if lang == "fr" else "https://www.ontario.ca/page/french-language-education", url=u('/methodology/') ~ '#board-info', fix=u('/corrections/')) }}</p>
+</div></div></section>
+{{ g.more(guides) }}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}

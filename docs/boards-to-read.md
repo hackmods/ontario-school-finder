@@ -20,6 +20,8 @@ page's address for every answer.
 | CS catholique MonAvenir | B67318 | 76 | http://www.cscmonavenir.ca |
 | Conseil scolaire catholique Providence | B67300 | 37 | https://www.cscProvidence.ca |
 
+Huron Perth CDSB (B67016, http://www.huronperthcatholic.ca) needs only the "Who can enrol" part: its other facts are read.
+
 ## The sheet
 
 ```
@@ -28,6 +30,11 @@ Date you read it:
 
 Kindergarten registration for September 2027
   Opens on:                     Closes on (if any):
+  Page address:
+
+Who can enrol (Catholic and French-language boards only)
+  Elementary: must the child or a parent be Catholic, or have French-language rights? What do other families do?
+  High school: the same questions.
   Page address:
 
 French Immersion registration or information night for September 2027

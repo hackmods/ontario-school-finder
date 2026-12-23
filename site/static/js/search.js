@@ -94,8 +94,18 @@ function match(rows, tokens, { qn, place, want = {}, initials = false }) {
   return { list: scored.map((x) => x[1]), cities };
 }
 
+/** The boards with schools in a town, most schools first; the public, Catholic and French-language ones only. */
+function townBoards(rows, boards, place) {
+  const here = rows.filter((r) => r._c === place && /^(english|french)-/.test(r.sys));
+  const count = {};
+  for (const r of here) count[r.b] = (count[r.b] || 0) + 1;
+  const list = Object.keys(count).sort((a, b) => count[b] - count[a]).map((n) => boards?.find((b) => b.n === n)).filter(Boolean);
+  return list.length ? { name: here[0].c, boards: list } : null;
+}
+
 /**
  * What the query finds: schools, best match first, plus city and board matches.
+ *   town       { name, boards }: the town the words name, with the boards that run schools there, most schools first
  *   read       what the words mean (school-query.js), or null when they are only a name or a place
  *   filters    the level, grade, program and language to start with; allSchools is the list before them
  *   narrow     true for a school the other words allow (Catholic, a board, the GTA)
@@ -105,7 +115,7 @@ function match(rows, tokens, { qn, place, want = {}, initials = false }) {
  */
 export function searchAll(rows, boards, q, { limit = 50, plain = false, typing = false } = {}) {
   const qn = norm(q);
-  const out = { q, qn, ...classify(q), schools: [], allSchools: [], cities: [], boards: [], read: null, filters: {}, missing: [], total: 0, narrow: () => true };
+  const out = { q, qn, ...classify(q), schools: [], allSchools: [], cities: [], boards: [], town: null, read: null, filters: {}, missing: [], total: 0, narrow: () => true };
   if (!qn) return out;
   if (out.kind !== "text") {
     out.schools = rows.filter((r) => r.f === out.fsa).sort((a, b) => a.n.localeCompare(b.n));
@@ -135,8 +145,11 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   const tokens = qn.split(" ").filter(Boolean);
   const inFull = rows.some((r) => ` ${r._n}`.includes(` ${qn}`)); // the words as typed are in a school's name
   const read = plain ? null : readQuery(q, boards);
+  // "wat school is near me": a word that is no school's and no place's says nothing beside "near me"
+  if (read?.near && read.rest.length && !rows.some((r) => r._c === read.rest.join(" ") || read.rest.every((w) => ` ${r._n} `.includes(` ${w} `)))) read.rest = read.kept = [];
   const place = read ? read.rest.join(" ") : qn;
   const isPlace = !!place && rows.some((r) => r._c === place);
+  if (isPlace) out.town = townBoards(rows, boards, place);
   const asName = plain || !read.any || (inFull && !read.boards.length && ((read.rest.length && !isPlace) || (typing && tokens.length === 1)));
   if (asName) {
     const words = plain || inFull || !read.kept.length ? tokens : read.kept;
@@ -207,7 +220,7 @@ function highlight(text, qn) {
 }
 
 export function schoolSub(r) {
-  return [levelName(r.l), gradesText(r.g), SYSTEMS[r.sys] || "", r.c].filter(Boolean).join(" · ");
+  return [levelName(r.l), gradesText(r.g), t(SYSTEMS[r.sys] || ""), r.c].filter(Boolean).join(" · ");
 }
 
 class Combobox {

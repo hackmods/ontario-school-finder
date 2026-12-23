@@ -2,7 +2,7 @@
 // Sorts: A to Z, or nearest (from "Use my location": the position stays in memory in this tab, never stored or sent).
 // No other sort, ever: a program search is not a ranking.
 import { LANG, t, u, esc, norm, num, km, fmtKm, qs, settled } from "./lib.js";
-import { loadPrograms, statusLine } from "./ps-programs.js";
+import { alsoFound, loadPrograms, statusLine } from "./ps-programs.js";
 
 const form = qs("[data-pg-form]");
 if (form) {
@@ -15,6 +15,7 @@ if (form) {
   const $status = qs("[data-pg-status]");
   const $count = qs("[data-pg-count]");
   const $note = qs("[data-pg-note]");
+  const $also = qs("[data-pg-also]");
   const $list = qs("[data-pg-results]");
   const $more = qs("[data-pg-more]");
   const PAGE = 60;
@@ -47,6 +48,7 @@ if (form) {
       const notes = [];
       if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: found.fixed }));
       if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Ask the college which campus teaches the program.", { city: found.city }));
+      alsoFound($also, isCode ? "" : query, "universities");
       const unread = $intake?.value && col !== null && !colleges[col].sd; // a status filter on a college with no statuses says nothing about its programs
       if ($intake?.value && !unread) notes.push(t("Only programs whose college publishes a status are shown."));
       $note.textContent = notes.join(" ");

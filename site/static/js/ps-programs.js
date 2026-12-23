@@ -1,5 +1,5 @@
 // The approved college programs, ready to search: the program search page and the site search share this list.
-import { LANG, dataUrl, norm, t } from "./lib.js";
+import { LANG, dataUrl, norm, num, t, u } from "./lib.js";
 import { searcher, pad } from "./ps-query.js";
 
 const fr = LANG === "fr";
@@ -61,6 +61,19 @@ export function loadDegrees() {
     return { rows, search: searcher(rows) };
   });
   return degrees;
+}
+
+/** "Also: 17 university programs", under one program search, for the same words in the other. to: "colleges" or "universities". */
+export async function alsoFound(el, query, to) {
+  el.dataset.for = query;
+  const data = query ? await (to === "colleges" ? loadPrograms() : loadDegrees()) : null;
+  if (el.dataset.for !== query) return; // the words changed while the list loaded
+  const n = data?.search(query)?.topical.length || 0;
+  el.hidden = !n;
+  if (!n) return;
+  const label = to === "colleges" ? (n === 1 ? t("1 approved college program also matches") : t("{n} approved college programs also match", { n: num(n) }))
+    : n === 1 ? t("1 listed university program also matches") : t("{n} listed university programs also match", { n: num(n) });
+  el.innerHTML = `<a href="${u(to === "colleges" ? "/colleges-universities/programs/" : "/postsecondary/universities/programs/")}?q=${encodeURIComponent(query)}">${label}</a>`;
 }
 
 /** The career pages: { rows, search } or null. A to Z by title in the page's language. */

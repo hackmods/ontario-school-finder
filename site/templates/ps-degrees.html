@@ -23,9 +23,10 @@
     </div>
   </form>
   <p role="status" aria-live="polite" class="pg-count" data-loading="{{ _('Loading…') }}" data-dg-count></p>
-  <p class="small muted" style="margin:0 0 12px">{{ _h('<strong>Listed by the university when checked.</strong> That does not mean it is taking applications. Check its page for openings, requirements and dates.') }}</p>
+  <p class="small muted" style="margin:0 0 12px">{{ _h('<strong>Listed by the university when checked.</strong> That does not mean it is taking applications. Check its page for openings, requirements and dates.') }} <a href="#not-listed">{{ _("{n} universities aren’t in this search", n=unlisted|length) }}</a></p>
   <div class="ps-save"><span class="small" data-ps-save-hint hidden>{{ _h('Press the heart beside a program to save it to your <a href="{url}">postsecondary shortlist</a>.', url=u('/postsecondary/shortlist/')) }}</span><span class="small muted" role="status" data-ps-message></span></div>
   <p role="status" class="small" style="margin:0 0 12px" data-dg-note hidden></p>
+  <p class="small" style="margin:0 0 12px" data-dg-also hidden></p>
   <ul class="tiles pg-results" data-dg-results></ul>
   <p><button type="button" class="btn" data-dg-more hidden>{{ _("Show more") }}</button></p>
   <h2 id="not-listed">{{ _("Universities not in this search") }}</h2>
