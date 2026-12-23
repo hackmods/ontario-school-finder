@@ -83,3 +83,21 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("#questions li").first()).toBeVisible();
   });
 });
+
+// Long lists above the place get shorter while the browser is still scrolling to it.
+for (const to of ["/school/011517/#in-building", "/colleges-universities/#universities", "/postsecondary/intakes/#universities"]) {
+  test("phones: a link to " + to + " lands there, and a reload keeps the reader's place", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.goto(to);
+    const top = () => page.evaluate(() => Math.round(document.getElementById(location.hash.slice(1)).getBoundingClientRect().top));
+    await expect(page.locator(".limit-more").first()).toBeAttached(); // the lists are short now
+    await page.waitForTimeout(1200); // past any smooth scroll
+    expect(await top()).toBeGreaterThan(-5);
+    expect(await top()).toBeLessThan(250);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(300);
+    await page.reload();
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => scrollY)).toBeLessThan(200);
+  });
+}

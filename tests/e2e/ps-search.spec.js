@@ -30,6 +30,7 @@ test.describe("Program search", () => {
     test(`"${q}" says it is showing ${fixed}`, async ({ page }) => {
       await page.goto(PROGRAMS + "?q=" + encodeURIComponent(q));
       await expect(page.locator("[data-pg-note]")).toHaveText(`Nothing matches “${q}”. Showing results for “${fixed}”.`);
+      await expect(page.locator("[data-pg-results] li").first()).toBeVisible();
       for (const row of await page.locator("[data-pg-results] li").allInnerTexts()) expect(row).toMatch(about);
     });
   }
@@ -83,6 +84,7 @@ test("University subjects understand everyday words and spelling", async ({ page
   await expect(page.locator("[data-filter-status]").first()).toContainText("Showing results for “psychology”");
   await page.goto("/postsecondary/universities/subjects/?q=nursing");
   await expect(page.locator("#subject-q")).toHaveValue("nursing");
+  await expect(seen.first()).toBeVisible();
   for (const s of await seen.allTextContents()) expect(s).toMatch(/nurs/i);
 });
 

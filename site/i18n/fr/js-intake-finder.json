@@ -8,5 +8,7 @@
   "{n} more fit, but their college names another credential or none. Choose “Other or not named” to see them.": "{n} autres correspondent, mais leur collège indique un autre titre ou aucun. Choisissez « Autre ou non précisé » pour les voir.",
   "1 more fits, but its college names another credential or none. Choose “Other or not named” to see it.": "Un autre correspond, mais son collège indique un autre titre ou aucun. Choisissez « Autre ou non précisé » pour le voir.",
   "Colleges with a campus in {city}. Each start names its campus when the college does.": "Collèges ayant un campus à {city}. Chaque début indique son campus lorsque le collège le précise.",
-  "No listed program matches that. It may still be offered at a college with no statuses here.": "Aucun programme affiché ne correspond. Il peut quand même être offert par un collège sans état ici."
+  "No listed program matches that. It may still be offered at a college with no statuses here.": "Aucun programme affiché ne correspond. Il peut quand même être offert par un collège sans état ici.",
+  "This site has no program statuses for {college}. Its programs may still be open.": "Ce site n’a aucun état de programme pour {college}. Ses programmes peuvent quand même être ouverts.",
+  "Check the college’s own page": "Consulter la page du collège"
 }

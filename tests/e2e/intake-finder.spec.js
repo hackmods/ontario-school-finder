@@ -166,3 +166,41 @@ for (const [path, box, count] of [[PAGE, "#if-q", "[data-if-count]"], ["/postsec
     expect(pairs.filter(([french, english]) => found[french] < found[english] / 2).map(([french, english]) => `${french} ${found[french]}, ${english} ${found[english]}`)).toEqual([]);
   });
 }
+
+// A school the site has no list for: say so and link to it, never "nothing matches" or another school's programs.
+const NOT_HERE = [
+  [PAGE, "#if-q", "[data-if-count]", "[data-if-note] a", [["seneca nursing", "Seneca"], ["Humber", "Humber"], ["la cité", "La Cité"], ["northern college", "Northern"], ["boréal", "Boréal"]]],
+  ["/postsecondary/universities/programs/", "#dg-q", "[data-dg-count]", "[data-dg-note] a", [["mcmaster engineering", "McMaster"], ["brock", "Brock"], ["University of Ottawa", "Ottawa"], ["université d'ottawa", "Ottawa"], ["uottawa", "Ottawa"], ["laurentienne", "Laurentian"]]],
+  ["/colleges-universities/programs/", "#pg-q", "[data-pg-count]", "", []], // the Ministry's list has every college
+];
+for (const lang of ["", "/fr"]) for (const [path, box, count, link, names] of NOT_HERE) {
+  test("A search for a school finds that school, or says it has no list here, on " + lang + path, async ({ page }) => {
+    await page.goto(lang + path);
+    await expect(page.locator(".pg-results li").first()).toBeVisible();
+    for (const [q, name] of names) {
+      await page.fill(box, q);
+      await expect(page.locator(count), q).toContainText(lang ? "Ce site n’a aucun" : "This site has no program");
+      await expect(page.locator(count), q).toContainText(name);
+      await expect(page.locator(link), q).toHaveAttribute("href", /^https:/);
+      await expect(page.locator(".pg-results li"), q).toHaveCount(0);
+    }
+    // every school with a list still finds its own programs, by its own name
+    const select = page.locator({ "#if-q": "#if-college", "#dg-q": "#dg-uni", "#pg-q": "[data-pg-college]" }[box]);
+    const listed = (await select.locator("option").allInnerTexts()).slice(1);
+    expect(listed.length).toBeGreaterThan(8);
+    for (const name of listed) {
+      await page.fill(box, name);
+      await expect(page.locator(".pg-results li").first(), name).toContainText(name);
+      const others = (await page.locator(".pg-results li").allInnerTexts()).filter((text) => !text.includes(name));
+      expect(others, name).toEqual([]);
+    }
+  });
+}
+
+test("Programs our grouping has no area for are counted, and can be listed", async ({ page }) => {
+  await page.goto("/postsecondary/universities/programs/?area=sciences");
+  await expect(page.locator("[data-dg-results] li").first()).toBeVisible();
+  const left = Number((await page.locator("[data-dg-note]").innerText()).match(/(\d+) more fit/)[1]);
+  await page.locator("#dg-area").selectOption({ label: "Not in an area" });
+  await expect(page.locator("[data-dg-count]")).toHaveText(left + " listed programs");
+});

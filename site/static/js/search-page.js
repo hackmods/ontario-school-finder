@@ -1,7 +1,7 @@
 // /search/ page: full results with filters, "near me", and address search: placed on this site from the address index
 // (address-search.js); only what the index can't place goes to the NRCan Geolocation Service.
-import { qs, qsa, esc, icon, loadIndex, loadBoards, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
-import { searchAll, mended, phoneSearch, looksLikeAddress, inDefaultSearch } from "./search.js";
+import { qs, qsa, esc, icon, norm, loadIndex, loadBoards, loadPostSecondary, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
+import { searchAll, searchPostSecondary, mended, phoneSearch, looksLikeAddress, inDefaultSearch } from "./search.js";
 import { PROGRAMS } from "./school-query.js";
 import { topics } from "./search-topics.js";
 import { nearest, locate } from "./near.js";
@@ -130,6 +130,29 @@ function unknownBtn(n) {
 // "nursing" or "welding diploma": the career pages, college programs and university subjects that match, loaded after the
 // schools are on the page. With no school to show they come before "No schools match"; with schools they are one line above them.
 let programsHTML = "";
+
+// The colleges and universities the words name ("mcmaster", "Queen's nursing"), each a link to its page here. The box above offers
+// the same ones as you type. A town alone ("Ottawa") is a search for its schools. `few`: no school matched, so a university's
+// affiliated colleges count too.
+let namedHTML = "";
+async function collegesNamed(few, towns) {
+  const list = await loadPostSecondary();
+  if (!list.length || (towns && !/\b(college|universit|polytechnic)/.test(norm(q)))) return 0;
+  const { names, campuses, campusFirst } = searchPostSecondary(list, q);
+  const exact = (r) => [r.n, r.nf].some((n) => n && norm(n) === norm(q));
+  names.sort((x, y) => exact(y) - exact(x));
+  let found = [...names.map((r) => ({ r, name: (LANG === "fr" && r.nf) || r.n })), ...(few || campusFirst ? campuses.map(({ r, name }) => ({ r, name, part: true })) : [])];
+  if (!found.length) {
+    const { schoolNamed } = await import("./ps-query.js");
+    const r = schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })))(q)?.school.r;
+    if (r) found = [{ r, name: (LANG === "fr" && r.nf) || r.n }];
+  }
+  found = found.slice(0, 3);
+  const row = ({ r, name, part }) => `<a class="card row-link" href="${u(`/${r.t === "c" ? "college" : "university"}/${r.id}/${part ? "#campuses" : ""}`)}"><span class="main"><span class="t">${esc(name)}</span><span class="s">${esc([
+    part ? t("Affiliated college") : r.t === "c" ? t("Public college") : t("Public university"), part ? (LANG === "fr" && r.nf) || r.n : (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · "))}</span></span><span class="chev">${icon("chev")}</span></a>`;
+  namedHTML = found.length ? `<h2>${t("Colleges and universities")}</h2><div class="career-hits" data-ps-named style="margin-bottom:20px">${found.map(row).join("")}</div>` : "";
+  return found.length;
+}
 async function programResults(alone, found) {
   const { careers: work, programs: a, subjects: b, degrees: c } = found || (await (await import("./ps-programs.js")).searchStudy(q));
   const usable = (x) => (x && (alone || !x.fixed) ? x.topical : []);
@@ -182,7 +205,7 @@ function render(extraTop = "") {
   const progOpts = [["all", t("All programs")], ["fi", t("French Immersion")], ["ef", t("Extended French")], ["sh", t("Specialist High Skills Major")], ["ap", t("Advanced Placement (AP)")], ["ib", t("International Baccalaureate (IB)")], ["cc", t("Child care in the building")], ["ba", t("Before- or after-school care")], ["eo", t("EarlyON in the building")]].filter(([k]) => k === "all" || k === filters.prog || base.some((r) => PROGRAMS[k](r)));
   const sector = SHSM.sectors.find((x) => x.c === filters.sector);
   const sectorNote = sector ? `<p class="small muted" style="margin:0" data-sector-note>${t("Ask the school whether the program is running and has room.")} <a href="${u(`/guides/shsm/${sector.s}/`)}">${t("Every school on the {year} {sector} list", { year: SHSM.year, sector: esc(sector.n) })}</a></p>` : "";
-  root.innerHTML = `<div data-ps-results>${programsHTML}</div>${extraTop}
+  root.innerHTML = `${namedHTML}<div data-ps-results>${programsHTML}</div>${extraTop}
     ${base.length ? `<div class="toolbar"><h2 style="margin:0;font-size:1.25rem">${heading}</h2><span class="results-count" data-count>${rows.length === 1 ? t("1 school") : t("{n} schools", { n: num(rows.length) })}</span></div>
     <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:14px">
       ${chipGroup("level", t("Level"), [["all", t("All levels")], ["E", t("Elementary")], ["S", t("Secondary")]])}
@@ -444,10 +467,13 @@ async function run() {
   const plain = params.get("words") === "1";
   let res = searchAll(rows, boards, q, { limit: 5000, plain });
   // nothing by that name: a career or a program may fit ("plumber"); only then is the spelling put right ("anna mcrea")
+  const named = res.kind === "text" && !res.read?.any && !plain ? await collegesNamed(!res.allSchools.length, res.cities.length > 0).catch(() => 0) : 0;
   let study, fixed = null;
   if (res.kind === "text" && !res.allSchools.length && (!res.read?.any || res.read.rest.length) && !plain) {
     if (!res.read?.any) study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => null);
-    const exact = study && Object.values(study).some((x) => x?.topical?.length && !x.fixed);
+    // the words name a college or university: they are spelled right, so nothing is respelled ("mcmaster" isn't "master")
+    if (named && study) study = Object.fromEntries(Object.entries(study).map(([k, x]) => [k, x?.fixed ? undefined : x]));
+    const exact = named || (study && Object.values(study).some((x) => x?.topical?.length && !x.fixed));
     fixed = exact ? null : mended(rows, boards, q);
     if (fixed) [res, study] = [searchAll(rows, boards, fixed, { limit: 5000 }), null];
   }
@@ -478,8 +504,8 @@ async function run() {
       top += `<div class="chips" style="margin-bottom:16px">${res.boards.map((b) => `<a class="chip" href="${u(`/board/${b.n}/`)}">${t("Board: {name}", { name: esc(b.name) })}</a>`).join("")}</div>`;
     }
     if (!base.length && looksLikeAddress(q)) return addressSearch(q);
-    if (!base.length && (res.read?.topics.length || res.read?.near)) {
-      // the guide or the button above is the answer
+    if (!base.length && (named || res.read?.topics.length || res.read?.near)) {
+      // the college, the guide or the button above is the answer
     } else if (!base.length) {
       top += `<div class="note"><div><p>${t("No schools match “{q}”. Try fewer words, a city, the first 3 characters of a postal code, or <a href=\"{url}\">search it as an address</a>.", { q: esc(q), url: u(`/search/?q=${encodeURIComponent(q)}&address=1`) })}</p><p>${t("Private schools have <a href=\"{url}\">their own list</a>.", { url: u(`/private-schools/?q=${encodeURIComponent(q)}`) })}</p></div></div>`;
     } else if (looksLikeAddress(q)) {
@@ -500,7 +526,7 @@ qs("[data-near-me]")?.addEventListener("click", async (e) => {
   try {
     const { at, rows } = await locate(qs("[data-near-status]"));
     around(rows.filter(narrow), at);
-    programsHTML = "";
+    programsHTML = namedHTML = "";
     heading = t("Schools nearest to you");
     history.replaceState(null, "", u("/search/")); // the filters stay on, so they stay in the address too
     keep("sector", SHSM.sectors.find((x) => x.c === filters.sector)?.s);

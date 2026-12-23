@@ -215,3 +215,6 @@ export function earlyPress(group) {
   b?.removeAttribute("data-pressed");
   return b;
 }
+
+/** Someone following a link here. Back and reload keep the place the reader had, so nothing should scroll then. */
+export const arriving = () => !/reload|back/.test(performance.getEntriesByType("navigation")[0]?.type);

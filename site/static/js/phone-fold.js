@@ -4,7 +4,7 @@
 //     data-phone-items="li" beside it: the entries sit deeper, in groups; a group with none left to show goes too
 //   data-phone-closed on a <details open>: starts closed
 // Without this script, on a wider screen and in print, everything is shown. A link to something inside opens it.
-import { qsa, t, num } from "./lib.js";
+import { arriving, qsa, t, num } from "./lib.js";
 
 const openers = new Map(); // the box that hides things -> what opens it
 
@@ -63,7 +63,8 @@ for (const type of ["input", "change", "click"]) document.querySelector("main").
 
 for (const d of qsa("details[data-phone-closed]")) d.open = false;
 
-// `first`: the browser had already jumped to the target when the page loaded, and lists above it have just got shorter
+// `first`: the page has just loaded. The browser has jumped to the target, or is still scrolling to where it was before the lists
+// above it got shorter, so go there again.
 function reveal(hash, first) {
   const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
   if (!target) return;
@@ -76,7 +77,9 @@ function reveal(hash, first) {
     opened = true;
   }
   for (let d = target.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
-  if (opened || (first && scrollY > 0)) target.scrollIntoView();
+  if (first) {
+    if (arriving()) target.scrollIntoView({ behavior: "instant" });
+  } else if (opened) target.scrollIntoView();
 }
 addEventListener("hashchange", () => reveal(location.hash));
 document.addEventListener("click", (e) => {

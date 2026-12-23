@@ -2,6 +2,7 @@
 // A to Z only. Every result opens the university's own page.
 import { t, esc, icon, num, qs } from "./lib.js";
 import { loadDegrees } from "./ps-programs.js";
+import { schoolNamed } from "./ps-query.js";
 
 const form = qs("[data-dg-form]");
 const data = await loadDegrees();
@@ -14,19 +15,27 @@ if (!data) {
   const switches = [...document.querySelectorAll(".lang-toggle a, a.lang-switch")];
   const PAGE = 60;
   let shown = PAGE;
+  const named = schoolNamed([...JSON.parse(form.dataset.without), ...new Set(data.rows.map((r) => r.uni))], data.rows);
+  const NONE = "none"; // a program our grouping has no area for
   form.hidden = false;
 
   function render() {
     const query = inputs.q.value.trim();
-    const found = query ? data.search(query) : null;
-    let hits = found?.asked ? found.hits : data.rows;
-    hits = hits.filter((r) => (!inputs.university.value || r.uni.id === inputs.university.value) && (!inputs.area.value || r.areas.includes(inputs.area.value)));
+    const { school, rest = query } = named(query) || {};
+    const missing = school?.u && school; // a university with no list here: other universities aren't the answer
+    const found = rest && !missing ? data.search(rest) : null;
+    const area = inputs.area.value;
+    const near = (missing ? [] : found?.asked ? found.hits : data.rows).filter((r) => (!inputs.university.value || r.uni.id === inputs.university.value) && (!school || r.uni.id === school.id));
+    const unplaced = near.filter((r) => !r.areas.length);
+    const hits = !area ? near : area === NONE ? unplaced : near.filter((r) => r.areas.includes(area));
     const notes = [];
-    if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: found.fixed }));
+    if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: rest, fixed: found.fixed }));
     if (found?.city && hits.length) notes.push(t("Universities with a campus in {city}. Ask the university which campus teaches the program.", { city: found.city }));
+    if (area && area !== NONE && unplaced.length) notes.push(unplaced.length === 1 ? t("1 more fits, but we have no area for it. Choose “Not in an area” to see it.") : t("{n} more fit, but we have no area for them. Choose “Not in an area” to see them.", { n: num(unplaced.length) }));
     $note.textContent = notes.join(" ");
-    $note.hidden = !notes.length;
-    $count.textContent = hits.length === 0 ? t("No listed program matches that.") : hits.length === 1 ? t("1 listed program") : t("{n} listed programs", { n: num(hits.length) });
+    if (missing) $note.innerHTML = `<a href="${esc(missing.u)}" rel="noopener">${esc(t("See the university’s own list"))}</a>`;
+    $note.hidden = !notes.length && !missing;
+    $count.textContent = missing ? t("This site has no program list for {university}.", { university: (document.documentElement.lang.startsWith("fr") && missing.nf) || missing.n }) : hits.length === 0 ? t("No listed program matches that.") : hits.length === 1 ? t("1 listed program") : t("{n} listed programs", { n: num(hits.length) });
     $list.innerHTML = hits.slice(0, shown).map((r) => {
       const label = [r.name, r.credential, r.uni.name].filter(Boolean).join(" · ");
       return `<li class="row-wrap"><a class="row-link" href="${esc(r.url || r.uni.l)}" rel="noopener"><span class="main"><span class="t"${r.lang === document.documentElement.lang.slice(0, 2) ? "" : ` lang="${r.lang}"`}>${esc(r.name)}</span><span class="s">${esc([r.uni.name, r.credential].filter(Boolean).join(" · "))}</span></span></a><button type="button" class="icon-btn" data-ps-save data-kind="degree" data-id="${esc(r.key)}" data-label="${esc(label)}" aria-label="${esc(t("Save {name} to your shortlist", { name: label }))}" hidden>${icon("heart")}</button></li>`;

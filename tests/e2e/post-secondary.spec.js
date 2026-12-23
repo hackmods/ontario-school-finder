@@ -416,6 +416,7 @@ test.describe("College programs", () => {
     await page.fill("#pg-q", "PRACTICAL   nursing");
     await expect(page.locator("[data-pg-count]")).toContainText("approved programs");
     await page.selectOption("[data-pg-college]", "mohawk-college");
+    await expect(results.first()).toBeVisible();
     for (const a of await results.locator("a").all()) expect(await a.getAttribute("data-college")).toBe("mohawk-college");
     await page.fill("#pg-q", "zzzzqq");
     await expect(page.locator("[data-pg-count]")).toHaveText("No approved program matches that.");

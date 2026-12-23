@@ -116,3 +116,24 @@ for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"]
     await go(page, q, "/fr");
     await expect(page.locator("[data-results] a[href^='/fr/boards/'], [data-results] a[href^='/fr/guides/']").first()).toContainText(title, { ignoreCase: true });
   });
+
+// The results page leads to a college or university by name, as the suggestions under the box do.
+for (const [q, href, also] of [["mcmaster", "/university/mcmaster-university/"], ["McMaster engineering", "/university/mcmaster-university/"], ["queen's nursing", "/university/queens-university/"], ["University of Toronto", "/university/university-of-toronto/"], ["university of ottawa law", "/university/university-of-ottawa/"], ["humber college", "/college/humber-college/"],
+  ["seneca", "/college/seneca-polytechnic/", "Seneca Hill"], ["la cité", "/college/la-cite-collegiale/"], ["Trinity College", "/university/university-of-toronto/#campuses"]])
+  test(`"${q}" leads to that college or university`, async ({ page }) => {
+    for (const lang of ["", "/fr"]) {
+      await go(page, q, lang);
+      await expect(page.locator("[data-ps-named] a").first()).toHaveAttribute("href", lang + href);
+      await expect(page.locator("[data-results]")).not.toContainText(lang ? "Aucun résultat pour" : "Nothing matches");
+      await expect(page.locator("[data-results]")).not.toContainText(lang ? "Aucune école ne correspond" : "No schools match");
+      if (also) await expect(page.locator(".results-list")).toContainText(also); // schools of that name stay in the results
+    }
+  });
+
+test("a town or a school's name brings up no college", async ({ page }) => {
+  for (const q of ["Kingston", "ottawa", "westdale", "plumber", "nursing", "french immersion hamilton"]) {
+    await go(page, q);
+    await expect(page.locator("[data-results] h2").first()).toBeVisible();
+    await expect(page.locator("[data-ps-named]"), q).toHaveCount(0);
+  }
+});

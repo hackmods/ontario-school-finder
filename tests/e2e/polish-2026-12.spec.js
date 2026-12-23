@@ -153,6 +153,7 @@ test.describe("D5 and D6: places", () => {
 test.describe("M1, M3, M4: the Map page", () => {
   test("every school system starts ticked, and colleges and universities have their own boxes", async ({ page }) => {
     await page.goto("/map/");
+    await expect(page.locator("input[data-sys], input[data-system]")).not.toHaveCount(0);
     for (const box of await page.locator("input[data-sys], input[data-system]").all()) await expect(box).toBeChecked();
     await expect(page.locator('input[data-campuses="c"]')).toHaveCount(1);
     await expect(page.locator('input[data-campuses="u"]')).toHaveCount(1);
@@ -175,8 +176,9 @@ test.describe("D10: search map", () => {
   test("a search for niagara opens on the peninsula and offers the far name matches", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/search/?q=niagara");
-    // the first result is Niagara Street Junior PS in Toronto: kept first, but not in the opening view
-    await expect(page.locator(".row-link").first()).toContainText("Toronto");
+    await expect(page.locator("[data-ps-named] a")).toHaveText([/Niagara College/]); // the college comes above the schools
+    // the first school is Niagara Street Junior PS in Toronto: kept first, but not in the opening view
+    await expect(page.locator(".results-list .row-link").first()).toContainText("Toronto");
     await page.locator('[data-map="results"]').scrollIntoViewIfNeeded();
     await page.locator('[data-map="results"] .maplibregl-canvas').waitFor({ state: "visible", timeout: 30_000 });
     const more = page.locator("[data-map-all]");

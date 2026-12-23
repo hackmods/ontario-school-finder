@@ -1,8 +1,8 @@
 // Intake finder: the programs colleges list with a status for a start date, as each college's own site said on the day it was read.
 // A to Z only. Every result opens the college's own page, so a program with two pages (online, on campus) has two results and counts
 // once. A start month goes from the list when it begins. A status with no start date (Mohawk) stays for every start, and says so.
-import { LANG, dataUrl, t, esc, icon, num, qs } from "./lib.js";
-import { searcher, pad } from "./ps-query.js";
+import { LANG, arriving, dataUrl, t, esc, icon, num, qs } from "./lib.js";
+import { schoolNamed, searcher, pad } from "./ps-query.js";
 
 const form = qs("[data-if-form]");
 const $count = qs("[data-if-count]");
@@ -28,6 +28,7 @@ if (!data) {
       credential: cr === null ? null : data.creds[cr][0], cities: c.c, topic: pad(name), text: pad(name, raw, cr === null ? "" : creds[cr], c.n, c.nf) };
   }).filter((r) => r.lines.length);
   const search = searcher(rows);
+  const named = schoolNamed([...JSON.parse(form.dataset.without), ...data.colleges], rows);
   const programs = (list) => new Set(list.map((r) => r.program)).size;
   const OTHER = "other"; // a credential outside the Ministry's list, or none named
   const PAGE = matchMedia("(max-width: 640px)").matches ? 10 : 24;
@@ -43,22 +44,25 @@ if (!data) {
   function render() {
     const { college, start, status, credential } = Object.fromEntries(Object.entries(inputs).map(([k, el]) => [k, el.value]));
     const query = inputs.q.value.trim();
-    const found = query ? search(query) : null;
+    const { school, rest = query } = named(query) || {};
+    const missing = school?.u && school; // a college with no statuses here: nothing to list, and other colleges aren't the answer
+    const found = rest && !missing ? search(rest) : null;
     // the start and the status must be true of the same line; a status with no date holds for every start
     const fits = ([term, statuses]) => (!start || !term || term === start) && (!status || statuses.includes(Number(status)));
-    const near = (found?.asked ? found.hits : rows).filter((r) => (!college || r.c.id === college) && r.lines.some(fits));
+    const near = (missing ? [] : found?.asked ? found.hits : rows).filter((r) => (!college || r.c.id === college) && (!school || r.c.id === school.id) && r.lines.some(fits));
     const other = near.filter((r) => r.cr === null);
     const hits = !credential ? near : credential === OTHER ? other : near.filter((r) => r.cr === Number(credential));
     const n = programs(hits), undated = start ? programs(hits.filter((r) => r.lines.every(([term, statuses]) => !fits([term, statuses]) || !term))) : 0;
     const unnamed = credential && credential !== OTHER ? programs(other) : 0;
     const notes = [];
-    if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: found.fixed }));
+    if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: rest, fixed: found.fixed }));
     if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Each start names its campus when the college does.", { city: found.city }));
     if (undated) notes.push(undated === 1 ? t("1 of these gives no start date.") : t("{n} of these give no start date.", { n: num(undated) }));
     if (unnamed) notes.push(unnamed === 1 ? t("1 more fits, but its college names another credential or none. Choose “Other or not named” to see it.") : t("{n} more fit, but their college names another credential or none. Choose “Other or not named” to see them.", { n: num(unnamed) }));
     $note.textContent = notes.join(" ");
-    $note.hidden = !notes.length;
-    $count.textContent = !n ? t("No listed program matches that. It may still be offered at a college with no statuses here.") : n === 1 ? t("1 program") : t("{n} programs", { n: num(n) });
+    if (missing) $note.innerHTML = `<a href="${esc(missing.u)}" rel="noopener">${esc(t("Check the college’s own page"))}</a>`;
+    $note.hidden = !notes.length && !missing;
+    $count.textContent = missing ? t("This site has no program statuses for {college}. Its programs may still be open.", { college: (fr && missing.nf) || missing.n }) : !n ? t("No listed program matches that. It may still be offered at a college with no statuses here.") : n === 1 ? t("1 program") : t("{n} programs", { n: num(n) });
     $list.innerHTML = hits.slice(0, shown).map((r) => {
       const label = [r.name, r.shown, r.c.name].filter(Boolean).join(" · ");
       const lines = r.lines.filter(fits).map(([term, statuses, campuses]) =>
@@ -102,7 +106,7 @@ if (!data) {
   addEventListener("pageshow", restore);
   restore();
   // the results push everything below them down, so a link to a school or a program lands again, unless the reader has moved on
-  if (!moved && location.hash.length > 1) {
+  if (!moved && arriving() && location.hash.length > 1) {
     try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant" }); } catch { /* not an id */ }
   }
 }
