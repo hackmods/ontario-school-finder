@@ -1945,6 +1945,7 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .town-boards h2 { font-size: 1rem; margin: 0 0 8px; }
 .area-school [data-area-ask] { margin-top: 12px; }
 .area-school [data-area-ask] p { margin: 0 0 8px; }
+.area-school [data-area-ask] .hint { margin: 10px 0 0; }
 .sl-where { display: block; }
 .sl-where a { color: inherit; }
 .board-links { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 24px; }
