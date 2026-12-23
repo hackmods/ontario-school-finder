@@ -33,6 +33,7 @@
   <ul class="tiles">{% for s in unlisted %}
     <li><a class="row-link" href="{{ s.list_url }}" rel="noopener"><span class="main"><span class="t">{{ s.name }}</span><span class="s" style="display:block">{{ s.why }}</span></span>{{ icon("ext", "chev") }}</a></li>
   {% endfor %}</ul>
+  <p>{{ _h('Looking at colleges too? <a href="{url}">Find college programs by start date</a>.', url=u('/postsecondary/intakes/')) }}</p>
   <h2 id="about">{{ _("How this list was made") }}</h2>
   <p>{{ _("Two readers copied the program names, credentials and links from each university’s own website, separately, and every difference was settled by a third look. Names are in the university’s own language.") }}</p>
   <p>{{ _("It covers bachelor’s degrees, plus law, medicine and teaching where the university lists them. Master’s degrees, minors, certificates and diplomas are left out. The areas are this site’s own grouping, from words in each program’s name.") }}</p>

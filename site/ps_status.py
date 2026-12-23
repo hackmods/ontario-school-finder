@@ -12,25 +12,32 @@ def word(status: str) -> str:
     return {"open": _("Open"), "waitlisted": _("Waitlisted"), "soon": _("Opening soon"), "closed": _("Closed"), "suspended": _("Suspended")}[status]
 
 
+def no_list(reason: str) -> str:
+    """Why a university's programs aren't listed here (site/post-secondary/degree-programs/)."""
+    return {"refused": _("Its website does not allow automated reading"), "no-list": _("We could not confirm a complete list"), "terms": _("Shown as a link only")}[reason]
+
+
 def when(term: str | None) -> str:
     if not term:
-        return _("Any start date")
+        return _("Start date not given")
     d = date.fromisoformat(term + "-01")
     return _("{month} {year}", month=_(d.strftime("%B")), year=d.year)
 
 
 def _lines(rows: list[dict]) -> list[dict]:
     """One line for each start date and campus, soonest first. A college can list two versions of a program with different
-    statuses for one date: they share a line, with the college's own codes when those tell them apart."""
+    statuses for one date: they share a line, with the college's own codes when those tell them apart. When the versions have
+    pages of their own (online and on campus, say), each page's statuses keep their own lines, and `url` says which page."""
+    pages = {r.get("url") for r in rows}
     found = defaultdict(lambda: defaultdict(set))
     for r in rows:
-        found[r["term"] or "", r["campus"] or ""][ORDER.index(r["status"])].add(r["code"])
+        found[r["term"] or "", r["campus"] or "", r.get("url") if len(pages) > 1 else None][ORDER.index(r["status"])].add(r["code"])
     lines = []
-    for (term, campus), by_status in sorted(found.items()):
+    for (term, campus, url), by_status in sorted(found.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2] or "")):
         codes = [c for s in by_status.values() for c in s]
         apart = len(by_status) > 1 and None not in codes and len(codes) == len(set(codes))
         text = " / ".join(word(ORDER[s]) + (f" ({', '.join(sorted(by_status[s]))})" if apart else "") for s in sorted(by_status))
-        lines.append(dict(term=term, when=when(term or None), campus=campus, word=text, versions=len(by_status) > 1))
+        lines.append(dict(term=term, when=when(term or None), campus=campus, word=text, versions=len(by_status) > 1, url=url))
     return lines
 
 

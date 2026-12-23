@@ -1097,9 +1097,11 @@ Keep short topic labels in the two directories and full service names on the des
 ## The intake finder · December 22, 2026
 
 - **`/postsecondary/intakes/` lists every status, not two programs.** It uses the college's own program names, so a program that fits no approval is here too. Only one that surely fits an approval can be saved.
-- **Start and status must be true of the same line.** "September 2027" and "Open" never match a program that is open only in January. A status with no date (Mohawk) counts for every start.
+- **Start and status must be true of the same line.** "September 2027" and "Open" never match a program that is open only in January. A status with no date (Mohawk) stays in the list for every start, says "Start date not given", and is counted in a note.
+- **One result for each page a college has.** Algonquin gives some programs an online page and a campus page with different statuses. Each gets its own result and link, and the program counts once.
+- **A credential the college doesn't name** comes from the approval its program surely fits. The rest sit under "Other or not named", and a credential filter says how many it left out.
 - **All 47 schools are on the page.** A college with no statuses shows why, from `NO_STATUS` in `site/ps_intakes.py`. The build stops when a college has neither a file nor a reason.
 - **Universities show a count of listed programs, never a status.** A listing doesn't say a program is taking applications.
-- **French subject names reach the English lists.** Schools list most programs in English, so `ps-query.js` maps "soudage" or "soins infirmiers" to the English words. A key goes in that table once: a repeated one replaces the first.
+- **French subject names reach the English lists.** Schools list most programs in English, so `ps-query.js` maps "soudage" or "soins infirmiers" to the English words. A key goes in that table once: a repeated one replaces the first. A word that is also English ("commerce") stays out, because it would widen an English search.
 - **The two detailed records stay as examples.** Requirements for every program would be thousands of facts to read twice each year, so the page links to each school instead.
 - **The data's version stamp now covers the status and degree files.** Before, a monthly refresh changed no address, so a returning visitor could keep last month's statuses.

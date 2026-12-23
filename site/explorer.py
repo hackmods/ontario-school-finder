@@ -120,8 +120,6 @@ def university_pages(site, hub, paths):
 def degree_pages(site, home, paths):
     """The university program search. The rows are in data/degree-programs-index.json and on each university's page."""
     heading = _("Search university programs")
-    why = {"refused": _("Its website does not allow automated reading"), "no-list": _("We could not confirm a complete list"),
-           "terms": _("Shown as a link only")}
     schools = sorted((dict(d, id=uid, name=site.ps_name(site.ps[uid]), path=site.ps_href(site.ps[uid])) for uid, d in site.degrees.items()),
                      key=lambda s: alpha(s["name"]))
     listed = [s for s in schools if s["programs"]]
@@ -139,7 +137,7 @@ def degree_pages(site, home, paths):
     paths.append(DEGREES)
     site.render(DEGREES[1:] + "index.html", "ps-degrees.html", page_kind="ps-degrees", title=heading, heading=heading, intro=intro,
                 description=intro, crumbs=trail, trail=trail, listed=listed,
-                unlisted=[dict(s, why=why[s["reason"]]) for s in schools if not s["programs"]],
+                unlisted=[dict(s, why=ps_status.no_list(s["reason"])) for s in schools if not s["programs"]],
                 areas=[dict(key=key, label=degree_programs.AREAS_FR[key] if i18n.CURRENT.lang == "fr" else label) for key, label, _w in degree_programs.AREAS])
 
 
@@ -248,7 +246,7 @@ def render(site, output_dir=None):
                               start_label=month + " " + row["term"][:4], profile=site.ps_href(inst)))
     page(intake_path, intake_title, "ps-intakes", "ps-intakes.html", [(hub, HUB), (intake_title, None)],
          _("See which college programs are open, waitlisted or suspended for each start date, and where to check every other college and university."),
-         heading=intake_title, offerings=offerings, schools=ps_intakes.schools(site), status_colleges=site.college_status,
+         heading=intake_title, offerings=offerings, schools=ps_intakes.schools(site), status_colleges=site.college_status, everyone=ps_intakes.everyone(site),
          status_words=[ps_status.word(s) for s in ps_status.ORDER])
     directory = sorted([dict(inst=inst, name=site.ps_name(inst), path=site.ps_href(inst),
                              links=site.student_links[inst["id"]]) for inst in site.ps.values()],

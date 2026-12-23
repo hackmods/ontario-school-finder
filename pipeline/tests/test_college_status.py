@@ -106,3 +106,18 @@ def test_every_college_has_statuses_or_a_reason():
     read = {p.stem for p in (ROOT / "post-secondary/college-status").glob("*.json")}
     assert read | set(ps_intakes.NO_STATUS) == colleges
     assert not read & set(ps_intakes.NO_STATUS), "a college with statuses still has a reason for having none"
+
+
+def test_versions_with_their_own_pages_keep_their_own_lines_and_links():
+    import ps_status
+
+    row = lambda url, status, campus="Ottawa": {"term": "2027-09", "campus": campus, "code": "X", "status": status, "url": url}
+    apart = ps_status._lines([row("https://a/online", "open"), row("https://a/campus", "suspended")])
+    assert sorted((x["word"], x["url"], x["versions"]) for x in apart) == [("Open", "https://a/online", False), ("Suspended", "https://a/campus", False)]
+    assert [x["url"] for x in ps_status._lines([row("https://a/one", "open"), row("https://a/one", "open", "Pembroke")])] == [None, None]  # one page: the program's own link is enough
+
+
+def test_no_campus_is_a_bare_code():
+    codes = {(p.stem, r["campus"]) for p in (ROOT / "post-secondary/college-status").glob("*.json")
+             for r in json.loads(p.read_text(encoding="utf-8"))["rows"] if r["campus"] and len(r["campus"]) < 4}
+    assert not codes, "name it in that college's `campus` list in scripts/read-college-status.mjs"

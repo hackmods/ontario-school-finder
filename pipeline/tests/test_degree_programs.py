@@ -79,9 +79,8 @@ def saved_index(lists, owners, monkeypatch):
     import explorer
     site = SimpleNamespace(ps=owners, degrees=lists, saved_index={}, render=lambda *a, **k: None,
                            ps_name=lambda i: i["name"], ps_href=lambda i: f"/university/{i['id']}/")
-    monkeypatch.setattr(explorer, "_", lambda s, **k: s)
     for lang in ("en", "fr"):
-        monkeypatch.setattr(explorer.i18n, "CURRENT", SimpleNamespace(lang=lang))
+        monkeypatch.setattr(explorer.i18n, "CURRENT", explorer.i18n.Lang(lang))
         explorer.degree_pages(site, ("Postsecondary", "/postsecondary/"), [])
     return site.saved_index
 

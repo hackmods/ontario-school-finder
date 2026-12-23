@@ -15,14 +15,15 @@
     <div class="pg-field"><label for="if-cred">{{ _("Credential") }}</label><select id="if-cred" data-if-cred><option value="">{{ _("Any credential") }}</option></select></div>
   </form>
   <p role="status" aria-live="polite" class="pg-count" data-if-count></p>
+  <div class="ps-save"><span class="small" data-ps-save-hint hidden>{{ _h('Press the heart beside a program to save it to your <a href="{url}">postsecondary shortlist</a>.', url=u('/postsecondary/shortlist/')) }}</span><span class="small muted" role="status" data-ps-message></span></div>
   <p role="status" class="small" style="margin:0 0 12px" data-if-note hidden></p>
   <ul class="tiles pg-results if-results" data-if-results></ul>
   <p><button type="button" class="btn" data-if-more hidden>{{ _("Show more") }}</button></p>
-  <p class="small muted">{{ _("Statuses are for Canadian applicants, except at colleges that show one status for everyone. International applicants can have a different status.") }} {{ _("Full-time programs only at Algonquin, Fanshawe and Sheridan.") }} {{ _("Two statuses for one date mean the college lists more than one version of the program. Check its page for the one you want.") }}</p>
+  <p class="small muted">{{ _("Statuses are for Canadian applicants. International applicants can have a different status.") }}{% if everyone %} {{ _("These colleges show one status for everyone: {names}.", names=everyone|join(", ")) }}{% endif %} {{ _("Full-time programs only at Algonquin, Fanshawe and Sheridan.") }} {{ _("Two statuses for one date mean the college lists more than one version of the program. Check its page for the one you want.") }}</p>
 </div></section>
 <section class="block"><div class="wrap">
   <h2 id="colleges">{{ _("Every public college") }}</h2>
-  <p>{{ _("A college with no statuses here can still have open programs. Check its own page.") }}</p>
+  <p>{{ _("A college with no statuses here can still have open programs. Check its own page.") }} {{ _h('Most applications also follow the shared dates of the two application services. <a href="{url}">See all application dates</a>.', url=u('/postsecondary/dates/')) }}</p>
   <div class="table-wrap"><table class="stack-table if-table">
     <thead><tr><th scope="col">{{ _("College") }}</th><th scope="col">{{ _("Program statuses") }}</th><th scope="col">{{ _("Application dates") }}</th><th scope="col">{{ _("Official page") }}</th></tr></thead>
     <tbody data-phone-limit="8">{% for s in schools.college %}<tr id="intake-{{ s.id }}">
@@ -38,10 +39,9 @@
     <thead><tr><th scope="col">{{ _("University") }}</th><th scope="col">{{ _("Undergraduate programs") }}</th><th scope="col">{{ _("Application dates") }}</th><th scope="col">{{ _("Official page") }}</th></tr></thead>
     <tbody data-phone-limit="8">{% for s in schools.university %}<tr id="intake-{{ s.id }}">
       <th scope="row"><a href="{{ u(s.path) }}">{{ s.name }}</a></th>
-      <td data-label="{{ _('Undergraduate programs') }}">{% if s.degrees %}<a href="{{ u('/postsecondary/universities/programs/') }}?university={{ s.id }}">{{ _("{n} listed by the university", n=s.degrees|num) }}</a>{% elif s.degrees_url %}<a href="{{ s.degrees_url }}" rel="noopener">{{ _("See the university’s own list") }}</a>{% else %}{{ _("No list here") }}{% endif %}</td>
+      <td data-label="{{ _('Undergraduate programs') }}">{% if s.degrees %}<a href="{{ u('/postsecondary/universities/programs/') }}?university={{ s.id }}">{{ _("{n} listed by the university", n=s.degrees|num) }}</a>{% else %}{{ s.why }}{% if s.degrees_url %} · <a href="{{ s.degrees_url }}" rel="noopener">{{ _("See the university’s own list") }}</a>{% endif %}{% endif %}</td>
       <td data-label="{{ _('Application dates') }}">{{ dates_cell(s) }}</td>
       <td><a href="{{ s.admissions }}" rel="noopener">{{ _("Admissions") }}<span class="visually-hidden"> · {{ s.name }}</span></a></td>
     </tr>{% endfor %}</tbody>
   </table></div>
-  <p class="small" style="margin-top:14px">{{ _h('Most applications also follow the shared dates of the two application services. <a href="{url}">See all application dates</a>.', url=u('/postsecondary/dates/')) }}</p>
 </div></section>
