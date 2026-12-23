@@ -753,7 +753,7 @@ class Site:
             s = {**s, "sources": s["sources"] + extra}
         self.render(f"school/{s['bsid']}/index.html", "school.html",
                     title=f"{s['name']} — {s['city'] or s['board_name']}", description=desc, page_kind="school", map=True,
-                    ps_near=self.ps_near_view(s), supervision=self.supervision.get(s["board_number"]), s=s, results=results, historical=historical, system_label=sys_label, address_line=addr, official_label=official_label,
+                    ps_near=self.ps_near_view(s), supervision=self.supervision_of(s["board_number"]), s=s, results=results, historical=historical, system_label=sys_label, address_line=addr, official_label=official_label,
                     official_when=official_when, fv=family_view, nearby_badges=nearby_badges,
                     contact_label=self.sources.get("contact-2026-11", {}).get("year", _("current")),
                     enrol_latest=enrol_latest, enrol_change=enrol_change,
@@ -1204,7 +1204,7 @@ class Site:
                     description=_("{name}: {n} schools, official board results, EQAO medians across its schools and a map, with sources.", name=b["name"], n=len(schools)),
                     safe_view=safe_view, spend_view=spend_view, fsl_enrol=ctx.get("fsl_enrolment"),
                     b=b, schools=rows, school_groups=school_groups, cs_board=cs_board, indicators=indicators, indicator_releases=releases, headline=headline, medians=medians, medians_paper=medians_paper, board_info=self.board_records(b["number"]), board_sq=self.sq_view(b),
-                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]), support_office=self.info.dates.office(b["number"]), supervision=self.supervision.get(b["number"]), admission=self.admission.for_board(b["number"]),
+                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]), support_office=self.info.dates.office(b["number"]), supervision=self.supervision_of(b["number"]), admission=self.admission.for_board(b["number"]),
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"))
 
     # ------------------------------------------------------------------
@@ -1351,6 +1351,11 @@ class Site:
         return n
 
     # ------------------------------------------------------------------
+    def supervision_of(self, board: str | None) -> dict | None:
+        """The board's supervision record; Ontario's own list has a French page to link to."""
+        r = self.supervision.get(board)
+        return {**r, "url": r["url_fr"]} if r and r.get("url_fr") and i18n.CURRENT.lang == "fr" else r
+
     def organizations_page(self) -> None:
         search_code = "\n".join([f'<form action="{SITE_URL}{i18n.CURRENT.url("/search/")}" method="get">', f'  <label for="osf-q">{_("Find an Ontario school")}</label>',
                                  f'  <input id="osf-q" name="q" type="search" placeholder="{_("School, city or postal code")}" required>', f'  <button type="submit">{_("Search")}</button>', "</form>"])

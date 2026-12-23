@@ -49,15 +49,11 @@ Student and Family Support Office
   Phone:        Email:
   Page address:
 
-Is the board under provincial supervision? (Peel, Ottawa-Carleton, Toronto, Dufferin-Peel Catholic)
-  The board's own words, and the start date:
-  Page address:
 ```
 
 ## What happens next
 
-Give the filled sheets to an agent. It adds them to `site/board-dates.json` (supervision goes in
-`site/board-supervision.json`), with you as the first reader. A second person needs to check the same pages before
+Give the filled sheets to an agent. It adds them to `site/board-dates.json`, with you as the first reader. A second person needs to check the same pages before
 they show, because the site publishes a hand-read fact only when two readers agree ([PLAYBOOK.md](PLAYBOOK.md), sections 3 and 10).
 
 Or ask the boards directly: email 12 in [outreach.md](outreach.md) asks for the same facts.

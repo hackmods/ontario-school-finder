@@ -611,6 +611,8 @@ def supervision_problems(data: dict) -> list[str]:
             out.append(f"{board}: not a board number")
         if not str(r.get("url", "")).startswith("https://"):
             out.append(f"{board}: url must be https")
+        if r.get("source") == "ontario" and not all(str(r.get(k, "")).startswith("https://www.ontario.ca/") for k in ("url", "url_fr", "quote_url")):
+            out.append(f"{board}: url, url_fr and quote_url must be Ontario's pages")
         if r.get("since_url") and not str(r["since_url"]).startswith("https://"):
             out.append(f"{board}: since_url must be https")
         for k in ("read", "checked_on"):
