@@ -3,6 +3,9 @@ import { norm, t, u } from "./lib.js";
 
 // each guide's link carries the rest of the words where the page can use them ("montessori toronto" -> the private school list)
 const GUIDES = {
+  dates: () => ({ icon: "info", href: u("/boards/"), title: t("School year calendars and PA days"), text: t("Each board’s page has its dates, for the boards we have read. For a closure today, see the board’s own site.") }),
+  concern: () => ({ icon: "info", href: u("/boards/"), title: t("A concern at school"), text: t("Start with the school. If it isn’t settled there, your board’s page has its support office, where we found one.") }),
+  board: () => ({ icon: "school", href: u("/boards/"), title: t("School boards"), text: t("Find your board, its schools and its own site.") }),
   bus: () => ({ icon: "pin", href: u("/boards/"), title: t("School buses"), text: t("The school board or its bus company decides who rides. Find your board to reach its site.") }),
   eqao: () => ({ icon: "info", href: u("/guides/reading-eqao-results/"), title: t("How to read EQAO results"), text: t("What the numbers mean, and what they leave out. Each school’s page has its own results.") }),
   rank: () => ({ icon: "info", href: u("/guides/comparing-schools-without-rankings/"), title: t("Why this site doesn’t rank schools"), text: t("How to compare schools on what matters to your family instead.") }),

@@ -9,6 +9,7 @@
 <section class="block"><div class="wrap">
   <h2 class="visually-hidden">{{ _("Data files") }}</h2>
   <p class="small" style="margin:0 0 14px">{{ _h('Looking for one board? Every <a href="{url}">board page</a> has a table of its schools with its own CSV download.', url=u('/boards/')) }}</p>
+  <p class="small" style="max-width:72ch">{{ _h('Library, settlement agency or guidance office? <a href="{url}">For organizations</a> has a search box for your site, links you can build, and answers on privacy, security and accessibility.', url=u('/for-organizations/')) }}</p>
   {% if has_programs %}<p class="small"><a href="{{ u('/postsecondary/research/') }}">{{ _("Ontario postsecondary research") }}</a> · <a href="{{ u('/postsecondary/research/dictionary/') }}">{{ _("Data dictionary and downloads") }}</a></p>{% endif %}
   <ul class="dl-list">
     {% for d in downloads %}

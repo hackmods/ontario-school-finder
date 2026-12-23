@@ -36,7 +36,9 @@ test("a corrected spelling says so, and a trade keeps its own results", async ({
   await expect(page.locator("[data-fixed]")).toHaveCount(0);
 });
 
-for (const [q, href] of [["kindergarten registration", "/guides/kindergarten-registration-by-board/"], ["register for school", "/boards/"], ["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"]])
+for (const [q, href] of [["kindergarten registration", "/guides/kindergarten-registration-by-board/"], ["register for school", "/boards/"], ["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"],
+  // everyday questions the search answered with "No schools match", or with a building (December 2026)
+  ["what school am i zoned for", "/boards/"], ["school calendar 2026-2027", "/boards/"], ["pa day", "/boards/"], ["snow day", "/boards/"], ["new to canada", "/guides/kindergarten-registration-by-board/"], ["bullying", "/boards/"], ["trustee", "/boards/"], ["school board", "/boards/"], ["french school requirements", "/guides/who-can-enrol/"], ["autism program", "/boards/"]])
   test(`"${q}" offers the page that answers it`, async ({ page }) => {
     await go(page, q);
     await expect(page.locator(`[data-guides] a[href="${href}"]`)).toBeVisible();
@@ -113,7 +115,7 @@ test("a phone number says so when the numbers don't load", async ({ page }) => {
   await expect(page.locator("main")).not.toContainText("No schools match");
 });
 
-for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"], ["limites scolaires", "adresse"], ["inscription maternelle", "maternelle"]])
+for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"], ["limites scolaires", "adresse"], ["inscription maternelle", "maternelle"], ["calendrier scolaire", "Calendriers scolaires"], ["doué", "douance"], ["comité d'admission", "qui peut s’inscrire"], ["intimidation", "préoccupation"], ["conseil scolaire", "Conseils scolaires"], ["nouvel arrivant", "Inscrire"]])
   test(`"${q}" offers the page that answers it, in French`, async ({ page }) => {
     await go(page, q, "/fr");
     await expect(page.locator("[data-results] a[href^='/fr/boards/'], [data-results] a[href^='/fr/guides/']").first()).toContainText(title, { ignoreCase: true });
@@ -155,3 +157,42 @@ for (const lang of ["", "/fr"]) {
     await expect(page.locator("#sq-list")).toContainText("Campus");
   });
 }
+
+test("a postal code among other words says where, and the words say which schools", async ({ page }) => {
+  await go(page, "catholic high schools near L5B 3X1");
+  await expect(page.locator("[data-results]")).toContainText("Schools nearest to L5B 3X1");
+  await expect(page.locator('[data-f="level"][data-v="S"]')).toHaveAttribute("aria-pressed", "true");
+  const systems = page.locator(".results-list .list li");
+  expect(await systems.count()).toBeGreaterThan(5);
+  await expect(systems.first()).toContainText("Catholic");
+  await go(page, "schools in L5B");
+  await expect(page.locator("[data-results]")).toContainText("Schools in postal area L5B");
+  await go(page, "hillcrest public school L5B 3X1"); // a name beside a code is still a name
+  await expect(first(page)).toContainText("Hillcrest");
+  await page.goto("/search/");
+  await page.locator("#sq").fill("high school near L5B 3X1");
+  await expect(page.locator("#sq-list")).toContainText("Search near L5B 3X1");
+});
+
+test("a postal code nobody can place still shows its area's schools", async ({ page }) => {
+  await page.route("**/data/addresses/postal/L5B.json*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
+  await page.route("https://www.geolocator.api.geo.ca/**", (r) => r.abort());
+  await go(page, "schools near L5B 9Z9");
+  await expect(page.locator("[data-results]")).toContainText("We couldn’t place L5B 9Z9");
+  await expect(page.locator('[data-results] a[href="/fsa/L5B/"]').first()).toBeVisible();
+  await expect(first(page)).toBeVisible();
+});
+
+test("a town's school boards are all shown, not only the one with just its name", async ({ page }) => {
+  await go(page, "ottawa school board");
+  await expect(page.locator("[data-town-boards]")).toContainText("Ottawa-Carleton DSB");
+  await expect(page.locator("[data-town-boards]")).toContainText("Ottawa CSB");
+});
+
+test("IB program and nursing requirements are read like IB and nursing", async ({ page }) => {
+  await go(page, "ib program");
+  await expect(page.locator('[data-f="prog"][data-v="ib"]')).toHaveAttribute("aria-pressed", "true");
+  await go(page, "nursing requirements");
+  await expect(page.locator("[data-results]")).toContainText("Registered practical nurse");
+  await expect(page.locator("[data-results]")).toContainText("College and university programs");
+});

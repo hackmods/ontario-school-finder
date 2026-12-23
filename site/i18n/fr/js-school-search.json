@@ -33,5 +33,12 @@
   "Every school on the Ministry’s list, sector by sector.": "Toutes les écoles de la liste du Ministère, secteur par secteur.",
   "AP and IB schools": "Écoles AP et IB",
   "What the two programs are and where to find them.": "Ce que sont ces deux programmes et où les trouver.",
-  "Uses your location, in this tab only": "Utilise votre position, dans cet onglet seulement"
+  "Uses your location, in this tab only": "Utilise votre position, dans cet onglet seulement",
+  "School year calendars and PA days": "Calendriers scolaires et journées pédagogiques",
+  "Each board’s page has its dates, for the boards we have read. For a closure today, see the board’s own site.": "La page de chaque conseil donne ses dates, pour les conseils que nous avons lus. Pour une fermeture aujourd’hui, consultez le site du conseil.",
+  "A concern at school": "Une préoccupation à l’école",
+  "Start with the school. If it isn’t settled there, your board’s page has its support office, where we found one.": "Commencez par l’école. Si la question n’y est pas réglée, la page de votre conseil donne son bureau d’assistance, quand nous l’avons trouvé.",
+  "School boards": "Conseils scolaires",
+  "Find your board, its schools and its own site.": "Trouvez votre conseil, ses écoles et son propre site.",
+  "We couldn’t place {code} right now, so these are the schools in its area, <a href=\"{url}\">{fsa}</a>. For distances, type your street address.": "Nous n’avons pas pu situer {code} pour l’instant. Voici donc les écoles de sa région, <a href=\"{url}\">{fsa}</a>. Pour voir les distances, tapez votre adresse."
 }

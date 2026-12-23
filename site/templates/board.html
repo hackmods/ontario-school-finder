@@ -138,7 +138,8 @@
           {%- else %}{% for level, name in (("elementary", _("Elementary")), ("secondary", _("High school"))) if not (admission.same and level == "secondary") %}{% set a = admission[level] %}<p>{% if not admission.same %}{{ name }} · {% endif %}{{ a.text }}{% if a.url %} <a href="{{ a.url }}" rel="noopener">{{ _("The board’s page") }}</a>{% endif %}</p>{% endfor %}{% endif %}
           <p class="rec-meta">{% if not admission.answer %}{{ _("Checked {date}", date=admission.read|long_date) }} · {% endif %}<a href="{{ u('/guides/who-can-enrol/') }}">{{ _("Every Catholic and French-language board’s rule") }}</a></p></div>
         {%- endif %}
-        {{ records(T.get("registration", []) + T.get("address_lookup", []) + T.get("transfer", []) + T.get("transportation", [])) }}</div>
+        {{ records(T.get("registration", []) + T.get("address_lookup", []) + T.get("transfer", []) + T.get("transportation", [])) }}
+        <p class="small" style="margin:10px 0 0"><a href="{{ u('/guides/schools-outside-your-area/') }}">{{ _("Going to a school outside your area") }}</a></p></div>
       <div class="card" data-fold><h3>{{ icon("school", "card-ic") }}{{ _("Programs") }}</h3>{{ records(T.get("program", [])) }}{{ shsm_link() }}</div>
       <div class="card" data-fold><h3>{{ icon("child", "card-ic") }}{{ _("Learning supports") }}</h3>{{ records(T.get("special_education", []) + T.get("seac", []) + T.get("accessibility", []) + T.get("newcomer", [])) }}</div>
       {% if building and (building.special_ed or building.before_after) %}

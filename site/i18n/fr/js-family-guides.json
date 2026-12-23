@@ -14,5 +14,12 @@
   "Each board’s own rule, for elementary and high school.": "La règle de chaque conseil, à l’élémentaire et au secondaire.",
   "This link holds 1 school. It isn’t saved in this browser.": "Ce lien contient 1 école. Elle n’est pas enregistrée dans ce navigateur.",
   "This link holds {n} schools. They aren’t saved in this browser.": "Ce lien contient {n} écoles. Elles ne sont pas enregistrées dans ce navigateur.",
-  "Add to my shortlist": "Ajouter à ma présélection"
+  "Add to my shortlist": "Ajouter à ma présélection",
+  "No school in this link is on this site. Ask for the link again, or find a school.": "Aucune école de ce lien n’est sur ce site. Redemandez le lien ou trouvez une école.",
+  "1 school in this link isn’t on this site. It may have closed.": "1 école de ce lien n’est pas sur ce site. Elle a peut-être fermé.",
+  "{n} schools in this link aren’t on this site. They may have closed.": "{n} écoles de ce lien ne sont pas sur ce site. Elles ont peut-être fermé.",
+  "The school details didn’t load. Check your connection and reload the page.": "Les détails des écoles ne se sont pas chargés. Vérifiez votre connexion et rechargez la page.",
+  "This browser won’t save lists, so nothing was added. Keep the link: it opens this list again.": "Ce navigateur refuse d’enregistrer des listes : rien n’a été ajouté. Gardez le lien, il rouvre cette liste.",
+  "This browser won’t save lists": "Ce navigateur n’enregistre pas",
+  "Your shortlist is full": "Votre présélection est pleine"
 }

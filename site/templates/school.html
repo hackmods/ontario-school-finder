@@ -116,6 +116,7 @@
         <h3>{{ icon("info", "card-ic") }}{{ _("Registering, transfers and buses") }}</h3>
         {% set reg = T.get("registration", []) + T.get("transfer", []) + T.get("transportation", []) %}
         {% if reg %}{{ records(reg) }}{% else %}{{ not_collected(info.board_name, s.board_website) }}{% endif %}
+        <p class="small" style="margin:10px 0 0"><a href="{{ u('/guides/schools-outside-your-area/') }}">{{ _("Going to a school outside your area") }}</a></p>
       </div>
     </div>
     {% if fv.key_dates %}<div style="margin-top:16px">{{ key_dates_card(fv.key_dates, info.board_name, u) }}</div>{% endif %}

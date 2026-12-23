@@ -77,3 +77,39 @@ test("a printed page carries its address and the date of the data", async ({ pag
   await page.goto("/school/011517/");
   await expect(page.locator(".print-foot")).toHaveCount(1); // school pages keep their own longer line
 });
+
+test("the copy button keeps its own words, and is not offered without its script", async ({ page, browser, baseURL }) => {
+  await page.goto("/for-organizations/");
+  const button = page.locator("[data-copy]").first();
+  await button.click();
+  await expect(button).toHaveText(/Copied|Selected: press copy/);
+  await expect(button).toHaveText("Copy the code", { timeout: 6000 });
+  const plain = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const still = await plain.newPage();
+  await still.goto("/for-organizations/");
+  await expect(still.locator("[data-copy]").first()).toBeHidden();
+  await expect(still.locator("#search-code")).toBeVisible();
+  await plain.close();
+});
+
+test("the data and about pages lead to the page for organizations", async ({ page }) => {
+  for (const at of ["/data/", "/about/", "/fr/data/"]) {
+    await page.goto(at);
+    await expect(page.locator('main a[href$="/for-organizations/"]'), at).toHaveCount(1);
+  }
+});
+
+// two or more to a row: the last card may not sit beside an empty place
+for (const width of [600, 640, 768, 900, 950, 1000, 1060, 1280, 1920]) test(`no card is left alone beside a gap at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 });
+  for (const at of ["/", "/guides/", "/guides/who-can-enrol/", "/guides/schools-outside-your-area/", "/guides/kindergarten-registration-by-board/", "/data/dictionary/", "/for-organizations/"]) {
+    await page.goto(at);
+    const gaps = await page.evaluate(() => [...document.querySelectorAll("main .explain, main .around, main .grid-3, main .org-cards")].flatMap((grid) => {
+      const boxes = [...grid.children].map((el) => el.getBoundingClientRect()).filter((b) => b.width);
+      const last = boxes.at(-1), perRow = (y) => boxes.filter((b) => Math.abs(b.top - y) < 4).length;
+      const most = Math.max(...boxes.map((b) => perRow(b.top)));
+      return boxes.length > 2 && most > 1 && grid.getBoundingClientRect().right - last.right > last.width * 0.6 ? [`${grid.className}: ${boxes.length} cards, ${most} a row`] : [];
+    }));
+    expect(gaps, at).toEqual([]);
+  }
+});

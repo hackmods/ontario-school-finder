@@ -51,8 +51,12 @@
     <h3 id="unknown">{{ _("Boards with no published process") }}</h3>
     <p style="max-width:72ch">{{ _("We looked on these boards’ websites and found no page about it. That does not mean the answer is no: ask the principal of the school you would like.") }}</p>
     <div class="cols cols-tight">{% for b in moves_unknown %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
-    {% if moves_unread %}<p style="max-width:72ch;margin-top:20px">{{ _("Not checked yet:") }} {% for b in moves_unread %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
   </div>
+  {% if moves_unread %}<div class="fi-other" data-filter-group>
+    <h3 id="unread">{{ _("Boards we couldn’t read") }}</h3>
+    <p style="max-width:72ch">{{ _("These boards’ websites refuse automated reading, so we can’t say what they publish. Ask the school, or see the board’s own site.") }}</p>
+    <div class="cols cols-tight">{% for b in moves_unread %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
+  </div>{% endif %}
 </div></section>
 
 <section class="block"><div class="wrap"><div class="card">
