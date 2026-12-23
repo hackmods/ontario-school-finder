@@ -125,6 +125,9 @@
 <main id="main">
 {% block main %}{% endblock %}
 </main>
+{%- if page_kind != "school" and path %}
+<div class="wrap print-only"><p class="print-foot">{{ _("Printed from {url}. Data last updated {when}.", url=site_url ~ path, when=meta.data_updated_human) }}</p></div>
+{%- endif %}
 
 <div class="compare-tray" role="region" aria-label="{{ _('Schools to compare') }}" data-compare-tray hidden>
   <span data-compare-label>{{ _("0 schools to compare") }}</span>
@@ -146,7 +149,7 @@
       </div>
       <div>
         <h2>{{ _("Trust") }}</h2>
-        <ul><li><a href="{{ u('/methodology/') }}">{{ _("How it works") }}</a></li><li><a href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a></li><li><a href="{{ u('/glossary/') }}">{{ _("Glossary") }}</a></li><li><a href="/data/">{{ _("Download the data") }}</a></li><li><a href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></li><li><a href="{{ u('/for-school-boards/') }}">{{ _("For school boards") }}</a></li><li><a href="{{ u('/for-first-nations/') }}">{{ _("For First Nations") }}</a></li><li><a href="{{ u('/whats-new/') }}">{{ _("What’s new") }}</a></li></ul>
+        <ul><li><a href="{{ u('/methodology/') }}">{{ _("How it works") }}</a></li><li><a href="{{ u('/methodology/') }}#sources">{{ _("Sources & licences") }}</a></li><li><a href="{{ u('/glossary/') }}">{{ _("Glossary") }}</a></li><li><a href="{{ u('/data/') }}">{{ _("Download the data") }}</a></li><li><a href="{{ u('/corrections/') }}">{{ _("Report a correction") }}</a></li><li><a href="{{ u('/for-school-boards/') }}">{{ _("For school boards") }}</a></li><li><a href="{{ u('/for-organizations/') }}">{{ _("For organizations") }}</a></li><li><a href="{{ u('/for-first-nations/') }}">{{ _("For First Nations") }}</a></li><li><a href="{{ u('/whats-new/') }}">{{ _("What’s new") }}</a></li></ul>
       </div>
       <div>
         <h2>{{ _("About") }}</h2>

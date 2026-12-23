@@ -10,7 +10,7 @@ export function t(s, vars) {
   if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
   return out;
 }
-const SHARED = /^\/(data|static)\/|^\/(favicon\.ico|sitemap\.xml|robots\.txt|build\.json)/;
+const SHARED = /^\/data\/(?!(dictionary\/)?([?#]|$))|^\/static\/|^\/(favicon\.ico|sitemap\.xml|robots\.txt|build\.json)/;
 export const u = (path) => (LANG !== "en" && path.startsWith("/") && !path.startsWith("//") && !SHARED.test(path) && !path.startsWith(`/${LANG}/`) ? `/${LANG}${path}` : path);
 /** Numbers in the page's language (French: 1 234,5). */
 export const num = (n, opts) => (n == null ? "" : Number(n).toLocaleString(LANG === "fr" ? "fr-CA" : "en-CA", opts));

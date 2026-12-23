@@ -1125,3 +1125,11 @@ Keep short topic labels in the two directories and full service names on the des
 - **A town's search lists its boards** by number of schools there, because most boards don't have the town in their name.
 - **A question's small words count for nothing only when a guide is understood.** "How do I know which school my child goes to" reaches the answer; a school whose name has those words is still found by name.
 - **A shortlist link carries its schools after the `#`,** which browsers never send to a site. Opening one shows the list and saves nothing until asked.
+
+## For organizations, and what every column means · December 23, 2026
+- **One list, three uses.** `site/data_dictionary.py` describes every column of every download. It makes `/data/dictionary/` in both languages and `/data/datapackage.json` (Frictionless), and the build stops when a file's header and the list differ. A new or renamed column needs its line there first, and a line on What's new.
+- **Values are described as published, not tidied.** EQAO writes "<1" for a blank-answer rate, so `missing_pct` is text. Rows for 2016-17 cite the Ministry's file titled 2015-16 because that file holds those results.
+- **No byte-order mark on the bulk files.** Excel would open accents correctly, but programs would read the first column as `\ufeffbsid`. The dictionary explains Data > From Text/CSV instead, which also keeps the first zeros of school numbers.
+- **The organizations page promises only what is true:** one person, no contract, no support line, no promise of uptime. The search box is plain HTML, so an organization's own privacy review has nothing of ours to assess, and `frame-ancestors 'none'` stays.
+- **The feed is Atom, one per language,** written from `site/whats-new.json`. An entry's id comes from its date and English title, so correcting its text doesn't show it to readers again; changing the title does.
+- **`/data/` holds files and pages.** Files have one address for both languages; `/data/` and `/data/dictionary/` are pages with a French version (`_DATA_PAGES` in `site/i18n.py`, `SHARED` in `lib.js`). Until now every French link to the Data page opened the English one.

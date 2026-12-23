@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li aria-current="page">{{ title }}</li></ol>
+  <h1>{{ title }}</h1>
+  <p class="lede" style="margin:0">{{ _("For libraries, settlement agencies, guidance offices, researchers and the people who review websites for them.") }}</p>
+</div></div>
+<nav class="subnav" aria-label="{{ _('On this page') }}"><div class="wrap">
+  <a href="#families">{{ _("Helping families") }}</a>
+  <a href="#search-box">{{ _("A search box for your site") }}</a>
+  <a href="#links">{{ _("Links you can build") }}</a>
+  <a href="#review">{{ _("Privacy, security and accessibility") }}</a>
+  <a href="#data">{{ _("Using the data") }}</a>
+</div></nav>
+
+<section class="block"><div class="wrap">
+  <h2 id="families">{{ _("Helping families") }}</h2>
+  <p class="block-intro">{{ _("Free for any organization, with no account and no agreement to sign. English and French only for now.") }}</p>
+  <div class="cards">
+    {% for ic, name, text, links in (
+      ("child", _("New to Ontario"), _("Start here with a family that has just arrived or moved."), ((_("Kindergarten registration by school board"), "/guides/kindergarten-registration-by-board/"), (_("Catholic and French-language schools: who can enrol"), "/guides/who-can-enrol/"), (_("Find a school board"), "/boards/"))),
+      ("compare", _("Choosing between schools"), _("Compare up to six schools, or keep a shortlist that prints and can be sent by link."), ((_("Compare schools"), "/compare/"), (_("Your shortlist"), "/shortlist/"), (_("Going to a school outside your area"), "/guides/schools-outside-your-area/"))),
+      ("school", _("After high school"), _("College and university programs, application dates, costs and trades."), ((_("Postsecondary"), "/postsecondary/"), (_("After high school"), "/guides/after-high-school/"), (_("Find college programs by start date"), "/postsecondary/intakes/"))),
+    ) %}
+    <div class="card"><h3>{{ icon(ic, "card-ic") }}{{ name }}</h3><p>{{ text }}</p><ul class="mini-links">{% for label, href in links %}<li><a href="{{ u(href) }}">{{ label }}</a></li>{% endfor %}</ul></div>
+    {% endfor %}
+  </div>
+  <p class="small muted" style="margin-top:14px;max-width:72ch">{{ _("Every page prints without menus, with its address and the date of the data. School pages print as a short summary.") }}</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2 id="search-box">{{ _("A search box for your site") }}</h2>
+  <div class="org-split">
+    <div>
+      <p>{{ _("Paste this where you want the box. It is plain HTML with no script, so it loads nothing from us and sets no cookies. A search opens this site.") }}</p>
+      <pre class="attribution" id="search-code">{{ search_code }}</pre>
+      <button class="btn btn-sm" type="button" data-copy="#search-code"><span>{{ _("Copy the code") }}</span></button>
+    </div>
+    <div class="card"><p class="eyebrow">{{ _("How it looks before your own styles") }}</p>{{ search_code|safe }}</div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2 id="links">{{ _("Links you can build") }}</h2>
+  <p class="block-intro">{{ _("Page addresses are meant to last. For French, put /fr in front of the path.") }}</p>
+  <div class="table-wrap"><table class="dict-table">
+    <thead><tr><th scope="col">{{ _("To open") }}</th><th scope="col">{{ _("Address") }}</th></tr></thead>
+    <tbody>
+    {% for what, path in links %}<tr><th scope="row">{{ what }}</th><td><a href="{{ u(path) }}"><code>{{ path }}</code></a></td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2 id="review">{{ _("Privacy, security and accessibility") }}</h2>
+  <p class="block-intro">{{ _("Short answers for a website review.") }}</p>
+  <dl class="glance org-facts">
+    {% for q, a in facts %}<div><dt>{{ q }}</dt><dd>{{ a }}</dd></div>{% endfor %}
+  </dl>
+</div></section>
+
+<section class="block"><div class="wrap"><div class="card">
+  <h2 id="data">{{ _("Using the data") }}</h2>
+  <ul>
+    <li>{{ _h('<a href="{url}">Download the data</a> as CSV, with the licence of each file.', url=u('/data/')) }}</li>
+    <li>{{ _h('<a href="{url}">Data dictionary</a>: every column, its values and what an empty cell means.', url=u('/data/dictionary/')) }}</li>
+    <li>{{ _h('<a href="/data/datapackage.json">datapackage.json</a>: the same list for software.') }}</li>
+    <li>{{ _h('<a href="{url}">Sources and licences</a>: where each number comes from and when we read it.', url=u('/methodology/') ~ '#sources') }}</li>
+    <li>{{ _h('<a href="{url}">Feed of changes</a>: new data, new pages and fixes.', url=u('/whats-new/feed.xml')) }}</li>
+  </ul>
+  <p>{{ _h('Work for a school board? See <a href="{url}">For school boards</a>.', url=u('/for-school-boards/')) }}{% if contact_email %} {{ _h('Questions: <a href="mailto:{email}?subject=Organization">{email}</a>.', email=contact_email) }}{% endif %}</p>
+</div></div></section>
+{% endblock %}

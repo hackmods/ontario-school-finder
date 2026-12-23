@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <ol class="crumbs"><li><a href="{{ u('/') }}">{{ _("Home") }}</a></li><li><a href="{{ u('/data/') }}">{{ _("Data") }}</a></li><li aria-current="page">{{ title }}</li></ol>
+  <h1>{{ title }}</h1>
+  <p class="lede" style="margin:0">{{ _("What every column in every download means, which values it can hold, and what an empty cell says.") }}</p>
+</div></div>
+<nav class="subnav" aria-label="{{ _('On this page') }}"><div class="wrap">
+  <a href="#rules">{{ _("Rules for every file") }}</a>
+  <a href="#files">{{ _("Files and columns") }}</a>
+  <a href="#json">{{ _("School files (JSON)") }}</a>
+  <a href="#changes">{{ _("When files change") }}</a>
+</div></nav>
+<section class="block"><div class="wrap">
+  <h2 id="rules">{{ _("Rules for every file") }}</h2>
+  <div class="explain fi-explain">
+    <div class="card"><h3><span class="ic">{{ icon("info") }}</span>{{ _("Empty is never zero") }}</h3>
+      <p>{{ _("An empty cell means there is no number to show. Where the publisher withheld it or had no data, the code column says so. Never count an empty cell as 0.") }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("table") }}</span>{{ _("Opening a file in Excel") }}</h3>
+      <p>{{ _("Use Data, then From Text/CSV, choose UTF-8, and set the number and code columns to Text. Opening the file directly drops the first zeros of school numbers and can garble French accents.") }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("link") }}</span>{{ _("Joining files") }}</h3>
+      <p>{{ _("Schools join on bsid, sources on source_id. Join on those, never on a name: two schools can share one, and names change.") }}</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2 id="files">{{ _("Files and columns") }}</h2>
+  <p class="block-intro">{{ _h('The same descriptions are in <a href="/data/datapackage.json">datapackage.json</a>, a standard format (Frictionless) that R, Python and most data tools can read.') }}</p>
+  {% for f in files %}
+  <details class="card dict-file" id="{{ f.name|replace('.csv', '') }}"><summary><b>{{ f.title }}</b> <span class="muted">· {{ f.name }} · {{ _("{n} columns", n=f.columns|length) }}</span></summary>
+    <p>{{ f.about }} {{ _("One row for each: {key}.", key=f.key|join(" + ")) }} <a href="/data/downloads/{{ f.name }}" download>{{ _("Download {file}", file=f.name) }}</a></p>
+    <div class="table-wrap"><table class="dict-table">
+      <thead><tr><th scope="col">{{ _("Column") }}</th><th scope="col">{{ _("Meaning") }}</th><th scope="col">{{ _("Values") }}</th></tr></thead>
+      <tbody>{% for name, type, meaning, values in f.columns %}<tr><th scope="row"><code>{{ name }}</code></th><td>{{ meaning }}</td><td data-label="{{ _('Values') }}">{{ values or {"string": _("text"), "number": _("number"), "integer": _("whole number"), "date": _("date (YYYY-MM-DD)"), "boolean": "True | False"}[type] }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+  {% endfor %}
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2 id="json">{{ _("School files (JSON)") }}</h2>
+  <p class="block-intro">{{ _h('Each school has a file at <code>/data/schools/&lt;bsid&gt;.json</code>, for example <a href="/data/schools/{example}.json">{example}</a>. Any site can read it from a browser. Its plain fields mean the same as in schools.csv. These are the larger parts:', example=example) }}</p>
+  <div class="table-wrap"><table class="dict-table">
+    <thead><tr><th scope="col">{{ _("Part") }}</th><th scope="col">{{ _("What it holds") }}</th></tr></thead>
+    <tbody>{% for name, meaning in school_json %}<tr><th scope="row"><code>{{ name }}</code></th><td>{{ meaning }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div></section>
+
+<section class="block"><div class="wrap"><div class="card">
+  <h2 id="changes">{{ _("When files change") }}</h2>
+  <ul>
+    <li>{{ _("File addresses stay the same. Each update replaces the file, so save your own copy if you need to repeat an analysis.") }}</li>
+    <li>{{ _h('New data and any column added, renamed or removed are noted on <a href="{url}">What’s new</a>, which also has a <a href="{feed}">feed</a>.', url=u('/whats-new/'), feed=u('/whats-new/feed.xml')) }}</li>
+    <li>{{ _h('<a href="/build.json">build.json</a> gives the version of the site that is live now.') }}</li>
+    <li>{{ _h('Found an error? <a href="{url}">Report it</a>. If it is in the Ministry’s own file, we say so and leave the number as published.', url=u('/corrections/')) }}</li>
+  </ul>
+</div></div></section>
+{% endblock %}

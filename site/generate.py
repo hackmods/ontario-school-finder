@@ -28,6 +28,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from xml.sax.saxutils import escape as xml_escape
 
 from jinja2 import Environment, FileSystemLoader, Undefined, select_autoescape
 from markupsafe import Markup, escape
@@ -37,6 +38,7 @@ sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
 import display  # noqa: E402
 import board_admission  # noqa: E402
+import data_dictionary  # noqa: E402
 import board_dates  # noqa: E402
 import cities  # noqa: E402
 import similar  # noqa: E402
@@ -60,6 +62,13 @@ from pipeline.application_dates import upcoming  # noqa: E402
 from pipeline import college_status, degree_programs  # noqa: E402
 from pipeline.ps_discovery import PIN_KINDS, discoverable, mapped  # noqa: E402
 from i18n import _  # noqa: E402
+
+
+def _h(s: str, **kw):
+    """_ for a sentence that holds HTML, as in the templates."""
+    return i18n.CURRENT.html(s, **kw)
+
+
 
 
 SERIES_RE = re.compile(r"^(.*?)\s*\(([^()]*)\)$")
@@ -1342,6 +1351,39 @@ class Site:
         return n
 
     # ------------------------------------------------------------------
+    def organizations_page(self) -> None:
+        search_code = "\n".join([f'<form action="{SITE_URL}{i18n.CURRENT.url("/search/")}" method="get">', f'  <label for="osf-q">{_("Find an Ontario school")}</label>',
+                                 f'  <input id="osf-q" name="q" type="search" placeholder="{_("School, city or postal code")}" required>', f'  <button type="submit">{_("Search")}</button>', "</form>"])
+        links = [(_("A search for a town"), "/search/?q=London"), (_("Schools near a postal code"), "/search/?q=K1A%200B1&near=1"), (_("A town’s page"), "/city/oakville/"), (_("A postal area, by its first three characters"), "/fsa/M5V/"),
+                 (_("A board, by its Ministry number"), "/board/B66052/"), (_("A school, by its Ministry number"), f"/school/{min(self.schools)}/"), (_("A college program search"), "/colleges-universities/programs/?q=nursing")]
+        facts = [(_("Accounts and cookies"), _("None. A visitor’s lists stay in their own browser.")),
+                 (_("Tracking and ads"), _("None, and nothing is sold.")),
+                 (_("Student information"), _h('None is collected. Everything shown is already public. <a href="{url}">Privacy</a>', url=i18n.CURRENT.url("/privacy/"))),
+                 (_("Other companies"), _("OpenFreeMap draws the maps. Natural Resources Canada looks up an address or postal code only when this site can’t place it.")),
+                 (_("Connection"), _("Encrypted on every page. The site can’t be shown inside another site’s frame.")),
+                 (_("Reporting a security problem"), _h('See <a href="/.well-known/security.txt">security.txt</a>.')),
+                 (_("Accessibility"), _h('We aim for WCAG 2.1 level AA. Software checks run before each release, but nobody has tested the whole site with a screen reader. <a href="{url}">Accessibility</a>', url=i18n.CURRENT.url("/accessibility/"))),
+                 (_("Languages"), _("English and French. The French was translated by computer and hasn’t all been reviewed by a person.")),
+                 (_("Who runs it"), _h('One person, independently. There is no contract, support line or promise of uptime. <a href="{url}">About this site</a>', url=i18n.CURRENT.url("/about/"))),
+                 (_("If the site stopped"), _h('Copies of the downloads stay yours to use under their licences, and the <a href="{url}">code is public</a>.', url=REPO_URL))]
+        self.render("for-organizations/index.html", "for-organizations.html", title=_("For organizations"), page_kind="for-organizations", crumbs=[(_("For organizations"), None)], contact_email=CONTACT_EMAIL,
+                    search_code=search_code, links=links, facts=facts,
+                    description=_("For libraries, settlement agencies and guidance offices: a search box for your site, links you can build, and answers on privacy, security and accessibility."))
+
+    def write_feed(self, entries: list[dict]) -> None:
+        """What's new as an Atom feed, one in each language, so an office can follow changes without checking the page."""
+        page, feed = SITE_URL + i18n.CURRENT.url("/whats-new/"), SITE_URL + i18n.CURRENT.url("/whats-new/feed.xml")
+        entries = sorted(entries, key=lambda e: e["date"], reverse=True)[:40]
+        out = ['<?xml version="1.0" encoding="utf-8"?>', f'<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{i18n.CURRENT.lang}">', f"<title>{xml_escape(str(_('What’s new')))} · Ontario School Finder</title>",
+               f"<id>{feed}</id>", f'<link rel="self" href="{feed}"/>', f'<link href="{page}"/>', f"<updated>{entries[0]['date']}T12:00:00Z</updated>", "<author><name>Ontario School Finder</name></author>"]
+        for e in entries:  # the id comes from the English title, so it is the same entry in both languages' readers
+            out.append(f"<entry><title>{xml_escape(str(_(e['title'])))}</title><id>tag:ontarioschoolfinder.ca,{e['date']}:{short_hash(e['title'].encode())}-{i18n.CURRENT.lang}</id>"
+                       f'<link href="{page}"/><updated>{e["date"]}T12:00:00Z</updated><summary>{xml_escape(str(_(e["text"])))}</summary></entry>')
+        out.append("</feed>")
+        p = DIST / i18n.CURRENT.url("/whats-new/feed.xml").lstrip("/")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("\n".join(out), encoding="utf-8", newline="\n")
+
     # files whose rows cite no source id: what they are made from, by licence status (checked against the files' notes)
     DOWNLOAD_EXTRA = {"colleges-universities.csv": ("open", "facts-only"), "first-nation-schools.csv": ("open", "legal-material", "facts-only"),
                       "fsa-census.csv": ("open",),
@@ -2177,7 +2219,7 @@ class Site:
             ("first-nation-schools.csv", _("First Nation schools"), _("One row per First Nation school: who runs it, community, grades, address, where the point comes from, and the pages each fact rests on.")),
             ("eqao.csv", _("EQAO results"), _("Every school, assessment and year, with codes, board and Ontario medians.")),
             ("enrolment.csv", _("Enrolment"), _("Every school and year from 2011-12.")),
-            ("student-experience.csv", _("Student experience"), _("EQAO questionnaire answers by school, with the whole board and Ontario, latest year.")),
+            ("student-experience.csv", _("Student experience"), _("EQAO questionnaire answers by school, with the whole board and Ontario.")),
             ("fsa-census.csv", _("Postal-area census"), _("2021 Census figures for every Ontario FSA.")),
             ("colleges-universities.csv", _("Colleges and universities"), _("One row per campus of every public college and university: kind, address, coordinates, students in the latest year, and where the address comes from.")),
             ("college-programs.csv", _("College programs"), _("The programs the Ministry has approved for each public college, with credential and field of study in English and French. Approved, not necessarily offered this year.")),
@@ -2189,13 +2231,23 @@ class Site:
             downloads.append({"href": f"/data/downloads/{name}", "title": title, "desc": desc, "licences": self.download_licences(p), "size": _("{n} MB", n=i18n.num(p.stat().st_size / 1e6, 1)) if p.stat().st_size > 1e5 else _("{n} KB", n=p.stat().st_size // 1024)})
         self.render("data/index.html", "data.html", title=_("Download the data"), page_kind="data", downloads=downloads, crumbs=[(_("Data"), None)],
                     ld=[{"@context": "https://schema.org", "@type": "Dataset", "name": str(_("Ontario School Finder data downloads")),
-                         "description": str(_("Download Ontario school data as CSV and JSON with a source id on every row.")),
+                         "description": str(_("Download Ontario school data as CSV and JSON, with the source of each figure.")),
                          "url": SITE_URL + i18n.CURRENT.url("/data/"), "isAccessibleForFree": True, "dateModified": (self.meta.get("data_updated") or "")[:10],
                          "spatialCoverage": {"@type": "Place", "name": "Ontario, Canada"},
                          "creator": {"@type": "Organization", "name": "Ontario School Finder", "url": SITE_URL},
                          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "name": str(d["title"]), "contentUrl": SITE_URL + d["href"]} for d in downloads]}],
-                    description=_("Download Ontario school data as CSV and JSON with a source id on every row."))
+                    description=_("Download Ontario school data as CSV and JSON, with the source of each figure."))
+        data_dictionary.check(DATA / "downloads")
+        if i18n.CURRENT.lang == "en":
+            (DIST / "data").mkdir(parents=True, exist_ok=True)
+            (DIST / "data" / "datapackage.json").write_text(data_dictionary.package(SITE_URL, (self.meta.get("data_updated") or "")[:10], {Path(d["href"]).name: (DATA / "downloads" / Path(d["href"]).name).stat().st_size for d in downloads},
+                                                                                   {Path(d["href"]).name: [str(x) for x in d["licences"]] for d in downloads}), encoding="utf-8", newline="\n")
+        self.render("data/dictionary/index.html", "data-dictionary.html", title=_("Data dictionary"), page_kind="data-dictionary", crumbs=[(_("Data"), "/data/"), (_("Data dictionary"), None)],
+                    files=[f for f in data_dictionary.files() if (DATA / "downloads" / f["name"]).exists()], school_json=data_dictionary.school_json(), example=min(self.schools),
+                    description=_("Every column in Ontario School Finder’s downloads: what it means, the values it can hold, and what an empty cell says."))
+        self.organizations_page()
         news = json.loads((HERE / "whats-new.json").read_text(encoding="utf-8"))
+        self.write_feed(news["entries"])
         self.render("whats-new/index.html", "whats-new.html", title=_("What’s new"), page_kind="whats-new", crumbs=[(_("What’s new"), None)],
                     entries=[{**e, "when": human_date(e["date"])} for e in sorted(news["entries"], key=lambda e: e["date"], reverse=True)],
                     description=_("Dated notes on what changed on Ontario School Finder: new data, new pages and fixes."))
@@ -2222,7 +2274,7 @@ class Site:
     # ------------------------------------------------------------------
     def extras(self) -> None:
         sections = {
-            "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/privacy/", "/accessibility/", "/terms/", "/glossary/", "/data/", "/for-school-boards/", "/whats-new/", "/private-schools/", "/guides/",
+            "pages": ["/", "/search/", "/map/", "/boards/", "/areas/", "/cities/", "/compare/", "/methodology/", "/about/", "/privacy/", "/accessibility/", "/terms/", "/glossary/", "/data/", "/data/dictionary/", "/for-school-boards/", "/for-organizations/", "/whats-new/", "/private-schools/", "/guides/",
                       "/first-nation-schools/", "/for-first-nations/"] + [f"/guides/{slug}/" for slug in getattr(self, "guide_slugs", [])],
             "schools": [f"/school/{s}/" for s in self.schools],
             "boards": [f"/board/{b['number']}/" for b in self.boards.values()],
