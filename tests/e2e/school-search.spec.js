@@ -77,6 +77,8 @@ test("nothing found points to the private schools", async ({ page }) => {
   await go(page, "zzyzx academy qqq");
   await expect(page.locator("[data-results]")).toContainText("No schools match");
   await expect(page.locator('[data-results] a[href^="/private-schools/?q="]')).toBeVisible();
+  await go(page, "zzyzx academy qqq", "/fr");
+  await expect(page.locator("[data-results]")).toContainText("Aucune école ne correspond");
 });
 
 test("suggestions: boards, guides, spelling and near me", async ({ page }) => {
@@ -137,3 +139,19 @@ test("a town or a school's name brings up no college", async ({ page }) => {
     await expect(page.locator("[data-ps-named]"), q).toHaveCount(0);
   }
 });
+
+for (const lang of ["", "/fr"]) {
+  test("a campus is found by its short name and shown by its full one " + (lang || "/en"), async ({ page }) => {
+    for (const [short, name] of [["UTSC", "University of Toronto Scarborough (UTSC)"], ["utm", "University of Toronto Mississauga (UTM)"]]) {
+      await go(page, short, lang);
+      const hit = page.locator("[data-ps-named] a").first();
+      await expect(hit).toContainText(name);
+      await expect(hit).toContainText("Campus · University of Toronto");
+      await expect(hit).toHaveAttribute("href", lang + "/university/university-of-toronto/#campuses");
+    }
+    await page.goto(lang + "/search/");
+    await page.locator("#sq").fill("utsc");
+    await expect(page.locator("#sq-list [role=option], #sq-list a").first()).toContainText("University of Toronto Scarborough (UTSC)");
+    await expect(page.locator("#sq-list")).toContainText("Campus");
+  });
+}

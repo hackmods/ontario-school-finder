@@ -1140,3 +1140,16 @@ Keep short topic labels in the two directories and full service names on the des
 - **The last three releases are kept** (`releases/`, git-ignored, about 150 MB each), named only once the live site shows them. `scripts/rollback.sh` checks that an archive is whole and holds the release asked for before it sends anything.
 - **A press counts even before the script loads.** "Compare" and "Add to shortlist" joined the other `data-early` buttons: on French pages the scripts can finish after the page counts as loaded, and a slow test machine lost the press just as a slow phone would. `html[data-ready]` says the shared script has run, and tests wait for it.
 - **HANDOFF holds only what is open.** The old notes are in `docs/history/`, unchanged, and the lessons in `docs/LESSONS.md`.
+
+## Readings: degrees, graduation rates, bell times · December 23, 2026
+- **160 university programs gained a degree.** Two readers read each program's page, or the calendar page it links to. Where they differ, only the degree both name is kept. Ten pages one reader couldn't open got a third look. 75 programs still name none: the page doesn't say, or only a testimonial does. Visual Arts at Western stays empty because its BFA covers one of several streams.
+- **Graduation rates come from one method only.** Carleton, Waterloo, Windsor and Laurier publish the Ministry's figure (first-year students, seven years). Queen's and Guelph publish the CSRDE figure, which counts a narrower group, so it would look better for no real reason: left out. Older cohorts (Algoma 2007, Lakehead 2008, Laurentian 2013) and Western's six-year "about 86%" are left out too. "Full-time" came out of the sentence, because three of the four don't say it.
+- **Waterloo Catholic bell times 2026-27:** both readers agree on all 54 rows. St Don Bosco isn't on the board's list, and its page says so.
+- **"UTSC" and "UTM" are search names** on the campus record (`short_name`, with a source), never shown in place of the campus's name.
+- **A link that opens a folded list now stays put.** The browser's own smooth scroll added its last step after the site's jump: 2,600 pixels at full speed, 6,000 on a slow phone. `land()` in `lib.js` holds the place until it settles, or until the reader scrolls.
+
+## French compared with the English · December 23, 2026
+- Five agents read all 4,600 translated strings against the English and proposed 99 fixes for meaning, official terms and grammar. 93 were applied. Six were turned down: "certificat postdiplôme" (the Ministry's own list says "certificat d'études supérieures" 1,269 times and "postdiplôme" 16), "doué" for "surdoué", and a Statistics Canada category name nobody could check.
+- **Terms to keep:** immersion en français, français intensif, présélection, région postale, secteur de fréquentation, droits de scolarité, taux d'obtention du diplôme, diplôme de niveau avancé, préposé aux services de soutien à la personne, SISOn, Centre pour l'enfant et la famille ON y va, and "Notre méthode" for the How it works page.
+- A no-break space is put before : ; ! ? and inside « » when the catalogue loads (`site/i18n.py`), so write ordinary spaces in the files.
+- Pages still say that no person has reviewed the French, because that is still true.

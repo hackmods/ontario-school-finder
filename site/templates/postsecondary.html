@@ -329,7 +329,7 @@
     <div class="card" id="grad-rate" data-outcome="grad-rate" style="margin-top:16px">
       <h3 style="font-size:1rem">{{ _("Graduation rate") }}</h3>
       <p style="margin:0 0 6px">{{ period(_("students who started in fall {year}, published by the university", year=kpi_page.cohort)) }}</p>
-      <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ pct(kpi_page.rate) }}</strong> <span class="muted">{{ _("of full-time students who started in fall {year} graduated within {n} years", year=kpi_page.cohort, n=kpi_page.years) }}</span></p>
+      <p style="margin:0"><strong class="tnum" style="font-size:1.5rem">{{ pct(kpi_page.rate) }}</strong> <span class="muted">{{ _("of first-year students who started in fall {year} graduated within {n} years", year=kpi_page.cohort, n=kpi_page.years) }}</span></p>
       <p class="small muted" style="margin:6px 0 0">{{ _h('<a class="ref" href="{url}" rel="noopener">source</a> (the university’s own page, read {date}), <a class="ref" href="#src-ps-records">our records</a>', url=kpi_page.url, date=kpi_page.read|long_date) }}</p>
     </div>
     {% endif %}

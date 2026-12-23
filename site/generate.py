@@ -38,7 +38,6 @@ sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
 import display  # noqa: E402
 import board_admission  # noqa: E402
-import data_dictionary  # noqa: E402
 import board_dates  # noqa: E402
 import cities  # noqa: E402
 import similar  # noqa: E402
@@ -46,6 +45,7 @@ import staticmap  # noqa: E402
 import family  # noqa: E402
 import i18n  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
+import data_dictionary  # noqa: E402  (reads pipeline.sources, so it comes after the line above)
 import explorer  # noqa: E402
 import ps_earnings_view  # noqa: E402
 import ps_methodology  # noqa: E402
@@ -1950,9 +1950,9 @@ class Site:
         for i in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
             places = sorted({c["city"] for c in i["campuses"] if c.get("city") and discoverable(c)})
             out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": " · ".join(x for x in [i.get("legal_name")] + list(i.get("aliases") or []) if x) or None, "p": places,
-                        "u": ps_subjects_pages.campus_names(i) if i["type"] == "university" else None})
+                        "u": ps_subjects_pages.campus_names(i) if i["type"] == "university" else None, "sc": ps_subjects_pages.campus_short_names(i)})
         for r in out:
-            for k in ("nf", "a", "u"):
+            for k in ("nf", "a", "u", "sc"):
                 if not r[k]:
                     del r[k]
         return out

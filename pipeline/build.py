@@ -189,7 +189,7 @@ def in_school_building(schools: list[dict], rows: list[dict]) -> dict[str, list[
         hit = set(by_postal.get((r.get("postal_code"), k[0]), ()))
         if parse.place_key(r.get("city")):
             hit |= by_street.get((k, parse.place_key(r.get("city"))), set())
-        for bsid in hit:
+        for bsid in sorted(hit):  # the same order on every build
             out[bsid].append(r)
     return out
 

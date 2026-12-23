@@ -287,10 +287,10 @@
   {"name":"Global Environmental Change (Health Sciences Stream)","credential":"HBSc + HSC","url":"https://future.utoronto.ca/program/global-environmental-change","lang":"en"},
   {"name":"Human Geography","credential":"HBA","url":"https://future.utoronto.ca/program/human-geography","lang":"en"},
   {"name":"Physical and Human Geography","credential":"HBA","url":"https://future.utoronto.ca/program/physical-human-geography","lang":"en"},
-  {"name":"Law","credential":null,"url":"https://www.law.utoronto.ca/admissions","lang":"en"},
+  {"name":"Law","credential":"Juris Doctor (JD)","url":"https://www.law.utoronto.ca/admissions","lang":"en"},
   {"name":"Medicine","credential":"MD","url":"https://md.utoronto.ca/","lang":"en"},
-  {"name":"Dentistry","credential":null,"url":"https://www.dentistry.utoronto.ca/","lang":"en"},
+  {"name":"Dentistry","credential":"Doctor of Dental Surgery (DDS)","url":"https://www.dentistry.utoronto.ca/","lang":"en"},
   {"name":"Pharmacy","credential":"Doctor of Pharmacy","url":"https://www.pharmacy.utoronto.ca/programs","lang":"en"},
-  {"name":"Medical Radiation Sciences","credential":null,"url":"https://radonc.utoronto.ca/bachelor-science-medical-radiation-sciences","lang":"en"}
+  {"name":"Medical Radiation Sciences","credential":"Bachelor of Science","url":"https://radonc.utoronto.ca/bachelor-science-medical-radiation-sciences","lang":"en"}
  ]
 }

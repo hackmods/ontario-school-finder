@@ -48,7 +48,7 @@
   {"name":"Economics, BA (Honours)","credential":"BA","url":"https://www.future.uwindsor.ca/program/economics-ba-honours/","lang":"en"},
   {"name":"Economics, BSc","credential":"BSc","url":"https://www.future.uwindsor.ca/program/economics-bsc/","lang":"en"},
   {"name":"Electrical Engineering","credential":"BASc","url":"https://www.future.uwindsor.ca/program/electrical-and-computer-engineering/","lang":"en"},
-  {"name":"Engineering Technology","credential":null,"url":"https://www.future.uwindsor.ca/program/engineering-technology/","lang":"en"},
+  {"name":"Engineering Technology","credential":"BET","url":"https://www.future.uwindsor.ca/program/engineering-technology/","lang":"en"},
   {"name":"English / Concurrent Education","credential":null,"url":"https://www.future.uwindsor.ca/program/english-concurrent-education/","lang":"en"},
   {"name":"English and Creative Writing","credential":"B.A.","url":"https://www.future.uwindsor.ca/program/english-and-creative-writing/","lang":"en"},
   {"name":"English Language and Literature","credential":"B.A.","url":"https://www.future.uwindsor.ca/program/english/","lang":"en"},
@@ -110,6 +110,6 @@
   {"name":"Visual Arts / Concurrent Education","credential":"B.A., B.Ed.","url":"https://www.future.uwindsor.ca/program/visual-arts-concurrent-education/","lang":"en"},
   {"name":"Visual Arts & the Built Environment","credential":"B.F.A., B.Sc.","url":"https://www.future.uwindsor.ca/program/visual-arts-built-environment-architecture-university-of-detroit-mercy-visual-arts/","lang":"en"},
   {"name":"Women’s and Gender Studies","credential":"B.A.","url":"https://www.future.uwindsor.ca/program/womens-and-gender-studies/","lang":"en"},
-  {"name":"Juris Doctor / Master of Business Administration MBA / JD","credential":null,"url":"https://www.future.uwindsor.ca/program/juris-doctor-master-of-business-administration-mba-jd/","lang":"en"}
+  {"name":"Juris Doctor / Master of Business Administration MBA / JD","credential":"Juris Doctor","url":"https://www.future.uwindsor.ca/program/juris-doctor-master-of-business-administration-mba-jd/","lang":"en"}
  ]
 }

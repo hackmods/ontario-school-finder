@@ -12,7 +12,7 @@ const first = (credential) => rows.find((p) => p.credential === credential && ce
 const digits = (text) => Number(text.replace(/\D/g, ""));
 const badge = { "": "All Ontario graduates in this field, not this program", "/fr": "Tous les diplômés de l’Ontario dans ce domaine, pas ceux de ce programme" };
 const notes = {
-  Diploma: { "": "two-year diplomas and three-year advanced diplomas together", "/fr": "diplômes de deux ans et les diplômes avancés de trois ans" },
+  Diploma: { "": "two-year diplomas and three-year advanced diplomas together", "/fr": "diplômes de deux ans et les diplômes de niveau avancé de trois ans" },
   "Graduate Certificate": { "": "other programs taken after a certificate or diploma", "/fr": "certificats d’études supérieures" },
   "Bachelor's degree (Baccalaureate)": { "": "from colleges and universities together", "/fr": "des collèges et des universités" },
 };

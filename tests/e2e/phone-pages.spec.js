@@ -7,7 +7,8 @@ const TARGET = 10_000;
 test.describe("phones", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   for (const lang of ["", "/fr"]) {
-    for (const path of ["/city/toronto/", "/city/ottawa/", "/city/hamilton/", "/board/b66052/", "/board/b66060/", "/board/b66150/", "/whats-new/", "/private-schools/", "/cities/", "/methodology/", "/first-nation-schools/"]) {
+    for (const path of ["/city/toronto/", "/city/ottawa/", "/city/hamilton/", "/board/b66052/", "/board/b66060/", "/board/b66150/", "/whats-new/", "/private-schools/", "/cities/", "/methodology/", "/first-nation-schools/",
+      "/guides/kindergarten-registration-by-board/", "/guides/who-can-enrol/", "/guides/schools-outside-your-area/", "/for-organizations/", "/data/dictionary/"]) {
       test(`${lang}${path} is under ${TARGET} px`, async ({ page }) => {
         await page.goto(lang + path);
         await expect.poll(() => height(page)).toBeLessThan(TARGET);
@@ -82,6 +83,19 @@ test.describe("without JavaScript", () => {
     await page.goto("/school/456110/");
     await expect(page.locator("#questions li").first()).toBeVisible();
   });
+});
+
+// The browser's own smooth scroll used to add its last step after ours: thousands of pixels on a slow phone.
+test("a slow phone: a link straight to a letter lands on it", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  await page.goto("/board/b66052/#az-W");
+  const top = () => page.evaluate(() => Math.round(document.getElementById("az-W").getBoundingClientRect().top));
+  await expect.poll(top, { timeout: 20_000 }).toBeLessThan(250);
+  await page.waitForTimeout(2500); // past any smooth scroll
+  expect(await top()).toBeGreaterThan(-5);
+  expect(await top()).toBeLessThan(250);
 });
 
 // Long lists above the place get shorter while the browser is still scrolling to it.

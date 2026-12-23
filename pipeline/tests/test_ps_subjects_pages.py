@@ -48,6 +48,17 @@ def test_campus_search_names_are_open_affiliates_that_add_a_name():
     assert pages.campus_names(inst) == ["Huron University College"]
 
 
+def test_a_campus_is_found_by_its_short_name_and_shown_by_its_full_one():
+    def campus(name, **over):
+        return {"name": name, "kind": "campus", "affiliated": False, "status": "open", "city": "Toronto", **over}
+
+    inst = {"name": "University of Toronto", "name_fr": None, "legal_name": None, "aliases": [],
+            "campuses": [campus("University of Toronto Scarborough (formerly Scarborough College)", short_name="UTSC"), campus("St. George"),
+                         campus("Old campus", short_name="OLD", status="ended")]}
+    assert pages.campus_short_names(inst) == [["UTSC", "University of Toronto Scarborough"]]
+    assert pages.campus_names(inst) == []  # not an affiliated college
+
+
 def test_a_field_missing_from_the_subjects_file_keeps_its_cards_without_levels(monkeypatch):
     """Series 53 (college preparation) has a field page, but pipeline/ps_subjects.py leaves it out."""
     monkeypatch.setattr(pages, "load", lambda: {"subjects": {}, "residencies": {}, "fields": {}})

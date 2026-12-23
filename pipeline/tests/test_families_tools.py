@@ -6,6 +6,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "site"))
 import family  # noqa: E402
@@ -66,8 +68,8 @@ def test_bell_times_need_checked_by(tmp_path):
     assert bt.for_school({"bsid": "222222", "board_number": "B99997"})["listed"] is False  # unlisted school says so
 
 
-def test_bell_time_file_shape():
-    p = ROOT / "site" / "bell-times" / "B67156.json"
+@pytest.mark.parametrize("p", family.BellTimes.files(ROOT / "site" / "bell-times"), ids=lambda p: p.stem)
+def test_bell_time_file_shape(p):
     b = json.loads(p.read_text(encoding="utf-8"))
     assert b["source"]["url"].startswith("https://") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", b["source"]["read"])
     assert b["checked_by"].strip() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", b["checked_on"])

@@ -20,7 +20,7 @@ for (const lang of ["", "/fr"]) {
     expect(suspended.length).toBeGreaterThan(0);
     for (const text of suspended) {
       expect(text).toContain("Algonquin");
-      expect(text).toMatch(lang ? /septembre 2027 : .*Suspendu/ : /September 2027: .*Suspended/);
+      expect(text).toMatch(lang ? /septembre 2027\s: .*Suspendu/ : /September 2027: .*Suspended/);
       expect(text).not.toMatch(/2028/); // only the lines asked for
     }
     const other = page.locator(`.lang-toggle a[href*="${lang ? "//" : "/fr/"}"][href*="start=2027-09"]`).first();

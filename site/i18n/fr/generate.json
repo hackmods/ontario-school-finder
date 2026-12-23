@@ -182,7 +182,7 @@
   "Why Ontario School Finder exists, who runs it, why it's free and how it protects your privacy.": "Pourquoi Ontario School Finder existe, qui l’exploite, pourquoi il est gratuit et comment il protège votre vie privée.",
   "Report a correction": "Signaler une correction",
   "Schools": "Écoles",
-  "One row per school: board, level, grades, address, coordinates, contact, status.": "Une ligne par école : conseil, niveau, années d’études, adresse, coordonnées géographiques, personne-ressource, statut.",
+  "One row per school: board, level, grades, address, coordinates, contact, status.": "Une ligne par école : conseil, niveau, années d’études, adresse, coordonnées géographiques, moyens de communication, statut.",
   "EQAO results": "Résultats de l’OQRE",
   "Every school, assessment and year, with codes, board and Ontario medians.": "Chaque école, évaluation et année, avec les codes et les médianes du conseil et de l’Ontario.",
   "Enrolment": "Effectif",
@@ -198,5 +198,5 @@
   "Download the data": "Télécharger les données",
   "Download Ontario school data as CSV and JSON with a source id on every row.": "Téléchargez les données sur les écoles de l’Ontario en CSV et en JSON, avec un identifiant de source sur chaque ligne.",
   "Page not found": "Page introuvable",
-  "Which grades will the school offer next year, and is there room in the grade my child is entering? (The Ministry lists {span}.)": "Quelles années d’études l’école offrira-t-elle l’an prochain, et y a-t-il de la place dans l’année où entre mon enfant ? (Le ministère indique : {span}.)"
+  "Which grades will the school offer next year, and is there room in the grade my child is entering? (The Ministry lists {span}.)": "Quelles années d’études l’école offrira-t-elle l’an prochain, et y a-t-il de la place dans l’année d’études que mon enfant va commencer ? (Le ministère indique : {span}.)"
 }

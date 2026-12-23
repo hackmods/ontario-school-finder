@@ -103,7 +103,7 @@ def check(uid: str, data: dict, inst: dict, today: date) -> None:
         name, cred, url = row["name"], row.get("credential"), row.get("url")
         if not name or name != " ".join(name.split()) or "<" in name or len(name) > 160 or row["lang"] not in ("en", "fr"):
             raise ValueError(f"{uid}: check the name {name!r}")
-        if cred is not None and (cred != " ".join(cred.split()) or not cred or "<" in cred or len(cred) > 160):
+        if cred is not None and (cred != " ".join(cred.split()) or not cred or "<" in cred or len(cred) > 240):
             raise ValueError(f"{uid}: check the credential of {name}")
         if url and not own_host(url, inst):
             raise ValueError(f"{uid}: {name} must link to the university's own site")

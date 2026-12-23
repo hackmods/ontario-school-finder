@@ -33,7 +33,7 @@ sends a notice and one click restarts them.
 | Eleven boards: kindergarten and French Immersion dates, calendars, who can enrol, support offices. Huron Perth: who can enrol | Their sites turn automated readers away | [Sheet and list](boards-to-read.md) |
 | Humber, George Brown, Confederation, Canadore: program statuses, dates, links. Brock, Laurentian, Nipissing, McMaster, Ottawa: undergraduate lists. Brock and Ottawa: graduation rates. Canadore: its KPI page | The same | [Playbook 8 and 9](PLAYBOOK.md#8-undergraduate-program-lists), [KPI brief](board-info-briefs/ps-kpi-pages.md) |
 | Send the permission emails and log the replies | They go out in the owner's name | [Drafts](outreach.md), [boundaries letter](attendance-boundaries.md), [First Nations notices](first-nation-outreach.md) |
-| Review the French: home, school and board pages first, then the guides | Every string is machine translated | `site/i18n/fr/`, `site/board-info/fr/` |
+| Review the French: home, school and board pages first, then the guides | Every string is machine translated. Agents compared all 4,600 with the English on December 23 and fixed 93, but no French speaker has read them | `site/i18n/fr/`, `site/board-info/fr/` |
 | Try the site with a screen reader, on a real iPhone, and on paper | Nobody has. Update `/accessibility/` afterwards | |
 | Read `/terms/`, `/privacy/`, `/accessibility/` and `/for-organizations/` | They speak for the owner | |
 | Confirm that high school students apply through ontariocolleges.ca and OUAC, as each institution page says | Both sites refuse automated reading | `site/templates/postsecondary.html` |

@@ -221,3 +221,22 @@ export const settled = () => document.querySelectorAll("[data-wait]").forEach((e
 
 /** Someone following a link here. Back and reload keep the place the reader had, so nothing should scroll then. */
 export const arriving = () => !/reload|back/.test(performance.getEntriesByType("navigation")[0]?.type);
+
+/** Go to an element on a page whose length has just changed, and stay there while things settle: the browser can still be running its
+    own smooth scroll to where the element used to be, and adds the last step of it to ours (thousands of pixels on a slow phone).
+    Lets go once the place has held for 10 frames, after 1.5 seconds, or as soon as the reader scrolls, taps or types. */
+export function land(target) {
+  const go = () => { target.scrollIntoView({ behavior: "instant" }); return scrollY; };
+  const until = performance.now() + 1500, stop = new AbortController();
+  for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, () => stop.abort(), { passive: true, signal: stop.signal });
+  let held = 0;
+  const hold = () => {
+    if (stop.signal.aborted) return;
+    const was = scrollY;
+    held = Math.abs(go() - was) < 2 ? held + 1 : 0;
+    if (held < 10 && performance.now() < until) requestAnimationFrame(hold);
+    else stop.abort();
+  };
+  go();
+  requestAnimationFrame(hold);
+}
