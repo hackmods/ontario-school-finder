@@ -1147,3 +1147,9 @@ Keep short topic labels in the two directories and full service names on the des
 - **Waterloo Catholic bell times 2026-27:** both readers agree on all 54 rows. St Don Bosco isn't on the board's list, and its page says so.
 - **"UTSC" and "UTM" are search names** on the campus record (`short_name`, with a source), never shown in place of the campus's name.
 - **A link that opens a folded list now stays put.** The browser's own smooth scroll added its last step after the site's jump: 2,600 pixels at full speed, 6,000 on a slow phone. `land()` in `lib.js` holds the place until it settles, or until the reader scrolls.
+
+## French compared with the English · December 23, 2026
+- Five agents read all 4,600 translated strings against the English and proposed 99 fixes for meaning, official terms and grammar. 93 were applied. Six were turned down: "certificat postdiplôme" (the Ministry's own list says "certificat d'études supérieures" 1,269 times and "postdiplôme" 16), "doué" for "surdoué", and a Statistics Canada category name nobody could check.
+- **Terms to keep:** immersion en français, français intensif, présélection, région postale, secteur de fréquentation, droits de scolarité, taux d'obtention du diplôme, diplôme de niveau avancé, préposé aux services de soutien à la personne, SISOn, Centre pour l'enfant et la famille ON y va, and "Notre méthode" for the How it works page.
+- A no-break space is put before : ; ! ? and inside « » when the catalogue loads (`site/i18n.py`), so write ordinary spaces in the files.
+- Pages still say that no person has reviewed the French, because that is still true.
