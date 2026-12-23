@@ -64,7 +64,7 @@ test("the French Data page is reached from French pages, and the language button
   await expect(page).toHaveURL(/\/fr\/data\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
   await page.goto("/data/");
-  await page.locator("a[hreflang='fr-CA'], a[lang='fr'], .lang-toggle").first().click();
+  await page.locator(".site-header a[hreflang='fr']:visible").first().click();
   await expect(page).toHaveURL(/\/fr\/data\/$/);
 });
 
