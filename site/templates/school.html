@@ -82,6 +82,10 @@
   <div class="wrap">
     <h2>{{ _("Attendance and registration") }}</h2>
     <p class="block-intro">{{ _("What the Ministry and {board} publish about getting into this school. Published rules are kept apart from decisions made case by case; anything we couldn’t find is labelled. Always confirm with the school or board: nothing here guarantees a place.", board=info.board_name) }}</p>
+    {%- if fv.admission %}
+    <div class="note enrol-rule" id="who-can-enrol">{{ icon("child") }}<div><p><strong>{{ _("Who can enrol") }}</strong> · {{ fv.admission.text }}{% if fv.admission.url %} <a href="{{ fv.admission.url }}" rel="noopener">{{ _("The board’s page") }}</a>{% endif %}</p>
+      <p class="small muted">{% if fv.admission.answer != "not_read" %}{{ _("Checked {date}", date=fv.admission.read|long_date) }} · {% endif %}<a href="{{ u('/guides/who-can-enrol/') }}">{{ _("Every Catholic and French-language board’s rule") }}</a></p></div></div>
+    {%- endif %}
     <div class="cards">
       <div class="card">
         <h3>{{ icon("check", "card-ic") }}{{ _("Does it offer my child’s grade?") }}</h3>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{%- import "_guide.html" as g with context -%}
+{%- from "_icons.html" import icon -%}
+{% block main %}
+{{ g.head(title, _("Your address usually decides your school. Many boards let you ask for a different one. See how to ask yours, and what it says about the odds, dates and buses.")) }}
+
+<nav class="subnav" aria-label="{{ _('On this page') }}"><div class="wrap">
+  <a href="#before">{{ _("Before you ask") }}</a>
+  <a href="#table">{{ _("How to ask, by board") }}</a>
+  <a href="#unknown">{{ _("Boards with no published process") }}</a>
+  <a href="#sources">{{ _("Sources") }}</a>
+</div></nav>
+
+<section class="block"><div class="wrap">
+  <h2 id="before">{{ _("Before you ask") }}</h2>
+  <div class="explain fi-explain">
+    <div class="card"><h3><span class="ic">{{ icon("map") }}</span>{{ _("Know your own school first") }}</h3>
+      <p>{{ _h('Only the board can say which school serves your address. Each <a href="{boards}">board’s page</a> here links to its address lookup, if it has one.', boards=u('/boards/')) }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("info") }}</span>{{ _("Ask these four questions") }}</h3>
+      <p>{{ _("Is there space this year? When is the deadline? Does the place carry on next year? Can brothers and sisters come too?") }}</p></div>
+    <div class="card"><h3><span class="ic">{{ icon("pin") }}</span>{{ _("Plan the trip") }}</h3>
+      <p>{{ _("Many boards say that families who choose another school bring their child themselves. Check before you count on a school bus.") }}</p></div>
+  </div>
+  <p style="max-width:72ch">{{ _h('Thinking of a Catholic or French-language school? They have their own rules on <a href="{url}">who can enrol</a>.', url=u('/guides/who-can-enrol/')) }}</p>
+</div></section>
+
+<section class="block" data-filter aria-labelledby="table"><div class="wrap">
+  <h2 id="table">{{ _("How to ask, by board") }}</h2>
+  <div class="fi-controls" data-filter-controls hidden>
+    <div class="search search-sm"><div class="search-box">
+      <label class="visually-hidden" for="move-board">{{ _("Find a school board") }}</label>
+      <input id="move-board" type="search" autocomplete="off" data-filter-input placeholder="{{ _('Find a school board') }}">
+    </div></div>
+    <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No board matches that name.') }}"></span>
+  </div>
+  <div data-filter-group>
+  <p class="small muted" style="max-width:72ch">{{ _("{n} boards publish something about asking for another school. A request is never a guarantee: the board decides each one.", n=moves|length) }}</p>
+  <div class="table-wrap board-table-wrap fi-wrap"><table class="board-table fi-table move-table">
+    <caption class="visually-hidden">{{ _("How to ask for another school, by board") }}</caption>
+    <thead><tr><th scope="col">{{ _("School board") }}</th><th scope="col">{{ _("What the board says") }}</th><th scope="col">{{ _("The board’s page") }}</th></tr></thead>
+    <tbody data-phone-limit="8">
+    {% for b in moves %}{% set rs = b.records|rejectattr("kind", "equalto", "not_found")|list %}
+      <tr data-filter-item="{{ b.name|board_words }}"><th scope="row"><a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a></th>
+        <td data-label="{{ _('What the board says') }}">{% for r in rs %}<p>{% if rs|length > 1 and r.applies and r.applies|length == 1 %}<strong>{{ _(r.applies[0]|capitalize) }}.</strong> {% endif %}{{ r.summary }}</p>{% endfor %}</td>
+        <td data-label="{{ _('The board’s page') }}">{% for r in rs %}<p><a href="{{ r.url }}" rel="noopener">{{ r.title }}</a><span class="rec-meta"> · {{ _("Checked {date}", date=r.verified|long_date) }}</span></p>{% endfor %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  </div>
+  <div class="fi-other" data-filter-group>
+    <h3 id="unknown">{{ _("Boards with no published process") }}</h3>
+    <p style="max-width:72ch">{{ _("We looked on these boards’ websites and found no page about it. That does not mean the answer is no: ask the principal of the school you would like.") }}</p>
+    <div class="cols cols-tight">{% for b in moves_unknown %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
+    {% if moves_unread %}<p style="max-width:72ch;margin-top:20px">{{ _("Not checked yet:") }} {% for b in moves_unread %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap"><div class="card">
+  <h2 id="sources">{{ _("Sources") }}</h2>
+  <p class="small muted" style="max-width:72ch">{{ _h('Each row links to the board page it was read from, with the date. Rules and deadlines change every year: the board’s page is the authority. How board information is collected: <a href="{url}">How it works</a>. If a row is out of date, <a href="{fix}">tell us</a>.', url=u('/methodology/') ~ '#board-info', fix=u('/corrections/')) }}</p>
+</div></div></section>
+{{ g.more(guides) }}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('js/filter.js') }}"></script>{% endblock %}

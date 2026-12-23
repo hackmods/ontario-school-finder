@@ -46,12 +46,17 @@ const SAYS = phrases([
   ["gifted|special education|special ed|special needs|iep|autism|surdoue|surdoues|douance|enfance en difficulte|besoins particuliers|autisme|education specialisee|eleves en difficulte|difficultes dapprentissage", { topic: "sped" }],
   ["registration|register|enrol|enroll|enrolment|enrollment|sign up|inscription|inscriptions|inscrire", { topic: "register" }],
   ["boundary|boundaries|catchment|catchment area|school zone|attendance area|attendance areas|designated school|zone de frequentation|zones de frequentation|secteur scolaire|secteurs scolaires|zone scolaire|zones scolaires|limites scolaires|limites de frequentation|ecole designee", { topic: "area" }],
+  ["which school|what school|my school|home school area|quelle ecole", { topic: "area" }],
+  ["out of area|out of boundary|out of zone|out of district|out of catchment|cross boundary|optional attendance|school of choice|change school|change schools|changing schools|switch school|switch schools|transfer|transfers|transfer school|transfer schools|school transfer|hors secteur|hors zone|changer decole|changement decole|transfert", { topic: "move" }],
+  ["who can attend|who can enrol|who can enroll|who can go|non catholic|non catholics|not catholic|baptism|baptismal certificate|baptized|baptised|french language rights|french rights|rights holder|rights holders|non catholique|non catholiques|bapteme|certificat de bapteme|ayant droit|ayants droit|qui peut sinscrire", { topic: "enrol" }],
   ["first nation|first nations|first nation school|first nation schools|first nations schools|indigenous|indigenous schools|premieres nations|premiere nation|autochtone|autochtones", { topic: "fn" }],
 ]);
 const LONGEST = 6;
 
 // little words between the others; "Ontario" says nothing here
 const SKIP = new Set("in near at for with on by a an i want find my is are that have has offering dans pres avec pour au aux en et l d un une des les ontario".split(" "));
+// the rest of a question ("how do I know which school my child goes to"): they count for nothing once a guide or "near me" is read
+const ASK = new Set("how do does did to go goes going know can could should would will if it child children kid kids son daughter what which who when where there get me my we our you your comment savoir mon ma enfant enfants quel quelle va aller est ce que qui peut je il elle son sa ou".split(" "));
 // words so common in school names that they don't narrow anything
 const PLAIN = new Set("school schools ecole ecoles the of and de du la le public publicly publique publiques publics".split(" "));
 
@@ -107,7 +112,7 @@ function boardsIn(words, boards) {
  *   level, grade, prog, lang, catholic, gta   what to narrow to
  *   boards                                    the boards named
  *   near                                      "near me"
- *   topics                                    guides that answer it: bus, eqao, rank, private, sped, register, area, fn
+ *   topics                                    guides that answer it: bus, eqao, rank, private, sped, register, area, move, enrol, fn
  *   rest                                      the words left for a name or a place
  */
 export function readQuery(q, boards) {
@@ -122,8 +127,9 @@ export function readQuery(q, boards) {
     else rest.push(words[i]);
     i += n || 1;
   }
-  const real = rest.filter((w) => !SKIP.has(w) && !PLAIN.has(w));
-  return { ...says, boards: named.boards, topics, rest: real, kept: rest.filter((w) => !SKIP.has(w)), any: Object.keys(says).length > 0 || topics.length > 0 || named.boards.length > 0 };
+  const asked = topics.length > 0 || says.near;
+  const said = rest.filter((w) => !SKIP.has(w) && !(asked && ASK.has(w)));
+  return { ...says, boards: named.boards, topics, rest: said.filter((w) => !PLAIN.has(w)), kept: said, any: Object.keys(says).length > 0 || topics.length > 0 || named.boards.length > 0 };
 }
 
 /** The query with its misspelled words put right, or null. A word is compared with the names and places of the schools that match

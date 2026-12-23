@@ -755,6 +755,7 @@ a.card:hover { border-color: var(--brand-soft); box-shadow: var(--shadow-2); tra
 .cmp-table thead th.sticky { width: var(--lw, 30%); min-width: 140px; }
 .cmp-table thead th { text-transform: none; letter-spacing: 0; font-size: .82rem; color: var(--ink); vertical-align: bottom; white-space: normal; }
 .cmp-table thead th a { color: var(--ink); }
+.cmp-table td .badge { max-width: 100%; white-space: normal; border-radius: 12px; } /* a long program name wraps inside its column */
 .cmp-table .sticky { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
 .cmp-table tbody th.sticky { font-weight: 600; }
 .cmp-table td.n { text-align: left; }
@@ -1932,9 +1933,25 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 .kg-table thead th:nth-child(1) { width: 34%; }
 .kg-table thead th:nth-child(2) { width: 46%; }
 .kg-table td:nth-child(2) { font-weight: 400; }
-.support-office { padding: 0 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.support-office p { margin: 0 0 4px; }
-.support-office p:last-child { margin: 0; }
+.adm-table thead th { width: 36%; }
+.adm-table thead th:nth-child(1), .move-table thead th:nth-child(1) { width: 24%; }
+.adm-table td:nth-child(2), .move-table td:nth-child(2) { font-weight: 400; }
+.adm-table td, .move-table td { vertical-align: top; }
+.move-table thead th:nth-child(2) { width: 50%; }
+.move-table td p { margin: 0 0 6px; }
+.move-table td p:last-child { margin: 0; }
+.note.enrol-rule { margin-bottom: 16px; }
+.town-boards { margin-bottom: 16px; }
+.town-boards h2 { font-size: 1rem; margin: 0 0 8px; }
+.area-school [data-area-ask] { margin-top: 12px; }
+.area-school [data-area-ask] p { margin: 0 0 8px; }
+.sl-where { display: block; }
+.sl-where a { color: inherit; }
+.board-links { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 24px; }
+.board-links li { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.support-office, .card > .enrol-rule { padding: 0 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.support-office p, .card > .enrol-rule p { margin: 0 0 4px; }
+.support-office p:last-child, .card > .enrol-rule p:last-child { margin: 0; }
 @media screen and (max-width: 760px) {
   .fi-controls .search { max-width: none; }
   .fi-wrap { overflow: visible; }

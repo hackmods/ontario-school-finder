@@ -11,6 +11,11 @@
   <a href="#sources">{{ _("Sources") }}</a>
 </div></nav>
 
+<section class="block"><div class="wrap">
+  <div class="note" id="this-year">{{ icon("child") }}<div><p><strong>{{ _("Did your child turn 4 in {year}?", year=kg_this) }}</strong> {{ _("They could have started Junior Kindergarten in September {year}. If they aren’t registered, call the school and ask whether they can start now. The dates below are for September {next}, for children who turn 4 in {next}.", year=kg_this, next=kg_next) }}</p>
+    <p class="small muted">{{ _h('Children can start Junior Kindergarten in September of the year they turn 4, and must be in school from September of the year they turn 6 (Ontario’s <a href="{guide}" rel="noopener">parent guide</a> and <a href="{kg}" rel="noopener">kindergarten page</a>).', guide="https://www.ontario.ca/fr/page/leducation-de-votre-enfant-un-guide-de-notre-systeme-scolaire-lintention-des-parents" if lang == "fr" else "https://www.ontario.ca/page/your-childs-education-parent-guide-our-school-system", kg="https://www.ontario.ca/fr/page/maternelle-et-jardin-denfants" if lang == "fr" else "https://www.ontario.ca/page/kindergarten") }}</p></div></div>
+</div></section>
+
 <section class="block" data-filter aria-labelledby="table"><div class="wrap">
   <h2 id="table">{{ _("Dates by board") }}</h2>
   <div class="fi-controls" data-filter-controls hidden>
@@ -43,7 +48,7 @@
   <div class="fi-other" data-filter-group>
     <h3 id="none">{{ _("Boards with no date yet") }}</h3>
     <p style="max-width:72ch">{{ _("We found no {year} date on these boards’ pages, or their website refuses automated reading. That does not mean registration is closed: call the school or check the board’s page.", year=kg_year) }}</p>
-    <div class="cols cols-tight">{% for b in kg_none %}<a data-filter-item="{{ b.name|board_words }}" href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% endfor %}</div>
+    <ul class="board-links">{% for b in kg_none %}<li data-filter-item="{{ b.name|board_words }}"><a href="{{ u('/board/' ~ b.number ~ '/') }}">{{ b.name }}</a>{% if b.website %} · <a href="{{ b.website }}" rel="noopener">{{ _("website") }}<span class="visually-hidden"> · {{ b.name }}</span></a>{% endif %}</li>{% endfor %}</ul>
   </div>
 </div></section>
 

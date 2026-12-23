@@ -1114,3 +1114,14 @@ Keep short topic labels in the two directories and full service names on the des
 - **`theme.js` marks the page before first paint:** `js` when scripts run, and `asked` or `unasked` for whether the address holds a question. Without JavaScript no room is held.
 - **The target is a layout shift under 0.05** on a slow connection, at phone and desktop widths. `tests/e2e/steady-pages.spec.js` checks it with every script and data file slowed.
 - **Wide tables are measured together, then changed together** (`fadeAll` in `app.js`). Measuring and changing them one at a time made the browser lay out the Toronto board page again for every table, which froze a slow phone for over a second.
+
+## Who can enrol, and other parents' questions · December 23, 2026
+
+- **`site/board-admission.json` holds what each Catholic and French-language board says** about who can enrol, for elementary and high school. Two readers read every page and a third look settled the seven differences. `site/board_admission.py` stops the build when an answer has no text, no page or one reader.
+- **The site repeats the board and never decides.** "Not stated" and "we couldn't read this site" are written as exactly that. Eight boards refuse automated reading and wait for a person.
+- **The rule shows in the open** on every school and board page it applies to, not inside a folded card. English public boards have no such rule, so they show nothing.
+- **`/guides/who-can-enrol/` and `/guides/schools-outside-your-area/`** list every board. The second is built from the `transfer` records already in `site/board-info/`; a board where we found no page is listed as that, never as "not allowed".
+- **"Which school is yours?" names the boards we have no map for.** Only seven boards publish areas we can test an address against, so a card with only those read as the full answer. It now lists the board of the nearest school in each system within 40 km.
+- **A town's search lists its boards** by number of schools there, because most boards don't have the town in their name.
+- **A question's small words count for nothing only when a guide is understood.** "How do I know which school my child goes to" reaches the answer; a school whose name has those words is still found by name.
+- **A shortlist link carries its schools after the `#`,** which browsers never send to a site. Opening one shows the list and saves nothing until asked.

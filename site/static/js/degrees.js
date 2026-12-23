@@ -1,7 +1,7 @@
 // University program search: the undergraduate programs each university listed on its own site when it was checked.
 // A to Z only. Every result opens the university's own page.
 import { t, esc, icon, num, qs, settled } from "./lib.js";
-import { loadDegrees } from "./ps-programs.js";
+import { alsoFound, loadDegrees } from "./ps-programs.js";
 import { schoolNamed } from "./ps-query.js";
 
 const form = qs("[data-dg-form]");
@@ -25,6 +25,7 @@ if (!data) {
     const { school, rest = query } = named(query) || {};
     const missing = school?.u && school; // a university with no list here: other universities aren't the answer
     const found = rest && !missing ? data.search(rest) : null;
+    alsoFound(qs("[data-dg-also]"), rest && !school ? rest : "", "colleges");
     const area = inputs.area.value;
     const near = (missing ? [] : found?.asked ? found.hits : data.rows).filter((r) => (!inputs.university.value || r.uni.id === inputs.university.value) && (!school || r.uni.id === school.id));
     const unplaced = near.filter((r) => !r.areas.length);

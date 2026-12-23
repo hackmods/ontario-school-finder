@@ -313,14 +313,30 @@ function empty(msg) {
 
 // "Your area school (board map)": the boards that publish attendance areas, tested against one exact point. Shown only
 // for an address match; for a postal code (the centre of its area) it says so and is marked approximate.
+const NEAR_BOARD = 40; // km: farther than this, a French-language or Catholic board's nearest school is not a local choice
+/** The board of the nearest school in each public system, without the boards already answered: [{ b, bn }]. */
+async function boardsNear(at, answered) {
+  const near = {};
+  for (const r of await loadIndex()) {
+    if (!/^(english|french)-(public|catholic)$/.test(r.sys) || r.x == null) continue;
+    const d = km(at, [r.x, r.y]);
+    if (d <= NEAR_BOARD && !(near[r.sys]?.d <= d)) near[r.sys] = { d, b: r.b, bn: r.bn };
+  }
+  return Object.values(near).sort((a, b) => a.d - b.d).filter((x) => !answered.has(x.bn));
+}
+
 // approx: true for the geolocator's postal-area centre, "rural" for a rural code placed at the middle of its addresses
-async function areaCard(at, approx = false) {
-  const hits = await areasAt(at);
-  if (!hits.length) return "";
+// rough: the point is too far off to test against a map, so only the boards are named
+async function areaCard(at, approx = false, rough = false) {
+  const hits = rough ? [] : await areasAt(at);
+  const others = await boardsNear(at, new Set(hits.map((a) => a.b)));
+  if (!hits.length && !others.length) return "";
+  const ask = others.length ? `<div data-area-ask><p>${hits.length ? t("We have no map for these other boards near here. Ask each one which school serves your address:") : t("We have no map from the boards near here. Ask each one which school serves your address:")}</p><div class="chips">${others.map((b) => `<a class="chip" href="${u(`/board/${b.b}/`)}">${esc(b.bn)}</a>`).join("")}</div><p class="small muted hint">${t("Catholic and French-language boards have their own rules on <a href=\"{url}\">who can enrol</a>.", { url: u("/guides/who-can-enrol/") })}</p></div>` : "";
+  if (!hits.length) return `<div class="card area-school" data-area-school><h2>${t("Which school is yours?")}</h2>${ask}</div>`;
   const lv = { elementary: t("Elementary"), secondary: t("Secondary") };
   return `<div class="card area-school" data-area-school><h2>${t("Your area school (board map)")}</h2>${approx ? `<p class="small" style="margin:0">${approx === "rural" ? t("For the middle of this rural postal code’s addresses only: it can span several attendance areas. Use your street address for the one that applies.") : t("For the centre of the postal area only: a postal code can span several attendance areas. Use your street address for the one that applies.")}</p>` : ""}<ul>${hits
     .map((a) => `<li><a href="${u(`/school/${encodeURIComponent(a.id)}/`)}"><strong>${esc(a.n)}</strong></a> <span class="muted">· ${esc(a.b)}${lv[a.l] ? ` · ${esc(lv[a.l])}` : ""}</span></li>`)
-    .join("")}</ul><p class="small muted hint">${t("From the attendance areas boards publish themselves (no licence stated; shown while we ask each board for permission). Only the board decides which school serves an address: boundaries change and some streets have exceptions.")}</p></div>`;
+    .join("")}</ul><p class="small muted hint">${t("From the attendance areas boards publish themselves (no licence stated; shown while we ask each board for permission). Only the board decides which school serves an address: boundaries change and some streets have exceptions.")}</p>${ask}</div>`;
 }
 
 // "Search near L2J 2Z7": placed from the address index (the building nearest the middle of the code's addresses), on this
@@ -376,7 +392,7 @@ async function showNear(at, { heading: h, note, card: withCard = true }) {
   around(rows, at);
   textSearch = false;
   heading = h;
-  const card = withCard ? await areaCard(at, withCard === true ? false : withCard) : "";
+  const card = await areaCard(at, withCard === true ? false : withCard, !withCard);
   render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${note}</p></div></div>`);
 }
 
@@ -418,7 +434,7 @@ async function addressSearchGeocoder(text) {
   around(rows, at);
   heading = t("Schools nearest to {place}", { place: esc(hit.title) });
   const exact = /POSITION|ADDRESS/i.test(hit.qualifier || "");
-  const card = exact ? await areaCard(at) : "";
+  const card = await areaCard(at, false, !exact);
   render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${exact ? t("Address matched by the Natural Resources Canada Geolocation Service. Distances are straight lines. The closest school is not always your designated school — check with the board.") : t("Address matched by the Natural Resources Canada Geolocation Service (matched to the street or area, not the exact address). Distances are straight lines. The closest school is not always your designated school — check with the board.")}</p></div></div>`);
 }
 
@@ -500,6 +516,11 @@ async function run() {
       if (res.read.near) top += nearCard();
       top += guideCards(res) + readNote(res);
     }
+    const named = new Set(res.town?.boards.map((b) => b.n));
+    if (res.town) {
+      top += `<div class="town-boards" data-town-boards><h2>${t("School boards in {city}", { city: esc(res.town.name) })}</h2><div class="chips">${res.town.boards.map((b) => `<a class="chip" href="${u(`/board/${b.n}/`)}">${esc(b.name)}</a>`).join("")}</div></div>`;
+    }
+    res.boards = res.boards.filter((b) => !named.has(b.n));
     if (res.boards.length) {
       top += `<div class="chips" style="margin-bottom:16px">${res.boards.map((b) => `<a class="chip" href="${u(`/board/${b.n}/`)}">${t("Board: {name}", { name: esc(b.name) })}</a>`).join("")}</div>`;
     }

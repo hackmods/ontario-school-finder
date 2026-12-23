@@ -1,0 +1,405 @@
+{
+ "_about": "Who can enrol at each Catholic and French-language board, as the board's own pages say. Two readers read every page; a third look settled differences. Shown on school and board pages and in /guides/who-can-enrol/. answer: open (any faith or, for a French board, anyone) | conditions | not_stated | no_schools. French: site/i18n/fr/board-admission.json.",
+ "read": "2026-12-23",
+ "read_by": "agent (first reader, 2026-12-23)",
+ "checked_by": "agent (second reader, 2026-12-23)",
+ "boards": {
+  "B28100": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If no parent has French-language rights, you can go before an admission committee. The child’s French is assessed.",
+    "url": "https://cspne.ca/inscription/qui-peut-s-inscrire"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "If no parent has French-language rights, you can go before an admission committee. The child’s French is assessed.",
+    "url": "https://cspne.ca/inscription/qui-peut-s-inscrire"
+   }
+  },
+  "B28118": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If no parent has French-language rights, ask the principal for an admission committee, which assesses the child’s French.",
+    "url": "https://grandnord.ca/parents/acces-a-leducation-en-francais/"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "If no parent has French-language rights, ask the principal for an admission committee, which assesses the child’s French.",
+    "url": "https://grandnord.ca/parents/acces-a-leducation-en-francais/"
+   }
+  },
+  "B29009": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Principals may admit students of another faith, after weighing the family’s reasons and support for faith at home. Catholic families get priority.",
+    "url": "https://ncdsb.on.ca/wp-content/uploads/2025/09/APE004-1-Student-Enrolment-2025.12.10.pdf"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Students of all faiths may attend, and must accept the school’s expectations and Catholic character.",
+    "url": "https://ncdsb.on.ca/wp-content/uploads/2025/09/APE004-1-Student-Enrolment-2025.12.10.pdf"
+   }
+  },
+  "B29017": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Registration asks for proof: the child’s or a parent’s Catholic baptism certificate, or enrolment in the program for becoming Catholic (RCIA or RCIC).",
+    "url": "https://www.npsc.ca/UserFiles/Servers/Server_3536992/File/Registration/ELEMENTARY%20REGISTRATION%20PACKAGE-fillable%20(Oct%2015%202024).pdf"
+   },
+   "secondary": {
+    "answer": "not_stated",
+    "url": "https://www.npsc.ca/registration/st_joseph-_scollard_hall___secondary__registration"
+   }
+  },
+  "B29025": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Non-Catholic families send an application with a report card and their reasons, and agree to religious education and Mass attendance.",
+    "url": "https://www.hscdsb.on.ca/wp-content/uploads/2024/09/Non-Catholic-Application-Form.pdf"
+   },
+   "secondary": {
+    "answer": "not_stated",
+    "url": "https://www.hscdsb.on.ca/registration/secondary-student-registration/"
+   }
+  },
+  "B29033": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If neither the child nor a parent is baptized Catholic, give the school the signed religious expectations form (Appendix A).",
+    "url": "https://www.sudburycatholicschools.ca/registration/"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "All students are welcome. Non-Catholic families give the school the religious expectations form (Appendix B).",
+    "url": "https://www.sudburycatholicschools.ca/registration/"
+   }
+  },
+  "B29041": {
+   "elementary": {
+    "answer": "not_stated",
+    "url": "https://www.tncdsb.on.ca/apps/pages/index.jsp?uREC_ID=1157143&type=d&pREC_ID=1390881"
+   },
+   "secondary": {
+    "answer": "no_schools"
+   }
+  },
+  "B29050": {
+   "elementary": {
+    "answer": "open",
+    "text": "Families don’t need to be Catholic to register.",
+    "url": "https://www.kcdsb.on.ca/parents/kindergarten_-_top_questions_answered"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Families don’t need to be Catholic to register.",
+    "url": "https://www.kcdsb.on.ca/parents/kindergarten_-_top_questions_answered"
+   }
+  },
+  "B29068": {
+   "elementary": {
+    "answer": "open",
+    "text": "The board welcomes students of all faiths and doesn’t require a baptism certificate to register.",
+    "url": "https://tbcschools.ca/register/"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "The board welcomes students of all faiths and doesn’t require a baptism certificate to register.",
+    "url": "https://tbcschools.ca/register/"
+   }
+  },
+  "B29076": {
+   "elementary": {
+    "answer": "open",
+    "text": "Students and their caregivers don’t have to be Catholic to register.",
+    "url": "https://www.sncdsb.on.ca/schools/kindergarten_registration"
+   },
+   "secondary": {
+    "answer": "no_schools"
+   }
+  },
+  "B29106": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Non-Catholic parents sign a commitment to Catholic, French-language education. Without French-language rights, apply and meet the school’s staff.",
+    "url": "https://cscdgr.education/education/elementaire/inscription-a-la-maternelle/"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "Students accept the school’s Catholic character, with religion courses and pastoral activities. Without French-language rights, apply and meet the school’s staff.",
+    "url": "https://cscdgr.education/education/secondaire/inscription-au-secondaire/"
+   }
+  },
+  "B29114": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Without French-language rights, apply to an admission committee. Non-Catholic families may also be considered. Steps can vary by level.",
+    "url": "https://www.franco-nord.ca/sinscrire/admissibilite"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "Without French-language rights, apply to an admission committee. Non-Catholic families may also be considered. Steps can vary by level.",
+    "url": "https://www.franco-nord.ca/sinscrire/admissibilite"
+   }
+  },
+  "B29122": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Parents without French-language rights apply to the school’s admission committee. Non-Catholic parents sign a commitment to the Catholic school.",
+    "url": "https://www.nouvelon.ca/parents/inscrire-votre-enfant-a-lecole/"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "Parents without French-language rights apply to the school’s admission committee. Non-Catholic parents sign a commitment to the Catholic school.",
+    "url": "https://www.nouvelon.ca/parents/inscrire-votre-enfant-a-lecole/"
+   }
+  },
+  "B29130": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If no parent has French-language rights, contact the principal to apply. An admission committee studies the request.",
+    "url": "https://csdcab.ca/inscription/admissibilite/"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "If no parent has French-language rights, contact the principal to apply. An admission committee studies the request.",
+    "url": "https://csdcab.ca/inscription/admissibilite/"
+   }
+  },
+  "B66303": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If no parent has French-language rights, ask for an admission committee. The child takes a spoken and written French test.",
+    "url": "https://csviamonde.ca/inscriptions-et-nouveaux-eleves/qui-peut-sinscrire-dans-nos-ecoles"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "If no parent has French-language rights, ask for an admission committee. The child takes a spoken and written French test.",
+    "url": "https://csviamonde.ca/inscriptions-et-nouveaux-eleves/qui-peut-sinscrire-dans-nos-ecoles"
+   }
+  },
+  "B66311": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If no parent meets the French-language criteria, the child may be admitted only if an admission committee approves.",
+    "url": "https://cepeo.on.ca/nouvelle-inscription/"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "If no parent meets the French-language criteria, the child may be admitted only if an admission committee approves.",
+    "url": "https://cepeo.on.ca/nouvelle-inscription/"
+   }
+  },
+  "B67008": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Non-Catholic families are welcome. They use a separate checklist and have a short meeting with a school administrator.",
+    "url": "https://www.bgcdsb.org/apps/pages/index.jsp?uREC_ID=1101062&type=d&pREC_ID=1377752"
+   },
+   "secondary": {
+    "answer": "not_stated",
+    "url": "https://www.bgcdsb.org/apps/pages/index.jsp?uREC_ID=1170095&type=d&pREC_ID=1399350"
+   }
+  },
+  "B67024": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Non-Catholic families need approval through the Director’s office, and agree that the child takes part in religious education and activities.",
+    "url": "https://www.wecdsb.on.ca/common/pages/DownloadFileByUrl.aspx?key=ua9IANHkj9KDKNKBYpo8xJdJ8iwi3AaTi7myRNHcwiHa7lD4H7sNg%2bGYBZBvgbIPGLi0FYTbWCCYI%2bj8t81WR6wBe%2bHLLZiOmwae4JXVAfd%2b7MHfcB9%2bwGehWYBDWf%2b3v6cOtR5JSNOiMDFp2rG8zBOlyMWcaJ5GI7Es7k8IG9zSujTzGvfy7Ema1KbZSmAc78xZCVu6QT%2bAFPEGno%2blmYcFspL4TOje4azfGAFMo3Oc3pmI3nHdK9CcqKfUq5CPkpK78yVZUarLaFLkW6E%2f%2bghnilaI1vtg1WjHg2z5D%2fak28jz"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Students who aren’t Catholic may choose to attend, on the understanding that they respect Catholic education.",
+    "url": "https://www.wecdsb.on.ca/common/pages/DownloadFileByUrl.aspx?key=ua9IANHkj9KDKNKBYpo8xJdJ8iwi3AaTi7myRNHcwiHa7lD4H7sNg%2bGYBZBvgbIPGLi0FYTbWCCYI%2bj8t81WR6wBe%2bHLLZiOmwae4JXVAfd%2b7MHfcB9%2bwGehWYBDWf%2b3v6cOtR5JSNOiMDFp2rG8zBOlyMWcaJ5GI7Es7k8IG9zSujTzGvfy7Ema1KbZSmAc78xZCVu6QT%2bAFPEGno%2blmYcFspL4TOje4azfGAFMo3Oc3pmI3nHdK9CcqKfUq5CPkpK78yVZUarLaFLkW6E%2f%2bghnilaI1vtg1WjHg2z5D%2fak28jz"
+   }
+  },
+  "B67032": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Registration asks for a Catholic baptism certificate for the child or a parent.",
+    "url": "https://www.ldcsb.ca/apps/pages/elementary"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Students don’t need to be Catholic, but take religion courses in all four years and take full part in the Catholic curriculum.",
+    "url": "https://www.ldcsb.ca/apps/pages/secondary"
+   }
+  },
+  "B67040": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If neither the child nor a parent is Catholic, send a non-Catholic application. It is reviewed, and admission isn’t guaranteed.",
+    "url": "https://www.sccdsb.net/schools/register-for-school/non-catholic-intent-to-register/"
+   },
+   "secondary": {
+    "answer": "not_stated",
+    "url": "https://www.sccdsb.net/schools/register-for-school/register-for-secondary-school/"
+   }
+  },
+  "B67075": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "The child or a parent must be Roman Catholic, shown by a baptism certificate. The policy lists only a few exceptions.",
+    "url": "https://www.ycdsb.ca/wp-content/uploads/Policy-226A-Admission-Elementary-Schools.pdf"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Students may attend whatever their religion. Boundary and enrolment limits apply.",
+    "url": "https://www.ycdsb.ca/wp-content/uploads/Policy-226B-Admission-Secondary-Schools.pdf"
+   }
+  },
+  "B67091": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "The child or a parent needs a Catholic baptism certificate. Exceptions need a superintendent’s approval.",
+    "url": "https://www.smcdsb.on.ca/our_schools/registration/register_new_students"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Students don’t need to be Catholic, but must respect the rights and practices of the Catholic school system.",
+    "url": "https://www.smcdsb.on.ca/our_schools/registration/register_new_students"
+   }
+  },
+  "B67105": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "For Catholic children and children of Catholic parents. The child’s or a parent’s baptism certificate is required.",
+    "url": "https://www.dcdsb.ca/contact-us/register-for-school/elementary-school-registration/"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Students of all faiths are welcome.",
+    "url": "https://www.dcdsb.ca/contact-us/register-for-school/secondary-school-registration/"
+   }
+  },
+  "B67113": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "The child or a parent needs a Catholic baptism certificate. Otherwise, a parish priest’s letter and the board’s approval may allow conditional admission.",
+    "url": "https://www.hcdsb.org/policies-procedures/i-22-admission-to-hcdsb-elementary-and-secondary-schools/download/"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Any student may enrol, whatever their religion.",
+    "url": "https://www.hcdsb.org/policies-procedures/i-22-admission-to-hcdsb-elementary-and-secondary-schools/download/"
+   }
+  },
+  "B67121": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If neither the child nor a parent is Catholic, apply to an admissions committee and sign the expectations form. Admission depends on space.",
+    "url": "https://www.hwcdsb.ca/UserFiles/Servers/Server_370166/File/Our%20Board/Governance/Policies%20and%20Procedures/SA06%20Student%20Admissions%20-%20Elementary%20and%20Secondary_POLICY.pdf"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Open access for students who live in the school’s boundary. Each family signs the school’s expectations form.",
+    "url": "https://www.hwcdsb.ca/UserFiles/Servers/Server_370166/File/Our%20Board/Governance/Policies%20and%20Procedures/SA06%20Student%20Admissions%20-%20Elementary%20and%20Secondary_POLICY.pdf"
+   }
+  },
+  "B67130": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "Non-Catholic families contact the school, meet the principal and fill in the board’s request form.",
+    "url": "https://www.wellingtoncdsb.ca/registration/elementary_school_registration"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "The board’s policy sets no faith condition, and mentions non-Catholic students at its high schools.",
+    "url": "https://www.wellingtoncdsb.ca/UserFiles/Servers/Server_22179113/File/Our%20Board/Policies%20and%20Procedural/301BP%20Admission%20of%20Students%20to%20Wellington%20Catholic%20School.pdf"
+   }
+  },
+  "B67148": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If the child isn’t baptized and both parents aren’t Catholic, contact the school first for an interview with the principal.",
+    "url": "https://www.wcdsb.ca/our-schools/register-for-school/entering-kindergarten/"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "All the board’s high schools are open access. Students are expected to take religious education.",
+    "url": "https://www.wcdsb.ca/our-schools/register-for-school/admissions-expectations/"
+   }
+  },
+  "B67156": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If the child and parents aren’t Catholic, talk to the principal first. Admission is at the principal’s discretion, if there is space.",
+    "url": "https://www.niagaracatholic.ca/welcome_to_niagara_catholic"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Students don’t need to be Catholic.",
+    "url": "https://www.niagaracatholic.ca/welcome_to_niagara_catholic"
+   }
+  },
+  "B67164": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If neither the child nor a parent is baptized Catholic, send a non-Catholic application and meet the principal. Admission depends on criteria such as space.",
+    "url": "https://www1.bhncdsb.ca/kindergarten/register-for-school/"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Students who aren’t Catholic may attend if they respect the board’s traditions and expectations. Boundary rules apply.",
+    "url": "https://www1.bhncdsb.ca/wp-content/uploads/BHNCDSB_Files/PoliciesAndProcedures/Section%20200%20-%20Students/STU%20200.15.P%20-%20Admission%20of%20Secondary%20Students.pdf"
+   }
+  },
+  "B67172": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "If the child and parents aren’t Catholic, ask the principal in writing and give your reasons. Space and commitment to Catholic education are considered.",
+    "url": "https://cdsbeo.on.ca/policies/206-Admission_of_Students.pdf"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Any secondary-age student in the board’s area may attend, within school boundaries, and must accept the schools’ Catholic character.",
+    "url": "https://cdsbeo.on.ca/policies/206-Admission_of_Students.pdf"
+   }
+  },
+  "B67180": {
+   "elementary": {
+    "answer": "open",
+    "text": "Children of all religions are welcome.",
+    "url": "https://www.ocsb.ca/our-schools/register/"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "Children of all religions are welcome.",
+    "url": "https://www.ocsb.ca/our-schools/register/"
+   }
+  },
+  "B67202": {
+   "elementary": {
+    "answer": "open",
+    "text": "The board says its schools are for all students, whatever their religion. A baptism certificate is not required.",
+    "url": "https://www.alcdsb.on.ca/apps/pages/index.jsp?uREC_ID=1165053&type=d&pREC_ID=1392810"
+   },
+   "secondary": {
+    "answer": "open",
+    "text": "The board says its schools are for all students, whatever their religion. A baptism certificate is not required.",
+    "url": "https://www.alcdsb.on.ca/apps/pages/index.jsp?uREC_ID=1165053&type=d&pREC_ID=1392810"
+   }
+  },
+  "B67334": {
+   "elementary": {
+    "answer": "conditions",
+    "text": "All faiths are welcome. If no parent has French as a first language or went to elementary school in French in Canada, a committee may study the request.",
+    "url": "https://www.ecolecatholique.ca/inscription"
+   },
+   "secondary": {
+    "answer": "conditions",
+    "text": "All faiths are welcome. If no parent has French as a first language or went to elementary school in French in Canada, a committee may study the request.",
+    "url": "https://www.ecolecatholique.ca/inscription"
+   }
+  }
+ },
+ "not_read": [
+  "B67016",
+  "B67059",
+  "B67067",
+  "B67083",
+  "B67199",
+  "B67300",
+  "B67318",
+  "B67326"
+ ]
+}

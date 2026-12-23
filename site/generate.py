@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
 import display  # noqa: E402
+import board_admission  # noqa: E402
 import board_dates  # noqa: E402
 import cities  # noqa: E402
 import similar  # noqa: E402
@@ -503,6 +504,7 @@ class Site:
         # hand-checked board records (registration, programs, transfers, supports, planning), inherited by schools
         self.info = family.BoardInfo(HERE / "board-info")
         self.info.dates = board_dates.BoardDates(HERE / "board-dates.json")
+        self.admission = board_admission.BoardAdmission(HERE / "board-admission.json")
         self.supervision = family.load_supervision(HERE / "board-supervision.json")  # S3: two readers, board pages
         # a board's own bell-time list, shown only once a second reader has checked it (site/bell-times/)
         self.bells = family.BellTimes(HERE / "bell-times")
@@ -903,6 +905,7 @@ class Site:
         return {"offered": offered, "grade_span": family.grade_span_label(s.get("grades")), "badges": badges, "listed": listed,
                 "strip": self.freshness_strip(s, info), "key_dates": self.info.key_dates(s["board_number"], s["level"], s.get("grades")),
                 "council": self.info.school_council(s["board_number"]), "office": self.info.dates.office(s["board_number"]), "bell": self.bells.for_school(s),
+                "admission": self.admission.for_school(s["board_number"], s["level"]),
                 "in_building": self.info.in_building(s),
                 "opened": family.opened_label(s.get("date_open")),
                 "info": info, "sq": sq, "cs_status": cs, "cs_text": cs_text, "prox_text": prox_text, "questions": questions,
@@ -1192,7 +1195,7 @@ class Site:
                     description=_("{name}: {n} schools, official board results, EQAO medians across its schools and a map, with sources.", name=b["name"], n=len(schools)),
                     safe_view=safe_view, spend_view=spend_view, fsl_enrol=ctx.get("fsl_enrolment"),
                     b=b, schools=rows, school_groups=school_groups, cs_board=cs_board, indicators=indicators, indicator_releases=releases, headline=headline, medians=medians, medians_paper=medians_paper, board_info=self.board_records(b["number"]), board_sq=self.sq_view(b),
-                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]), support_office=self.info.dates.office(b["number"]), supervision=self.supervision.get(b["number"]),
+                    key_dates=self.info.key_dates(b["number"]), school_council=self.info.school_council(b["number"]), support_office=self.info.dates.office(b["number"]), supervision=self.supervision.get(b["number"]), admission=self.admission.for_board(b["number"]),
                     map_json=json.dumps(map_data, separators=(",", ":")).replace("</", "<\\/"))
 
     # ------------------------------------------------------------------
@@ -2005,11 +2008,19 @@ class Site:
                           _("College, university, an apprenticeship or work: the paths after an Ontario high school, how many students take each, and what to ask a high school about the programs that lead there.")))
         # kindergarten registration, only from boards' own pages (site/board-dates.json); hospital and one-school
         # authorities have no kindergarten to register for
-        kg_boards = [{"number": b["number"], "name": b["name"], "language": b.get("language")} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"]))
+        kg_boards = [{"number": b["number"], "name": b["name"], "language": b.get("language"), "website": b.get("website")} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"]))
                      if any(self.schools[x]["level"] == "elementary" for x in b["schools"] if x in self.schools) and len(b["schools"]) > 1]
         kg, kg_none = self.info.dates.kindergarten_rows(kg_boards)
         pages.insert(3, ("kindergarten-registration-by-board", "guide-kindergarten.html", _("Kindergarten registration by school board"),
                          _("When each Ontario school board opens kindergarten registration for September {year}, from the board’s own page, with the date it was read.", year=self.info.dates.next_year[:4])))
+        # who can enrol (site/board-admission.json) and asking for another school (the "transfer" records in site/board-info/)
+        by_name = [{"number": b["number"], "name": b["name"], "system": b.get("system"), "website": b.get("website")} for b in sorted(self.boards.values(), key=lambda b: plain(b["name"])) if len(b["schools"]) > 1]
+        adm, adm_none = self.admission.rows(by_name)
+        pages.insert(4, ("who-can-enrol", "guide-admission.html", _("Catholic and French-language schools: who can enrol"),
+                         _("Whether a child has to be Catholic, or a parent French-speaking, at each Ontario board, in the board’s own terms and with its page.")))
+        moves = [{**b, "records": self.info.for_board(b["number"]).get("topics", {}).get("transfer", [])} for b in by_name if b["system"] in SYSTEM_ORDER[:4]]
+        pages.insert(5, ("schools-outside-your-area", "guide-transfer.html", _("Going to a school outside your area"),
+                         _("How to ask for a school other than the one your address gives you, board by board: who decides, the deadlines the board gives, and its page.")))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
         self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
         self.guide_slugs += shsm.render(self, listing)  # adds its card to the list
@@ -2018,7 +2029,9 @@ class Site:
         for slug, tpl, title, desc in pages:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
-                        fi_filters=fi_filters, fi_multiple=fi_multiple, kg=sorted(kg, key=lambda r: (r["sort"], plain(r["name"]))), kg_none=kg_none, kg_year=self.info.dates.next_year, kg_read=self.info.dates.read,
+                        fi_filters=fi_filters, fi_multiple=fi_multiple, kg=sorted(kg, key=lambda r: (r["sort"], plain(r["name"]))), kg_none=kg_none, kg_year=self.info.dates.next_year, kg_this=self.info.dates.year[:4], kg_next=self.info.dates.next_year[:4], kg_read=self.info.dates.read,
+                        adm=adm, adm_none=adm_none, adm_read=self.admission.read, adm_catholic=[b for b in adm if b["system"] == "english-catholic"],
+                        moves=[b for b in moves if any(r["kind"] != "not_found" for r in b["records"])], moves_unknown=[b for b in moves if b["records"] and all(r["kind"] == "not_found" for r in b["records"])], moves_unread=[b for b in moves if not b["records"]],
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
                         eras=self.meta["eqao_eras"], latest=self.meta["latest_eqao_year"], n_peers=len(self.peers),
