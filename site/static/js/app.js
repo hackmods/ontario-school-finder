@@ -1,7 +1,7 @@
 // Runs on every page: menu, theme, compare tray, and search boxes.
 import { store, qs, qsa, t, u, earlyPress } from "./lib.js";
 import { getCompare, setCompare, toggleCompare } from "./compare-store.js";
-import { getShortlist, toggleShortlist, recordViewed } from "./shortlist-store.js";
+import { MAX_SHORTLIST, getShortlist, toggleShortlist, recordViewed } from "./shortlist-store.js";
 
 // ---- mobile menu --------------------------------------------------------
 // Drops over the page; the page behind is dimmed and held still while it is open. Closes on a second tap of
@@ -62,7 +62,14 @@ themeBtn?.addEventListener("click", () => {
   applyTheme(next);
 });
 
-// ---- compare list (max 3, saved only in this browser) ------------------
+// a list button that changed nothing (private windows and some settings block saving): it says so instead of staying silent
+function notSaved(btn, why = t("This browser won’t save lists")) {
+  const label = btn.querySelector("span:not(.visually-hidden)");
+  if (label) label.textContent = why;
+  btn.title = why;
+}
+
+// ---- compare list (max 6, saved only in this browser) ------------------
 function renderCompare() {
   const list = getCompare();
   for (const b of qsa("[data-compare-count]")) {
@@ -92,7 +99,11 @@ function renderCompare() {
 }
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-compare-toggle]");
-  if (btn) toggleCompare(btn.dataset.compareToggle, btn.dataset.compareName || btn.dataset.compareToggle);
+  if (btn) {
+    const was = btn.getAttribute("aria-pressed");
+    toggleCompare(btn.dataset.compareToggle, btn.dataset.compareName || btn.dataset.compareToggle);
+    if (btn.getAttribute("aria-pressed") === was) notSaved(btn);
+  }
   if (e.target.closest("[data-compare-clear]")) setCompare([]);
 });
 window.addEventListener("storage", (e) => e.key === "osf-compare" && renderCompare());
@@ -117,7 +128,11 @@ function renderShortlist() {
 }
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-shortlist-toggle]");
-  if (btn) toggleShortlist(btn.dataset.shortlistToggle, btn.dataset.shortlistName || btn.dataset.shortlistToggle);
+  if (!btn) return;
+  const was = btn.getAttribute("aria-pressed");
+  const full = was !== "true" && getShortlist().length >= MAX_SHORTLIST;
+  toggleShortlist(btn.dataset.shortlistToggle, btn.dataset.shortlistName || btn.dataset.shortlistToggle);
+  if (btn.getAttribute("aria-pressed") === was) notSaved(btn, full ? t("Your shortlist is full") : undefined);
 });
 window.addEventListener("storage", (e) => e.key === "osf-shortlist" && renderShortlist());
 document.addEventListener("osf:shortlist", renderShortlist);
@@ -244,6 +259,7 @@ document.addEventListener("click", async (e) => {
   const src = document.querySelector(b.dataset.copy);
   const label = b.querySelector("span");
   if (!src) return;
+  const says = (b.dataset.says ||= label?.textContent || "");
   try {
     await navigator.clipboard.writeText(src.textContent.trim());
     if (label) label.textContent = t("Copied");
@@ -255,7 +271,7 @@ document.addEventListener("click", async (e) => {
     getSelection().addRange(r);
     if (label) label.textContent = t("Selected: press copy");
   }
-  setTimeout(() => label && (label.textContent = t("Copy the text")), 2500);
+  setTimeout(() => label && (label.textContent = says), 2500);
 });
 
 // ---- section tabs: arrow buttons when the strip still runs past an edge ------------------

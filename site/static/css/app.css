@@ -307,6 +307,9 @@ html.menu-open .compare-tray { visibility: hidden; } /* it sits above the header
 .grid { display: grid; gap: 16px; }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+@media (min-width: 600px) and (max-width: 899px) { .grid-3:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 899px) { .grid-3 > :nth-child(3):last-child { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .grid-3:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } } /* as .explain: no card beside a gap */
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 /* Groups of cards on school and board pages: one column on phones, two balanced columns from 760px.
    Each card keeps its own height and the next one stacks under it, so a short card never leaves a hole
@@ -667,6 +670,11 @@ label { font-weight: 600; font-size: .88rem; }
 
 /* ---------- misc ---------- */
 .explain { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+/* three cards: three to a row, or two and the third across the row, never one beside a gap. The columns are set, not fitted:
+   a scrollbar takes from the page but not from a media query. */
+@media (min-width: 640px) and (max-width: 959px) { .explain:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 959px) { .explain > :nth-child(3):last-child { grid-column: 1 / -1; } }
+@media (min-width: 960px) { .explain:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
 .explain .card h3 { display: flex; align-items: center; gap: 10px; }
 .explain .card h3 .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-tint); color: var(--brand); flex: none; }
 .explain .card h3 .ic svg { width: 20px; height: 20px; }
@@ -1243,6 +1251,9 @@ table.mini caption { text-align: left; font-size: .8rem; color: var(--ink-3); pa
 /* boards, postal areas and nearby places side by side when there is room */
 .around { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
 .around .card { margin: 0; }
+/* eight cards: 4 + 4, or pairs, not 3 + 3 + 2 */
+@media (min-width: 1020px) and (max-width: 1099px) { .around:has(> :nth-child(8):last-child) { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .around:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, 1fr); } }
 .around h3 { margin: 0 0 8px; }
 .around h4 { margin: 14px 0 6px; font-size: .8rem; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; }
 .around .chips { gap: 6px; }
@@ -1460,6 +1471,8 @@ a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; co
 @media (min-width: 900px) { .stat-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; } }
 /* A4: the guides index fills rows of three (3 + 2 now, 4 + 4 once the held guides ship) */
 @media (min-width: 1100px) { .around.around-3 { grid-template-columns: repeat(3, 1fr); } .around.around-3:has(> :nth-child(7):last-child) { grid-template-columns: repeat(4, 1fr); } } /* seven cards: 4 + 3, not 3 + 3 + 1 */
+@media (min-width: 690px) and (max-width: 1019px) { .around:has(> :nth-child(2)) { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1019px) { .around > :nth-child(odd):last-child { grid-column: 1 / -1; } } /* two to a row: an odd last card fills its row */
 /* A5: data downloads as a two-column list of rows (name, one line of description, size) */
 .dl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 24px; }
 @media (min-width: 900px) { .dl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2060,3 +2073,5 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
   .dict-table td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
 }
 @media print { .dict-file > * { display: block; } }
+/* a copy button does nothing without its script */
+html:not(.js) [data-copy] { display: none; }

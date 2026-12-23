@@ -152,7 +152,7 @@ const CREDENTIAL = [
   ["masters|masters degree|maitrise", ["Master’s degree"]],
 ];
 
-const SKIP = new Set("a an the of in at for to and or near with how become i want be program programs programme programmes course courses class classes school schools college colleges university universities universite universites ontario de du des la le les l d en et au aux pour ou un une".split(" "));
+const SKIP = new Set("a an the of in at for to and or near with how become i want be program programs programme programmes course courses class classes requirement requirements admission admissions exigence exigences school schools college colleges university universities universite universites ontario de du des la le les l d en et au aux pour ou un une".split(" "));
 const LONGEST = 4;
 
 const table = (pairs, value) => new Map(pairs.flatMap(([keys, v]) => keys.split("|").map((k) => [k, value(v)])));

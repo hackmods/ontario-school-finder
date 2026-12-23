@@ -1,8 +1,8 @@
 // /search/ page: full results with filters, "near me", and address search: placed on this site from the address index
 // (address-search.js); only what the index can't place goes to the NRCan Geolocation Service.
 import { qs, qsa, esc, icon, norm, loadIndex, loadBoards, loadPostSecondary, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, settled, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
-import { searchAll, searchPostSecondary, mended, phoneSearch, looksLikeAddress, inDefaultSearch } from "./search.js";
-import { PROGRAMS } from "./school-query.js";
+import { searchAll, searchPostSecondary, mended, phoneSearch, codeIn, looksLikeAddress, inDefaultSearch } from "./search.js";
+import { PROGRAMS, readQuery } from "./school-query.js";
 import { topics } from "./search-topics.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
@@ -359,22 +359,34 @@ async function postalNear(postal) {
 
 // Natural Resources Canada for a code the address index doesn't have (a brand-new one)
 async function postalNearGeocoder(code) {
+  // no answer, or a code it doesn't know: the schools of the code's area, rather than a dead end
+  const areaOnly = async () => {
+    const there = (await loadIndex()).filter((r) => r.f === code.slice(0, 3));
+    base = there.filter(narrow);
+    const placed = there.filter((r) => r.x != null);
+    const mean = (k) => placed.reduce((sum, r) => sum + r[k], 0) / placed.length;
+    const card = placed.length ? await areaCard([mean("x"), mean("y")], true, true) : ""; // too rough for a map: it names the boards
+    distances = everyone = null;
+    textSearch = false;
+    heading = t("Schools in postal area {fsa}", { fsa: esc(code.slice(0, 3)) });
+    render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${t("We couldn’t place {code} right now, so these are the schools in its area, <a href=\"{url}\">{fsa}</a>. For distances, type your street address.", { code: esc(code), fsa: esc(code.slice(0, 3)), url: u(`/fsa/${encodeURIComponent(code.slice(0, 3))}/`) })}</p></div></div>`);
+  };
   const wait = 2000 - (Date.now() - lastGeocode);
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   lastGeocode = Date.now();
   root.innerHTML = `<p class="loading">${t("Looking up that postal code…")}</p>`;
   let js;
   try {
-    const r = await fetch(`${GEOCODER}?q=${encodeURIComponent(code)}`);
+    const r = await fetch(`${GEOCODER}?q=${encodeURIComponent(code)}`, { signal: AbortSignal.timeout(12000) });
     js = await r.json();
   } catch {
-    return empty(t("The address service didn’t answer. Try a postal code or the name of your town instead."));
+    return areaOnly();
   }
   const hit = (Array.isArray(js) ? js : []).find((x) => /PostalCode/.test(x.type || "") && x.geometry);
-  if (!hit) return empty(t("We couldn’t place “{text}”. Try the first 3 characters of the postal code, or your street address.", { text: esc(code) }));
+  if (!hit) return areaOnly();
   const at = hit.geometry.coordinates;
   const rows = await loadIndex();
-  around(rows, at);
+  around(rows.filter(narrow), at);
   textSearch = false;
   const centroid = /CENTROID/.test(hit.qualifier || "") || String(hit.title || "").replace(/\s/g, "").length < 6;
   heading = centroid ? t("Schools nearest to the centre of postal area {fsa}", { fsa: esc(code.slice(0, 3)) }) : t("Schools nearest to {place}", { place: esc(code) });
@@ -389,7 +401,7 @@ async function postalNearGeocoder(code) {
 // when the point is too rough to say), and a note.
 async function showNear(at, { heading: h, note, card: withCard = true }) {
   const rows = await loadIndex();
-  around(rows, at);
+  around(rows.filter(narrow), at);
   textSearch = false;
   heading = h;
   const card = await areaCard(at, withCard === true ? false : withCard, !withCard);
@@ -481,7 +493,18 @@ async function run() {
   // what reads like a street address is searched as one; if the address index doesn't know it, the school search runs
   if (looksLikeAddress(q) && (await addressSearch(q, { fallbackToText: true })) !== false) return;
   const plain = params.get("words") === "1";
-  let res = searchAll(rows, boards, q, { limit: 5000, plain });
+  // "catholic high schools near L5B 3C1": the code says where, the other words say which; a school's name beside it is a name
+  const inWords = plain ? null : codeIn(q);
+  let res = searchAll(rows, boards, inWords ? inWords.rest : q, { limit: 5000, plain });
+  if (inWords) {
+    const { rest } = readQuery(inWords.rest, boards);
+    if (!rest.length || rows.some((r) => r._c === rest.join(" "))) {
+      for (const [k, v] of Object.entries(res.filters)) if (!params.get(k)) filters[k] = v;
+      narrow = res.narrow;
+      res = searchAll(rows, boards, inWords.code);
+      if (res.kind === "postal") return postalNear(res.postal);
+    }
+  }
   // nothing by that name: a career or a program may fit ("plumber"); only then is the spelling put right ("anna mcrea")
   const named = res.kind === "text" && !res.read?.any && !plain ? await collegesNamed(!res.allSchools.length, res.cities.length > 0).catch(() => 0) : 0;
   let study, fixed = null;
@@ -501,10 +524,10 @@ async function run() {
   }
   if (res.kind !== "text") {
     top += `<a class="card" href="${u(`/fsa/${res.fsa}/`)}" style="display:block;text-decoration:none;color:inherit;margin-bottom:16px"><p class="eyebrow" style="margin:0">${t("Postal area")}</p><h2 style="margin:.2em 0">${res.fsa}</h2><p class="muted" style="margin:0">${t("Map of the area, its schools, 2021 Census context and licensed child care →")}</p></a>`;
-    base = res.schools;
+    base = res.schools.filter(narrow);
     heading = t("Schools in postal area {fsa}", { fsa: res.fsa });
     textSearch = false;
-    if (!base.length) top += `<div class="note"><div><p>${t("No school has a postal code starting with {fsa}. The area page lists the closest schools.", { fsa: res.fsa })}</p></div></div>`;
+    if (!res.schools.length) top += `<div class="note"><div><p>${t("No school has a postal code starting with {fsa}. The area page lists the closest schools.", { fsa: res.fsa })}</p></div></div>`;
   } else {
     base = res.allSchools;
     narrow = res.narrow;

@@ -1125,6 +1125,10 @@ Keep short topic labels in the two directories and full service names on the des
 - **A town's search lists its boards** by number of schools there, because most boards don't have the town in their name.
 - **A question's small words count for nothing only when a guide is understood.** "How do I know which school my child goes to" reaches the answer; a school whose name has those words is still found by name.
 - **A shortlist link carries its schools after the `#`,** which browsers never send to a site. Opening one shows the list and saves nothing until asked.
+- **A list that can't be saved says so** (private windows and some settings block it). The link stays in the address bar, because it is then the only copy. A number in a link that no school has is counted, not shown as a row that leads nowhere.
+- **A question the school list can't answer leads to a page that can:** calendars and PA days, a concern at school, school boards, newcomers. They lead to the board list, whose pages hold the dates and contacts. A subject with no page here (homeschooling, uniforms, vaccines) still says nothing matches.
+- **A postal code among other words says where, and the other words say which schools.** A school's name beside a code is still searched as a name. A code nobody can place shows its area's schools.
+- **A board matched only by its town must be the one meant.** "Ottawa school board" means the town, so all its boards show, not only the Catholic one that has just the town's name.
 
 ## For organizations, and what every column means · December 23, 2026
 - **One list, three uses.** `site/data_dictionary.py` describes every column of every download. It makes `/data/dictionary/` in both languages and `/data/datapackage.json` (Frictionless), and the build stops when a file's header and the list differ. A new or renamed column needs its line there first, and a line on What's new.

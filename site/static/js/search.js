@@ -54,6 +54,14 @@ export function classify(q) {
   return { kind: "text" };
 }
 
+/** A postal code among other words ("high schools near L5B 3C1"): { code, rest }, or null. The code by itself is classify()'s,
+    and one after a street address is that address's. */
+export function codeIn(q) {
+  if (classify(q).kind !== "text" || looksLikeAddress(q)) return null;
+  const m = /(?:^|\s)([klmnp]\d[a-z])(?:[\s-]?(\d[a-z]\d))?(?=$|[\s,.?!])/i.exec(q);
+  return m && { code: (m[1] + (m[2] || "")).toUpperCase(), rest: (q.slice(0, m.index) + " " + q.slice(m.index + m[0].length)).trim() };
+}
+
 /** Every school whose name, other names or city has all the words, best match first. */
 function match(rows, tokens, { qn, place, want = {}, initials = false }) {
   const hard = tokens.filter((t) => !SOFT.has(t));
@@ -146,7 +154,13 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   }
   const tokens = qn.split(" ").filter(Boolean);
   const inFull = rows.some((r) => ` ${r._n}`.includes(` ${qn}`)); // the words as typed are in a school's name
-  const read = plain ? null : readQuery(q, boards);
+  let read = plain ? null : readQuery(q, boards);
+  // "ottawa school board": only the Catholic board has just the town's name, and no one said Catholic. The town and all its
+  // boards answer that, not one of them.
+  if (read?.boards.length && read.boards.every((b) => /catholic/.test(b.sys)) && !/cathol|separate|cdsb|csb|csdc/.test(qn)) {
+    const loose = readQuery(q);
+    if (loose.rest.length && rows.some((r) => r._c === loose.rest.join(" "))) read = loose;
+  }
   // "wat school is near me": a word that is no school's and no place's says nothing beside "near me"
   if (read?.near && read.rest.length && !rows.some((r) => r._c === read.rest.join(" ") || read.rest.every((w) => ` ${r._n} `.includes(` ${w} `)))) read.rest = read.kept = [];
   const place = read ? read.rest.join(" ") : qn;
@@ -177,7 +191,10 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   const pool = rows.filter(out.narrow);
   if (!read.rest.length) {
     // only a guide or "near me": no list of every school in Ontario
-    if (!["level", "grade", "prog", "lang", "catholic", "gta"].some((k) => read[k]) && !named.size) return out;
+    if (!["level", "grade", "prog", "lang", "catholic", "gta"].some((k) => read[k]) && !named.size) {
+      if (read.topics.includes("board")) out.boards = []; // "conseil scolaire": every board, not the one with the words in its short name
+      return out;
+    }
     out.allSchools = [...pool].sort((a, b) => a.n.localeCompare(b.n));
   } else {
     let m = match(pool, read.rest, { qn, place, want: read });
@@ -295,7 +312,7 @@ class Combobox {
     if (byPhone) Object.assign(res, { schools: byPhone, allSchools: byPhone, total: byPhone.length });
     // no name fits: a career or a program may ("plumber"), and only then is the spelling put right
     let study = {};
-    const nothing = () => res.kind === "text" && !res.allSchools.length && !res.boards.length && (!res.read?.any || res.read.rest.length > 0) && !byPhone && q.length > 1;
+    const nothing = () => res.kind === "text" && !res.allSchools.length && !res.boards.length && (!res.read?.any || res.read.rest.length > 0) && !byPhone && !codeIn(q) && q.length > 1;
     if (nothing() && !addr.length && !looksLikeAddress(q) && !(this.mode !== "compare" && this.ps?.length && Object.values(searchPostSecondary(this.ps, q)).some((x) => x === true || x.length))) {
       if (this.mode !== "compare") study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => ({}));
       if (this.input.value.trim() !== q) return;
@@ -318,6 +335,8 @@ class Combobox {
       if (res.read.near) add("Schools", { href: u("/search/?near=me"), icon: "locate", t: t("Schools near me"), s: t("Uses your location, in this tab only") });
       for (const x of topics(res.read, asked)) add("Guides", { href: x.href, icon: x.icon, t: esc(x.title), s: esc(x.text) });
     }
+    const code = this.mode === "compare" ? null : codeIn(q);
+    if (code) add("Postal area", { href: u(`/search/?q=${encodeURIComponent(q)}`), icon: "pin", t: t("Search near {code}", { code: esc(code.code.replace(/^(...)(...)$/, "$1 $2")) }), s: "" });
     // what looks like an address is most likely one: its matches come first
     for (const a of addr) add("Address", { href: u(`/search/?q=${encodeURIComponent(a.label)}&address=1`), icon: "pin", t: esc(a.label), s: t("Schools nearest this address") });
     if (this.mode !== "compare") {
