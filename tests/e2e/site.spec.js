@@ -56,7 +56,7 @@ test.describe("search", () => {
     await page.press("#q", "Enter");
     await expect(page).toHaveURL(/\/search\/\?q=Kingston/);
     await expect(page.locator("[data-results] .row-link").first()).toBeVisible();
-    await expect(page.locator("[data-results] h2")).toHaveText(/Kingston/);
+    await expect(page.locator("[data-results] h2")).toHaveText(["School boards in Kingston", "Schools in Kingston"]);
   });
 
   test("home finds a postal area (FSA)", async ({ page }) => {

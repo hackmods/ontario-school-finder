@@ -77,6 +77,8 @@ test("nothing found points to the private schools", async ({ page }) => {
   await go(page, "zzyzx academy qqq");
   await expect(page.locator("[data-results]")).toContainText("No schools match");
   await expect(page.locator('[data-results] a[href^="/private-schools/?q="]')).toBeVisible();
+  await go(page, "zzyzx academy qqq", "/fr");
+  await expect(page.locator("[data-results]")).toContainText("Aucune école ne correspond");
 });
 
 test("suggestions: boards, guides, spelling and near me", async ({ page }) => {

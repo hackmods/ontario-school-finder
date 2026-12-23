@@ -516,11 +516,11 @@ async function run() {
       if (res.read.near) top += nearCard();
       top += guideCards(res) + readNote(res);
     }
-    const named = new Set(res.town?.boards.map((b) => b.n));
+    const townBoards = new Set(res.town?.boards.map((b) => b.n));
     if (res.town) {
       top += `<div class="town-boards" data-town-boards><h2>${t("School boards in {city}", { city: esc(res.town.name) })}</h2><div class="chips">${res.town.boards.map((b) => `<a class="chip" href="${u(`/board/${b.n}/`)}">${esc(b.name)}</a>`).join("")}</div></div>`;
     }
-    res.boards = res.boards.filter((b) => !named.has(b.n));
+    res.boards = res.boards.filter((b) => !townBoards.has(b.n));
     if (res.boards.length) {
       top += `<div class="chips" style="margin-bottom:16px">${res.boards.map((b) => `<a class="chip" href="${u(`/board/${b.n}/`)}">${t("Board: {name}", { name: esc(b.name) })}</a>`).join("")}</div>`;
     }
