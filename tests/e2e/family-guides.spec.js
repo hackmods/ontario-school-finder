@@ -86,7 +86,7 @@ test("a misspelled \"near me\" offers the location button, not schools with thos
 });
 
 test("a postal code names the boards whose maps we don't have", async ({ page }) => {
-  await page.goto("/search/?q=L5B%203C1&near=1");
+  await page.goto("/search/?q=L5B%203X1&near=1"); // a code the site knows, so the test needs no outside service
   const card = page.locator("[data-area-school]");
   await expect(card).toBeVisible();
   await expect(card.locator("[data-area-ask]")).toContainText("Peel DSB");

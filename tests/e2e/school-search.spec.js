@@ -180,6 +180,7 @@ test("a postal code nobody can place still shows its area's schools", async ({ p
   await go(page, "schools near L5B 9Z9");
   await expect(page.locator("[data-results]")).toContainText("We couldn’t place L5B 9Z9");
   await expect(page.locator('[data-results] a[href="/fsa/L5B/"]').first()).toBeVisible();
+  await expect(page.locator("[data-area-ask]")).toContainText("Peel DSB");
   await expect(first(page)).toBeVisible();
 });
 

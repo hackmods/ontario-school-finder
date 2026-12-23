@@ -361,11 +361,15 @@ async function postalNear(postal) {
 async function postalNearGeocoder(code) {
   // no answer, or a code it doesn't know: the schools of the code's area, rather than a dead end
   const areaOnly = async () => {
-    base = (await loadIndex()).filter((r) => r.f === code.slice(0, 3) && narrow(r));
+    const there = (await loadIndex()).filter((r) => r.f === code.slice(0, 3));
+    base = there.filter(narrow);
+    const placed = there.filter((r) => r.x != null);
+    const mean = (k) => placed.reduce((sum, r) => sum + r[k], 0) / placed.length;
+    const card = placed.length ? await areaCard([mean("x"), mean("y")], true, true) : ""; // too rough for a map: it names the boards
     distances = everyone = null;
     textSearch = false;
     heading = t("Schools in postal area {fsa}", { fsa: esc(code.slice(0, 3)) });
-    render(`<div class="note" style="margin-bottom:16px"><div><p>${t("We couldn’t place {code} right now, so these are the schools in its area, <a href=\"{url}\">{fsa}</a>. For distances, type your street address.", { code: esc(code), fsa: esc(code.slice(0, 3)), url: u(`/fsa/${encodeURIComponent(code.slice(0, 3))}/`) })}</p></div></div>`);
+    render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${t("We couldn’t place {code} right now, so these are the schools in its area, <a href=\"{url}\">{fsa}</a>. For distances, type your street address.", { code: esc(code), fsa: esc(code.slice(0, 3)), url: u(`/fsa/${encodeURIComponent(code.slice(0, 3))}/`) })}</p></div></div>`);
   };
   const wait = 2000 - (Date.now() - lastGeocode);
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
