@@ -733,6 +733,11 @@ def validate(records: dict, mcu: dict, kpi: dict, ougs: dict, osap: dict, bps: d
                     P.append(f"{cw}: expected language English, French, bilingual or null, found {c['language']!r}")
                 elif why := _source_ok(c.get("language_source"), today):
                     P.append(f"{cw}: a campus language needs its source: expected {why}")
+            if c.get("short_name") is not None:  # what everyone calls it ("UTSC"): a search name, never shown in place of the name
+                if not (isinstance(c["short_name"], str) and c["short_name"].strip()):
+                    P.append(f"{cw}: expected short_name as text, found {c['short_name']!r}")
+                elif why := _source_ok(c.get("short_name_source"), today):
+                    P.append(f"{cw}: a short name needs its source: expected {why}")
             if c.get("note") is not None:
                 if not isinstance(c["note"], str) or not (c.get("source") or c.get("note_source")):
                     P.append(f"{cw}: a note needs to be text from the campus's source page")
@@ -1047,7 +1052,7 @@ def build(fsa_gdf, log=print) -> dict:
             pc = c.get("postal_code")
             fsa = fsa_of(pc) if fsa_of(pc) in fsa_codes else None
             camp = {k: c.get(k) for k in ("mcu", "name", "kind", "partner_name", "affiliated", "status", "status_source", "address", "city", "postal_code", "source",
-                                          "counted_with", "note", "note_source", "language", "language_source")}
+                                          "counted_with", "note", "note_source", "language", "language_source", "short_name")}
             camp["kpi"] = _campus_kpi_view(c)
             if c.get("counted_with"):
                 camp["counted_with"] = next(x["name"] for x in inst["campuses"] if x.get("mcu") == c["counted_with"])

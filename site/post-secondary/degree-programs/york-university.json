@@ -142,7 +142,7 @@
   {"name":"Theatre (Production & Design)","credential":"BFA","url":"https://futurestudents.yorku.ca/program/theatre-production-design","lang":"en"},
   {"name":"Theatre Studies","credential":"BA","url":"https://futurestudents.yorku.ca/program/theatre","lang":"en"},
   {"name":"Undeclared Major","credential":"BA","url":"https://futurestudents.yorku.ca/program/undeclared/euc","lang":"en"},
-  {"name":"Undeclared Major","credential":null,"url":"https://futurestudents.yorku.ca/program/undeclared-major","lang":"en"},
+  {"name":"Undeclared Major","credential":"BA","url":"https://futurestudents.yorku.ca/program/undeclared-major","lang":"en"},
   {"name":"Visual Arts - Art History","credential":"BA","url":"https://futurestudents.yorku.ca/program/art-history","lang":"en"},
   {"name":"Visual Arts - Studio","credential":"BFA","url":"https://futurestudents.yorku.ca/program/visual-arts","lang":"en"}
  ]

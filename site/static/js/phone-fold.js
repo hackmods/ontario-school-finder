@@ -4,7 +4,7 @@
 //     data-phone-items="li" beside it: the entries sit deeper, in groups; a group with none left to show goes too
 //   data-phone-closed on a <details open>: starts closed
 // Without this script, on a wider screen and in print, everything is shown. A link to something inside opens it.
-import { arriving, qsa, t, num } from "./lib.js";
+import { arriving, land, qsa, t, num } from "./lib.js";
 
 const openers = new Map(); // the box that hides things -> what opens it
 
@@ -78,8 +78,8 @@ function reveal(hash, first) {
   }
   for (let d = target.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
   if (first) {
-    if (arriving()) target.scrollIntoView({ behavior: "instant" });
-  } else if (opened) target.scrollIntoView();
+    if (arriving()) land(target);
+  } else if (opened) land(target); // the page is longer now, maybe by 50,000 pixels: no point in watching it scroll
 }
 addEventListener("hashchange", () => reveal(location.hash));
 document.addEventListener("click", (e) => {

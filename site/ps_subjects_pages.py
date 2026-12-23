@@ -41,12 +41,13 @@ def subject_href(code: str, uid: str | None = None) -> str:
 
 
 def campus_names(inst: dict) -> list[str]:
-    """Open affiliated and federated colleges ("Huron University College"), as search names for their university."""
+    """Open affiliated and federated colleges ("Huron University College") and campus short names ("UTSC"), as search names for their university."""
     own = [inst["name"], inst.get("name_fr"), inst.get("legal_name"), *(inst.get("aliases") or []),
            *(c.get("city") for c in inst["campuses"])]
     known = {az(x) for x in own if x}
     return [c["name"] for c in inst["campuses"]
-            if c.get("affiliated") and discoverable(c) and az(c["name"]) not in known]
+            if c.get("affiliated") and discoverable(c) and az(c["name"]) not in known] + [
+        c["short_name"] for c in inst["campuses"] if c.get("short_name") and discoverable(c)]
 
 
 def _universities(site) -> dict[str, dict]:

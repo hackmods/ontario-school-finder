@@ -1,7 +1,7 @@
 // Intake finder: the programs colleges list with a status for a start date, as each college's own site said on the day it was read.
 // A to Z only. Every result opens the college's own page, so a program with two pages (online, on campus) has two results and counts
 // once. A start month goes from the list when it begins. A status with no start date (Mohawk) stays for every start, and says so.
-import { LANG, arriving, dataUrl, t, esc, icon, num, qs, settled } from "./lib.js";
+import { LANG, arriving, land, dataUrl, t, esc, icon, num, qs, settled } from "./lib.js";
 import { schoolNamed, searcher, pad } from "./ps-query.js";
 
 const form = qs("[data-if-form]");
@@ -108,6 +108,8 @@ if (!data) {
   restore();
   // the results push everything below them down, so a link to a school or a program lands again, unless the reader has moved on
   if (!moved && arriving() && location.hash.length > 1) {
-    try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant" }); } catch { /* not an id */ }
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* not an id */ }
+    if (target) land(target);
   }
 }

@@ -1,0 +1,299 @@
+{
+ "_about": "Bell times from the board's own list, transcribed by hand. Same shape and rules as B67156.json (docs/bell-times.md).",
+ "board": "B67148",
+ "board_name": "Waterloo Catholic District School Board",
+ "school_year": "2026-27",
+ "source": {
+  "title": "Waterloo Catholic bell times 2026/2027 (PDF)",
+  "url": "https://www.wcdsb.ca/wp-content/uploads/sites/36/2026/07/Bell-Times-2026-2027.pdf",
+  "read": "2026-12-23"
+ },
+ "read_by": "agent (first reader, 2026-12-23)",
+ "checked_by": "agent (second reader, 2026-12-23)",
+ "checked_on": "2026-12-23",
+ "reader_notes": [
+  "The list prints an entry bell and a dismissal bell. Both readers read the page as printed, because its text order shifts rows.",
+  "St Don Bosco Catholic Secondary School (868286) isn't on the list, so its page says so."
+ ],
+ "unmatched_rows": [],
+ "schools": {
+  "690023": {
+   "name_on_list": "St. Kateri Tekakwitha C.E.S.",
+   "start": "08:35",
+   "end": "15:05"
+  },
+  "690767": {
+   "name_on_list": "Blessed Sacrament",
+   "start": "08:40",
+   "end": "15:10"
+  },
+  "693693": {
+   "name_on_list": "Canadian Martyrs C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "697460": {
+   "name_on_list": "Christ the King C.E.S.",
+   "start": "08:30",
+   "end": "15:00"
+  },
+  "698650": {
+   "name_on_list": "Guardian Angels C.E.S.",
+   "start": "09:20",
+   "end": "15:50"
+  },
+  "708172": {
+   "name_on_list": "Notre Dame C.S.S.",
+   "start": "08:15",
+   "end": "14:15",
+   "match_note": "C.S.S. is Catholic Secondary School"
+  },
+  "716790": {
+   "name_on_list": "Holy Family C.E.S.",
+   "start": "09:00",
+   "end": "15:30"
+  },
+  "718119": {
+   "name_on_list": "St. Josephine Bakhita C.E.S.",
+   "start": "09:05",
+   "end": "15:35"
+  },
+  "718920": {
+   "name_on_list": "Holy Rosary C.E.S.",
+   "start": "08:20",
+   "end": "14:50"
+  },
+  "720208": {
+   "name_on_list": "Holy Spirit C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "722198": {
+   "name_on_list": "Notre Dame C.I.S.",
+   "start": "08:15",
+   "end": "14:15",
+   "match_note": "C.I.S. is Catholic Intermediate School"
+  },
+  "724602": {
+   "name_on_list": "John Sweeney C.E.S.",
+   "start": "08:50",
+   "end": "15:20"
+  },
+  "732320": {
+   "name_on_list": "Monsignor Doyle C.S.S.",
+   "start": "08:35",
+   "end": "14:35"
+  },
+  "732338": {
+   "name_on_list": "Monsignor R.M. Haller C.E.S.",
+   "start": "08:50",
+   "end": "15:20",
+   "match_note": "Ministry name leaves out \"R.M.\""
+  },
+  "733121": {
+   "name_on_list": "St. Teresa of Calcutta C.E.S.",
+   "start": "08:55",
+   "end": "15:25"
+  },
+  "743186": {
+   "name_on_list": "Our Lady of Fatima C.E.S.",
+   "start": "08:50",
+   "end": "15:20"
+  },
+  "744700": {
+   "name_on_list": "Our Lady of Grace C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "746304": {
+   "name_on_list": "Our Lady of Lourdes C.E.S.",
+   "start": "08:30",
+   "end": "15:00"
+  },
+  "753009": {
+   "name_on_list": "Resurrection Catholic Secondary School",
+   "start": "08:10",
+   "end": "14:10"
+  },
+  "754410": {
+   "name_on_list": "Holy Trinity C.E.S.",
+   "start": "09:15",
+   "end": "15:45"
+  },
+  "764450": {
+   "name_on_list": "Sir Edgar Bauer C.E.S.",
+   "start": "08:40",
+   "end": "15:10"
+  },
+  "765678": {
+   "name_on_list": "St. Agnes C.E.S.",
+   "start": "09:20",
+   "end": "15:50"
+  },
+  "765694": {
+   "name_on_list": "St. Augustine C.E.S.",
+   "start": "08:45",
+   "end": "15:15"
+  },
+  "766844": {
+   "name_on_list": "St. Aloysius C.E.S.",
+   "start": "09:00",
+   "end": "15:30"
+  },
+  "770876": {
+   "name_on_list": "St. Anne C.E.S. (C)",
+   "start": "09:20",
+   "end": "15:50",
+   "match_note": "(C) read as Cambridge: the board has one St Anne there and one in Kitchener"
+  },
+  "771007": {
+   "name_on_list": "St. Anne C.E.S. (K)",
+   "start": "09:15",
+   "end": "15:45",
+   "match_note": "(K) read as Kitchener: the board has one St Anne there and one in Cambridge"
+  },
+  "776726": {
+   "name_on_list": "St. Benedict Catholic Secondary School",
+   "start": "08:00",
+   "end": "14:00"
+  },
+  "777501": {
+   "name_on_list": "St. Bernadette C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "780650": {
+   "name_on_list": "St. Brigid C.E.S.",
+   "start": "08:35",
+   "end": "15:05"
+  },
+  "782124": {
+   "name_on_list": "St. Patrick C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "785695": {
+   "name_on_list": "St. Daniel C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "786217": {
+   "name_on_list": "St. David Catholic Secondary School",
+   "start": "08:15",
+   "end": "14:10"
+  },
+  "786772": {
+   "name_on_list": "St. Dominic Savio C.E.S.",
+   "start": "09:15",
+   "end": "15:45"
+  },
+  "788694": {
+   "name_on_list": "St. Elizabeth C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "795445": {
+   "name_on_list": "St. Gregory C.E.S.",
+   "start": "08:30",
+   "end": "15:00"
+  },
+  "801682": {
+   "name_on_list": "St. John C.E.S.",
+   "start": "09:15",
+   "end": "15:45"
+  },
+  "814687": {
+   "name_on_list": "St. Joseph C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "820512": {
+   "name_on_list": "St. Luke Catholic School C.E.S.",
+   "start": "08:20",
+   "end": "14:50"
+  },
+  "821330": {
+   "name_on_list": "St. Margaret of Scotland C.E.S.",
+   "start": "08:50",
+   "end": "15:20",
+   "match_note": "Ministry name leaves out \"of Scotland\"; the board has one St Margaret"
+  },
+  "823317": {
+   "name_on_list": "St. Mark C.E.S.",
+   "start": "08:55",
+   "end": "15:25"
+  },
+  "829936": {
+   "name_on_list": "Saint John Paul ll C.E.S.",
+   "start": "08:20",
+   "end": "14:50",
+   "match_note": "printed with two lowercase Ls for the Roman numeral II"
+  },
+  "831724": {
+   "name_on_list": "St. Gabriel C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "832103": {
+   "name_on_list": "St. Mary's Catholic Secondary School",
+   "start": "09:00",
+   "end": "15:05"
+  },
+  "832375": {
+   "name_on_list": "St. Matthew C.E.S.",
+   "start": "08:50",
+   "end": "15:20"
+  },
+  "834440": {
+   "name_on_list": "St. Michael C.E.S.",
+   "start": "09:00",
+   "end": "15:30"
+  },
+  "836303": {
+   "name_on_list": "St. Nicholas C.E.S.",
+   "start": "09:15",
+   "end": "15:45"
+  },
+  "841331": {
+   "name_on_list": "St. Paul C.E.S.",
+   "start": "08:20",
+   "end": "14:50"
+  },
+  "845108": {
+   "name_on_list": "St. Peter C.E.S.",
+   "start": "08:30",
+   "end": "15:00"
+  },
+  "851213": {
+   "name_on_list": "St. Teresa C.E.S. (K)",
+   "start": "09:20",
+   "end": "15:50",
+   "match_note": "(K) read as Kitchener"
+  },
+  "851736": {
+   "name_on_list": "St. Teresa of Avila C.E.S.",
+   "start": "08:35",
+   "end": "15:05"
+  },
+  "856592": {
+   "name_on_list": "St. Timothy C.E.S.",
+   "start": "09:00",
+   "end": "15:30"
+  },
+  "858013": {
+   "name_on_list": "St. Vincent de Paul C.E.S.",
+   "start": "09:00",
+   "end": "15:30"
+  },
+  "866296": {
+   "name_on_list": "St. Boniface C.E.S.",
+   "start": "09:10",
+   "end": "15:40"
+  },
+  "866555": {
+   "name_on_list": "St. Clement C.E.S.",
+   "start": "08:50",
+   "end": "15:20"
+  }
+ }
+}

@@ -84,6 +84,19 @@ test.describe("without JavaScript", () => {
   });
 });
 
+// The browser's own smooth scroll used to add its last step after ours: thousands of pixels on a slow phone.
+test("a slow phone: a link straight to a letter lands on it", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  await page.goto("/board/b66052/#az-W");
+  const top = () => page.evaluate(() => Math.round(document.getElementById("az-W").getBoundingClientRect().top));
+  await expect.poll(top, { timeout: 20_000 }).toBeLessThan(250);
+  await page.waitForTimeout(2500); // past any smooth scroll
+  expect(await top()).toBeGreaterThan(-5);
+  expect(await top()).toBeLessThan(250);
+});
+
 // Long lists above the place get shorter while the browser is still scrolling to it.
 for (const to of ["/school/011517/#in-building", "/colleges-universities/#universities", "/postsecondary/intakes/#universities"]) {
   test("phones: a link to " + to + " lands there, and a reload keeps the reader's place", async ({ page }) => {

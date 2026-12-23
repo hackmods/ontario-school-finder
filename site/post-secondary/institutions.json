@@ -3212,6 +3212,7 @@
     "read": "2026-12-09"
    },
    "website": "https://carleton.ca/",
+   "kpi_page": {"url":"https://carleton.ca/about/wp-content/uploads/sites/120/2025/10/MCURES-KPI-2023-24.pdf","read":"2026-12-23","cohort":"2016","rate":70.9,"years":7,"read_by":"agent (first reader, 2026-12-23)","checked_by":"agent (second reader, 2026-12-23)"},
    "admissions_url": "https://admissions.carleton.ca/",
    "fees_url": "https://carleton.ca/studentaccounts/tuition-fees/fw-ug/f26w27-ug-ontario/",
    "fees_intl_url": "https://carleton.ca/studentaccounts/tuition-fees/fw-ug/f26w27-ug-international/",
@@ -4402,6 +4403,8 @@
     {
      "mcu": "University of Toronto Mississauga (formerly Erindale College)",
      "name": "University of Toronto Mississauga (formerly Erindale College)",
+     "short_name": "UTM",
+     "short_name_source": {"url":"https://www.utm.utoronto.ca/","read":"2026-12-23"},
      "kind": "campus",
      "partner_name": null,
      "affiliated": false,
@@ -4418,6 +4421,8 @@
     {
      "mcu": "University of Toronto Scarborough (formerly Scarborough College)",
      "name": "University of Toronto Scarborough (formerly Scarborough College)",
+     "short_name": "UTSC",
+     "short_name_source": {"url":"https://www.utsc.utoronto.ca/home/","read":"2026-12-23"},
      "kind": "campus",
      "partner_name": null,
      "affiliated": false,
@@ -4479,6 +4484,7 @@
     "read": "2026-12-09"
    },
    "website": "https://uwaterloo.ca/",
+   "kpi_page": {"url":"https://uwaterloo.ca/institutional-analysis-planning/key-performance-indicators-university-waterloo-2025","read":"2026-12-23","cohort":"2016","rate":87,"years":7,"read_by":"agent (first reader, 2026-12-23)","checked_by":"agent (second reader, 2026-12-23)"},
    "admissions_url": "https://uwaterloo.ca/future-students/admissions/how-to-apply",
    "fees_url": "https://uwaterloo.ca/future-students/financing/tuition",
    "fees_intl_url": null,
@@ -4609,6 +4615,7 @@
    "language": null,
    "language_source": null,
    "website": "https://www.uwindsor.ca/",
+   "kpi_page": {"url":"https://www.uwindsor.ca/institutional-analysis/sites/uwindsor.ca.institutional-analysis/files/mcu_kpis_windsor_2024-2025.pdf","read":"2026-12-23","cohort":"2016","rate":76.18,"years":7,"read_by":"agent (first reader, 2026-12-23)","checked_by":"agent (second reader, 2026-12-23)"},
    "admissions_url": "https://future.uwindsor.ca/apply-now",
    "fees_url": "https://www.uwindsor.ca/finance/788/fees-and-charges",
    "fees_intl_url": null,
@@ -4770,6 +4777,7 @@
     "read": "2026-12-09"
    },
    "website": "https://www.wlu.ca/",
+   "kpi_page": {"url":"https://www.wlu.ca/about/public-accountability/assets/documents/kpis-graduation.xlsx","read":"2026-12-23","cohort":"2015","rate":74.4,"years":7,"read_by":"agent (first reader, 2026-12-23)","checked_by":"agent (second reader, 2026-12-23)"},
    "admissions_url": "https://www.wlu.ca/future-students/undergraduate/admissions/index.html",
    "fees_url": "https://students.wlu.ca/finances/tuition-and-fees/fees-breakdown/tuition-fees.html",
    "fees_intl_url": null,
