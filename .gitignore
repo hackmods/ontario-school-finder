@@ -22,3 +22,6 @@ site/i18n/missing-fr.txt
 # address search index, built from the National Address Register by scripts/address-index.mjs
 site/addresses/
 site/addresses.building/
+
+# the last published archives, kept by scripts/publish.sh for scripts/rollback.sh
+releases/

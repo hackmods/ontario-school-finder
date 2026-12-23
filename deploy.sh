@@ -18,7 +18,9 @@ rm -f deploy.tar site.tar.gz site.tar.xz
 tar -cf deploy.tar captain-definition Dockerfile deploy/nginx.conf deploy/security-headers.conf site.tar.xz
 ls -lh deploy.tar
 caprover deploy -n "$MACHINE" -a "$APP" -t ./deploy.tar
-rm -f deploy.tar site.tar.xz
+# keep what was sent, so scripts/rollback.sh can put it back; publish.sh names it once the live site shows it
+mkdir -p releases && mv -f deploy.tar releases/pending.tar
+rm -f site.tar.xz
 # caprover can exit 0 even when it deployed nothing (an expired sign-in, an upload refused): check the live
 # build instead of trusting the exit code
 BUILT=$(sed -n 's/.*"built": *"\([^"]*\)".*/\1/p' site/dist/build.json)

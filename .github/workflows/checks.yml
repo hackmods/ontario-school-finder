@@ -1,0 +1,38 @@
+# On every pull request and every change to main: the tests that need no built data, about 3 minutes.
+# The full check (./check.sh: the data, all 26,000 pages and the browser tests) still runs on the owner's machine before a
+# release, because the built data isn't in the repository. This one catches a broken rule, missing French or a bad file early.
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Every text has French
+        run: node scripts/i18n-coverage.mjs
+      - name: Scripts and data files can be read
+        run: |
+          git ls-files '*.js' '*.mjs' ':!site/static/vendor' ':!site/static/lib' | while read -r f; do node --check "$f" || exit 1; done
+          git ls-files '*.json' | while read -r f; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8").replace(/^\uFEFF/, ""))' "$f" || { echo "$f"; exit 1; }; done
+          git ls-files '*.sh' | while read -r f; do bash -n "$f" || exit 1; done
+      - run: pip install -r requirements.txt
+      - name: Python tests that need no built data
+        run: python -m pytest -q pipeline/tests

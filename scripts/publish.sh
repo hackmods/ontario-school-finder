@@ -33,6 +33,13 @@ if [ "$live" != "$want" ]; then
   exit 1
 fi
 echo "Published. Contact address on the site: ${CONTACT_EMAIL:-none}"
+# keep the last three releases (about 150 MB each) for scripts/rollback.sh
+stamp="$(printf '%s' "$want" | sed -n 's/.*"built": *"\([^"]*\)".*/\1/p' | tr ':' '-')"
+if [ -f releases/pending.tar ] && [ -n "$stamp" ]; then
+  mv -f releases/pending.tar "releases/$stamp.tar"
+  ls -1 releases/20*.tar | sort -r | tail -n +4 | while read -r old; do rm -f "$old"; done
+  echo "Kept as releases/$stamp.tar (bash scripts/rollback.sh lists what you can go back to)."
+fi
 case "${INDEXNOW:-new}" in
   off) echo "IndexNow skipped." ;;
   all) node scripts/indexnow.mjs --all || echo "IndexNow failed (the site is published; run it again later)." ;;

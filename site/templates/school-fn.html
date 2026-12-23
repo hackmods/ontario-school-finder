@@ -30,7 +30,7 @@
         {% if address_line %}<p class="muted" style="margin:0">{{ address_line }}</p>{% endif %}
       </div>
       <div class="head-actions">
-        <button class="btn" type="button" data-compare-toggle="{{ s.bsid }}" data-compare-name="{{ s.name }}" aria-pressed="false">{{ icon("plus") }}<span>{{ _("Compare") }}</span></button>
+        <button class="btn" type="button" data-early data-compare-toggle="{{ s.bsid }}" data-compare-name="{{ s.name }}" aria-pressed="false">{{ icon("plus") }}<span>{{ _("Compare") }}</span></button>
         {% if s.website %}<a class="btn btn-primary" href="{{ s.website }}" rel="noopener">{{ icon("globe") }}{{ _("School website") }}</a>{% endif %}
       </div>
     </div>
