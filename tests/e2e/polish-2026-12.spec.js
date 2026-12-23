@@ -176,8 +176,9 @@ test.describe("D10: search map", () => {
   test("a search for niagara opens on the peninsula and offers the far name matches", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/search/?q=niagara");
-    // the first result is Niagara Street Junior PS in Toronto: kept first, but not in the opening view
-    await expect(page.locator(".row-link").first()).toContainText("Toronto");
+    await expect(page.locator("[data-ps-named] a")).toHaveText([/Niagara College/]); // the college comes above the schools
+    // the first school is Niagara Street Junior PS in Toronto: kept first, but not in the opening view
+    await expect(page.locator(".results-list .row-link").first()).toContainText("Toronto");
     await page.locator('[data-map="results"]').scrollIntoViewIfNeeded();
     await page.locator('[data-map="results"] .maplibregl-canvas').waitFor({ state: "visible", timeout: 30_000 });
     const more = page.locator("[data-map-all]");
