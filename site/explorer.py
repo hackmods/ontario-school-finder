@@ -274,6 +274,7 @@ def render(site, output_dir=None):
         (_("I’m finishing high school"), _("Pick programs, then work back from their deadlines."), [
             (_("After high school"), "/guides/after-high-school/"), (_("Application dates"), HUB + "dates/"), (_("Costs and aid planner"), HUB + "costs/")]),
         (_("I’m going back to school"), _("Ask each school how it admits mature students. The rules can differ from those for high school students."), [
+            (_("High school courses online, or as an adult"), "/guides/common-questions/#adults"),
             (_("Part-time college programs"), search + "?q=part+time"), (_("Short courses and other ways to study"), ps_paths.OTHER), (_("Costs and aid planner"), HUB + "costs/")]),
         (_("I want to transfer"), _("Ask for a credit decision in writing before you pay a deposit."), [
             (_("Transfer and admissions"), partner_routes.PATH), (_("Compare options"), HUB + "compare/"), (_("Universities by field of study"), UNIVERSITIES)]),

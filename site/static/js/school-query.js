@@ -56,7 +56,7 @@ const SAYS = phrases([
   ["out of area|out of boundary|out of zone|out of district|out of catchment|cross boundary|optional attendance|school of choice|change school|change schools|changing schools|switch school|switch schools|transfer|transfers|transfer school|transfer schools|school transfer|hors secteur|hors zone|changer decole|changement decole|transfert", { topic: "move" }],
   ["admission committee|admissions committee|comite dadmission|comites dadmission|who can attend|who can enrol|who can enroll|who can go|non catholic|non catholics|not catholic|baptism|baptismal certificate|baptized|baptised|french language rights|french rights|rights holder|rights holders|non catholique|non catholiques|bapteme|certificat de bapteme|ayant droit|ayants droit|qui peut sinscrire", { topic: "enrol" }],
   // subjects of /guides/common-questions/. keep: the words stay in the search as well, because schools are named with them
-  ["homeschool|homeschools|homeschooling|homeschooled|homeschooler|homeschoolers|home schooling|home schooled|home education|unschooling|ecole a la maison|lecole a la maison|lenseignement a la maison|linstruction a la maison|ecole maison|scolarite a la maison|enseignement a la maison|enseignement a domicile|instruction a la maison|instruction en famille|scolarisation a la maison", { topic: "home" }],
+  ["homeschool|homeschools|homeschooling|homeschooled|homeschooler|homeschoolers|home schooling|home schooled|home education|unschooling|ecole a la maison|ecole maison|scolarite a la maison|enseignement a la maison|enseignement a domicile|instruction a la maison|instruction en famille|scolarisation a la maison", { topic: "home" }],
   ["home school|home schools", { topic: ["home", "area"] }], // also what boards call the school your address gives you
   ["tutor|tutors|tutoring|free tutoring|homework|homework help|math help|math tutor|math tutoring|reading help|mathify|eureka|sos devoirs|tutorat|tuteur|tutrice|tuteurs|devoirs|aide aux devoirs|aide en math|aide en maths|aide en mathematiques|aide en lecture", { topic: "tutor" }],
   ["summer school|summer schools|summer course|summer courses|summer class|summer classes|summer credit|summer credits|night school|night schools|night class|night classes|night course|night courses|evening school|evening class|evening classes|evening course|evening courses|credit recovery|ecole dete|ecoles dete|cours dete|credit dete|credits dete|ecole du soir|ecole de soir|cours du soir|cours de soir|rattrapage|recuperation de credits", { topic: "summer" }],
@@ -69,6 +69,8 @@ const SAYS = phrases([
   ["vaccine|vaccines|vaccination|vaccinations|vaccinated|vaccine exemption|vaccine exemptions|vaccination record|vaccination records|immunization|immunizations|immunized|immunization record|immunization records|immunisation|dossier dimmunisation|carnet dimmunisation|shots|vaccin|vaccins|vacciner|carnet de vaccination|exemption de vaccination|exemption vaccinale", { topic: "vaccines" }],
   ["first nation|first nations|first nation school|first nation schools|first nations schools|indigenous|indigenous schools|premieres nations|premiere nation|autochtone|autochtones", { topic: "fn" }],
 ]);
+// "l'uniforme scolaire" comes as "luniforme scolaire": looked up without its article too
+const lookUp = (p) => SAYS.get(p) || (/^[ld][aeiouh]\w{4}/.test(p) ? SAYS.get(p.slice(1)) : undefined);
 const LONGEST = 6;
 // the subjects of that guide: their short words ("lunch", "shots", "tutor") are one letter from people's names and other words
 const COMMON = new Set(["home", "tutor", "summer", "adult", "meals", "uniform", "vaccines"]);
@@ -151,7 +153,7 @@ export function readQuery(q, boards) {
   const words = named.rest, rest = [], says = {}, topics = [];
   for (let i = 0; i < words.length;) {
     let n = Math.min(LONGEST, words.length - i), hit;
-    for (; n > 0; n--) if ((hit = SAYS.get(words.slice(i, i + n).join(" ")))) break;
+    for (; n > 0; n--) if ((hit = lookUp(words.slice(i, i + n).join(" ")))) break;
     if (hit?.topic) {
       for (const k of [].concat(hit.topic)) if (!topics.includes(k)) topics.push(k);
       if (hit.keep) rest.push(...words.slice(i, i + n)), (says.both = true);

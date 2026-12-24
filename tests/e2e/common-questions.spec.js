@@ -28,7 +28,7 @@ const ASKED = [
   ["homeschooling", "homeschooling"], ["how do i homeschool my child", "homeschooling"], ["home school", "homeschooling"], ["tutoring", "tutoring"], ["homework help", "tutoring"],
   ["summer school", "summer"], ["night school", "summer"], ["ged", "adults"], ["high school diploma", "adults"], ["lunch program", "meals"], ["school uniforms", "meals"], ["dress code", "meals"],
   ["vaccines", "vaccines"], ["immunization records", "vaccines"], ["free homework help", "tutoring"], ["nutrition program", "meals"], ["continuing education", "summer"], ["tutering", "tutoring"], ["vacines", "vaccines"]];
-const DEMANDES = [["école à la maison", "homeschooling"], ["faire l’école à la maison", "homeschooling"], ["DESO", "adults"], ["finir mon secondaire", "adults"], ["école secondaire en ligne", "adults"], ["aide aux devoirs gratuite", "tutoring"], ["cours de soir", "summer"], ["programme d’alimentation saine", "meals"], ["dossier d’immunisation", "vaccines"], ["aide aux devoirs", "tutoring"], ["cours d'été", "summer"], ["cours du soir", "summer"], ["petit déjeuner", "meals"], ["code vestimentaire", "meals"], ["vaccins", "vaccines"], ["uniforme", "meals"]];
+const DEMANDES = [["école à la maison", "homeschooling"], ["faire l’école à la maison", "homeschooling"], ["DESO", "adults"], ["l’uniforme scolaire", "meals"], ["l’école d’été", "summer"], ["finir mon secondaire", "adults"], ["école secondaire en ligne", "adults"], ["aide aux devoirs gratuite", "tutoring"], ["cours de soir", "summer"], ["programme d’alimentation saine", "meals"], ["dossier d’immunisation", "vaccines"], ["aide aux devoirs", "tutoring"], ["cours d'été", "summer"], ["cours du soir", "summer"], ["petit déjeuner", "meals"], ["code vestimentaire", "meals"], ["vaccins", "vaccines"], ["uniforme", "meals"]];
 for (const [prefix, list] of [["", ASKED], ["/fr", DEMANDES]])
   test(`everyday questions reach the right part of the guide ${prefix || "/en"}`, async ({ page }) => {
     for (const [q, at] of list) {
@@ -86,7 +86,10 @@ test("beside a subject, ordinary words are left as they were typed", async ({ pa
 
 test("a First Nation school named after a subject is still offered while typing", async ({ page }) => {
   await page.goto("/");
-  await page.locator("main input[type=search]").first().fill("Wahsa Distance Education Centre");
+  const box = page.locator("main input[type=search]").first();
+  await box.fill("Wahsa Distance Education Centre");
   await expect(page.locator(`[role=option][href="${GUIDE}#adults"]`)).toBeVisible();
+  await expect(page.locator("[role=option]", { hasText: "First Nation" })).toBeVisible();
+  await box.fill("Dennis Franklin Cromarty High School");
   await expect(page.locator("[role=option]", { hasText: "First Nation" })).toBeVisible();
 });

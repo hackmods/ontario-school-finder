@@ -239,11 +239,13 @@ export function mended(rows, boards, q) {
   if (!better) return null;
   const found = searchAll(rows, boards, better), was = readQuery(q, boards), now = found.read;
   // Beside a subject the words were understood ("how many vaccines"): one is put right only into a place, a board, a kind of
-  // school or a longer name ("bell times westdle"), never into any short name close to it ("how mary vaccines").
+  // school, a longer name ("bell times westdle"), or a name whose other words were right ("bell times anna mcrea"); never into
+  // any short name close to it ("how mary vaccines").
   const more = found.town || now?.boards.length > was.boards.length || now?.topics.length > was.topics.length || KINDS.some((k) => now?.[k] && !was[k]);
   if (was.topics.length && !more) {
-    const typed = new Set(norm(q).split(" "));
-    if (norm(better).split(" ").some((w) => !typed.has(w) && w.length < 7)) return null;
+    const typed = new Set(norm(q).split(" ")), put = norm(better).split(" ");
+    const beside = found.allSchools.length > 0 && was.rest.some((w) => put.includes(w));
+    if (!beside && put.some((w) => !typed.has(w) && w.length < 7)) return null;
   }
   return found.allSchools.length || found.read?.topics.length ? better : null;
 }
@@ -339,7 +341,9 @@ class Combobox {
     if (byPhone) Object.assign(res, { schools: byPhone, allSchools: byPhone, total: byPhone.length });
     // no name fits: a career or a program may ("plumber"), and only then is the spelling put right
     let study = {};
-    const nothing = () => res.kind === "text" && !res.allSchools.length && !res.boards.length && (!res.read?.any || res.read.rest.length > 0) && !byPhone && !codeIn(q) && q.length > 1;
+    // a First Nation school's whole name may hold a subject or a level too: "Wahsa Distance Education Centre", "... High School"
+    const fnRes = this.mode === "compare" || (res.read?.any && !res.read.rest.length) ? null : searchAll(rows.filter((r) => !inDefaultSearch(r)), null, q, { limit: 1, plain: true });
+    const nothing = () => !fnRes?.allSchools?.length && res.kind === "text" && !res.allSchools.length && !res.boards.length && (!res.read?.any || res.read.rest.length > 0) && !byPhone && !codeIn(q) && q.length > 1;
     if (nothing() && !addr.length && !looksLikeAddress(q) && !(this.mode !== "compare" && this.ps?.length && Object.values(searchPostSecondary(this.ps, q)).some((x) => x === true || x.length))) {
       if (this.mode !== "compare") study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => ({}));
       if (this.input.value.trim() !== q) return;
@@ -347,8 +351,6 @@ class Combobox {
       const better = exact ? null : mended(pool, this.mode === "compare" ? null : boards, q);
       if (better) [asked, res, study] = [better, searchAll(pool, this.mode === "compare" ? null : boards, better, { limit: 7 }), {}];
     }
-    const named = !res.read?.any || res.read.both; // "Wahsa Distance Education Centre" is a school's name as well as a subject
-    const fnRes = this.mode === "compare" || !named ? null : searchAll(rows.filter((r) => !inDefaultSearch(r)), null, q, { limit: 1, plain: !!res.read?.both });
     const fnTotal = !fnRes ? 0 : fnRes.kind === "text" ? fnRes.total || 0 : fnRes.schools.length;
     this.emit("osf:results", { q, kind: res.kind, fsa: res.fsa, schools: res.kind === "text" ? res.allSchools.filter((r) => Object.entries(res.filters).every(([k, v]) => FILTERS[k](r, v))) : res.schools });
     const items = [];

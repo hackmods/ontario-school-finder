@@ -22,7 +22,7 @@ for (const [path, box, typed, right, found] of [
 test("private schools are found by postal code, or by its first three characters", async ({ page }) => {
   await page.goto("/private-schools/");
   await page.locator("#prf").fill("L5B");
-  await expect(shown(page).first()).toContainText("Beacon House"); // the list follows the typing a moment later
+  await expect(shown(page).first()).toContainText("Northbridge Collegiate"); // the list follows the typing a moment later
   const area = await shown(page).count();
   expect(area).toBeGreaterThan(2);
   for (const code of ["L5B 9Z9", "l5b9z9"]) { // no school has this code: the area's are shown, and the page says so
@@ -70,6 +70,9 @@ test("one correction at a time, and none beside an empty list", async ({ page })
   await page.goto("/search/?q=" + encodeURIComponent("brook university"));
   await expect(page.locator("[data-ps-named] a").first()).toHaveAttribute("href", "/university/brock-university/");
   await expect(page.locator("[data-results]")).not.toContainText("book university");
+  await page.goto("/search/?q=" + encodeURIComponent("carlton engineering")); // the same correction for the university and its programs: both show
+  await expect(page.locator("[data-ps-named] a").first()).toHaveAttribute("href", "/university/carleton-university/");
+  await expect(page.locator('[data-results] a[href*="/postsecondary/universities/programs/"]').first()).toBeVisible();
   await page.goto("/postsecondary/universities/programs/?q=" + encodeURIComponent("carlton university dentistry"));
   await expect(page.locator("main")).toContainText("No listed program matches that.");
   await expect(page.locator("main")).not.toContainText("Showing results for");

@@ -512,13 +512,18 @@ async function run() {
   let study, fixed = null;
   if (res.kind === "text" && !res.allSchools.length && (!res.read?.any || res.read.rest.length) && !plain) {
     if (!res.read?.any) study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => null);
-    const asTyped = () => study && Object.fromEntries(Object.entries(study).map(([k, x]) => [k, x?.fixed ? undefined : x]));
+    const only = (keep) => study && Object.fromEntries(Object.entries(study).map(([k, x]) => [k, !x?.fixed ? x : keep(x)]));
     // the words name a college or university: they are spelled right, so nothing is respelled ("mcmaster" isn't "master")
-    if (named) study = asTyped();
+    if (named) study = only(() => undefined);
     const exact = named || (study && Object.values(study).some((x) => x?.topical?.length && !x.fixed));
     fixed = exact ? null : mended(rows, boards, q);
     if (fixed) [res, study] = [searchAll(rows, boards, fixed, { limit: 5000 }), null];
-    else if (!exact && !res.read?.any && (fixed = (await collegesNamed(true, false, true).catch(() => 0)) || null)) [named, study] = [1, asTyped()]; // one correction on the page, not two
+    else if (!exact && !res.read?.any && (fixed = (await collegesNamed(true, false, true).catch(() => 0)) || null)) {
+      // one correction on the page: programs found by the same one stay ("carleton engineering"), others go ("book university" beside Brock)
+      const typed = norm(q).split(" "), put = norm(fixed).split(" ").filter((w) => !typed.includes(w));
+      named = 1;
+      study = only((x) => put.every((w) => x.fixed.split(" ").includes(w)) ? ((fixed = x.fixed), { ...x, fixed: undefined }) : undefined);
+    }
   }
   if (res.kind === "postal" && params.get("near") === "1") return postalNear(res.postal);
   let top = "";
