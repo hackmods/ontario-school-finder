@@ -254,7 +254,7 @@ export function schoolNamed(schools, rows) {
     const [key, school] = keys.find(([k]) => q.includes(` ${k} `)) || [];
     return school && { school, rest: q.replace(` ${key} `, " ").trim() };
   };
-  const words = new Map([...keys.flatMap(([key]) => key.split(" ")).filter((w) => w.length > 3 && !KIND.test(w)), "university", "universite", "college", "polytechnic"].map((w) => [w, 0]));
+  const words = new Map([...keys.flatMap(([key]) => key.split(" ")).filter((w) => w.length > 3 && !KIND.test(w)), "university", "universite", "college", "polytechnic", ...[...places].flatMap((p) => p.split(" ")).filter((w) => w.length > 3)].map((w) => [w, 0]));
   // the query with the words of the schools' names put right, or null: "univeristy of tornto"
   find.mend = (query) => {
     const typed = norm(query).split(" ").filter(Boolean);

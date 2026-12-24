@@ -60,6 +60,30 @@ test.describe("phones", () => {
     await expect(page.locator("#schools li[data-filter-item]:visible").first()).toContainText("York Mills");
   });
 
+  // the script that shortens lists used to hide the matches when it loaded after the words were typed: "Showing 1 of 423", and none shown
+  test("a filter used before the page finished loading still shows its matches", async ({ page }) => {
+    await page.route("**/phone-fold.js*", async (route) => { await new Promise((done) => setTimeout(done, 1500)); await route.continue(); });
+    for (const [path, box, words, row, name] of [
+      ["/city/toronto/", "#schools [data-filter-input]", "york mills", "#schools li[data-filter-item]", "York Mills"],
+      ["/board/b66052/", "[data-filter-text]", "york mills", "#schools li[data-level]", "York Mills"],
+      ["/postsecondary/supports/", "#resource-search", "windsor", ".student-row", "Windsor"],
+    ]) {
+      const loaded = page.waitForResponse("**/phone-fold.js*");
+      await page.goto(path, { waitUntil: "commit" });
+      await page.locator(box).fill(words);
+      await loaded;
+      await page.waitForTimeout(300);
+      await expect(page.locator(`${row}:visible`).first(), path).toContainText(name);
+    }
+  });
+
+  test("words in the address filter the whole list", async ({ page }) => {
+    await page.goto("/city/toronto/?q=york+mills");
+    await expect(page.locator("#schools li[data-filter-item]:visible").first()).toContainText("York Mills");
+    await page.reload();
+    await expect(page.locator("#schools li[data-filter-item]:visible").first()).toContainText("York Mills");
+  });
+
   test("a link to a source opens the folded sources", async ({ page }) => {
     await page.goto("/school/456110/");
     await expect(page.locator("#sources h2 button")).toHaveAttribute("aria-expanded", "false");

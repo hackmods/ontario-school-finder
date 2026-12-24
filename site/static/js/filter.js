@@ -109,7 +109,11 @@ for (const root of document.querySelectorAll("[data-filter]")) {
     g.mq.addEventListener("change", apply);
   }
   root.addEventListener("sorted", apply); // sort.js reorders rows: the cap follows the new order
-  if (!input.value) input.value = new URLSearchParams(location.search).get("q") || ""; // from the site search
+  const asked = !input.value && new URLSearchParams(location.search).get("q"); // from the site search
+  if (asked) {
+    input.value = asked;
+    input.dispatchEvent(new Event("input", { bubbles: true })); // phone-fold.js opens its shortened lists on this
+  }
   if (input.value || limited.length) apply(); // text typed before the script loaded, or restored by the browser; caps
   for (const g of chipGroups) earlyPress(g)?.click();
 }

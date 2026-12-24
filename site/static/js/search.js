@@ -17,23 +17,33 @@ const POSTAL_RE = /^[a-z]\d[a-z]\d[a-z]\d$/;
 
 // Colleges and universities for the search box: every word typed starts a word of the name (or its French or legal
 // name), or the words name a place with a campus. Words like "college" alone match nothing (the list page is offered).
-const PS_GENERIC = new Set(["college", "colleges", "university", "universities", "universite", "universites", "of", "the", "de", "l", "campus", "polytechnic", "in", "near", "a", "au", "and", "et"]);
+const PS_GENERIC = new Set(["college", "colleges", "university", "universities", "universite", "universites", "of", "the", "de", "l", "campus", "polytechnic", "in", "near", "around", "at", "by", "for", "to", "a", "au", "en", "pour", "and", "et", "des", "les", "all", "list", "best", "top", "which", "what", "downtown", "city", "tous", "toutes", "liste", "meilleurs", "meilleures"]);
 export function searchPostSecondary(list, q) {
   const words = norm(q).split(/[^a-z0-9]+/).filter(Boolean);
-  const real = words.filter((w) => !PS_GENERIC.has(w));
+  let real = words.filter((w) => !PS_GENERIC.has(w));
   if (!words.length || norm(q).length < 3) return { names: [], places: [], campuses: [], generic: false };
-  // "colleges in ontario"; "ontario tech" is a name
-  if (!real.length || (words.length > 1 && real.every((w) => w === "ontario"))) return { names: [], places: [], campuses: [], generic: true };
+  // "colleges in ontario", "which university": no name at all. "ontario tech" is one.
+  const says = (kind) => words.some((w) => w.startsWith(kind)), plural = words.some((w) => /^(colleges|universit(ies|es))$/.test(w));
+  if (!real.length || (words.length > 1 && real.every((w) => w === "ontario"))) return { names: [], places: [], campuses: [], generic: plural || says("college") || says("universit") || real.length > 0, bare: true };
+  // "colleges in ottawa ontario"
+  if (plural && real.includes("ontario")) real = real.filter((w) => w !== "ontario");
   const starts = (text) => { const ws = norm(text).split(/[^a-z0-9]+/); return real.every((w) => ws.some((x) => x.startsWith(w))); };
   const qn = real.join(" ");
   const hit = (x) => x && (starts(x) || norm(x).includes(qn));
-  const isPlace = (r) => (r.p || []).some((p) => norm(p).split(/[^a-z0-9]+/).filter(Boolean).join(" ") === qn);
+  // where the town stands in its list of campuses, its main one first; -1 when it isn't there. "scarboro" is Scarborough.
+  const inTown = (r) => (r.p || []).findIndex((p) => { const at = norm(p).split(/[^a-z0-9]+/).filter(Boolean).join(" "); return at === qn || (qn.length > 6 && at.startsWith(qn)); });
+  const isPlace = (r) => inTown(r) >= 0;
   // r.a holds legal and former names ("Queen's University at Kingston", "UOIT"): a match there that is only one of
   // the institution's towns is a place match, so "Kingston" keeps the schools first
   // the words may say which kind ("colleges in toronto" isn't the University of Toronto), when there is one of that kind
-  const says = (kind) => words.some((w) => w.startsWith(kind)), kind = says("college") === says("universit") ? null : says("college") ? "c" : "u";
-  const all = list.filter((r) => [r.n, r.nf].some(hit) || (hit(r.a) && !isPlace(r))), there = list.filter((r) => !all.includes(r) && isPlace(r));
-  const some = kind && [...all, ...there].some((r) => r.t === kind), names = all.filter((r) => !some || r.t === kind), places = there.filter((r) => !some || r.t === kind);
+  const kind = says("college") === says("universit") ? null : says("college") ? "c" : "u";
+  let names = list.filter((r) => [r.n, r.nf].some(hit) || (hit(r.a) && !isPlace(r))), places = list.filter((r) => !names.includes(r) && isPlace(r)).sort((a, b) => inTown(a) - inTown(b));
+  if (kind && [...names, ...places].some((r) => r.t === kind)) {
+    // "windsor college": St. Clair College is there; the University of Windsor comes after it
+    const others = plural || words.some((w) => /^(in|near|around|at|a|au)$/.test(w)) || names.some((r) => r.t === kind) ? [] : names;
+    names = names.filter((r) => r.t === kind);
+    places = [...places.filter((r) => r.t === kind), ...others];
+  }
   const exact = (r) => [r.n, r.nf, ...(r.a || "").split(" · ")].some((x) => x && norm(x) === norm(q)); // "u of t" is one of them
   names.sort((x, y) => exact(y) - exact(x));
   // r.u: a university's affiliated colleges ("Huron University College"), each a result of its own. Many schools share
@@ -42,18 +52,22 @@ export function searchPostSecondary(list, q) {
   const own = list.flatMap((r) => (r.sc || []).filter(([short]) => starts(short)).map(([short, name]) => ({ r, name: `${name} (${short})`, own: true })));
   const campuses = [...own, ...list.flatMap((r) => (r.u || []).filter(starts).map((name) => ({ r, name })))];
   return { names, places, campuses, campusFirst: own.length > 0 || (campuses.length > 0 && words.length > real.length),
-    generic: names.length + places.length > 0 && words.some((w) => /^(colleges|universit(ies|es))$/.test(w)) }; // more than one: the list of all of them helps too
+    kind, generic: plural, rest: names.length ? undefined : qn }; // more than one: the list of all of them helps too, or answers it when none is in that town
 }
 
+/** Is it about colleges and universities whatever else it says ("best colleges in ontario")? */
+export const ASKS_COLLEGES = /\b(colleges|universities|universites)\b/;
+
 /** The colleges and universities the words mean, the same for the box and the results page: searchPostSecondary's answer; else a college's
-    name among other words ("mcmaster nursing", with `rest`: "nursing"); else, with `mend`, the same for the words put right (`fixed`). */
+    name among other words ("mcmaster nursing", with `rest`: "nursing"); else the same for the words put right (`fixed`), with `mend` or
+    when the words ask for colleges ("colleges in hamiltn"). */
 export async function findColleges(list, q, mend = false) {
-  const out = searchPostSecondary(list, q), any = (x) => x.names.length + x.campuses.length + x.places.length > 0 || x.generic;
-  if (any(out) || !list.length || norm(q).length < 3) return out;
+  const out = searchPostSecondary(list, q), any = (x) => x.names.length + x.campuses.length + x.places.length > 0;
+  if (any(out) || out.bare || !list.length || norm(q).length < 3) return out;
   const find = (await import("./ps-query.js")).collegeNamed(list);
   const named = (words) => { const hit = find(words); return hit ? { ...out, names: [hit.school.r], rest: hit.rest } : null; };
-  const fixed = mend ? find.mend(q) : null;
-  const again = fixed ? named(fixed) || searchPostSecondary(list, fixed) : named(q);
+  const typed = named(q), fixed = typed || !(mend || out.generic) ? null : find.mend(q);
+  const again = typed || (fixed && (named(fixed) || searchPostSecondary(list, fixed)));
   return again && any(again) ? { ...again, fixed } : out;
 }
 
@@ -185,7 +199,7 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   const tokens = qn.split(" ").filter(Boolean);
   const inFull = rows.some((r) => ` ${r._n}`.includes(` ${qn}`)); // the words as typed are in a school's name
   let read = plain ? null : readQuery(q, boards);
-  if (read?.orName && inFull) read = readQuery(q); // "Renfrew County Adult Day School" is a school, not the county's boards
+  if (read && /\b(region|county)\b/.test(qn)) read = region(rows, q, read, inFull);
   // "ottawa school board": only the Catholic board has just the town's name, and no one said Catholic. The town and all its
   // boards answer that, not one of them.
   // So do "french school board toronto" and "conseil scolaire de Toronto", when the board with that name is an English one.
@@ -195,6 +209,7 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
     const loose = readQuery(q);
     const named = loose.rest.filter((w) => !/^(boards?|conseils?)$/.test(w));
     if (named.length && rows.some((r) => r._c === named.join(" "))) read = { ...loose, rest: named, kept: named, topics: [...new Set([...loose.topics, "board"])] };
+    else if (read.slip) read = loose; // "sudburu school board": the town is put right first, and then it has more boards than that one
   }
   // "wat school is near me": a word that is no school's and no place's says nothing beside "near me"
   if (read?.near && read.rest.length && !rows.some((r) => r._c === read.rest.join(" ") || read.rest.every((w) => ` ${r._n} `.includes(` ${w} `)))) read.rest = read.kept = [];
@@ -223,7 +238,7 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   if (read.boards.length) out.boards = read.boards;
   const named = new Set(read.boards.map((b) => b.n));
   const byName = (read.byName = read.rest.length > 0 && !isPlace);
-  out.narrow = (r) => (!named.size || named.has(r.b)) && (!read.gta || !!r.gta) && (!read.catholic || byName || /catholic/.test(r.sys));
+  out.narrow = (r) => (!named.size || named.has(r.b)) && (!read.towns || read.towns.has(r._c)) && (!read.gta || !!r.gta) && (!read.catholic || byName || /catholic/.test(r.sys));
   const pool = rows.filter(out.narrow);
   if (!read.rest.length) {
     // only a guide or "near me": no list of every school in Ontario
@@ -247,6 +262,24 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
     else out.missing.push(k);
   }
   return done(out.allSchools);
+}
+
+/** What "region" or "county" means beside the other words: the area's boards, unless the words are a school's name or another town's. */
+function region(rows, q, read, inFull) {
+  const loose = readQuery(q);
+  if (inFull && (read.orName || !read.region)) return loose; // "Renfrew County Adult Day School" is a school, not the county's boards
+  if (!read.region && read.boards.length) return read; // "conseil scolaire de la région de Durham"
+  const isTown = (words) => words.length > 0 && rows.some((r) => r._c === words.join(" "));
+  const bare = loose.rest.filter((w) => !/^(region|county)$/.test(w));
+  // "thunder bay region", "north york region": a town, and no board has that name. Not a county: Perth and Wellington are towns elsewhere.
+  if (isTown(bare) && !/\bcounty\b/.test(norm(q)) && (!read.region || read.rest.length)) return { ...loose, rest: bare, kept: bare };
+  if (!read.region) return read;
+  const theirs = new Set(read.boards.map((b) => b.n)), there = rows.filter((r) => theirs.has(r.b)), words = read.rest;
+  if (isTown(words) && !there.some((r) => r._c === words.join(" "))) return { ...read, boards: [], region: false }; // "hamilton niagara region"
+  if (words.length && !there.some((r) => words.every((w) => ` ${r._n} ${r._a} ${r._c}`.includes(` ${w}`)))) return loose; // "durham region nursing"
+  // "york region french schools": other boards run those. The English ones say which towns the region has.
+  if (read.lang === "F") return { ...read, boards: [], region: false, towns: new Set(there.map((r) => r._c)) };
+  return read;
 }
 
 /** Do the words beside a postal code only say a kind of school or a town ("high schools", "Ottawa, ON")? Then the code says where. */
@@ -379,10 +412,12 @@ class Combobox {
     // no name fits: a career or a program may ("plumber"), and only then is the spelling put right
     let study = {}, college = null;
     const nothing = () => !fnTotal && res.kind === "text" && !res.allSchools.length && !res.boards.length && (!res.read?.any || res.read.rest.length > 0) && !byPhone && !code && q.length > 1;
-    if (nothing() && !addr.length && !looksLikeAddress(q) && !(this.mode !== "compare" && this.ps?.length && Object.values(searchPostSecondary(this.ps, q)).some((x) => x === true || x.length))) {
-      const colleges = (mend) => (this.ps?.length && !res.read?.any ? findColleges(this.ps, q, mend).then((x) => (x.names.length || x.fixed ? x : null)).catch(() => null) : null);
+    const asks = ASKS_COLLEGES.test(norm(q)), listed = (x) => x.names.length + x.campuses.length + x.places.length > 0 || x.bare;
+    if (nothing() && !addr.length && !looksLikeAddress(q) && !(this.mode !== "compare" && this.ps?.length && listed(searchPostSecondary(this.ps, q)))) {
+      const colleges = (mend) => (this.ps?.length && (asks || !res.read?.any) ? findColleges(this.ps, q, mend).then((x) => (x.names.length || x.fixed ? x : null)).catch(() => null) : null);
       if (this.mode !== "compare") [study, college] = await Promise.all([import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => ({})), colleges(false)]);
-      if (college) study = (await import("./ps-query.js")).besideName(study, q, college.rest); // "mcmaster nursing": spelled right
+      if (college?.fixed) ({ study, fixed: asked } = (await import("./ps-query.js")).sameCorrection(study, q, college.fixed)); // "colleges in hamiltn"
+      else if (college) study = (await import("./ps-query.js")).besideName(study, q, college.rest); // "mcmaster nursing": spelled right
       if (this.input.value.trim() !== q) return;
       const exact = college || Object.values(study).some((x) => x?.topical?.length && !x.fixed);
       const better = exact ? null : mended(rows, this.mode === "compare" ? null : boards, q);
@@ -420,7 +455,7 @@ class Combobox {
     }
     // Colleges and universities, in their own group: above the schools when the words name one ("McMaster"),
     // below them when they only match a town ("Kingston"), so the first schools stay where they were
-    const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length && !res.read?.any ? college || searchPostSecondary(this.ps, asked) : null;
+    const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length && (asks || !res.read?.any) ? college || searchPostSecondary(this.ps, asked) : null;
     const addPs = () => {
       const fr = document.documentElement.lang.startsWith("fr");
       for (const r of [...ps.names, ...ps.campuses, ...ps.places].slice(0, 3)) {
@@ -435,7 +470,7 @@ class Combobox {
       }
       if (ps.generic) add("Colleges and universities", { href: u("/colleges-universities/"), icon: "school", t: t("All colleges and universities"), s: t("Ontario’s public colleges and universities, A to Z") });
     };
-    const psFirst = ps && (ps.names.length || ps.campusFirst || ps.generic);
+    const psFirst = ps && (ps.names.length || ps.campusFirst || ps.generic || (ps.kind && ps.places.length));
     if (psFirst) addPs();
     // "kindergarten" or a board's name fits thousands of schools or hundreds: the list of all of them says more than seven do
     const many = this.mode !== "compare" && res.read && !res.read.rest.length && !byPhone && !code;
@@ -454,9 +489,9 @@ class Combobox {
     }
     // nothing on the school side: a career page or a program ("nursing"), from the lists loaded above. Beside a guide or a college,
     // only what the words say as they are ("techniques d'éducation spécialisée")
-    const alone = !items.length;
-    if (alone || college || (res.read?.rest.length && !res.allSchools.length)) {
-      const { careers, programs, subjects, degrees } = Object.fromEntries(Object.entries(study).map(([k, x]) => [k, x?.fixed && !alone && !college ? undefined : x]));
+    const alone = !items.length, beside = college || ps?.generic; // "nursing colleges": the list of colleges, and what they teach
+    if (alone || beside || (res.read?.rest.length && !res.allSchools.length)) {
+      const { careers, programs, subjects, degrees } = Object.fromEntries(Object.entries(study).map(([k, x]) => [k, x?.fixed && !alone && !beside ? undefined : x]));
       const say = (r) => (r.fixed ? t("Showing results for “{q}”", { q: esc(asTyped(q, r.fixed)) }) : t("Matching “{q}”", { q: esc(asTyped(q, asked)) }));
       const words = encodeURIComponent(asked);
       for (const c of (careers?.topical || []).slice(0, 3)) add("Careers", { href: u(c.href), icon: "work", t: highlight(c.title, res.qn), s: careers.fixed ? say(careers) : t("Requirements, pay and related programs") });

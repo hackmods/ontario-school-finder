@@ -1,7 +1,7 @@
 // /search/ page: full results with filters, "near me", and address search: placed on this site from the address index
 // (address-search.js); only what the index can't place goes to the NRCan Geolocation Service.
 import { asTyped, qs, qsa, esc, icon, norm, loadIndex, loadBoards, loadPostSecondary, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, settled, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
-import { searchAll, findColleges, mended, onlyKind, phoneSearch, codeIn, looksLikeAddress, inDefaultSearch } from "./search.js";
+import { searchAll, findColleges, ASKS_COLLEGES, mended, onlyKind, phoneSearch, codeIn, looksLikeAddress, inDefaultSearch } from "./search.js";
 import { PROGRAMS } from "./school-query.js";
 import { topics } from "./search-topics.js";
 import { nearest, locate } from "./near.js";
@@ -142,7 +142,8 @@ async function collegesNamed(words, { few = false, towns = false, mend = false }
   const { names, campuses, campusFirst, places, generic, rest, fixed } = await findColleges(list, words, mend);
   const whole = (r) => ({ r, name: (LANG === "fr" && r.nf) || r.n });
   let found = [...names.map(whole), ...(few || campusFirst ? campuses.map(({ r, name, own }) => ({ r, name, own, part: true })) : [])].slice(0, 3);
-  const there = generic || (few && !found.length && (kind || fixed)) ? places.map(whole) : [], all = generic || there.length > 0; // all: the list of every one too
+  // "colleges in toronto", "windsor college": the ones there, the first three when the town's schools show below
+  const there = !found.length && (kind || (few && fixed)) ? places.slice(0, few ? 12 : 3).map(whole) : [], all = generic || there.length > 0; // all: the list of every one too
   found = [...found, ...there];
   const row = ({ r, name, part, own }) => `<a class="card row-link" href="${u(`/${r.t === "c" ? "college" : "university"}/${r.id}/${part ? "#campuses" : ""}`)}"><span class="main"><span class="t">${esc(name)}</span><span class="s">${esc([
     own ? t("Campus") : part ? t("Affiliated college") : r.t === "c" ? t("Public college") : t("Public university"), part ? (LANG === "fr" && r.nf) || r.n : (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · "))}</span></span><span class="chev">${icon("chev")}</span></a>`;
@@ -509,11 +510,12 @@ async function run() {
   }
   // nothing by that name: a career or a program may fit ("plumber"); only then is the spelling put right ("anna mcrea")
   const colleges = (mend) => collegesNamed(words, { few: !res.allSchools.length, towns: res.cities.length > 0, mend }).catch(() => ({ shown: 0 }));
-  let named = res.kind === "text" && !res.read?.any && !plain ? await colleges() : { shown: 0 };
+  let named = res.kind === "text" && !plain && (!res.read?.any || ASKS_COLLEGES.test(norm(words))) ? await colleges() : { shown: 0 };
   let study;
   if (missed() && !plain) {
     if (!res.read?.any) study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => null);
-    if (named.shown && study) study = (await import("./ps-query.js")).besideName(study, q, named.rest); // the college is spelled right
+    if (named.fixed) ({ study, fixed } = (await import("./ps-query.js")).sameCorrection(study, words, named.fixed)); // "colleges in hamiltn"
+    else if (named.shown && study) study = (await import("./ps-query.js")).besideName(study, q, named.rest); // the college is spelled right
     const exact = named.shown || (study && Object.values(study).some((x) => x?.topical?.length && !x.fixed));
     const better = exact || inWords ? null : mended(rows, boards, q);
     if (better) {

@@ -26,7 +26,7 @@ export function respell(words, texts) {
 
 // Everyday words that are spelled right and name no school or program here: they are never "corrected" into one ("lunch
 // program" is not "launch program", and "does" is not "doués"). As norm() leaves them; three letters or fewer are never changed.
-const ORDINARY = new Set((
+export const ORDINARY = new Set((
   "what when where which does have from start starts time times hour hours night summer online virtual lunch breakfast class classes "
   + "size sizes uniform uniforms tutor tutors tutoring report card cards kids child children jobs phone number coop bell bells closing closed "
   + "many much need needs letter letters store stores price prices order orders supervisor consent parent parents family families form forms rule rules "
@@ -39,7 +39,7 @@ const ORDINARY = new Set((
   + "superviseur garder courriel tard taille valeur montre cartes arret arrets trajet trajets "
   + "quel quelle quels quelles quand heure heures debut fin cours ete maison ligne bulletin bulletins uniforme uniformes horaire horaires diner enfant enfants "
   + "shoes shorts camp camps buying garcon garcons chandail data counts study like least place placed print point points distance distances national academic shares named says "
-  + "campuses websites institutes systeme depuis vers ville tout liens rien seule annees publie"
+  + "campuses websites institutes province provinces provincial systeme depuis vers ville tout liens rien seule annees publie"
 ).split(" "));
 
 /** The word of `counts` (word -> how often it is used) closest to `word`, or `word` itself when none is close. */
