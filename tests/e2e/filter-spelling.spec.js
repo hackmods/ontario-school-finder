@@ -30,9 +30,12 @@ test("private schools are found by postal code, or by its first three characters
     await expect(shown(page)).toHaveCount(area);
     await expect(page.locator("[data-filter-status]")).toContainText("Showing results for “L5B”");
   }
-  await page.goto("/search/?q=" + encodeURIComponent("private schools near L5B 3X1"));
-  await page.locator('[data-guides] a[href^="/private-schools/"]').click();
-  await expect(shown(page).first()).toBeVisible();
+  for (const near of ["L5B 3X1", "L5B"]) { // the code goes with the link, so the list opens on that area
+    await page.goto("/search/?q=" + encodeURIComponent("private schools near " + near));
+    await page.locator('[data-guides] a[href^="/private-schools/"]').click();
+    await expect(page.locator("#prf")).toHaveValue(near);
+    await expect(shown(page)).toHaveCount(area);
+  }
   await page.goto("/search/?q=" + encodeURIComponent("best private schools in Toronto"));
   await page.locator('[data-guides] a[href^="/private-schools/"]').click();
   await expect(page.locator("#prf")).toHaveValue("toronto");

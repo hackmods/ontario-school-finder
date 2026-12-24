@@ -462,8 +462,8 @@ function readNote(res) {
 }
 
 let guides = ""; // the guides for the words beside a postal code
-const guideCards = (res) => {
-  const list = res.read ? topics(res.read, res.q) : [];
+const guideCards = (res, code) => {
+  const list = res.read ? topics(res.read, res.q, code) : [];
   return list.length ? `<div class="career-hits" data-guides style="margin-bottom:16px">${list.map((x) => `<a class="card row-link" href="${x.href}"><span class="main"><span class="t">${esc(x.title)}</span><span class="s">${esc(x.text)}</span></span><span class="chev">${icon("chev")}</span></a>`).join("")}</div>` : "";
 };
 
@@ -502,7 +502,7 @@ async function run() {
     if (!rest.length || rows.some((r) => r._c === rest.join(" "))) {
       for (const [k, v] of Object.entries(res.filters)) if (!params.get(k)) filters[k] = v;
       narrow = res.narrow;
-      guides = guideCards(res); // "private schools near L5B 3X1": their list, above the public schools nearby
+      guides = guideCards(res, inWords.code.replace(/^(...)(...)$/, "$1 $2")); // "private schools near L5B 3X1": their list, above the public schools nearby
       res = searchAll(rows, boards, inWords.code);
       if (res.kind === "postal") return postalNear(res.postal);
     }
@@ -532,7 +532,7 @@ async function run() {
     top += `<p class="search-near" style="margin:0 0 16px"><a class="btn btn-primary" data-search-near href="${u(`/search/?q=${encodeURIComponent(code)}&near=1`)}">${icon("pin")}${t("Search near {code}", { code: esc(code) })}</a> <span class="small muted">${t("Sorts schools by distance. The code is looked up on this site; only a code it doesn’t know is sent to Natural Resources Canada’s geolocation service.")}</span></p>`;
   }
   if (res.kind !== "text") {
-    top += `<a class="card" href="${u(`/fsa/${res.fsa}/`)}" style="display:block;text-decoration:none;color:inherit;margin-bottom:16px"><p class="eyebrow" style="margin:0">${t("Postal area")}</p><h2 style="margin:.2em 0">${res.fsa}</h2><p class="muted" style="margin:0">${t("Map of the area, its schools, 2021 Census context and licensed child care →")}</p></a>`;
+    top += `${guides}<a class="card" href="${u(`/fsa/${res.fsa}/`)}" style="display:block;text-decoration:none;color:inherit;margin-bottom:16px"><p class="eyebrow" style="margin:0">${t("Postal area")}</p><h2 style="margin:.2em 0">${res.fsa}</h2><p class="muted" style="margin:0">${t("Map of the area, its schools, 2021 Census context and licensed child care →")}</p></a>`;
     base = res.schools.filter(narrow);
     heading = t("Schools in postal area {fsa}", { fsa: res.fsa });
     textSearch = false;

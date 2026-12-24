@@ -41,9 +41,9 @@ const KIND = new Set(["private", "independent", "school", "schools", "ecole", "e
   "for", "pour", "best", "top", "good", "meilleure", "meilleures", "application", "applications", "apply", "admission", "admissions", "deadline", "deadlines", "cost", "costs", "tuition", "fee", "fees", "list"]);
 // words school-query.js reads as a kind of school that private schools do have in their names
 const NAMES = new Set(["montessori", "waldorf", "catholic", "catholique", "adult", "online", "virtual"]);
-/** The guides for a query read by school-query.js: [{ icon, href, title, text }]. */
-export function topics(read, q) {
+/** The guides for a query read by school-query.js: [{ icon, href, title, text }]. `code`: the postal code typed beside the words. */
+export function topics(read, q, code) {
   // what no guide or filter used up: "private school uniforms toronto" -> "toronto", "montessori toronto" -> both words
-  const rest = norm(q).split(" ").filter((w) => !KIND.has(w) && (read.kept.includes(w) || NAMES.has(w))).join(" ");
+  const rest = code || norm(q).split(" ").filter((w) => !KIND.has(w) && (read.kept.includes(w) || NAMES.has(w))).join(" ");
   return [...read.topics, ...(GUIDES[read.prog] ? [read.prog] : [])].flatMap((k) => GUIDES[k](rest, read));
 }
