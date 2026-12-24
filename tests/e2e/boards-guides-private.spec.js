@@ -87,7 +87,7 @@ test.describe("guides", () => {
   test("the index lists nine guides and each has its sources", async ({ page }) => {
     const errors = watch(page);
     await page.goto("/guides/");
-    await expect(page.locator("a.guide-card")).toHaveCount(9);
+    await expect(page.locator("a.guide-card")).toHaveCount(10);
     await page.goto("/guides/reading-eqao-results/");
     await expect(page.locator("h1")).toHaveText("How to read EQAO results");
     await expect(page.locator(".guide-sources a").first()).toHaveAttribute("href", /^https:\/\/www\.eqao\.com\//);
@@ -147,19 +147,19 @@ test.describe("guides", () => {
     await expect(pub.filter({ visible: true }).filter({ hasText: "Christ the King Separate School" })).toHaveCount(1);
     // the end of the page: the map opens on one program, and the other guides follow
     await expect(page.locator('a[href="/map/?prog=ap"]')).toBeVisible();
-    await expect(page.locator(".guide-more a.guide-card")).toHaveCount(8);  // the other eight guides, "After high school" included
+    await expect(page.locator(".guide-more a.guide-card")).toHaveCount(9);  // the other nine guides, "After high school" included
     expect(await noSpill(page)).toBe(true);
-    // phones: each school is a short card, the first 20 shown with a button for the rest; filtering searches them all
+    // phones: each school is a short card, the first 12 shown with a button for the rest; filtering searches them all
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
-    await expect(pub.filter({ visible: true })).toHaveCount(20);
+    await expect(pub.filter({ visible: true })).toHaveCount(12);
     expect(await noSpill(page)).toBe(true);
     await page.fill("[data-filter-input]", "Reding");
     await expect(pub.filter({ visible: true })).toHaveCount(1);
     await page.fill("[data-filter-input]", "");
     await page.locator("[data-filter-more]").first().click();
     await expect(pub.filter({ visible: true })).toHaveCount(total);
-    await expect(pub.nth(20).locator("th a")).toBeFocused(); // the keyboard lands on the first row it revealed
+    await expect(pub.nth(12).locator("th a")).toBeFocused(); // the keyboard lands on the first row it revealed
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/map/?prog=ap");
     await expect(page.locator('[data-prog="ap"]')).toHaveAttribute("aria-pressed", "true");

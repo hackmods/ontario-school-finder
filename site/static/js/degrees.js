@@ -1,6 +1,6 @@
 // University program search: the undergraduate programs each university listed on its own site when it was checked.
 // A to Z only. Every result opens the university's own page.
-import { t, esc, icon, num, qs, settled } from "./lib.js";
+import { asTyped, t, esc, icon, num, qs, settled } from "./lib.js";
 import { alsoFound, loadDegrees } from "./ps-programs.js";
 import { schoolNamed } from "./ps-query.js";
 
@@ -22,7 +22,8 @@ if (!data) {
 
   function render() {
     const query = inputs.q.value.trim();
-    const { school, rest = query } = named(query) || {};
+    let { school, rest = query, fixed } = named(query) || {};
+    if (!school && query && !data.search(query).hits.length) ({ school, rest = query, fixed } = named.respelled(query) || {});
     const missing = school?.u && school; // a university with no list here: other universities aren't the answer
     const found = rest && !missing ? data.search(rest) : null;
     alsoFound(qs("[data-dg-also]"), rest && !school ? rest : "", "colleges");
@@ -31,7 +32,7 @@ if (!data) {
     const unplaced = near.filter((r) => !r.areas.length);
     const hits = !area ? near : area === NONE ? unplaced : near.filter((r) => r.areas.includes(area));
     const notes = [];
-    if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: rest, fixed: found.fixed }));
+    if ((fixed || found?.fixed) && hits.length) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: fixed ? query : rest, fixed: asTyped(fixed ? query : rest, fixed || found.fixed) }));
     if (found?.city && hits.length) notes.push(t("Universities with a campus in {city}. Ask the university which campus teaches the program.", { city: found.city }));
     if (area && area !== NONE && unplaced.length) notes.push(unplaced.length === 1 ? t("1 more fits, but we have no area for it. Choose “Not in an area” to see it.") : t("{n} more fit, but we have no area for them. Choose “Not in an area” to see them.", { n: num(unplaced.length) }));
     $note.textContent = notes.join(" ");

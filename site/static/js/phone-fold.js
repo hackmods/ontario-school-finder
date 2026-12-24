@@ -60,6 +60,10 @@ const all = (e) => {
   for (const open of lists) open();
 };
 for (const type of ["input", "change", "click"]) document.querySelector("main").addEventListener(type, all, { capture: true });
+// a filter already in use (typed or pressed before this loaded, kept by the browser, or from the address): its matches may be past the limit
+const chosen = (s) => s.selectedIndex !== Math.max(0, [...s.options].findIndex((o) => o.defaultSelected));
+if (qsa("main input[type=search], main input[type=text]").some((el) => el.value) || qsa("main select").some(chosen)
+  || qsa('main button[aria-pressed="true"]').some((b) => b.dataset.value || (b.dataset.filter && b.dataset.filter !== "all"))) for (const open of lists) open();
 
 for (const d of qsa("details[data-phone-closed]")) d.open = false;
 

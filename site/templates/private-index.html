@@ -16,8 +16,8 @@
 <section class="block" data-filter><div class="wrap">
   <div class="list-filter" style="margin-top:0">
     <div class="search search-sm"><div class="search-box">
-      <label class="visually-hidden" for="prf">{{ _("Find a private school or a place") }}</label>
-      <input id="prf" type="search" placeholder="{{ _('Find a private school or a place') }}" autocomplete="off" data-filter-input>
+      <label class="visually-hidden" for="prf">{{ _("Private school, place or postal code") }}</label>
+      <input id="prf" type="search" placeholder="{{ _('Private school, place or postal code') }}" autocomplete="off" data-filter-input>
     </div></div>
     <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No private school in the list matches that.') }}"></span>
   </div>
@@ -40,7 +40,7 @@
   <div class="city-group" data-filter-group>
     <h2 style="font-size:1.1rem">{% if g.has_page %}<a href="{{ u('/city/' ~ g.slug ~ '/') }}#private">{{ g.city }}</a>{% else %}{{ g.city }}{% endif %} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h2>
     <ul class="tiles">{% for p in g.rows %}
-      <li data-filter-item="{{ p.name }} {{ g.city }}"><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+      <li data-filter-item="{{ p.name }} {{ g.city }} {{ p.postal_code or '' }}"><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
     {% endfor %}</ul>
   </div>
   {% endfor %}
@@ -48,7 +48,7 @@
   <div class="city-group" data-filter-group>
     <h2 style="font-size:1.1rem">{{ _("No address in the list") }} <span class="muted small" style="font-weight:500">({{ nowhere|length }})</span></h2>
     <ul class="tiles">{% for p in nowhere %}
-      <li data-filter-item="{{ p.name }}"><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
+      <li data-filter-item="{{ p.name }} {{ p.postal_code or '' }}"><a class="row-link" href="{{ u('/private-school/' ~ p.number ~ '/') }}"><span class="main"><span class="t">{{ p.name }}</span><span class="s" style="display:block">{{ _(p.level) }}{% if p.ossd == "offers" %} · {{ _("diploma credits") }}{% endif %}</span></span>{{ icon("chev", "chev") }}</a></li>
     {% endfor %}</ul>
   </div>
   {% endif %}

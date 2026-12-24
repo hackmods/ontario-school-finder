@@ -228,12 +228,16 @@ export function searcher(rows) {
 const KIND = /^(college|collegiale?|university|universite|polytechnic|polytechnique|of|the|de|d)$/;
 /**
  * schoolNamed(schools, rows) -> (query) => { school, rest: the other words } for the school the query names, or undefined.
+ * .respelled(query) is for a query that matched nothing: the same with `fixed`, the words put right ("mcmastr" -> "mcmaster");
+ * .mend(query) gives those words alone, or null.
  * A school is { n: English name, nf: French name, a: [other names in use], u: its address when it has no rows, short: true }.
  * Its full name means that school alone: "University of Toronto" isn't Guelph for its Toronto campus. With `u` or `short`, its short
  * name counts too, so "mcmaster" isn't respelled "master"; not one that is also a place or a word in the rows ("Ottawa", "Northern").
  */
 export function schoolNamed(schools, rows) {
-  const used = (words) => rows.some((r) => r.text.includes(` ${words} `) || r.cities?.some((c) => norm(c) === words));
+  // looked up on every key pressed, so the places and words of over a thousand rows are read once
+  const places = new Set([...new Set(rows.flatMap((r) => r.cities || []))].map(norm)), inRows = new Set(rows.flatMap((r) => r.text.split(" ")));
+  const used = (words) => places.has(words) || (words.includes(" ") ? rows.some((r) => r.text.includes(` ${words} `)) : inRows.has(words));
   const keys = schools.flatMap((s) => {
     const full = [s.n, s.nf].filter(Boolean), other = s.a || [], whole = s.u || s.short; // whole: its own name has a short form too
     const out = s.u ? [new URL(s.u).hostname.split(".").at(-2)] : [];
@@ -245,11 +249,51 @@ export function schoolNamed(schools, rows) {
     return out.map((key) => [key, s]);
   });
   keys.sort((a, b) => b[0].length - a[0].length);
-  return (query) => {
+  const find = (query) => {
     const q = ` ${norm(query)} `;
     const [key, school] = keys.find(([k]) => q.includes(` ${k} `)) || [];
     return school && { school, rest: q.replace(` ${key} `, " ").trim() };
   };
+  const words = new Map([...keys.flatMap(([key]) => key.split(" ")).filter((w) => w.length > 3 && !KIND.test(w)), "university", "universite", "college", "polytechnic", ...[...places].flatMap((p) => p.split(" ")).filter((w) => w.length > 3)].map((w) => [w, 0]));
+  // the query with the words of the schools' names put right, or null: "univeristy of tornto"
+  find.mend = (query) => {
+    const typed = norm(query).split(" ").filter(Boolean);
+    const fixed = typed.map((w) => (words.has(w) || KIND.test(w) || used(w) ? w : closest(w, words))).join(" ");
+    return fixed === typed.join(" ") ? null : fixed;
+  };
+  find.respelled = (query) => {
+    const fixed = find.mend(query), hit = fixed && find(fixed);
+    return hit ? { ...hit, fixed } : undefined;
+  };
+  return find;
+}
+
+/** schoolNamed for the site search's own list of colleges and universities (loadPostSecondary). */
+export const collegeNamed = (list) => schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, a: x.a?.split(" · "), short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })));
+
+/** What was found about studying, once a college's name is put right in the query: the results the same correction gives stay
+    ("carlton engineering"), others go ("brook university" is Brock, not "book university"). { study, fixed: both corrections }. */
+export function sameCorrection(study, q, fixed) {
+  const typed = norm(q).split(" "), name = fixed.split(" ");
+  let both = name;
+  const keep = (x) => {
+    if (!x?.fixed) return x;
+    const words = x.fixed.split(" ");
+    // "fanshaw" begins "fanshawe", so the program search took it as it is
+    if (words.length !== typed.length || !typed.every((w, i) => name[i] === w || words[i] === name[i] || (words[i] === w && name[i].startsWith(w)))) return undefined;
+    both = typed.map((w, i) => (name[i] === w ? words[i] : name[i]));
+    return { ...x, fixed: null };
+  };
+  const kept = Object.fromEntries(Object.entries(study || {}).map(([k, x]) => [k, keep(x)]));
+  return { study: kept, fixed: both.join(" ") };
+}
+
+/** What was found about studying, beside a college that is spelled right: a correction of its name goes ("mcmaster" isn't "master"),
+    one of the other words stays ("seneca nurssing"). `rest`: those other words. */
+export function besideName(study, q, rest = "") {
+  const typed = norm(q).split(" "), others = rest.split(" ");
+  const right = (x) => !x?.fixed || (x.fixed.split(" ").length === typed.length && x.fixed.split(" ").every((w, i) => w === typed[i] || (others.includes(typed[i]) && !KIND.test(w))));
+  return Object.fromEntries(Object.entries(study || {}).map(([k, x]) => [k, right(x) ? x : undefined]));
 }
 
 export const pad = (...parts) => ` ${norm(parts.filter(Boolean).join(" "))} `;

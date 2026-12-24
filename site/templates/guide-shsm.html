@@ -31,7 +31,7 @@
   <p class="shsm-status" role="status" data-shsm-count></p>
   <div class="shsm-grid">
     {% for c in cards %}
-    <a class="card guide-card" href="{{ u('/guides/shsm/' ~ c.slug ~ '/') }}" data-sector="{{ c.name }}" data-boards="{% for b in c.boards %}{{ b.number }}:{{ b.rows|length }}{{ '|' if not loop.last }}{% endfor %}">
+    <a class="card guide-card" data-words="{{ c.words }}" href="{{ u('/guides/shsm/' ~ c.slug ~ '/') }}" data-sector="{{ c.name }}" data-boards="{% for b in c.boards %}{{ b.number }}:{{ b.rows|length }}{{ '|' if not loop.last }}{% endfor %}">
       <h3>{{ c.name }}</h3><p><span data-n>{{ _("1 school") if c.n == 1 else _("{n} schools", n=c.n|num) }}</span><span data-b> · {{ _("1 board") if c.boards|length == 1 else _("{n} boards", n=c.boards|length) }}</span></p></a>
     {% endfor %}
   </div>

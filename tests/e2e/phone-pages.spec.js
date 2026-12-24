@@ -8,7 +8,7 @@ test.describe("phones", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   for (const lang of ["", "/fr"]) {
     for (const path of ["/city/toronto/", "/city/ottawa/", "/city/hamilton/", "/board/b66052/", "/board/b66060/", "/board/b66150/", "/whats-new/", "/private-schools/", "/cities/", "/methodology/", "/first-nation-schools/",
-      "/guides/kindergarten-registration-by-board/", "/guides/who-can-enrol/", "/guides/schools-outside-your-area/", "/for-organizations/", "/data/dictionary/"]) {
+      "/guides/kindergarten-registration-by-board/", "/guides/who-can-enrol/", "/guides/schools-outside-your-area/", "/guides/ap-ib-schools/", "/guides/common-questions/", "/for-organizations/", "/data/dictionary/"]) {
       test(`${lang}${path} is under ${TARGET} px`, async ({ page }) => {
         await page.goto(lang + path);
         await expect.poll(() => height(page)).toBeLessThan(TARGET);
@@ -57,6 +57,30 @@ test.describe("phones", () => {
   test("filtering a city's schools searches all of them", async ({ page }) => {
     await page.goto("/city/toronto/");
     await page.locator("#schools [data-filter-input]").fill("york mills");
+    await expect(page.locator("#schools li[data-filter-item]:visible").first()).toContainText("York Mills");
+  });
+
+  // the script that shortens lists used to hide the matches when it loaded after the words were typed: "Showing 1 of 423", and none shown
+  test("a filter used before the page finished loading still shows its matches", async ({ page }) => {
+    await page.route("**/phone-fold.js*", async (route) => { await new Promise((done) => setTimeout(done, 1500)); await route.continue(); });
+    for (const [path, box, words, row, name] of [
+      ["/city/toronto/", "#schools [data-filter-input]", "york mills", "#schools li[data-filter-item]", "York Mills"],
+      ["/board/b66052/", "[data-filter-text]", "york mills", "#schools li[data-level]", "York Mills"],
+      ["/postsecondary/supports/", "#resource-search", "windsor", ".student-row", "Windsor"],
+    ]) {
+      const loaded = page.waitForResponse("**/phone-fold.js*");
+      await page.goto(path, { waitUntil: "commit" });
+      await page.locator(box).fill(words);
+      await loaded;
+      await page.waitForTimeout(300);
+      await expect(page.locator(`${row}:visible`).first(), path).toContainText(name);
+    }
+  });
+
+  test("words in the address filter the whole list", async ({ page }) => {
+    await page.goto("/city/toronto/?q=york+mills");
+    await expect(page.locator("#schools li[data-filter-item]:visible").first()).toContainText("York Mills");
+    await page.reload();
     await expect(page.locator("#schools li[data-filter-item]:visible").first()).toContainText("York Mills");
   });
 
