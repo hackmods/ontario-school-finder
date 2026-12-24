@@ -16,7 +16,7 @@ const GUIDES = {
   sped: () => ({ icon: "info", href: u("/boards/"), title: t("Special education and gifted programs"), text: t("School boards decide on placements. Find your board for its own information.") }),
   register: (rest, read) => {
     const kg = { icon: "info", href: u("/guides/kindergarten-registration-by-board/"), title: t("Kindergarten registration by school board"), text: t("When each board opens registration for September, and its registration page.") };
-    return read.grade === "JK" || read.grade === "K" ? kg : [{ icon: "info", href: u("/boards/"), title: t("Registering for school"), text: t("You register with the school or its board. Find your board for what it publishes.") }, ...(read.grade ? [] : [kg])];
+    return read.grade === "JK" || read.grade === "K" ? kg : [{ icon: "info", href: u("/boards/"), title: t("Registering for school"), text: t("You register with the school or its board. Find your board for what it publishes.") }, ...(read.grade || read.level === "S" ? [] : [kg])];
   },
   area: () => ({ icon: "pin", href: u("/boards/"), title: t("Which school serves your address"), text: t("Only the board decides. Type your street address in the search box, or find your board.") }),
   move: () => ({ icon: "info", href: u("/guides/schools-outside-your-area/"), title: t("Going to a school outside your area"), text: t("How to ask your board for a different school, and what it says about dates and buses.") }),

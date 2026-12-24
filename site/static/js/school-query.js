@@ -44,8 +44,8 @@ const SAYS = phrases([
   ["school board|school boards|school district|school districts|trustee|trustees|school trustee|school trustees|conseil scolaire|conseils scolaires|conseiller scolaire|conseillere scolaire|conseillers scolaires|school council|school councils|parent council|parent councils|conseil decole|conseils decole", { topic: "board" }],
   ["bell time|bell times|school hours|school start time|school start times|start time|start times|what time does school start|what time does school end|heures de classe|heures de cours|horaire|horaires|horaire scolaire|horaires scolaires|heure de debut des classes", { topic: "bells" }],
   ["osap|rafeo|student aid|student loan|student loans|student grant|student grants|financial aid|bursary|bursaries|scholarship|scholarships|aide financiere|pret etudiant|prets etudiants|bourse detudes|bourses detudes", { topic: "aid" }],
-  ["ouac|ocas|ouinfo|college application|college applications|university application|university applications|apply to college|apply to university|application deadline|application deadlines|date limite dadmission|dates limites dadmission|demande dadmission|demandes dadmission", { topic: "apply" }],
-  ["bus|buses|school bus|school buses|busing|bussing|transportation|autobus|autobus scolaire|transport scolaire", { topic: "bus" }],
+  ["ouac|ocas|ouinfo|college application|college applications|university application|university applications|apply to college|apply to university|college application deadline|college application deadlines|university application deadline|university application deadlines|application deadline|application deadlines|demande dadmission universite|demande dadmission a luniversite|demande dadmission college|demande dadmission au college|date limite dadmission universite|date limite dadmission a luniversite|date limite dadmission college|date limite dadmission au college|date limite dadmission|dates limites dadmission|demande dadmission|demandes dadmission", { topic: "apply" }],
+  ["bus schedule|bus schedules|bus times|school bus schedule|school bus times|horaire autobus|horaire dautobus|horaires dautobus|horaire des autobus|horaires des autobus|horaire dautobus scolaire|horaire des autobus scolaires|bus|buses|school bus|school buses|busing|bussing|transportation|autobus|autobus scolaire|transport scolaire", { topic: "bus" }],
   ["resultats oqre|resultats tpcl|resultats scolaires|eqao|osslt|eqao results|eqao scores|test scores|test results|oqre|tpcl", { topic: "eqao" }],
   ["best|best school|best schools|top school|top schools|top rated|ranking|rankings|ranked|school rankings|school ranking|ratings|fraser institute|good schools|meilleure ecole|meilleures ecoles|meilleures|classement|classements|palmares", { topic: "rank" }],
   ["private|private school|private schools|independent school|independent schools|montessori|waldorf|ecole privee|ecoles privees|privee|privees", { topic: "private" }],
@@ -67,6 +67,9 @@ const ASK = new Set("how do does did to go goes going know can could should woul
 const PROGRAM_WORDS = new Set("program programs programme programmes".split(" "));
 // "french school requirements": beside Catholic or French, these ask who can enrol
 const NEEDS = new Set("requirement requirements eligibility eligible criteria admission admissions exigence exigences critere criteres condition conditions admissible admissibilite".split(" "));
+// "kindergarten application deadline": beside a grade, a program or Catholic, these are about registering for school, not college
+const APPLY = new Set("apply application applications deadline deadlines demande demandes dadmission".split(" "));
+const AFTER_SCHOOL = /\b(colleges?|l?universit\w*|ouac|ocas|ouinfo)\b/;
 // words so common in school names that they don't narrow anything
 const PLAIN = new Set("school schools ecole ecoles the of and de du la le public publicly publique publiques publics".split(" "));
 
@@ -141,6 +144,12 @@ export function readQuery(q, boards) {
   if ((says.catholic || says.lang) && rest.some((w) => /^(boards?|conseils?)$/.test(w))) {
     rest.splice(0, rest.length, ...rest.filter((w) => !/^(boards?|conseils?)$/.test(w)));
     if (!topics.includes("board")) topics.push("board");
+  }
+  const school = says.grade || says.prog || says.catholic || says.lang || says.level;
+  if (school && (topics.includes("apply") || rest.some((w) => APPLY.has(w))) && !AFTER_SCHOOL.test(all.join(" "))) {
+    rest.splice(0, rest.length, ...rest.filter((w) => !APPLY.has(w)));
+    if (topics.includes("apply")) topics.splice(topics.indexOf("apply"), 1);
+    if (!topics.includes("register")) topics.push("register");
   }
   const needs = (says.catholic || says.lang === "F") && rest.some((w) => NEEDS.has(w));
   if (needs && !topics.includes("enrol")) topics.push("enrol");

@@ -39,7 +39,8 @@ test("a corrected spelling says so, and a trade keeps its own results", async ({
 for (const [q, href] of [["kindergarten registration", "/guides/kindergarten-registration-by-board/"], ["register for school", "/boards/"], ["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"],
   // everyday questions the search answered with "No schools match", or with a building (December 2026)
   ["what school am i zoned for", "/boards/"], ["school calendar 2026-2027", "/boards/"], ["pa day", "/boards/"], ["snow day", "/boards/"], ["new to canada", "/guides/kindergarten-registration-by-board/"], ["bullying", "/boards/"], ["trustee", "/boards/"], ["school board", "/boards/"], ["french school requirements", "/guides/who-can-enrol/"], ["autism program", "/boards/"],
-  ["what time does school start", "/boards/"], ["bell times", "/boards/"], ["french school board", "/boards/"], ["osap", "/postsecondary/costs/"], ["apply to university", "/postsecondary/dates/"],
+  ["what time does school start", "/boards/"], ["bell times", "/boards/"], ["french school board", "/boards/"], ["osap", "/postsecondary/costs/"], ["apply to university", "/postsecondary/dates/"], ["university application deadline", "/postsecondary/dates/"], ["nursing application deadline", "/postsecondary/dates/"],
+  ["kindergarten application deadline", "/guides/kindergarten-registration-by-board/"], ["french immersion application", "/guides/french-immersion-by-board/"],
   ["private schools near L5B 3X1", "/private-schools/"], ["best schools near L5B 3X1", "/guides/comparing-schools-without-rankings/"]])
   test(`"${q}" offers the page that answers it`, async ({ page }) => {
     await go(page, q);
@@ -117,7 +118,7 @@ test("a phone number says so when the numbers don't load", async ({ page }) => {
   await expect(page.locator("main")).not.toContainText("No schools match");
 });
 
-for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"], ["limites scolaires", "adresse"], ["inscription maternelle", "maternelle"], ["calendrier scolaire", "Calendriers scolaires"], ["doué", "douance"], ["comité d'admission", "qui peut s’inscrire"], ["intimidation", "préoccupation"], ["conseil scolaire", "Conseils scolaires"], ["nouvel arrivant", "Inscrire"], ["heures de cours", "début"], ["conseil scolaire d’Ottawa", "Conseils scolaires"]])
+for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"], ["limites scolaires", "adresse"], ["inscription maternelle", "maternelle"], ["calendrier scolaire", "Calendriers scolaires"], ["doué", "douance"], ["comité d'admission", "qui peut s’inscrire"], ["intimidation", "préoccupation"], ["conseil scolaire", "Conseils scolaires"], ["nouvel arrivant", "Inscrire"], ["heures de cours", "début"], ["horaire d’autobus", "Autobus"], ["demande d’admission maternelle", "maternelle"], ["conseil scolaire d’Ottawa", "Conseils scolaires"]])
   test(`"${q}" offers the page that answers it, in French`, async ({ page }) => {
     await go(page, q, "/fr");
     await expect(page.locator("[data-results] a[href^='/fr/boards/'], [data-results] a[href^='/fr/guides/']").first()).toContainText(title, { ignoreCase: true });
@@ -218,6 +219,17 @@ test("a French town keeps its name after d’, and a town that starts with l’ 
   await page.locator('[data-guides] a[href^="/fr/private-schools/"]').click();
   await expect(page.locator("[data-filter-input]")).toHaveValue("ottawa");
   await expect(page.locator("[data-filter-item]:visible").first()).toBeVisible();
+});
+
+test("an application for a school is not one for college", async ({ page }) => {
+  await go(page, "catholic high school application"); // high school: no kindergarten guide
+  await expect(page.locator('[data-guides] a[href="/boards/"]')).toBeVisible();
+  await expect(page.locator('[data-guides] a[href*="kindergarten"]')).toHaveCount(0);
+  for (const [q, lang] of [["kindergarten application", ""], ["french immersion application deadline", ""], ["demande d'admission école catholique", "/fr"]]) {
+    await go(page, q, lang);
+    await expect(page.locator(`[data-guides] a[href^="${lang}/"]`).first(), q).toBeVisible();
+    await expect(page.locator('[data-guides] a[href$="/postsecondary/dates/"]'), q).toHaveCount(0);
+  }
 });
 
 test("ordinary words are not respelled into something else", async ({ page }) => {
