@@ -233,7 +233,7 @@ test("an application for a school is not one for college", async ({ page }) => {
 });
 
 test("ordinary words are not respelled into something else", async ({ page }) => {
-  for (const [q, wrong] of [["lunch program", "launch"], ["class size", "class site"]]) {
+  for (const [q, wrong] of [["report card", "cardinal"], ["class size", "class site"]]) {
     await go(page, q);
     await expect(page.locator("[data-results]")).toContainText("No schools match");
     await expect(page.locator("[data-results]")).not.toContainText(wrong);

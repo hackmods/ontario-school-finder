@@ -1126,7 +1126,7 @@ Keep short topic labels in the two directories and full service names on the des
 - **A question's small words count for nothing only when a guide is understood.** "How do I know which school my child goes to" reaches the answer; a school whose name has those words is still found by name.
 - **A shortlist link carries its schools after the `#`,** which browsers never send to a site. Opening one shows the list and saves nothing until asked.
 - **A list that can't be saved says so** (private windows and some settings block it). The link stays in the address bar, because it is then the only copy. A number in a link that no school has is counted, not shown as a row that leads nowhere.
-- **A question the school list can't answer leads to a page that can:** calendars and PA days, a concern at school, school boards, newcomers. They lead to the board list, whose pages hold the dates and contacts. A subject with no page here (homeschooling, uniforms, vaccines) still says nothing matches.
+- **A question the school list can't answer leads to a page that can:** calendars and PA days, a concern at school, school boards, newcomers. They lead to the board list, whose pages hold the dates and contacts. Homeschooling, tutoring, summer school, meals, uniforms and vaccines have [their own guide](#common-questions-and-filter-boxes--december-24-2026).
 - **A postal code among other words says where, and the other words say which schools.** A school's name beside a code is still searched as a name. A code nobody can place shows its area's schools.
 - **A board matched only by its town must be the one meant.** "Ottawa school board" means the town, so all its boards show, not only the Catholic one that has just the town's name.
   Asked for in French ("french school board toronto", "conseil scolaire de Toronto"), a board whose own name is an English one gives way to the town's French boards, or to all of them when only the words are French.
@@ -1162,3 +1162,13 @@ Keep short topic labels in the two directories and full service names on the des
 - **Terms to keep:** immersion en français, français intensif, présélection, région postale, secteur de fréquentation, droits de scolarité, taux d'obtention du diplôme, diplôme de niveau avancé, préposé aux services de soutien à la personne, SISOn, Centre pour l'enfant et la famille ON y va, and "Notre méthode" for the How it works page.
 - A no-break space is put before : ; ! ? and inside « » when the catalogue loads (`site/i18n.py`), so write ordinary spaces in the files.
 - Pages still say that no person has reviewed the French, because that is still true.
+
+## Common questions, and filter boxes · December 24, 2026
+- **`/guides/common-questions/` says only what two readers found** on 30 official pages. `site/common-questions.json` holds each page, what it says and a few of its words; `site/common_questions.py` stops the build without two readers. The guide's own sentences are in `guide-common.html` and go no further than those facts.
+- **A board's rule is named as that board's rule.** There is no province-wide page we could read on uniforms, night school or homeschooling dates, so the guide says "Halton's public board" and "at the two boards we read", never "in Ontario".
+- **A page that refuses automated reading is linked, never repeated.** ontario.ca refused on December 24, so its pages on homeschooling, meals and vaccines are under `links`. School meals therefore says who to ask, and nothing about cost.
+- **The CAEC card doesn't say what it leads to.** TVO ILC's own pages differ on college and apprenticeship, so the guide says to check with the college, trade or employer first.
+- **Words that are also in school names stay in the search** (`keep` in `school-query.js`): "adult high school Ottawa" shows the school and the guide. "Online nursing" isn't one of these phrases, so programs still answer it.
+- **"Home school" has two meanings.** Boards use it for the school an address is given, so it shows both guides; "home school area" shows only the second.
+- **A box that filters a list corrects spelling only when nothing matches,** and says what it is showing. A full postal code that matches nothing falls back to its first three characters. The rule is `respell()` in `spelling.js`, shared by every list.
+- **SHSM sectors are found by everyday words** (`WORDS` in `site/shsm.py`). They are for searching only and never shown: the Ministry's names stay as they are.

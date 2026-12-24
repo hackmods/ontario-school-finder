@@ -1,6 +1,7 @@
-// What a search of school names can't answer, and the page that does: school buses, EQAO, "best schools", private schools.
+// What a search of school names can't answer, and the page that does: school buses, EQAO, "best schools", homeschooling.
 import { norm, t, u } from "./lib.js";
 
+const common = (at) => u("/guides/common-questions/#" + at);
 // each guide's link carries the rest of the words where the page can use them ("montessori toronto" -> the private school list)
 const GUIDES = {
   dates: () => ({ icon: "info", href: u("/boards/"), title: t("School year calendars and PA days"), text: t("Each board’s page has its dates, for the boards we have read. For a closure today, see the board’s own site.") }),
@@ -21,6 +22,13 @@ const GUIDES = {
   area: () => ({ icon: "pin", href: u("/boards/"), title: t("Which school serves your address"), text: t("Only the board decides. Type your street address in the search box, or find your board.") }),
   move: () => ({ icon: "info", href: u("/guides/schools-outside-your-area/"), title: t("Going to a school outside your area"), text: t("How to ask your board for a different school, and what it says about dates and buses.") }),
   enrol: () => ({ icon: "info", href: u("/guides/who-can-enrol/"), title: t("Catholic and French-language schools: who can enrol"), text: t("Each board’s own rule, for elementary and high school.") }),
+  home: () => ({ icon: "info", href: common("homeschooling"), title: t("Homeschooling"), text: t("Telling the school board, and what it means for credits and tests.") }),
+  tutor: () => ({ icon: "info", href: common("tutoring"), title: t("Tutoring and homework help"), text: t("Free help online, in English and in French.") }),
+  summer: () => ({ icon: "info", href: common("summer"), title: t("Summer and night school"), text: t("Who runs it, who can go and how to sign up.") }),
+  adult: () => ({ icon: "info", href: common("adults"), title: t("High school courses online, or as an adult"), text: t("Courses from TVO ILC, the test that replaced the GED, and credit for what you know.") }),
+  meals: () => ({ icon: "info", href: common("meals"), title: t("Breakfast and lunch at school"), text: t("Who to ask about meals at school.") }),
+  uniform: () => ({ icon: "info", href: common("meals"), title: t("Uniforms and dress codes"), text: t("Who decides, and what happens when a rule conflicts with a religion.") }),
+  vaccines: () => ({ icon: "info", href: common("vaccines"), title: t("Vaccines for school"), text: t("Which ones, who reports them, and exemptions.") }),
   fn: () => ({ icon: "school", href: u("/first-nation-schools/"), title: t("First Nation schools"), text: t("They have their own list, by community.") }),
   fi: () => ({ icon: "info", href: u("/guides/french-immersion-by-board/"), title: t("French Immersion by school board"), text: t("When it starts and how to apply, board by board.") }),
   sh: () => ({ icon: "info", href: u("/guides/shsm/"), title: t("Specialist High Skills Major by sector"), text: t("Every school on the Ministry’s list, sector by sector.") }),

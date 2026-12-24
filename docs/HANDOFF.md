@@ -30,6 +30,7 @@ sends a notice and one click restarts them.
 
 | What | Why a person | Where |
 |---|---|---|
+| Ontario's own pages on homeschooling, vaccines, school meals and online credits. The guide links to them and repeats nothing | ontario.ca refused automated reading on December 24 | `links` in `site/common-questions.json` |
 | Eleven boards: kindergarten and French Immersion dates, calendars, who can enrol, support offices. Huron Perth: who can enrol | Their sites turn automated readers away | [Sheet and list](boards-to-read.md) |
 | Humber, George Brown, Confederation, Canadore: program statuses, dates, links. Brock, Laurentian, Nipissing, McMaster, Ottawa: undergraduate lists. Brock and Ottawa: graduation rates. Canadore: its KPI page | The same | [Playbook 8 and 9](PLAYBOOK.md#8-undergraduate-program-lists), [KPI brief](board-info-briefs/ps-kpi-pages.md) |
 | Send the permission emails and log the replies | They go out in the owner's name | [Drafts](outreach.md), [boundaries letter](attendance-boundaries.md), [First Nations notices](first-nation-outreach.md) |
@@ -63,6 +64,7 @@ for every school in the City of Toronto.
 | September | Key dates and bell times; tuition members (`scripts/ps_statcan_members.py`); next year's application dates; undergraduate lists | [Playbook](PLAYBOOK.md) |
 | When Ontario posts them | Final 2025-26 enrolment files (drop `release="preliminary"`), 2026-27 SHSM list, a new EQAO year | `node scripts/newer-data.mjs` lists what is newer |
 | April 1, 2027 | St. Lawrence and Fleming plan to merge, if approved. Five campuses are `announced` as closing | `site/post-secondary/institutions.json` |
+| August | The 30 pages behind `/guides/common-questions/` (homeschooling, tutoring, summer school, vaccines). TVO ILC's pause on registrations sooner: the guide gives its date | Two readers, then `site/common-questions.json` |
 | Yearly | Schools without a working website link; private school list and links | `node scripts/find-school-websites.mjs`, `python -m pipeline.private` |
 
 ## Open engineering items
@@ -72,7 +74,6 @@ for every school in the City of Toronto.
   confirm with the board first.
 - **University program names with an unclear meaning** are kept as published (Queen's "Special Law", Lakehead "SS.*").
 - **College search links** can break when a college redesigns. Boréal, Fanshawe and Sault disallow theirs in `robots.txt`.
-- **The AP and IB guide is about 14,700 px tall on a phone**, over the 10,000 px target. Its two school lists are already cut to 20 and 10 rows there; the board table and the guide text are the rest.
 - **Some program statuses fit no approval.** `python -m pipeline.college_status` lists them; they show on the college's page only.
 - **Lambton** gives start months without a year. Write a reader when it adds one.
 - **The server's memory** is the short resource, not its disk. See the `captain-01-tools` notes before adding anything to it.

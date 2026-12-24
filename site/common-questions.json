@@ -1,0 +1,362 @@
+{
+ "_about": "The official pages behind /guides/common-questions/. Two independent readers read every page under 'pages'; 'says' is the second reader's answer and 'quote' a few words from the page. The page's own sentences are in site/templates/guide-common.html, and say no more than these facts. 'links' are official pages we point to without repeating them, because they refused automated reading. Recheck once a year, before September. docs/PLAYBOOK.md section 3 has the rules.",
+ "read": "2026-12-24",
+ "read_by": "agent (first reader, 2026-12-24)",
+ "checked_by": "agent (second reader, 2026-12-24)",
+ "pages": {
+  "waterloo-summer": {
+   "url": "https://schools.wrdsb.ca/continuing-education/summer-school/",
+   "facts": [
+    {
+     "says": "No. For summer 2026, only WRDSB students registered in 2025/2026 (and, for the general rule, active in June 2026) are eligible.",
+     "quote": "Only WRDSB students currently registered in the 2025/2026 school year"
+    },
+    {
+     "says": "For summer 2026, Grade 9-12 credit course registration ran March 9 to May 22, 2026, completed through the home school's Guidance department (talk to the counsellor before it opens). Co-op (Grades 11-12) opened mid-February and closed shortly after March Break, also through Guidance. Courses ran June 29 to July 24, 2026.",
+     "quote": "registration begins March 9th and closes May 22nd"
+    }
+   ]
+  },
+  "waterloo-summer-literacy": {
+   "url": "https://schools.wrdsb.ca/continuing-education/summer-school/literacy-and-numeracy-program/",
+   "facts": [
+    {
+     "says": "Yes. An in-person Literacy and Numeracy program ran July 6-24, 2026, 9:15 a.m. to 2:15 p.m. Only WRDSB students registered in a WRDSB school in 2025/2026 are eligible. Registration was March 9 to May 22, 2026, through the school's Guidance, Special Education Resource Teacher or principal/vice-principal. The page does not state a fee.",
+     "quote": "The focus is on both numeracy and literacy for the three week summer program."
+    }
+   ]
+  },
+  "thames-summer": {
+   "url": "https://www.tvdsb.ca/programs/summer-programs-and-camps/new-credit-elearning/",
+   "facts": [
+    {
+     "says": "Registration opens Monday, March 22, 2027 at 8:00 am and closes Tuesday, June 15, 2027 at 3:30 pm, through myBlueprint. Full-credit courses run July 5-30, 2027.",
+     "quote": "Registration opens: Monday March 22 2027 at 08:00 am"
+    }
+   ]
+  },
+  "halton-catholic-summer": {
+   "url": "https://merton.hcdsb.org/secondary-students/summer-school/frequently-asked-questions/",
+   "facts": [
+    {
+     "says": "Non-HCDSB students register online through the Thomas Merton website; registration opens in late April (general registration opens in April). The deadline was June 19, 2026 at 4:00 pm.",
+     "quote": "Registration will open in late April. All non-HCDSB students register online"
+    },
+    {
+     "says": "No tuition for Canadian citizens or permanent residents living in Ontario. International students living in Ontario are told to contact the board's International Student Program.",
+     "quote": "No, for Canadian citizens or permanent residents living in Ontario."
+    }
+   ]
+  },
+  "niagara-catholic-summer": {
+   "url": "https://www.niagaracontinuingeducation.ca/programs/summer_school",
+   "facts": [
+    {
+     "says": "Students register for summer school courses through their NCVLE on myBlueprint. Listed windows: E-Learning April 1 to May 3; In Person April 1 to May 11; IILE May 1 to June 8; Adult E-Learning May 11 to June 12. After May 3, secondary students wanting E-Learning are referred to their home guidance office. In-person classes have a board transportation form.",
+     "quote": "Students can register for summer school courses through their NCVLE on myBlueprint."
+    }
+   ]
+  },
+  "hamilton-summer": {
+   "url": "https://cce.hwdsb.on.ca/summer-school-online",
+   "facts": [
+    {
+     "says": "Yes. Secondary students from outside HWDSB are listed as eligible for Summer School Online. They first register as an HWDSB student, choosing 2026-2027 and 'Continuing Education Secondary' and uploading documents, by June 15, 2026 at 11:00 a.m. They then get an HWDSB email and password, select the course in myBlueprint with that account by June 26, 2026 at 11:00 a.m., and a guidance counsellor approves it. Courses ran July 2-29, 2026.",
+     "quote": "Deadline to register as an HWDSB student: June 15, 2026, 11:00 a.m."
+    }
+   ]
+  },
+  "hamilton-summer-younger": {
+   "url": "https://cce.hwdsb.on.ca/summer-skill-builder-programs-non-credit",
+   "facts": [
+    {
+     "says": "Yes. Summer Skill Builder is an in-person, non-credit literacy/numeracy program combined with activities, for students in Grades 6-7 during 2025-2026, four weeks from July 6, 2026. It is free for HWDSB students and students enrolled in a publicly funded Ontario board (the latter must first register as HWDSB students before May 31, 2026). Students not in a publicly funded Ontario board and visa students pay $125 per week per program. The page does not say who funds the free places.",
+     "quote": "FREE for students in grades 6-7 currently registered at a publicly-funded Ontario school."
+    }
+   ]
+  },
+  "hamilton-night": {
+   "url": "https://cce.hwdsb.on.ca/remote-night-school",
+   "facts": [
+    {
+     "says": "For 2026-2027 Semester 2, Remote Night School registration runs January 5 to February 18, 2027, closing February 18 at 11:00 a.m. Semester 2 classes run February 23 to June 1, 2027, Tuesdays and Thursdays 6-9 p.m.",
+     "quote": "registration runs from January 5 to February 18, 2027"
+    }
+   ]
+  },
+  "halton-catholic-night": {
+   "url": "https://merton.hcdsb.org/secondary-students/night-school/",
+   "facts": [
+    {
+     "says": "Yes. Secondary students from outside HCDSB do two steps: register as an HCDSB guest student with all documents by February 5, 2027 at 4:00 pm, then wait 48 hours and select the course in myBlueprint through a new HCDSB account. The Semester 2 registration deadline is Friday, February 5, 2027 at 4:00 pm; Semester 2 runs February 22 to June 16, 2027.",
+     "quote": "Guest Registration Register as a HCDSB student by February 5, 2027"
+    }
+   ]
+  },
+  "cepeo-summer": {
+   "url": "https://carrefour.cepeo.on.ca/programmes/education-aux-adultes/cours-dete-2/",
+   "lang": "fr",
+   "facts": [
+    {
+     "says": "The board's adult school, École des adultes Le Carrefour, is responsible for setting up the summer courses for all CEPEO schools. The Grade 9-12 credit courses in one section are offered by the CAVLFO and supervised by Le Carrefour.",
+     "quote": "chargée de la mise en place de ces cours d'été"
+    }
+   ]
+  },
+  "waterloo-home": {
+   "url": "https://www.wrdsb.ca/wp-content/uploads/1180-Home-Schooling.pdf",
+   "facts": [
+    {
+     "says": "Yes. The Waterloo Region DSB procedure says home schooling is a choice any parent may make for a child. A child of compulsory school age (6 to 18) is excused from attending school if receiving satisfactory instruction at home or elsewhere. Parents notify the board in writing each year.",
+     "quote": "Home schooling is a choice any parent may make for a child."
+    },
+    {
+     "says": "Waterloo Region DSB: on receiving the written notice, the board considers the child excused from attendance and accepts the notice each year as evidence of satisfactory instruction at home. The superintendent's office sends a letter acknowledging receipt. No approval step is described. The board may investigate if there are reasonable grounds to be concerned that instruction is not satisfactory.",
+     "quote": "The board will accept the written notification of the parents each year"
+    }
+   ]
+  },
+  "halton-home": {
+   "url": "https://www.hdsb.ca/media/x3wo2m2z/homeschooling.pdf",
+   "facts": [
+    {
+     "says": "Halton DSB: if the child will continue home schooling in the next school year, the parent or guardian completes the 'Notification of Intent to Home School' form (Appendix A) and submits it to the school the child would otherwise attend, no later than September 1.",
+     "quote": "the school their child would otherwise attend, no later than September 1."
+    },
+    {
+     "says": "No. Halton DSB's sample letter to home-schooling parents says credits cannot be earned towards a high school diploma through home schooling.",
+     "quote": "Credits cannot be earned towards a high school diploma through home schooling"
+    },
+    {
+     "says": "Halton DSB: an elementary student is placed in the age-appropriate grade. For secondary students, course selection and pathway or placement decisions are made at registration, and the school requires evidence of prior learning in a variety of areas to determine the grade and course type.",
+     "quote": "a child will be placed in the age-appropriate grade"
+    }
+   ]
+  },
+  "ontario-home-letters": {
+   "url": "https://www.edu.gov.on.ca/extra/eng/ppm/ppm131.pdf",
+   "url_fr": "https://www.edu.gov.on.ca/extra/fre/ppm/ppm131f.pdf",
+   "facts": [
+    {
+     "says": "Yes. The ministry's sample board reply letter says a parent who wants the child to take the Grade 3, 6 or 9 assessments and/or the Ontario Secondary School Literacy Test should contact the school board by September 30, or another date set by the board, for dates, times and locations.",
+     "quote": "you should contact the school board by September 30"
+    }
+   ]
+  },
+  "ilc-apply": {
+   "url": "https://www.ilc.org/pages/how-to-apply",
+   "facts": [
+    {
+     "says": "Before applying, the parent or student completes the 'Letter Indicating Notification of Intent to Provide Home Schooling' and submits it to the school board (not to TVO ILC). The board then provides a 'Letter in Response to Parent's Notification', which must be uploaded with the application in the TVO ILC Portal.",
+     "quote": "The school board will then provide you with a “Letter in Response"
+    },
+    {
+     "says": "No. The notice says new registrations are temporarily closed because of higher-than-normal volume, and that response times may be longer than usual.",
+     "quote": "New registrations are temporarily closed due to higher-than-normal volume."
+    }
+   ]
+  },
+  "mathify": {
+   "url": "https://mathify.tvolearn.com/",
+   "facts": [
+    {
+     "says": "Tutors are online Monday to Friday 9 AM to 9 PM ET, and Saturday and Sunday 3 PM to 9 PM ET. No booking is needed; students log in and start a session during tutoring hours.",
+     "quote": "Start a session whenever you’re ready. No need to book in advance!"
+    },
+    {
+     "says": "Yes. Tutors are unavailable from Saturday Dec 19 to Sunday Jan 3 for the holidays and are back on Jan 4 at 9am ET. The Question Bank and saved whiteboards can still be used.",
+     "quote": "tutors will be unavailable from Sat Dec 19 to Sun Jan 3"
+    }
+   ]
+  },
+  "mathify-parents": {
+   "url": "https://mathify.tvolearn.com/parents/",
+   "facts": [
+    {
+     "says": "Free for all Grade 4-12 students enrolled in Ontario's publicly funded English-language schools. The home page FAQ says it is completely free with no advertising, and that an Ontario Education Number (OEN) is needed to create an account.",
+     "quote": "free for all Grade 4-12 students enrolled in Ontario’s publicly funded English-language schools"
+    }
+   ]
+  },
+  "eureka": {
+   "url": "https://moneureka.ca/",
+   "lang": "fr",
+   "facts": [
+    {
+     "says": "Yes. Eurêka! offers a free virtual learning support service, including homework help, for students in Grades 1 to 12 in Ontario's French-language schools. The homework help service is now offered only on Teams.",
+     "quote": "gratuit destiné aux élèves de la 1re à la 12e année"
+    }
+   ]
+  },
+  "eureka-hours": {
+   "url": "https://moneureka.ca/nous-joindre/",
+   "lang": "fr",
+   "facts": [
+    {
+     "says": "Monday to Thursday 4 p.m. to 9 p.m. and Sunday 5 p.m. to 9 p.m. Closed on statutory holidays (days off are posted on their social media). Appointments can be booked up to seven days ahead, or students can wait in the waiting room.",
+     "quote": "du lundi au jeudi, de 16 h à 21 h, et le dimanche"
+    }
+   ]
+  },
+  "tvo-learn": {
+   "url": "https://tvolearn.com/",
+   "facts": [
+    {
+     "says": "Study Hall is a library of Grade 9-12 online English high school learning materials, developed by TVO Ontario Certified Teachers, usable on a computer or tablet to keep up or deepen understanding of a subject. It is not for credit.",
+     "quote": "This content is not for credit."
+    }
+   ]
+  },
+  "tfo": {
+   "url": "https://apprendre.tfo.org/",
+   "lang": "fr",
+   "facts": [
+    {
+     "says": "TFO Apprendre à la maison offers free, interactive learning activities aligned with the Ontario curriculum for kindergarten to Grade 8 in all subjects, with no hidden fees or advertising. They are short online learning modules usable as a complement to school, remote or home learning.",
+     "quote": "de la maternelle à la 8ᵉ année, dans toutes les matières"
+    }
+   ]
+  },
+  "ilc-faq": {
+   "url": "https://www.ilc.org/pages/faq",
+   "facts": [
+    {
+     "says": "Applicants must be at least 14 by December 31 of the current academic year and must have successfully completed Grade 8. The How to Apply page also requires that the applicant not be currently enrolled in an Ontario high school.",
+     "quote": "at least 14 years of age or older by December 31st"
+    },
+    {
+     "says": "No, not directly on the ILC website. Students currently registered in an Ontario public, Catholic or private high school cannot register directly with TVO ILC there; they must contact their school's guidance counsellor about enrolment requirements.",
+     "quote": "cannot register directly with TVO ILC on this website"
+    },
+    {
+     "says": "Most Ontario residents registering as independent students pay a partially subsidized fee of $40 per course. Pricing depends on residency requirements, and fees are non-refundable.",
+     "quote": "a partially subsidized fee of $40 per course"
+    }
+   ]
+  },
+  "ilc-how": {
+   "url": "https://www.ilc.org/pages/how-it-works",
+   "facts": [
+    {
+     "says": "A maximum of 10 months from the date of enrolment, including all required coursework and the final test before the course end date. The page says most courses can be completed in 6 months.",
+     "quote": "maximum of 10 months from the date of enrollment to complete a course"
+    }
+   ]
+  },
+  "ilc-diploma": {
+   "url": "https://www.ilc.org/pages/what-we-offer-ossd",
+   "facts": [
+    {
+     "says": "Yes. Prior Learning Assessment and Recognition (PLAR) for mature students is a way to recognize lived experience with academic credits. To earn OSSD credits, students may have their knowledge and skills evaluated against provincial curriculum expectations.",
+     "quote": "a way to recognize lived experience with academic credits"
+    }
+   ]
+  },
+  "caec": {
+   "url": "https://www.ilc.org/pages/caec",
+   "facts": [
+    {
+     "says": "The Canadian Adult Education Credential (CAEC). It replaced the GED high school equivalency assessment on May 3, 2024. Ontario candidates who complete it get an Ontario High School Equivalency Certificate.",
+     "quote": "Canadian Adult Education Credential (CAEC) replaced the General Education Development"
+    },
+    {
+     "says": "You must be 18 or older, have no Ontario High School Diploma, not be currently registered with an Ontario public, Catholic or private high school, and have been an Ontario resident for at least 6 months. At 18, you must provide a date of leaving letter from your last high school, or proof of home schooling if you were home schooled.",
+     "quote": "You have been a resident of Ontario for a minimum of 6 months"
+    },
+    {
+     "says": "$100 to register for all 5 tests. To rewrite unsuccessful tests there is a further $100 fee. Fees are non-refundable.",
+     "quote": "It costs $100 to register for all 5 CAEC tests"
+    },
+    {
+     "says": "Five tests (Reading, Science, Writing, Social Studies, Mathematics) written in person on computers at official testing centres, about 7.5 hours in total. A score of 55% on each of the five tests is needed.",
+     "quote": "computer-based and are completed in person at official testing centers"
+    }
+   ]
+  },
+  "eqao-literacy": {
+   "url": "https://www.eqao.com/the-assessments/osslt/",
+   "facts": [
+    {
+     "says": "No. Mature students may enrol directly in the Ontario Secondary School Literacy Course (OSSLC) without first attempting the test.",
+     "quote": "Mature students may enroll directly in the OSSLC."
+    }
+   ]
+  },
+  "york-uniform": {
+   "url": "https://www2.yrdsb.ca/PP-635-StudentDressCode",
+   "facts": [
+    {
+     "says": "York Region DSB: any school may adopt a uniform, but only after a vote in which 80% or more of all potential ballots support it. The school council, with the principal, consults staff, parents, students and community members; where there is more than one uniform option, a survey picks the final proposal (at least 50% of respondents). Formal votes are limited to once every three years.",
+     "quote": "80 per cent or more of all potential ballots must support the proposal."
+    }
+   ]
+  },
+  "superior-uniform": {
+   "url": "https://www.sgdsb.on.ca/upload/documents/policies/548-student-dress-code-june-26-24.pdf",
+   "facts": [
+    {
+     "says": "Individual schools may seek to approve (or rescind) a uniform standard only after substantial consultation with students, staff, parents/guardians, school councils and other community stakeholders. The standard must conform to the dress code policy, and inquiries go to the Superintendent of Education. No vote threshold is stated.",
+     "quote": "after substantial consultation with students, staff,"
+    }
+   ]
+  },
+  "ohrc-creed": {
+   "url": "https://www.ohrc.on.ca/en/policy-preventing-discrimination-based-creed/10-specific-cases",
+   "url_fr": "https://www.ohrc.on.ca/fr/policy-preventing-discrimination-based-creed/10-cas-particuliers",
+   "facts": [
+    {
+     "says": "Yes. The OHRC says that when uniform or dress rules directly conflict with religious requirements, there is a duty to accommodate the person short of undue hardship. Uniform rules with no health or safety rationale can be modified easily for creed observances; style preferences and customs are not legitimate reasons to refuse.",
+     "quote": "can be modified easily to accommodate creed observances."
+    }
+   ]
+  },
+  "toronto-vaccines": {
+   "url": "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/immunization/report-student-vaccination/",
+   "facts": [
+    {
+     "says": "Nine diseases, with a vaccination record or a valid exemption: measles, mumps, rubella, diphtheria, tetanus, polio, pertussis (whooping cough), meningococcal disease, and varicella (chickenpox) for students born in 2010 or later.",
+     "quote": "students be vaccinated against nine designated diseases or have a valid exemption."
+    },
+    {
+     "says": "Parents or legal guardians, or students 16 and older, report vaccinations to the public health unit (in Toronto, Toronto Public Health). Health care providers do not report them.",
+     "quote": "Health care providers do not report vaccines to TPH."
+    },
+    {
+     "says": "Toronto Public Health sends at least one notification letter (at least four weeks to respond) and may then issue a suspension order. If requirements are still not met, the student can be suspended from school for up to 20 school days. The student can return sooner once records or a valid exemption are provided and TPH lifts the order.",
+     "quote": "the student can be suspended from school for up to 20 school days."
+    },
+    {
+     "says": "A parent or guardian must attend the public health unit's immunization education session (online in Toronto) and receive a Vaccine Education Certificate, before the statement is notarized. It should be the same person who completes the statement. The original notarized form and a copy of the certificate are sent to the health unit.",
+     "quote": "along with an education session certificate must be provided to TPH."
+    }
+   ]
+  },
+  "peel-vaccines": {
+   "url": "https://peelregion.ca/health/vaccinations/vaccine-requirements-child-care-school",
+   "facts": [
+    {
+     "says": "Two types: medical, and non-medical (conscience or religious belief). For a non-medical school exemption in Peel, a parent downloads and completes a separate Ministry of Health statement form for each child, has it commissioned by an Ontario commissioner for taking affidavits (e-notarized not accepted), sends the original to Peel Region Immunization Records by courier or registered mail, and keeps a copy.",
+     "quote": "Commission the form by a commissioner for taking affidavits in Ontario."
+    }
+   ]
+  }
+ },
+ "links": {
+  "ontario-home": {
+   "url": "https://www.ontario.ca/document/education-ontario-policy-and-program-direction/policyprogram-memorandum-131",
+   "url_fr": "https://www.ontario.ca/fr/document/education-en-ontario-directives-en-matiere-de-politiques-et-de-programmes/politiqueprogrammes-note-131"
+  },
+  "ontario-adult": {
+   "url": "https://www.ontario.ca/page/adult-learning-ontario-high-school-diploma",
+   "url_fr": "https://www.ontario.ca/fr/page/apprentissage-des-adultes-diplome-detudes-secondaires-de-lontario"
+  },
+  "ontario-meals": {
+   "url": "https://www.ontario.ca/page/student-nutrition-program",
+   "url_fr": "https://www.ontario.ca/fr/page/programme-dalimentation-saine-pour-les-eleves"
+  },
+  "ontario-vaccines": {
+   "url": "https://www.ontario.ca/page/vaccines-children-school",
+   "url_fr": "https://www.ontario.ca/fr/page/la-vaccination-des-enfants-qui-vont-lecole"
+  }
+ }
+}

@@ -55,6 +55,17 @@ const SAYS = phrases([
   ["which school|what school|what school am i|my school|home school area|quelle ecole", { topic: "area" }],
   ["out of area|out of boundary|out of zone|out of district|out of catchment|cross boundary|optional attendance|school of choice|change school|change schools|changing schools|switch school|switch schools|transfer|transfers|transfer school|transfer schools|school transfer|hors secteur|hors zone|changer decole|changement decole|transfert", { topic: "move" }],
   ["admission committee|admissions committee|comite dadmission|comites dadmission|who can attend|who can enrol|who can enroll|who can go|non catholic|non catholics|not catholic|baptism|baptismal certificate|baptized|baptised|french language rights|french rights|rights holder|rights holders|non catholique|non catholiques|bapteme|certificat de bapteme|ayant droit|ayants droit|qui peut sinscrire", { topic: "enrol" }],
+  // subjects of /guides/common-questions/. keep: the words stay in the search as well, because schools are named with them
+  ["homeschool|homeschools|homeschooling|homeschooled|homeschooler|homeschoolers|home schooling|home schooled|home education|unschooling|ecole a la maison|ecole maison|enseignement a la maison|enseignement a domicile|instruction a la maison|instruction en famille|scolarisation a la maison", { topic: "home" }],
+  ["home school|home schools", { topic: ["home", "area"] }], // also what boards call the school your address gives you
+  ["tutor|tutors|tutoring|free tutoring|homework|homework help|math help|math tutor|math tutoring|reading help|mathify|eureka|sos devoirs|tutorat|tuteur|tutrice|tuteurs|devoirs|aide aux devoirs|aide en maths|aide en mathematiques", { topic: "tutor" }],
+  ["summer school|summer schools|summer course|summer courses|summer class|summer classes|summer credit|summer credits|night school|night schools|night class|night classes|night course|night courses|evening school|evening class|evening classes|evening course|evening courses|credit recovery|ecole dete|ecoles dete|cours dete|ecole du soir|cours du soir|rattrapage|recuperation de credits", { topic: "summer" }],
+  ["continuing education|con ed|education permanente|formation continue", { topic: "summer", keep: true }],
+  ["ged|ged test|caec|tvo ilc|high school equivalency|high school equivalency certificate|high school diploma|adult high school diploma|high school diploma for adults|finish high school|finish my high school|ossd|plar|desro|ccea|certificat canadien deducation des adultes|equivalence detudes secondaires|diplome detudes secondaires|finir mes etudes secondaires|terminer mes etudes secondaires", { topic: "adult" }],
+  ["adult school|adult schools|adult high school|adult high schools|adult education|adult ed|adult learning|adult learning centre|adult classes|adult courses|online school|online schools|online high school|online high schools|online high school courses|online courses|online classes|online learning|virtual school|virtual schools|elearning|e learning|distance education|distance learning|ecole pour adultes|ecoles pour adultes|education des adultes|education aux adultes|cours pour adultes|ecole en ligne|ecoles en ligne|cours en ligne|apprentissage en ligne|ecole virtuelle|formation a distance", { topic: "adult", keep: true }],
+  ["lunch|lunches|school lunch|school lunches|lunch program|lunch programs|hot lunch|hot lunches|breakfast|breakfasts|breakfast program|breakfast programs|breakfast club|breakfast clubs|snack|snacks|snack program|snack programs|meal|meals|school meals|meal program|food program|food programs|nutrition program|student nutrition program|cafeteria|repas|repas a lecole|diner|diners|dejeuner|dejeuners|petit dejeuner|petits dejeuners|club des petits dejeuners|collation|collations|programme alimentaire", { topic: "meals" }],
+  ["uniform|uniforms|school uniform|school uniforms|dress code|dress codes|school dress code|uniforme|uniformes|uniforme scolaire|uniformes scolaires|code vestimentaire|codes vestimentaires|tenue vestimentaire", { topic: "uniform" }],
+  ["vaccine|vaccines|vaccination|vaccinations|vaccinated|vaccine exemption|vaccine exemptions|vaccination record|vaccination records|immunization|immunizations|immunized|immunization record|immunization records|immunisation|shots|vaccin|vaccins|carnet de vaccination|exemption de vaccination", { topic: "vaccines" }],
   ["first nation|first nations|first nation school|first nation schools|first nations schools|indigenous|indigenous schools|premieres nations|premiere nation|autochtone|autochtones", { topic: "fn" }],
 ]);
 const LONGEST = 6;
@@ -125,7 +136,7 @@ function boardsIn(words, boards) {
  *   level, grade, prog, lang, catholic, gta   what to narrow to
  *   boards                                    the boards named
  *   near                                      "near me"
- *   topics                                    guides that answer it: dates, concern, board, bells, aid, apply, bus, eqao, rank, private, sped, register, area, move, enrol, fn
+ *   topics                                    guides that answer it, by their name in search-topics.js
  *   rest                                      the words left for a name or a place
  */
 export function readQuery(q, boards) {
@@ -135,7 +146,10 @@ export function readQuery(q, boards) {
   for (let i = 0; i < words.length;) {
     let n = Math.min(LONGEST, words.length - i), hit;
     for (; n > 0; n--) if ((hit = SAYS.get(words.slice(i, i + n).join(" ")))) break;
-    if (hit?.topic) topics.includes(hit.topic) || topics.push(hit.topic);
+    if (hit?.topic) {
+      for (const k of [].concat(hit.topic)) if (!topics.includes(k)) topics.push(k);
+      if (hit.keep) rest.push(...words.slice(i, i + n));
+    }
     else if (hit) for (const [k, v] of Object.entries(hit)) says[k] ??= v;
     else rest.push(words[i]);
     i += n || 1;
@@ -153,6 +167,7 @@ export function readQuery(q, boards) {
   }
   const needs = (says.catholic || says.lang === "F") && rest.some((w) => NEEDS.has(w));
   if (needs && !topics.includes("enrol")) topics.push("enrol");
+  if (named.boards.some((b) => b.n === "B74900") && !topics.includes("adult")) topics.push("adult"); // TVO ILC: courses, not a neighbourhood's schools
   const asked = topics.length > 0 || says.near;
   const program = says.prog || topics.includes("sped");
   // a year beside a guide ("school calendar 2026-2027") is not a school's name either

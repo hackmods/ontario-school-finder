@@ -1,0 +1,57 @@
+// /guides/common-questions/ and the searches that lead to it.
+const { test, expect } = require("@playwright/test");
+const GUIDE = "/guides/common-questions/";
+
+for (const [prefix, lang, own] of [["", "en", "In French"], ["/fr", "fr", "En anglais"]])
+  test(`the guide has every subject, and official links that say their language ${lang}`, async ({ page }) => {
+    await page.goto(prefix + GUIDE);
+    for (const id of ["homeschooling", "tutoring", "summer", "adults", "meals", "vaccines"]) {
+      await expect(page.locator(`h2#${id}`)).toBeVisible();
+      await expect(page.locator(`.subnav a[href="#${id}"]`)).toHaveCount(1);
+      expect(await page.locator(`section:has(> .wrap > h2#${id}) .card`).count(), id).toBe(3);
+      expect(await page.locator(`section:has(> .wrap > h2#${id}) .card:has(a[href^="https://"])`).count(), id).toBe(3); // each card has its page
+    }
+    const other = page.locator(`main .mini-links a[hreflang="${lang === "en" ? "fr" : "en"}"]`);
+    expect(await other.count()).toBeGreaterThan(2);
+    for (const a of await other.all()) await expect(a).toContainText(own);
+    const vaccines = page.locator('section:has(h2#vaccines) a[href*="ontario.ca"]');
+    await expect(vaccines).toHaveAttribute("href", lang === "en" ? /ontario\.ca\/page\// : /ontario\.ca\/fr\/page\//);
+    for (const width of [375, 768, 1280, 1920, 2560]) {
+      await page.setViewportSize({ width, height: 850 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width)).toBe(true);
+    }
+  });
+
+const ASKED = [
+  ["homeschooling", "homeschooling"], ["how do i homeschool my child", "homeschooling"], ["home school", "homeschooling"], ["tutoring", "tutoring"], ["homework help", "tutoring"],
+  ["summer school", "summer"], ["night school", "summer"], ["ged", "adults"], ["high school diploma", "adults"], ["lunch program", "meals"], ["school uniforms", "meals"], ["dress code", "meals"],
+  ["vaccines", "vaccines"], ["immunization records", "vaccines"], ["tutering", "tutoring"], ["vacines", "vaccines"]];
+const DEMANDES = [["école à la maison", "homeschooling"], ["aide aux devoirs", "tutoring"], ["cours d'été", "summer"], ["cours du soir", "summer"], ["petit déjeuner", "meals"], ["code vestimentaire", "meals"], ["vaccins", "vaccines"], ["uniforme", "meals"]];
+for (const [prefix, list] of [["", ASKED], ["/fr", DEMANDES]])
+  test(`everyday questions reach the right part of the guide ${prefix || "/en"}`, async ({ page }) => {
+    for (const [q, at] of list) {
+      await page.goto(`${prefix}/search/?q=${encodeURIComponent(q)}`);
+      await expect(page.locator(`[data-guides] a[href="${prefix}${GUIDE}#${at}"]`).first(), q).toBeVisible();
+      await expect(page.locator("[data-results]"), q).not.toContainText(prefix ? "Aucune école ne correspond" : "No schools match");
+    }
+  });
+
+test("schools named with these words are still found by name", async ({ page }) => {
+  await page.goto("/search/?q=" + encodeURIComponent("adult high school"));
+  await expect(page.locator('[data-results] a[href^="/school/"]').first()).toContainText("Adult");
+  await expect(page.locator(`[data-guides] a[href="${GUIDE}#adults"]`)).toBeVisible();
+  await page.goto("/search/?q=summerside");
+  await expect(page.locator('[data-results] a[href^="/school/"]').first()).toContainText("Summerside");
+  await expect(page.locator("[data-guides]")).toHaveCount(0);
+  await page.goto("/search/?q=" + encodeURIComponent("home school area")); // the school an address is given, not homeschooling
+  await expect(page.locator('[data-guides] a[href="/boards/"]').first()).toBeVisible();
+  await expect(page.locator(`[data-guides] a[href^="${GUIDE}"]`)).toHaveCount(0);
+});
+
+test("the suggestions and the home page lead to it too", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(`main a[href="${GUIDE}"]`)).toBeAttached();
+  const box = page.locator("main input[type=search]").first();
+  await box.fill("homeschooling");
+  await expect(page.locator(`[role=option][href="${GUIDE}#homeschooling"]`)).toBeVisible();
+});

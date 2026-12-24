@@ -38,6 +38,7 @@ sys.path.insert(0, str(HERE))
 import charts  # noqa: E402
 import display  # noqa: E402
 import board_admission  # noqa: E402
+import common_questions  # noqa: E402
 import board_dates  # noqa: E402
 import cities  # noqa: E402
 import similar  # noqa: E402
@@ -526,6 +527,7 @@ class Site:
         self.info = family.BoardInfo(HERE / "board-info")
         self.info.dates = board_dates.BoardDates(HERE / "board-dates.json")
         self.admission = board_admission.BoardAdmission(HERE / "board-admission.json")
+        self.common = common_questions.CommonQuestions(HERE / "common-questions.json")
         self.supervision = family.load_supervision(HERE / "board-supervision.json")  # S3: two readers, board pages
         # a board's own bell-time list, shown only once a second reader has checked it (site/bell-times/)
         self.bells = family.BellTimes(HERE / "bell-times")
@@ -2081,6 +2083,9 @@ class Site:
         moves = [{**b, "records": self.info.for_board(b["number"]).get("topics", {}).get("transfer", [])} for b in by_name if b["system"] in SYSTEM_ORDER[:4]]
         pages.insert(5, ("schools-outside-your-area", "guide-transfer.html", _("Going to a school outside your area"),
                          _("How to ask for a school other than the one your address gives you, board by board: who decides, the deadlines the board gives, and its page.")))
+        # what no list of schools can answer (site/common-questions.json)
+        pages.append(("common-questions", "guide-common.html", _("Common school questions"),
+                      _("Homeschooling, free tutoring, summer and night school, finishing high school as an adult, meals, uniforms and vaccines: short answers for Ontario families, with the official page for each.")))
         listing = [{"slug": slug, "title": title, "desc": desc} for slug, _tpl, title, desc in pages]
         self.guide_slugs = [slug for slug, *_rest in pages]  # the sitemap lists the guides that were built
         self.guide_slugs += shsm.render(self, listing)  # adds its card to the list
@@ -2090,7 +2095,7 @@ class Site:
             self.render(f"guides/{slug}/index.html", tpl, title=title, page_kind="guide", description=desc, crumbs=[(_("Guides"), "/guides/"), (title, None)],
                         guides=[g for g in listing if g["slug"] != slug], fi=fi, fi_missing=missing, fi_not_collected=not_collected,
                         fi_filters=fi_filters, fi_multiple=fi_multiple, kg=sorted(kg, key=lambda r: (r["sort"], plain(r["name"]))), kg_none=kg_none, kg_year=self.info.dates.next_year, kg_this=self.info.dates.year[:4], kg_next=self.info.dates.next_year[:4], kg_read=self.info.dates.read,
-                        adm=adm, adm_none=adm_none, adm_read=self.admission.read, adm_catholic=[b for b in adm if b["system"] == "english-catholic"],
+                        cq=self.common, adm=adm, adm_none=adm_none, adm_read=self.admission.read, adm_catholic=[b for b in adm if b["system"] == "english-catholic"],
                         moves=[b for b in moves if any(r["kind"] != "not_found" for r in b["records"])], moves_unknown=[b for b in moves if b["records"] and all(r["kind"] == "not_found" for r in b["records"])], moves_unread=[b for b in moves if not b["records"]],
                         apib=apib, apib_private=apib_private, apib_counts=apib_counts, apib_lists=apib_lists, apib_totals=apib_totals, apib_board_lists=list(apib_board_lists.values()),
                         ap_source=self.sources.get(f"ap-ledger-{family.AP_YEAR}"), ib_source=self.sources.get("ibso-schools"),
