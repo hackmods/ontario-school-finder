@@ -25,7 +25,7 @@ for (const [prefix, opens] of [["", "Opens January 5, 2027."], ["/fr", "Ouvertur
   });
 
   test(`a school page gives the board's support office and dates ${prefix || "/en"}`, async ({ page }) => {
-    await page.goto(`${prefix}/board/b66060/`);
+    await page.goto(`${prefix}/board/B66060/`);
     const office = page.locator(".support-office");
     await expect(office.locator('a[href="tel:+18338578408"]')).toHaveCount(1);
     await expect(office.locator('a[href="mailto:supportoffice@ddsb.ca"]')).toHaveCount(1);
