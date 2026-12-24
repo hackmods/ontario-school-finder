@@ -32,7 +32,7 @@ if (!data) {
     const unplaced = near.filter((r) => !r.areas.length);
     const hits = !area ? near : area === NONE ? unplaced : near.filter((r) => r.areas.includes(area));
     const notes = [];
-    if (fixed || found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: fixed ? query : rest, fixed: fixed || found.fixed }));
+    if ((fixed || found?.fixed) && hits.length) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: fixed ? query : rest, fixed: fixed || found.fixed }));
     if (found?.city && hits.length) notes.push(t("Universities with a campus in {city}. Ask the university which campus teaches the program.", { city: found.city }));
     if (area && area !== NONE && unplaced.length) notes.push(unplaced.length === 1 ? t("1 more fits, but we have no area for it. Choose “Not in an area” to see it.") : t("{n} more fit, but we have no area for them. Choose “Not in an area” to see them.", { n: num(unplaced.length) }));
     $note.textContent = notes.join(" ");

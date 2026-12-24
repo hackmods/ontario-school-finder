@@ -67,3 +67,26 @@ test("the suggestions and the home page lead to it too", async ({ page }) => {
   await box.fill("homeschooling");
   await expect(page.locator(`[role=option][href="${GUIDE}#homeschooling"]`)).toBeVisible();
 });
+
+test("beside a subject, ordinary words are left as they were typed", async ({ page }) => {
+  for (const [q, at] of [["how many vaccines are mandatory", "vaccines"], ["what do i need to homeschool in ontario", "homeschooling"], ["school uniform store", "meals"], ["how much is tutering", "tutoring"], ["summer school misisauga", "summer"]]) {
+    await page.goto("/search/?q=" + encodeURIComponent(q));
+    await expect(page.locator(`[data-guides] a[href="${GUIDE}#${at}"]`), q).toBeVisible();
+    // only the two misspelled ones are put right
+    const fixed = { "how much is tutering": "how much is tutoring", "summer school misisauga": "summer school mississauga" }[q];
+    if (fixed) await expect(page.locator("[data-fixed]"), q).toContainText(`“${fixed}”`);
+    else await expect(page.locator("[data-fixed]"), q).toHaveCount(0);
+  }
+  for (const q of ["play therapy", "mackenzie lynch", "shows for kids"]) { // one letter from "PLAR", "lunch" and "shots"
+    await page.goto("/search/?q=" + encodeURIComponent(q));
+    await expect(page.locator("[data-results]"), q).not.toBeEmpty();
+    await expect(page.locator(`[data-guides] a[href^="${GUIDE}"]`), q).toHaveCount(0);
+  }
+});
+
+test("a First Nation school named after a subject is still offered while typing", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("main input[type=search]").first().fill("Wahsa Distance Education Centre");
+  await expect(page.locator(`[role=option][href="${GUIDE}#adults"]`)).toBeVisible();
+  await expect(page.locator("[role=option]", { hasText: "First Nation" })).toBeVisible();
+});

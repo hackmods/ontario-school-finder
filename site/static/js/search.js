@@ -232,11 +232,19 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   return done(out.allSchools);
 }
 
+const KINDS = ["level", "grade", "prog", "lang", "catholic", "gta", "near"];
 /** The words with their spelling put right, when that finds schools; null otherwise. */
 export function mended(rows, boards, q) {
   const better = classify(q).kind === "text" ? mendQuery(rows, boards, q) : null;
   if (!better) return null;
-  const found = searchAll(rows, boards, better);
+  const found = searchAll(rows, boards, better), was = readQuery(q, boards), now = found.read;
+  // Beside a subject the words were understood ("how many vaccines"): one is put right only into a place, a board, a kind of
+  // school or a longer name ("bell times westdle"), never into any short name close to it ("how mary vaccines").
+  const more = found.town || now?.boards.length > was.boards.length || now?.topics.length > was.topics.length || KINDS.some((k) => now?.[k] && !was[k]);
+  if (was.topics.length && !more) {
+    const typed = new Set(norm(q).split(" "));
+    if (norm(better).split(" ").some((w) => !typed.has(w) && w.length < 7)) return null;
+  }
   return found.allSchools.length || found.read?.topics.length ? better : null;
 }
 
@@ -339,7 +347,8 @@ class Combobox {
       const better = exact ? null : mended(pool, this.mode === "compare" ? null : boards, q);
       if (better) [asked, res, study] = [better, searchAll(pool, this.mode === "compare" ? null : boards, better, { limit: 7 }), {}];
     }
-    const fnRes = this.mode === "compare" || res.read?.any ? null : searchAll(rows.filter((r) => !inDefaultSearch(r)), null, q, { limit: 1 });
+    const named = !res.read?.any || res.read.both; // "Wahsa Distance Education Centre" is a school's name as well as a subject
+    const fnRes = this.mode === "compare" || !named ? null : searchAll(rows.filter((r) => !inDefaultSearch(r)), null, q, { limit: 1, plain: !!res.read?.both });
     const fnTotal = !fnRes ? 0 : fnRes.kind === "text" ? fnRes.total || 0 : fnRes.schools.length;
     this.emit("osf:results", { q, kind: res.kind, fsa: res.fsa, schools: res.kind === "text" ? res.allSchools.filter((r) => Object.entries(res.filters).every(([k, v]) => FILTERS[k](r, v))) : res.schools });
     const items = [];

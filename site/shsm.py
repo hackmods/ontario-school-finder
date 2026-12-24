@@ -32,7 +32,7 @@ WORDS = {
     "mi": "mine geology minerals geologie mineraux",
     "np": "teacher teaching daycare childcare charity social community enseignant enseignement garderie benevolat communautaire",
     "sp": "fitness hockey athletics coaching recreation kinesiology entrainement loisirs kinesiologie",
-    "tr": "cars car auto automotive mechanic truck trucks driving automobile mecanique mecanicien camion camions conduite",
+    "tr": "cars car auto automotive mechanic truck trucks driver driving automobile mecanique mecanicien camion camions conduite",
 }
 LEVEL = {"elementary": "E", "secondary": "S", "both": "B"}  # the codes the map popup reads (lib.js levelName)
 

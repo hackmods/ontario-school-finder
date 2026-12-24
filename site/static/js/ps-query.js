@@ -234,7 +234,9 @@ const KIND = /^(college|collegiale?|university|universite|polytechnic|polytechni
  * name counts too, so "mcmaster" isn't respelled "master"; not one that is also a place or a word in the rows ("Ottawa", "Northern").
  */
 export function schoolNamed(schools, rows) {
-  const used = (words) => rows.some((r) => r.text.includes(` ${words} `) || r.cities?.some((c) => norm(c) === words));
+  // looked up on every key pressed, so the places and words of over a thousand rows are read once
+  const places = new Set([...new Set(rows.flatMap((r) => r.cities || []))].map(norm)), inRows = new Set(rows.flatMap((r) => r.text.split(" ")));
+  const used = (words) => places.has(words) || (words.includes(" ") ? rows.some((r) => r.text.includes(` ${words} `)) : inRows.has(words));
   const keys = schools.flatMap((s) => {
     const full = [s.n, s.nf].filter(Boolean), other = s.a || [], whole = s.u || s.short; // whole: its own name has a short form too
     const out = s.u ? [new URL(s.u).hostname.split(".").at(-2)] : [];
@@ -251,8 +253,8 @@ export function schoolNamed(schools, rows) {
     const [key, school] = keys.find(([k]) => q.includes(` ${k} `)) || [];
     return school && { school, rest: q.replace(` ${key} `, " ").trim() };
   };
+  const words = new Map(keys.flatMap(([key]) => key.split(" ")).filter((w) => w.length > 3 && !KIND.test(w)).map((w) => [w, 0]));
   find.respelled = (query) => {
-    const words = new Map(keys.flatMap(([key]) => key.split(" ")).filter((w) => w.length > 3 && !KIND.test(w)).map((w) => [w, 0]));
     const typed = norm(query).split(" ").filter(Boolean);
     const fixed = typed.map((w) => (words.has(w) || KIND.test(w) || used(w) ? w : closest(w, words))).join(" ");
     const hit = fixed !== typed.join(" ") && find(fixed);

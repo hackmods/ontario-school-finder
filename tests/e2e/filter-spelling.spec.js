@@ -22,6 +22,7 @@ for (const [path, box, typed, right, found] of [
 test("private schools are found by postal code, or by its first three characters", async ({ page }) => {
   await page.goto("/private-schools/");
   await page.locator("#prf").fill("L5B");
+  await expect(shown(page).first()).toContainText("Beacon House"); // the list follows the typing a moment later
   const area = await shown(page).count();
   expect(area).toBeGreaterThan(2);
   for (const code of ["L5B 9Z9", "l5b9z9"]) { // no school has this code: the area's are shown, and the page says so
@@ -38,7 +39,7 @@ test("private schools are found by postal code, or by its first three characters
   expect(await shown(page).count()).toBeGreaterThan(50);
 });
 
-for (const [lang, words] of [["", [["cooking", "Hospitality"], ["computers", "Information"], ["cars", "Transportation"], ["trades", "Construction"], ["nursing", "Health"], ["helth", "Health"]]],
+for (const [lang, words] of [["", [["cooking", "Hospitality"], ["computers", "Information"], ["cars", "Transportation"], ["trades", "Construction"], ["nursing", "Health"], ["health care", "Health"], ["truck driver", "Transportation"], ["culinary arts", "Hospitality"], ["helth", "Health"]]],
   ["/fr", [["cuisine", "Hôtellerie"], ["informatique", "Technologie"], ["pompier", "Justice"]]]])
   test("a sector is found by everyday words " + (lang || "/en"), async ({ page }) => {
     await page.goto(lang + "/guides/shsm/");
@@ -63,4 +64,13 @@ test("a misspelled college or university is still recognized", async ({ page }) 
   await expect(page.locator("[data-dg-results] li").first()).toContainText("Carleton");
   await page.locator("#dg-q").fill("master"); // a word of its own, not a misspelled McMaster
   await expect(page.locator("[data-dg-note]")).not.toContainText("mcmaster");
+});
+
+test("one correction at a time, and none beside an empty list", async ({ page }) => {
+  await page.goto("/search/?q=" + encodeURIComponent("brook university"));
+  await expect(page.locator("[data-ps-named] a").first()).toHaveAttribute("href", "/university/brock-university/");
+  await expect(page.locator("[data-results]")).not.toContainText("book university");
+  await page.goto("/postsecondary/universities/programs/?q=" + encodeURIComponent("carlton university dentistry"));
+  await expect(page.locator("main")).toContainText("No listed program matches that.");
+  await expect(page.locator("main")).not.toContainText("Showing results for");
 });

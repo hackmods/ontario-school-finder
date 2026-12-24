@@ -44,7 +44,10 @@ function hub(root) {
 
   const apply = () => {
     const typed = norm(input.value).split(" ").filter(Boolean);
-    const about = (words) => cards.filter((c) => words.every((w) => c.key.includes(w) || c.words.some((x) => x.startsWith(w))));
+    const says = (c, w) => c.key.includes(w) || c.words.some((x) => x.startsWith(w));
+    const all = (words) => cards.filter((c) => words.every((w) => says(c, w)));
+    // "health care" is "healthcare"; and when no sector is about every word, those about one of them ("culinary arts")
+    const about = (words) => [all(words), all([words.join("")]), cards.filter((c) => words.some((w) => w.length > 3 && says(c, w)))].find((x) => x.length) || [];
     const again = about(typed).length ? null : respell(typed, cards.map((c) => [c.key, ...c.words].join(" ")));
     const words = again && about(again).length ? again : typed;
     const hits = new Set(about(words));

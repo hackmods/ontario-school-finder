@@ -56,7 +56,7 @@ const SAYS = phrases([
   ["out of area|out of boundary|out of zone|out of district|out of catchment|cross boundary|optional attendance|school of choice|change school|change schools|changing schools|switch school|switch schools|transfer|transfers|transfer school|transfer schools|school transfer|hors secteur|hors zone|changer decole|changement decole|transfert", { topic: "move" }],
   ["admission committee|admissions committee|comite dadmission|comites dadmission|who can attend|who can enrol|who can enroll|who can go|non catholic|non catholics|not catholic|baptism|baptismal certificate|baptized|baptised|french language rights|french rights|rights holder|rights holders|non catholique|non catholiques|bapteme|certificat de bapteme|ayant droit|ayants droit|qui peut sinscrire", { topic: "enrol" }],
   // subjects of /guides/common-questions/. keep: the words stay in the search as well, because schools are named with them
-  ["homeschool|homeschools|homeschooling|homeschooled|homeschooler|homeschoolers|home schooling|home schooled|home education|unschooling|ecole a la maison|lecole a la maison|ecole maison|scolarite a la maison|enseignement a la maison|enseignement a domicile|instruction a la maison|instruction en famille|scolarisation a la maison", { topic: "home" }],
+  ["homeschool|homeschools|homeschooling|homeschooled|homeschooler|homeschoolers|home schooling|home schooled|home education|unschooling|ecole a la maison|lecole a la maison|lenseignement a la maison|linstruction a la maison|ecole maison|scolarite a la maison|enseignement a la maison|enseignement a domicile|instruction a la maison|instruction en famille|scolarisation a la maison", { topic: "home" }],
   ["home school|home schools", { topic: ["home", "area"] }], // also what boards call the school your address gives you
   ["tutor|tutors|tutoring|free tutoring|homework|homework help|math help|math tutor|math tutoring|reading help|mathify|eureka|sos devoirs|tutorat|tuteur|tutrice|tuteurs|devoirs|aide aux devoirs|aide en math|aide en maths|aide en mathematiques|aide en lecture", { topic: "tutor" }],
   ["summer school|summer schools|summer course|summer courses|summer class|summer classes|summer credit|summer credits|night school|night schools|night class|night classes|night course|night courses|evening school|evening class|evening classes|evening course|evening courses|credit recovery|ecole dete|ecoles dete|cours dete|credit dete|credits dete|ecole du soir|ecole de soir|cours du soir|cours de soir|rattrapage|recuperation de credits", { topic: "summer" }],
@@ -70,6 +70,8 @@ const SAYS = phrases([
   ["first nation|first nations|first nation school|first nation schools|first nations schools|indigenous|indigenous schools|premieres nations|premiere nation|autochtone|autochtones", { topic: "fn" }],
 ]);
 const LONGEST = 6;
+// the subjects of that guide: their short words ("lunch", "shots", "tutor") are one letter from people's names and other words
+const COMMON = new Set(["home", "tutor", "summer", "adult", "meals", "uniform", "vaccines"]);
 
 // little words between the others; "Ontario" says nothing here
 const SKIP = new Set("in near around close next to beside at for with on by a an i want find my is are that have has offering autour proche dans pres avec pour au aux en et l d un une des les ontario".split(" "));
@@ -196,7 +198,13 @@ export function mendQuery(rows, boards, q) {
     if (better !== w) return swap(w, better);
   }
   const every = count(rows);
-  for (const key of SAYS.keys()) for (const w of key.split(" ")) if (!every.has(w)) every.set(w, 0);
+  for (const [key, { topic }] of SAYS) for (const w of key.split(" ")) if (!every.has(w) && (w.length > 5 || ![].concat(topic || []).some((k) => COMMON.has(k)))) every.set(w, 0);
+  // "how much is tutering": one word gives the subject away, and the others were right
+  const asked = readQuery(q, boards).topics.length;
+  for (const w of rest) {
+    const one = rows.some((r) => has(r, w)) ? w : closest(w, every);
+    if (one !== w && readQuery(swap(w, one), boards).topics.length > asked) return swap(w, one);
+  }
   let out = words.join(" ");
   const before = out;
   for (const w of rest) if (!rows.some((r) => has(r, w))) out = out.split(" ").map((x) => (x === w ? closest(w, every) : x)).join(" ");
