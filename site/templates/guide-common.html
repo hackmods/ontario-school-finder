@@ -17,11 +17,11 @@
   <a href="#sources">{{ _("Sources") }}</a>
 </div></nav>
 
-<section class="block"><div class="wrap">
+<section class="block cq"><div class="wrap">
   <h2 id="homeschooling">{{ _("Homeschooling") }}</h2>
   <div class="explain fi-explain">
     {% call card("mail", _("Tell the school board each year")) %}
-      <p>{{ _("A parent may choose to teach a child at home. You tell the school board in writing, and again every year. Boards can set their own steps: Halton’s public board wants the form by September 1.") }}</p>
+      <p>{{ _("A parent may choose to teach a child at home. You tell the school board in writing, and again every year. Boards can set their own steps: to carry on for another year, Halton’s public board wants its form at the school your child would attend, by September 1.") }}</p>
       <ul class="mini-links">{{ src("ontario-home", _("Ontario’s policy on homeschooling")) }}{{ src("halton-home", _("Halton’s public board")) }}</ul>
     {% endcall %}
     {% call card("check", _("What the board does")) %}
@@ -29,17 +29,17 @@
       <ul class="mini-links">{{ src("waterloo-home", _("Waterloo Region’s public board")) }}</ul>
     {% endcall %}
     {% call card("school", _("Credits, tests and coming back")) %}
-      <p>{{ _("Lessons at home don’t earn high school credits, but a homeschooled student can apply for courses from TVO ILC with the board’s reply letter. To write the provincial tests, ask the board by September 30, or its own date. In Halton, a child who comes back to elementary school joins the grade for their age.") }}</p>
-      <ul class="mini-links">{{ src("ilc-apply", _("Applying to TVO ILC")) }}{{ src("ontario-home-letters", _("The province’s sample letters")) }}</ul>
+      <p>{{ _("Lessons at home don’t earn high school credits, but a homeschooled student can apply for courses from TVO ILC, when registration is open, with the board’s reply letter. To write the provincial tests, ask the board by September 30, or its own date. At Halton’s public board, a child who comes back to elementary school joins the grade for their age.") }}</p>
+      <ul class="mini-links">{{ src("halton-home", _("Halton’s public board")) }}{{ src("ilc-apply", _("Applying to TVO ILC")) }}{{ src("ontario-home-letters", _("The province’s sample letters")) }}</ul>
     {% endcall %}
   </div>
 </div></section>
 
-<section class="block"><div class="wrap">
+<section class="block cq"><div class="wrap">
   <h2 id="tutoring">{{ _("Tutoring and homework help") }}</h2>
   <div class="explain fi-explain">
     {% call card("chart", _("Math, Grades 4 to 12")) %}
-      <p>{{ _("Mathify is free online tutoring, one to one, with Ontario certified teachers. It is for students in publicly funded English-language schools. Tutors are there from 9 am to 9 pm on weekdays and 3 to 9 pm on weekends, with no booking. They take a break over the winter holidays.") }}</p>
+      <p>{{ _("Mathify is free online math tutoring for students in publicly funded English-language schools. Tutors are there from 9 am to 9 pm on weekdays and 3 to 9 pm on weekends, Eastern time, with no booking. Your child needs their Ontario Education Number to sign up. Tutors take a break over the winter holidays.") }}</p>
       <ul class="mini-links">{{ src("mathify", _("Mathify")) }}{{ src("mathify-parents", _("Mathify, for parents")) }}</ul>
     {% endcall %}
     {% call card("users", _("French-language schools, Grades 1 to 12")) %}
@@ -54,11 +54,11 @@
   <p style="max-width:72ch;margin-top:16px">{{ _("Ask your school as well: it knows what tutoring it or the board offers this year.") }}</p>
 </div></section>
 
-<section class="block"><div class="wrap">
+<section class="block cq"><div class="wrap">
   <h2 id="summer">{{ _("Summer and night school") }}</h2>
   <div class="explain fi-explain">
     {% call card("info", _("When to sign up")) %}
-      <p>{{ _("School boards run these courses. Start with your guidance counsellor. At the four boards whose dates we read, summer registration opens in March or April. Night school has its own deadlines: for the second semester, February at the two boards we read.") }}</p>
+      <p>{{ _("School boards run these courses. Start with your guidance counsellor. At the four boards whose opening dates we read, most summer registration opens in March or April, and some closes in early May. Summer co-op can open in February. Night school has its own deadlines: for the second semester, as early as the first week of February.") }}</p>
       <ul class="mini-links">{{ src("thames-summer", _("Thames Valley’s public board: summer")) }}{{ src("niagara-catholic-summer", _("Niagara Catholic: summer")) }}{{ src("hamilton-night", _("Hamilton’s public board: night school")) }}</ul>
     {% endcall %}
     {% call card("users", _("Taking a course at another board")) %}
@@ -66,41 +66,41 @@
       <ul class="mini-links">{{ src("hamilton-summer", _("Hamilton’s public board: summer")) }}{{ src("halton-catholic-night", _("Halton Catholic: night school")) }}{{ src("waterloo-summer", _("Waterloo Region’s public board: summer")) }}</ul>
     {% endcall %}
     {% call card("child", _("Cost, and younger students")) %}
-      <p>{{ _("At Halton Catholic, summer school has no tuition for citizens and permanent residents who live in Ontario. Some boards have summer reading and math programs too: in 2026, Hamilton’s was for Grades 6 and 7, and Waterloo Region’s for students going into Grades 7 to 9.") }}</p>
+      <p>{{ _("At Halton Catholic, summer school has no tuition for citizens and permanent residents who live in Ontario. Some boards have summer reading and math programs too: in 2026, Hamilton’s was for Grades 6 and 7, and Waterloo Region’s for its own students going into Grades 7 to 9.") }}</p>
       <ul class="mini-links">{{ src("halton-catholic-summer", _("Halton Catholic: summer")) }}{{ src("hamilton-summer-younger", _("Hamilton: Grades 6 and 7")) }}{{ src("waterloo-summer-literacy", _("Waterloo Region: Grades 7 to 9")) }}</ul>
     {% endcall %}
   </div>
-  <p style="max-width:72ch;margin-top:16px">{{ _h('In eastern Ontario’s French-language public schools, <a href="{url}" rel="noopener" hreflang="fr">the adult school Le Carrefour</a> organizes the summer courses. Elsewhere, look for “continuing education” on <a href="{boards}">your board’s</a> own site.', url=cq.page("cepeo-summer").url, boards=u('/boards/')) }}</p>
+  <p style="max-width:72ch;margin-top:16px">{{ _h('In eastern Ontario’s French-language public schools, <a href="{url}" rel="noopener" hreflang="fr">the adult school Le Carrefour</a> (in French) organizes the summer courses. Elsewhere, look for “continuing education” on <a href="{boards}">your board’s</a> own site.', url=cq.page("cepeo-summer").url, boards=u('/boards/')) }}</p>
 </div></section>
 
-<section class="block"><div class="wrap">
+<section class="block cq"><div class="wrap">
   <h2 id="adults">{{ _("High school courses online, or as an adult") }}</h2>
   <div class="explain fi-explain">
     {% call card("globe", _("Courses from TVO ILC")) %}
-      <p>{{ _("You can take Ontario high school courses on your own if you have finished Grade 8 and are at least 14 by December 31. Most Ontario residents pay $40 a course and have up to 10 months to finish it. If you are in an Ontario high school now, ask your guidance counsellor instead.") }}</p>
-      <p class="small muted">{{ _("When we read its page on {date}, TVO ILC had paused new registrations.", date=cq.read|long_date) }}</p>
-      <ul class="mini-links">{{ src("ilc-faq", _("TVO ILC: common questions")) }}{{ src("ilc-how", _("TVO ILC: how courses work")) }}</ul>
+      <p>{{ _("You can take Ontario high school courses on your own if you have finished Grade 8 and are at least 14 by December 31 of the current school year. Most Ontario residents pay $40 a course and have up to 10 months to finish it. If you are in an Ontario high school now, ask your guidance counsellor instead.") }}</p>
+      {% if cq.pages["ilc-apply"].paused %}<p class="small muted">{{ _("When we read its page on {date}, TVO ILC had paused new registrations.", date=cq.pages["ilc-apply"].paused|long_date) }}</p>{% endif %}
+      <ul class="mini-links">{{ src("ilc-apply", _("Applying to TVO ILC")) }}{{ src("ilc-faq", _("TVO ILC: common questions")) }}{{ src("ilc-how", _("TVO ILC: how courses work")) }}</ul>
     {% endcall %}
     {% call card("check", _("18 or older, with no diploma")) %}
       <p>{{ _("The Canadian Adult Education Credential (CAEC) replaced the GED in 2024. It is five tests, written in person, and costs $100. You must have lived in Ontario for at least 6 months and not be in high school. First check that the college, trade or employer you have in mind accepts it.") }}</p>
       <ul class="mini-links">{{ src("caec", _("TVO ILC: the CAEC")) }}{{ src("ontario-adult", _("Ontario: finishing high school as an adult")) }}</ul>
     {% endcall %}
     {% call card("layers", _("Credit for what you already know")) %}
-      <p>{{ _("Mature students can have what they know assessed for high school credits. It is called prior learning assessment, or PLAR: ask your school board. They may also take the literacy course without writing the literacy test first.") }}</p>
+      <p>{{ _("Mature students can have what they know assessed for high school credits. It is called prior learning assessment, or PLAR: ask TVO ILC or your school board. They may also take the literacy course without writing the literacy test first.") }}</p>
       <ul class="mini-links">{{ src("ilc-diploma", _("TVO ILC: the high school diploma")) }}{{ src("eqao-literacy", _("EQAO: the literacy test")) }}</ul>
     {% endcall %}
   </div>
 </div></section>
 
-<section class="block"><div class="wrap">
+<section class="block cq"><div class="wrap">
   <h2 id="meals">{{ _("Meals, uniforms and dress codes") }}</h2>
   <div class="explain fi-explain">
     {% call card("sun", _("Breakfast, snacks and lunch")) %}
-      <p>{{ _("Ask the school office whether it has a breakfast, snack or lunch program, and whether your child can stay for lunch. Ontario’s page on its Student Nutrition Program says who to ask in your area.") }}</p>
+      <p>{{ _("Ask the school office whether it has a breakfast, snack or lunch program, and whether your child can stay for lunch. Ontario also has a page on its Student Nutrition Program.") }}</p>
       <ul class="mini-links">{{ src("ontario-meals", _("Ontario’s Student Nutrition Program")) }}</ul>
     {% endcall %}
     {% call card("users", _("Who decides on a uniform")) %}
-      <p>{{ _("Each school board has its own rules. At the two boards we read, a school asks its families before it adopts a uniform; in York Region, 80 per cent of everyone who can vote must agree. Ask the school for its dress code before you buy clothes.") }}</p>
+      <p>{{ _("Each school board has its own rules. At the two boards we read, a school asks its families before it adopts a uniform; at York Region’s public board, 80 per cent of everyone who can vote must agree. Ask the school for its dress code before you buy clothes.") }}</p>
       <ul class="mini-links">{{ src("york-uniform", _("York Region’s public board")) }}{{ src("superior-uniform", _("Superior-Greenstone’s public board")) }}</ul>
     {% endcall %}
     {% call card("heart", _("Faith and dress rules")) %}
@@ -110,25 +110,25 @@
   </div>
 </div></section>
 
-<section class="block"><div class="wrap">
+<section class="block cq"><div class="wrap">
   <h2 id="vaccines">{{ _("Vaccines for school") }}</h2>
   <div class="explain fi-explain">
     {% call card("shield", _("What a student needs")) %}
       <p>{{ _("Ontario’s law names nine diseases: measles, mumps, rubella, diphtheria, tetanus, polio, whooping cough, meningococcal disease and, for students born in 2010 or later, chickenpox. A student needs a record of the vaccines or a valid exemption.") }}</p>
-      <ul class="mini-links">{{ src("ontario-vaccines", _("Ontario: vaccines for children at school")) }}</ul>
+      <ul class="mini-links">{{ src("toronto-vaccines", _("Toronto Public Health")) }}{{ src("ontario-vaccines", _("Ontario: vaccines for children at school")) }}</ul>
     {% endcall %}
     {% call card("mail", _("You report them, not the clinic")) %}
       <p>{{ _("Parents, or students 16 and older, send the record to their public health unit. Without it, a student can be suspended for up to 20 school days. Toronto writes first and gives at least four weeks to answer.") }}</p>
       <ul class="mini-links">{{ src("toronto-vaccines", _("Toronto Public Health")) }}</ul>
     {% endcall %}
     {% call card("info", _("Exemptions")) %}
-      <p>{{ _("There are medical exemptions, and exemptions for conscience or religious belief. The second kind needs a statement signed before a commissioner for taking affidavits and, in Toronto, an education session first. An exempt child may be kept home during an outbreak. Ask your own health unit for its steps.") }}</p>
-      <ul class="mini-links">{{ src("peel-vaccines", _("Peel Public Health")) }}</ul>
+      <p>{{ _("There are medical exemptions, and exemptions for conscience or religious belief. The second kind starts with an education session from the health unit. Then a statement, signed before a commissioner for taking affidavits, goes to the health unit. An exempt child may be kept out of school during an outbreak. Ask your own health unit for its steps.") }}</p>
+      <ul class="mini-links">{{ src("toronto-vaccines", _("Toronto Public Health")) }}{{ src("peel-vaccines", _("Peel Public Health")) }}</ul>
     {% endcall %}
   </div>
 </div></section>
 
-<section class="block"><div class="wrap"><div class="card">
+<section class="block cq"><div class="wrap"><div class="card">
   <h2 id="sources">{{ _("Sources") }}</h2>
   <p class="small muted" style="max-width:72ch">{{ _h('Two readers read each page separately on {date}, and only what both found is here. Boards and health units differ, and rules change: the linked page is the authority. Pages on ontario.ca couldn’t be read that way, so we link to them without repeating them. If something is out of date, <a href="{fix}">tell us</a>.', date=cq.read|long_date, fix=u('/corrections/')) }}</p>
 </div></div></section>

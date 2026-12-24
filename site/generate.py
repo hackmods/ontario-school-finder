@@ -1475,7 +1475,7 @@ class Site:
 
     def private_rows(self, items: list[dict]) -> list[dict]:
         return [{"number": s["number"], "name": s["name"], "city": s.get("city"), "level": self.PRIVATE_LEVEL[s["level"]],
-                 "ossd": s.get("ossd")} for s in items]
+                 "ossd": s.get("ossd"), "postal_code": s.get("postal_code")} for s in items]
 
     def private_page(self, s: dict) -> None:
         slug = cities.slug(s.get("city"))

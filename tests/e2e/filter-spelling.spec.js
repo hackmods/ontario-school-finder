@@ -5,16 +5,14 @@ const shown = (page) => page.locator("[data-filter-item]:visible");
 
 for (const [path, box, typed, right, found] of [
   ["/cities/", "#pf", "tornto", "toronto", "Toronto"], ["/fr/cities/", "#pf", "missisauga", "mississauga", "Mississauga"],
-  ["/private-schools/", "#prf", "montesori", "montessori", "Montessori"], ["/guides/who-can-enrol/", "#adm-board", "niagra catholic", "niagara catholic", "Niagara Catholic"],
+  ["/private-schools/", "#prf", "montesori", "montessori", "Montessori"], ["/guides/who-can-enrol/", "#adm-board", "niagra catholic", "niagara catholic", "Niagara CDSB"],
   ["/guides/schools-outside-your-area/", "#move-board", "hamliton", "hamilton", "Hamilton"], ["/guides/ap-ib-schools/", "#apf", "otawa", "ottawa", "Ottawa"],
-  ["/first-nation-schools/", "#fnf", "manitoulan", "manitoulin", null], ["/colleges-universities/", "#psf", "mcmastr", "mcmaster", "McMaster"]])
+  ["/first-nation-schools/", "#fnf", "atawapiskat", "attawapiskat", "Attawapiskat"], ["/colleges-universities/", "#psf", "mcmastr", "mcmaster", "McMaster"]])
   test(`${path} finds "${typed}"`, async ({ page }) => {
     await page.goto(path);
     await page.locator(box).fill(typed);
-    if (found) {
-      await expect(page.locator("[data-filter-status]").first()).toContainText(right);
-      await expect(shown(page).first()).toContainText(found);
-    }
+    await expect(page.locator("[data-filter-status]").first()).toContainText(right);
+    await expect(shown(page).first()).toContainText(found);
     await page.locator(box).fill("zzzz qqqq"); // nothing is close to this
     await expect(shown(page)).toHaveCount(0);
     await page.locator(box).fill("");
@@ -48,7 +46,7 @@ for (const [lang, words] of [["", [["cooking", "Hospitality"], ["computers", "In
     for (const [typed, name] of words) {
       await page.locator("#shsm-q").fill(typed);
       await expect(cards.filter({ hasText: name }).first(), typed).toBeVisible();
-      expect(await cards.count(), typed).toBeLessThan(6);
+      await expect.poll(() => cards.count(), typed).toBeLessThan(6); // the list follows the typing a moment later
     }
     await page.locator("#shsm-q").fill("zzzz");
     await expect(cards).toHaveCount(0);

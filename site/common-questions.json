@@ -1,5 +1,5 @@
 {
- "_about": "The official pages behind /guides/common-questions/. Two independent readers read every page under 'pages'; 'says' is the second reader's answer and 'quote' a few words from the page. The page's own sentences are in site/templates/guide-common.html, and say no more than these facts. 'links' are official pages we point to without repeating them, because they refused automated reading. Recheck once a year, before September. docs/PLAYBOOK.md section 3 has the rules.",
+ "_about": "The official pages behind /guides/common-questions/. Two independent readers read every page under 'pages'; 'says' is the second reader's answer and 'quote' a few words from the page. The page's own sentences are in site/templates/guide-common.html, and say no more than these facts. 'links' are official pages we point to without repeating them, because they refused automated reading. Recheck once a year, before September. docs/PLAYBOOK.md section 3 has the rules. 'paused' on ilc-apply is the date we last saw registrations paused: delete it once they reopen.",
  "read": "2026-12-24",
  "read_by": "agent (first reader, 2026-12-24)",
  "checked_by": "agent (second reader, 2026-12-24)",
@@ -21,7 +21,7 @@
    "url": "https://schools.wrdsb.ca/continuing-education/summer-school/literacy-and-numeracy-program/",
    "facts": [
     {
-     "says": "Yes. An in-person Literacy and Numeracy program ran July 6-24, 2026, 9:15 a.m. to 2:15 p.m. Only WRDSB students registered in a WRDSB school in 2025/2026 are eligible. Registration was March 9 to May 22, 2026, through the school's Guidance, Special Education Resource Teacher or principal/vice-principal. The page does not state a fee.",
+     "says": "Yes. An in-person Literacy and Numeracy program ran July 6-24, 2026, 9:15 a.m. to 2:15 p.m. Only WRDSB students registered in a WRDSB school in 2025/2026 are eligible. Registration was March 9 to May 22, 2026, through the school's Guidance, Special Education Resource Teacher or principal/vice-principal. The page does not state a fee. It was for students entering Grade 7, 8 or 9 in September 2026.",
      "quote": "The focus is on both numeracy and literacy for the three week summer program."
     }
    ]
@@ -145,6 +145,7 @@
   },
   "ilc-apply": {
    "url": "https://www.ilc.org/pages/how-to-apply",
+   "paused": "2026-12-24",
    "facts": [
     {
      "says": "Before applying, the parent or student completes the 'Letter Indicating Notification of Intent to Provide Home Schooling' and submits it to the school board (not to TVO ILC). The board then provides a 'Letter in Response to Parent's Notification', which must be uploaded with the application in the TVO ILC Portal.",
@@ -326,7 +327,7 @@
      "quote": "the student can be suspended from school for up to 20 school days."
     },
     {
-     "says": "A parent or guardian must attend the public health unit's immunization education session (online in Toronto) and receive a Vaccine Education Certificate, before the statement is notarized. It should be the same person who completes the statement. The original notarized form and a copy of the certificate are sent to the health unit.",
+     "says": "A parent or guardian must attend the public health unit's immunization education session (online in Toronto) and receive a Vaccine Education Certificate, before the statement is notarized. It should be the same person who completes the statement. The original notarized form and a copy of the certificate are sent to the health unit. The page says the Immunization of School Pupils Act requires the session.",
      "quote": "along with an education session certificate must be provided to TPH."
     }
    ]
@@ -335,7 +336,7 @@
    "url": "https://peelregion.ca/health/vaccinations/vaccine-requirements-child-care-school",
    "facts": [
     {
-     "says": "Two types: medical, and non-medical (conscience or religious belief). For a non-medical school exemption in Peel, a parent downloads and completes a separate Ministry of Health statement form for each child, has it commissioned by an Ontario commissioner for taking affidavits (e-notarized not accepted), sends the original to Peel Region Immunization Records by courier or registered mail, and keeps a copy.",
+     "says": "Two types: medical, and non-medical (conscience or religious belief). For a non-medical school exemption in Peel, a parent downloads and completes a separate Ministry of Health statement form for each child, has it commissioned by an Ontario commissioner for taking affidavits (e-notarized not accepted), sends the original to Peel Region Immunization Records by courier or registered mail, and keeps a copy. An exempted child may be kept out of school during an outbreak. The page words the education session as optional; Toronto's page says the Immunization of School Pupils Act requires it.",
      "quote": "Commission the form by a commissioner for taking affidavits in Ontario."
     }
    ]

@@ -1166,9 +1166,12 @@ Keep short topic labels in the two directories and full service names on the des
 ## Common questions, and filter boxes · December 24, 2026
 - **`/guides/common-questions/` says only what two readers found** on 30 official pages. `site/common-questions.json` holds each page, what it says and a few of its words; `site/common_questions.py` stops the build without two readers. The guide's own sentences are in `guide-common.html` and go no further than those facts.
 - **A board's rule is named as that board's rule.** There is no province-wide page we could read on uniforms, night school or homeschooling dates, so the guide says "Halton's public board" and "at the two boards we read", never "in Ontario".
-- **A page that refuses automated reading is linked, never repeated.** ontario.ca refused on December 24, so its pages on homeschooling, meals and vaccines are under `links`. School meals therefore says who to ask, and nothing about cost.
+- **A page that refuses automated reading is linked, never repeated.** ontario.ca refused on December 24, so its pages on homeschooling, meals, vaccines and finishing high school as an adult are under `links`. School meals therefore says who to ask, and nothing about cost.
 - **The CAEC card doesn't say what it leads to.** TVO ILC's own pages differ on college and apprenticeship, so the guide says to check with the college, trade or employer first.
 - **Words that are also in school names stay in the search** (`keep` in `school-query.js`): "adult high school Ottawa" shows the school and the guide. "Online nursing" isn't one of these phrases, so programs still answer it.
 - **"Home school" has two meanings.** Boards use it for the school an address is given, so it shows both guides; "home school area" shows only the second.
 - **A box that filters a list corrects spelling only when nothing matches,** and says what it is showing. A full postal code that matches nothing falls back to its first three characters. The rule is `respell()` in `spelling.js`, shared by every list.
 - **SHSM sectors are found by everyday words** (`WORDS` in `site/shsm.py`). They are for searching only and never shown: the Ministry's names stay as they are.
+- **On a phone, "More guides" is a list of titles,** one line each. Ten guides as full cards added about 2,300 px to the end of every guide; the descriptions are on `/guides/`.
+- **A pause has its own date.** `paused` on a page in `site/common-questions.json` shows the line about TVO ILC registrations; delete it when they reopen.
+- **A subject colleges teach too keeps its programs.** "Nutrition program" and "food program" show the meals guide and the college programs.

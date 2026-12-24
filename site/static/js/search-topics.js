@@ -23,7 +23,7 @@ const GUIDES = {
   move: () => ({ icon: "info", href: u("/guides/schools-outside-your-area/"), title: t("Going to a school outside your area"), text: t("How to ask your board for a different school, and what it says about dates and buses.") }),
   enrol: () => ({ icon: "info", href: u("/guides/who-can-enrol/"), title: t("Catholic and French-language schools: who can enrol"), text: t("Each board’s own rule, for elementary and high school.") }),
   home: () => ({ icon: "info", href: common("homeschooling"), title: t("Homeschooling"), text: t("Telling the school board, and what it means for credits and tests.") }),
-  tutor: () => ({ icon: "info", href: common("tutoring"), title: t("Tutoring and homework help"), text: t("Free help online, in English and in French.") }),
+  tutor: () => ({ icon: "info", href: common("tutoring"), title: t("Tutoring and homework help"), text: t("Free online math help in English, and homework help for French-language schools.") }),
   summer: () => ({ icon: "info", href: common("summer"), title: t("Summer and night school"), text: t("Who runs it, who can go and how to sign up.") }),
   adult: () => ({ icon: "info", href: common("adults"), title: t("High school courses online, or as an adult"), text: t("Courses from TVO ILC, the test that replaced the GED, and credit for what you know.") }),
   meals: () => ({ icon: "info", href: common("meals"), title: t("Breakfast and lunch at school"), text: t("Who to ask about meals at school.") }),
@@ -39,8 +39,11 @@ GUIDES.ib = GUIDES.ap;
 const KIND = new Set(["private", "independent", "school", "schools", "ecole", "ecoles", "privee", "privees", "in", "near", "around", "a", "au", "dans", "pres", "de", "du", "d", "l", "the", "ontario",
   // and what is asked about them: their list is searched by name and place
   "for", "pour", "best", "top", "good", "meilleure", "meilleures", "application", "applications", "apply", "admission", "admissions", "deadline", "deadlines", "cost", "costs", "tuition", "fee", "fees", "list"]);
+// words school-query.js reads as a kind of school that private schools do have in their names
+const NAMES = new Set(["montessori", "waldorf", "catholic", "catholique", "adult", "online", "virtual"]);
 /** The guides for a query read by school-query.js: [{ icon, href, title, text }]. */
 export function topics(read, q) {
-  const rest = norm(q).split(" ").filter((w) => !KIND.has(w)).join(" ");
+  // what no guide or filter used up: "private school uniforms toronto" -> "toronto", "montessori toronto" -> both words
+  const rest = norm(q).split(" ").filter((w) => !KIND.has(w) && (read.kept.includes(w) || NAMES.has(w))).join(" ");
   return [...read.topics, ...(GUIDES[read.prog] ? [read.prog] : [])].flatMap((k) => GUIDES[k](rest, read));
 }

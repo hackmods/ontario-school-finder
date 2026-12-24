@@ -30,7 +30,7 @@ sends a notice and one click restarts them.
 
 | What | Why a person | Where |
 |---|---|---|
-| Ontario's own pages on homeschooling, vaccines, school meals and online credits. The guide links to them and repeats nothing | ontario.ca refused automated reading on December 24 | `links` in `site/common-questions.json` |
+| Ontario's own pages on homeschooling, vaccines, school meals and finishing high school as an adult. The guide links to them and repeats nothing | ontario.ca refused automated reading on December 24 | `links` in `site/common-questions.json` |
 | Eleven boards: kindergarten and French Immersion dates, calendars, who can enrol, support offices. Huron Perth: who can enrol | Their sites turn automated readers away | [Sheet and list](boards-to-read.md) |
 | Humber, George Brown, Confederation, Canadore: program statuses, dates, links. Brock, Laurentian, Nipissing, McMaster, Ottawa: undergraduate lists. Brock and Ottawa: graduation rates. Canadore: its KPI page | The same | [Playbook 8 and 9](PLAYBOOK.md#8-undergraduate-program-lists), [KPI brief](board-info-briefs/ps-kpi-pages.md) |
 | Send the permission emails and log the replies | They go out in the owner's name | [Drafts](outreach.md), [boundaries letter](attendance-boundaries.md), [First Nations notices](first-nation-outreach.md) |
@@ -64,7 +64,7 @@ for every school in the City of Toronto.
 | September | Key dates and bell times; tuition members (`scripts/ps_statcan_members.py`); next year's application dates; undergraduate lists | [Playbook](PLAYBOOK.md) |
 | When Ontario posts them | Final 2025-26 enrolment files (drop `release="preliminary"`), 2026-27 SHSM list, a new EQAO year | `node scripts/newer-data.mjs` lists what is newer |
 | April 1, 2027 | St. Lawrence and Fleming plan to merge, if approved. Five campuses are `announced` as closing | `site/post-secondary/institutions.json` |
-| August | The 30 pages behind `/guides/common-questions/` (homeschooling, tutoring, summer school, vaccines). TVO ILC's pause on registrations sooner: the guide gives its date | Two readers, then `site/common-questions.json` |
+| August | The 30 pages behind `/guides/common-questions/` (homeschooling, tutoring, summer school, vaccines). TVO ILC's pause on registrations sooner: change or delete `paused` | Two readers, then `site/common-questions.json` |
 | Yearly | Schools without a working website link; private school list and links | `node scripts/find-school-websites.mjs`, `python -m pipeline.private` |
 
 ## Open engineering items

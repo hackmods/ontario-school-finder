@@ -186,6 +186,7 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   if (isPlace) out.town = townBoards(rows, boards, place, read);
   const asName = plain || !read.any || (inFull && !read.boards.length && ((read.rest.length && !isPlace) || (typing && tokens.length === 1)));
   if (asName) {
+    if (read?.both && !plain) out.read = { ...read, byName: true }; // its guide shows above the schools of that name
     const words = plain || inFull || !read.kept.length ? tokens : read.kept;
     // "schools in hamilton" means the town, not a school elsewhere with Hamilton in its name; "hamilton" alone keeps both
     const town = !plain && !inFull && isPlace && place !== qn;

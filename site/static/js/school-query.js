@@ -56,16 +56,17 @@ const SAYS = phrases([
   ["out of area|out of boundary|out of zone|out of district|out of catchment|cross boundary|optional attendance|school of choice|change school|change schools|changing schools|switch school|switch schools|transfer|transfers|transfer school|transfer schools|school transfer|hors secteur|hors zone|changer decole|changement decole|transfert", { topic: "move" }],
   ["admission committee|admissions committee|comite dadmission|comites dadmission|who can attend|who can enrol|who can enroll|who can go|non catholic|non catholics|not catholic|baptism|baptismal certificate|baptized|baptised|french language rights|french rights|rights holder|rights holders|non catholique|non catholiques|bapteme|certificat de bapteme|ayant droit|ayants droit|qui peut sinscrire", { topic: "enrol" }],
   // subjects of /guides/common-questions/. keep: the words stay in the search as well, because schools are named with them
-  ["homeschool|homeschools|homeschooling|homeschooled|homeschooler|homeschoolers|home schooling|home schooled|home education|unschooling|ecole a la maison|ecole maison|enseignement a la maison|enseignement a domicile|instruction a la maison|instruction en famille|scolarisation a la maison", { topic: "home" }],
+  ["homeschool|homeschools|homeschooling|homeschooled|homeschooler|homeschoolers|home schooling|home schooled|home education|unschooling|ecole a la maison|lecole a la maison|ecole maison|scolarite a la maison|enseignement a la maison|enseignement a domicile|instruction a la maison|instruction en famille|scolarisation a la maison", { topic: "home" }],
   ["home school|home schools", { topic: ["home", "area"] }], // also what boards call the school your address gives you
-  ["tutor|tutors|tutoring|free tutoring|homework|homework help|math help|math tutor|math tutoring|reading help|mathify|eureka|sos devoirs|tutorat|tuteur|tutrice|tuteurs|devoirs|aide aux devoirs|aide en maths|aide en mathematiques", { topic: "tutor" }],
-  ["summer school|summer schools|summer course|summer courses|summer class|summer classes|summer credit|summer credits|night school|night schools|night class|night classes|night course|night courses|evening school|evening class|evening classes|evening course|evening courses|credit recovery|ecole dete|ecoles dete|cours dete|ecole du soir|cours du soir|rattrapage|recuperation de credits", { topic: "summer" }],
+  ["tutor|tutors|tutoring|free tutoring|homework|homework help|math help|math tutor|math tutoring|reading help|mathify|eureka|sos devoirs|tutorat|tuteur|tutrice|tuteurs|devoirs|aide aux devoirs|aide en math|aide en maths|aide en mathematiques|aide en lecture", { topic: "tutor" }],
+  ["summer school|summer schools|summer course|summer courses|summer class|summer classes|summer credit|summer credits|night school|night schools|night class|night classes|night course|night courses|evening school|evening class|evening classes|evening course|evening courses|credit recovery|ecole dete|ecoles dete|cours dete|credit dete|credits dete|ecole du soir|ecole de soir|cours du soir|cours de soir|rattrapage|recuperation de credits", { topic: "summer" }],
   ["continuing education|con ed|education permanente|formation continue", { topic: "summer", keep: true }],
-  ["ged|ged test|caec|tvo ilc|high school equivalency|high school equivalency certificate|high school diploma|adult high school diploma|high school diploma for adults|finish high school|finish my high school|ossd|plar|desro|ccea|certificat canadien deducation des adultes|equivalence detudes secondaires|diplome detudes secondaires|finir mes etudes secondaires|terminer mes etudes secondaires", { topic: "adult" }],
-  ["adult school|adult schools|adult high school|adult high schools|adult education|adult ed|adult learning|adult learning centre|adult classes|adult courses|online school|online schools|online high school|online high schools|online high school courses|online courses|online classes|online learning|virtual school|virtual schools|elearning|e learning|distance education|distance learning|ecole pour adultes|ecoles pour adultes|education des adultes|education aux adultes|cours pour adultes|ecole en ligne|ecoles en ligne|cours en ligne|apprentissage en ligne|ecole virtuelle|formation a distance", { topic: "adult", keep: true }],
-  ["lunch|lunches|school lunch|school lunches|lunch program|lunch programs|hot lunch|hot lunches|breakfast|breakfasts|breakfast program|breakfast programs|breakfast club|breakfast clubs|snack|snacks|snack program|snack programs|meal|meals|school meals|meal program|food program|food programs|nutrition program|student nutrition program|cafeteria|repas|repas a lecole|diner|diners|dejeuner|dejeuners|petit dejeuner|petits dejeuners|club des petits dejeuners|collation|collations|programme alimentaire", { topic: "meals" }],
+  ["ged|ged test|caec|tvo ilc|high school equivalency|high school equivalency certificate|high school diploma|adult high school diploma|high school diploma for adults|finish high school|finish my high school|ossd|plar|prior learning assessment|deso|rda|reconnaissance des acquis|certificat dequivalence detudes secondaires|ccea|certificat canadien deducation des adultes|equivalence detudes secondaires|diplome detudes secondaires|finir mes etudes secondaires|terminer mes etudes secondaires|terminer ses etudes secondaires|finir mon secondaire|terminer mon secondaire", { topic: "adult" }],
+  ["adult school|adult schools|adult high school|adult high schools|adult education|adult ed|adult learning|adult learning centre|adult classes|adult courses|online school|online schools|online high school|online high schools|online high school courses|online courses|online classes|online learning|virtual school|virtual schools|elearning|e learning|distance education|distance learning|ecole pour adultes|ecoles pour adultes|ecole des adultes|ecoles des adultes|ecole secondaire pour adultes|ecoles secondaires pour adultes|education des adultes|education aux adultes|cours pour adultes|ecole en ligne|ecoles en ligne|cours en ligne|apprentissage en ligne|ecole virtuelle|ecoles virtuelles|ecole secondaire en ligne|ecole secondaire virtuelle|secondaire en ligne|cours secondaires en ligne|formation a distance", { topic: "adult", keep: true }],
+  ["lunch|lunches|school lunch|school lunches|lunch program|lunch programs|hot lunch|hot lunches|breakfast|breakfasts|breakfast program|breakfast programs|breakfast club|breakfast clubs|snack|snacks|snack program|snack programs|meal|meals|school meals|meal program|student nutrition program|student nutrition programs|cafeteria|repas|repas a lecole|diner|diners|dejeuner|dejeuners|petit dejeuner|petits dejeuners|club des petits dejeuners|collation|collations|programme alimentaire|programme dalimentation saine|programme dalimentation saine pour les eleves", { topic: "meals" }],
+  ["food program|food programs|nutrition program|nutrition programs|programme de nutrition|programme dalimentation", { topic: "meals", keep: true }], // colleges teach these too
   ["uniform|uniforms|school uniform|school uniforms|dress code|dress codes|school dress code|uniforme|uniformes|uniforme scolaire|uniformes scolaires|code vestimentaire|codes vestimentaires|tenue vestimentaire", { topic: "uniform" }],
-  ["vaccine|vaccines|vaccination|vaccinations|vaccinated|vaccine exemption|vaccine exemptions|vaccination record|vaccination records|immunization|immunizations|immunized|immunization record|immunization records|immunisation|shots|vaccin|vaccins|carnet de vaccination|exemption de vaccination", { topic: "vaccines" }],
+  ["vaccine|vaccines|vaccination|vaccinations|vaccinated|vaccine exemption|vaccine exemptions|vaccination record|vaccination records|immunization|immunizations|immunized|immunization record|immunization records|immunisation|dossier dimmunisation|carnet dimmunisation|shots|vaccin|vaccins|vacciner|carnet de vaccination|exemption de vaccination|exemption vaccinale", { topic: "vaccines" }],
   ["first nation|first nations|first nation school|first nation schools|first nations schools|indigenous|indigenous schools|premieres nations|premiere nation|autochtone|autochtones", { topic: "fn" }],
 ]);
 const LONGEST = 6;
@@ -73,11 +74,13 @@ const LONGEST = 6;
 // little words between the others; "Ontario" says nothing here
 const SKIP = new Set("in near around close next to beside at for with on by a an i want find my is are that have has offering autour proche dans pres avec pour au aux en et l d un une des les ontario".split(" "));
 // the rest of a question ("how do I know which school my child goes to"): they count for nothing once a guide or "near me" is read
-const ASK = new Set("how do does did to go goes going know can could should would will if it child children kid kids son daughter what which who when where there get me my we our you your am comment savoir mon ma enfant enfants quel quelle va aller est ce que qui peut je il elle son sa ou".split(" "));
+const ASK = new Set("how do does did to go goes going know can could should would will if it child children kid kids son daughter what which who when where there get me my we our you your am comment savoir mon ma enfant enfants quel quelle va aller est ce que qui peut je il elle son sa ou faire obtenir free gratuit gratuite gratuits gratuites".split(" "));
 // "ib program", "autism programs": the word adds nothing to a program already read
 const PROGRAM_WORDS = new Set("program programs programme programmes".split(" "));
 // "french school requirements": beside Catholic or French, these ask who can enrol
 const NEEDS = new Set("requirement requirements eligibility eligible criteria admission admissions exigence exigences critere criteres condition conditions admissible admissibilite".split(" "));
+// "math tutor", "tutorat en math": the subject is not a school's name
+const SUBJECTS = new Set("math maths mathematiques reading lecture".split(" "));
 // "kindergarten application deadline": beside a grade, a program or Catholic, these are about registering for school, not college
 const APPLY = new Set("apply application applications deadline deadlines demande demandes dadmission".split(" "));
 const AFTER_SCHOOL = /\b(colleges?|l?universit\w*|ouac|ocas|ouinfo)\b/;
@@ -136,6 +139,7 @@ function boardsIn(words, boards) {
  *   level, grade, prog, lang, catholic, gta   what to narrow to
  *   boards                                    the boards named
  *   near                                      "near me"
+ *   both                                      the words are a subject and also part of schools' names ("adult high school"): show both
  *   topics                                    guides that answer it, by their name in search-topics.js
  *   rest                                      the words left for a name or a place
  */
@@ -148,7 +152,7 @@ export function readQuery(q, boards) {
     for (; n > 0; n--) if ((hit = SAYS.get(words.slice(i, i + n).join(" ")))) break;
     if (hit?.topic) {
       for (const k of [].concat(hit.topic)) if (!topics.includes(k)) topics.push(k);
-      if (hit.keep) rest.push(...words.slice(i, i + n));
+      if (hit.keep) rest.push(...words.slice(i, i + n)), (says.both = true);
     }
     else if (hit) for (const [k, v] of Object.entries(hit)) says[k] ??= v;
     else rest.push(words[i]);
@@ -171,7 +175,7 @@ export function readQuery(q, boards) {
   const asked = topics.length > 0 || says.near;
   const program = says.prog || topics.includes("sped");
   // a year beside a guide ("school calendar 2026-2027") is not a school's name either
-  const said = rest.filter((w) => !SKIP.has(w) && !(asked && (ASK.has(w) || /^20\d\d$/.test(w))) && !(program && PROGRAM_WORDS.has(w)) && !(needs && NEEDS.has(w)));
+  const said = rest.filter((w) => !SKIP.has(w) && !(asked && (ASK.has(w) || /^20\d\d$/.test(w))) && !(program && PROGRAM_WORDS.has(w)) && !(topics.includes("tutor") && SUBJECTS.has(w)) && !(needs && NEEDS.has(w)));
   return { ...says, boards: named.boards, topics, rest: said.filter((w) => !PLAIN.has(w)), kept: said, any: Object.keys(says).length > 0 || topics.length > 0 || named.boards.length > 0 };
 }
 

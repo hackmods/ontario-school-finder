@@ -14,6 +14,8 @@ for (const [prefix, lang, own] of [["", "en", "In French"], ["/fr", "fr", "En an
     const other = page.locator(`main .mini-links a[hreflang="${lang === "en" ? "fr" : "en"}"]`);
     expect(await other.count()).toBeGreaterThan(2);
     for (const a of await other.all()) await expect(a).toContainText(own);
+    // a link inside a sentence says so too
+    if (lang === "en") await expect(page.locator('p:has(> a[href*="carrefour"])')).toContainText("(in French)");
     const vaccines = page.locator('section:has(h2#vaccines) a[href*="ontario.ca"]');
     await expect(vaccines).toHaveAttribute("href", lang === "en" ? /ontario\.ca\/page\// : /ontario\.ca\/fr\/page\//);
     for (const width of [375, 768, 1280, 1920, 2560]) {
@@ -25,8 +27,8 @@ for (const [prefix, lang, own] of [["", "en", "In French"], ["/fr", "fr", "En an
 const ASKED = [
   ["homeschooling", "homeschooling"], ["how do i homeschool my child", "homeschooling"], ["home school", "homeschooling"], ["tutoring", "tutoring"], ["homework help", "tutoring"],
   ["summer school", "summer"], ["night school", "summer"], ["ged", "adults"], ["high school diploma", "adults"], ["lunch program", "meals"], ["school uniforms", "meals"], ["dress code", "meals"],
-  ["vaccines", "vaccines"], ["immunization records", "vaccines"], ["tutering", "tutoring"], ["vacines", "vaccines"]];
-const DEMANDES = [["école à la maison", "homeschooling"], ["aide aux devoirs", "tutoring"], ["cours d'été", "summer"], ["cours du soir", "summer"], ["petit déjeuner", "meals"], ["code vestimentaire", "meals"], ["vaccins", "vaccines"], ["uniforme", "meals"]];
+  ["vaccines", "vaccines"], ["immunization records", "vaccines"], ["free homework help", "tutoring"], ["nutrition program", "meals"], ["continuing education", "summer"], ["tutering", "tutoring"], ["vacines", "vaccines"]];
+const DEMANDES = [["école à la maison", "homeschooling"], ["faire l’école à la maison", "homeschooling"], ["DESO", "adults"], ["finir mon secondaire", "adults"], ["école secondaire en ligne", "adults"], ["aide aux devoirs gratuite", "tutoring"], ["cours de soir", "summer"], ["programme d’alimentation saine", "meals"], ["dossier d’immunisation", "vaccines"], ["aide aux devoirs", "tutoring"], ["cours d'été", "summer"], ["cours du soir", "summer"], ["petit déjeuner", "meals"], ["code vestimentaire", "meals"], ["vaccins", "vaccines"], ["uniforme", "meals"]];
 for (const [prefix, list] of [["", ASKED], ["/fr", DEMANDES]])
   test(`everyday questions reach the right part of the guide ${prefix || "/en"}`, async ({ page }) => {
     for (const [q, at] of list) {
@@ -46,6 +48,16 @@ test("schools named with these words are still found by name", async ({ page }) 
   await page.goto("/search/?q=" + encodeURIComponent("home school area")); // the school an address is given, not homeschooling
   await expect(page.locator('[data-guides] a[href="/boards/"]').first()).toBeVisible();
   await expect(page.locator(`[data-guides] a[href^="${GUIDE}"]`)).toHaveCount(0);
+});
+
+test("a subject colleges teach too keeps its programs, and a private school's uniform its list", async ({ page }) => {
+  await page.goto("/search/?q=" + encodeURIComponent("nutrition program"));
+  await expect(page.locator(`[data-guides] a[href="${GUIDE}#meals"]`)).toBeVisible();
+  await expect(page.locator('[data-results] a[href*="/colleges-universities/programs/"]').first()).toBeVisible();
+  await page.goto("/search/?q=" + encodeURIComponent("private school uniforms"));
+  await expect(page.locator('[data-guides] a[href="/private-schools/"]')).toBeVisible(); // the whole list, not one searched for "uniforms"
+  await page.goto("/search/?q=" + encodeURIComponent("montessori toronto"));
+  await expect(page.locator('[data-guides] a[href^="/private-schools/"]')).toHaveAttribute("href", "/private-schools/?q=montessori%20toronto");
 });
 
 test("the suggestions and the home page lead to it too", async ({ page }) => {
