@@ -228,7 +228,8 @@ export function searcher(rows) {
 const KIND = /^(college|collegiale?|university|universite|polytechnic|polytechnique|of|the|de|d)$/;
 /**
  * schoolNamed(schools, rows) -> (query) => { school, rest: the other words } for the school the query names, or undefined.
- * .respelled(query) is for a query that matched nothing: the same with `fixed`, the words put right ("mcmastr" -> "mcmaster").
+ * .respelled(query) is for a query that matched nothing: the same with `fixed`, the words put right ("mcmastr" -> "mcmaster");
+ * .mend(query) gives those words alone, or null.
  * A school is { n: English name, nf: French name, a: [other names in use], u: its address when it has no rows, short: true }.
  * Its full name means that school alone: "University of Toronto" isn't Guelph for its Toronto campus. With `u` or `short`, its short
  * name counts too, so "mcmaster" isn't respelled "master"; not one that is also a place or a word in the rows ("Ottawa", "Northern").
@@ -253,11 +254,15 @@ export function schoolNamed(schools, rows) {
     const [key, school] = keys.find(([k]) => q.includes(` ${k} `)) || [];
     return school && { school, rest: q.replace(` ${key} `, " ").trim() };
   };
-  const words = new Map(keys.flatMap(([key]) => key.split(" ")).filter((w) => w.length > 3 && !KIND.test(w)).map((w) => [w, 0]));
-  find.respelled = (query) => {
+  const words = new Map([...keys.flatMap(([key]) => key.split(" ")).filter((w) => w.length > 3 && !KIND.test(w)), "university", "universite", "college", "polytechnic"].map((w) => [w, 0]));
+  // the query with the words of the schools' names put right, or null: "univeristy of tornto"
+  find.mend = (query) => {
     const typed = norm(query).split(" ").filter(Boolean);
     const fixed = typed.map((w) => (words.has(w) || KIND.test(w) || used(w) ? w : closest(w, words))).join(" ");
-    const hit = fixed !== typed.join(" ") && find(fixed);
+    return fixed === typed.join(" ") ? null : fixed;
+  };
+  find.respelled = (query) => {
+    const fixed = find.mend(query), hit = fixed && find(fixed);
     return hit ? { ...hit, fixed } : undefined;
   };
   return find;
@@ -281,6 +286,14 @@ export function sameCorrection(study, q, fixed) {
   };
   const kept = Object.fromEntries(Object.entries(study || {}).map(([k, x]) => [k, keep(x)]));
   return { study: kept, fixed: both.join(" ") };
+}
+
+/** What was found about studying, beside a college that is spelled right: a correction of its name goes ("mcmaster" isn't "master"),
+    one of the other words stays ("seneca nurssing"). `rest`: those other words. */
+export function besideName(study, q, rest = "") {
+  const typed = norm(q).split(" "), others = rest.split(" ");
+  const right = (x) => !x?.fixed || (x.fixed.split(" ").length === typed.length && x.fixed.split(" ").every((w, i) => w === typed[i] || (others.includes(typed[i]) && !KIND.test(w))));
+  return Object.fromEntries(Object.entries(study || {}).map(([k, x]) => [k, right(x) ? x : undefined]));
 }
 
 export const pad = (...parts) => ` ${norm(parts.filter(Boolean).join(" "))} `;

@@ -40,12 +40,14 @@ const KIND = new Set(["private", "independent", "school", "schools", "ecole", "e
   // and what is asked about them: their list is searched by name and place
   "for", "pour", "best", "top", "good", "meilleure", "meilleures", "application", "applications", "apply", "admission", "admissions", "deadline", "deadlines", "cost", "costs", "tuition", "fee", "fees", "list"]);
 // words school-query.js reads as a kind of school that private schools do have in their names
-const NAMES = new Set(["montessori", "waldorf", "catholic", "catholique", "adult", "online", "virtual"]);
+const NAMES = new Set(["montessori", "waldorf", "catholic", "catholique", "adult", "online", "virtual", "christian", "islamic", "muslim", "jewish"]);
+// their list has them in English only
+const ENGLISH = { chretien: "christian", chretienne: "christian", chretiennes: "christian", islamique: "islamic", islamiques: "islamic", musulman: "islamic", musulmane: "islamic", musulmanes: "islamic", juif: "jewish", juive: "jewish", juives: "jewish", catholique: "catholic", catholiques: "catholic" };
 /** The guides for a query read by school-query.js: [{ icon, href, title, text }]. `code`: the postal code typed beside the words. */
 export function topics(read, q, code) {
   // what no guide or filter used up: "private school uniforms toronto" -> "toronto", "montessori toronto" -> both words
-  const typed = norm(q).split(" "), kinds = typed.filter((w) => NAMES.has(w));
+  const typed = norm(q).split(" ").map((w) => (read.topics.includes("private") && ENGLISH[w]) || w), kinds = typed.filter((w) => NAMES.has(w));
   // "montessori near L5B 3X1": the kind and the area
-  const rest = code ? [...kinds, code.replace(/^(...)(...)$/, "$1 $2")].join(" ") : typed.filter((w) => !KIND.has(w) && (read.kept.includes(w) || NAMES.has(w))).join(" ");
+  const rest = code ? [...kinds, code.replace(/^(...)(...)$/, "$1 $2")].join(" ") : typed.filter((w) => !KIND.has(w) && (NAMES.has(w) || read.kept.includes(w))).join(" ");
   return [...read.topics, ...(GUIDES[read.prog] ? [read.prog] : [])].flatMap((k) => GUIDES[k](rest, read));
 }

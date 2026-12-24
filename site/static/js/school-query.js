@@ -2,7 +2,7 @@
 // board", "schools near me", "best schools". It says what the words mean (a level, a program, a board, a guide) and leaves
 // the rest as a name or a place for the search itself. It never orders schools: search.js does that, and never by results.
 import { norm, gradesOffered, levelMatches } from "./lib.js";
-import { closest } from "./spelling.js";
+import { closest, distance } from "./spelling.js";
 
 // program filters use flags from the search index: fi = French Immersion (Ministry list), fb = French Immersion
 // (the board's own list), ef/eb = Extended French (Ministry / board list), sh = SHSM sectors
@@ -61,8 +61,8 @@ const SAYS = phrases([
   ["tutor|tuter|tutors|tuters|tutoring|free tutoring|homework|homework help|math help|math tutor|math tutoring|reading help|mathify|eureka|sos devoirs|tutorat|tuteur|tutrice|tuteurs|devoirs|aide aux devoirs|aide en math|aide en maths|aide en mathematiques|aide en lecture", { topic: "tutor" }],
   ["summer school|summer schools|summer course|summer courses|summer class|summer classes|summer credit|summer credits|night school|night schools|night class|night classes|night course|night courses|evening school|evening class|evening classes|evening course|evening courses|credit recovery|ecole dete|ecoles dete|cours dete|credit dete|credits dete|ecole du soir|ecole de soir|cours du soir|cours de soir|rattrapage|recuperation de credits", { topic: "summer" }],
   ["continuing education|con ed|education permanente|formation continue", { topic: "summer", keep: true }],
-  ["ged|ged test|caec|tvo ilc|high school equivalency|high school equivalency certificate|high school diploma|adult high school diploma|high school diploma for adults|finish high school|finish my high school|ossd|plar|prior learning assessment|deso|rda|reconnaissance des acquis|certificat dequivalence detudes secondaires|ccea|certificat canadien deducation des adultes|equivalence detudes secondaires|diplome detudes secondaires|finir mes etudes secondaires|terminer mes etudes secondaires|terminer ses etudes secondaires|finir mon secondaire|terminer mon secondaire", { topic: "adult" }],
-  ["adult school|adult schools|adult high school|adult high schools|adult education|adult ed|adult learning|adult learning centre|adult classes|adult courses|online school|online schools|online high school|online high schools|online high school courses|online courses|online classes|online learning|virtual school|virtual schools|elearning|e learning|distance education|distance learning|ecole pour adultes|ecoles pour adultes|ecole des adultes|ecoles des adultes|ecole secondaire pour adultes|ecoles secondaires pour adultes|education des adultes|education aux adultes|cours pour adultes|ecole en ligne|ecoles en ligne|cours en ligne|apprentissage en ligne|ecole virtuelle|ecoles virtuelles|ecole secondaire en ligne|ecole secondaire virtuelle|secondaire en ligne|cours secondaires en ligne|formation a distance", { topic: "adult", keep: true }],
+  ["ged|ged test|caec|tvo ilc|high school equivalency|high school equivalency certificate|high school diploma|adult high school diploma|high school diploma for adults|finish high school|finish my high school|ossd|plar|prior learning assessment|deso|rda|reconnaissance des acquis|certificat dequivalence detudes secondaires|ccea|certificat canadien deducation des adultes|equivalence detudes secondaires|diplome detudes secondaires|diplome detudes secondaire|finir mes etudes secondaires|terminer mes etudes secondaires|terminer ses etudes secondaires|finir mon secondaire|terminer mon secondaire", { topic: "adult" }],
+  ["adult school|adult schools|adult high school|adult high schools|adult education|adult ed|adult learning|adult learning centre|adult classes|adult courses|online school|online schools|online high school|online high schools|online high school courses|online courses|online classes|online learning|virtual school|virtual schools|elearning|e learning|distance education|distance learning|ecole pour adultes|ecoles pour adultes|ecole des adultes|ecoles des adultes|ecole secondaire pour adultes|ecoles secondaires pour adultes|education des adultes|education des adulte|education aux adultes|cours pour adultes|ecole en ligne|ecoles en ligne|cours en ligne|apprentissage en ligne|ecole virtuelle|ecoles virtuelles|ecole virtuel|ecoles virtuels|ecole secondaire virtuel|ecole secondaire en ligne|ecole secondaire virtuelle|secondaire en ligne|cours secondaires en ligne|formation a distance", { topic: "adult", keep: true }],
   ["lunch|lunches|school lunch|school lunches|lunch program|lunch programs|hot lunch|hot lunches|breakfast|breakfasts|breakfast program|breakfast programs|breakfast club|breakfast clubs|snack|snacks|snack program|snack programs|meal|meals|school meals|meal program|student nutrition program|student nutrition programs|cafeteria|repas|repas a lecole|diner|diners|dejeuner|dejeuners|petit dejeuner|petits dejeuners|club des petits dejeuners|collation|collations|programme alimentaire|programme dalimentation saine|programme dalimentation saine pour les eleves", { topic: "meals" }],
   ["food program|food programs|nutrition program|nutrition programs|programme de nutrition|programme dalimentation", { topic: "meals", keep: true }], // colleges teach these too
   ["uniform|uniforms|school uniform|school uniforms|dress code|dress codes|school dress code|uniforme|uniformes|uniforme scolaire|uniformes scolaires|code vestimentaire|codes vestimentaires|tenue vestimentaire", { topic: "uniform" }],
@@ -72,13 +72,22 @@ const SAYS = phrases([
 // "l'uniforme scolaire" comes as "luniforme scolaire": looked up without its article too
 const lookUp = (p) => SAYS.get(p) || (/^[ld][aeiouh]\w{4}/.test(p) ? SAYS.get(p.slice(1)) : undefined);
 const LONGEST = 6;
+// every word of those phrases: spelled right, so never changed into a school's name ("registration date" is not "dame")
+const SAID = new Set([...SAYS.keys()].flatMap((key) => key.split(" ")));
+// slips that begin a school's or a town's name, so they would find that instead: St. Scholastica, Frechette, Borden. Only beside the
+// words that show what was meant: "st schol" is a name.
+const SLIPS = [
+  [/\b(high|secondary|elementary|primary|catholic|middle|private|public|night|summer) schol\b/g, "$1 school"],
+  [/\bfrech (?=schools?\b)/g, "french "],
+  [/\bschool bord\b/g, "school board"],
+];
 // the subjects of that guide: their short words ("lunch", "shots", "tutor") are one letter from people's names and other words
 const COMMON = new Set(["home", "tutor", "summer", "adult", "meals", "uniform", "vaccines"]);
 
 // little words between the others; "Ontario" says nothing here
 const SKIP = new Set("in near around close next to beside at for with on by a an i want find my is are that have has offering autour proche dans pres avec pour au aux en et l d un une des les ontario".split(" "));
 // the rest of a question ("how do I know which school my child goes to"): they count for nothing once a guide or "near me" is read
-const ASK = new Set("how do does did to go goes going know can could should would will if it child children kid kids son daughter what which who when where there get me my we our you your am comment savoir mon ma enfant enfants quel quelle va aller est ce que qui peut je il elle son sa ou faire obtenir free gratuit gratuite gratuits gratuites student students eleve eleves".split(" "));
+const ASK = new Set("how do does did to go goes going know can could should would will if it child children kid kids son daughter what which who when where there get me my we our you your am comment savoir mon ma enfant enfants quel quelle va aller est ce que qui peut je il elle son sa ou faire obtenir free gratuit gratuite gratuits gratuites student students eleve eleves date dates matin retard greve delai delais".split(" "));
 // "ib program", "autism programs": the word adds nothing to a program already read
 const PROGRAM_WORDS = new Set("program programs programme programmes".split(" "));
 // "french school requirements": beside Catholic or French, these ask who can enrol
@@ -109,6 +118,19 @@ const letters = (b) => {
 const without = (list, i) => list.filter((_, j) => j !== i);
 const distinct = (b) => (b._d ||= norm(b.name).split(" ").flatMap((w) => (SHORT[w] || w).split(" ")).filter((w) => !BOARD_WORDS.has(w)));
 
+/** "peel region schools", "region of durham", "simcoe county": the public and Catholic boards named for it. Nothing when the English public
+    board there has another name ("wellington county" is Upper Grand's): the Catholic board alone would be half an answer. */
+function regionBoards(words, boards) {
+  const at = words.findIndex((w) => /^(region|county)$/.test(w));
+  if (at < 0 || words.some((w) => /^(college|universit)/.test(w))) return null;
+  const from = /^(of|de|du)$/.test(words[at + 1]) ? at + 2 : at - 1, name = words[from];
+  const hits = boards.filter((b) => /^english-/.test(b.sys) && distinct(b).includes(name));
+  if (!hits.some((b) => b.sys === "english-public")) return null;
+  const used = new Set(hits.flatMap(distinct)); // "prince edward county"
+  const rest = words.filter((w, i) => !used.has(w) && i !== at && !(from > at && i === at + 1));
+  return { boards: hits, rest, orName: rest.some((w) => !PLAIN.has(w)) };
+}
+
 /** The boards the words name, and the words left over: "tdsb high schools", "peel district school board". */
 function boardsIn(words, boards) {
   const none = { boards: [], rest: words };
@@ -118,7 +140,10 @@ function boardsIn(words, boards) {
     const hits = ALIAS[w] ? boards.filter((b) => b.n === ALIAS[w]) : w.length > 3 ? boards.filter((b) => letters(b) === w) : [];
     if (hits.length) return { boards: hits, rest: without(words, i).filter((x) => !["board", "conseil", "scolaire"].includes(x)) };
   }
-  if (!SAYS_BOARD.test(words.join(" "))) return none;
+  if (!SAYS_BOARD.test(words.join(" "))) return regionBoards(words, boards) || none;
+  // put right first: with "carlton" passed over, "ottawa carlton district school board" would name the Ottawa Catholic board
+  const says = (boards._says ||= new Map([...BOARD_WORDS, ...boards.flatMap(distinct)].map((w) => [w, 0])));
+  words = words.map((w) => (says.has(w) ? w : closest(w, says)));
   const catholic = words.some((w) => /^(catholi|separate|cdsb|csb|csdc)/.test(w));
   let best = [], most = 0;
   for (const b of boards) {
@@ -145,10 +170,11 @@ function boardsIn(words, boards) {
  *   near                                      "near me"
  *   both                                      the words are a subject and also part of schools' names ("adult high school"): show both
  *   topics                                    guides that answer it, by their name in search-topics.js
+ *   orName                                    the boards are a region's, and the other words may make it a school's name
  *   rest                                      the words left for a name or a place
  */
 export function readQuery(q, boards) {
-  const all = norm(q).split(" ").filter(Boolean);
+  const all = SLIPS.reduce((text, [slip, right]) => text.replace(slip, right), norm(q)).split(" ").filter(Boolean);
   const named = boardsIn(all, boards);
   const words = named.rest, rest = [], says = {}, topics = [];
   for (let i = 0; i < words.length;) {
@@ -179,21 +205,24 @@ export function readQuery(q, boards) {
   const asked = topics.length > 0 || says.near;
   const program = says.prog || topics.includes("sped");
   // a year beside a guide ("school calendar 2026-2027") is not a school's name either
-  const said = rest.filter((w) => !SKIP.has(w) && !(asked && (ASK.has(w) || /^20\d\d$/.test(w))) && !(program && PROGRAM_WORDS.has(w)) && !(topics.includes("tutor") && SUBJECTS.has(w)) && !(needs && NEEDS.has(w)));
-  return { ...says, boards: named.boards, topics, rest: said.filter((w) => !PLAIN.has(w)), kept: said, any: Object.keys(says).length > 0 || topics.length > 0 || named.boards.length > 0 };
+  // ("st matin" is a saint's name)
+  const said = rest.filter((w, i) => !SKIP.has(w) && !(asked && ((ASK.has(w) && rest[i - 1] !== "st") || /^20\d\d$/.test(w))) && !(program && PROGRAM_WORDS.has(w)) && !(topics.includes("tutor") && SUBJECTS.has(w)) && !(needs && NEEDS.has(w)));
+  return { ...says, boards: named.boards, orName: !!named.orName, topics, rest: said.filter((w) => !PLAIN.has(w)), kept: said, any: Object.keys(says).length > 0 || topics.length > 0 || named.boards.length > 0 };
 }
 
 const KINDS = ["level", "grade", "prog", "lang", "catholic", "gta", "near"];
 /**
  * The query with its misspelled words put right, or null. A word may be wrong only when no school's name and no place starts with it.
  *   1. the words that say what is asked ("tutering", "kindergarden", "nigth school"), each only if it then means something
- *   2. what is left: a place first ("vaccines hamiltn"), else a school's name ("bell times lisgr"). Beside a subject of the common
- *      questions guide only a long name counts ("uniforms brebuf"): a short word there was an ordinary one ("how many vaccines").
+ *   2. what is left: a place first ("vaccines hamiltn"), unless a school's name is nearer ("eqao markvile") or the other words are part
+ *      of one ("bus st veronca"). Beside a subject of the common questions guide only a long name counts ("uniforms brebuf"): a short
+ *      word there was an ordinary one ("how many vaccines").
  */
 export function mendQuery(rows, boards, q) {
   const texts = (r) => r._w || (r._w = [...new Set(`${r._n} ${r._c} ${r._a}`.split(" "))]);
   const has = (r, w) => texts(r).some((x) => x.startsWith(w));
-  const known = (w) => rows.some((r) => has(r, w));
+  const known = (w) => rows.some((r) => has(r, w)), whole = (w) => rows.some((r) => texts(r).includes(w));
+  const lost = (w) => !known(w) && !SAID.has(w);
   const count = (list, of) => { const m = new Map(); for (const r of list) for (const w of of(r)) m.set(w, (m.get(w) || 0) + 1); return m; };
   const named = count(rows, texts), every = new Map(named), short = new Map();
   for (const [key, { topic }] of SAYS) for (const w of key.split(" ")) {
@@ -206,41 +235,52 @@ export function mendQuery(rows, boards, q) {
   const says = (r) => r.topics.length + r.boards.length + KINDS.filter((k) => r[k]).length;
   // a short word of that guide only as part of a phrase it knows: "lunh program", never "lynch"
   const inPhrase = (list, w) => list.some((_, i) => [2, 3, 4].some((n) => list.slice(i, i + n).length === n && list.slice(i, i + n).includes(w) && SAYS.has(list.slice(i, i + n).join(" "))));
-  for (const w of read.rest) {
-    if (known(w)) continue;
-    const phrase = closest(w, short);
-    const better = (x) => { // it names a subject, or finishes one: "eqao resluts"
-      const now = readQuery(swap(w, x).join(" "), boards);
-      return says(now) > says(read) || (read.topics.length > 0 && now.topics.length >= read.topics.length && now.rest.length < read.rest.length);
-    };
-    const to = [closest(w, every), ...(inPhrase(swap(w, phrase), phrase) ? [phrase] : [])].find((x) => x !== w && better(x));
-    if (to) use(swap(w, to));
-  }
+  const subjects = () => {
+    for (const w of read.rest) {
+      if (whole(w)) continue; // not known(): "privat" begins a name and is still "private", when that means something
+      const better = (x) => { // it names a subject, or finishes one: "eqao resluts"
+        const now = readQuery(swap(w, x).join(" "), boards);
+        return says(now) > says(read) || (read.topics.length > 0 && now.topics.length >= read.topics.length && now.rest.length < read.rest.length);
+      };
+      const first = closest(w, every), phrase = closest(w, short), limit = w.length > 7 ? 2 : 1;
+      // then every word of the subjects as near: "clases" is one letter from "classe" and from "classes"
+      const near = first === w ? [] : [...SAID].filter((x) => x.length > 3 && x[0] === w[0] && every.has(x) && !SKIP.has(x) && !ASK.has(x)).map((x) => [distance(w, x, limit), x]).filter(([d]) => d <= limit).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+      const to = [first, ...near, ...(inPhrase(swap(w, phrase), phrase) ? [phrase] : [])].find((x) => x !== w && better(x));
+      if (to) use(swap(w, to));
+    }
+  };
   const names = (from) => {
     for (const w of read.rest) { // "anna mcrea": the schools that match the other words first
+      if (SAID.has(w)) continue;
       const others = read.rest.filter((x) => x !== w);
       if (!others.length) break;
       const near = rows.filter((r) => others.every((x) => has(r, x)));
       const better = near.length ? closest(w, count(near, texts)) : w;
       if (better !== w) return use(swap(w, better));
     }
-    for (const w of read.rest) if (!known(w)) use(swap(w, closest(w, from)));
+    for (const w of read.rest) if (lost(w)) use(swap(w, closest(w, from)));
   };
-  const lost = read.rest.filter((w) => !known(w));
-  if (!read.topics.length) names(every);
-  else if (read.rest.length && !rows.some((r) => read.rest.every((w) => has(r, w)))) {
+  subjects();
+  if (!read.topics.length) {
+    const before = words;
+    names(every);
+    if (words.some((w, i) => w !== before[i])) subjects(); // "lunh progam": with "program" put right, "lunh" can be read
+  } else if (read.rest.length && !rows.some((r) => read.rest.every((w) => has(r, w)))) {
     const places = count(rows, (r) => r._c.split(" "));
     places.set("ontario", 0);
     const before = words, common = read.topics.some((k) => COMMON.has(k));
-    const put = lost.map((w) => closest(w, places));
-    use(words.map((w) => (lost.includes(w) ? put[lost.indexOf(w)] : w)));
-    const towns = [read.rest.join(" "), put.join(" ")];
-    if (!put.length || !rows.some((r) => r._c && towns.includes(r._c))) {
+    const isTown = (list) => rows.some((r) => r._c && r._c === list.join(" "));
+    const slips = read.rest.filter(lost), put = slips.map((w) => closest(w, places));
+    const asNear = slips.every((w, i) => { const name = closest(w, named); return name === w || distance(w, put[i], 2) <= distance(w, name, 2); });
+    const withTown = words.map((w) => (slips.includes(w) ? put[slips.indexOf(w)] : w));
+    use(withTown);
+    const town = isTown(read.rest);
+    if (!town || !asNear) {
       use(before);
       names(named); // the subject is known, so only a name can be left
       const schools = rows.some((r) => read.rest.every((w) => has(r, w)));
-      const long = read.rest.some((w) => w.length > 5 && !places.has(w)) && !words.some((w, i) => w !== before[i] && w + "s" === before[i]);
-      if (!schools || (common && !long)) use(before);
+      const long = read.rest.some((w) => w.length > 5) && rows.some((r) => read.rest.every((w) => ` ${r._n} ${r._a}`.includes(` ${w}`))) && !words.some((w, i) => w !== before[i] && w + "s" === before[i]);
+      if (!schools || (common && !long)) use(town || isTown(put) ? withTown : before);
     }
   }
   return words.join(" ") === typed ? null : words.join(" ");

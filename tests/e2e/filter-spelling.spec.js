@@ -36,6 +36,12 @@ test("private schools are found by postal code, or by its first three characters
     await expect(page.locator("#prf")).toHaveValue(near);
     await expect(shown(page)).toHaveCount(area);
   }
+  await page.goto("/private-schools/");
+  await page.locator("#prf").fill("L5B 3X"); // still being typed
+  await expect(shown(page)).toHaveCount(area);
+  await page.locator("#prf").fill("montesori L5B 9Z9"); // a slip beside a code
+  await expect(page.locator("[data-filter-status]")).toContainText("montessori L5");
+  await expect(shown(page).first()).toContainText(/montessori/i);
   await page.goto("/private-schools/?q=" + encodeURIComponent("K4A 1A1")); // no private school there: the areas beside it
   await expect(page.locator("[data-filter-status]")).toContainText("Showing results for “K4”");
   await expect(shown(page).first()).toBeVisible();
@@ -50,8 +56,8 @@ test("private schools are found by postal code, or by its first three characters
   expect(await shown(page).count()).toBeGreaterThan(50);
 });
 
-for (const [lang, words] of [["", [["cooking", "Hospitality"], ["computers", "Information"], ["cars", "Transportation"], ["trades", "Construction"], ["nursing", "Health"], ["truck driver", "Transportation"], ["health care", "Health"], ["culinary arts", "Hospitality"], ["helth care", "Health"]]],
-  ["/fr", [["cuisine", "Hôtellerie"], ["informatique", "Technologie"], ["pompier", "Justice"]]]])
+for (const [lang, words] of [["", [["cooking", "Hospitality"], ["computers", "Information"], ["cars", "Transportation"], ["trades", "Construction"], ["nursing", "Health"], ["truck driver", "Transportation"], ["health care", "Health"], ["culinary arts", "Hospitality"], ["helth care", "Health"], ["IT", "Information"], ["nonprofit", "Non-Profit"], ["trucking", "Transportation"], ["environmental science", "Environment"]]],
+  ["/fr", [["cuisine", "Hôtellerie"], ["informatique", "Technologie"], ["pompier", "Justice"], ["TI", "Technologie"], ["menuisier", "Construction"], ["ingénierie", "Fabrication"]]]])
   test("a sector is found by everyday words " + (lang || "/en"), async ({ page }) => {
     await page.goto(lang + "/guides/shsm/");
     const cards = page.locator("[data-sector]:visible");

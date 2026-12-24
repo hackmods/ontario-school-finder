@@ -1,8 +1,8 @@
 // /search/ page: full results with filters, "near me", and address search: placed on this site from the address index
 // (address-search.js); only what the index can't place goes to the NRCan Geolocation Service.
 import { asTyped, qs, qsa, esc, icon, norm, loadIndex, loadBoards, loadPostSecondary, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, settled, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
-import { searchAll, searchPostSecondary, mended, phoneSearch, codeIn, looksLikeAddress, inDefaultSearch } from "./search.js";
-import { PROGRAMS, readQuery } from "./school-query.js";
+import { searchAll, findColleges, mended, onlyKind, phoneSearch, codeIn, looksLikeAddress, inDefaultSearch } from "./search.js";
+import { PROGRAMS } from "./school-query.js";
 import { topics } from "./search-topics.js";
 import { nearest, locate } from "./near.js";
 import { schoolRow } from "./results.js";
@@ -133,24 +133,21 @@ let programsHTML = "";
 
 // The colleges and universities the words name ("mcmaster", "Queen's nursing"), each a link to its page here. The box above offers
 // the same ones as you type. A town alone ("Ottawa") is a search for its schools. `few`: no school matched, so a university's
-// affiliated colleges count too. `mend`: nothing matched, so the name may be misspelled; returns the words put right.
+// affiliated colleges count too, and "universities in Hamilton" is a question about them. `mend`: nothing matched, so the name may be
+// misspelled. Returns { shown: how many, rest: the other words, fixed: the words put right }.
 let namedHTML = "";
-async function collegesNamed(few, towns, mend) {
-  const list = await loadPostSecondary();
-  if (!list.length || (towns && !/\b(college|universit|polytechnic)/.test(norm(q)))) return 0;
-  const { names, campuses, campusFirst } = searchPostSecondary(list, q);
-  let fixed, found = [...names.map((r) => ({ r, name: (LANG === "fr" && r.nf) || r.n })), ...(few || campusFirst ? campuses.map(({ r, name, own }) => ({ r, name, own, part: true })) : [])];
-  if (!found.length) {
-    const find = (await import("./ps-query.js")).collegeNamed(list);
-    const hit = mend ? find.respelled(q) : find(q), r = hit?.school.r;
-    if (r) found = [{ r, name: (LANG === "fr" && r.nf) || r.n }];
-    fixed = hit?.fixed;
-  }
-  found = found.slice(0, 3);
+async function collegesNamed(words, { few = false, towns = false, mend = false } = {}) {
+  const list = await loadPostSecondary(), kind = /\b(college|universit|polytechnic)/.test(norm(words));
+  if (!list.length || (towns && !kind)) return { shown: 0 };
+  const { names, campuses, campusFirst, places, generic, rest, fixed } = await findColleges(list, words, mend);
+  const whole = (r) => ({ r, name: (LANG === "fr" && r.nf) || r.n });
+  let found = [...names.map(whole), ...(few || campusFirst ? campuses.map(({ r, name, own }) => ({ r, name, own, part: true })) : [])].slice(0, 3);
+  const there = generic || (few && !found.length && (kind || fixed)) ? places.map(whole) : [], all = generic || there.length > 0; // all: the list of every one too
+  found = [...found, ...there];
   const row = ({ r, name, part, own }) => `<a class="card row-link" href="${u(`/${r.t === "c" ? "college" : "university"}/${r.id}/${part ? "#campuses" : ""}`)}"><span class="main"><span class="t">${esc(name)}</span><span class="s">${esc([
     own ? t("Campus") : part ? t("Affiliated college") : r.t === "c" ? t("Public college") : t("Public university"), part ? (LANG === "fr" && r.nf) || r.n : (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · "))}</span></span><span class="chev">${icon("chev")}</span></a>`;
-  namedHTML = found.length ? `<h2>${t("Colleges and universities")}</h2><div class="career-hits" data-ps-named style="margin-bottom:20px">${found.map(row).join("")}</div>` : "";
-  return fixed || found.length;
+  namedHTML = found.length || all ? `<h2>${t("Colleges and universities")}</h2><div class="career-hits" data-ps-named style="margin-bottom:20px">${found.map(row).join("")}${all ? `<a class="card row-link" href="${u("/colleges-universities/")}"><span class="main"><span class="t">${t("All colleges and universities")}</span><span class="s">${t("Ontario’s public colleges and universities, A to Z")}</span></span><span class="chev">${icon("chev")}</span></a>` : ""}</div>` : "";
+  return { shown: found.length + (all ? 1 : 0), rest, fixed };
 }
 async function programResults(alone, found) {
   const { careers: work, programs: a, subjects: b, degrees: c } = found || (await (await import("./ps-programs.js")).searchStudy(q));
@@ -460,7 +457,7 @@ function readNote(res) {
   return `<p class="small muted" style="margin:0 0 12px" data-read-note>${parts.length ? t("From your words, showing: {what}.", { what: parts.join(" · ") }) : ""} ${none.length ? t("None of these schools is listed for: {what}.", { what: none.join(" · ") }) : ""} <a href="${u(`/search/?q=${encodeURIComponent(q)}&words=1`)}">${t("Search for these words in names only")}</a></p>`;
 }
 
-let guides = ""; // the guides for the words beside a postal code
+let guides = ""; // the guides for the words beside a postal code, and those words put right
 const guideCards = (res, code) => {
   const list = res.read ? topics(res.read, res.q, code) : [];
   return list.length ? `<div class="career-hits" data-guides style="margin-bottom:16px">${list.map((x) => `<a class="card row-link" href="${x.href}"><span class="main"><span class="t">${esc(x.title)}</span><span class="s">${esc(x.text)}</span></span><span class="chev">${icon("chev")}</span></a>`).join("")}</div>` : "";
@@ -495,30 +492,37 @@ async function run() {
   const plain = params.get("words") === "1";
   // "catholic high schools near L5B 3C1": the code says where, the other words say which; a school's name beside it is a name
   const inWords = plain ? null : codeIn(q);
-  let res = searchAll(rows, boards, inWords ? inWords.rest : q, { limit: 5000, plain });
+  let words = inWords ? inWords.rest : q, fixed = null; // the words to look up, without the code; and the same put right
+  let res = searchAll(rows, boards, words, { limit: 5000, plain });
+  const missed = () => res.kind === "text" && !res.allSchools.length && (!res.read?.any || res.read.rest.length > 0);
+  const right = () => (inWords ? `${asTyped(inWords.rest, fixed)} ${inWords.code.replace(/^(...)(...)$/, "$1 $2")}` : asTyped(q, fixed));
+  const note = () => (fixed ? `<p class="small muted" data-fixed>${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(right()) })}</p>` : "");
   if (inWords) {
-    const { rest } = readQuery(inWords.rest, boards);
-    if (!rest.length || rows.some((r) => r._c === rest.join(" "))) {
+    if (missed() && (fixed = mended(rows, boards, words))) [words, res] = [fixed, searchAll(rows, boards, fixed, { limit: 5000 })]; // "Otawa, ON K1N 6N5"
+    if (onlyKind(rows, boards, words)) {
       for (const [k, v] of Object.entries(res.filters)) if (!params.get(k)) filters[k] = v;
       narrow = res.narrow;
-      guides = guideCards(res, inWords.code); // "private schools near L5B 3X1": their list, above the public schools nearby
+      guides = note() + guideCards(res, inWords.code); // "private schools near L5B 3X1": their list, above the public schools nearby
       res = searchAll(rows, boards, inWords.code);
       if (res.kind === "postal") return postalNear(res.postal);
     }
   }
   // nothing by that name: a career or a program may fit ("plumber"); only then is the spelling put right ("anna mcrea")
-  let named = res.kind === "text" && !res.read?.any && !plain ? await collegesNamed(!res.allSchools.length, res.cities.length > 0).catch(() => 0) : 0;
-  let study, fixed = null;
-  if (res.kind === "text" && !res.allSchools.length && (!res.read?.any || res.read.rest.length) && !plain) {
+  const colleges = (mend) => collegesNamed(words, { few: !res.allSchools.length, towns: res.cities.length > 0, mend }).catch(() => ({ shown: 0 }));
+  let named = res.kind === "text" && !res.read?.any && !plain ? await colleges() : { shown: 0 };
+  let study;
+  if (missed() && !plain) {
     if (!res.read?.any) study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => null);
-    // the words name a college or university: they are spelled right, so nothing is respelled ("mcmaster" isn't "master")
-    if (named && study) study = Object.fromEntries(Object.entries(study).map(([k, x]) => [k, x?.fixed ? undefined : x]));
-    const exact = named || (study && Object.values(study).some((x) => x?.topical?.length && !x.fixed));
-    fixed = exact ? null : mended(rows, boards, q);
-    if (fixed) [res, study] = [searchAll(rows, boards, fixed, { limit: 5000 }), null];
-    else if (!exact && !res.read?.any && (fixed = (await collegesNamed(true, false, true).catch(() => 0)) || null)) {
-      named = 1; // one correction on the page, not two
-      ({ study, fixed } = (await import("./ps-query.js")).sameCorrection(study, q, fixed));
+    if (named.shown && study) study = (await import("./ps-query.js")).besideName(study, q, named.rest); // the college is spelled right
+    const exact = named.shown || (study && Object.values(study).some((x) => x?.topical?.length && !x.fixed));
+    const better = exact || inWords ? null : mended(rows, boards, q);
+    if (better) {
+      [fixed, words, res, study] = [better, better, searchAll(rows, boards, better, { limit: 5000 }), null];
+      if (!res.read?.any) named = await colleges(); // "sheriden college": the college too, as when it is spelled right
+    } else if (!exact && !res.read?.any) {
+      named = await colleges(true);
+      // one correction on the page, not two
+      if (named.fixed) ({ study, fixed } = (await import("./ps-query.js")).sameCorrection(study, words, named.fixed));
     }
   }
   if (res.kind === "postal" && params.get("near") === "1") return postalNear(res.postal);
@@ -538,11 +542,11 @@ async function run() {
     narrow = res.narrow;
     for (const [k, v] of Object.entries(res.filters)) if (!params.get(k)) filters[k] = v;
     heading = res.read?.boards.length === 1 && !res.read.rest.length ? t("Schools of {board}", { board: esc(res.read.boards[0].name) })
-      : res.cities.length === 1 && res.cities[0].count === base.length ? t("Schools in {city}", { city: esc(res.cities[0].name) }) : t("Results for “{q}”", { q: esc(fixed ? asTyped(q, fixed) : q) });
-    if (fixed) top += `<p class="small muted" data-fixed>${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(asTyped(q, fixed)) })}</p>`;
+      : res.cities.length === 1 && res.cities[0].count === base.length ? t("Schools in {city}", { city: esc(res.cities[0].name) }) : t("Results for “{q}”", { q: esc(fixed ? right() : q) });
+    top += note();
     if (res.read) {
       if (res.read.near) top += nearCard();
-      top += guideCards(res) + readNote(res);
+      top += guideCards(res, inWords?.code) + readNote(res);
     }
     const townBoards = new Set(res.town?.boards.map((b) => b.n));
     if (res.town) {
@@ -553,7 +557,7 @@ async function run() {
       top += `<div class="chips" style="margin-bottom:16px">${res.boards.map((b) => `<a class="chip" href="${u(`/board/${b.n}/`)}">${t("Board: {name}", { name: esc(b.name) })}</a>`).join("")}</div>`;
     }
     if (!base.length && looksLikeAddress(q)) return addressSearch(q);
-    if (!base.length && (named || res.read?.topics.length || res.read?.near)) {
+    if (!base.length && (named.shown || res.read?.topics.length || res.read?.near)) {
       // the college, the guide or the button above is the answer
     } else if (!base.length) {
       top += `<div class="note"><div><p>${t("No schools match “{q}”. Try fewer words, a city, the first 3 characters of a postal code, or <a href=\"{url}\">search it as an address</a>.", { q: esc(q), url: u(`/search/?q=${encodeURIComponent(q)}&address=1`) })}</p><p>${t("Private schools have <a href=\"{url}\">their own list</a>.", { url: u(`/private-schools/?q=${encodeURIComponent(q)}`) })}</p></div></div>`;

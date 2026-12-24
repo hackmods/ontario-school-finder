@@ -14,25 +14,25 @@ HUB = "/guides/shsm/"
 DATA = Path(__file__).resolve().parent / "data" / "shsm.json"
 # everyday words for a sector, in both languages, so "cooking" finds Hospitality and Tourism: for the search box only, never shown
 WORDS = {
-    "ag": "farming farm farmer veterinary animals livestock crops ferme fermier elevage animaux cultures",
+    "ag": "farming farm farmer veterinary veterinarian animals livestock crops ferme fermier elevage animaux cultures veterinaire",
     "ac": "music drama theatre dance film photography media graphic design fashion acting musique danse cinema photographie mode graphisme",
     "av": "pilot flying plane airplane aircraft drone space pilote avion espace",
     "bu": "accounting marketing finance entrepreneurship retail office economics comptabilite finances entrepreneuriat vente commerce",
-    "co": "trades carpenter carpentry plumber plumbing electrician electrical welding welder roofing building hvac metiers charpentier charpenterie menuiserie plombier plomberie electricien soudure batiment",
+    "co": "trades carpenter carpentry woodworking plumber plumbing electrician electrical welding welder roofing building hvac metiers charpentier charpenterie menuiserie menuisier plombier plomberie electricien soudure batiment",
     "en": "power solar wind electricity nuclear hydro renewable electricite solaire eolien nucleaire",
-    "ev": "climate nature ecology conservation wildlife sustainability climat ecologie faune",
+    "ev": "environmental climate nature ecology conservation wildlife sustainability climat ecologie faune",
     "fp": "baking bakery butcher meat boulangerie boucher viande",
     "fo": "trees lumber wood logging arbres bois foret",
     "hw": "nursing nurse doctor medical medicine healthcare dental paramedic physiotherapy infirmier infirmiere soins medecin medecine dentaire",
     "hl": "gardening garden plants landscape flowers florist greenhouse jardinage jardin plantes paysage fleurs serre",
-    "ht": "cooking cook chef culinary baking hotel restaurant travel cuisine cuisinier culinaire hotellerie restauration voyage patisserie",
-    "ic": "computers coding programming software tech robotics gaming cybersecurity informatique ordinateurs codage programmation logiciel robotique jeux",
+    "ht": "cooking cook chef culinary baking hotel restaurant travel cuisine cuisinier culinaire culinaires hotellerie restauration voyage patisserie",
+    "ic": "it ict ti computers coding programming software tech robotics gaming cybersecurity informatique ordinateurs codage programmation logiciel robotique jeux",
     "ju": "police law legal lawyer firefighter paramedic security policier droit avocat pompier ambulancier",
-    "ma": "trades machinist machining welding welder robotics engineering factory metiers usinage soudure soudeur robotique genie usine",
+    "ma": "trades machinist machining welding welder robotics engineering factory metiers usinage soudure soudeur robotique genie ingenierie usine",
     "mi": "mine geology minerals geologie mineraux",
-    "np": "teacher teaching daycare childcare charity social community enseignant enseignement garderie benevolat communautaire",
+    "np": "nonprofit teacher teaching daycare childcare charity social community enseignant enseignement garderie benevolat communautaire",
     "sp": "fitness hockey athletics coaching recreation kinesiology entrainement loisirs kinesiologie",
-    "tr": "cars car auto automotive mechanic truck trucks driver driving automobile mecanique mecanicien camion camions conduite",
+    "tr": "cars car auto automotive mechanic truck trucks trucking driver driving automobile mecanique mecanicien camion camions camionneur conduite",
 }
 LEVEL = {"elementary": "E", "secondary": "S", "both": "B"}  # the codes the map popup reads (lib.js levelName)
 

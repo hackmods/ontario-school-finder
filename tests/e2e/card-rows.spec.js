@@ -6,6 +6,7 @@ const ROWS = [["/school/011517/", ".kpis"], ["/school/011517/", ".charts"], ["/s
 for (const [path, row] of ROWS)
   test(`${path} ${row} leaves no card beside a gap`, async ({ page }) => {
     await page.goto(path);
+    await expect(page.locator("main " + row).filter({ visible: true }).first()).toBeVisible(); // the compare page draws its cards once its data is in
     let seen = 0;
     for (const width of [400, 600, 700, 768, 900, 1024, 1060, 1180, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });

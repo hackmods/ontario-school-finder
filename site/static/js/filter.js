@@ -13,7 +13,7 @@
 import { asTyped, norm, num, t, debounce, earlyPress } from "./lib.js";
 import { respell } from "./spelling.js";
 
-const AREA = /^[a-z]\d[a-z]$/, CODE = /^ ?[a-z]\d[a-z]?$/, LOCAL = /^\d[a-z]\d$/; // the halves of a postal code
+const AREA = /^[a-z]\d[a-z]$/, CODE = /^ ?[a-z]\d[a-z]?$/, LOCAL = /^\d([a-z]\d?)?$/; // the halves of a postal code, the second one maybe half typed
 const typed = (value) => norm(value).replace(/\b([a-z]\d[a-z])(\d[a-z]\d)\b/g, "$1 $2").split(" ").filter(Boolean);
 
 for (const root of document.querySelectorAll("[data-filter]")) {
@@ -39,8 +39,11 @@ for (const root of document.querySelectorAll("[data-filter]")) {
   const nearest = (words) => {
     const at = words.findIndex((w) => AREA.test(w));
     // " k4" with its space: K4 begins a code there, and isn't the end of L1C 3K4
-    const near = at < 0 ? [] : [[words[at]], [` ${words[at].slice(0, 2)}`], []].map((code) => words.flatMap((w, i) => (i === at ? code : i === at + 1 && LOCAL.test(w) ? [] : w)));
-    return near.find((list) => list.length && having(list).length) || respell(words, items.map((it) => it.key));
+    const shorter = (list) => (at < 0 ? [] : [[list[at]], [` ${list[at].slice(0, 2)}`], []].map((code) => list.flatMap((w, i) => (i === at ? code : i === at + 1 && LOCAL.test(w) ? [] : w)))).find((x) => x.length && having(x).length);
+    const near = shorter(words);
+    if (near) return near;
+    const right = respell(words, items.map((it) => it.key));
+    return right && !having(right).length ? shorter(right) : right; // "montesori L5B 3X1"
   };
 
   const apply = () => {

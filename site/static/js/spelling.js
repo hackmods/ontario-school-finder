@@ -37,7 +37,9 @@ const ORDINARY = new Set((
   + "worked risk real paid even normal went close stop stops route routes late pass passes driver drivers coffee training meme selon tous lien mais avons lire puis choix juin seconde mise tres "
   + "courte sante petite parce situe recent connexion bonne ordre sens lors grands finances barre fixe urbain court plage formations independant pris ministre cafe visiteur corps contre suite "
   + "superviseur garder courriel tard taille valeur montre cartes arret arrets trajet trajets "
-  + "quel quelle quels quelles quand heure heures debut fin cours ete maison ligne bulletin bulletins uniforme uniformes horaire horaires diner enfant enfants"
+  + "quel quelle quels quelles quand heure heures debut fin cours ete maison ligne bulletin bulletins uniforme uniformes horaire horaires diner enfant enfants "
+  + "shoes shorts camp camps buying garcon garcons chandail data counts study like least place placed print point points distance distances national academic shares named says "
+  + "campuses websites institutes systeme depuis vers ville tout liens rien seule annees publie"
 ).split(" "));
 
 /** The word of `counts` (word -> how often it is used) closest to `word`, or `word` itself when none is close. */

@@ -44,7 +44,8 @@ function hub(root) {
 
   const apply = () => {
     const typed = norm(input.value).split(" ").filter(Boolean);
-    const says = (c, w) => c.key.includes(w) || c.words.some((x) => x.startsWith(w));
+    // the start of a word, not letters inside one: "IT" isn't hospITality. "d'agriculture" without its article too
+    const says = (c, w) => ` ${c.key}`.includes(` ${w}`) || c.words.some((x) => x.startsWith(w)) || (/^[dl][aeiouh]\w{4}/.test(w) && says(c, w.slice(1)));
     const all = (words) => cards.filter((c) => words.every((w) => says(c, w)));
     const about = (words) => [all(words), all([words.join("")])].find((x) => x.length) || []; // "health care" is "healthcare"
     const again = about(typed).length ? null : respell(typed, cards.map((c) => [c.key, ...c.words].join(" ")));
