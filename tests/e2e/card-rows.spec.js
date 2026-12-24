@@ -13,7 +13,7 @@ for (const [path, row] of ROWS)
         const cards = [...g.children].filter((c) => c.offsetParent).map((c) => c.getBoundingClientRect());
         const low = Math.max(...cards.map((c) => c.top)), last = cards.filter((c) => c.top > low - 2);
         // eight charts make 3 + 3 + 2; only a card alone beside a gap counts
-        return cards.length > 2 && last.length === 1 ? Math.round(g.getBoundingClientRect().right - last[0].right) : 0;
+        return cards.length > 2 && last.length === 1 ? Math.round(g.getBoundingClientRect().right - parseFloat(getComputedStyle(g).paddingRight) - last[0].right) : 0;
       }), row);
       seen = Math.max(seen, gaps.length);
       expect(gaps.filter((gap) => gap > 2), `at ${width} px`).toEqual([]);
