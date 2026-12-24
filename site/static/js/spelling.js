@@ -29,6 +29,14 @@ export function respell(words, texts) {
 const ORDINARY = new Set((
   "what when where which does have from start starts time times hour hours night summer online virtual lunch breakfast class classes "
   + "size sizes uniform uniforms tutor tutors tutoring report card cards kids child children jobs phone number coop bell bells closing closed "
+  + "many much need needs letter letters store stores price prices order orders supervisor consent parent parents family families form forms rule rules "
+  + "policy required mandatory book books cost costs fees combien coute couts besoin lettre lettres formulaire formulaires famille familles regle regles prix "
+  + "page every college colleges ministry minister code read same grades file show share here source sources building part parts most send career line lines short left place places come match were "
+  + "correction side open opens copy over test tests word words point points save plan plans region regions else again text registered register write starting wage wages map maps while decision "
+  + "worker workers wide said centre centres kept paper move case steps plus back allow what enrolled religion system submit press score large view join hold content menu note food likely wait "
+  + "worked risk real paid even normal went close stop stops route routes late pass passes driver drivers coffee training meme selon tous lien mais avons lire puis choix juin seconde mise tres "
+  + "courte sante petite parce situe recent connexion bonne ordre sens lors grands finances barre fixe urbain court plage formations independant pris ministre cafe visiteur corps contre suite "
+  + "superviseur garder courriel tard taille valeur montre cartes arret arrets trajet trajets "
   + "quel quelle quels quelles quand heure heures debut fin cours ete maison ligne bulletin bulletins uniforme uniformes horaire horaires diner enfant enfants"
 ).split(" "));
 

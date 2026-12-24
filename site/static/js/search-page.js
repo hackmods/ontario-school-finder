@@ -1,6 +1,6 @@
 // /search/ page: full results with filters, "near me", and address search: placed on this site from the address index
 // (address-search.js); only what the index can't place goes to the NRCan Geolocation Service.
-import { qs, qsa, esc, icon, norm, loadIndex, loadBoards, loadPostSecondary, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, settled, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
+import { asTyped, qs, qsa, esc, icon, norm, loadIndex, loadBoards, loadPostSecondary, SYSTEMS, km, fmtKm, GRADE_ORDER, gradeName, gradesOffered, settled, t, u, num, LANG, levelMatches, earlyPress } from "./lib.js";
 import { searchAll, searchPostSecondary, mended, phoneSearch, codeIn, looksLikeAddress, inDefaultSearch } from "./search.js";
 import { PROGRAMS, readQuery } from "./school-query.js";
 import { topics } from "./search-topics.js";
@@ -141,8 +141,7 @@ async function collegesNamed(few, towns, mend) {
   const { names, campuses, campusFirst } = searchPostSecondary(list, q);
   let fixed, found = [...names.map((r) => ({ r, name: (LANG === "fr" && r.nf) || r.n })), ...(few || campusFirst ? campuses.map(({ r, name, own }) => ({ r, name, own, part: true })) : [])];
   if (!found.length) {
-    const { schoolNamed } = await import("./ps-query.js");
-    const find = schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, a: x.a?.split(" · "), short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })));
+    const find = (await import("./ps-query.js")).collegeNamed(list);
     const hit = mend ? find.respelled(q) : find(q), r = hit?.school.r;
     if (r) found = [{ r, name: (LANG === "fr" && r.nf) || r.n }];
     fixed = hit?.fixed;
@@ -176,7 +175,7 @@ async function programResults(alone, found) {
     const rows = [...titles].slice(0, 8);
     const list = (items) => `<ul class="tiles pg-results">${items.map(([href, title, sub]) => `<li><a class="row-link" href="${esc(href)}"><span class="main"><span class="t">${esc(title)}</span><span class="s">${esc(sub)}</span></span></a></li>`).join("")}</ul>`;
     const fixed = a?.fixed || b?.fixed || c?.fixed || work?.fixed;
-    const note = fixed ? `<p class="small muted">${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(fixed) })}</p>` : "";
+    const note = fixed ? `<p class="small muted">${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(asTyped(q, fixed)) })}</p>` : "";
     programsHTML = `${note}${careers.length ? `<h2>${t("Careers")}</h2><div class="career-hits">${careers.map((x) => `<a class="card row-link" href="${u(x.href)}"><span class="main"><span class="t">${esc(x.title)}</span><span class="s">${t("Requirements, pay and related programs")}</span></span><span class="chev">${icon("chev")}</span></a>`).join("")}</div>` : ""}
       ${programs ? `<h2>${t("College and university programs")}</h2>` : ""}
       ${colleges.length ? `<h3>${t("College programs")}</h3>${list(rows.map(([title, set]) => [u(`/colleges-universities/programs/?q=${encodeURIComponent(title)}`), title, set.size === 1 ? t("1 college approved to offer it") : t("{n} colleges approved to offer it", { n: num(set.size) })]))}
@@ -502,7 +501,7 @@ async function run() {
     if (!rest.length || rows.some((r) => r._c === rest.join(" "))) {
       for (const [k, v] of Object.entries(res.filters)) if (!params.get(k)) filters[k] = v;
       narrow = res.narrow;
-      guides = guideCards(res, inWords.code.replace(/^(...)(...)$/, "$1 $2")); // "private schools near L5B 3X1": their list, above the public schools nearby
+      guides = guideCards(res, inWords.code); // "private schools near L5B 3X1": their list, above the public schools nearby
       res = searchAll(rows, boards, inWords.code);
       if (res.kind === "postal") return postalNear(res.postal);
     }
@@ -512,17 +511,14 @@ async function run() {
   let study, fixed = null;
   if (res.kind === "text" && !res.allSchools.length && (!res.read?.any || res.read.rest.length) && !plain) {
     if (!res.read?.any) study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => null);
-    const only = (keep) => study && Object.fromEntries(Object.entries(study).map(([k, x]) => [k, !x?.fixed ? x : keep(x)]));
     // the words name a college or university: they are spelled right, so nothing is respelled ("mcmaster" isn't "master")
-    if (named) study = only(() => undefined);
+    if (named && study) study = Object.fromEntries(Object.entries(study).map(([k, x]) => [k, x?.fixed ? undefined : x]));
     const exact = named || (study && Object.values(study).some((x) => x?.topical?.length && !x.fixed));
     fixed = exact ? null : mended(rows, boards, q);
     if (fixed) [res, study] = [searchAll(rows, boards, fixed, { limit: 5000 }), null];
     else if (!exact && !res.read?.any && (fixed = (await collegesNamed(true, false, true).catch(() => 0)) || null)) {
-      // one correction on the page: programs found by the same one stay ("carleton engineering"), others go ("book university" beside Brock)
-      const typed = norm(q).split(" "), put = norm(fixed).split(" ").filter((w) => !typed.includes(w));
-      named = 1;
-      study = only((x) => put.every((w) => x.fixed.split(" ").includes(w)) ? ((fixed = x.fixed), { ...x, fixed: undefined }) : undefined);
+      named = 1; // one correction on the page, not two
+      ({ study, fixed } = (await import("./ps-query.js")).sameCorrection(study, q, fixed));
     }
   }
   if (res.kind === "postal" && params.get("near") === "1") return postalNear(res.postal);
@@ -542,8 +538,8 @@ async function run() {
     narrow = res.narrow;
     for (const [k, v] of Object.entries(res.filters)) if (!params.get(k)) filters[k] = v;
     heading = res.read?.boards.length === 1 && !res.read.rest.length ? t("Schools of {board}", { board: esc(res.read.boards[0].name) })
-      : res.cities.length === 1 && res.cities[0].count === base.length ? t("Schools in {city}", { city: esc(res.cities[0].name) }) : t("Results for “{q}”", { q: esc(fixed || q) });
-    if (fixed) top += `<p class="small muted" data-fixed>${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(fixed) })}</p>`;
+      : res.cities.length === 1 && res.cities[0].count === base.length ? t("Schools in {city}", { city: esc(res.cities[0].name) }) : t("Results for “{q}”", { q: esc(fixed ? asTyped(q, fixed) : q) });
+    if (fixed) top += `<p class="small muted" data-fixed>${t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: esc(q), fixed: esc(asTyped(q, fixed)) })}</p>`;
     if (res.read) {
       if (res.read.near) top += nearCard();
       top += guideCards(res) + readNote(res);
@@ -568,7 +564,7 @@ async function run() {
   render(top);
   // colleges and careers, unless the words were plainly about schools ("schools near me" is no one's trade)
   const r = res.read;
-  if (res.kind === "text" && !(r && (base.length || !r.rest.length) && (r.near || r.topics.length || r.boards.length || r.level || r.grade || r.prog || r.catholic || r.gta))) programResults(!base.length, study).catch(() => {});
+  if (res.kind === "text" && !(r && (base.length || !r.rest.length) && (r.near || r.topics.length || r.boards.length || r.level || r.grade || r.prog || r.catholic || r.gta))) programResults(!base.length && !r?.topics.length, study).catch(() => {});
 }
 
 root.addEventListener("click", (e) => e.target.closest("[data-near-go]") && qs("[data-near-me]")?.click()); // survives a redraw

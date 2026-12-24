@@ -263,4 +263,24 @@ export function schoolNamed(schools, rows) {
   return find;
 }
 
+/** schoolNamed for the site search's own list of colleges and universities (loadPostSecondary). */
+export const collegeNamed = (list) => schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, a: x.a?.split(" · "), short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })));
+
+/** What was found about studying, once a college's name is put right in the query: the results the same correction gives stay
+    ("carlton engineering"), others go ("brook university" is Brock, not "book university"). { study, fixed: both corrections }. */
+export function sameCorrection(study, q, fixed) {
+  const typed = norm(q).split(" "), name = fixed.split(" ");
+  let both = name;
+  const keep = (x) => {
+    if (!x?.fixed) return x;
+    const words = x.fixed.split(" ");
+    // "fanshaw" begins "fanshawe", so the program search took it as it is
+    if (words.length !== typed.length || !typed.every((w, i) => name[i] === w || words[i] === name[i] || (words[i] === w && name[i].startsWith(w)))) return undefined;
+    both = typed.map((w, i) => (name[i] === w ? words[i] : name[i]));
+    return { ...x, fixed: null };
+  };
+  const kept = Object.fromEntries(Object.entries(study || {}).map(([k, x]) => [k, keep(x)]));
+  return { study: kept, fixed: both.join(" ") };
+}
+
 export const pad = (...parts) => ` ${norm(parts.filter(Boolean).join(" "))} `;

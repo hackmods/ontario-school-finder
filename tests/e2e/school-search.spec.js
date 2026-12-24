@@ -41,7 +41,7 @@ for (const [q, href] of [["kindergarten registration", "/guides/kindergarten-reg
   ["what school am i zoned for", "/boards/"], ["school calendar 2026-2027", "/boards/"], ["pa day", "/boards/"], ["snow day", "/boards/"], ["new to canada", "/guides/kindergarten-registration-by-board/"], ["bullying", "/boards/"], ["trustee", "/boards/"], ["school board", "/boards/"], ["french school requirements", "/guides/who-can-enrol/"], ["autism program", "/boards/"],
   ["what time does school start", "/boards/"], ["bell times", "/boards/"], ["french school board", "/boards/"], ["osap", "/postsecondary/costs/"], ["apply to university", "/postsecondary/dates/"], ["university application deadline", "/postsecondary/dates/"], ["nursing application deadline", "/postsecondary/dates/"],
   ["kindergarten application deadline", "/guides/kindergarten-registration-by-board/"], ["french immersion application", "/guides/french-immersion-by-board/"],
-  ["private schools near L5B 3X1", "/private-schools/"], ["best schools near L5B 3X1", "/guides/comparing-schools-without-rankings/"]])
+  ["private schools near L5B 3X1", "/private-schools/?q=L5B%203X1"], ["best schools near L5B 3X1", "/guides/comparing-schools-without-rankings/"]])
   test(`"${q}" offers the page that answers it`, async ({ page }) => {
     await go(page, q);
     await expect(page.locator(`[data-guides] a[href="${href}"]`)).toBeVisible();

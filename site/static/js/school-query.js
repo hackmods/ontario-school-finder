@@ -45,10 +45,10 @@ const SAYS = phrases([
   ["bell time|bell times|school hours|school start time|school start times|start time|start times|what time does school start|what time does school end|heures de classe|heures de cours|horaire|horaires|horaire scolaire|horaires scolaires|heure de debut des classes", { topic: "bells" }],
   ["osap|rafeo|student aid|student loan|student loans|student grant|student grants|financial aid|bursary|bursaries|scholarship|scholarships|aide financiere|pret etudiant|prets etudiants|bourse detudes|bourses detudes", { topic: "aid" }],
   ["ouac|ocas|ouinfo|college application|college applications|university application|university applications|apply to college|apply to university|college application deadline|college application deadlines|university application deadline|university application deadlines|application deadline|application deadlines|demande dadmission universite|demande dadmission a luniversite|demande dadmission college|demande dadmission au college|date limite dadmission universite|date limite dadmission a luniversite|date limite dadmission college|date limite dadmission au college|date limite dadmission|dates limites dadmission|demande dadmission|demandes dadmission", { topic: "apply" }],
-  ["bus schedule|bus schedules|bus times|school bus schedule|school bus times|horaire autobus|horaire dautobus|horaires dautobus|horaire des autobus|horaires des autobus|horaire dautobus scolaire|horaire des autobus scolaires|bus|buses|school bus|school buses|busing|bussing|transportation|autobus|autobus scolaire|transport scolaire", { topic: "bus" }],
+  ["bus schedule|bus schedules|bus times|school bus schedule|school bus times|horaire autobus|horaire dautobus|horaires dautobus|horaire des autobus|horaires des autobus|horaire dautobus scolaire|horaire des autobus scolaires|bus|buses|school bus|school buses|busing|bussing|transportation|autobus|autobus scolaire|transport scolaire|bus stop|bus stops|bus route|bus routes|school bus route|school bus routes|school bus stop|school bus stops|arret dautobus|arrets dautobus|trajet dautobus|trajets dautobus", { topic: "bus" }],
   ["resultats oqre|resultats tpcl|resultats scolaires|eqao|osslt|eqao results|eqao scores|test scores|test results|oqre|tpcl", { topic: "eqao" }],
   ["best|best school|best schools|top school|top schools|top rated|ranking|rankings|ranked|school rankings|school ranking|ratings|fraser institute|good schools|meilleure ecole|meilleures ecoles|meilleures|classement|classements|palmares", { topic: "rank" }],
-  ["private|private school|private schools|independent school|independent schools|montessori|waldorf|ecole privee|ecoles privees|privee|privees", { topic: "private" }],
+  ["private|private school|private schools|independent school|independent schools|montessori|waldorf|ecole privee|ecoles privees|privee|privees|ecole prive|ecoles prives|ecoles privee|ecole privees|ecoles prive", { topic: "private" }],
   ["doue|douee|doues|douees|eleves doues|gifted|special education|special ed|special needs|iep|autism|surdoue|surdoues|douance|enfance en difficulte|besoins particuliers|autisme|education specialisee|eleves en difficulte|difficultes dapprentissage", { topic: "sped" }],
   ["new to canada|new to ontario|newcomer|newcomers|new immigrant|new immigrants|immigrant|immigrants|refugee|refugees|nouvel arrivant|nouvelle arrivante|nouveaux arrivants|refugie|refugies|registration|register|enrol|enroll|enrolment|enrollment|sign up|inscription|inscriptions|inscrire", { topic: "register" }],
   ["zoned|zoned for|school zoning|zoning|secteur de frequentation|secteurs de frequentation|boundary|boundaries|catchment|catchment area|school zone|attendance area|attendance areas|designated school|zone de frequentation|zones de frequentation|secteur scolaire|secteurs scolaires|zone scolaire|zones scolaires|limites scolaires|limites de frequentation|ecole designee", { topic: "area" }],
@@ -58,7 +58,7 @@ const SAYS = phrases([
   // subjects of /guides/common-questions/. keep: the words stay in the search as well, because schools are named with them
   ["homeschool|homeschools|homeschooling|homeschooled|homeschooler|homeschoolers|home schooling|home schooled|home education|unschooling|ecole a la maison|ecole maison|scolarite a la maison|enseignement a la maison|enseignement a domicile|instruction a la maison|instruction en famille|scolarisation a la maison", { topic: "home" }],
   ["home school|home schools", { topic: ["home", "area"] }], // also what boards call the school your address gives you
-  ["tutor|tutors|tutoring|free tutoring|homework|homework help|math help|math tutor|math tutoring|reading help|mathify|eureka|sos devoirs|tutorat|tuteur|tutrice|tuteurs|devoirs|aide aux devoirs|aide en math|aide en maths|aide en mathematiques|aide en lecture", { topic: "tutor" }],
+  ["tutor|tuter|tutors|tuters|tutoring|free tutoring|homework|homework help|math help|math tutor|math tutoring|reading help|mathify|eureka|sos devoirs|tutorat|tuteur|tutrice|tuteurs|devoirs|aide aux devoirs|aide en math|aide en maths|aide en mathematiques|aide en lecture", { topic: "tutor" }],
   ["summer school|summer schools|summer course|summer courses|summer class|summer classes|summer credit|summer credits|night school|night schools|night class|night classes|night course|night courses|evening school|evening class|evening classes|evening course|evening courses|credit recovery|ecole dete|ecoles dete|cours dete|credit dete|credits dete|ecole du soir|ecole de soir|cours du soir|cours de soir|rattrapage|recuperation de credits", { topic: "summer" }],
   ["continuing education|con ed|education permanente|formation continue", { topic: "summer", keep: true }],
   ["ged|ged test|caec|tvo ilc|high school equivalency|high school equivalency certificate|high school diploma|adult high school diploma|high school diploma for adults|finish high school|finish my high school|ossd|plar|prior learning assessment|deso|rda|reconnaissance des acquis|certificat dequivalence detudes secondaires|ccea|certificat canadien deducation des adultes|equivalence detudes secondaires|diplome detudes secondaires|finir mes etudes secondaires|terminer mes etudes secondaires|terminer ses etudes secondaires|finir mon secondaire|terminer mon secondaire", { topic: "adult" }],
@@ -66,7 +66,7 @@ const SAYS = phrases([
   ["lunch|lunches|school lunch|school lunches|lunch program|lunch programs|hot lunch|hot lunches|breakfast|breakfasts|breakfast program|breakfast programs|breakfast club|breakfast clubs|snack|snacks|snack program|snack programs|meal|meals|school meals|meal program|student nutrition program|student nutrition programs|cafeteria|repas|repas a lecole|diner|diners|dejeuner|dejeuners|petit dejeuner|petits dejeuners|club des petits dejeuners|collation|collations|programme alimentaire|programme dalimentation saine|programme dalimentation saine pour les eleves", { topic: "meals" }],
   ["food program|food programs|nutrition program|nutrition programs|programme de nutrition|programme dalimentation", { topic: "meals", keep: true }], // colleges teach these too
   ["uniform|uniforms|school uniform|school uniforms|dress code|dress codes|school dress code|uniforme|uniformes|uniforme scolaire|uniformes scolaires|code vestimentaire|codes vestimentaires|tenue vestimentaire", { topic: "uniform" }],
-  ["vaccine|vaccines|vaccination|vaccinations|vaccinated|vaccine exemption|vaccine exemptions|vaccination record|vaccination records|immunization|immunizations|immunized|immunization record|immunization records|immunisation|dossier dimmunisation|carnet dimmunisation|shots|vaccin|vaccins|vacciner|carnet de vaccination|exemption de vaccination|exemption vaccinale", { topic: "vaccines" }],
+  ["vaccine|vaccines|vaccination|vaccinations|vaccinated|vaccine exemption|vaccine exemptions|vaccination record|vaccination records|immunization|immunizations|immunized|immunization record|immunization records|immunisation|dossier dimmunisation|carnet dimmunisation|shot|shots|flu shot|flu shots|vaccin|vaccins|vacciner|carnet de vaccination|exemption de vaccination|exemption vaccinale", { topic: "vaccines" }],
   ["first nation|first nations|first nation school|first nation schools|first nations schools|indigenous|indigenous schools|premieres nations|premiere nation|autochtone|autochtones", { topic: "fn" }],
 ]);
 // "l'uniforme scolaire" comes as "luniforme scolaire": looked up without its article too
@@ -78,7 +78,7 @@ const COMMON = new Set(["home", "tutor", "summer", "adult", "meals", "uniform", 
 // little words between the others; "Ontario" says nothing here
 const SKIP = new Set("in near around close next to beside at for with on by a an i want find my is are that have has offering autour proche dans pres avec pour au aux en et l d un une des les ontario".split(" "));
 // the rest of a question ("how do I know which school my child goes to"): they count for nothing once a guide or "near me" is read
-const ASK = new Set("how do does did to go goes going know can could should would will if it child children kid kids son daughter what which who when where there get me my we our you your am comment savoir mon ma enfant enfants quel quelle va aller est ce que qui peut je il elle son sa ou faire obtenir free gratuit gratuite gratuits gratuites".split(" "));
+const ASK = new Set("how do does did to go goes going know can could should would will if it child children kid kids son daughter what which who when where there get me my we our you your am comment savoir mon ma enfant enfants quel quelle va aller est ce que qui peut je il elle son sa ou faire obtenir free gratuit gratuite gratuits gratuites student students eleve eleves".split(" "));
 // "ib program", "autism programs": the word adds nothing to a program already read
 const PROGRAM_WORDS = new Set("program programs programme programmes".split(" "));
 // "french school requirements": beside Catholic or French, these ask who can enrol
@@ -183,34 +183,67 @@ export function readQuery(q, boards) {
   return { ...says, boards: named.boards, topics, rest: said.filter((w) => !PLAIN.has(w)), kept: said, any: Object.keys(says).length > 0 || topics.length > 0 || named.boards.length > 0 };
 }
 
-/** The query with its misspelled words put right, or null. A word is compared with the names and places of the schools that match
-    the other words ("anna mcrea" -> "anna mccrea"), then with every name, place and word this file knows. */
+const KINDS = ["level", "grade", "prog", "lang", "catholic", "gta", "near"];
+/**
+ * The query with its misspelled words put right, or null. A word may be wrong only when no school's name and no place starts with it.
+ *   1. the words that say what is asked ("tutering", "kindergarden", "nigth school"), each only if it then means something
+ *   2. what is left: a place first ("vaccines hamiltn"), else a school's name ("bell times lisgr"). Beside a subject of the common
+ *      questions guide only a long name counts ("uniforms brebuf"): a short word there was an ordinary one ("how many vaccines").
+ */
 export function mendQuery(rows, boards, q) {
-  const { rest } = readQuery(q, boards);
-  const words = norm(q).split(" ").filter(Boolean);
   const texts = (r) => r._w || (r._w = [...new Set(`${r._n} ${r._c} ${r._a}`.split(" "))]);
   const has = (r, w) => texts(r).some((x) => x.startsWith(w));
-  const count = (list) => { const m = new Map(); for (const r of list) for (const w of texts(r)) m.set(w, (m.get(w) || 0) + 1); return m; };
-  const swap = (from, to) => words.map((w) => (w === from ? to : w)).join(" ");
-  for (const w of rest) {
-    const others = rest.filter((x) => x !== w);
-    if (!others.length) break;
-    const near = rows.filter((r) => others.every((x) => has(r, x)));
-    const better = near.length ? closest(w, count(near)) : w;
-    if (better !== w) return swap(w, better);
+  const known = (w) => rows.some((r) => has(r, w));
+  const count = (list, of) => { const m = new Map(); for (const r of list) for (const w of of(r)) m.set(w, (m.get(w) || 0) + 1); return m; };
+  const named = count(rows, texts), every = new Map(named), short = new Map();
+  for (const [key, { topic }] of SAYS) for (const w of key.split(" ")) {
+    if (!every.has(w)) (w.length > 5 || ![].concat(topic || []).some((k) => COMMON.has(k)) ? every : short).set(w, 0);
   }
-  const every = count(rows);
-  for (const [key, { topic }] of SAYS) for (const w of key.split(" ")) if (!every.has(w) && (w.length > 5 || ![].concat(topic || []).some((k) => COMMON.has(k)))) every.set(w, 0);
-  // "how much is tutering": one word gives the subject away, and the others were right
-  const asked = readQuery(q, boards).topics.length;
-  for (const w of rest) {
-    const one = rows.some((r) => has(r, w)) ? w : closest(w, every);
-    if (one !== w && readQuery(swap(w, one), boards).topics.length > asked) return swap(w, one);
+  let words = norm(q).split(" ").filter(Boolean), read = readQuery(q, boards);
+  const typed = words.join(" ");
+  const swap = (from, to) => words.map((w) => (w === from ? to : w));
+  const use = (list) => { words = list; read = readQuery(list.join(" "), boards); };
+  const says = (r) => r.topics.length + r.boards.length + KINDS.filter((k) => r[k]).length;
+  // a short word of that guide only as part of a phrase it knows: "lunh program", never "lynch"
+  const inPhrase = (list, w) => list.some((_, i) => [2, 3, 4].some((n) => list.slice(i, i + n).length === n && list.slice(i, i + n).includes(w) && SAYS.has(list.slice(i, i + n).join(" "))));
+  for (const w of read.rest) {
+    if (known(w)) continue;
+    const phrase = closest(w, short);
+    const better = (x) => { // it names a subject, or finishes one: "eqao resluts"
+      const now = readQuery(swap(w, x).join(" "), boards);
+      return says(now) > says(read) || (read.topics.length > 0 && now.topics.length >= read.topics.length && now.rest.length < read.rest.length);
+    };
+    const to = [closest(w, every), ...(inPhrase(swap(w, phrase), phrase) ? [phrase] : [])].find((x) => x !== w && better(x));
+    if (to) use(swap(w, to));
   }
-  let out = words.join(" ");
-  const before = out;
-  for (const w of rest) if (!rows.some((r) => has(r, w))) out = out.split(" ").map((x) => (x === w ? closest(w, every) : x)).join(" ");
-  return out === before ? null : out;
+  const names = (from) => {
+    for (const w of read.rest) { // "anna mcrea": the schools that match the other words first
+      const others = read.rest.filter((x) => x !== w);
+      if (!others.length) break;
+      const near = rows.filter((r) => others.every((x) => has(r, x)));
+      const better = near.length ? closest(w, count(near, texts)) : w;
+      if (better !== w) return use(swap(w, better));
+    }
+    for (const w of read.rest) if (!known(w)) use(swap(w, closest(w, from)));
+  };
+  const lost = read.rest.filter((w) => !known(w));
+  if (!read.topics.length) names(every);
+  else if (read.rest.length && !rows.some((r) => read.rest.every((w) => has(r, w)))) {
+    const places = count(rows, (r) => r._c.split(" "));
+    places.set("ontario", 0);
+    const before = words, common = read.topics.some((k) => COMMON.has(k));
+    const put = lost.map((w) => closest(w, places));
+    use(words.map((w) => (lost.includes(w) ? put[lost.indexOf(w)] : w)));
+    const towns = [read.rest.join(" "), put.join(" ")];
+    if (!put.length || !rows.some((r) => r._c && towns.includes(r._c))) {
+      use(before);
+      names(named); // the subject is known, so only a name can be left
+      const schools = rows.some((r) => read.rest.every((w) => has(r, w)));
+      const long = read.rest.some((w) => w.length > 5 && !places.has(w)) && !words.some((w, i) => w !== before[i] && w + "s" === before[i]);
+      if (!schools || (common && !long)) use(before);
+    }
+  }
+  return words.join(" ") === typed ? null : words.join(" ");
 }
 
 /** Ten digits written like a phone number, or null. */

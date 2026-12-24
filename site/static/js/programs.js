@@ -1,7 +1,7 @@
 // Program search: which of Ontario's public colleges the Ministry has approved to offer a program.
 // Sorts: A to Z, or nearest (from "Use my location": the position stays in memory in this tab, never stored or sent).
 // No other sort, ever: a program search is not a ranking.
-import { LANG, t, u, esc, norm, num, km, fmtKm, qs, settled } from "./lib.js";
+import { asTyped, LANG, t, u, esc, norm, num, km, fmtKm, qs, settled } from "./lib.js";
 import { alsoFound, loadPrograms, statusLine } from "./ps-programs.js";
 
 const form = qs("[data-pg-form]");
@@ -46,7 +46,7 @@ if (form) {
       let hits = isCode ? rows.filter((r) => [r.aps, r.ministry, r.code, r.code.replace(".", "")].includes(query)) : found?.asked ? found.hits : rows;
       hits = hits.filter((r) => (cred === null || r.cr === cred) && (col === null || r.ci === col) && (!$field.value || r.code.startsWith($field.value)) && (!$intake?.value || r.statuses.some(([, s]) => s === Number($intake.value))));
       const notes = [];
-      if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: found.fixed }));
+      if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: query, fixed: asTyped(query, found.fixed) }));
       if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Ask the college which campus teaches the program.", { city: found.city }));
       alsoFound($also, isCode ? "" : query, "universities");
       const unread = $intake?.value && col !== null && !colleges[col].sd; // a status filter on a college with no statuses says nothing about its programs

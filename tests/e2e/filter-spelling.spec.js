@@ -36,13 +36,21 @@ test("private schools are found by postal code, or by its first three characters
     await expect(page.locator("#prf")).toHaveValue(near);
     await expect(shown(page)).toHaveCount(area);
   }
+  await page.goto("/private-schools/?q=" + encodeURIComponent("K4A 1A1")); // no private school there: the areas beside it
+  await expect(page.locator("[data-filter-status]")).toContainText("Showing results for “K4”");
+  await expect(shown(page).first()).toBeVisible();
+  await page.goto("/search/?q=" + encodeURIComponent("montessori near L5B 3X1"));
+  await expect(page.locator('[data-guides] a[href^="/private-schools/"]')).toHaveAttribute("href", "/private-schools/?q=montessori%20L5B%203X1");
+  await page.goto("/private-schools/?q=" + encodeURIComponent("montessori P6A 3M7")); // none in that area: everywhere
+  await expect(page.locator("[data-filter-status]")).toContainText("Showing results for “");
+  await expect(shown(page).first()).toContainText(/montessori/i);
   await page.goto("/search/?q=" + encodeURIComponent("best private schools in Toronto"));
   await page.locator('[data-guides] a[href^="/private-schools/"]').click();
   await expect(page.locator("#prf")).toHaveValue("toronto");
   expect(await shown(page).count()).toBeGreaterThan(50);
 });
 
-for (const [lang, words] of [["", [["cooking", "Hospitality"], ["computers", "Information"], ["cars", "Transportation"], ["trades", "Construction"], ["nursing", "Health"], ["health care", "Health"], ["truck driver", "Transportation"], ["culinary arts", "Hospitality"], ["helth", "Health"]]],
+for (const [lang, words] of [["", [["cooking", "Hospitality"], ["computers", "Information"], ["cars", "Transportation"], ["trades", "Construction"], ["nursing", "Health"], ["truck driver", "Transportation"], ["health care", "Health"], ["culinary arts", "Hospitality"], ["helth care", "Health"]]],
   ["/fr", [["cuisine", "Hôtellerie"], ["informatique", "Technologie"], ["pompier", "Justice"]]]])
   test("a sector is found by everyday words " + (lang || "/en"), async ({ page }) => {
     await page.goto(lang + "/guides/shsm/");
@@ -72,7 +80,11 @@ test("a misspelled college or university is still recognized", async ({ page }) 
 test("one correction at a time, and none beside an empty list", async ({ page }) => {
   await page.goto("/search/?q=" + encodeURIComponent("brook university"));
   await expect(page.locator("[data-ps-named] a").first()).toHaveAttribute("href", "/university/brock-university/");
+  await page.waitForLoadState("networkidle"); // the programs come after the college
   await expect(page.locator("[data-results]")).not.toContainText("book university");
+  await page.goto("/");
+  await page.locator("main input[type=search]").first().fill("brook university");
+  await expect(page.locator('[role=option][href="/university/brock-university/"]')).toBeVisible();
   await page.goto("/search/?q=" + encodeURIComponent("carlton engineering")); // the same correction for the university and its programs: both show
   await expect(page.locator("[data-ps-named] a").first()).toHaveAttribute("href", "/university/carleton-university/");
   await expect(page.locator('[data-results] a[href*="/postsecondary/universities/programs/"]').first()).toBeVisible();

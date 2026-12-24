@@ -2,7 +2,7 @@
 // and puts the nearest first when asked. ?board=<board number> picks a board on either page. A typed address is placed on
 // this site (address-search.js), and neither it nor the browser's location is stored, sent or put in the page's address.
 // The only orders are A to Z and nearest: the years a program has run are shown, never sorted or filtered by.
-import { qs, qsa, t, num, norm, km, fmtKm, debounce, esc } from "./lib.js";
+import { asTyped, qs, qsa, t, num, norm, km, fmtKm, debounce, esc } from "./lib.js";
 import { lazyMap, readMapData, addSchoolLayer, setSchoolFilter, pointsFC, boundsOf } from "./maps.js";
 import { position, inOntario } from "./near.js";
 import { placeAddress, placePostal } from "./address-search.js";
@@ -46,11 +46,12 @@ function hub(root) {
     const typed = norm(input.value).split(" ").filter(Boolean);
     const says = (c, w) => c.key.includes(w) || c.words.some((x) => x.startsWith(w));
     const all = (words) => cards.filter((c) => words.every((w) => says(c, w)));
-    // "health care" is "healthcare"; and when no sector is about every word, those about one of them ("culinary arts")
-    const about = (words) => [all(words), all([words.join("")]), cards.filter((c) => words.some((w) => w.length > 3 && says(c, w)))].find((x) => x.length) || [];
+    const about = (words) => [all(words), all([words.join("")])].find((x) => x.length) || []; // "health care" is "healthcare"
     const again = about(typed).length ? null : respell(typed, cards.map((c) => [c.key, ...c.words].join(" ")));
     const words = again && about(again).length ? again : typed;
-    const hits = new Set(about(words));
+    const found = about(words);
+    // when no sector is about every word, those about one of them: "culinary arts"
+    const hits = new Set(found.length ? found : cards.filter((c) => words.some((w) => w.length > 3 && says(c, w))));
     const board = select.value;
     let shown = 0;
     for (const c of cards) {
@@ -64,7 +65,7 @@ function hub(root) {
     const name = select.selectedOptions[0].textContent;
     const active = words.length > 0 || !!board;
     reset.hidden = !active;
-    const count = !shown ? t("No sector matches that.") : words !== typed ? t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: input.value.trim(), fixed: words.join(" ") }) : t("Showing {n} of {total} sectors", { n: shown, total: cards.length });
+    const count = !shown ? t("No sector matches that.") : words !== typed ? t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: input.value.trim(), fixed: asTyped(input.value, words.join(" ")) }) : t("Showing {n} of {total} sectors", { n: shown, total: cards.length });
     status.textContent = unknown ? t("That school board has no SHSM on the list. Showing every sector.") : !active ? "" : board && shown ? `${count} · ${name}` : count;
   };
   input.addEventListener("input", debounce(apply, 80));

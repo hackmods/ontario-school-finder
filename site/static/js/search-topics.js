@@ -44,6 +44,8 @@ const NAMES = new Set(["montessori", "waldorf", "catholic", "catholique", "adult
 /** The guides for a query read by school-query.js: [{ icon, href, title, text }]. `code`: the postal code typed beside the words. */
 export function topics(read, q, code) {
   // what no guide or filter used up: "private school uniforms toronto" -> "toronto", "montessori toronto" -> both words
-  const rest = code || norm(q).split(" ").filter((w) => !KIND.has(w) && (read.kept.includes(w) || NAMES.has(w))).join(" ");
+  const typed = norm(q).split(" "), kinds = typed.filter((w) => NAMES.has(w));
+  // "montessori near L5B 3X1": the kind and the area
+  const rest = code ? [...kinds, code.replace(/^(...)(...)$/, "$1 $2")].join(" ") : typed.filter((w) => !KIND.has(w) && (read.kept.includes(w) || NAMES.has(w))).join(" ");
   return [...read.topics, ...(GUIDES[read.prog] ? [read.prog] : [])].flatMap((k) => GUIDES[k](rest, read));
 }

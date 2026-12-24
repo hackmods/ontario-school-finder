@@ -40,6 +40,19 @@ export function norm(s) {
     .trim();
 }
 
+/** Corrected words (from norm) as the reader typed them: the words that didn't change keep their accents, capitals and apostrophes. */
+export function asTyped(q, fixed) {
+  const words = fixed.split(" ");
+  if (norm(q).split(" ").length !== words.length) return fixed;
+  return q.trim().split(/\s+/).map((typed) => {
+    const was = norm(typed).split(" ").filter(Boolean), now = words.splice(0, was.length).join(" ");
+    if (was.join(" ") === now) return typed;
+    const article = now[0] === was[0][0] ? (/^[dl]['’]/i.exec(typed) || [""])[0] : ""; // "d'otawa"
+    const word = article ? now.slice(1) : now;
+    return article + (/^\p{Lu}/u.test(typed.slice(article.length)) ? word[0].toUpperCase() + word.slice(1) : word);
+  }).join(" ");
+}
+
 export const debounce = (fn, ms = 120) => {
   let t;
   return (...a) => {

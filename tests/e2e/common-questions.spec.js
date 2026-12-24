@@ -79,7 +79,7 @@ test("beside a subject, ordinary words are left as they were typed", async ({ pa
   }
   for (const q of ["play therapy", "mackenzie lynch", "shows for kids"]) { // one letter from "PLAR", "lunch" and "shots"
     await page.goto("/search/?q=" + encodeURIComponent(q));
-    await expect(page.locator("[data-results]"), q).not.toBeEmpty();
+    await expect(page.locator("[data-results]"), q).toContainText("No schools match"); // the search has run
     await expect(page.locator(`[data-guides] a[href^="${GUIDE}"]`), q).toHaveCount(0);
   }
 });
@@ -90,6 +90,34 @@ test("a First Nation school named after a subject is still offered while typing"
   await box.fill("Wahsa Distance Education Centre");
   await expect(page.locator(`[role=option][href="${GUIDE}#adults"]`)).toBeVisible();
   await expect(page.locator("[role=option]", { hasText: "First Nation" })).toBeVisible();
+  await box.fill("schools in ohsweken"); // the little words are in no school's name
+  await expect(page.locator('[role=option][href*="ohsweken"][href*="fn=1"]')).toContainText("5 First Nation schools match");
+  await box.fill("catholic school moose factory"); // the page would show none of them
+  await expect(page.locator(".suggest").first()).toContainText("No matches for “catholic school moose factory”");
   await box.fill("Dennis Franklin Cromarty High School");
-  await expect(page.locator("[role=option]", { hasText: "First Nation" })).toBeVisible();
+  await expect(page.locator('[role=option][href*="Dennis"][href*="fn=1"]')).toBeVisible();
+});
+
+test("the suggestions and the results page put the same words right", async ({ page }) => {
+  for (const [q, fixed, at] of [["tutering torono", "tutoring toronto", "tutoring"], ["vacines hamiltn", "vaccines hamilton", "vaccines"], ["nigth school", "night school", "summer"], ["lunh program", "lunch program", "meals"], ["breakfast porgram", "breakfast program", "meals"]]) {
+    await page.goto("/");
+    await page.locator("main input[type=search]").first().fill(q);
+    await expect(page.locator(".suggest").first(), q).toContainText(`“${fixed}”`);
+    await expect(page.locator(`[role=option][href="${GUIDE}#${at}"]`), q).toBeVisible();
+    await page.goto("/search/?q=" + encodeURIComponent(q));
+    await expect(page.locator("[data-fixed]"), q).toContainText(`“${fixed}”`);
+    await expect(page.locator(`[data-guides] a[href="${GUIDE}#${at}"]`), q).toBeVisible();
+  }
+  for (const [q, at] of [["how many vaccines in hamilton", "vaccines"], ["vaccines for students", "vaccines"], ["tutoring price ottawa", "tutoring"], ["lunch supervisor", "meals"]]) {
+    await page.goto("/search/?q=" + encodeURIComponent(q));
+    await expect(page.locator(`[data-guides] a[href="${GUIDE}#${at}"]`), q).toBeVisible();
+    await expect(page.locator("[data-fixed]"), q).toHaveCount(0);
+  }
+  await page.goto("/search/?q=" + encodeURIComponent("school uniforms brebuf")); // a long name is no ordinary word
+  await expect(page.locator("[data-fixed]")).toContainText("“school uniforms brebeuf”");
+  await page.goto("/fr/search/?q=" + encodeURIComponent("école d'été Hamiltn")); // what was right stays as it was typed
+  await expect(page.locator("[data-fixed]")).toContainText("école d'été Hamilton");
+  await page.goto("/search/?q=" + encodeURIComponent("bell times lisgr")); // beside this guide a school's name makes sense
+  await expect(page.locator("[data-fixed]")).toContainText("“bell times lisgar”");
+  await expect(page.locator('[data-results] a[href^="/school/"]').first()).toContainText("Lisgar");
 });

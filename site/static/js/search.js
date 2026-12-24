@@ -1,5 +1,5 @@
 // Search engine + accessible combobox. Auto-attaches to every [data-search] on the page.
-import { esc, norm, debounce, loadIndex, loadBoards, loadPostSecondary, loadPhones, levelName, gradesText, SYSTEMS, icon, qsa, t, u, num } from "./lib.js";
+import { asTyped, esc, norm, debounce, loadIndex, loadBoards, loadPostSecondary, loadPhones, levelName, gradesText, SYSTEMS, icon, qsa, t, u, num } from "./lib.js";
 import { looksLikeAddress } from "./address.js";
 import { addressSuggestions } from "./address-search.js";
 import { readQuery, mendQuery, phoneIn, FILTERS } from "./school-query.js";
@@ -232,22 +232,17 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   return done(out.allSchools);
 }
 
-const KINDS = ["level", "grade", "prog", "lang", "catholic", "gta", "near"];
-/** The words with their spelling put right, when that finds schools; null otherwise. */
+/** The words with their spelling put right, when that finds schools or a guide; null otherwise. */
 export function mended(rows, boards, q) {
   const better = classify(q).kind === "text" ? mendQuery(rows, boards, q) : null;
-  if (!better) return null;
-  const found = searchAll(rows, boards, better), was = readQuery(q, boards), now = found.read;
-  // Beside a subject the words were understood ("how many vaccines"): one is put right only into a place, a board, a kind of
-  // school, a longer name ("bell times westdle"), or a name whose other words were right ("bell times anna mcrea"); never into
-  // any short name close to it ("how mary vaccines").
-  const more = found.town || now?.boards.length > was.boards.length || now?.topics.length > was.topics.length || KINDS.some((k) => now?.[k] && !was[k]);
-  if (was.topics.length && !more) {
-    const typed = new Set(norm(q).split(" ")), put = norm(better).split(" ");
-    const beside = found.allSchools.length > 0 && was.rest.some((w) => put.includes(w));
-    if (!beside && put.some((w) => !typed.has(w) && w.length < 7)) return null;
-  }
-  return found.allSchools.length || found.read?.topics.length ? better : null;
+  const found = better && searchAll(rows, boards, better);
+  return found && (found.allSchools.length || found.read?.topics.length) ? better : null;
+}
+
+/** How many First Nation schools the results page has for the same words: it leaves them out and offers them. */
+function firstNation(rows, boards, q) {
+  const all = searchAll(rows, boards, q);
+  return (all.kind === "text" ? all.allSchools : all.schools).filter((r) => !inDefaultSearch(r) && Object.entries(all.filters).every(([k, v]) => FILTERS[k](r, v))).length;
 }
 
 /** Schools with this phone number, when the words are one; null when they aren't. */
@@ -341,31 +336,36 @@ class Combobox {
     if (byPhone) Object.assign(res, { schools: byPhone, allSchools: byPhone, total: byPhone.length });
     // no name fits: a career or a program may ("plumber"), and only then is the spelling put right
     let study = {};
-    // a First Nation school's whole name may hold a subject or a level too: "Wahsa Distance Education Centre", "... High School"
-    const fnRes = this.mode === "compare" || (res.read?.any && !res.read.rest.length) ? null : searchAll(rows.filter((r) => !inDefaultSearch(r)), null, q, { limit: 1, plain: true });
-    const nothing = () => !fnRes?.allSchools?.length && res.kind === "text" && !res.allSchools.length && !res.boards.length && (!res.read?.any || res.read.rest.length > 0) && !byPhone && !codeIn(q) && q.length > 1;
+    let fnTotal = this.mode === "compare" ? 0 : firstNation(rows, boards, q), college = null;
+    const nothing = () => !fnTotal && res.kind === "text" && !res.allSchools.length && !res.boards.length && (!res.read?.any || res.read.rest.length > 0) && !byPhone && !codeIn(q) && q.length > 1;
     if (nothing() && !addr.length && !looksLikeAddress(q) && !(this.mode !== "compare" && this.ps?.length && Object.values(searchPostSecondary(this.ps, q)).some((x) => x === true || x.length))) {
       if (this.mode !== "compare") study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => ({}));
       if (this.input.value.trim() !== q) return;
       const exact = Object.values(study).some((x) => x?.topical?.length && !x.fixed);
-      const better = exact ? null : mended(pool, this.mode === "compare" ? null : boards, q);
-      if (better) [asked, res, study] = [better, searchAll(pool, this.mode === "compare" ? null : boards, better, { limit: 7 }), {}];
+      const better = exact ? null : mended(rows, this.mode === "compare" ? null : boards, q);
+      if (better) {
+        [asked, res, study] = [better, searchAll(pool, this.mode === "compare" ? null : boards, better, { limit: 7 }), {}];
+        if (this.mode !== "compare") fnTotal = firstNation(rows, boards, better);
+      } else if (!exact && !res.read?.any && this.ps?.length) { // "brok university": the college the name means, and its programs
+        const { collegeNamed, sameCorrection } = await import("./ps-query.js");
+        const hit = collegeNamed(this.ps).respelled(q);
+        if (hit) [college, { study, fixed: asked }] = [hit.school.r, sameCorrection(study, q, hit.fixed)];
+      }
     }
-    const fnTotal = !fnRes ? 0 : fnRes.kind === "text" ? fnRes.total || 0 : fnRes.schools.length;
     this.emit("osf:results", { q, kind: res.kind, fsa: res.fsa, schools: res.kind === "text" ? res.allSchools.filter((r) => Object.entries(res.filters).every(([k, v]) => FILTERS[k](r, v))) : res.schools });
     const items = [];
-    let html = asked === q ? "" : `<div class="empty" role="status">${t("Showing results for “{q}”", { q: esc(asked) })}</div>`;
+    let html = asked === q ? "" : `<div class="empty" role="status">${t("Showing results for “{q}”", { q: esc(asTyped(q, asked)) })}</div>`;
     const add = (group, item) => {
       if (group && !html.includes(`data-g="${group}"`)) html += `<div class="grp" data-g="${group}" role="presentation">${t(group)}</div>`;
       const i = items.length;
       items.push(item);
       html += `<a id="${this.list.id}-o${i}" role="option" aria-selected="false" href="${item.href}" data-i="${i}"><span class="ico">${icon(item.icon)}</span><span><span class="t" style="display:block">${item.t}</span><span class="s" style="display:block">${item.s}</span></span></a>`;
     };
+    const code = this.mode === "compare" ? null : codeIn(q);
     if (this.mode !== "compare" && res.read) {
       if (res.read.near) add("Schools", { href: u("/search/?near=me"), icon: "locate", t: t("Schools near me"), s: t("Uses your location, in this tab only") });
-      for (const x of topics(res.read, asked)) add("Guides", { href: x.href, icon: x.icon, t: esc(x.title), s: esc(x.text) });
+      for (const x of topics(res.read, asked, code?.code)) add("Guides", { href: x.href, icon: x.icon, t: esc(x.title), s: esc(x.text) });
     }
-    const code = this.mode === "compare" ? null : codeIn(q);
     if (code) add("Postal area", { href: u(`/search/?q=${encodeURIComponent(q)}`), icon: "pin", t: t("Search near {code}", { code: esc(code.code.replace(/^(...)(...)$/, "$1 $2")) }), s: "" });
     // what looks like an address is most likely one: its matches come first
     for (const a of addr) add("Address", { href: u(`/search/?q=${encodeURIComponent(a.label)}&address=1`), icon: "pin", t: esc(a.label), s: t("Schools nearest this address") });
@@ -378,7 +378,7 @@ class Combobox {
     }
     // Colleges and universities, in their own group: above the schools when the words name one ("McMaster"),
     // below them when they only match a town ("Kingston"), so the first schools stay where they were
-    const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length && !res.read?.any ? searchPostSecondary(this.ps, q) : null;
+    const ps = this.mode !== "compare" && res.kind === "text" && this.ps?.length && !res.read?.any ? (college ? { names: [college], campuses: [], places: [] } : searchPostSecondary(this.ps, q)) : null;
     const addPs = () => {
       const fr = document.documentElement.lang.startsWith("fr");
       for (const r of [...ps.names, ...ps.campuses, ...ps.places].slice(0, 3)) {
@@ -396,7 +396,7 @@ class Combobox {
     const psFirst = ps && (ps.names.length || ps.campusFirst || ps.generic);
     if (psFirst) addPs();
     // "kindergarten" or a board's name fits thousands of schools or hundreds: the list of all of them says more than seven do
-    const many = this.mode !== "compare" && res.read && !res.read.rest.length && !byPhone;
+    const many = this.mode !== "compare" && res.read && !res.read.rest.length && !byPhone && !code;
     for (const r of many ? [] : res.schools.slice(0, res.kind === "text" ? 7 : 5)) {
       add("Schools", { href: u(`/school/${r.id}/`), icon: "school", t: highlight(r.n, res.qn), s: esc(schoolSub(r)), id: r.id, name: r.n });
     }
@@ -408,16 +408,19 @@ class Combobox {
       add(null, { href: u(`/search/?q=${encodeURIComponent(q)}`), icon: "search", t: t("See all {n} results", { n: num(res.total) }), s: t("Filter by level, language and board") });
     }
     if (fnTotal) {
-      add(null, { href: u(`/search/?q=${encodeURIComponent(q)}&fn=1`), icon: "search", t: fnTotal === 1 ? t("1 First Nation school matches") : t("{n} First Nation schools match", { n: num(fnTotal) }), s: t("Left out of search unless you ask for them") });
+      add(null, { href: u(`/search/?q=${encodeURIComponent(asked)}&fn=1`), icon: "search", t: fnTotal === 1 ? t("1 First Nation school matches") : t("{n} First Nation schools match", { n: num(fnTotal) }), s: t("Left out of search unless you ask for them") });
     }
-    // nothing on the school side: a career page or a program ("nursing"), from the lists loaded above
-    if (!items.length) {
-      const { careers, programs, subjects, degrees } = study;
-      const say = (r) => (r.fixed ? t("Showing results for “{q}”", { q: esc(r.fixed) }) : t("Matching “{q}”", { q: esc(q) }));
+    // nothing on the school side: a career page or a program ("nursing"), from the lists loaded above. Beside a guide or a college,
+    // only what the words say as they are ("techniques d'éducation spécialisée")
+    const alone = !items.length;
+    if (alone || college || (res.read?.rest.length && !res.allSchools.length)) {
+      const { careers, programs, subjects, degrees } = Object.fromEntries(Object.entries(study).map(([k, x]) => [k, x?.fixed && !alone ? undefined : x]));
+      const say = (r) => (r.fixed ? t("Showing results for “{q}”", { q: esc(asTyped(q, r.fixed)) }) : t("Matching “{q}”", { q: esc(asTyped(q, asked)) }));
+      const words = encodeURIComponent(asked);
       for (const c of (careers?.topical || []).slice(0, 3)) add("Careers", { href: u(c.href), icon: "work", t: highlight(c.title, res.qn), s: careers.fixed ? say(careers) : t("Requirements, pay and related programs") });
-      if (programs?.topical.length) add("College and university programs", { href: u(`/colleges-universities/programs/?q=${encodeURIComponent(q)}`), icon: "school", t: programs.topical.length === 1 ? t("1 approved college program") : t("{n} approved college programs", { n: num(programs.topical.length) }), s: say(programs) });
-      if (degrees?.topical.length) add("College and university programs", { href: u(`/postsecondary/universities/programs/?q=${encodeURIComponent(q)}`), icon: "school", t: degrees.topical.length === 1 ? t("1 university program") : t("{n} university programs", { n: num(degrees.topical.length) }), s: say(degrees) });
-      if (subjects?.topical.length) add("College and university programs", { href: u(`/postsecondary/universities/subjects/?q=${encodeURIComponent(q)}`), icon: "school", t: subjects.topical.length === 1 ? t("1 university subject") : t("{n} university subjects", { n: num(subjects.topical.length) }), s: say(subjects) });
+      if (programs?.topical.length) add("College and university programs", { href: u(`/colleges-universities/programs/?q=${words}`), icon: "school", t: programs.topical.length === 1 ? t("1 approved college program") : t("{n} approved college programs", { n: num(programs.topical.length) }), s: say(programs) });
+      if (degrees?.topical.length) add("College and university programs", { href: u(`/postsecondary/universities/programs/?q=${words}`), icon: "school", t: degrees.topical.length === 1 ? t("1 university program") : t("{n} university programs", { n: num(degrees.topical.length) }), s: say(degrees) });
+      if (subjects?.topical.length) add("College and university programs", { href: u(`/postsecondary/universities/subjects/?q=${words}`), icon: "school", t: subjects.topical.length === 1 ? t("1 university subject") : t("{n} university subjects", { n: num(subjects.topical.length) }), s: say(subjects) });
     }
     if (!items.length) html = byPhone ? `<div class="empty">${t("No school in the Ministry’s list has the phone number {phone}.", { phone: esc(q) })}</div>` : `<div class="empty">${t("No matches for “{q}”. Try a shorter name, a city, or the first 3 characters of a postal code.", { q: esc(q) })}</div>`;
     this.items = items;
