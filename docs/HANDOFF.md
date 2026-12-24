@@ -76,6 +76,10 @@ for every school in the City of Toronto.
 - **College search links** can break when a college redesigns. Boréal, Fanshawe and Sault disallow theirs in `robots.txt`.
 - **Some program statuses fit no approval.** `python -m pipeline.college_status` lists them; they show on the college's page only.
 - **Lambton** gives start months without a year. Write a reader when it adds one.
+- **On a very slow phone, a tap in the "On this page" bar can stop short.** With the processor slowed 8 times at 375 px, tapping
+  "Institutional data" on `/university/mcmaster-university/` stopped about 460 px above that section and lit another tab. If
+  `phone-fold.js` arrives after someone has scrolled, the page also shortens under them. Seen December 24, 2026; both are older
+  than pull request 138. Start with `land()` in `lib.js` and the end of `phone-fold.js`.
 - **The server's memory** is the short resource, not its disk. See the `captain-01-tools` notes before adding anything to it.
 
 ## Looked at, and not worth doing now
