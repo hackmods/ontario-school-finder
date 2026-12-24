@@ -7,7 +7,7 @@ const TARGET = 10_000;
 test.describe("phones", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   for (const lang of ["", "/fr"]) {
-    for (const path of ["/city/toronto/", "/city/ottawa/", "/city/hamilton/", "/board/B66052/", "/board/b66060/", "/board/b66150/", "/whats-new/", "/private-schools/", "/cities/", "/methodology/", "/first-nation-schools/",
+    for (const path of ["/city/toronto/", "/city/ottawa/", "/city/hamilton/", "/board/B66052/", "/board/B66060/", "/board/B66150/", "/whats-new/", "/private-schools/", "/cities/", "/methodology/", "/first-nation-schools/",
       "/guides/kindergarten-registration-by-board/", "/guides/who-can-enrol/", "/guides/schools-outside-your-area/", "/guides/ap-ib-schools/", "/guides/common-questions/", "/for-organizations/", "/data/dictionary/"]) {
       test(`${lang}${path} is under ${TARGET} px`, async ({ page }) => {
         await page.goto(lang + path);
