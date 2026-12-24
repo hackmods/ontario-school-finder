@@ -42,6 +42,9 @@ const SAYS = phrases([
   ["school calendar|school calendars|school year calendar|school year|calendar|pa day|pa days|professional activity day|professional activity days|march break|winter break|christmas break|first day of school|last day of school|school holidays|snow day|snow days|school closures|bus cancellations|calendrier|calendrier scolaire|calendriers scolaires|annee scolaire|journee pedagogique|journees pedagogiques|conge de mars|semaine de relache|conges scolaires|rentree|rentree scolaire|premier jour decole|jour de neige|jours de neige|fermeture des ecoles", { topic: "dates" }],
   ["bullying|bullied|bully|harassment|complaint|complaints|concern|concerns|support office|student and family support office|suspension|intimidation|harcelement|plainte|plaintes|preoccupation|preoccupations|bureau dassistance", { topic: "concern" }],
   ["school board|school boards|school district|school districts|trustee|trustees|school trustee|school trustees|conseil scolaire|conseils scolaires|conseiller scolaire|conseillere scolaire|conseillers scolaires|school council|school councils|parent council|parent councils|conseil decole|conseils decole", { topic: "board" }],
+  ["bell time|bell times|school hours|school start time|school start times|start time|start times|what time does school start|what time does school end|heures de classe|heures de cours|horaire|horaires|horaire scolaire|horaires scolaires|heure de debut des classes", { topic: "bells" }],
+  ["osap|rafeo|student aid|student loan|student loans|student grant|student grants|financial aid|bursary|bursaries|scholarship|scholarships|aide financiere|pret etudiant|prets etudiants|bourse detudes|bourses detudes", { topic: "aid" }],
+  ["ouac|ocas|ouinfo|college application|college applications|university application|university applications|apply to college|apply to university|application deadline|application deadlines|date limite dadmission|dates limites dadmission|demande dadmission|demandes dadmission", { topic: "apply" }],
   ["bus|buses|school bus|school buses|busing|bussing|transportation|autobus|autobus scolaire|transport scolaire", { topic: "bus" }],
   ["resultats oqre|resultats tpcl|resultats scolaires|eqao|osslt|eqao results|eqao scores|test scores|test results|oqre|tpcl", { topic: "eqao" }],
   ["best|best school|best schools|top school|top schools|top rated|ranking|rankings|ranked|school rankings|school ranking|ratings|fraser institute|good schools|meilleure ecole|meilleures ecoles|meilleures|classement|classements|palmares", { topic: "rank" }],
@@ -57,7 +60,7 @@ const SAYS = phrases([
 const LONGEST = 6;
 
 // little words between the others; "Ontario" says nothing here
-const SKIP = new Set("in near at for with on by a an i want find my is are that have has offering dans pres avec pour au aux en et l d un une des les ontario".split(" "));
+const SKIP = new Set("in near around close next to beside at for with on by a an i want find my is are that have has offering autour proche dans pres avec pour au aux en et l d un une des les ontario".split(" "));
 // the rest of a question ("how do I know which school my child goes to"): they count for nothing once a guide or "near me" is read
 const ASK = new Set("how do does did to go goes going know can could should would will if it child children kid kids son daughter what which who when where there get me my we our you your am comment savoir mon ma enfant enfants quel quelle va aller est ce que qui peut je il elle son sa ou".split(" "));
 // "ib program", "autism programs": the word adds nothing to a program already read
@@ -119,7 +122,7 @@ function boardsIn(words, boards) {
  *   level, grade, prog, lang, catholic, gta   what to narrow to
  *   boards                                    the boards named
  *   near                                      "near me"
- *   topics                                    guides that answer it: dates, concern, board, bus, eqao, rank, private, sped, register, area, move, enrol, fn
+ *   topics                                    guides that answer it: dates, concern, board, bells, aid, apply, bus, eqao, rank, private, sped, register, area, move, enrol, fn
  *   rest                                      the words left for a name or a place
  */
 export function readQuery(q, boards) {
@@ -133,6 +136,11 @@ export function readQuery(q, boards) {
     else if (hit) for (const [k, v] of Object.entries(hit)) says[k] ??= v;
     else rest.push(words[i]);
     i += n || 1;
+  }
+  // "french school board": "french school" was read first, and the word left over says it is a board they want
+  if ((says.catholic || says.lang) && rest.some((w) => /^(boards?|conseils?)$/.test(w))) {
+    rest.splice(0, rest.length, ...rest.filter((w) => !/^(boards?|conseils?)$/.test(w)));
+    if (!topics.includes("board")) topics.push("board");
   }
   const needs = (says.catholic || says.lang === "F") && rest.some((w) => NEEDS.has(w));
   if (needs && !topics.includes("enrol")) topics.push("enrol");

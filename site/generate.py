@@ -49,6 +49,7 @@ import data_dictionary  # noqa: E402  (reads pipeline.sources, so it comes after
 import explorer  # noqa: E402
 import ps_earnings_view  # noqa: E402
 import ps_methodology  # noqa: E402
+from ps_names import also  # noqa: E402
 import ps_paths  # noqa: E402
 import ps_facts  # noqa: E402
 import ps_status  # noqa: E402
@@ -150,13 +151,22 @@ BOARD_SHORT = {"dsb": "district school board", "cdsb": "catholic district school
                "cep": "conseil des écoles publiques", "ssb": "secondary school board", "dsab": "district school area board"}
 
 
-def board_words(name: str) -> str:
+def board_aliases() -> dict[str, list[str]]:
+    """{board number: the names in use that its initials don't give ("DSBN")}, from the site search's own list."""
+    block = re.search(r"const ALIAS = \{(.*?)\n\};", (STATIC / "js" / "school-query.js").read_text(encoding="utf-8"), re.S).group(1)
+    out = defaultdict(list)
+    for word, number in re.findall(r'(\w+): "(B\d{5})"', block):
+        out[number].append(word)
+    return out
+
+
+def board_words(name: str, also=()) -> str:
     """The words a list of boards is filtered by: "Peel DSB" is also found as "Peel District School Board" and "PDSB"."""
     words = name.split()
     full = " ".join(BOARD_SHORT.get(plain(w), w) for w in words)
     last = plain(words[-1])
-    short = "".join(w[0] for w in words[:-1] if w not in ("of", "and", "&")) + last if last in BOARD_SHORT else ""
-    return " ".join(dict.fromkeys(x for x in (name, full, short) if x))
+    short = "".join(w[0] for w in re.split(r"[\s-]+", " ".join(words[:-1])) if w not in ("of", "and", "&")) + last if last in BOARD_SHORT else ""
+    return " ".join(dict.fromkeys(x for x in (name, full, short, *also) if x))
 
 
 DATA = HERE / "data"
@@ -464,7 +474,9 @@ class Site:
             locators=loc["boards"], locators_checked=loc["checked"], maplibre_dir=maplibre_dir(), city_slug=cities.slug,
         )
         self.env.filters["month_year"] = month_year
-        self.env.filters["board_words"] = board_words
+        in_use = board_aliases()
+        in_use = {b["name"]: in_use.get(b["number"], []) for b in self.boards.values()}
+        self.env.filters["board_words"] = lambda name: board_words(name, in_use.get(name, ()))
         self.env.filters["listing"] = listing
         self.env.filters["split_cols"] = split_cols
         self.env.filters["grades"] = grades_text
@@ -1746,7 +1758,7 @@ class Site:
         unis = [(uid, d) for uid, d in self.degrees.items() if d["programs"]]
         rows = [(degree_programs.fold(p["name"]), i, p) for i, (_uid, d) in enumerate(unis) for p in d["programs"]]
         rows.sort(key=lambda r: (r[0], plain(self.ps[unis[r[1]][0]]["name"]), plain(r[2].get("credential") or "")))
-        return {"unis": [{"id": uid, "n": self.ps[uid]["name"], "nf": self.ps[uid].get("name_fr"), "l": d["list_url"], "d": d["checked_on"],
+        return {"unis": [{"id": uid, "n": self.ps[uid]["name"], "nf": self.ps[uid].get("name_fr"), **({"a": names} if (names := also(self.ps[uid])) else {}), "l": d["list_url"], "d": d["checked_on"],
                           "c": sorted({c["city"] for c in self.ps[uid]["campuses"] if c.get("city") and discoverable(c)})} for uid, d in unis],
                 "rows": [[i, p["name"], p.get("credential"), p.get("url"), p["lang"], p["areas"], p["key"], *([p["name_fr"]] if p.get("name_fr") else [])] for _key, i, p in rows]}
 
@@ -1920,6 +1932,7 @@ class Site:
             # pins: every open campus with a pin (the place its address was found), for the "Near me" sort; tags: the sourced language field only
             groups.append({"type": t, "label": label, "sources": ps_facts.card_sources(self, t),
                            "rows": [{"href": self.ps_href(i), "name": self.ps_name(i), "facts": facts[i["id"]],
+                                                                 "words": " ".join(dict.fromkeys(x for x in (i["name"], i.get("name_fr"), i.get("legal_name"), *also(i)) if x)),
                                                                  "tags": f"{t} {'french' if i.get('language') in ('French', 'bilingual') else ''}".strip(),
                                                                  "pins": " ".join(f"{c['lon']:.4f},{c['lat']:.4f}" for c in i["campuses"]
                                                                                   if mapped(c))} for i in items]})
@@ -1949,7 +1962,7 @@ class Site:
         out = []
         for i in sorted(self.ps.values(), key=lambda i: plain(i["name"])):
             places = sorted({c["city"] for c in i["campuses"] if c.get("city") and discoverable(c)})
-            out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": " · ".join(x for x in [i.get("legal_name")] + list(i.get("aliases") or []) if x) or None, "p": places,
+            out.append({"id": i["id"], "t": i["type"][0], "n": i["name"], "nf": i.get("name_fr") or None, "a": " · ".join(x for x in [i.get("legal_name"), *also(i)] if x) or None, "p": places,
                         "u": ps_subjects_pages.campus_names(i) if i["type"] == "university" else None, "sc": ps_subjects_pages.campus_short_names(i)})
         for r in out:
             for k in ("nf", "a", "u", "sc"):

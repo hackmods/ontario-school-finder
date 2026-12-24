@@ -1,5 +1,6 @@
 .partner-grid,.partner-records { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr)); }
 .partner-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%, 320px),1fr)); }
+@media screen and (max-width: 1059px) { .partner-grid > :nth-child(3):last-child { grid-column:1/-1; } }
 .partner-guide ol { margin-bottom: 0; padding-left:1.25rem; }
 .partner-guide li + li { margin-top:.7rem; }
 .partner-guide h2,.partner-records h4 { margin-top:0; }

@@ -228,16 +228,17 @@ export function searcher(rows) {
 const KIND = /^(college|collegiale?|university|universite|polytechnic|polytechnique|of|the|de|d)$/;
 /**
  * schoolNamed(schools, rows) -> (query) => { school, rest: the other words } for the school the query names, or undefined.
- * A school is { n: English name, nf: French name, a: another name, u: its address when it has no rows, short: true }.
+ * A school is { n: English name, nf: French name, a: [other names in use], u: its address when it has no rows, short: true }.
  * Its full name means that school alone: "University of Toronto" isn't Guelph for its Toronto campus. With `u` or `short`, its short
  * name counts too, so "mcmaster" isn't respelled "master"; not one that is also a place or a word in the rows ("Ottawa", "Northern").
  */
 export function schoolNamed(schools, rows) {
   const used = (words) => rows.some((r) => r.text.includes(` ${words} `) || r.cities?.some((c) => norm(c) === words));
   const keys = schools.flatMap((s) => {
-    if (!s.u && !s.short) return [s.n, s.nf].filter(Boolean).map((name) => [norm(name), s]);
+    const full = [s.n, s.nf].filter(Boolean), other = s.a || [], whole = s.u || s.short; // whole: its own name has a short form too
     const out = s.u ? [new URL(s.u).hostname.split(".").at(-2)] : [];
-    for (const name of [s.n, s.nf, s.a].filter(Boolean).map(norm)) {
+    if (!whole) out.push(...full.map(norm));
+    for (const name of [...(whole ? full : []), ...other].map(norm)) {
       const short = name.split(" ").filter((w) => !KIND.test(w)).join(" ").replace(/^d(?=ottawa$)/, "");
       out.push(name, `${short} college`, `${short} university`, ...(short.length > 3 && !used(short) ? [short] : []));
     }

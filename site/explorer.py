@@ -18,6 +18,7 @@ import i18n
 from i18n import _
 from pipeline import degree_programs
 from pipeline.ps_discovery import discoverable
+from ps_names import also
 from shsm import alpha
 
 HUB = "/postsecondary/"
@@ -169,7 +170,7 @@ def comparison_data(site, directory):
         language = {"English": _("Teaches in English"), "French": _("Teaches in French"),
                     "bilingual": _("Bilingual")}.get(inst.get("language"))
         schools.append(dict(id=inst["id"], title=item["name"], path=item["path"], sector=inst["type"],
-                            aliases=[inst["name"], inst.get("name_fr") or "", *(inst.get("aliases") or [])],
+                            aliases=[inst["name"], inst.get("name_fr") or "", *also(inst)],
                             main=main.get("city"), cities=cities, language=language, outcomes=outcomes,
                             figures=ps_facts.figures(site, inst), residents=ps_facts.has_residents(site, inst),
                             calculator=(inst.get("fees") or {}).get("calculator_url"),

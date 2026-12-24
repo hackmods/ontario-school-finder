@@ -38,7 +38,9 @@ test("a corrected spelling says so, and a trade keeps its own results", async ({
 
 for (const [q, href] of [["kindergarten registration", "/guides/kindergarten-registration-by-board/"], ["register for school", "/boards/"], ["montessori", "/private-schools/?q=montessori"], ["private school toronto", "/private-schools/?q=toronto"], ["best schools", "/guides/comparing-schools-without-rankings/"], ["eqao", "/guides/reading-eqao-results/"], ["bus", "/boards/"], ["gifted", "/boards/"], ["first nation schools", "/first-nation-schools/"],
   // everyday questions the search answered with "No schools match", or with a building (December 2026)
-  ["what school am i zoned for", "/boards/"], ["school calendar 2026-2027", "/boards/"], ["pa day", "/boards/"], ["snow day", "/boards/"], ["new to canada", "/guides/kindergarten-registration-by-board/"], ["bullying", "/boards/"], ["trustee", "/boards/"], ["school board", "/boards/"], ["french school requirements", "/guides/who-can-enrol/"], ["autism program", "/boards/"]])
+  ["what school am i zoned for", "/boards/"], ["school calendar 2026-2027", "/boards/"], ["pa day", "/boards/"], ["snow day", "/boards/"], ["new to canada", "/guides/kindergarten-registration-by-board/"], ["bullying", "/boards/"], ["trustee", "/boards/"], ["school board", "/boards/"], ["french school requirements", "/guides/who-can-enrol/"], ["autism program", "/boards/"],
+  ["what time does school start", "/boards/"], ["bell times", "/boards/"], ["french school board", "/boards/"], ["osap", "/postsecondary/costs/"], ["apply to university", "/postsecondary/dates/"],
+  ["private schools near L5B 3X1", "/private-schools/"], ["best schools near L5B 3X1", "/guides/comparing-schools-without-rankings/"]])
   test(`"${q}" offers the page that answers it`, async ({ page }) => {
     await go(page, q);
     await expect(page.locator(`[data-guides] a[href="${href}"]`)).toBeVisible();
@@ -115,7 +117,7 @@ test("a phone number says so when the numbers don't load", async ({ page }) => {
   await expect(page.locator("main")).not.toContainText("No schools match");
 });
 
-for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"], ["limites scolaires", "adresse"], ["inscription maternelle", "maternelle"], ["calendrier scolaire", "Calendriers scolaires"], ["doué", "douance"], ["comité d'admission", "qui peut s’inscrire"], ["intimidation", "préoccupation"], ["conseil scolaire", "Conseils scolaires"], ["nouvel arrivant", "Inscrire"]])
+for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"], ["limites scolaires", "adresse"], ["inscription maternelle", "maternelle"], ["calendrier scolaire", "Calendriers scolaires"], ["doué", "douance"], ["comité d'admission", "qui peut s’inscrire"], ["intimidation", "préoccupation"], ["conseil scolaire", "Conseils scolaires"], ["nouvel arrivant", "Inscrire"], ["heures de cours", "début"], ["conseil scolaire d’Ottawa", "Conseils scolaires"]])
   test(`"${q}" offers the page that answers it, in French`, async ({ page }) => {
     await go(page, q, "/fr");
     await expect(page.locator("[data-results] a[href^='/fr/boards/'], [data-results] a[href^='/fr/guides/']").first()).toContainText(title, { ignoreCase: true });
@@ -123,7 +125,7 @@ for (const [q, title] of [["éducation spécialisée", "Enfance en difficulté"]
 
 // The results page leads to a college or university by name, as the suggestions under the box do.
 for (const [q, href, also] of [["mcmaster", "/university/mcmaster-university/"], ["McMaster engineering", "/university/mcmaster-university/"], ["queen's nursing", "/university/queens-university/"], ["University of Toronto", "/university/university-of-toronto/"], ["university of ottawa law", "/university/university-of-ottawa/"], ["humber college", "/college/humber-college/"],
-  ["seneca", "/college/seneca-polytechnic/", "Seneca Hill"], ["la cité", "/college/la-cite-collegiale/"], ["Trinity College", "/university/university-of-toronto/#campuses"]])
+  ["seneca", "/college/seneca-polytechnic/", "Seneca Hill"], ["la cité", "/college/la-cite-collegiale/"], ["uoft", "/university/university-of-toronto/"], ["U of T", "/university/university-of-toronto/"], ["tmu", "/university/toronto-metropolitan-university/"], ["Trinity College", "/university/university-of-toronto/#campuses"]])
   test(`"${q}" leads to that college or university`, async ({ page }) => {
     for (const lang of ["", "/fr"]) {
       await go(page, q, lang);
@@ -165,6 +167,8 @@ test("a postal code among other words says where, and the words say which school
   const systems = page.locator(".results-list .list li");
   expect(await systems.count()).toBeGreaterThan(5);
   await expect(systems.first()).toContainText("Catholic");
+  await go(page, "schools around L5B 3X1");
+  await expect(page.locator("[data-results]")).toContainText("Schools nearest to L5B 3X1");
   await go(page, "schools in L5B");
   await expect(page.locator("[data-results]")).toContainText("Schools in postal area L5B");
   await go(page, "hillcrest public school L5B 3X1"); // a name beside a code is still a name
@@ -188,6 +192,40 @@ test("a town's school boards are all shown, not only the one with just its name"
   await go(page, "ottawa school board");
   await expect(page.locator("[data-town-boards]")).toContainText("Ottawa-Carleton DSB");
   await expect(page.locator("[data-town-boards]")).toContainText("Ottawa CSB");
+});
+
+test("a French board is asked for in a town whose own name is an English board's", async ({ page }) => {
+  await go(page, "french school board toronto");
+  await expect(page.locator("[data-town-boards]")).toContainText("CS Viamonde");
+  await expect(page.locator("[data-town-boards]")).not.toContainText("Toronto DSB");
+  await expect(page.locator('[data-f="lang"][data-v="F"]')).toHaveAttribute("aria-pressed", "true");
+  await go(page, "conseil scolaire de Toronto", "/fr");
+  await expect(page.locator("[data-town-boards]")).toContainText("CS Viamonde");
+  await expect(page.locator("[data-town-boards]")).toContainText("Toronto DSB");
+  await go(page, "toronto school board"); // no one said French: the board with that name
+  await expect(page.locator("[data-results]")).toContainText("Schools of Toronto DSB");
+});
+
+test("a French town keeps its name after d’, and a town that starts with l’ is found", async ({ page }) => {
+  for (const q of ["écoles d'Ottawa", "écoles d’Ottawa"]) {
+    await go(page, q, "/fr");
+    await expect(page.locator("[data-town-boards]")).toContainText("Ottawa-Carleton DSB");
+    await expect(first(page)).toBeVisible();
+  }
+  await go(page, "écoles à L'Orignal", "/fr");
+  await expect(page.locator(".results-list .list li")).toHaveCount(1);
+  await go(page, "écoles privées d'Ottawa", "/fr");
+  await page.locator('[data-guides] a[href^="/fr/private-schools/"]').click();
+  await expect(page.locator("[data-filter-input]")).toHaveValue("ottawa");
+  await expect(page.locator("[data-filter-item]:visible").first()).toBeVisible();
+});
+
+test("ordinary words are not respelled into something else", async ({ page }) => {
+  for (const [q, wrong] of [["lunch program", "launch"], ["class size", "class site"]]) {
+    await go(page, q);
+    await expect(page.locator("[data-results]")).toContainText("No schools match");
+    await expect(page.locator("[data-results]")).not.toContainText(wrong);
+  }
 });
 
 test("IB program and nursing requirements are read like IB and nursing", async ({ page }) => {

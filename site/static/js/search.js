@@ -30,6 +30,8 @@ export function searchPostSecondary(list, q) {
   // r.a holds legal and former names ("Queen's University at Kingston", "UOIT"): a match there that is only one of
   // the institution's towns is a place match, so "Kingston" keeps the schools first
   const names = list.filter((r) => [r.n, r.nf].some(hit) || (hit(r.a) && !isPlace(r)));
+  const exact = (r) => [r.n, r.nf, ...(r.a || "").split(" · ")].some((x) => x && norm(x) === norm(q)); // "u of t" is one of them
+  names.sort((x, y) => exact(y) - exact(x));
   const places = list.filter((r) => !names.includes(r) && isPlace(r));
   // r.u: a university's affiliated colleges ("Huron University College"), each a result of its own. Many schools share
   // these names, so they come first only when the words also say it is a college or university.
@@ -104,13 +106,24 @@ function match(rows, tokens, { qn, place, want = {}, initials = false }) {
   return { list: scored.map((x) => x[1]), cities };
 }
 
-/** The boards with schools in a town, most schools first; the public, Catholic and French-language ones only. */
-function townBoards(rows, boards, place) {
-  const here = rows.filter((r) => r._c === place && /^(english|french)-/.test(r.sys));
+/** The boards with schools in a town, most schools first; the public, Catholic and French-language ones only. Words that ask
+    for a board narrow them: "french school board toronto". */
+function townBoards(rows, boards, place, read) {
+  const asked = read?.topics.includes("board") ? read : {};
+  const here = rows.filter((r) => r._c === place && /^(english|french)-/.test(r.sys) && (!asked.lang || r.sys.startsWith(asked.lang === "F" ? "french" : "english")) && (!asked.catholic || /catholic/.test(r.sys)));
   const count = {};
   for (const r of here) count[r.b] = (count[r.b] || 0) + 1;
   const list = Object.keys(count).sort((a, b) => count[b] - count[a]).map((n) => boards?.find((b) => b.n === n)).filter(Boolean);
   return list.length ? { name: here[0].c, boards: list } : null;
+}
+
+/** "écoles d'Ottawa": the article is taken off a town's name, unless a school's name has the words as they are typed. */
+function towns(rows, q) {
+  if (!/(^|\s)[dl]['’`]/i.test(q) || rows.some((r) => ` ${r._n}`.includes(` ${norm(q)}`))) return q;
+  return q.replace(/(^|\s)([dl])['’`](\p{L}+)/giu, (all, space, article, word) => {
+    const w = norm(word), joined = norm(article + word);
+    return rows.some((r) => r._c.split(" ")[0] === w) && !rows.some((r) => r._c.split(" ")[0] === joined) ? `${space}${article} ${word}` : all;
+  });
 }
 
 /**
@@ -124,6 +137,7 @@ function townBoards(rows, boards, place) {
  *   typing     the suggestion box: a lone word that starts a school's name is a name ("ib", "best")
  */
 export function searchAll(rows, boards, q, { limit = 50, plain = false, typing = false } = {}) {
+  q = towns(rows, q);
   const qn = norm(q);
   const out = { q, qn, ...classify(q), schools: [], allSchools: [], cities: [], boards: [], town: null, read: null, filters: {}, missing: [], total: 0, narrow: () => true };
   if (!qn) return out;
@@ -157,15 +171,19 @@ export function searchAll(rows, boards, q, { limit = 50, plain = false, typing =
   let read = plain ? null : readQuery(q, boards);
   // "ottawa school board": only the Catholic board has just the town's name, and no one said Catholic. The town and all its
   // boards answer that, not one of them.
-  if (read?.boards.length && read.boards.every((b) => /catholic/.test(b.sys)) && !/cathol|separate|cdsb|csb|csdc/.test(qn)) {
+  // So do "french school board toronto" and "conseil scolaire de Toronto", when the board with that name is an English one.
+  const catholicOnly = () => read.boards.every((b) => /catholic/.test(b.sys)) && !/cathol|separate|cdsb|csb|csdc/.test(qn);
+  const notFrench = () => (read.lang === "F" || /\bconseils?\b/.test(qn)) && !read.boards.some((b) => b.sys.startsWith("french"));
+  if (read?.boards.length && (catholicOnly() || notFrench())) {
     const loose = readQuery(q);
-    if (loose.rest.length && rows.some((r) => r._c === loose.rest.join(" "))) read = loose;
+    const named = loose.rest.filter((w) => !/^(boards?|conseils?)$/.test(w));
+    if (named.length && rows.some((r) => r._c === named.join(" "))) read = { ...loose, rest: named, kept: named, topics: [...new Set([...loose.topics, "board"])] };
   }
   // "wat school is near me": a word that is no school's and no place's says nothing beside "near me"
   if (read?.near && read.rest.length && !rows.some((r) => r._c === read.rest.join(" ") || read.rest.every((w) => ` ${r._n} `.includes(` ${w} `)))) read.rest = read.kept = [];
   const place = read ? read.rest.join(" ") : qn;
   const isPlace = !!place && rows.some((r) => r._c === place);
-  if (isPlace) out.town = townBoards(rows, boards, place);
+  if (isPlace) out.town = townBoards(rows, boards, place, read);
   const asName = plain || !read.any || (inFull && !read.boards.length && ((read.rest.length && !isPlace) || (typing && tokens.length === 1)));
   if (asName) {
     const words = plain || inFull || !read.kept.length ? tokens : read.kept;
