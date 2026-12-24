@@ -133,23 +133,25 @@ let programsHTML = "";
 
 // The colleges and universities the words name ("mcmaster", "Queen's nursing"), each a link to its page here. The box above offers
 // the same ones as you type. A town alone ("Ottawa") is a search for its schools. `few`: no school matched, so a university's
-// affiliated colleges count too.
+// affiliated colleges count too. `mend`: nothing matched, so the name may be misspelled; returns the words put right.
 let namedHTML = "";
-async function collegesNamed(few, towns) {
+async function collegesNamed(few, towns, mend) {
   const list = await loadPostSecondary();
   if (!list.length || (towns && !/\b(college|universit|polytechnic)/.test(norm(q)))) return 0;
   const { names, campuses, campusFirst } = searchPostSecondary(list, q);
-  let found = [...names.map((r) => ({ r, name: (LANG === "fr" && r.nf) || r.n })), ...(few || campusFirst ? campuses.map(({ r, name, own }) => ({ r, name, own, part: true })) : [])];
+  let fixed, found = [...names.map((r) => ({ r, name: (LANG === "fr" && r.nf) || r.n })), ...(few || campusFirst ? campuses.map(({ r, name, own }) => ({ r, name, own, part: true })) : [])];
   if (!found.length) {
     const { schoolNamed } = await import("./ps-query.js");
-    const r = schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, a: x.a?.split(" · "), short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })))(q)?.school.r;
+    const find = schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, a: x.a?.split(" · "), short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })));
+    const hit = mend ? find.respelled(q) : find(q), r = hit?.school.r;
     if (r) found = [{ r, name: (LANG === "fr" && r.nf) || r.n }];
+    fixed = hit?.fixed;
   }
   found = found.slice(0, 3);
   const row = ({ r, name, part, own }) => `<a class="card row-link" href="${u(`/${r.t === "c" ? "college" : "university"}/${r.id}/${part ? "#campuses" : ""}`)}"><span class="main"><span class="t">${esc(name)}</span><span class="s">${esc([
     own ? t("Campus") : part ? t("Affiliated college") : r.t === "c" ? t("Public college") : t("Public university"), part ? (LANG === "fr" && r.nf) || r.n : (r.p || []).slice(0, 3).join(", ")].filter(Boolean).join(" · "))}</span></span><span class="chev">${icon("chev")}</span></a>`;
   namedHTML = found.length ? `<h2>${t("Colleges and universities")}</h2><div class="career-hits" data-ps-named style="margin-bottom:20px">${found.map(row).join("")}</div>` : "";
-  return found.length;
+  return fixed || found.length;
 }
 async function programResults(alone, found) {
   const { careers: work, programs: a, subjects: b, degrees: c } = found || (await (await import("./ps-programs.js")).searchStudy(q));
@@ -506,7 +508,7 @@ async function run() {
     }
   }
   // nothing by that name: a career or a program may fit ("plumber"); only then is the spelling put right ("anna mcrea")
-  const named = res.kind === "text" && !res.read?.any && !plain ? await collegesNamed(!res.allSchools.length, res.cities.length > 0).catch(() => 0) : 0;
+  let named = res.kind === "text" && !res.read?.any && !plain ? await collegesNamed(!res.allSchools.length, res.cities.length > 0).catch(() => 0) : 0;
   let study, fixed = null;
   if (res.kind === "text" && !res.allSchools.length && (!res.read?.any || res.read.rest.length) && !plain) {
     if (!res.read?.any) study = await import("./ps-programs.js").then((m) => m.searchStudy(q)).catch(() => null);
@@ -515,6 +517,7 @@ async function run() {
     const exact = named || (study && Object.values(study).some((x) => x?.topical?.length && !x.fixed));
     fixed = exact ? null : mended(rows, boards, q);
     if (fixed) [res, study] = [searchAll(rows, boards, fixed, { limit: 5000 }), null];
+    else if (!exact && !res.read?.any && (fixed = (await collegesNamed(true, false, true).catch(() => 0)) || null)) named = 1;
   }
   if (res.kind === "postal" && params.get("near") === "1") return postalNear(res.postal);
   let top = "";

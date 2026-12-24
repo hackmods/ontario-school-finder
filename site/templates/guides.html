@@ -12,6 +12,6 @@
     <a class="card guide-card" href="{{ u('/guides/' ~ g.slug ~ '/') }}"><h2>{{ g.title }}</h2><p>{{ g.desc }}</p><span class="guide-go">{{ _("Read the guide") }} {{ icon("chev", "chev") }}</span></a>
     {% endfor %}
   </div>
-  <p class="small muted" style="margin-top:20px;max-width:78ch">{{ _("More guides are planned (how boundaries work, who can attend Catholic and French-language schools). They wait until every statement in them has been checked against the Ministry’s own pages by a person.") }}</p>
+  <p class="small muted" style="margin-top:20px;max-width:78ch">{{ _h('Is there a question these don’t answer? <a href="{url}">Tell us</a>.', url=u("/corrections/")) }}</p>
 </div></section>
 {% endblock %}

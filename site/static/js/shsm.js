@@ -6,6 +6,7 @@ import { qs, qsa, t, num, norm, km, fmtKm, debounce, esc } from "./lib.js";
 import { lazyMap, readMapData, addSchoolLayer, setSchoolFilter, pointsFC, boundsOf } from "./maps.js";
 import { position, inOntario } from "./near.js";
 import { placeAddress, placePostal } from "./address-search.js";
+import { respell } from "./spelling.js";
 
 const schools = (n) => (n === 1 ? t("1 school") : t("{n} schools", { n: num(n) }));
 
@@ -32,6 +33,7 @@ function hub(root) {
   const cards = qsa("[data-sector]", root).map((el) => ({
     el,
     key: norm(el.dataset.sector),
+    words: el.dataset.words.split(" "), // everyday words: "cooking"
     href: el.getAttribute("href"),
     n: qs("[data-n]", el),
     all: qs("[data-n]", el).textContent,
@@ -41,11 +43,15 @@ function hub(root) {
   let unknown = boardFromAddress(select);
 
   const apply = () => {
-    const words = norm(input.value).split(" ").filter(Boolean);
+    const typed = norm(input.value).split(" ").filter(Boolean);
+    const about = (words) => cards.filter((c) => words.every((w) => c.key.includes(w) || c.words.some((x) => x.startsWith(w))));
+    const again = about(typed).length ? null : respell(typed, cards.map((c) => [c.key, ...c.words].join(" ")));
+    const words = again && about(again).length ? again : typed;
+    const hits = new Set(about(words));
     const board = select.value;
     let shown = 0;
     for (const c of cards) {
-      const on = words.every((w) => c.key.includes(w)) && (!board || c.boards.has(board));
+      const on = hits.has(c) && (!board || c.boards.has(board));
       c.el.hidden = !on;
       if (on) shown++;
       c.n.textContent = board && on ? schools(c.boards.get(board)) : c.all;
@@ -55,7 +61,7 @@ function hub(root) {
     const name = select.selectedOptions[0].textContent;
     const active = words.length > 0 || !!board;
     reset.hidden = !active;
-    const count = shown ? t("Showing {n} of {total} sectors", { n: shown, total: cards.length }) : t("No sector matches that.");
+    const count = !shown ? t("No sector matches that.") : words !== typed ? t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: input.value.trim(), fixed: words.join(" ") }) : t("Showing {n} of {total} sectors", { n: shown, total: cards.length });
     status.textContent = unknown ? t("That school board has no SHSM on the list. Showing every sector.") : !active ? "" : board && shown ? `${count} · ${name}` : count;
   };
   input.addEventListener("input", debounce(apply, 80));

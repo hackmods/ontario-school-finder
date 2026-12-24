@@ -45,7 +45,8 @@ if (!data) {
   function render() {
     const { college, start, status, credential } = Object.fromEntries(Object.entries(inputs).map(([k, el]) => [k, el.value]));
     const query = inputs.q.value.trim();
-    const { school, rest = query } = named(query) || {};
+    let { school, rest = query, fixed } = named(query) || {};
+    if (!school && query && !search(query).hits.length) ({ school, rest = query, fixed } = named.respelled(query) || {});
     const missing = school?.u && school; // a college with no statuses here: nothing to list, and other colleges aren't the answer
     const found = rest && !missing ? search(rest) : null;
     // the start and the status must be true of the same line; a status with no date holds for every start
@@ -56,7 +57,7 @@ if (!data) {
     const n = programs(hits), undated = start ? programs(hits.filter((r) => r.lines.every(([term, statuses]) => !fits([term, statuses]) || !term))) : 0;
     const unnamed = credential && credential !== OTHER ? programs(other) : 0;
     const notes = [];
-    if (found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: rest, fixed: found.fixed }));
+    if (fixed || found?.fixed) notes.push(t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: fixed ? query : rest, fixed: fixed || found.fixed }));
     if (found?.city && hits.length) notes.push(t("Colleges with a campus in {city}. Each start names its campus when the college does.", { city: found.city }));
     if (undated) notes.push(undated === 1 ? t("1 of these gives no start date.") : t("{n} of these give no start date.", { n: num(undated) }));
     if (unnamed) notes.push(unnamed === 1 ? t("1 more fits, but its college names another credential or none. Choose “Other or not named” to see it.") : t("{n} more fit, but their college names another credential or none. Choose “Other or not named” to see them.", { n: num(unnamed) }));

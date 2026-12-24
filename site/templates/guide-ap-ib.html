@@ -38,7 +38,7 @@
   </div>
 </div></section>
 
-<section class="block" aria-labelledby="what"><div class="wrap">
+<section class="block" aria-labelledby="what" data-fold><div class="wrap">
   <h2 id="what">{{ _("What to know first") }}</h2>
   <div class="apib-top">
     <div class="explain apib-explain">
@@ -89,7 +89,7 @@
     <span role="status" data-filter-status data-some="{{ _('Showing {n} of {total}') }}" data-none="{{ _('No school with AP or IB matches that.') }}"></span>
   </div>
 
-  <div class="apib-group" data-filter-group data-filter-limit="20" data-filter-limit-media="(max-width: 640px)">
+  <div class="apib-group" data-filter-group data-filter-limit="12" data-filter-limit-media="(max-width: 640px)">
     <h3 class="apib-h">{{ _("Publicly funded schools") }} <span class="badge">{{ apib|length }}</span></h3>
     <p class="small muted apib-note">{{ _("{n} schools, from the College Board’s AP Course Ledger, the IB Schools of Ontario member list and boards’ own lists. Select a heading to sort.", n=apib|length) }}</p>
     <div class="table-wrap board-table-wrap apib-wrap"><table class="board-table apib-table" data-sortable data-apib="public">
@@ -146,7 +146,7 @@
   <h2 id="boards">{{ _("Boards’ own lists") }}</h2>
   {% if apib_lists %}
   <p class="apib-lede">{{ _("These boards publish their own list of AP or IB schools. Where a board’s list and a provincial list disagree, the school’s page says so and names both.") }}</p>
-  <ul class="apib-lists">
+  <ul class="apib-lists" data-phone-limit="6">
     {% for board in apib_board_lists %}
     <li class="card card-flat">
       <a class="apib-list-board" href="{{ u('/board/' ~ board.number ~ '/') }}">{{ board.name }}</a>

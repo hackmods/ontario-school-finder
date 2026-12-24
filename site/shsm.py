@@ -12,6 +12,28 @@ from pipeline.shsm_sectors import CODES
 
 HUB = "/guides/shsm/"
 DATA = Path(__file__).resolve().parent / "data" / "shsm.json"
+# everyday words for a sector, in both languages, so "cooking" finds Hospitality and Tourism: for the search box only, never shown
+WORDS = {
+    "ag": "farming farm farmer veterinary animals livestock crops ferme fermier elevage animaux cultures",
+    "ac": "music drama theatre dance film photography media graphic design fashion acting musique danse cinema photographie mode graphisme",
+    "av": "pilot flying plane airplane aircraft drone space pilote avion espace",
+    "bu": "accounting marketing finance entrepreneurship retail office economics comptabilite finances entrepreneuriat vente commerce",
+    "co": "trades carpenter carpentry plumber plumbing electrician electrical welding welder roofing building hvac metiers charpentier charpenterie menuiserie plombier plomberie electricien soudure batiment",
+    "en": "power solar wind electricity nuclear hydro renewable electricite solaire eolien nucleaire",
+    "ev": "climate nature ecology conservation wildlife sustainability climat ecologie faune",
+    "fp": "baking bakery butcher meat boulangerie boucher viande",
+    "fo": "trees lumber wood logging arbres bois foret",
+    "hw": "nursing nurse doctor medical medicine healthcare dental paramedic physiotherapy infirmier infirmiere soins medecin medecine dentaire",
+    "hl": "gardening garden plants landscape flowers florist greenhouse jardinage jardin plantes paysage fleurs serre",
+    "ht": "cooking cook chef culinary baking hotel restaurant travel cuisine cuisinier culinaire hotellerie restauration voyage patisserie",
+    "ic": "computers coding programming software tech robotics gaming cybersecurity informatique ordinateurs codage programmation logiciel robotique jeux",
+    "ju": "police law legal lawyer firefighter paramedic security policier droit avocat pompier ambulancier",
+    "ma": "trades machinist machining welding welder robotics engineering factory metiers usinage soudure soudeur robotique genie usine",
+    "mi": "mine geology minerals geologie mineraux",
+    "np": "teacher teaching daycare childcare charity social community enseignant enseignement garderie benevolat communautaire",
+    "sp": "fitness hockey athletics coaching recreation kinesiology entrainement loisirs kinesiologie",
+    "tr": "cars car auto automotive mechanic truck trucks driving automobile mecanique mecanicien camion camions conduite",
+}
 LEVEL = {"elementary": "E", "secondary": "S", "both": "B"}  # the codes the map popup reads (lib.js levelName)
 
 
@@ -83,7 +105,7 @@ def render(site, listing):
     desc = _("Find the Ontario high schools that list a Specialist High Skills Major in each career sector, by school board or nearest first.")
     guides = list(listing)
     listing.append(dict(slug="shsm", title=title, desc=desc))
-    cards = sorted((dict(name=_(name), slug=path[name], n=len(rows), boards=by_board(rows)) for name, rows in found.items()), key=lambda c: alpha(c["name"]))
+    cards = sorted((dict(name=_(name), words=WORDS[CODES[name]], slug=path[name], n=len(rows), boards=by_board(rows)) for name, rows in found.items()), key=lambda c: alpha(c["name"]))
     boards = {b["number"]: b["name"] for c in cards for b in c["boards"]}
     boards = sorted(boards.items(), key=lambda b: alpha(b[1]))
     shared = dict(page_kind="guide", listed=listed, source=site.sources[listed["source_id"]])

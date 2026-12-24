@@ -228,6 +228,7 @@ export function searcher(rows) {
 const KIND = /^(college|collegiale?|university|universite|polytechnic|polytechnique|of|the|de|d)$/;
 /**
  * schoolNamed(schools, rows) -> (query) => { school, rest: the other words } for the school the query names, or undefined.
+ * .respelled(query) is for a query that matched nothing: the same with `fixed`, the words put right ("mcmastr" -> "mcmaster").
  * A school is { n: English name, nf: French name, a: [other names in use], u: its address when it has no rows, short: true }.
  * Its full name means that school alone: "University of Toronto" isn't Guelph for its Toronto campus. With `u` or `short`, its short
  * name counts too, so "mcmaster" isn't respelled "master"; not one that is also a place or a word in the rows ("Ottawa", "Northern").
@@ -245,11 +246,19 @@ export function schoolNamed(schools, rows) {
     return out.map((key) => [key, s]);
   });
   keys.sort((a, b) => b[0].length - a[0].length);
-  return (query) => {
+  const find = (query) => {
     const q = ` ${norm(query)} `;
     const [key, school] = keys.find(([k]) => q.includes(` ${k} `)) || [];
     return school && { school, rest: q.replace(` ${key} `, " ").trim() };
   };
+  find.respelled = (query) => {
+    const words = new Map(keys.flatMap(([key]) => key.split(" ")).filter((w) => w.length > 3 && !KIND.test(w)).map((w) => [w, 0]));
+    const typed = norm(query).split(" ").filter(Boolean);
+    const fixed = typed.map((w) => (words.has(w) || KIND.test(w) || used(w) ? w : closest(w, words))).join(" ");
+    const hit = fixed !== typed.join(" ") && find(fixed);
+    return hit ? { ...hit, fixed } : undefined;
+  };
+  return find;
 }
 
 export const pad = (...parts) => ` ${norm(parts.filter(Boolean).join(" "))} `;

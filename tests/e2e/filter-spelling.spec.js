@@ -1,0 +1,68 @@
+// The boxes that filter a list on a page put a misspelled word right, as the site search does, and say so.
+const { test, expect } = require("@playwright/test");
+
+const shown = (page) => page.locator("[data-filter-item]:visible");
+
+for (const [path, box, typed, right, found] of [
+  ["/cities/", "#pf", "tornto", "toronto", "Toronto"], ["/fr/cities/", "#pf", "missisauga", "mississauga", "Mississauga"],
+  ["/private-schools/", "#prf", "montesori", "montessori", "Montessori"], ["/guides/who-can-enrol/", "#adm-board", "niagra catholic", "niagara catholic", "Niagara Catholic"],
+  ["/guides/schools-outside-your-area/", "#move-board", "hamliton", "hamilton", "Hamilton"], ["/guides/ap-ib-schools/", "#apf", "otawa", "ottawa", "Ottawa"],
+  ["/first-nation-schools/", "#fnf", "manitoulan", "manitoulin", null], ["/colleges-universities/", "#psf", "mcmastr", "mcmaster", "McMaster"]])
+  test(`${path} finds "${typed}"`, async ({ page }) => {
+    await page.goto(path);
+    await page.locator(box).fill(typed);
+    if (found) {
+      await expect(page.locator("[data-filter-status]").first()).toContainText(right);
+      await expect(shown(page).first()).toContainText(found);
+    }
+    await page.locator(box).fill("zzzz qqqq"); // nothing is close to this
+    await expect(shown(page)).toHaveCount(0);
+    await page.locator(box).fill("");
+    await expect(page.locator("[data-filter-status]").first()).toBeEmpty();
+  });
+
+test("private schools are found by postal code, or by its first three characters", async ({ page }) => {
+  await page.goto("/private-schools/");
+  await page.locator("#prf").fill("L5B");
+  const area = await shown(page).count();
+  expect(area).toBeGreaterThan(2);
+  for (const code of ["L5B 9Z9", "l5b9z9"]) { // no school has this code: the area's are shown, and the page says so
+    await page.locator("#prf").fill(code);
+    await expect(shown(page)).toHaveCount(area);
+    await expect(page.locator("[data-filter-status]")).toContainText("Showing results for “L5B”");
+  }
+  await page.goto("/search/?q=" + encodeURIComponent("private schools near L5B 3X1"));
+  await page.locator('[data-guides] a[href^="/private-schools/"]').click();
+  await expect(shown(page).first()).toBeVisible();
+  await page.goto("/search/?q=" + encodeURIComponent("best private schools in Toronto"));
+  await page.locator('[data-guides] a[href^="/private-schools/"]').click();
+  await expect(page.locator("#prf")).toHaveValue("toronto");
+  expect(await shown(page).count()).toBeGreaterThan(50);
+});
+
+for (const [lang, words] of [["", [["cooking", "Hospitality"], ["computers", "Information"], ["cars", "Transportation"], ["trades", "Construction"], ["nursing", "Health"], ["helth", "Health"]]],
+  ["/fr", [["cuisine", "Hôtellerie"], ["informatique", "Technologie"], ["pompier", "Justice"]]]])
+  test("a sector is found by everyday words " + (lang || "/en"), async ({ page }) => {
+    await page.goto(lang + "/guides/shsm/");
+    const cards = page.locator("[data-sector]:visible");
+    for (const [typed, name] of words) {
+      await page.locator("#shsm-q").fill(typed);
+      await expect(cards.filter({ hasText: name }).first(), typed).toBeVisible();
+      expect(await cards.count(), typed).toBeLessThan(6);
+    }
+    await page.locator("#shsm-q").fill("zzzz");
+    await expect(cards).toHaveCount(0);
+  });
+
+test("a misspelled college or university is still recognized", async ({ page }) => {
+  await page.goto("/search/?q=mcmastr");
+  await expect(page.locator("[data-ps-named] a").first()).toHaveAttribute("href", "/university/mcmaster-university/");
+  await expect(page.locator("[data-results]")).toContainText("Showing results for “mcmaster”");
+  await page.goto("/postsecondary/universities/programs/");
+  await page.locator("#dg-q").fill("nipising nursing"); // a university whose list we don't have
+  await expect(page.locator("main")).toContainText("This site has no program list for Nipissing University");
+  await page.locator("#dg-q").fill("carlton engineering");
+  await expect(page.locator("[data-dg-results] li").first()).toContainText("Carleton");
+  await page.locator("#dg-q").fill("master"); // a word of its own, not a misspelled McMaster
+  await expect(page.locator("[data-dg-note]")).not.toContainText("mcmaster");
+});

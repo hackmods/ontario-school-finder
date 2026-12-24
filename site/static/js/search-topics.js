@@ -28,7 +28,9 @@ const GUIDES = {
 };
 GUIDES.ib = GUIDES.ap;
 
-const KIND = new Set(["private", "independent", "school", "schools", "ecole", "ecoles", "privee", "privees", "in", "near", "around", "a", "au", "dans", "pres", "de", "du", "d", "l", "the", "ontario"]);
+const KIND = new Set(["private", "independent", "school", "schools", "ecole", "ecoles", "privee", "privees", "in", "near", "around", "a", "au", "dans", "pres", "de", "du", "d", "l", "the", "ontario",
+  // and what is asked about them: their list is searched by name and place
+  "for", "pour", "best", "top", "good", "meilleure", "meilleures", "application", "applications", "apply", "admission", "admissions", "deadline", "deadlines", "cost", "costs", "tuition", "fee", "fees", "list"]);
 /** The guides for a query read by school-query.js: [{ icon, href, title, text }]. */
 export function topics(read, q) {
   const rest = norm(q).split(" ").filter((w) => !KIND.has(w)).join(" ");

@@ -6,9 +6,14 @@
 // Optional [data-filter-chips] groups of buttons with data-value: an item shows only when its space-separated
 // data-filter-tags include the pressed value ("" = any). The input's data-placeholder-short replaces a
 // placeholder that would be cut off in a phone-width box.
-// data-filter-words on the section adds everyday words and spelling help (ps-query.js) for lists of subjects.
+// When nothing matches, the spelling is put right ("tornto"), and a full postal code falls back to its first three characters.
+// data-filter-words on the section adds everyday words too (ps-query.js), for lists of subjects.
 // Without this script the full list is simply shown.
 import { norm, num, t, debounce, earlyPress } from "./lib.js";
+import { respell } from "./spelling.js";
+
+const AREA = /^[a-z]\d[a-z]$/, LOCAL = /^\d[a-z]\d$/; // the halves of a postal code
+const typed = (value) => norm(value).replace(/\b([a-z]\d[a-z])(\d[a-z]\d)\b/g, "$1 $2").split(" ").filter(Boolean);
 
 for (const root of document.querySelectorAll("[data-filter]")) {
   const input = root.querySelector("[data-filter-input]");
@@ -28,15 +33,28 @@ for (const root of document.querySelectorAll("[data-filter]")) {
     el: g, n: Number(g.dataset.filterLimit), open: false, btn: g.querySelector("[data-filter-more]"), mq: matchMedia(g.dataset.filterLimitMedia || "all"),
   }));
 
+  const having = (words) => items.filter((it) => words.every((w) => it.key.includes(w)));
+  // the closest words that do match something, when the typed ones don't
+  const nearest = (words) => {
+    const code = words.findIndex((w, i) => AREA.test(w) && LOCAL.test(words[i + 1] || ""));
+    const area = code < 0 ? null : words.filter((_, i) => i !== code + 1);
+    return area && having(area).length ? area : respell(words, items.map((it) => it.key));
+  };
+
   const apply = () => {
-    const words = norm(input.value).split(" ").filter(Boolean);
+    const words = typed(input.value);
     const picks = chipGroups.map((g) => g.querySelector('[aria-pressed="true"]')?.dataset.value || "").filter(Boolean);
     const active = words.length > 0 || picks.length > 0;
     const found = words.length && query ? query(input.value) : null;
-    const hits = found?.asked ? new Set(found.hits) : null;
+    let list = found?.asked ? found.hits : having(words), fixed = found?.fixed;
+    if (!list.length && !query) {
+      const again = nearest(words), others = again ? having(again) : [];
+      if (others.length) [list, fixed] = [others, again.map((w) => (AREA.test(w) ? w.toUpperCase() : w)).join(" ")];
+    }
+    const hits = new Set(list);
     let shown = 0;
     for (const it of items) {
-      const on = (hits ? hits.has(it) : found || words.every((w) => it.key.includes(w))) && picks.every((p) => it.tags.includes(p));
+      const on = ((found && !found.asked) || hits.has(it)) && picks.every((p) => it.tags.includes(p));
       it.el.hidden = !on;
       if (on) shown++;
     }
@@ -53,7 +71,7 @@ for (const root of document.querySelectorAll("[data-filter]")) {
     for (const x of extras) x.hidden = active;
     for (const x of reveals) x.hidden = !active;
     if (status) {
-      if (found?.fixed) status.textContent = t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: input.value.trim(), fixed: found.fixed });
+      if (fixed && shown) status.textContent = t("Nothing matches “{q}”. Showing results for “{fixed}”.", { q: input.value.trim(), fixed });
       else status.textContent = !active ? "" : shown ? status.dataset.some.replace("{n}", num(shown)).replace("{total}", num(items.length)) : status.dataset.none;
     }
   };

@@ -152,7 +152,7 @@ test.describe("guides", () => {
     // phones: each school is a short card, the first 20 shown with a button for the rest; filtering searches them all
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
-    await expect(pub.filter({ visible: true })).toHaveCount(20);
+    await expect(pub.filter({ visible: true })).toHaveCount(12);
     expect(await noSpill(page)).toBe(true);
     await page.fill("[data-filter-input]", "Reding");
     await expect(pub.filter({ visible: true })).toHaveCount(1);

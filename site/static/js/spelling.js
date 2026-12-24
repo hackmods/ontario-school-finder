@@ -15,6 +15,15 @@ export function distance(a, b, limit) {
   return last[b.length];
 }
 
+/** The typed words with each one that no text holds put right ("tornto" -> "toronto"), or null when that changes nothing.
+    `texts` is what a list is searched by, each as norm() leaves it. */
+export function respell(words, texts) {
+  const counts = new Map();
+  for (const text of texts) for (const w of text.split(" ")) counts.set(w, (counts.get(w) || 0) + 1);
+  const out = words.map((w) => (texts.some((text) => text.includes(w)) ? w : closest(w, counts)));
+  return out.some((w, i) => w !== words[i]) ? out : null;
+}
+
 // Everyday words that are spelled right and name no school or program here: they are never "corrected" into one ("lunch
 // program" is not "launch program", and "does" is not "doués"). As norm() leaves them; three letters or fewer are never changed.
 const ORDINARY = new Set((
