@@ -15,9 +15,17 @@ export function distance(a, b, limit) {
   return last[b.length];
 }
 
+// Everyday words that are spelled right and name no school or program here: they are never "corrected" into one ("lunch
+// program" is not "launch program", and "does" is not "doués"). As norm() leaves them; three letters or fewer are never changed.
+const ORDINARY = new Set((
+  "what when where which does have from start starts time times hour hours night summer online virtual lunch breakfast class classes "
+  + "size sizes uniform uniforms tutor tutors tutoring report card cards kids child children jobs phone number coop bell bells closing closed "
+  + "quel quelle quels quelles quand heure heures debut fin cours ete maison ligne bulletin bulletins uniforme uniformes horaire horaires diner enfant enfants"
+).split(" "));
+
 /** The word of `counts` (word -> how often it is used) closest to `word`, or `word` itself when none is close. */
 export function closest(word, counts) {
-  if (word.length < 4 || /\d/.test(word)) return word;
+  if (word.length < 4 || /\d/.test(word) || ORDINARY.has(word)) return word;
   const limit = word.length > 7 ? 2 : 1;
   let best = word, low = limit + 1, used = 0;
   for (const [w, n] of counts) {

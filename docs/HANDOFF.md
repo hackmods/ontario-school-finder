@@ -1,6 +1,6 @@
 # Handoff: what is open, what is due, how to release
 
-Updated December 23, 2026. Read this first. Standards and workflows: [PLAYBOOK.md](PLAYBOOK.md). Why things are the way
+Updated December 24, 2026. Read this first. Standards and workflows: [PLAYBOOK.md](PLAYBOOK.md). Why things are the way
 they are: [DECISIONS.md](DECISIONS.md). Traps: [LESSONS.md](LESSONS.md). Older notes, release by release:
 [history/handoff-2026.md](history/handoff-2026.md). Every item of the December backlog and what became of it:
 [plans/backlog-2026-12-23.md](plans/backlog-2026-12-23.md).
@@ -72,6 +72,7 @@ for every school in the City of Toronto.
   confirm with the board first.
 - **University program names with an unclear meaning** are kept as published (Queen's "Special Law", Lakehead "SS.*").
 - **College search links** can break when a college redesigns. Boréal, Fanshawe and Sault disallow theirs in `robots.txt`.
+- **The AP and IB guide is about 14,700 px tall on a phone**, over the 10,000 px target. Its two school lists are already cut to 20 and 10 rows there; the board table and the guide text are the rest.
 - **Some program statuses fit no approval.** `python -m pipeline.college_status` lists them; they show on the college's page only.
 - **Lambton** gives start months without a year. Write a reader when it adds one.
 - **The server's memory** is the short resource, not its disk. See the `captain-01-tools` notes before adding anything to it.

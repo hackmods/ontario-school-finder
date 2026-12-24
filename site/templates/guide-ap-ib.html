@@ -103,7 +103,7 @@
       </tr></thead>
       <tbody>
       {% for r in apib %}
-        <tr data-filter-item="{{ r.name }} {{ r.board_name }} {{ r.city or '' }}" data-filter-tags="{{ 'ap' if r.ap or r.ap_board }} {{ 'ib' if r.ib or r.ib_board }}">
+        <tr data-filter-item="{{ r.name }} {{ r.board_name|board_words }} {{ r.city or '' }}" data-filter-tags="{{ 'ap' if r.ap or r.ap_board }} {{ 'ib' if r.ib or r.ib_board }}">
           <th scope="row" data-v="{{ r.name }}"><a href="{{ u('/school/' ~ r.bsid ~ '/') }}">{{ r.name }}</a></th>
           <td data-v="{{ r.board_name }}" data-label="{{ _('School board') }}" class="apib-board"><a href="{{ u('/board/' ~ r.board_number ~ '/') }}">{{ r.board_name }}</a></td>
           <td data-v="{{ r.city or '' }}" data-label="{{ _('City or town') }}" class="apib-city{% if not r.city %} is-empty{% endif %}">{{ r.city or "—" }}</td>

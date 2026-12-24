@@ -420,6 +420,16 @@ a.hero-art:hover .hero-go { text-decoration: underline; }
 
 /* ---------- KPI tiles ---------- */
 .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+/* figures: never one alone beside a gap. Four make 2 + 2 before they make one row, seven make 4 + 3 with the last one wider */
+@media screen and (max-width: 559px) { .kpis > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; } }
+@media screen and (min-width: 560px) and (max-width: 739px) {
+  .kpis:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > :nth-child(7):last-child { grid-column: 1 / -1; }
+}
+@media screen and (min-width: 740px) and (max-width: 1259px) {
+  .kpis:has(> :nth-child(7):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpis > :nth-child(7):last-child { grid-column: span 2; }
+}
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); padding: 14px 16px; min-width: 0; }
 .kpi .k { color: var(--ink-3); font-size: .8rem; font-weight: 600; letter-spacing: .01em; }
 .kpi .v { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere; }
@@ -462,6 +472,7 @@ a.hero-art:hover .hero-go { text-decoration: underline; }
    (99 = no cap): five or six cards make 3 + 2 or 3 + 3, nine make 3 + 3 + 3, never 4 + 1 or 4 + 2 */
 .charts:has(> :nth-child(5):last-child), .charts:has(> :nth-child(6):last-child),
 .tiles:has(> :nth-child(5):last-child), .tiles:has(> :nth-child(6):last-child), .tiles:has(> :nth-child(9):last-child) { --cols-max: 3; }
+@media screen and (max-width: 1119px) { .charts > :nth-child(3):last-child { grid-column: 1 / -1; } }
 .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); padding: 16px 16px 8px; min-width: 0; }
 .chart-card h3 { font-size: 1rem; margin-bottom: 2px; }
 .chart-card .sum { color: var(--ink-2); font-size: .9rem; margin: 6px 0 8px; min-height: 2.6em; }
@@ -1375,6 +1386,7 @@ a.guide-card p { margin: 0; color: var(--ink-2); }
 @media (min-width: 1000px) { .apib-top { grid-template-columns: minmax(0, 1fr) 340px; } .apib-counts { position: sticky; top: calc(var(--header-h) + var(--subnav-h, 49px) + 16px); } }
 .apib-explain { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .apib-explain .card p { margin: 0; }
+@media screen and (min-width: 1840px) { .apib-explain:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .apib-explain .card p + p { margin-top: 10px; }
 .apib-counts h3 { margin: 12px 0 4px; font-size: 1rem; }
 .apib-counts tr:last-child > * { border-bottom: 0; }
@@ -1398,6 +1410,7 @@ a.guide-card p { margin: 0; color: var(--ink-2); }
 .apib-list-links { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
 .apib-list-links li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; overflow-wrap: anywhere; font-size: .92rem; }
 .apib-actions { display: grid; gap: 12px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+@media screen and (min-width: 900px) and (max-width: 1179px) { .apib-actions:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 a.apib-action { display: flex; align-items: center; gap: 14px; padding: 16px; color: var(--ink); text-decoration: none; }
 .apib-action .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-tint); color: var(--brand); flex: none; }
 .apib-action .ic svg { width: 20px; height: 20px; }
@@ -1561,6 +1574,7 @@ abbr.gl a { color: inherit; text-decoration: underline dotted; text-underline-of
 .area-school .hint { margin: 8px 0 0; }
 /* C7: Compare's empty state */
 .cmp-start { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; margin-top: 16px; }
+@media screen and (max-width: 959px) { .cmp-start > :nth-child(3):last-child { grid-column: 1 / -1; } }
 .cmp-start .card h2 { font-size: 1.02rem; margin: 0 0 6px; }
 .cmp-links { display: grid; justify-items: start; }
 .cmp-links a { padding: 4px 0; min-height: 24px; }
@@ -1921,6 +1935,13 @@ td > a.ref { white-space: nowrap; font-size: .8em; }  /* a source code ("sif-202
 @media (min-width: 1000px) {
   .ps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pg-form { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) minmax(0, .75fr); }
+}
+/* the last card of a short last row fills it: 2 + 1 and 3 + 1 give it the whole row, 3 + 2 two columns. Four cards make 2 + 2 */
+@media screen and (min-width: 720px) and (max-width: 999px) { .ps-grid > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; } }
+@media screen and (min-width: 1000px) {
+  .ps-grid:has(> :nth-child(2):last-child), .ps-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ps-grid > :last-child:nth-child(3n+7) { grid-column: 1 / -1; }
+  .ps-grid > :last-child:nth-child(3n+5) { grid-column: span 2; }
 }
 @media print {
   [data-ps-remove], [data-ps-clear], [data-ps-print], [data-ps-save], .ps-save, .ps-pager { display: none !important; }

@@ -7,6 +7,7 @@ import ps_status
 from i18n import _
 from pipeline import college_status
 from pipeline.ps_discovery import discoverable
+from ps_names import also
 from shsm import alpha
 
 # Why a college has no statuses here (docs/DECISIONS.md, December 21, 2026). Take a college out once it has a file in
@@ -66,12 +67,9 @@ def everyone(site) -> list[str]:
     return sorted((site.ps_name(site.ps[cid]) for cid, d in site.college_status.items() if d["applicants"] == "all"), key=alpha)
 
 
-ALSO = {"laurentian-university": "Université Laurentienne"}  # a name in use that the records don't have
-
-
 def named(inst, url) -> dict:
     """A school the search has nothing for, as `schoolNamed` in static/js/ps-query.js reads it."""
-    return {"n": inst["name"], "nf": inst.get("name_fr"), "a": ALSO.get(inst["id"]), "u": url}
+    return {"n": inst["name"], "nf": inst.get("name_fr"), "a": also(inst) or None, "u": url}
 
 
 def schools(site) -> dict:

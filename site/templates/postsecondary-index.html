@@ -72,7 +72,7 @@
     <h2 style="font-size:1.2rem">{{ g.label }} <span class="muted small" style="font-weight:500">({{ g.rows|length }})</span></h2>
     {{ card_note(g.sources) }}
     <ul class="tiles" data-phone-limit="8">{% for r in g.rows %}
-      <li data-filter-item="{{ r.name }} {{ r.facts.city or '' }}" data-filter-tags="{{ r.tags }}"{% if r.pins %} data-pins="{{ r.pins }}"{% endif %}><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span></span>{{ icon("chev", "chev") }}</a>
+      <li data-filter-item="{{ r.words }} {{ r.facts.city or '' }}" data-filter-tags="{{ r.tags }}"{% if r.pins %} data-pins="{{ r.pins }}"{% endif %}><a class="row-link" href="{{ u(r.href) }}"><span class="main"><span class="t">{{ r.name }}</span></span>{{ icon("chev", "chev") }}</a>
         {{ card_facts(r.facts) }}</li>
     {% endfor %}</ul>
   </div>

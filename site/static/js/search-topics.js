@@ -6,6 +6,9 @@ const GUIDES = {
   dates: () => ({ icon: "info", href: u("/boards/"), title: t("School year calendars and PA days"), text: t("Each board’s page has its dates, for the boards we have read. For a closure today, see the board’s own site.") }),
   concern: () => ({ icon: "info", href: u("/boards/"), title: t("A concern at school"), text: t("Start with the school. If it isn’t settled there, your board’s page has its support office, where we found one.") }),
   board: () => ({ icon: "school", href: u("/boards/"), title: t("School boards"), text: t("Find your board, its schools and its own site.") }),
+  bells: () => ({ icon: "info", href: u("/boards/"), title: t("School start and end times"), text: t("A school’s page has its bell times, for the few boards we have read. Otherwise ask the school, or find your board’s own site.") }),
+  aid: () => ({ icon: "info", href: u("/postsecondary/costs/"), title: t("Costs and aid planner"), text: t("What college or university costs, and where OSAP, grants and loans fit in.") }),
+  apply: () => ({ icon: "info", href: u("/postsecondary/dates/"), title: t("Postsecondary application dates"), text: t("Dates for colleges and universities, with each application centre’s own page.") }),
   bus: () => ({ icon: "pin", href: u("/boards/"), title: t("School buses"), text: t("The school board or its bus company decides who rides. Find your board to reach its site.") }),
   eqao: () => ({ icon: "info", href: u("/guides/reading-eqao-results/"), title: t("How to read EQAO results"), text: t("What the numbers mean, and what they leave out. Each school’s page has its own results.") }),
   rank: () => ({ icon: "info", href: u("/guides/comparing-schools-without-rankings/"), title: t("Why this site doesn’t rank schools"), text: t("How to compare schools on what matters to your family instead.") }),
@@ -13,7 +16,7 @@ const GUIDES = {
   sped: () => ({ icon: "info", href: u("/boards/"), title: t("Special education and gifted programs"), text: t("School boards decide on placements. Find your board for its own information.") }),
   register: (rest, read) => {
     const kg = { icon: "info", href: u("/guides/kindergarten-registration-by-board/"), title: t("Kindergarten registration by school board"), text: t("When each board opens registration for September, and its registration page.") };
-    return read.grade === "JK" || read.grade === "K" ? kg : [{ icon: "info", href: u("/boards/"), title: t("Registering for school"), text: t("You register with the school or its board. Find your board for what it publishes.") }, ...(read.grade ? [] : [kg])];
+    return read.grade === "JK" || read.grade === "K" ? kg : [{ icon: "info", href: u("/boards/"), title: t("Registering for school"), text: t("You register with the school or its board. Find your board for what it publishes.") }, ...(read.grade || read.level === "S" ? [] : [kg])];
   },
   area: () => ({ icon: "pin", href: u("/boards/"), title: t("Which school serves your address"), text: t("Only the board decides. Type your street address in the search box, or find your board.") }),
   move: () => ({ icon: "info", href: u("/guides/schools-outside-your-area/"), title: t("Going to a school outside your area"), text: t("How to ask your board for a different school, and what it says about dates and buses.") }),
@@ -25,7 +28,7 @@ const GUIDES = {
 };
 GUIDES.ib = GUIDES.ap;
 
-const KIND = new Set(["private", "independent", "school", "schools", "ecole", "ecoles", "privee", "privees", "in", "near", "a", "the", "ontario"]);
+const KIND = new Set(["private", "independent", "school", "schools", "ecole", "ecoles", "privee", "privees", "in", "near", "around", "a", "au", "dans", "pres", "de", "du", "d", "l", "the", "ontario"]);
 /** The guides for a query read by school-query.js: [{ icon, href, title, text }]. */
 export function topics(read, q) {
   const rest = norm(q).split(" ").filter((w) => !KIND.has(w)).join(" ");

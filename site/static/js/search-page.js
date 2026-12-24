@@ -139,12 +139,10 @@ async function collegesNamed(few, towns) {
   const list = await loadPostSecondary();
   if (!list.length || (towns && !/\b(college|universit|polytechnic)/.test(norm(q)))) return 0;
   const { names, campuses, campusFirst } = searchPostSecondary(list, q);
-  const exact = (r) => [r.n, r.nf].some((n) => n && norm(n) === norm(q));
-  names.sort((x, y) => exact(y) - exact(x));
   let found = [...names.map((r) => ({ r, name: (LANG === "fr" && r.nf) || r.n })), ...(few || campusFirst ? campuses.map(({ r, name, own }) => ({ r, name, own, part: true })) : [])];
   if (!found.length) {
     const { schoolNamed } = await import("./ps-query.js");
-    const r = schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })))(q)?.school.r;
+    const r = schoolNamed(list.map((x) => ({ n: x.n, nf: x.nf, a: x.a?.split(" · "), short: true, r: x })), list.map((x) => ({ text: "", cities: x.p })))(q)?.school.r;
     if (r) found = [{ r, name: (LANG === "fr" && r.nf) || r.n }];
   }
   found = found.slice(0, 3);
@@ -369,7 +367,7 @@ async function postalNearGeocoder(code) {
     distances = everyone = null;
     textSearch = false;
     heading = t("Schools in postal area {fsa}", { fsa: esc(code.slice(0, 3)) });
-    render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${t("We couldn’t place {code} right now, so these are the schools in its area, <a href=\"{url}\">{fsa}</a>. For distances, type your street address.", { code: esc(code), fsa: esc(code.slice(0, 3)), url: u(`/fsa/${encodeURIComponent(code.slice(0, 3))}/`) })}</p></div></div>`);
+    render(`${guides}${card}<div class="note" style="margin-bottom:16px"><div><p>${t("We couldn’t place {code} right now, so these are the schools in its area, <a href=\"{url}\">{fsa}</a>. For distances, type your street address.", { code: esc(code), fsa: esc(code.slice(0, 3)), url: u(`/fsa/${encodeURIComponent(code.slice(0, 3))}/`) })}</p></div></div>`);
   };
   const wait = 2000 - (Date.now() - lastGeocode);
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
@@ -394,7 +392,7 @@ async function postalNearGeocoder(code) {
   const note = centroid
     ? t("The Natural Resources Canada geolocation service places a postal code at the centre of its postal area ({fsa}), not at the exact code, so these distances are measured from that point and are approximate. Type your street address in the search box for a closer match. The closest school is not always your designated school — check with the board.", { fsa: esc(code.slice(0, 3)) })
     : t("Postal code matched by the Natural Resources Canada Geolocation Service. Distances are straight lines. The closest school is not always your designated school — check with the board.");
-  render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${note}</p></div></div>`);
+  render(`${guides}${card}<div class="note" style="margin-bottom:16px"><div><p>${note}</p></div></div>`);
 }
 
 // Results around one point: the nearest 60 schools, the board-map card (card: true, "approx" with its caveat, or false
@@ -405,7 +403,7 @@ async function showNear(at, { heading: h, note, card: withCard = true }) {
   textSearch = false;
   heading = h;
   const card = await areaCard(at, withCard === true ? false : withCard, !withCard);
-  render(`${card}<div class="note" style="margin-bottom:16px"><div><p>${note}</p></div></div>`);
+  render(`${guides}${card}<div class="note" style="margin-bottom:16px"><div><p>${note}</p></div></div>`);
 }
 
 // A typed address: placed on this site first; several streets that fit become a choice; what the index can't place
@@ -461,6 +459,7 @@ function readNote(res) {
   return `<p class="small muted" style="margin:0 0 12px" data-read-note>${parts.length ? t("From your words, showing: {what}.", { what: parts.join(" · ") }) : ""} ${none.length ? t("None of these schools is listed for: {what}.", { what: none.join(" · ") }) : ""} <a href="${u(`/search/?q=${encodeURIComponent(q)}&words=1`)}">${t("Search for these words in names only")}</a></p>`;
 }
 
+let guides = ""; // the guides for the words beside a postal code
 const guideCards = (res) => {
   const list = res.read ? topics(res.read, res.q) : [];
   return list.length ? `<div class="career-hits" data-guides style="margin-bottom:16px">${list.map((x) => `<a class="card row-link" href="${x.href}"><span class="main"><span class="t">${esc(x.title)}</span><span class="s">${esc(x.text)}</span></span><span class="chev">${icon("chev")}</span></a>`).join("")}</div>` : "";
@@ -501,6 +500,7 @@ async function run() {
     if (!rest.length || rows.some((r) => r._c === rest.join(" "))) {
       for (const [k, v] of Object.entries(res.filters)) if (!params.get(k)) filters[k] = v;
       narrow = res.narrow;
+      guides = guideCards(res); // "private schools near L5B 3X1": their list, above the public schools nearby
       res = searchAll(rows, boards, inWords.code);
       if (res.kind === "postal") return postalNear(res.postal);
     }

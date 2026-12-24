@@ -3,6 +3,7 @@
 .labour-section h2 { max-width: 64rem; }
 .labour-section h3 { margin-top: 1.5rem; }
 .labour-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1rem 0; }
+@media screen and (max-width: 819px) { .labour-cards > :nth-child(3):last-child { grid-column: 1 / -1; } }
 .labour-cards .card { display: flex; flex-direction: column; padding: 1rem; min-width: 0; }
 .labour-cards h3, .labour-trade h3 { font-size: 1rem; margin: 0 0 .75rem; }
 .labour-stat { font-size: clamp(1.35rem, 2.5vw, 1.75rem); font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }

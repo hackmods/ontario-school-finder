@@ -40,5 +40,11 @@
   "Start with the school. If it isn’t settled there, your board’s page has its support office, where we found one.": "Commencez par l’école. Si la question n’y est pas réglée, la page de votre conseil donne son bureau d’assistance, quand nous l’avons trouvé.",
   "School boards": "Conseils scolaires",
   "Find your board, its schools and its own site.": "Trouvez votre conseil, ses écoles et son propre site.",
-  "We couldn’t place {code} right now, so these are the schools in its area, <a href=\"{url}\">{fsa}</a>. For distances, type your street address.": "Nous n’avons pas pu situer {code} pour l’instant. Voici donc les écoles de sa région, <a href=\"{url}\">{fsa}</a>. Pour voir les distances, tapez votre adresse."
+  "We couldn’t place {code} right now, so these are the schools in its area, <a href=\"{url}\">{fsa}</a>. For distances, type your street address.": "Nous n’avons pas pu situer {code} pour l’instant. Voici donc les écoles de sa région, <a href=\"{url}\">{fsa}</a>. Pour voir les distances, tapez votre adresse.",
+  "School start and end times": "Heures de début et de fin des classes",
+  "A school’s page has its bell times, for the few boards we have read. Otherwise ask the school, or find your board’s own site.": "La page d’une école indique ses heures de classe, pour les quelques conseils que nous avons consultés. Sinon, demandez à l’école ou trouvez le site de votre conseil.",
+  "What college or university costs, and where OSAP, grants and loans fit in.": "Ce que coûtent les études collégiales ou universitaires, et la place du RAFEO, des bourses et des prêts.",
+  "Dates for colleges and universities, with each application centre’s own page.": "Les dates pour les collèges et les universités, avec la page de chaque centre de demandes d’admission.",
+  "Costs and aid planner": "Budget et aide financière",
+  "Postsecondary application dates": "Dates de demande d’admission aux études postsecondaires"
 }
